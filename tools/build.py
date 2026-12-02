@@ -207,16 +207,21 @@ def file_row(f, names, project, project_files):
     size = int(f.get("bytes") or 0)
     weight = (f'{size / 1048576:.1f} MiB' if size >= 1048576 else f'{size / 1024:.1f} KiB') if size else ''
     dependencies = []
+    included = []
     for dep in f.get("dependencies") or []:
-        if str(dep.get('relation','')).lower() not in ('3','required','required dependency','requireddependency'):
+        relation = str(dep.get('relation','')).lower()
+        if relation not in ('3','required','required dependency','requireddependency','includes'):
             continue
         named = names.get(dep.get("projectId"), {})
-        dep_url = dep.get("pageUrl") or named.get("projectUrl")
-        dep_name = dep.get("name") or named.get("name")
+        dep_url = dep.get("fileUrl") or dep.get("pageUrl") or named.get("projectUrl")
+        dep_name = dep.get("fileLabel") or dep.get("name") or named.get("name")
         if dep_url and dep_name:
-            dependencies.append(f'<a href="{url(dep_url)}">{h(dep_name)}</a>')
+            links = included if relation == "includes" else dependencies
+            links.append(f'<a href="{url(dep_url)}">{h(dep_name)}</a>')
     technical = h(words([x for x in [date, weight, *extra] if x]))
     requires = "<p>Requires " + ", ".join(dependencies) + "</p>" if dependencies else ""
+    if included:
+        requires += "<p>Included in this download · " + ", ".join(included) + "</p>"
     parent = project_files.get(f.get("parentId"))
     parent_link = (f'<p>Parent release · <a href="{local_route(project)}#file-{int(parent["id"])}">{h(parent["name"])}</a></p>'
                    if parent else "")
