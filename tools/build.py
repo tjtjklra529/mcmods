@@ -117,9 +117,9 @@ def collection_list(bundles):
                     for item in sorted(bundles, key=lambda x:x["name"]))
     bundle = bundles[0]
     return f'''<section class="bundles"><h2>Inside Grand Workshop Complete</h2>
-<p>These building collections ship together. Download Complete for Fabric 26.3, or open a collection’s guide to see its blocks.</p>
+<p>Cabinetry, Lamplight and the other collections below come in the same Complete download.</p>
 <a class="button" href="{url(bundle["downloadUrl"])}">Download Complete for 26.3</a>
-<a class="text-link" href="/projects/grand-workshop/?q=Complete#files">Other Complete builds</a>
+<a class="text-link" href="/collections/">Choose another version or loader</a>
 <ul>{links}</ul></section>'''
 
 
@@ -216,6 +216,43 @@ def resource_packs(projects, names):
     return page("Resource packs","Minecraft resource packs by Pixistone (TurtleThePro820), including companion packs for server plugins.","/resource-packs/",body)
 
 
+def collection_downloads(project):
+    verified = json.loads((ROOT / "tools/collection-builds.json").read_bytes())
+    modules = verified["modules"]
+    files = {f["id"]: f for f in project["files"]}
+    builds = verified["builds"]
+    choices = []
+    for build in builds:
+        release = files[build["id"]]
+        game, loader = build["game"], build["loader"]
+        if release.get("edition") != "Complete" or game not in release["gameVersions"] or loader not in release["loaders"]:
+            raise ValueError(f'Complete release metadata mismatch for {build["id"]}')
+        if set(build["modules"]) != set(modules):
+            raise ValueError(f'Update the shared list for Complete file {build["id"]}')
+        library = build.get("library")
+        requirement = f' · <a href="{url(library["url"])}">{h(library["label"])}</a>' if library else ''
+        title = f'Minecraft {game} · {loader}'
+        choices.append(f'''<li class="file" id="file-{release["id"]}" data-record {attrs(game=game, loader=loader)}>
+<div><h3>{h(title)}</h3><p class="meta">{h(build["runtime"])}{requirement}</p></div>
+<a class="button" aria-label="Download Complete for {h(title)}" href="{url(release["downloadUrl"])}">Download Complete</a>
+<details><summary>File details</summary><p>{h(release["filename"])}</p><a href="{url(release["pageUrl"])}">Changelog on CurseForge</a></details></li>''')
+    names = sorted(title.removeprefix("Grand Workshop: ") for title in modules.values())
+    guide_links = []
+    for name in names:
+        slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+        guide_links.append(f'<li><a href="{WIKI}/mods/grand-workshop-{slug}/">{h(name)}</a></li>')
+    selector = options("game","Minecraft version",sorted({b["game"] for b in builds},key=natural,reverse=True),"All versions")
+    selector += options("loader","Mod loader",sorted({b["loader"] for b in builds}),"All loaders")
+    form = f'<form class="tools" data-filters hidden>{selector}<button type="reset" class="reset">Clear</button></form>'
+    body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / <a href="{local_route(project)}">Grand Workshop</a></p>
+<header class="project-head">{cover(project,True)}<div><h1>Grand Workshop Complete</h1>
+<p class="intro">Get all {len(modules)} collections in one file. Choose the build that matches your Minecraft version and mod loader.</p></div></header>
+<section class="library"><div class="section-heading"><h2>Complete downloads</h2><p class="total" data-count="file" role="status">{file_count(len(choices))}</p></div>
+{form}<p class="empty" data-empty hidden>No Complete build matches this version and loader.</p><ul class="files">{"".join(choices)}</ul></section>
+<section class="bundles"><h2>Inside every build</h2><ul>{"".join(guide_links)}</ul></section>'''
+    return page("Grand Workshop Complete downloads","Download all 19 Grand Workshop collections for your Minecraft version and mod loader.","/collections/",body)
+
+
 def main():
     catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8-sig"))
     projects = sorted((p for p in catalog["projects"] if p["files"]),
@@ -234,6 +271,8 @@ def main():
         (out / "index.html").write_text(project_page(p,names,[b for b in bundles if b["parentProjectId"] == p["id"]]), encoding="utf-8")
     (ROOT / "resource-packs").mkdir(exist_ok=True)
     (ROOT / "resource-packs" / "index.html").write_text(resource_packs(projects,names), encoding="utf-8")
+    (ROOT / "collections").mkdir(exist_ok=True)
+    (ROOT / "collections/index.html").write_text(collection_downloads(names[1700306]), encoding="utf-8")
     (ROOT / "index.html").write_text(homepage(projects,bundles), encoding="utf-8")
     print(f"Built {len(projects)} project pages and {sum(len(p['files']) for p in projects)} file entries.")
 

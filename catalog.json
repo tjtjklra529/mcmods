@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T08:33:22.300892+00:00",
+  "checkedAt": "2026-12-02T09:04:17.429138+00:00",
   "counts": {
     "projects": 18,
-    "files": 448,
-    "primaryFiles": 427,
+    "files": 449,
+    "primaryFiles": 428,
     "additionalFiles": 21
   },
   "projects": [
@@ -1009,6 +1009,48 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/",
       "files": [
         {
+          "id": 9964750,
+          "name": "Cinder Tyrant 1.2.1 – Minecraft 1.21.1 Fabric",
+          "filename": "cinder-tyrant-1.2.1-mc1.21.1-fabric.jar",
+          "channel": "Release",
+          "date": "2026-12-02T08:49:08.623Z",
+          "bytes": 88835,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/9964750",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/9964750",
+          "cdnUrl": "https://edge.forgecdn.net/files/9964/750/cinder-tyrant-1.2.1-mc1.21.1-fabric.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.21.1",
+            "Server"
+          ],
+          "runtimeProfile": "Fabric",
+          "runtimeVersion": "Fabric Loader 0.16.14+"
+        },
+        {
           "id": 9862301,
           "name": "Cinder Tyrant 1.2.2 – Minecraft 26.3 Fabric",
           "filename": "cinder-tyrant-26.3-1.2.2.jar",
@@ -1514,9 +1556,7 @@
           "loaders": [
             "Fabric"
           ],
-          "java": [
-            "Java 21"
-          ],
+          "java": [],
           "environments": [
             "Client",
             "Server"
@@ -1539,9 +1579,7 @@
             "Fabric",
             "1.21.1",
             "Server"
-          ],
-          "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          ]
         },
         {
           "id": 9854889,
