@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T14:21:53.542739+00:00",
+  "checkedAt": "2026-12-02T14:58:23.117944+00:00",
   "counts": {
     "projects": 18,
-    "files": 478,
-    "primaryFiles": 441,
-    "additionalFiles": 37
+    "files": 492,
+    "primaryFiles": 453,
+    "additionalFiles": 39
   },
   "projects": [
     {
@@ -7404,6 +7404,654 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop/",
       "files": [
         {
+          "id": 9969375,
+          "name": "Hearthworks Appliance Icons · Resource Pack 0.0.1 for Minecraft 1.19.2",
+          "filename": "hearthworks-appliance-icons-1.19.2-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-02T14:48:10.907Z",
+          "bytes": 13402,
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9969179,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9969375",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/9969375",
+          "cdnUrl": "https://edge.forgecdn.net/files/9969/375/hearthworks-appliance-icons-1.19.2-0.0.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.19.2",
+            "Server"
+          ],
+          "compatibleModFileIds": [],
+          "hearthworksIcons": true
+        },
+        {
+          "id": 9969241,
+          "name": "Hearthworks Appliance Icons · Resource Pack 0.0.1",
+          "filename": "hearthworks-appliance-icons-1.20.1-26.3-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-02T14:39:51.15Z",
+          "bytes": 19123,
+          "gameVersions": [
+            "26.3",
+            "26.1.2",
+            "26.1",
+            "1.21.11",
+            "1.21.6",
+            "1.21.4",
+            "1.21.1",
+            "1.21",
+            "1.20.4",
+            "1.20.3",
+            "1.20.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9967528,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9969241",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/9969241",
+          "cdnUrl": "https://edge.forgecdn.net/files/9969/241/hearthworks-appliance-icons-1.20.1-26.3-0.0.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.3"
+          ],
+          "compatibleModFileIds": [
+            9969021,
+            9969188,
+            9969187,
+            9969186,
+            9969159,
+            9969015,
+            9969131,
+            9969171,
+            9969181,
+            9969126
+          ],
+          "hearthworksIcons": true
+        },
+        {
+          "id": 9969190,
+          "name": "Grand Workshop Complete 0.9.2 · Fabric 26.2",
+          "filename": "grand-workshop-complete-0.9.2-mc26.2.jar",
+          "channel": "Release",
+          "date": "2026-12-02T14:36:29.413Z",
+          "bytes": 1306481,
+          "gameVersions": [
+            "26.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 25"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9969190",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/9969190",
+          "cdnUrl": "https://edge.forgecdn.net/files/9969/190/grand-workshop-complete-0.9.2-mc26.2.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8913446,
+              "fileLabel": "Fabric API 0.161.0+26.2",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8913446"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.2"
+          ],
+          "edition": "Complete",
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9969188,
+          "name": "Grand Workshop Complete 0.9.2 · Fabric 26.1",
+          "filename": "grand-workshop-complete-0.9.2-mc26.1.jar",
+          "channel": "Release",
+          "date": "2026-12-02T14:36:20.713Z",
+          "bytes": 1306743,
+          "gameVersions": [
+            "26.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 25"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9969188",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/9969188",
+          "cdnUrl": "https://edge.forgecdn.net/files/9969/188/grand-workshop-complete-0.9.2-mc26.1.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 7853579,
+              "fileLabel": "Fabric API 0.145.1+26.1",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/7853579"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.1"
+          ],
+          "optionalPackId": 9969241,
+          "edition": "Complete",
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9969187,
+          "name": "Grand Workshop Complete 0.9.2 · Fabric 1.21.11",
+          "filename": "grand-workshop-complete-0.9.2-mc1.21.11.jar",
+          "channel": "Release",
+          "date": "2026-12-02T14:36:11.433Z",
+          "bytes": 1301446,
+          "gameVersions": [
+            "1.21.11"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9969187",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/9969187",
+          "cdnUrl": "https://edge.forgecdn.net/files/9969/187/grand-workshop-complete-0.9.2-mc1.21.11.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8525513,
+              "fileLabel": "Fabric API 0.141.6+1.21.11",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8525513"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "1.21.11"
+          ],
+          "optionalPackId": 9969241,
+          "edition": "Complete",
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9969186,
+          "name": "Grand Workshop Complete 0.9.2 · Fabric 1.21.6",
+          "filename": "grand-workshop-complete-0.9.2-mc1.21.6.jar",
+          "channel": "Release",
+          "date": "2026-12-02T14:36:03.49Z",
+          "bytes": 1300400,
+          "gameVersions": [
+            "1.21.6"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9969186",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/9969186",
+          "cdnUrl": "https://edge.forgecdn.net/files/9969/186/grand-workshop-complete-0.9.2-mc1.21.6.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 6720807,
+              "fileLabel": "Fabric API 0.128.2+1.21.6",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6720807"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.21.6",
+            "Server"
+          ],
+          "optionalPackId": 9969241,
+          "edition": "Complete",
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9969181,
+          "name": "Grand Workshop Complete 0.9.2 · Fabric 1.20.3",
+          "filename": "grand-workshop-complete-0.9.2-mc1.20.3.jar",
+          "channel": "Release",
+          "date": "2026-12-02T14:35:22.32Z",
+          "bytes": 1313443,
+          "gameVersions": [
+            "1.20.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9969181",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/9969181",
+          "cdnUrl": "https://edge.forgecdn.net/files/9969/181/grand-workshop-complete-0.9.2-mc1.20.3.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 4905493,
+              "fileLabel": "Fabric API 0.91.1+1.20.3",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/4905493"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.3",
+            "Server"
+          ],
+          "optionalPackId": 9969241,
+          "edition": "Complete",
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9969179,
+          "name": "Grand Workshop Complete 0.9.2 · Fabric 1.19.2",
+          "filename": "grand-workshop-complete-0.9.2-mc1.19.2.jar",
+          "channel": "Release",
+          "date": "2026-12-02T14:35:12.727Z",
+          "bytes": 1315838,
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9969179",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/9969179",
+          "cdnUrl": "https://edge.forgecdn.net/files/9969/179/grand-workshop-complete-0.9.2-mc1.19.2.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 4902659,
+              "fileLabel": "Fabric API 0.77.0+1.19.2",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/4902659"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.19.2",
+            "Server"
+          ],
+          "optionalPackId": 9969375,
+          "edition": "Complete",
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9969171,
+          "name": "Grand Workshop Complete 0.9.2 · Fabric 1.20.4",
+          "filename": "grand-workshop-complete-0.9.2-mc1.20.4.jar",
+          "channel": "Release",
+          "date": "2026-12-02T14:34:20.783Z",
+          "bytes": 1313456,
+          "gameVersions": [
+            "1.20.4"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9969171",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/9969171",
+          "cdnUrl": "https://edge.forgecdn.net/files/9969/171/grand-workshop-complete-0.9.2-mc1.20.4.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 6674317,
+              "fileLabel": "Fabric API 0.97.3+1.20.4",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6674317"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.4",
+            "Server"
+          ],
+          "optionalPackId": 9969241,
+          "edition": "Complete",
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9969159,
+          "name": "Grand Workshop Complete 0.9.2 · Fabric 1.21.4",
+          "filename": "grand-workshop-complete-0.9.2-mc1.21.4.jar",
+          "channel": "Release",
+          "date": "2026-12-02T14:34:11.18Z",
+          "bytes": 1301831,
+          "gameVersions": [
+            "1.21.4"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9969159",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/9969159",
+          "cdnUrl": "https://edge.forgecdn.net/files/9969/159/grand-workshop-complete-0.9.2-mc1.21.4.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 6863303,
+              "fileLabel": "Fabric API 0.119.4+1.21.4",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6863303"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.21.4",
+            "Server"
+          ],
+          "optionalPackId": 9969241,
+          "edition": "Complete",
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9969131,
+          "name": "Grand Workshop Complete 0.9.2 · Fabric 1.21",
+          "filename": "grand-workshop-complete-0.9.2-mc1.21.jar",
+          "channel": "Release",
+          "date": "2026-12-02T14:32:42.243Z",
+          "bytes": 1306216,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9969131",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/9969131",
+          "cdnUrl": "https://edge.forgecdn.net/files/9969/131/grand-workshop-complete-0.9.2-mc1.21.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 5605482,
+              "fileLabel": "Fabric API 0.102.0+1.21",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/5605482"
+            }
+          ],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "Fabric",
+            "Server"
+          ],
+          "optionalPackId": 9969241,
+          "edition": "Complete",
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9969126,
+          "name": "Grand Workshop Complete 0.9.2 · Fabric 1.20.1",
+          "filename": "grand-workshop-complete-0.9.2-mc1.20.1.jar",
+          "channel": "Release",
+          "date": "2026-12-02T14:32:31.617Z",
+          "bytes": 1313574,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9969126",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/9969126",
+          "cdnUrl": "https://edge.forgecdn.net/files/9969/126/grand-workshop-complete-0.9.2-mc1.20.1.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8784061,
+              "fileLabel": "Fabric API 0.92.12+1.20.1",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8784061"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.1",
+            "Server"
+          ],
+          "optionalPackId": 9969241,
+          "edition": "Complete",
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9969021,
+          "name": "Grand Workshop Complete 0.9.2 · Fabric 26.1.2",
+          "filename": "grand-workshop-complete-0.9.2-mc26.1.2.jar",
+          "channel": "Release",
+          "date": "2026-12-02T14:26:05.373Z",
+          "bytes": 1306776,
+          "gameVersions": [
+            "26.1.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 25"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9969021",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/9969021",
+          "cdnUrl": "https://edge.forgecdn.net/files/9969/21/grand-workshop-complete-0.9.2-mc26.1.2.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8831744,
+              "fileLabel": "Fabric API 0.155.3+26.1.2",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8831744"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.1.2"
+          ],
+          "optionalPackId": 9969241,
+          "edition": "Complete",
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9969015,
+          "name": "Grand Workshop Complete 0.9.2 · Fabric 1.21.1",
+          "filename": "grand-workshop-complete-0.9.2-mc1.21.1.jar",
+          "channel": "Release",
+          "date": "2026-12-02T14:25:43.64Z",
+          "bytes": 1306341,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9969015",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/9969015",
+          "cdnUrl": "https://edge.forgecdn.net/files/9969/15/grand-workshop-complete-0.9.2-mc1.21.1.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8786256,
+              "fileLabel": "Fabric API 0.116.17+1.21.1",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8786256"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.21.1",
+            "Server"
+          ],
+          "optionalPackId": 9969241,
+          "edition": "Complete",
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "distinctApplianceRecipes": 16
+        },
+        {
           "id": 9968896,
           "name": "Grand Workshop Complete 0.0.2 · Quilt 1.21.1",
           "filename": "grand-workshop-complete-quilt-0.0.2-mc1.21.1.jar",
@@ -7681,6 +8329,7 @@
             "Server",
             "26.3"
           ],
+          "optionalPackId": 9969241,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16

@@ -259,7 +259,12 @@ def file_row(f, names, project, project_files):
     pack_link = ""
     if "optionalPackId" in f:
         pack = project_files[f["optionalPackId"]]
-        pack_link = f'<p><a href="{url(pack["downloadUrl"])}">Download optional artwork</a></p>'
+        link_label = "Download optional artwork · Appliance Icons" if pack.get("hearthworksIcons") else "Download optional artwork"
+        pack_link = f'<p><a href="{url(pack["downloadUrl"])}">{link_label}</a></p>'
+    if f.get("hearthworksIcons"):
+        order = " In Resource Packs, move Appliance Icons above Fabric Mods." if games == ["1.19.2"] else ""
+        pack_link = (f'<p>Install Grand Workshop Complete, or Hearthworks and its matching Core.{order} '
+                     f'<a href="{WIKI}/mods/grand-workshop-hearthworks/">Hearthworks guide</a></p>')
     appliance = ""
     if f.get("distinctApplianceRecipes") == 16:
         appliance = (f'<p>Craft four appliance designs with a Workshop block and a furnace. '
