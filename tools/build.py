@@ -66,6 +66,12 @@ def natural(value):
     return tuple((0, int(x)) if x.isdigit() else (1, x.lower()) for x in re.split(r"(\d+)", str(value)))
 
 
+def version_pairs(file):
+    if "testedPlatforms" in file:
+        return file["testedPlatforms"]
+    return [(game, loader) for game in file["gameVersions"] for loader in file["loaders"]]
+
+
 def attrs(**pairs):
     return " ".join(f'data-{key}="{h("|".join(map(str, val)) if isinstance(val, (list, tuple, set)) else val)}"' for key, val in pairs.items())
 
@@ -138,7 +144,7 @@ def card(p, workshop):
     url_local = local_route(p)
     files = p["files"]
     kind = label(p["kind"])
-    combinations = sorted({f'{g}~{l}' for f in files for g in f["gameVersions"] for l in f["loaders"]})
+    combinations = sorted({f'{g}~{l}' for f in files for g, l in version_pairs(f)})
     attrs_text = attrs(kind=kind, game=facet(files, "gameVersions"), loader=facet(files, "loaders"), pairs=combinations,
                        search=" ".join([p["name"], p["slug"], intro(p), kind, *facet(files, "loaders")]).lower())
     bundle_link = ""
@@ -217,13 +223,16 @@ def homepage(projects, bundles, workshop):
     return page("Minecraft downloads", "Minecraft mods, modpacks, resource packs and server plugins by Pixistone (TurtleThePro820). Choose your Minecraft version and download from CurseForge.", "/", body, home=True)
 
 
-def file_row(f, names, project, project_files):
+def file_row(f, names, file_index):
     channel = str(f["channel"])
     role = str(f.get("role") or "")
     games = f.get("gameVersions") or []
     loaders = f.get("loaders") or []
     title = f["name"]
     meta = list(dict.fromkeys([*games, *loaders, f.get("edition"), channel]))
+    if "testedPlatforms" in f:
+        meta = [platform + " " + ", ".join(game for game, loader in version_pairs(f) if loader == platform)
+                for platform in loaders] + [channel]
     meta = [part for part in meta if part]
     if role and role.lower() not in ("primary", "main", "release", "standalone", "main file", "primary file"):
         meta.append(role.replace("_"," ").replace("-"," "))
@@ -247,18 +256,24 @@ def file_row(f, names, project, project_files):
     technical = h(words([x for x in [date, weight, *extra] if x]))
     requires = '<p class="requirements">Requires ' + ", ".join(dependencies) + "</p>" if dependencies else ""
     includes = "<p>Included in this download · " + ", ".join(included) + "</p>" if included else ""
-    parent = project_files.get(f.get("parentId"))
-    parent_link = (f'<p>Parent release · <a href="{local_route(project)}#file-{int(parent["id"])}">{h(parent["name"])}</a></p>'
-                   if parent else "")
+    if included and file_index[f["id"]][0]["kind"] == "Modpack":
+        requires += '<p class="requirements">CurseForge installs ' + " and ".join(included) + ".</p>"
+        includes = ""
+    parent_link = ""
+    if f.get("parentId"):
+        owner, parent = file_index[f["parentId"]]
+        parent_link = f'<p>Parent release · <a href="{local_route(owner)}#file-{parent["id"]}">{h(parent["name"])}</a></p>'
     peer_links = []
     for fid in f.get("compatibleModFileIds", []):
-        mod = project_files[fid]
-        peer_links.append(f'<a href="{local_route(project)}#file-{fid}">{h(mod["name"])}</a>')
+        owner, mod = file_index[fid]
+        peer_links.append(f'<a href="{local_route(owner)}#file-{fid}">{h(mod["name"])}</a>')
     compatibility = "<p>Also tested with " + ", ".join(peer_links) + "</p>" if peer_links else ""
     attributes = attrs(game=games, loader=loaders, channel=channel, role=role, search=search)
+    if "testedPlatforms" in f:
+        attributes += " " + attrs(pairs=[f"{g}~{l}" for g, l in version_pairs(f)])
     pack_link = ""
     if "optionalPackId" in f:
-        pack = project_files[f["optionalPackId"]]
+        _, pack = file_index[f["optionalPackId"]]
         link_label = "Download optional artwork · Appliance Icons" if pack.get("hearthworksIcons") else "Download optional artwork"
         pack_link = f'<p><a href="{url(pack["downloadUrl"])}">{link_label}</a></p>'
     if f.get("hearthworksIcons"):
@@ -274,7 +289,7 @@ def file_row(f, names, project, project_files):
 <details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{parent_link}{compatibility}{includes}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
 
 
-def project_page(p, names, bundles):
+def project_page(p, names, bundles, file_index):
     files = sorted(p["files"], key=lambda f: (f["role"] == "Primary", f["role"] != "Source", f["date"], f["id"]), reverse=True)
     channels = [c for c in ("Release", "Beta", "Alpha") if any(f["channel"] == c for f in files)]
     channels += sorted({f["channel"] for f in files} - set(channels))
@@ -287,10 +302,9 @@ def project_page(p, names, bundles):
     if len(roles) > 1:
         selects += options("role", "File type", roles, "All files")
     controls = filters("Search files", selects, "Version, filename or edition")
-    file_index = {f["id"]: f for f in files}
     collection_section = ""
     if bundles:
-        featured = file_index[bundles[0]["fileId"]]
+        _, featured = file_index[bundles[0]["fileId"]]
         searchable = " ".join([featured["name"], featured["filename"], *featured["gameVersions"],
                                *featured["loaders"], *(b["name"] for b in bundles)]).lower()
         promotion = "data-promo " + attrs(game=featured["gameVersions"], loader=featured["loaders"],
@@ -301,33 +315,34 @@ def project_page(p, names, bundles):
 <p class="kind">{h(label(p["kind"]))}</p><h1>{h(p["name"])}</h1><p class="intro">{h(intro(p))}</p>
 <div class="action-set"><a class="text-link" href="{h(guide)}">Installation and guide</a><a class="text-link" href="{url(p["projectUrl"])}">CurseForge project</a></div></div></header>
 <section class="library" id="files"><div class="section-heading"><h2>Downloads</h2><p class="total" role="status" data-count="file">{file_count(len(files))}</p></div>{controls}
-<p class="empty" data-empty hidden>No files match these filters.</p><ul class="files">{"".join(file_row(f,names,p,file_index) for f in files)}</ul></section>{collection_section}'''
+<p class="empty" data-empty hidden>No files match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index) for f in files)}</ul></section>{collection_section}'''
     return page(p["name"] + " downloads", intro(p), local_route(p), body)
 
 
-def download_library(projects, names, plugins=False):
+def download_library(projects, names, file_index, plugins=False):
     rows = []
     for p in projects:
-        index = {f["id"]:f for f in p["files"]}
-        for f in index.values():
+        for f in p["files"]:
             matches = p["kind"] == "Server plugin" and f["role"] == "Primary" if plugins else (
                 f["role"] == "Resource pack" or (p["kind"] == "Resource pack" and f["role"] == "Primary"))
             if matches:
-                rows.append((f,p,index))
-    rows.sort(key=lambda t: (t[0]["date"],t[0]["id"]), reverse=True)
+                rows.append(f)
+    rows.sort(key=lambda file: (file["date"], file["id"]), reverse=True)
     noun = "plugin" if plugins else "pack"
     title = "Server plugins" if plugins else "Resource packs"
     route = "/server-plugins/" if plugins else "/resource-packs/"
     summary = ("Choose the Minecraft version and server software you run. Put the downloaded JAR in your server’s plugins folder and restart the server."
-               if plugins else "Textures, models and sounds for my projects. Open File details on a plugin’s companion pack to find the matching server release.")
-    files = [r[0] for r in rows]
+               if plugins else "Choose artwork for your Minecraft version. File details list the mods or server plugins each pack goes with.")
+    files = rows
     selector = options("game","Minecraft version",facet(files, "gameVersions"), "All versions")
     if plugins:
         selector += options("loader","Server software",facet(files, "loaders"),"All servers")
+    else:
+        selector += options("loader","Companion mod loader",facet(files, "loaders"),"All packs")
     body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / {title}</p>
 <header class="project-head"><div><h1>{title}</h1><p class="intro">{h(summary)}</p></div></header>
 <section class="library"><div class="section-heading"><h2>{noun.title()} downloads</h2><p class="total" role="status" data-count="file">{file_count(len(rows))}</p></div>
-{filters(f"Search {noun}s",selector,f"{noun.title()} name or version")}<p class="empty" hidden data-empty>No {noun}s match these filters.</p><ul class="files">{"".join(file_row(f,names,p,index) for f,p,index in rows)}</ul></section>'''
+{filters(f"Search {noun}s",selector,f"{noun.title()} name or version")}<p class="empty" hidden data-empty>No {noun}s match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index) for f in files)}</ul></section>'''
     return page(title,summary,route,body)
 
 
@@ -372,6 +387,7 @@ def main():
     projects = sorted((p for p in catalog["projects"] if p["files"]),
                       key=lambda p: (ORDER.index(p["id"]) if p["id"] in ORDER else len(ORDER),p["name"].casefold()))
     names = {p["id"]:p for p in projects}
+    file_index = {f["id"]: (p, f) for p in projects for f in p["files"]}
     bundles = catalog["bundledCollections"]
     for item in bundles:
         if not any(f["id"] == item["fileId"] and f.get("edition") == "Complete" and f["downloadUrl"] == item["downloadUrl"]
@@ -382,10 +398,10 @@ def main():
     for p in projects:
         out = ROOT / local_route(p).strip("/")
         out.mkdir(parents=True, exist_ok=True)
-        (out / "index.html").write_text(project_page(p,names,[b for b in bundles if b["parentProjectId"] == p["id"]]), encoding="utf-8")
+        (out / "index.html").write_text(project_page(p,names,[b for b in bundles if b["parentProjectId"] == p["id"]],file_index), encoding="utf-8")
     for folder, plugins in (("resource-packs", False), ("server-plugins", True)):
         (ROOT / folder).mkdir(exist_ok=True)
-        (ROOT / folder / "index.html").write_text(download_library(projects,names,plugins), encoding="utf-8")
+        (ROOT / folder / "index.html").write_text(download_library(projects,names,file_index,plugins), encoding="utf-8")
     (ROOT / "collections").mkdir(exist_ok=True)
     workshop = json.loads((ROOT / "tools/collection-builds.json").read_bytes())
     (ROOT / "collections/index.html").write_text(collection_downloads(names[1700306],workshop), encoding="utf-8")

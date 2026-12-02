@@ -51,7 +51,7 @@
           link.removeAttribute('href');
         }
       }
-      if (row.hasAttribute('data-pairs')) {
+      if (cardDownloads.has(row)) {
         for (const link of row.querySelectorAll('a[href^="/projects/"], a[href^="/collections/"]')) {
           const target = new URL(link.getAttribute('href'), location.origin);
           for (const key of ['game', 'loader']) {
@@ -59,7 +59,7 @@
             if (value) target.searchParams.set(key, value);
             else target.searchParams.delete(key);
           }
-          link.href = target.pathname + target.search;
+          link.href = target.pathname + target.search + target.hash;
         }
       }
       if (matches) visible++;

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T15:07:01.750455+00:00",
+  "checkedAt": "2026-12-02T15:24:44.428882+00:00",
   "counts": {
     "projects": 18,
     "files": 494,
@@ -12289,18 +12289,39 @@
           "loaders": [
             "Fabric"
           ],
-          "java": [],
+          "java": [
+            "Java 25"
+          ],
           "environments": [],
           "role": "Primary",
           "parentId": null,
           "pageUrl": "https://www.curseforge.com/minecraft/modpacks/grand-workshop-atelier/files/9854549",
           "downloadUrl": "https://www.curseforge.com/minecraft/modpacks/grand-workshop-atelier/download/9854549",
           "cdnUrl": "https://edge.forgecdn.net/files/9854/549/Grand-Workshop-Atelier-0.9.1.zip",
-          "dependencies": [],
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "fileId": 8882089,
+              "relation": "Includes",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8882089"
+            },
+            {
+              "projectId": 1700306,
+              "fileId": 9748130,
+              "relation": "Includes",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9748130",
+              "fileLabel": "Grand Workshop Complete 0.9.1 – Fabric 26.3"
+            }
+          ],
           "gameVersionTags": [
             "Fabric",
             "26.3"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5"
         },
         {
           "id": 8910639,
@@ -12315,18 +12336,39 @@
           "loaders": [
             "Fabric"
           ],
-          "java": [],
+          "java": [
+            "Java 25"
+          ],
           "environments": [],
           "role": "Primary",
           "parentId": null,
           "pageUrl": "https://www.curseforge.com/minecraft/modpacks/grand-workshop-atelier/files/8910639",
           "downloadUrl": "https://www.curseforge.com/minecraft/modpacks/grand-workshop-atelier/download/8910639",
           "cdnUrl": "https://edge.forgecdn.net/files/8910/639/Grand-Workshop-Atelier-0.9.0-dev.8-complete.1.zip",
-          "dependencies": [],
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "fileId": 8882089,
+              "relation": "Includes",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8882089"
+            },
+            {
+              "projectId": 1700306,
+              "fileId": 8910554,
+              "relation": "Includes",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/8910554",
+              "fileLabel": "Grand Workshop Complete 0.9.0-dev.8 - Catalog Improvements"
+            }
+          ],
           "gameVersionTags": [
             "Fabric",
             "26.3"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5"
         }
       ]
     },
