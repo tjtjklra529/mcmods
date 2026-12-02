@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T10:01:38.548231+00:00",
+  "checkedAt": "2026-12-02T10:34:04.766631+00:00",
   "counts": {
     "projects": 18,
-    "files": 454,
+    "files": 461,
     "primaryFiles": 429,
-    "additionalFiles": 25
+    "additionalFiles": 32
   },
   "projects": [
     {
@@ -19,6 +19,273 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/481/639309518859577156.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/carry-quarry/",
       "files": [
+        {
+          "id": 9965649,
+          "name": "Carry & Quarry Material Shapes 0.0.1 resource pack – Minecraft 26.2",
+          "filename": "carry-quarry-material-shapes-26.2-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-02T10:20:03.08Z",
+          "bytes": 4298,
+          "gameVersions": [
+            "26.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9857299,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/9965649",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9965649",
+          "cdnUrl": "https://edge.forgecdn.net/files/9965/649/carry-quarry-material-shapes-26.2-0.0.1.zip",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.2"
+          ]
+        },
+        {
+          "id": 9965647,
+          "name": "Carry & Quarry Material Shapes 0.0.1 resource pack – Minecraft 26.1 and 26.1.2",
+          "filename": "carry-quarry-material-shapes-26.1-26.1.2-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-02T10:20:00.027Z",
+          "bytes": 4298,
+          "gameVersions": [
+            "26.1.2",
+            "26.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9156186,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/9965647",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9965647",
+          "cdnUrl": "https://edge.forgecdn.net/files/9965/647/carry-quarry-material-shapes-26.1-26.1.2-0.0.1.zip",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.1.2"
+          ],
+          "compatibleModFileIds": [
+            9156195
+          ]
+        },
+        {
+          "id": 9965600,
+          "name": "Carry & Quarry Material Shapes 0.0.1 resource pack – Minecraft 1.21.11",
+          "filename": "carry-quarry-material-shapes-1.21.11-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-02T10:16:24.043Z",
+          "bytes": 4298,
+          "gameVersions": [
+            "1.21.11"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9156206,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/9965600",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9965600",
+          "cdnUrl": "https://edge.forgecdn.net/files/9965/600/carry-quarry-material-shapes-1.21.11-0.0.1.zip",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "1.21.11"
+          ]
+        },
+        {
+          "id": 9965598,
+          "name": "Carry & Quarry Material Shapes 0.0.1 resource pack – Minecraft 1.21.6",
+          "filename": "carry-quarry-material-shapes-1.21.6-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-02T10:16:22.687Z",
+          "bytes": 4231,
+          "gameVersions": [
+            "1.21.6"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9156518,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/9965598",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9965598",
+          "cdnUrl": "https://edge.forgecdn.net/files/9965/598/carry-quarry-material-shapes-1.21.6-0.0.1.zip",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.21.6",
+            "Server"
+          ]
+        },
+        {
+          "id": 9965596,
+          "name": "Carry & Quarry Material Shapes 0.0.1 resource pack – Minecraft 1.21.4",
+          "filename": "carry-quarry-material-shapes-1.21.4-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-02T10:16:20.283Z",
+          "bytes": 4231,
+          "gameVersions": [
+            "1.21.4"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9170782,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/9965596",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9965596",
+          "cdnUrl": "https://edge.forgecdn.net/files/9965/596/carry-quarry-material-shapes-1.21.4-0.0.1.zip",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.21.4",
+            "Server"
+          ]
+        },
+        {
+          "id": 9965546,
+          "name": "Carry & Quarry Material Shapes 0.0.1 resource pack – Minecraft 1.20.3 and 1.20.4",
+          "filename": "carry-quarry-material-shapes-1.20.3-1.20.4-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-02T10:12:02.86Z",
+          "bytes": 4231,
+          "gameVersions": [
+            "1.20.4",
+            "1.20.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9237428,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/9965546",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9965546",
+          "cdnUrl": "https://edge.forgecdn.net/files/9965/546/carry-quarry-material-shapes-1.20.3-1.20.4-0.0.1.zip",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.4",
+            "Server"
+          ],
+          "compatibleModFileIds": [
+            9237500
+          ]
+        },
+        {
+          "id": 9965545,
+          "name": "Carry & Quarry Material Shapes 0.0.1 resource pack – Minecraft 1.19.2",
+          "filename": "carry-quarry-material-shapes-1.19.2-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-02T10:12:00.087Z",
+          "bytes": 4230,
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9860852,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/9965545",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9965545",
+          "cdnUrl": "https://edge.forgecdn.net/files/9965/545/carry-quarry-material-shapes-1.19.2-0.0.1.zip",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.19.2",
+            "Server"
+          ]
+        },
         {
           "id": 9965247,
           "name": "Carry & Quarry Material Shapes 0.0.1 resource pack – Minecraft 26.3",
@@ -58,13 +325,14 @@
         },
         {
           "id": 9965246,
-          "name": "Carry & Quarry Material Shapes 0.0.1 resource pack – Minecraft 1.21.1",
+          "name": "Carry & Quarry Material Shapes 0.0.1 resource pack – Minecraft 1.21 and 1.21.1",
           "filename": "carry-quarry-material-shapes-1.21.1-0.0.1.zip",
           "channel": "Release",
           "date": "2026-12-02T09:38:15.507Z",
           "bytes": 4231,
           "gameVersions": [
-            "1.21.1"
+            "1.21.1",
+            "1.21"
           ],
           "loaders": [
             "Fabric"
@@ -91,6 +359,9 @@
             "Fabric",
             "1.21.1",
             "Server"
+          ],
+          "compatibleModFileIds": [
+            9205319
           ]
         },
         {
@@ -209,7 +480,8 @@
             "Fabric",
             "1.19.2",
             "Server"
-          ]
+          ],
+          "optionalPackId": 9965545
         },
         {
           "id": 9857299,
@@ -249,7 +521,8 @@
             "Fabric",
             "Server",
             "26.2"
-          ]
+          ],
+          "optionalPackId": 9965649
         },
         {
           "id": 9856757,
@@ -447,7 +720,8 @@
             "Fabric",
             "1.20.3",
             "Server"
-          ]
+          ],
+          "optionalPackId": 9965546
         },
         {
           "id": 9237428,
@@ -487,7 +761,8 @@
             "Fabric",
             "1.20.4",
             "Server"
-          ]
+          ],
+          "optionalPackId": 9965546
         },
         {
           "id": 9205319,
@@ -520,6 +795,12 @@
               "relation": "Required dependency",
               "name": "Fabric API",
               "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
             }
           ],
           "gameVersionTags": [
@@ -527,7 +808,8 @@
             "Client",
             "Fabric",
             "Server"
-          ]
+          ],
+          "optionalPackId": 9965246
         },
         {
           "id": 9205151,
@@ -605,7 +887,8 @@
             "Fabric",
             "1.21.4",
             "Server"
-          ]
+          ],
+          "optionalPackId": 9965596
         },
         {
           "id": 9156518,
@@ -645,7 +928,8 @@
             "Fabric",
             "1.21.6",
             "Server"
-          ]
+          ],
+          "optionalPackId": 9965598
         },
         {
           "id": 9156206,
@@ -685,7 +969,8 @@
             "Fabric",
             "Server",
             "1.21.11"
-          ]
+          ],
+          "optionalPackId": 9965600
         },
         {
           "id": 9156195,
@@ -725,7 +1010,8 @@
             "Fabric",
             "Server",
             "26.1"
-          ]
+          ],
+          "optionalPackId": 9965647
         },
         {
           "id": 9156186,
@@ -765,7 +1051,8 @@
             "Fabric",
             "Server",
             "26.1.2"
-          ]
+          ],
+          "optionalPackId": 9965647
         },
         {
           "id": 9156177,
