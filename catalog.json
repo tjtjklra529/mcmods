@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T22:11:39.494595+00:00",
+  "checkedAt": "2026-12-02T22:29:57.425312+00:00",
   "counts": {
     "projects": 18,
     "files": 572,
@@ -8202,6 +8202,7 @@
             "26.2",
             "26.1.2",
             "26.1",
+            "1.21.11",
             "1.21.6",
             "1.21.4",
             "1.21.1",
@@ -8213,7 +8214,8 @@
           "loaders": [
             "Fabric",
             "Forge",
-            "Quilt"
+            "Quilt",
+            "NeoForge"
           ],
           "java": [],
           "environments": [
@@ -8268,6 +8270,10 @@
             ],
             [
               "1.21.1",
+              "NeoForge"
+            ],
+            [
+              "1.21.1",
               "Quilt"
             ],
             [
@@ -8276,6 +8282,10 @@
             ],
             [
               "1.21.6",
+              "Fabric"
+            ],
+            [
+              "1.21.11",
               "Fabric"
             ],
             [
@@ -8293,6 +8303,10 @@
             [
               "26.3",
               "Fabric"
+            ],
+            [
+              "26.3",
+              "NeoForge"
             ]
           ],
           "compatibleModFileIds": [
@@ -8304,12 +8318,15 @@
             9969131,
             9969015,
             9968410,
+            9968887,
             9855933,
             9969159,
             9969186,
+            9969187,
             9969188,
             9969021,
-            9969190
+            9969190,
+            9967530
           ]
         },
         {
@@ -8686,6 +8703,7 @@
             "1.21.11"
           ],
           "optionalPackId": 9969241,
+          "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16
@@ -9246,6 +9264,7 @@
             "NeoForge",
             "Server"
           ],
+          "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "NeoForge 21.1.267",
           "distinctApplianceRecipes": 16
@@ -9356,6 +9375,7 @@
             "Server",
             "26.3"
           ],
+          "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "NeoForge 26.3.0.118",
           "distinctApplianceRecipes": 16
@@ -13264,7 +13284,7 @@
           "parentId": 9978345,
           "pageUrl": "https://www.curseforge.com/minecraft/modpacks/grand-workshop-atelier/files/9978359",
           "downloadUrl": "https://www.curseforge.com/minecraft/modpacks/grand-workshop-atelier/download/9978359",
-          "cdnUrl": "https://mediafilez.forgecdn.net/files/9978/359/Grand-Workshop-Atelier-0.0.1-forge-1.20.1-server.zip",
+          "cdnUrl": "https://edge.forgecdn.net/files/9978/359/Grand-Workshop-Atelier-0.0.1-forge-1.20.1-server.zip",
           "dependencies": [],
           "gameVersionTags": [
             "1.20.1",
