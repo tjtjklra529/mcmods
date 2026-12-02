@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T10:34:04.766631+00:00",
+  "checkedAt": "2026-12-02T10:43:36.577100+00:00",
   "counts": {
     "projects": 18,
     "files": 461,
@@ -790,12 +790,6 @@
           "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9205319",
           "cdnUrl": "https://edge.forgecdn.net/files/9205/319/carryandquarry-1.21-0.3.61-port.1.21.jar",
           "dependencies": [
-            {
-              "projectId": 306612,
-              "relation": "Required dependency",
-              "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
-            },
             {
               "projectId": 306612,
               "relation": "Required dependency",
@@ -6253,7 +6247,7 @@
       "files": [
         {
           "id": 9965107,
-          "name": "Cinder Tyrant Server Edition 0.0.3 sources – Paper 1.21",
+          "name": "Cinder Tyrant Server Edition 0.0.3 sources – Paper, Spigot and CraftBukkit 1.21",
           "filename": "cinder-tyrant-server-0.0.3-mc1.21-sources.zip",
           "channel": "Release",
           "date": "2026-12-02T09:26:34.26Z",
@@ -6262,7 +6256,9 @@
             "1.21"
           ],
           "loaders": [
-            "Paper"
+            "Paper",
+            "Spigot",
+            "CraftBukkit"
           ],
           "java": [],
           "environments": [],
@@ -6278,7 +6274,7 @@
         },
         {
           "id": 9965094,
-          "name": "Cinder Tyrant Server Edition 0.0.3 – Paper 1.21",
+          "name": "Cinder Tyrant Server Edition 0.0.3 – Paper, Spigot and CraftBukkit 1.21",
           "filename": "cinder-tyrant-server-0.0.3-mc1.21.jar",
           "channel": "Release",
           "date": "2026-12-02T09:25:23.27Z",
@@ -6287,7 +6283,9 @@
             "1.21"
           ],
           "loaders": [
-            "Paper"
+            "Paper",
+            "Spigot",
+            "CraftBukkit"
           ],
           "java": [
             "Java 21"
@@ -15185,12 +15183,6 @@
           "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/heedless-horticulture/download/9751439",
           "cdnUrl": "https://edge.forgecdn.net/files/9751/439/heedless-horticulture-0.0.3-fabric-26.3.jar",
           "dependencies": [
-            {
-              "projectId": 306612,
-              "relation": "Required dependency",
-              "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
-            },
             {
               "projectId": 306612,
               "relation": "Required dependency",
