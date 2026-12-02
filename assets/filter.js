@@ -89,8 +89,11 @@
     for (const section of document.querySelectorAll('[data-promo-group]')) {
       section.hidden = !section.querySelector('[data-promo]:not([hidden])');
     }
-    count.textContent = visible + ' ' + noun + (visible === 1 ? '' : 's');
-    empty.hidden = visible !== 0;
+    const included = document.querySelectorAll('[data-included]:not([hidden])').length;
+    count.textContent = !visible && included
+      ? included + ' included download' + (included === 1 ? '' : 's')
+      : visible + ' ' + noun + (visible === 1 ? '' : 's');
+    empty.hidden = visible !== 0 || included !== 0;
     if (updateUrl) {
       const url = new URL(location.href);
       for (const {name, value} of controls) {

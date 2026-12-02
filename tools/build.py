@@ -174,8 +174,9 @@ def card(p, workshop):
     url_local = local_route(p)
     files = p["files"]
     kind = label(p["kind"])
-    combinations = sorted({f'{g}~{l}' for f in files for g, l in version_pairs(f)})
-    attrs_text = attrs(kind=kind, game=facet(files, "gameVersions"), loader=facet(files, "loaders"), pairs=combinations,
+    install_files = [f for f in files if f["role"] == "Primary"] if kind == "Server plugin" else files
+    combinations = sorted({f'{g}~{l}' for f in install_files for g, l in version_pairs(f)})
+    attrs_text = attrs(kind=kind, game=facet(install_files, "gameVersions"), loader=facet(install_files, "loaders"), pairs=combinations,
                        search=" ".join([p["name"], p["slug"], intro(p), kind, *facet(files, "loaders")]).lower())
     bundle_link = ""
     if p["id"] == 1700306:
@@ -310,9 +311,12 @@ def file_row(f, names, file_index, pack_library=False):
         game, = f["gameVersions"]
         requires += (f'<p>Install this optional HUD in the Fabric client’s <code>mods/</code> folder to see the Hearts equipped on your server. '
                      f'<a href="{WIKI}/mods/cinder-tyrant-server-hud-and-resources/?mc={h(game)}#install-on-minecraft-{h(game.replace(".","-"))}">Heart HUD installation guide</a></p>')
-    if f.get("standaloneCultivationCore"):
+    if f.get("standaloneCultivationCore") or f.get("cultivationFabricCore"):
         requires += (f'<p>Install Cultivation with its matching Core on each client and server. '
                      f'<a href="{WIKI}/mods/grand-workshop-cultivation/#cultivation-{f["id"]}">{h(loaders[0])} {h(games[0])} installation guide</a></p>')
+    if f["id"] == 9751674:
+        requires += (f'<p><a href="{WIKI}/mods/heedless-horticulture-server-edition/#install-and-configure-the-archived-build">'
+                     f'Install Heedless Horticulture and choose the matching server artwork</a></p>')
     includes = "<p>Included in this download · " + ", ".join(included) + "</p>" if included else ""
     if included and role == "Primary" and file_index[f["id"]][0]["kind"] == "Modpack":
         requires += '<p class="requirements">CurseForge installs ' + " and ".join(included) + ".</p>"
