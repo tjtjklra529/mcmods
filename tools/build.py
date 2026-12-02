@@ -287,6 +287,9 @@ def file_row(f, names, file_index, pack_library=False):
                      f'Install Praseodymium for {h(games[0])}</a></p>')
     if f.get("hostingGuide"):
         requires += f'<p><a href="{WIKI}{h(f["hostingGuide"])}">Set up an Atelier server</a></p>'
+    if file_index[f["id"]][0]["id"] == 1700495 and role == "Primary":
+        requires += (f'<p>In CurseForge, open Minecraft, select Import and choose the downloaded client ZIP. '
+                     f'<a href="{WIKI}/mods/grand-workshop-atelier/#atelier-profile-{f["id"]}">Installation and matching files</a></p>')
     if f.get("carryForgeVerified") or f.get("carryNeoForgeVerified"):
         family, = f["loaders"]
         game, = f["gameVersions"]
@@ -367,7 +370,8 @@ def file_row(f, names, file_index, pack_library=False):
         appliance = (f'<p>Craft four appliance designs with a Workshop block and a furnace. '
                      f'<a href="{WIKI}/mods/grand-workshop-hearthworks/#craft-a-specific-appliance-in-a-2-2-grid">See the four layouts</a></p>')
     server_ids = f.get("serverPackIds", [])
-    download_text = "Download server pack" if role == "Server pack" else "Download client pack" if server_ids else "Download"
+    is_atelier_client = file_index[f["id"]][0]["id"] == 1700495 and role == "Primary"
+    download_text = "Download server pack" if role == "Server pack" else "Download client pack" if server_ids or is_atelier_client else "Download"
     actions = f'<a class="button" href="{url(f["downloadUrl"])}" aria-label="{download_text} {h(title)}">{download_text}</a>'
     if server_ids:
         links = [actions]
