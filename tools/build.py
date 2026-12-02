@@ -288,13 +288,18 @@ def file_row(f, names, file_index, pack_library=False):
     technical = h(words([x for x in [date, weight, *extra] if x]))
     requires = '<p class="requirements">Requires ' + ", ".join(dependencies) + "</p>" if dependencies else ""
     if file_index[f["id"]][0]["id"] == 1702292 and f["role"] == "Primary" and len(games) == 1:
-        requires += (f'<p><a href="{WIKI}/mods/praseodymium/?mc={h(games[0])}#install-on-your-client">'
+        api, = (d for d in f["dependencies"] if d["projectId"] == 306612 and d.get("fileId"))
+        requires += (f'<p><a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api/download/{int(api["fileId"])}">Download the matching Fabric API</a> · '
+                     f'<a href="{WIKI}/mods/praseodymium/?mc={h(games[0])}#praseodymium-{f["id"]}">'
                      f'Install Praseodymium for {h(games[0])}</a></p>')
     if f.get("hostingGuide"):
         requires += f'<p><a href="{WIKI}{h(f["hostingGuide"])}">Set up an Atelier server</a></p>'
     if file_index[f["id"]][0]["id"] == 1700495 and role == "Primary":
         requires += (f'<p>In CurseForge, open Minecraft, select Import and choose the downloaded client ZIP. '
                      f'<a href="{WIKI}/mods/grand-workshop-atelier/#atelier-profile-{f["id"]}">Installation and matching files</a></p>')
+    if f.get("atelier1211"):
+        requires += (f'<p><a href="{WIKI}/mods/grand-workshop-atelier/#check-your-minecraft-1-21-1-profile">'
+                     f'Check your installed {h(loaders[0])} profile</a></p>')
     if f.get("carryForgeVerified") or f.get("carryNeoForgeVerified"):
         family, = f["loaders"]
         game, = f["gameVersions"]
@@ -307,7 +312,7 @@ def file_row(f, names, file_index, pack_library=False):
                      f'<a href="{WIKI}/mods/cinder-tyrant-server-hud-and-resources/?mc={h(game)}#install-on-minecraft-{h(game.replace(".","-"))}">Heart HUD installation guide</a></p>')
     if f.get("standaloneCultivationCore"):
         requires += (f'<p>Install Cultivation with its matching Core on each client and server. '
-                     f'<a href="{WIKI}/mods/grand-workshop-cultivation/?mc=1.21.1#installation-and-edition">Cultivation installation guide</a></p>')
+                     f'<a href="{WIKI}/mods/grand-workshop-cultivation/#cultivation-{f["id"]}">{h(loaders[0])} {h(games[0])} installation guide</a></p>')
     includes = "<p>Included in this download · " + ", ".join(included) + "</p>" if included else ""
     if included and role == "Primary" and file_index[f["id"]][0]["kind"] == "Modpack":
         requires += '<p class="requirements">CurseForge installs ' + " and ".join(included) + ".</p>"
