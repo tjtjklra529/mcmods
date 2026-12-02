@@ -317,7 +317,8 @@ def file_row(f, names, file_index, pack_library=False):
         requires += (f'<p>Install this JAR in the <code>mods/</code> folder on each client and the dedicated server. '
                      f'<a href="{WIKI}/mods/carry-quarry/#{h(anchor)}">{h(family)} installation guide</a></p>')
     if f.get("verifiedStackedBindles"):
-        requires += (f'<p><a href="{WIKI}/mods/carry-quarry/#split-a-stack-of-loaded-bindles-on-fabric-1-21-11">'
+        game, = f["gameVersions"]
+        requires += (f'<p><a href="{WIKI}/mods/carry-quarry/#split-a-stack-of-loaded-bindles-on-fabric-{h(game.replace(".", "-"))}">'
                      'How to split a loaded bindle and keep its cargo</a></p>')
     if f.get("cinderFabricHud"):
         guides = [f'<a href="{WIKI}/mods/cinder-tyrant-server-hud-and-resources/?mc={h(game)}#install-on-minecraft-{h(game.replace(".","-"))}">'

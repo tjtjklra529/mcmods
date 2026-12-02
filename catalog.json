@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T23:20:19.516014+00:00",
+  "checkedAt": "2026-12-02T23:55:49.741140+00:00",
   "counts": {
     "projects": 18,
-    "files": 586,
-    "primaryFiles": 489,
-    "additionalFiles": 97
+    "files": 592,
+    "primaryFiles": 492,
+    "additionalFiles": 100
   },
   "projects": [
     {
@@ -19,6 +19,231 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/481/639309518859577156.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/carry-quarry/",
       "files": [
+        {
+          "id": 9980067,
+          "name": "Carry & Quarry 0.3.62 · Fabric 26.1.1 · Editable source",
+          "filename": "carryandquarry-26.1.1-editable.zip",
+          "channel": "Release",
+          "date": "2026-12-02T23:48:46.7Z",
+          "bytes": 2130127,
+          "gameVersions": [
+            "26.1.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9980052,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/9980067",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9980067",
+          "cdnUrl": "https://edge.forgecdn.net/files/9980/67/carryandquarry-26.1.1-editable.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.1.1"
+          ]
+        },
+        {
+          "id": 9980052,
+          "name": "Carry & Quarry 0.3.62 · Fabric 26.1.1",
+          "filename": "carryandquarry-26.1.1-0.3.62-port.26.1.1.jar",
+          "channel": "Release",
+          "date": "2026-12-02T23:48:08.15Z",
+          "bytes": 1345545,
+          "gameVersions": [
+            "26.1.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 25"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/9980052",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9980052",
+          "cdnUrl": "https://edge.forgecdn.net/files/9980/52/carryandquarry-26.1.1-0.3.62-port.26.1.1.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 7881865,
+              "fileLabel": "Fabric API 0.145.4+26.1.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/7881865",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.1.1"
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "verifiedStackedBindles": true,
+          "optionalPackId": 9965647,
+          "sourceFileId": 9980067
+        },
+        {
+          "id": 9980026,
+          "name": "Carry & Quarry 0.3.62 · Fabric 26.1.2 · Editable source",
+          "filename": "carryandquarry-26.1.2-0.3.62-editable.zip",
+          "channel": "Release",
+          "date": "2026-12-02T23:45:30.927Z",
+          "bytes": 2088433,
+          "gameVersions": [
+            "26.1.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9980008,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/9980026",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9980026",
+          "cdnUrl": "https://edge.forgecdn.net/files/9980/26/carryandquarry-26.1.2-0.3.62-editable.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.1.2"
+          ]
+        },
+        {
+          "id": 9980025,
+          "name": "Carry & Quarry 0.3.62 · Fabric 26.1 · Editable source",
+          "filename": "carryandquarry-26.1-0.3.62-editable.zip",
+          "channel": "Release",
+          "date": "2026-12-02T23:45:27.397Z",
+          "bytes": 2088432,
+          "gameVersions": [
+            "26.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9980010,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/9980025",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9980025",
+          "cdnUrl": "https://edge.forgecdn.net/files/9980/25/carryandquarry-26.1-0.3.62-editable.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.1"
+          ]
+        },
+        {
+          "id": 9980010,
+          "name": "Carry & Quarry 0.3.62 · Fabric 26.1",
+          "filename": "carryandquarry-26.1-0.3.62-port.26.1.jar",
+          "channel": "Release",
+          "date": "2026-12-02T23:44:17.647Z",
+          "bytes": 1345538,
+          "gameVersions": [
+            "26.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 25"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/9980010",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9980010",
+          "cdnUrl": "https://edge.forgecdn.net/files/9980/10/carryandquarry-26.1-0.3.62-port.26.1.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 7853579,
+              "fileLabel": "Fabric API 0.145.1+26.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/7853579",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.1"
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "verifiedStackedBindles": true,
+          "optionalPackId": 9965647,
+          "sourceFileId": 9980025
+        },
+        {
+          "id": 9980008,
+          "name": "Carry & Quarry 0.3.62 · Fabric 26.1.2",
+          "filename": "carryandquarry-26.1.2-0.3.62-port.26.1.2.jar",
+          "channel": "Release",
+          "date": "2026-12-02T23:44:08.68Z",
+          "bytes": 1345541,
+          "gameVersions": [
+            "26.1.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 25"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/9980008",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9980008",
+          "cdnUrl": "https://edge.forgecdn.net/files/9980/8/carryandquarry-26.1.2-0.3.62-port.26.1.2.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8831744,
+              "fileLabel": "Fabric API 0.155.3+26.1.2",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8831744",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.1.2"
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "verifiedStackedBindles": true,
+          "optionalPackId": 9965647,
+          "sourceFileId": 9980026
+        },
         {
           "id": 9979317,
           "name": "Carry & Quarry 0.3.62 editable source · Fabric 1.21.11",
@@ -334,7 +559,8 @@
           "bytes": 4298,
           "gameVersions": [
             "26.1.2",
-            "26.1"
+            "26.1",
+            "26.1.1"
           ],
           "loaders": [
             "Fabric"
@@ -356,7 +582,10 @@
             "26.1.2"
           ],
           "compatibleModFileIds": [
-            9156195
+            9156195,
+            9980010,
+            9980052,
+            9980008
           ]
         },
         {
@@ -1222,9 +1451,7 @@
           "loaders": [
             "Fabric"
           ],
-          "java": [
-            "Java 25"
-          ],
+          "java": [],
           "environments": [
             "Client",
             "Server"
@@ -1263,9 +1490,7 @@
           "loaders": [
             "Fabric"
           ],
-          "java": [
-            "Java 25"
-          ],
+          "java": [],
           "environments": [
             "Client",
             "Server"
