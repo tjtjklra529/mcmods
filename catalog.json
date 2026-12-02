@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T14:58:23.117944+00:00",
+  "checkedAt": "2026-12-02T15:03:25.944019+00:00",
   "counts": {
     "projects": 18,
-    "files": 492,
-    "primaryFiles": 453,
-    "additionalFiles": 39
+    "files": 494,
+    "primaryFiles": 454,
+    "additionalFiles": 40
   },
   "projects": [
     {
@@ -6471,6 +6471,62 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/",
       "files": [
         {
+          "id": 9969522,
+          "name": "Cinder Tyrant Server Edition 0.0.3 · Sources for Spigot and CraftBukkit 1.20.3",
+          "filename": "cinder-tyrant-server-0.0.3-mc1.20.3-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T14:55:21.697Z",
+          "bytes": 20035,
+          "gameVersions": [
+            "1.20.3"
+          ],
+          "loaders": [
+            "Spigot",
+            "CraftBukkit"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9969458,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9969522",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9969522",
+          "cdnUrl": "https://edge.forgecdn.net/files/9969/522/cinder-tyrant-server-0.0.3-mc1.20.3-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.3"
+          ]
+        },
+        {
+          "id": 9969458,
+          "name": "Cinder Tyrant Server Edition 0.0.3 · Spigot and CraftBukkit 1.20.3",
+          "filename": "cinder-tyrant-server-0.0.3-mc1.20.3.jar",
+          "channel": "Release",
+          "date": "2026-12-02T14:51:56.343Z",
+          "bytes": 41640,
+          "gameVersions": [
+            "1.20.3"
+          ],
+          "loaders": [
+            "Spigot",
+            "CraftBukkit"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9969458",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9969458",
+          "cdnUrl": "https://edge.forgecdn.net/files/9969/458/cinder-tyrant-server-0.0.3-mc1.20.3.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.3"
+          ]
+        },
+        {
           "id": 9967067,
           "name": "Cinder Heart HUD 0.0.1 sources for NeoForge 1.21.1",
           "filename": "cinder-heart-hud-neoforge-1.21.1-source.zip",
@@ -7444,6 +7500,7 @@
           "bytes": 19123,
           "gameVersions": [
             "26.3",
+            "26.2",
             "26.1.2",
             "26.1",
             "1.21.11",
@@ -7475,6 +7532,7 @@
             "26.3"
           ],
           "compatibleModFileIds": [
+            9969190,
             9969021,
             9969188,
             9969187,
@@ -7530,6 +7588,7 @@
             "Server",
             "26.2"
           ],
+          "optionalPackId": 9969241,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16
