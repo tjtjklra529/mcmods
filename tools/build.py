@@ -112,6 +112,27 @@ def promo(project, file, *text):
                                 search=" ".join([project["name"], file["name"], *text]).lower())
 
 
+def card_downloads(project):
+    files = [f for f in project["files"] if f["role"] == "Primary"]
+    if project["id"] == 1700306:
+        files = [f for f in files if f.get("edition") == "Complete"]
+    choices = [(game, loader, f) for f in files for game in f["gameVersions"]
+               for loader in (f["loaders"] or [""])]
+    choices.sort(key=lambda c: (c[2]["channel"] == "Release", bool(re.fullmatch(r"[\d.]+", c[0])),
+                                natural(c[0]), c[2]["date"], c[2]["id"]), reverse=True)
+    links = {}
+    for game, loader, file in choices:
+        if (game, loader) in links:
+            continue
+        url(file["downloadUrl"])
+        edition = "Complete " if project["id"] == 1700306 else ""
+        channel = "" if file["channel"] == "Release" else " · " + file["channel"]
+        platform = " ".join(x for x in (loader, game) if x)
+        caption = f"Download {edition}for {platform}{channel}"
+        links[game, loader] = [game, loader, file["downloadUrl"], caption, file["name"]]
+    return list(links.values())
+
+
 def card(p, workshop):
     title = h(p["name"])
     url_local = local_route(p)
@@ -139,9 +160,13 @@ def card(p, workshop):
             pairs = [f'{g}~{l}' for g in file["gameVersions"] for l in file["loaders"]]
             bundle_link = (f'<a class="text-link" href="{url(file["downloadUrl"])}" {attrs(collections=names, builds=pairs)}>'
                            f'Download with add-ons for {h(", ".join(file["gameVersions"]))}</a>')
+    choices = card_downloads(p)
+    first = choices[0]
+    direct = (f'<a class="button" data-card-download="{h(json.dumps(choices, separators=(",",":")))}" '
+              f'href="{url(first[2])}" aria-label="{h(first[3] + " · " + p["name"])}" title="{h(first[4])}">{h(first[3])}</a>')
     return f'''<article class="project" data-record {attrs_text}><div class="project-top">{cover(p)}
 <div><p class="kind">{h(kind)}</p><h3><a href="{url_local}">{title}</a></h3></div></div><p>{h(intro(p))}</p>
-{bundle_link}<div class="card-action"><a href="{url_local}" aria-label="Choose a download for {title}">Choose a file</a><span class="meta">{file_count(len(files))}</span></div></article>'''
+{bundle_link}<div class="card-action">{direct}<a href="{url_local}" aria-label="Browse all {file_count(len(files))} for {title}">All {file_count(len(files))}</a></div></article>'''
 
 
 def collection_list(bundles, promotion=""):

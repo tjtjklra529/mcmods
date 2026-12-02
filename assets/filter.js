@@ -11,6 +11,8 @@
   const promotions = [...document.querySelectorAll('[data-promo]')];
   const completeLink = document.querySelector('[data-complete-download]');
   const completeDownloads = completeLink ? JSON.parse(completeLink.dataset.completeDownload) : [];
+  const cardDownloads = new Map([...document.querySelectorAll('[data-card-download]')]
+    .map(link => [link.closest('[data-record]'), { link, choices: JSON.parse(link.dataset.cardDownload) }]));
   for (const control of controls) {
     const saved = params.get(control.name) || '';
     if (control.tagName !== 'SELECT' || [...control.options].some(option => option.value === saved)) {
@@ -34,6 +36,21 @@
       const searchable = (row.dataset.search || '') + (compatibleBundle ? ' ' + bundle.dataset.collections : '');
       const matches = correctPair && matchesFilters(row, searchable);
       row.hidden = !matches;
+      const downloads = cardDownloads.get(row);
+      if (downloads) {
+        const { link, choices } = downloads;
+        const choice = choices.find(([game, loader]) => matchesPlatform(game, loader));
+        const collectionSearch = compatibleBundle && words.some(word => !row.dataset.search.includes(word));
+        link.hidden = !choice || collectionSearch;
+        if (choice && !collectionSearch) {
+          link.href = choice[2];
+          link.textContent = choice[3];
+          link.setAttribute('aria-label', choice[3] + ' · ' + row.querySelector('h3').textContent);
+          link.title = choice[4];
+        } else {
+          link.removeAttribute('href');
+        }
+      }
       if (row.hasAttribute('data-pairs')) {
         for (const link of row.querySelectorAll('a[href^="/projects/"], a[href^="/collections/"]')) {
           const target = new URL(link.getAttribute('href'), location.origin);
@@ -49,7 +66,8 @@
     }
     if (completeLink) {
       const choices = completeDownloads.filter(([game,loader]) => matchesPlatform(game,loader));
-      completeLink.hidden = choices.length !== 1 || completeLink.closest('[data-record]').hidden;
+      const card = completeLink.closest('[data-record]');
+      completeLink.hidden = choices.length !== 1 || card.hidden || !cardDownloads.get(card).link.hidden;
       if (!completeLink.hidden) {
         const [game, loader, href] = choices[0];
         completeLink.href = href;
