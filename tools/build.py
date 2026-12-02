@@ -331,10 +331,11 @@ def file_row(f, names, file_index, pack_library=False):
     if f["id"] == 9751674:
         requires += (f'<p><a href="{WIKI}/mods/heedless-horticulture-server-edition/#install-and-configure-the-archived-build">'
                      f'Install Heedless Horticulture and choose the matching server artwork</a></p>')
-    if file_index[f["id"]][0]["id"] == 1823067 and role == "Primary" and len(games) == 1:
-        game = games[0]
-        requires += (f'<p><a href="{WIKI}/mods/cinder-tyrant-server-edition/?mc={h(game)}#cinder-server-{h(game.replace(".","-"))}">'
-                     f'Current server setup and optional client files for {h(game)}</a></p>')
+    if file_index[f["id"]][0]["id"] == 1823067 and role == "Primary":
+        setup_links = [f'<a href="{WIKI}/mods/cinder-tyrant-server-edition/?mc={h(game)}#cinder-server-{h(game.replace(".","-"))}">'
+                       f'Minecraft {h(game)}</a>' for game in games]
+        if setup_links:
+            requires += '<p>Server setup and optional client files for ' + ' or '.join(setup_links) + '.</p>'
     includes = "<p>Included in this download · " + ", ".join(included) + "</p>" if included else ""
     if included and role == "Primary" and file_index[f["id"]][0]["kind"] == "Modpack":
         requires += '<p class="requirements">CurseForge installs ' + " and ".join(included) + ".</p>"
