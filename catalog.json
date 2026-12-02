@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T21:46:57.903065+00:00",
+  "checkedAt": "2026-12-02T22:11:39.494595+00:00",
   "counts": {
     "projects": 18,
-    "files": 570,
-    "primaryFiles": 485,
-    "additionalFiles": 85
+    "files": 572,
+    "primaryFiles": 486,
+    "additionalFiles": 86
   },
   "projects": [
     {
@@ -8199,12 +8199,21 @@
           "bytes": 882,
           "gameVersions": [
             "26.3",
+            "26.2",
+            "26.1.2",
+            "26.1",
             "1.21.6",
+            "1.21.4",
+            "1.21.1",
+            "1.21",
+            "1.20.4",
+            "1.20.3",
             "1.20.1"
           ],
           "loaders": [
+            "Fabric",
             "Forge",
-            "Fabric"
+            "Quilt"
           ],
           "java": [],
           "environments": [
@@ -8227,10 +8236,58 @@
           "testedPlatforms": [
             [
               "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.1",
               "Forge"
             ],
             [
+              "1.20.1",
+              "Quilt"
+            ],
+            [
+              "1.20.3",
+              "Fabric"
+            ],
+            [
+              "1.20.4",
+              "Fabric"
+            ],
+            [
+              "1.21",
+              "Fabric"
+            ],
+            [
+              "1.21.1",
+              "Fabric"
+            ],
+            [
+              "1.21.1",
+              "Forge"
+            ],
+            [
+              "1.21.1",
+              "Quilt"
+            ],
+            [
+              "1.21.4",
+              "Fabric"
+            ],
+            [
               "1.21.6",
+              "Fabric"
+            ],
+            [
+              "26.1",
+              "Fabric"
+            ],
+            [
+              "26.1.2",
+              "Fabric"
+            ],
+            [
+              "26.2",
               "Fabric"
             ],
             [
@@ -8239,8 +8296,20 @@
             ]
           ],
           "compatibleModFileIds": [
+            9969126,
             9968235,
-            9969186
+            9855369,
+            9969181,
+            9969171,
+            9969131,
+            9969015,
+            9968410,
+            9855933,
+            9969159,
+            9969186,
+            9969188,
+            9969021,
+            9969190
           ]
         },
         {
@@ -8521,6 +8590,7 @@
             "26.2"
           ],
           "optionalPackId": 9969241,
+          "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16
@@ -8568,6 +8638,7 @@
             "26.1"
           ],
           "optionalPackId": 9969241,
+          "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16
@@ -8710,6 +8781,7 @@
             "Server"
           ],
           "optionalPackId": 9969241,
+          "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16
@@ -8805,6 +8877,7 @@
             "Server"
           ],
           "optionalPackId": 9969241,
+          "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16
@@ -8852,6 +8925,7 @@
             "Server"
           ],
           "optionalPackId": 9969241,
+          "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16
@@ -8899,6 +8973,7 @@
             "Server"
           ],
           "optionalPackId": 9969241,
+          "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16
@@ -8946,6 +9021,7 @@
             "Server"
           ],
           "optionalPackId": 9969241,
+          "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16
@@ -8993,6 +9069,7 @@
             "26.1.2"
           ],
           "optionalPackId": 9969241,
+          "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16
@@ -9040,6 +9117,7 @@
             "Server"
           ],
           "optionalPackId": 9969241,
+          "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16
@@ -9204,6 +9282,7 @@
             "1.21.1",
             "Server"
           ],
+          "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Forge 52.1.20",
           "distinctApplianceRecipes": 16
@@ -9838,6 +9917,7 @@
             "Server",
             "Quilt"
           ],
+          "worktableNamesPackId": 9978055,
           "edition": "Core",
           "runtimeVersion": "Quilt Loader 0.30.2"
         },
@@ -9922,6 +10002,7 @@
             "Server",
             "Quilt"
           ],
+          "worktableNamesPackId": 9978055,
           "edition": "Core",
           "runtimeVersion": "Quilt Loader 0.30.2"
         },
@@ -13160,6 +13241,90 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/480/639309518837977491.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-atelier/",
       "files": [
+        {
+          "id": 9978359,
+          "name": "Grand Workshop Atelier 0.0.1 · Forge 1.20.1 Server Pack",
+          "filename": "Grand-Workshop-Atelier-0.0.1-forge-1.20.1-server.zip",
+          "channel": "Release",
+          "date": "2026-12-02T22:01:11.693Z",
+          "bytes": 1976797,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Server pack",
+          "parentId": 9978345,
+          "pageUrl": "https://www.curseforge.com/minecraft/modpacks/grand-workshop-atelier/files/9978359",
+          "downloadUrl": "https://www.curseforge.com/minecraft/modpacks/grand-workshop-atelier/download/9978359",
+          "cdnUrl": "https://mediafilez.forgecdn.net/files/9978/359/Grand-Workshop-Atelier-0.0.1-forge-1.20.1-server.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.1",
+            "Forge"
+          ],
+          "installationChecker": {
+            "path": "atelier-forge-1.20.1-2026-12-02/Grand-Workshop-installation-checker-1.7.zip",
+            "sha256": "240112616ba29c1752ad2a101a8b27edd5182f8cbef55958c3e9695c07b2dc07"
+          },
+          "runtimeVersion": "Forge 47.4.28",
+          "atelierForge1201": true,
+          "hostingGuide": "/mods/grand-workshop-atelier/#host-atelier-on-forge-for-minecraft-1-20-1"
+        },
+        {
+          "id": 9978345,
+          "name": "Grand Workshop Atelier 0.0.1 · Forge 1.20.1",
+          "filename": "Grand-Workshop-Atelier-0.0.1-forge-1.20.1.zip",
+          "channel": "Release",
+          "date": "2026-12-02T22:00:26.263Z",
+          "bytes": 2443,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/modpacks/grand-workshop-atelier/files/9978345",
+          "downloadUrl": "https://www.curseforge.com/minecraft/modpacks/grand-workshop-atelier/download/9978345",
+          "cdnUrl": "https://edge.forgecdn.net/files/9978/345/Grand-Workshop-Atelier-0.0.1-forge-1.20.1.zip",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "fileId": 9977827,
+              "relation": "Includes",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9977827",
+              "fileLabel": "Grand Workshop Complete 0.0.3 · Forge 1.20.1"
+            }
+          ],
+          "gameVersionTags": [
+            "1.20.1",
+            "Forge"
+          ],
+          "serverPackIds": [
+            9978359
+          ],
+          "installationChecker": {
+            "path": "atelier-forge-1.20.1-2026-12-02/Grand-Workshop-installation-checker-1.7.zip",
+            "sha256": "240112616ba29c1752ad2a101a8b27edd5182f8cbef55958c3e9695c07b2dc07"
+          },
+          "runtimeVersion": "Forge 47.4.28",
+          "atelierForge1201": true
+        },
         {
           "id": 9974950,
           "name": "Grand Workshop Atelier 0.0.1 · NeoForge 1.21.1 dedicated server",
