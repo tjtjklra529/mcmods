@@ -219,9 +219,8 @@ def file_row(f, names, project, project_files):
             links = included if relation == "includes" else dependencies
             links.append(f'<a href="{url(dep_url)}">{h(dep_name)}</a>')
     technical = h(words([x for x in [date, weight, *extra] if x]))
-    requires = "<p>Requires " + ", ".join(dependencies) + "</p>" if dependencies else ""
-    if included:
-        requires += "<p>Included in this download · " + ", ".join(included) + "</p>"
+    requires = '<p class="requirements">Requires ' + ", ".join(dependencies) + "</p>" if dependencies else ""
+    includes = "<p>Included in this download · " + ", ".join(included) + "</p>" if included else ""
     parent = project_files.get(f.get("parentId"))
     parent_link = (f'<p>Parent release · <a href="{local_route(project)}#file-{int(parent["id"])}">{h(parent["name"])}</a></p>'
                    if parent else "")
@@ -235,9 +234,9 @@ def file_row(f, names, project, project_files):
     if "optionalPackId" in f:
         pack = project_files[f["optionalPackId"]]
         pack_link = f'<p><a href="{url(pack["downloadUrl"])}">Download optional artwork</a></p>'
-    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{pack_link}</div>
+    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{requires}{pack_link}</div>
 <a class="button" href="{url(f["downloadUrl"])}" aria-label="Download {h(title)}">Download</a>
-<details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{parent_link}{compatibility}{requires}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
+<details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{parent_link}{compatibility}{includes}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
 
 
 def project_page(p, names, bundles):
