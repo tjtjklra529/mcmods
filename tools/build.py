@@ -202,7 +202,7 @@ def file_row(f, names, project, project_files):
     if role and role.lower() not in ("primary", "main", "release", "standalone", "main file", "primary file"):
         meta.append(role.replace("_"," ").replace("-"," "))
     search = " ".join([title, f["filename"], *meta]).lower()
-    extra = [*(f.get("java") or []), *(f.get("environments") or [])]
+    extra = [f.get("runtimeVersion"), *(f.get("java") or []), *(f.get("environments") or [])]
     date = str(f["date"])[:10]
     size = int(f.get("bytes") or 0)
     weight = (f'{size / 1048576:.1f} MiB' if size >= 1048576 else f'{size / 1024:.1f} KiB') if size else ''
