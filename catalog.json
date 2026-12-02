@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T15:46:53.484260+00:00",
+  "checkedAt": "2026-12-02T16:30:18.149841+00:00",
   "counts": {
     "projects": 18,
-    "files": 497,
-    "primaryFiles": 456,
-    "additionalFiles": 41
+    "files": 500,
+    "primaryFiles": 457,
+    "additionalFiles": 43
   },
   "projects": [
     {
@@ -7519,7 +7519,8 @@
           ],
           "loaders": [
             "Fabric",
-            "NeoForge"
+            "NeoForge",
+            "Forge"
           ],
           "java": [],
           "environments": [
@@ -7549,7 +7550,8 @@
             9969171,
             9969181,
             9969126,
-            9971143
+            9971143,
+            9971993
           ],
           "hearthworksIcons": true,
           "testedPlatforms": [
@@ -7604,6 +7606,10 @@
             [
               "1.21.1",
               "NeoForge"
+            ],
+            [
+              "1.21.1",
+              "Forge"
             ]
           ]
         },
@@ -12286,6 +12292,38 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-atelier/",
       "files": [
         {
+          "id": 9972083,
+          "name": "Grand Workshop Atelier 0.9.3 · Dedicated Server Pack",
+          "filename": "Grand-Workshop-Atelier-0.9.3-server.zip",
+          "channel": "Release",
+          "date": "2026-12-02T16:20:39.927Z",
+          "bytes": 4104428,
+          "gameVersions": [
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 25"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Server pack",
+          "parentId": 9971294,
+          "pageUrl": "https://www.curseforge.com/minecraft/modpacks/grand-workshop-atelier/files/9972083",
+          "downloadUrl": "https://www.curseforge.com/minecraft/modpacks/grand-workshop-atelier/download/9972083",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/83/Grand-Workshop-Atelier-0.9.3-server.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Fabric",
+            "26.3"
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "hostingGuide": "/mods/grand-workshop-atelier/#host-an-atelier-server"
+        },
+        {
           "id": 9971294,
           "name": "Grand Workshop Atelier 0.9.3 · Fabric 26.3",
           "filename": "Grand-Workshop-Atelier-0.9.3.zip",
@@ -12329,6 +12367,9 @@
           "gameVersionTags": [
             "Fabric",
             "26.3"
+          ],
+          "serverPackIds": [
+            9972083
           ],
           "runtimeVersion": "Fabric Loader 0.19.5"
         },
@@ -14000,6 +14041,80 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/485/639309518962243937.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/",
       "files": [
+        {
+          "id": 9971999,
+          "name": "Grand Workshop: Hearthworks 0.0.1 · Sources for Forge 1.21.1",
+          "filename": "gw-hearthworks-forge-mc1.21.1-0.0.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T16:14:48.523Z",
+          "bytes": 88386,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9971993,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9971999",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9971999",
+          "cdnUrl": "https://edge.forgecdn.net/files/9971/999/gw-hearthworks-forge-mc1.21.1-0.0.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Forge",
+            "1.21.1",
+            "Server"
+          ]
+        },
+        {
+          "id": 9971993,
+          "name": "Grand Workshop: Hearthworks 0.0.1 · Forge 1.21.1",
+          "filename": "gw-hearthworks-forge-mc1.21.1-0.0.1.jar",
+          "channel": "Release",
+          "date": "2026-12-02T16:14:19.07Z",
+          "bytes": 78149,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9971993",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9971993",
+          "cdnUrl": "https://edge.forgecdn.net/files/9971/993/gw-hearthworks-forge-mc1.21.1-0.0.1.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9858219,
+              "fileLabel": "Grand Workshop Core 0.0.1 for Forge 1.21.1",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9858219"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Forge",
+            "1.21.1",
+            "Server"
+          ],
+          "runtimeVersion": "Forge 52.1.20",
+          "distinctApplianceRecipes": 16,
+          "optionalPackId": 9969241
+        },
         {
           "id": 9971146,
           "name": "Grand Workshop: Hearthworks 0.0.1 · Sources for NeoForge 1.21.1",

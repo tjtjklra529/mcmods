@@ -255,8 +255,10 @@ def file_row(f, names, file_index):
             links.append(f'<a href="{url(dep_url)}">{h(dep_name)}</a>')
     technical = h(words([x for x in [date, weight, *extra] if x]))
     requires = '<p class="requirements">Requires ' + ", ".join(dependencies) + "</p>" if dependencies else ""
+    if f.get("hostingGuide"):
+        requires += f'<p><a href="{WIKI}{h(f["hostingGuide"])}">Set up an Atelier server</a></p>'
     includes = "<p>Included in this download · " + ", ".join(included) + "</p>" if included else ""
-    if included and file_index[f["id"]][0]["kind"] == "Modpack":
+    if included and role == "Primary" and file_index[f["id"]][0]["kind"] == "Modpack":
         requires += '<p class="requirements">CurseForge installs ' + " and ".join(included) + ".</p>"
         includes = ""
     parent_link = ""
@@ -284,8 +286,18 @@ def file_row(f, names, file_index):
     if f.get("distinctApplianceRecipes") == 16:
         appliance = (f'<p>Craft four appliance designs with a Workshop block and a furnace. '
                      f'<a href="{WIKI}/mods/grand-workshop-hearthworks/#craft-a-specific-appliance-in-a-2-2-grid">See the four layouts</a></p>')
+    server_ids = f.get("serverPackIds", [])
+    download_text = "Download server pack" if role == "Server pack" else "Download client pack" if server_ids else "Download"
+    actions = f'<a class="button" href="{url(f["downloadUrl"])}" aria-label="{download_text} {h(title)}">{download_text}</a>'
+    if server_ids:
+        links = [actions]
+        for server_id in server_ids:
+            _, server = file_index[server_id]
+            assert server["role"] == "Server pack" and server["parentId"] == f["id"]
+            links.append(f'<a class="button" href="{url(server["downloadUrl"])}" aria-label="Download server pack {h(server["name"])}">Download server pack</a>')
+        actions = '<div class="file-actions">' + "".join(links) + "</div>"
     return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{requires}{pack_link}{appliance}</div>
-<a class="button" href="{url(f["downloadUrl"])}" aria-label="Download {h(title)}">Download</a>
+{actions}
 <details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{parent_link}{compatibility}{includes}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
 
 

@@ -99,6 +99,7 @@ h2 { font-size: clamp(1.7rem,3.8vw,3rem); letter-spacing: -.035em; line-height: 
 .file summary { cursor: pointer; color: var(--muted); width: fit-content; }
 .file details p { margin: .4rem 0; overflow-wrap: anywhere; }
 .file .button { min-height: 2.55rem; }
+.file-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .foot { border-top: 1px solid var(--rule); }
 .foot > div { flex-wrap: wrap; padding-block: 1.4rem 2rem; color: var(--muted); font-size: .85rem; }
 @media(max-width: 62rem) { .projects { grid-template-columns: repeat(2,minmax(0,1fr)); } }
