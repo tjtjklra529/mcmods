@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T13:05:21.357021+00:00",
+  "checkedAt": "2026-12-02T13:51:33.488580+00:00",
   "counts": {
     "projects": 18,
-    "files": 473,
-    "primaryFiles": 436,
+    "files": 475,
+    "primaryFiles": 438,
     "additionalFiles": 37
   },
   "projects": [
@@ -7403,6 +7403,78 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/474/639309517782725007.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop/",
       "files": [
+        {
+          "id": 9968410,
+          "name": "Grand Workshop Complete 0.0.2 · Forge 1.21.1",
+          "filename": "grand-workshop-complete-forge-mc1.21.1-0.0.2.jar",
+          "channel": "Release",
+          "date": "2026-12-02T13:43:05.593Z",
+          "bytes": 1956478,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9968410",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/9968410",
+          "cdnUrl": "https://edge.forgecdn.net/files/9968/410/grand-workshop-complete-forge-mc1.21.1-0.0.2.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Forge",
+            "1.21.1",
+            "Server"
+          ],
+          "edition": "Complete",
+          "runtimeVersion": "Forge 52.1.20",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9968235,
+          "name": "Grand Workshop Complete 0.0.2 · Forge 1.20.1",
+          "filename": "grand-workshop-complete-forge-mc1.20.1-0.0.2.jar",
+          "channel": "Release",
+          "date": "2026-12-02T13:34:07.18Z",
+          "bytes": 1967921,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9968235",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/9968235",
+          "cdnUrl": "https://edge.forgecdn.net/files/9968/235/grand-workshop-complete-forge-mc1.20.1-0.0.2.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Forge",
+            "Server"
+          ],
+          "edition": "Complete",
+          "runtimeVersion": "Forge 47.4.28",
+          "distinctApplianceRecipes": 16
+        },
         {
           "id": 9967530,
           "name": "Grand Workshop Complete 0.0.3 · NeoForge 26.3",

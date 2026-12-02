@@ -152,7 +152,7 @@ def collection_list(bundles, promotion=""):
     bundle = bundles[0]
     return f'''<section class="bundles"{(" " + promotion) if promotion else ""}><h2>Inside Grand Workshop Complete</h2>
 <p>Cabinetry, Lamplight and the other collections below come in the same Complete download.</p>
-<a class="button" href="{url(bundle["downloadUrl"])}">Download Complete for 26.3</a>
+<a class="button" href="{url(bundle["downloadUrl"])}">Download Complete for {h(bundle["loader"])} {h(bundle["gameVersion"])}</a>
 <a class="text-link" href="/collections/">Choose another version or loader</a>
 <ul>{links}</ul></section>'''
 
@@ -258,12 +258,20 @@ def project_page(p, names, bundles):
         selects += options("role", "File type", roles, "All files")
     controls = filters("Search files", selects, "Version, filename or edition")
     file_index = {f["id"]: f for f in files}
+    collection_section = ""
+    if bundles:
+        featured = file_index[bundles[0]["fileId"]]
+        searchable = " ".join([featured["name"], featured["filename"], *featured["gameVersions"],
+                               *featured["loaders"], *(b["name"] for b in bundles)]).lower()
+        promotion = "data-promo " + attrs(game=featured["gameVersions"], loader=featured["loaders"],
+                                          role=featured["role"], channel=featured["channel"], search=searchable)
+        collection_section = collection_list(bundles, promotion)
     guide = WIKI + "/mods/" + guide_slug(p) + "/"
     body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / {h(p["name"])}</p><header class="project-head">{cover(p, True)}<div>
 <p class="kind">{h(label(p["kind"]))}</p><h1>{h(p["name"])}</h1><p class="intro">{h(intro(p))}</p>
 <div class="action-set"><a class="text-link" href="{h(guide)}">Installation and guide</a><a class="text-link" href="{url(p["projectUrl"])}">CurseForge project</a></div></div></header>
 <section class="library" id="files"><div class="section-heading"><h2>Downloads</h2><p class="total" role="status" data-count="file">{file_count(len(files))}</p></div>{controls}
-<p class="empty" data-empty hidden>No files match these filters.</p><ul class="files">{"".join(file_row(f,names,p,file_index) for f in files)}</ul></section>{collection_list(bundles)}'''
+<p class="empty" data-empty hidden>No files match these filters.</p><ul class="files">{"".join(file_row(f,names,p,file_index) for f in files)}</ul></section>{collection_section}'''
     return page(p["name"] + " downloads", intro(p), local_route(p), body)
 
 
