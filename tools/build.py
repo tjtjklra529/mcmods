@@ -74,10 +74,12 @@ def version_pairs(file):
 
 def connect_server_artwork(file_index):
     """Relate exact published files without adding server loaders to client pack metadata."""
-    for row in json.loads((ROOT / "tools/server-artwork.json").read_bytes()):
+    rows = json.loads((ROOT / "tools/server-artwork.json").read_bytes())
+    rows.extend(f["serverArtworkHost"] for _, f in file_index.values() if f.get("serverArtworkHost"))
+    for row in rows:
         _, pack = file_index[row["pack"]]
         assert pack["filename"].endswith(".zip") and re.fullmatch(r"[a-f0-9]{40}", row["sha1"])
-        assert row["directUrl"] == pack["cdnUrl"] and urlparse(row["directUrl"]).hostname == "edge.forgecdn.net"
+        assert row["directUrl"] == pack["cdnUrl"] and urlparse(row["directUrl"]).hostname in {"edge.forgecdn.net","mediafilez.forgecdn.net"}
         pack["hosting"] = row
         preferred = {}
         for plugin_id in row["plugins"]:
@@ -312,12 +314,19 @@ def file_row(f, names, file_index, pack_library=False):
             pack_link += f'<p {scoped}><a href="{url(pack["downloadUrl"])}">Download optional artwork for {h(versions)}</a></p>'
     elif "optionalPackId" in f:
         _, pack = file_index[f["optionalPackId"]]
-        link_label = "Download optional artwork · Appliance Icons" if pack.get("hearthworksIcons") else "Download optional artwork"
+        link_label = "Download optional artwork"
+        if pack.get("hearthworksIcons"):
+            link_label += " · Appliance Icons"
+        if pack.get("relicOutlines"):
+            link_label += " · Cinder Relic Outlines"
         pack_link = f'<p><a href="{url(pack["downloadUrl"])}">{link_label}</a></p>'
     if f.get("hearthworksIcons"):
         order = " In Resource Packs, move Appliance Icons above Fabric Mods." if games == ["1.19.2"] else ""
         pack_link = (f'<p>Install Grand Workshop Complete, or Hearthworks and its matching Core.{order} '
                      f'<a href="{WIKI}/mods/grand-workshop-hearthworks/">Hearthworks guide</a></p>')
+    if f.get("relicOutlines"):
+        pack_link = (f'<p>For the native Cinder Tyrant mod. Place the ZIP above Fabric Mods in Resource Packs '
+                     f'to change the Heart, Shard and Sigil icons. <a href="{WIKI}/mods/cinder-tyrant/#cinder-relic-outlines">Installation</a></p>')
     for plugin_id, pairs in f.get("serverPlugins", {}).items():
         owner, plugin = file_index[plugin_id]
         scoped = attrs(companion=[f"{g}~{l}" for g, l in pairs])

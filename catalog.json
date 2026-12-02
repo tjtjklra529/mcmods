@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T16:30:18.149841+00:00",
+  "checkedAt": "2026-12-02T17:08:13.325746+00:00",
   "counts": {
     "projects": 18,
-    "files": 500,
-    "primaryFiles": 457,
-    "additionalFiles": 43
+    "files": 528,
+    "primaryFiles": 470,
+    "additionalFiles": 58
   },
   "projects": [
     {
@@ -1411,6 +1411,63 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/",
       "files": [
         {
+          "id": 9972876,
+          "name": "Cinder Relic Outlines 0.0.1 · Resource Pack",
+          "filename": "cinder-tyrant-relic-outlines-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-02T17:00:44.127Z",
+          "bytes": 2300,
+          "gameVersions": [
+            "1.21.1",
+            "1.20.1",
+            "26.3",
+            "1.21"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9964750,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/9972876",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/9972876",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/876/cinder-tyrant-relic-outlines-0.0.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.21.1",
+            "Server"
+          ],
+          "relicOutlines": true,
+          "testedPlatforms": [
+            [
+              "1.21.1",
+              "Fabric"
+            ],
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Fabric"
+            ],
+            [
+              "1.21",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9966262,
+            9862301,
+            9854889
+          ]
+        },
+        {
           "id": 9966262,
           "name": "Cinder Tyrant 1.2.1 – Minecraft 1.20.1 Fabric",
           "filename": "cinder-tyrant-1.2.1-mc1.20.1-fabric.jar",
@@ -1452,6 +1509,7 @@
             "1.20.1",
             "Server"
           ],
+          "optionalPackId": 9972876,
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.16.14+"
         },
@@ -1497,6 +1555,7 @@
             "1.21.1",
             "Server"
           ],
+          "optionalPackId": 9972876,
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.16.14+"
         },
@@ -1542,6 +1601,7 @@
             "Server",
             "26.3"
           ],
+          "optionalPackId": 9972876,
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.19.5+"
         },
@@ -2103,6 +2163,7 @@
             "Fabric",
             "Server"
           ],
+          "optionalPackId": 9972876,
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.16.14+"
         },
@@ -6470,6 +6531,95 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/722/639309554855990316.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/",
       "files": [
+        {
+          "id": 9972975,
+          "name": "Cinder Tyrant Server Edition 0.0.3 · Sources for Minecraft 1.21.4",
+          "filename": "cinder-tyrant-server-0.0.3-mc1.21.4-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T17:04:43.963Z",
+          "bytes": 20048,
+          "gameVersions": [
+            "1.21.4"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9972940,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9972975",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9972975",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/975/cinder-tyrant-server-0.0.3-mc1.21.4-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.4"
+          ]
+        },
+        {
+          "id": 9972967,
+          "name": "Cinder Tyrant boss and reward artwork 0.0.1 · Minecraft 1.21.4",
+          "filename": "cinder-tyrant-rewards-0.0.1-mc1.21.4.zip",
+          "channel": "Release",
+          "date": "2026-12-02T17:04:24.163Z",
+          "bytes": 8467,
+          "gameVersions": [
+            "1.21.4"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9972940,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9972967",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9972967",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/967/cinder-tyrant-rewards-0.0.1-mc1.21.4.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.4"
+          ],
+          "serverArtworkHost": {
+            "pack": 9972967,
+            "sha1": "830ad674e74356a9fd50e131fe96628075e8d68a",
+            "directUrl": "https://edge.forgecdn.net/files/9972/967/cinder-tyrant-rewards-0.0.1-mc1.21.4.zip",
+            "plugins": [
+              9972940
+            ]
+          }
+        },
+        {
+          "id": 9972940,
+          "name": "Cinder Tyrant Server Edition 0.0.3 · Paper, Spigot and CraftBukkit 1.21.4",
+          "filename": "cinder-tyrant-server-0.0.3-mc1.21.4.jar",
+          "channel": "Release",
+          "date": "2026-12-02T17:03:35.993Z",
+          "bytes": 41701,
+          "gameVersions": [
+            "1.21.4"
+          ],
+          "loaders": [
+            "Paper",
+            "Spigot",
+            "CraftBukkit"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9972940",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9972940",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/940/cinder-tyrant-server-0.0.3-mc1.21.4.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.4"
+          ],
+          "nativeServerVerified": true,
+          "optionalPackId": 9972967
+        },
         {
           "id": 9969522,
           "name": "Cinder Tyrant Server Edition 0.0.3 · Sources for Spigot and CraftBukkit 1.20.3",
@@ -14041,6 +14191,990 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/485/639309518962243937.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/",
       "files": [
+        {
+          "id": 9972901,
+          "name": "Hearthworks 0.1.2 editable sources · Fabric 26.2",
+          "filename": "gw-hearthworks-26.2-0.1.2-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T17:02:38.38Z",
+          "bytes": 86770,
+          "gameVersions": [
+            "26.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9972830,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972901",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972901",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/901/gw-hearthworks-26.2-0.1.2-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.2"
+          ]
+        },
+        {
+          "id": 9972900,
+          "name": "Hearthworks 0.1.2 editable sources · Fabric 26.1",
+          "filename": "gw-hearthworks-26.1-0.1.2-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T17:02:31.797Z",
+          "bytes": 86770,
+          "gameVersions": [
+            "26.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9972823,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972900",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972900",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/900/gw-hearthworks-26.1-0.1.2-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.1"
+          ]
+        },
+        {
+          "id": 9972897,
+          "name": "Hearthworks 0.1.2 editable sources · Fabric 1.21.11",
+          "filename": "gw-hearthworks-1.21.11-0.1.2-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T17:02:16.837Z",
+          "bytes": 86775,
+          "gameVersions": [
+            "1.21.11"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9972818,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972897",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972897",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/897/gw-hearthworks-1.21.11-0.1.2-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "1.21.11"
+          ]
+        },
+        {
+          "id": 9972896,
+          "name": "Hearthworks 0.1.2 editable sources · Fabric 1.21.6",
+          "filename": "gw-hearthworks-1.21.6-0.1.2-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T17:02:10.05Z",
+          "bytes": 86773,
+          "gameVersions": [
+            "1.21.6"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9972813,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972896",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972896",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/896/gw-hearthworks-1.21.6-0.1.2-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.21.6",
+            "Server"
+          ]
+        },
+        {
+          "id": 9972894,
+          "name": "Hearthworks 0.1.2 editable sources · Fabric 1.21.4",
+          "filename": "gw-hearthworks-1.21.4-0.1.2-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T17:02:04.373Z",
+          "bytes": 86774,
+          "gameVersions": [
+            "1.21.4"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9972767,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972894",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972894",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/894/gw-hearthworks-1.21.4-0.1.2-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.21.4",
+            "Server"
+          ]
+        },
+        {
+          "id": 9972890,
+          "name": "Hearthworks 0.1.2 editable sources · Fabric 1.20.4",
+          "filename": "gw-hearthworks-1.20.4-0.1.2-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T17:01:58.063Z",
+          "bytes": 87113,
+          "gameVersions": [
+            "1.20.4"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9972762,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972890",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972890",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/890/gw-hearthworks-1.20.4-0.1.2-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.4",
+            "Server"
+          ]
+        },
+        {
+          "id": 9972875,
+          "name": "Hearthworks 0.1.2 editable sources · Fabric 1.20.3",
+          "filename": "gw-hearthworks-1.20.3-0.1.2-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T17:00:35.71Z",
+          "bytes": 87114,
+          "gameVersions": [
+            "1.20.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9972751,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972875",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972875",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/875/gw-hearthworks-1.20.3-0.1.2-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.3",
+            "Server"
+          ]
+        },
+        {
+          "id": 9972873,
+          "name": "Hearthworks 0.1.2 editable sources · Fabric 1.19.2",
+          "filename": "gw-hearthworks-1.19.2-0.1.2-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T17:00:29.547Z",
+          "bytes": 87112,
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9972749,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972873",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972873",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/873/gw-hearthworks-1.19.2-0.1.2-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.19.2",
+            "Server"
+          ]
+        },
+        {
+          "id": 9972870,
+          "name": "Hearthworks 0.1.2 editable sources · Fabric 26.1.2",
+          "filename": "gw-hearthworks-26.1.2-0.1.2-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T17:00:22.95Z",
+          "bytes": 86772,
+          "gameVersions": [
+            "26.1.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9972729,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972870",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972870",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/870/gw-hearthworks-26.1.2-0.1.2-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.1.2"
+          ]
+        },
+        {
+          "id": 9972865,
+          "name": "Hearthworks 0.1.2 editable sources · Fabric 1.21",
+          "filename": "gw-hearthworks-1.21-0.1.2-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T16:59:51.333Z",
+          "bytes": 87085,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9972723,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972865",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972865",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/865/gw-hearthworks-1.21-0.1.2-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "Fabric",
+            "Server"
+          ]
+        },
+        {
+          "id": 9972861,
+          "name": "Hearthworks 0.1.2 editable sources · Fabric 1.20.1",
+          "filename": "gw-hearthworks-1.20.1-0.1.2-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T16:59:45.23Z",
+          "bytes": 87112,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9972697,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972861",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972861",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/861/gw-hearthworks-1.20.1-0.1.2-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.1",
+            "Server"
+          ]
+        },
+        {
+          "id": 9972856,
+          "name": "Hearthworks 0.1.2 editable sources · Fabric 1.21.1",
+          "filename": "gw-hearthworks-1.21.1-0.1.2-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T16:59:30.797Z",
+          "bytes": 87089,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9972681,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972856",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972856",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/856/gw-hearthworks-1.21.1-0.1.2-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.21.1",
+            "Server"
+          ]
+        },
+        {
+          "id": 9972830,
+          "name": "Grand Workshop: Hearthworks 0.1.2 · Fabric 26.2",
+          "filename": "gw-hearthworks-26.2-0.1.2.jar",
+          "channel": "Release",
+          "date": "2026-12-02T16:58:28.197Z",
+          "bytes": 77515,
+          "gameVersions": [
+            "26.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 25"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972830",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972830",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/830/gw-hearthworks-26.2-0.1.2.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9854533,
+              "fileLabel": "Grand Workshop Core 0.9.1 for Fabric 26.2",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854533"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8913446,
+              "fileLabel": "Fabric API 0.161.0+26.2",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8913446"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.2"
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9972823,
+          "name": "Grand Workshop: Hearthworks 0.1.2 · Fabric 26.1",
+          "filename": "gw-hearthworks-26.1-0.1.2.jar",
+          "channel": "Release",
+          "date": "2026-12-02T16:58:10.043Z",
+          "bytes": 77514,
+          "gameVersions": [
+            "26.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 25"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972823",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972823",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/823/gw-hearthworks-26.1-0.1.2.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 7853579,
+              "fileLabel": "Fabric API 0.145.1+26.1",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/7853579"
+            },
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9854609,
+              "fileLabel": "Grand Workshop Core 0.9.1 for Fabric 26.1",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854609"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.1"
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9972818,
+          "name": "Grand Workshop: Hearthworks 0.1.2 · Fabric 1.21.11",
+          "filename": "gw-hearthworks-1.21.11-0.1.2.jar",
+          "channel": "Release",
+          "date": "2026-12-02T16:57:52.523Z",
+          "bytes": 77516,
+          "gameVersions": [
+            "1.21.11"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972818",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972818",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/818/gw-hearthworks-1.21.11-0.1.2.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9854467,
+              "fileLabel": "Grand Workshop Core 0.9.1 for Fabric 1.21.11",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854467"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8525513,
+              "fileLabel": "Fabric API 0.141.6+1.21.11",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8525513"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "1.21.11"
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9972813,
+          "name": "Grand Workshop: Hearthworks 0.1.2 · Fabric 1.21.6",
+          "filename": "gw-hearthworks-1.21.6-0.1.2.jar",
+          "channel": "Release",
+          "date": "2026-12-02T16:57:45.837Z",
+          "bytes": 77516,
+          "gameVersions": [
+            "1.21.6"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972813",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972813",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/813/gw-hearthworks-1.21.6-0.1.2.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9854620,
+              "fileLabel": "Grand Workshop Core 0.9.1 for Fabric 1.21.6",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854620"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 6720807,
+              "fileLabel": "Fabric API 0.128.2+1.21.6",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6720807"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.21.6",
+            "Server"
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9972767,
+          "name": "Grand Workshop: Hearthworks 0.1.2 · Fabric 1.21.4",
+          "filename": "gw-hearthworks-1.21.4-0.1.2.jar",
+          "channel": "Release",
+          "date": "2026-12-02T16:55:45.44Z",
+          "bytes": 77516,
+          "gameVersions": [
+            "1.21.4"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972767",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972767",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/767/gw-hearthworks-1.21.4-0.1.2.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 6863303,
+              "fileLabel": "Fabric API 0.119.4+1.21.4",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6863303"
+            },
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9854617,
+              "fileLabel": "Grand Workshop Core 0.9.1 for Fabric 1.21.4",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854617"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.21.4",
+            "Server"
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9972762,
+          "name": "Grand Workshop: Hearthworks 0.1.2 · Fabric 1.20.4",
+          "filename": "gw-hearthworks-1.20.4-0.1.2.jar",
+          "channel": "Release",
+          "date": "2026-12-02T16:55:27.59Z",
+          "bytes": 77856,
+          "gameVersions": [
+            "1.20.4"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972762",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972762",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/762/gw-hearthworks-1.20.4-0.1.2.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9854605,
+              "fileLabel": "Grand Workshop Core 0.9.1 for Fabric 1.20.4",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854605"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 6674317,
+              "fileLabel": "Fabric API 0.97.3+1.20.4",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6674317"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.4",
+            "Server"
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9972751,
+          "name": "Grand Workshop: Hearthworks 0.1.2 · Fabric 1.20.3",
+          "filename": "gw-hearthworks-1.20.3-0.1.2.jar",
+          "channel": "Release",
+          "date": "2026-12-02T16:54:59.69Z",
+          "bytes": 77856,
+          "gameVersions": [
+            "1.20.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972751",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972751",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/751/gw-hearthworks-1.20.3-0.1.2.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 4905493,
+              "fileLabel": "Fabric API 0.91.1+1.20.3",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/4905493"
+            },
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9854613,
+              "fileLabel": "Grand Workshop Core 0.9.1 for Fabric 1.20.3",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854613"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.3",
+            "Server"
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9972749,
+          "name": "Grand Workshop: Hearthworks 0.1.2 · Fabric 1.19.2",
+          "filename": "gw-hearthworks-1.19.2-0.1.2.jar",
+          "channel": "Release",
+          "date": "2026-12-02T16:54:53.477Z",
+          "bytes": 77855,
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972749",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972749",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/749/gw-hearthworks-1.19.2-0.1.2.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 4902659,
+              "fileLabel": "Fabric API 0.77.0+1.19.2",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/4902659"
+            },
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9854569,
+              "fileLabel": "Grand Workshop Core 0.9.1 for Fabric 1.19.2",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854569"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.19.2",
+            "Server"
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9972729,
+          "name": "Grand Workshop: Hearthworks 0.1.2 · Fabric 26.1.2",
+          "filename": "gw-hearthworks-26.1.2-0.1.2.jar",
+          "channel": "Release",
+          "date": "2026-12-02T16:53:59.13Z",
+          "bytes": 77516,
+          "gameVersions": [
+            "26.1.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 25"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972729",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972729",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/729/gw-hearthworks-26.1.2-0.1.2.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8831744,
+              "fileLabel": "Fabric API 0.155.3+26.1.2",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8831744"
+            },
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9854602,
+              "fileLabel": "Grand Workshop Core 0.9.1 for Fabric 26.1.2",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854602"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.1.2"
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9972723,
+          "name": "Grand Workshop: Hearthworks 0.1.2 · Fabric 1.21",
+          "filename": "gw-hearthworks-1.21-0.1.2.jar",
+          "channel": "Release",
+          "date": "2026-12-02T16:53:53.283Z",
+          "bytes": 77830,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972723",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972723",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/723/gw-hearthworks-1.21-0.1.2.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9854599,
+              "fileLabel": "Grand Workshop Core 0.9.1 for Fabric 1.21",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854599"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 5605482,
+              "fileLabel": "Fabric API 0.102.0+1.21",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/5605482"
+            }
+          ],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "Fabric",
+            "Server"
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9972697,
+          "name": "Grand Workshop: Hearthworks 0.1.2 · Fabric 1.20.1",
+          "filename": "gw-hearthworks-1.20.1-0.1.2.jar",
+          "channel": "Release",
+          "date": "2026-12-02T16:52:10.243Z",
+          "bytes": 77855,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972697",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972697",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/697/gw-hearthworks-1.20.1-0.1.2.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8784061,
+              "fileLabel": "Fabric API 0.92.12+1.20.1",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8784061"
+            },
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9854559,
+              "fileLabel": "Grand Workshop Core 0.9.1 for Fabric 1.20.1",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854559"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.1",
+            "Server"
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "distinctApplianceRecipes": 16
+        },
+        {
+          "id": 9972681,
+          "name": "Grand Workshop: Hearthworks 0.1.2 · Fabric 1.21.1",
+          "filename": "gw-hearthworks-1.21.1-0.1.2.jar",
+          "channel": "Release",
+          "date": "2026-12-02T16:51:14.183Z",
+          "bytes": 77832,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9972681",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9972681",
+          "cdnUrl": "https://edge.forgecdn.net/files/9972/681/gw-hearthworks-1.21.1-0.1.2.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9854564,
+              "fileLabel": "Grand Workshop Core 0.9.1 for Fabric 1.21.1",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854564"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8786256,
+              "fileLabel": "Fabric API 0.116.17+1.21.1",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8786256"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.21.1",
+            "Server"
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "distinctApplianceRecipes": 16
+        },
         {
           "id": 9971999,
           "name": "Grand Workshop: Hearthworks 0.0.1 · Sources for Forge 1.21.1",
