@@ -365,6 +365,12 @@ def file_row(f, names, file_index, pack_library=False):
         if pack["filename"].startswith("carry-quarry-material-shapes-"):
             link_label += " · Material Shapes"
         pack_link = f'<p><a href="{url(pack["downloadUrl"])}">{link_label}</a></p>'
+    if f.get("worktableNamesPackId"):
+        _, language = file_index[f["worktableNamesPackId"]]
+        pack_link += f'<p><a href="{url(language["downloadUrl"])}">Download the optional English worktable names pack</a></p>'
+    if f.get("worktableNames"):
+        pack_link += (f'<p>Corrects five English worktable names. Enable this ZIP above the mod resources in Resource Packs. '
+                      f'<a href="{WIKI}/mods/grand-workshop/#fix-worktable-names-in-an-older-world">Installation and tested editions</a></p>')
     if f.get("hearthworksIcons"):
         order = " In Resource Packs, move Appliance Icons above Fabric Mods." if games == ["1.19.2"] else ""
         if ["1.21.1", "Quilt"] in f.get("testedPlatforms", []):
@@ -389,6 +395,8 @@ def file_row(f, names, file_index, pack_library=False):
         pack_link += (f'<p {scoped}>For <a href="{local_route(owner)}#file-{plugin_id}">{h(owner["name"])}</a>'
                       f' · {h(versions)} · {h(platforms)}</p>')
     hosting = ""
+    if f.get("worktableNames"):
+        hosting = f'<p>SHA-256 <code>{h(f["sha256"])}</code></p>'
     if f.get("hosting"):
         info = f["hosting"]
         hosting = (f'<p><a href="{h(info["directUrl"])}">Direct ZIP for server configuration</a> · '

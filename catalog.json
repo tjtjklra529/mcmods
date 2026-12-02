@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T20:56:13.743612+00:00",
+  "checkedAt": "2026-12-02T21:46:57.903065+00:00",
   "counts": {
     "projects": 18,
-    "files": 565,
-    "primaryFiles": 484,
-    "additionalFiles": 81
+    "files": 570,
+    "primaryFiles": 485,
+    "additionalFiles": 85
   },
   "projects": [
     {
@@ -6713,6 +6713,73 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/",
       "files": [
         {
+          "id": 9977950,
+          "name": "Cinder Tyrant Server Heart HUD 0.0.1 · Editable source · Fabric 1.21.6",
+          "filename": "cinder-tyrant-server-hud-0.0.1-mc1.21.6-fabric-source.zip",
+          "channel": "Release",
+          "date": "2026-12-02T21:28:27.73Z",
+          "bytes": 60420,
+          "gameVersions": [
+            "1.21.6"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9977317,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9977950",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9977950",
+          "cdnUrl": "https://edge.forgecdn.net/files/9977/950/cinder-tyrant-server-hud-0.0.1-mc1.21.6-fabric-source.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.6"
+          ]
+        },
+        {
+          "id": 9977946,
+          "name": "Cinder Tyrant Server Heart HUD 0.0.1 · Fabric client 1.21.6",
+          "filename": "cinder-tyrant-server-hud-0.0.1-mc1.21.6-fabric.jar",
+          "channel": "Release",
+          "date": "2026-12-02T21:28:12.147Z",
+          "bytes": 8894,
+          "gameVersions": [
+            "1.21.6"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client"
+          ],
+          "role": "Optional client HUD",
+          "parentId": 9977317,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9977946",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9977946",
+          "cdnUrl": "https://edge.forgecdn.net/files/9977/946/cinder-tyrant-server-hud-0.0.1-mc1.21.6-fabric.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 6720807,
+              "fileLabel": "Fabric API 0.128.2+1.21.6",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6720807"
+            }
+          ],
+          "gameVersionTags": [
+            "1.21.6"
+          ],
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "cinderFabricHud": true,
+          "sourceFileId": 9977950
+        },
+        {
           "id": 9977327,
           "name": "Cinder Tyrant Server Edition 0.0.3 · Sources for Minecraft 1.21.6",
           "filename": "cinder-tyrant-server-0.0.3-mc1.21.6-sources.zip",
@@ -8124,6 +8191,134 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop/",
       "files": [
         {
+          "id": 9978055,
+          "name": "Grand Workshop · English Worktable Names 0.0.1 · Minecraft 1.20.1–26.3",
+          "filename": "grand-workshop-worktable-names-1.20.1-26.3-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-02T21:39:09.753Z",
+          "bytes": 882,
+          "gameVersions": [
+            "26.3",
+            "1.21.6",
+            "1.20.1"
+          ],
+          "loaders": [
+            "Forge",
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9967528,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9978055",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/9978055",
+          "cdnUrl": "https://edge.forgecdn.net/files/9978/55/grand-workshop-worktable-names-1.20.1-26.3-0.0.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.3"
+          ],
+          "worktableNames": true,
+          "sha256": "bfddc0879b86a36a5c6cce78a1d5dea134dcd6f11074a7366063c3ee89194cd2",
+          "testedPlatforms": [
+            [
+              "1.20.1",
+              "Forge"
+            ],
+            [
+              "1.21.6",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9968235,
+            9969186
+          ]
+        },
+        {
+          "id": 9978051,
+          "name": "Grand Workshop · English Worktable Names 0.0.1 · Minecraft 1.19.2",
+          "filename": "grand-workshop-worktable-names-1.19.2-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-02T21:38:51.663Z",
+          "bytes": 738,
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9969179,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9978051",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/9978051",
+          "cdnUrl": "https://edge.forgecdn.net/files/9978/51/grand-workshop-worktable-names-1.19.2-0.0.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.19.2",
+            "Server"
+          ],
+          "worktableNames": true,
+          "sha256": "12afcc8358c9de4446d01d5d53c07b1c0ffb1deca4d8014772b5b4e262f26537",
+          "testedPlatforms": [
+            [
+              "1.19.2",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": []
+        },
+        {
+          "id": 9977827,
+          "name": "Grand Workshop Complete 0.0.3 · Forge 1.20.1",
+          "filename": "grand-workshop-complete-forge-mc1.20.1-0.0.3.jar",
+          "channel": "Release",
+          "date": "2026-12-02T21:20:10.257Z",
+          "bytes": 1967909,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9977827",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/9977827",
+          "cdnUrl": "https://edge.forgecdn.net/files/9977/827/grand-workshop-complete-forge-mc1.20.1-0.0.3.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Forge",
+            "Server"
+          ],
+          "edition": "Complete",
+          "runtimeVersion": "Forge 47.4.28",
+          "distinctApplianceRecipes": 16
+        },
+        {
           "id": 9969375,
           "name": "Hearthworks Appliance Icons · Resource Pack 0.0.1 for Minecraft 1.19.2",
           "filename": "hearthworks-appliance-icons-1.19.2-0.0.1.zip",
@@ -8467,6 +8662,7 @@
             "Server"
           ],
           "optionalPackId": 9969241,
+          "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16
@@ -8561,6 +8757,7 @@
             "Server"
           ],
           "optionalPackId": 9969375,
+          "worktableNamesPackId": 9978051,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16
@@ -9043,6 +9240,7 @@
             "Forge",
             "Server"
           ],
+          "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Forge 47.4.28",
           "distinctApplianceRecipes": 16
@@ -9126,6 +9324,7 @@
             "26.3"
           ],
           "optionalPackId": 9969241,
+          "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16
