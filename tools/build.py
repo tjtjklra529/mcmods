@@ -102,6 +102,11 @@ def attrs(**pairs):
 
 
 def intro(p):
+    if p["id"] == 1700495:
+        profiles = [f for f in p["files"] if f.get("atelier1211") and f["role"] == "Primary"]
+        if profiles:
+            families = " and ".join(sorted(f["loaders"][0] for f in profiles))
+            return f"Build and furnish a world with Grand Workshop Complete. Choose Fabric for Minecraft 26.3 or {families} for 1.21.1. Dedicated server downloads are listed beside their matching clients."
     return GUIDES.get(str(p["id"]), {}).get("intro") or p["summary"]
 
 
@@ -299,6 +304,9 @@ def file_row(f, names, file_index, pack_library=False):
     if f.get("cinderFabricHud"):
         requires += (f'<p>Install this optional HUD in the Fabric client’s <code>mods/</code> folder to see the Hearts equipped on your server. '
                      f'<a href="{WIKI}/mods/cinder-tyrant-server-hud-and-resources/?mc=1.21.4#install-on-minecraft-1-21-4">Heart HUD installation guide</a></p>')
+    if f.get("standaloneCultivationCore"):
+        requires += (f'<p>Install Cultivation with its matching Core on each client and server. '
+                     f'<a href="{WIKI}/mods/grand-workshop-cultivation/?mc=1.21.1#installation-and-edition">Cultivation installation guide</a></p>')
     includes = "<p>Included in this download · " + ", ".join(included) + "</p>" if included else ""
     if included and role == "Primary" and file_index[f["id"]][0]["kind"] == "Modpack":
         requires += '<p class="requirements">CurseForge installs ' + " and ".join(included) + ".</p>"
