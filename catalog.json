@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T17:54:23.123099+00:00",
+  "checkedAt": "2026-12-02T18:13:29.286537+00:00",
   "counts": {
     "projects": 18,
-    "files": 530,
-    "primaryFiles": 471,
-    "additionalFiles": 59
+    "files": 536,
+    "primaryFiles": 473,
+    "additionalFiles": 63
   },
   "projects": [
     {
@@ -6633,6 +6633,73 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/",
       "files": [
         {
+          "id": 9973856,
+          "name": "Cinder Heart HUD 0.0.1 sources for Fabric 1.21.4",
+          "filename": "cinder-tyrant-server-hud-0.0.1-mc1.21.4-fabric-source.zip",
+          "channel": "Release",
+          "date": "2026-12-02T18:02:39.89Z",
+          "bytes": 61535,
+          "gameVersions": [
+            "1.21.4"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9972940,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9973856",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9973856",
+          "cdnUrl": "https://edge.forgecdn.net/files/9973/856/cinder-tyrant-server-hud-0.0.1-mc1.21.4-fabric-source.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.4"
+          ]
+        },
+        {
+          "id": 9973847,
+          "name": "Cinder Heart HUD 0.0.1 for Fabric 1.21.4",
+          "filename": "cinder-tyrant-server-hud-0.0.1-mc1.21.4-fabric.jar",
+          "channel": "Release",
+          "date": "2026-12-02T18:02:20.363Z",
+          "bytes": 10645,
+          "gameVersions": [
+            "1.21.4"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client"
+          ],
+          "role": "Optional client HUD",
+          "parentId": 9972940,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9973847",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9973847",
+          "cdnUrl": "https://edge.forgecdn.net/files/9973/847/cinder-tyrant-server-hud-0.0.1-mc1.21.4-fabric.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 6863303,
+              "fileLabel": "Fabric API 0.119.4+1.21.4",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6863303"
+            }
+          ],
+          "gameVersionTags": [
+            "1.21.4"
+          ],
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "cinderFabricHud": true,
+          "sourceFileId": 9973856
+        },
+        {
           "id": 9972975,
           "name": "Cinder Tyrant Server Edition 0.0.3 · Sources for Minecraft 1.21.4",
           "filename": "cinder-tyrant-server-0.0.3-mc1.21.4-sources.zip",
@@ -7771,7 +7838,8 @@
           "loaders": [
             "Fabric",
             "NeoForge",
-            "Forge"
+            "Forge",
+            "Quilt"
           ],
           "java": [],
           "environments": [
@@ -7802,7 +7870,9 @@
             9969181,
             9969126,
             9971143,
-            9971993
+            9971993,
+            9973887,
+            9973951
           ],
           "hearthworksIcons": true,
           "testedPlatforms": [
@@ -7861,6 +7931,14 @@
             [
               "1.21.1",
               "Forge"
+            ],
+            [
+              "1.20.1",
+              "Quilt"
+            ],
+            [
+              "1.21.1",
+              "Quilt"
             ]
           ]
         },
@@ -14292,6 +14370,176 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/485/639309518962243937.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/",
       "files": [
+        {
+          "id": 9973959,
+          "name": "Grand Workshop Hearthworks 0.0.1 sources for Quilt 1.21.1",
+          "filename": "gw-hearthworks-quilt-0.0.1-mc1.21.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T18:08:16.983Z",
+          "bytes": 88497,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9973951,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9973959",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9973959",
+          "cdnUrl": "https://edge.forgecdn.net/files/9973/959/gw-hearthworks-quilt-0.0.1-mc1.21.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "1.21.1",
+            "Server",
+            "Quilt"
+          ]
+        },
+        {
+          "id": 9973951,
+          "name": "Grand Workshop Hearthworks 0.0.1 for Quilt 1.21.1",
+          "filename": "gw-hearthworks-quilt-0.0.1-mc1.21.1.jar",
+          "channel": "Release",
+          "date": "2026-12-02T18:08:02.753Z",
+          "bytes": 77961,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "Quilt"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9973951",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9973951",
+          "cdnUrl": "https://edge.forgecdn.net/files/9973/951/gw-hearthworks-quilt-0.0.1-mc1.21.1.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9855933,
+              "fileLabel": "Grand Workshop Core 0.0.1 for Quilt 1.21.1",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9855933"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8786256,
+              "fileLabel": "Fabric API 0.116.17+1.21.1",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8786256"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "1.21.1",
+            "Server",
+            "Quilt"
+          ],
+          "runtimeVersion": "Quilt Loader 0.30.2",
+          "distinctApplianceRecipes": 16,
+          "standaloneQuiltCore": 9855933,
+          "optionalPackId": 9969241,
+          "sourceFileId": 9973959
+        },
+        {
+          "id": 9973903,
+          "name": "Grand Workshop Hearthworks 0.0.1 sources for Quilt 1.20.1",
+          "filename": "gw-hearthworks-quilt-0.0.1-mc1.20.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T18:04:49.98Z",
+          "bytes": 88589,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9973887,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9973903",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9973903",
+          "cdnUrl": "https://edge.forgecdn.net/files/9973/903/gw-hearthworks-quilt-0.0.1-mc1.20.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Server",
+            "Quilt"
+          ]
+        },
+        {
+          "id": 9973887,
+          "name": "Grand Workshop Hearthworks 0.0.1 for Quilt 1.20.1",
+          "filename": "gw-hearthworks-quilt-0.0.1-mc1.20.1.jar",
+          "channel": "Release",
+          "date": "2026-12-02T18:04:21.9Z",
+          "bytes": 77973,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Quilt"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9973887",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9973887",
+          "cdnUrl": "https://edge.forgecdn.net/files/9973/887/gw-hearthworks-quilt-0.0.1-mc1.20.1.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9855369,
+              "fileLabel": "Grand Workshop Core 0.0.1 for Quilt 1.20.1",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9855369"
+            },
+            {
+              "projectId": 634179,
+              "relation": "Required dependency",
+              "fileId": 5955603,
+              "fileLabel": "Quilted Fabric API 7.7.0 / Quilt Standard Libraries 6.3.0",
+              "name": "Quilted Fabric API (QFAPI) / Quilt Standard Libraries (QSL)",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/qsl",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/qsl/files/5955603"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Server",
+            "Quilt"
+          ],
+          "runtimeVersion": "Quilt Loader 0.30.2",
+          "distinctApplianceRecipes": 16,
+          "standaloneQuiltCore": 9855369,
+          "optionalPackId": 9969241,
+          "sourceFileId": 9973903
+        },
         {
           "id": 9972901,
           "name": "Hearthworks 0.1.2 editable sources · Fabric 26.2",

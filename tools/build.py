@@ -290,6 +290,9 @@ def file_row(f, names, file_index, pack_library=False):
     if f.get("carryForgeVerified"):
         requires += (f'<p>Install this JAR in the <code>mods/</code> folder on each client and the dedicated server. '
                      f'<a href="{WIKI}/mods/carry-quarry/#install-on-forge-for-minecraft-1-20-1">Forge installation guide</a></p>')
+    if f.get("cinderFabricHud"):
+        requires += (f'<p>Install this optional HUD in the Fabric client’s <code>mods/</code> folder to see the Hearts equipped on your server. '
+                     f'<a href="{WIKI}/mods/cinder-tyrant-server-hud-and-resources/?mc=1.21.4#install-on-minecraft-1-21-4">Heart HUD installation guide</a></p>')
     includes = "<p>Included in this download · " + ", ".join(included) + "</p>" if included else ""
     if included and role == "Primary" and file_index[f["id"]][0]["kind"] == "Modpack":
         requires += '<p class="requirements">CurseForge installs ' + " and ".join(included) + ".</p>"
@@ -330,6 +333,8 @@ def file_row(f, names, file_index, pack_library=False):
         pack_link = f'<p><a href="{url(pack["downloadUrl"])}">{link_label}</a></p>'
     if f.get("hearthworksIcons"):
         order = " In Resource Packs, move Appliance Icons above Fabric Mods." if games == ["1.19.2"] else ""
+        if ["1.21.1", "Quilt"] in f.get("testedPlatforms", []):
+            order += " On Quilt 1.21.1, move Appliance Icons above Fabric Mods in Resource Packs, then select Done."
         pack_link = (f'<p>Install Grand Workshop Complete, or Hearthworks and its matching Core.{order} '
                      f'<a href="{WIKI}/mods/grand-workshop-hearthworks/">Hearthworks guide</a></p>')
     if f.get("relicOutlines"):
