@@ -348,6 +348,8 @@ def file_row(f, names, file_index, pack_library=False):
             link_label += " · Appliance Icons"
         if pack.get("relicOutlines"):
             link_label += " · Cinder Relic Outlines"
+        if pack.get("cultivationFieldTools"):
+            link_label += " · Field Tools"
         if pack["filename"].startswith("carry-quarry-material-shapes-"):
             link_label += " · Material Shapes"
         pack_link = f'<p><a href="{url(pack["downloadUrl"])}">{link_label}</a></p>'
@@ -360,6 +362,10 @@ def file_row(f, names, file_index, pack_library=False):
     if f.get("relicOutlines"):
         pack_link = (f'<p>Changes the native mod’s Heart, Shard and Sigil icons. Enable the ZIP in Resource Packs. '
                      f'On Fabric, place it above Fabric Mods. <a href="{WIKI}/mods/cinder-tyrant/#cinder-relic-outlines">Installation</a></p>')
+    if f.get("cultivationFieldTools"):
+        pack_link = (f'<p>Changes the copper watering can and oak seed planter. Put the ZIP in your client’s '
+                     f'<code>resourcepacks/</code> folder. <a href="{WIKI}/mods/grand-workshop-cultivation/#cultivation-field-tools">'
+                     f'Enable Field Tools for {h(games[0])}</a></p>')
     if f["id"] == 9965246 and ["1.21.1", "NeoForge"] in f.get("testedPlatforms", []):
         pack_link += (f'<p>On NeoForge 1.21.1, move Material Shapes above Mod Resources in the selected Resource Packs column, then choose Done. '
                       f'<a href="{WIKI}/mods/carry-quarry/#install-on-neoforge-for-minecraft-1-21-1">Installation</a></p>')

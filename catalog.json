@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T19:24:31.973917+00:00",
+  "checkedAt": "2026-12-02T19:40:17.101930+00:00",
   "counts": {
     "projects": 18,
-    "files": 551,
-    "primaryFiles": 479,
-    "additionalFiles": 72
+    "files": 557,
+    "primaryFiles": 481,
+    "additionalFiles": 76
   },
   "projects": [
     {
@@ -14084,6 +14084,245 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-cultivation/",
       "files": [
         {
+          "id": 9975969,
+          "name": "Cultivation Field Tools 0.0.1 for Minecraft 1.20.1",
+          "filename": "Cultivation-Field-Tools-0.0.1-mc1.20.1.zip",
+          "channel": "Release",
+          "date": "2026-12-02T19:36:19.48Z",
+          "bytes": 4477,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9975842,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/files/9975969",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/download/9975969",
+          "cdnUrl": "https://edge.forgecdn.net/files/9975/969/Cultivation-Field-Tools-0.0.1-mc1.20.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Forge",
+            "Server"
+          ],
+          "cultivationFieldTools": true,
+          "testedPlatforms": [
+            [
+              "1.20.1",
+              "Forge"
+            ]
+          ],
+          "compatibleModFileIds": []
+        },
+        {
+          "id": 9975968,
+          "name": "Cultivation Field Tools 0.0.1 for Minecraft 1.21.1",
+          "filename": "Cultivation-Field-Tools-0.0.1-mc1.21.1.zip",
+          "channel": "Release",
+          "date": "2026-12-02T19:36:19.263Z",
+          "bytes": 4477,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "Forge",
+            "NeoForge",
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9975843,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/files/9975968",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/download/9975968",
+          "cdnUrl": "https://edge.forgecdn.net/files/9975/968/Cultivation-Field-Tools-0.0.1-mc1.21.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Forge",
+            "1.21.1",
+            "Server"
+          ],
+          "cultivationFieldTools": true,
+          "testedPlatforms": [
+            [
+              "1.21.1",
+              "Forge"
+            ],
+            [
+              "1.21.1",
+              "NeoForge"
+            ],
+            [
+              "1.21.1",
+              "Quilt"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9974695,
+            9974713
+          ]
+        },
+        {
+          "id": 9975948,
+          "name": "Editable source for Cultivation 0.0.1 on Forge 1.21.1",
+          "filename": "gw-cultivation-forge-0.0.1-mc1.21.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T19:34:57.943Z",
+          "bytes": 6870,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9975843,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/files/9975948",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/download/9975948",
+          "cdnUrl": "https://edge.forgecdn.net/files/9975/948/gw-cultivation-forge-0.0.1-mc1.21.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Forge",
+            "1.21.1",
+            "Server"
+          ]
+        },
+        {
+          "id": 9975947,
+          "name": "Editable source for Cultivation 0.0.1 on Forge 1.20.1",
+          "filename": "gw-cultivation-forge-0.0.1-mc1.20.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T19:34:57.91Z",
+          "bytes": 6854,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9975842,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/files/9975947",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/download/9975947",
+          "cdnUrl": "https://edge.forgecdn.net/files/9975/947/gw-cultivation-forge-0.0.1-mc1.20.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Forge",
+            "Server"
+          ]
+        },
+        {
+          "id": 9975843,
+          "name": "Grand Workshop Cultivation 0.0.1 for Forge 1.21.1",
+          "filename": "gw-cultivation-forge-0.0.1-mc1.21.1.jar",
+          "channel": "Release",
+          "date": "2026-12-02T19:29:10.33Z",
+          "bytes": 4327,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/files/9975843",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/download/9975843",
+          "cdnUrl": "https://edge.forgecdn.net/files/9975/843/gw-cultivation-forge-0.0.1-mc1.21.1.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9858219,
+              "fileLabel": "Grand Workshop Core 0.0.1 for Forge 1.21.1",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9858219"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Forge",
+            "1.21.1",
+            "Server"
+          ],
+          "runtimeVersion": "Forge 52.1.20",
+          "standaloneCultivationCore": 9858219,
+          "sourceFileId": 9975948,
+          "optionalPackId": 9975968
+        },
+        {
+          "id": 9975842,
+          "name": "Grand Workshop Cultivation 0.0.1 for Forge 1.20.1",
+          "filename": "gw-cultivation-forge-0.0.1-mc1.20.1.jar",
+          "channel": "Release",
+          "date": "2026-12-02T19:29:10.32Z",
+          "bytes": 4307,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/files/9975842",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/download/9975842",
+          "cdnUrl": "https://edge.forgecdn.net/files/9975/842/gw-cultivation-forge-0.0.1-mc1.20.1.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9858853,
+              "fileLabel": "Grand Workshop Core 0.0.1 for Forge 1.20.1",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9858853"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Forge",
+            "Server"
+          ],
+          "runtimeVersion": "Forge 47.4.28",
+          "standaloneCultivationCore": 9858853,
+          "sourceFileId": 9975947,
+          "optionalPackId": 9975969
+        },
+        {
           "id": 9974726,
           "name": "Editable source for Cultivation 0.0.1 on Quilt 1.21.1",
           "filename": "gw-cultivation-quilt-0.0.1-mc1.21.1-sources.zip",
@@ -14192,7 +14431,8 @@
           ],
           "runtimeVersion": "Quilt Loader 0.30.2",
           "standaloneCultivationCore": 9855933,
-          "sourceFileId": 9974726
+          "sourceFileId": 9974726,
+          "optionalPackId": 9975968
         },
         {
           "id": 9974695,
@@ -14238,7 +14478,8 @@
           ],
           "runtimeVersion": "NeoForge 21.1.267",
           "standaloneCultivationCore": 9857577,
-          "sourceFileId": 9974725
+          "sourceFileId": 9974725,
+          "optionalPackId": 9975968
         },
         {
           "id": 9366594,
