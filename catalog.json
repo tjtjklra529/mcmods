@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T15:03:25.944019+00:00",
+  "checkedAt": "2026-12-02T15:07:01.750455+00:00",
   "counts": {
     "projects": 18,
     "files": 494,
@@ -6524,7 +6524,8 @@
           "dependencies": [],
           "gameVersionTags": [
             "1.20.3"
-          ]
+          ],
+          "optionalPackId": 9747793
         },
         {
           "id": 9967067,
@@ -7204,7 +7205,8 @@
           "date": "2026-11-22T08:49:05.203Z",
           "bytes": 9565,
           "gameVersions": [
-            "1.20.4"
+            "1.20.4",
+            "1.20.3"
           ],
           "loaders": [],
           "java": [],
@@ -7219,6 +7221,9 @@
           "dependencies": [],
           "gameVersionTags": [
             "1.20.4"
+          ],
+          "compatibleModFileIds": [
+            9969458
           ]
         },
         {
