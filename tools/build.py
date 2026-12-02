@@ -1,0 +1,242 @@
+"""Build the static download directory from the approved CurseForge file catalog."""
+from __future__ import annotations
+
+import json
+import re
+from html import escape
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+WIKI = "https://wiki.mcmods.esmp.app"
+SITE = "https://mcmods.esmp.app"
+GUIDES = json.loads((ROOT / "tools/guide-map.json").read_text(encoding="utf-8"))
+ORDER = [1762839, 1700306, 1720494, 1699936, 1823067, 1702292, 1822077, 1699972]
+
+
+def h(value):
+    return escape(str(value), quote=True)
+
+
+def words(values):
+    return " · ".join(map(str, values))
+
+
+def url(value):
+    address = urlparse(value)
+    if address.scheme != "https" or address.hostname not in {"www.curseforge.com", "curseforge.com"}:
+        raise ValueError(f"Unexpected project URL {value!r}")
+    return h(value)
+
+
+def label(kind):
+    return {
+        "mod": "Mod", "mods": "Mod", "modpacks": "Modpack", "modpack": "Modpack",
+        "bukkit-plugins": "Server plugin", "plugin": "Server plugin",
+        "resource-pack": "Resource pack", "texture-packs": "Resource pack", "resourcepack": "Resource pack",
+    }.get(kind.lower(), kind[:1].upper() + kind[1:])
+
+
+def page(title, summary, route, body, home=False):
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{h(title)} · Pixistone</title><meta name="description" content="{h(summary)}">
+<link rel="canonical" href="{SITE}{h(route)}"><meta property="og:title" content="{h(title)} · Pixistone"><meta property="og:description" content="{h(summary)}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{h(route)}">
+<link rel="preload" href="/assets/fonts/orbitron.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/filter.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap"><a class="wordmark" href="/">Pixistone</a><nav aria-label="Primary"><a href="/#projects" aria-current="{'page' if home else 'location'}">Downloads</a><a href="{WIKI}/">Mod guides</a></nav></div></header>
+<main class="wrap" id="main">{body}</main>
+<footer class="foot"><div class="wrap"><span>Minecraft projects by Pixistone (TurtleThePro820).</span><nav aria-label="Footer"><a href="{WIKI}/">Mod guides</a><a href="https://esmp.app/">ESMP</a></nav></div></footer></body></html>'''
+
+
+def options(name, title, values, all_label):
+    choices = "".join(f'<option value="{h(v)}">{h(v)}</option>' for v in values)
+    return f'<label>{title}<select name="{name}"><option value="">{all_label}</option>{choices}</select></label>'
+
+
+def filters(title, selects, hint):
+    return f'''<form class="tools" data-filters hidden><label class="search-field">{h(title)}
+<input type="search" name="q" placeholder="{h(hint)}" autocomplete="off"></label>{selects}<button type="reset" class="reset">Clear</button></form>'''
+
+
+def facet(data, key):
+    return sorted({v for row in data for v in (row.get(key) or [])}, key=natural, reverse=(key == "gameVersions"))
+
+
+def natural(value):
+    return tuple((0, int(x)) if x.isdigit() else (1, x.lower()) for x in re.split(r"(\d+)", str(value)))
+
+
+def attrs(**pairs):
+    return " ".join(f'data-{key}="{h("|".join(map(str, val)) if isinstance(val, (list, tuple, set)) else val)}"' for key, val in pairs.items())
+
+
+def intro(p):
+    return GUIDES.get(str(p["id"]), {}).get("intro") or p["summary"]
+
+
+def guide_slug(p):
+    return GUIDES.get(str(p["id"]), {}).get("guide") or p["slug"]
+
+
+def local_route(p):
+    slug = p["slug"]
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
+        raise ValueError(f"Bad public project slug: {slug}")
+    return f"/projects/{slug}/"
+
+
+def cover(p, heading=False):
+    asset = "assets/covers/" + guide_slug(p) + ".png"
+    if not (ROOT / asset).exists():
+        return ""
+    lazy = "" if heading else ' loading="lazy"'
+    return f'<img class="cover" src="/{asset}" width="144" height="144" alt=""{lazy}>'
+
+
+def file_count(n):
+    return f'{n} file' + ('' if n == 1 else 's')
+
+
+def card(p):
+    title = h(p["name"])
+    url_local = local_route(p)
+    files = p["files"]
+    kind = label(p["kind"])
+    combinations = sorted({f'{g}~{l}' for f in files for g in f["gameVersions"] for l in f["loaders"]})
+    attrs_text = attrs(kind=kind, game=facet(files, "gameVersions"), loader=facet(files, "loaders"), pairs=combinations,
+                       search=" ".join([p["name"], p["slug"], intro(p), kind, *facet(files, "loaders")]).lower())
+    return f'''<article class="project" data-record {attrs_text}><div class="project-top">{cover(p)}
+<div><p class="kind">{h(kind)}</p><h3><a href="{url_local}">{title}</a></h3></div></div><p>{h(intro(p))}</p>
+<div class="card-action"><a href="{url_local}" aria-label="Choose a download for {title}">Choose a file</a><span class="meta">{file_count(len(files))}</span></div></article>'''
+
+
+def collection_list(bundles):
+    if not bundles:
+        return ""
+    links = "".join(f'<li><a href="{h(item["wikiUrl"])}">{h(item["name"].removeprefix("Grand Workshop: "))}</a></li>'
+                    for item in sorted(bundles, key=lambda x:x["name"]))
+    bundle = bundles[0]
+    return f'''<section class="bundles"><h2>Inside Grand Workshop Complete</h2>
+<p>These building collections ship together. Download Complete for Fabric 26.3, or open a collection’s guide to see its blocks.</p>
+<a class="button" href="{url(bundle["downloadUrl"])}">Download Complete for 26.3</a>
+<a class="text-link" href="/projects/grand-workshop/?q=Complete#files">Other Complete builds</a>
+<ul>{links}</ul></section>'''
+
+
+def homepage(projects, bundles):
+    files = [f for p in projects for f in p["files"]]
+    kinds = sorted({label(p["kind"]) for p in projects})
+    controls = filters("Search projects", options("kind", "Project type", kinds, "All types") +
+                       options("game", "Minecraft version", facet(files, "gameVersions"), "All versions") +
+                       options("loader", "Loader or server", facet(files, "loaders"), "All platforms"), "Project name or feature")
+    feature = next(p for p in projects if p["id"] == 1762839)
+    latest = max((f for f in feature["files"] if f["channel"] == "Release" and f["role"] == "Primary"
+                  and "26.3" in f["gameVersions"] and "Fabric" in f["loaders"]), key=lambda f:f["date"])
+    body = f'''<section class="hero"><div><p class="byline">Pixistone / TurtleThePro820</p>
+<h1>Minecraft<br><span>downloads</span></h1><p class="hero-copy">My mods, server plugins and resource packs. Pick your project and Minecraft version to get the file from CurseForge.</p>
+<div class="hero-links"><a class="button" href="#projects">Browse downloads</a><a class="text-link" href="{WIKI}/">Read the mod guides</a></div></div>
+<figure><a href="{local_route(feature)}" aria-label="View Cinder Tyrant downloads"><img src="/assets/cinder-arena.png" width="1440" height="900" fetchpriority="high" alt="The Cinder Tyrant in its stone arena, between two blazing braziers."></a><figcaption><a href="{local_route(feature)}">Cinder Tyrant</a><a class="capture-download" href="{url(latest["downloadUrl"])}">Download for Fabric 26.3</a></figcaption></figure></section>
+<section class="library" id="projects"><div class="section-heading"><h2>Projects</h2><p class="total" data-count="project" role="status">{len(projects)} projects</p></div>
+<p class="collection-links"><a href="/resource-packs/">Browse all resource packs</a></p>{controls}<p class="empty" data-empty hidden>No projects match these filters.</p>
+<div class="projects">{"".join(card(p) for p in projects)}</div></section>{collection_list(bundles)}'''
+    return page("Minecraft downloads", "Minecraft mods, modpacks, resource packs and server plugins by Pixistone (TurtleThePro820). Choose your Minecraft version and download from CurseForge.", "/", body, home=True)
+
+
+def file_row(f, names, project, project_files):
+    channel = str(f["channel"])
+    role = str(f.get("role") or "")
+    games = f.get("gameVersions") or []
+    loaders = f.get("loaders") or []
+    title = f["name"]
+    meta = list(dict.fromkeys([*games, *loaders, f.get("edition"), channel]))
+    meta = [part for part in meta if part]
+    if role and role.lower() not in ("primary", "main", "release", "standalone", "main file", "primary file"):
+        meta.append(role.replace("_"," ").replace("-"," "))
+    search = " ".join([title, f["filename"], *meta]).lower()
+    extra = [*(f.get("java") or []), *(f.get("environments") or [])]
+    date = str(f["date"])[:10]
+    size = int(f.get("bytes") or 0)
+    weight = (f'{size / 1048576:.1f} MiB' if size >= 1048576 else f'{size / 1024:.1f} KiB') if size else ''
+    dependencies = []
+    for dep in f.get("dependencies") or []:
+        if str(dep.get('relation','')).lower() not in ('3','required','required dependency','requireddependency'):
+            continue
+        named = names.get(dep.get("projectId"), {})
+        dep_url = dep.get("pageUrl") or named.get("projectUrl")
+        dep_name = dep.get("name") or named.get("name")
+        if dep_url and dep_name:
+            dependencies.append(f'<a href="{url(dep_url)}">{h(dep_name)}</a>')
+    technical = h(words([x for x in [date, weight, *extra] if x]))
+    requires = "<p>Requires " + ", ".join(dependencies) + "</p>" if dependencies else ""
+    parent = project_files.get(f.get("parentId"))
+    parent_link = (f'<p>Parent release · <a href="{local_route(project)}#file-{int(parent["id"])}">{h(parent["name"])}</a></p>'
+                   if parent else "")
+    attributes = attrs(game=games, loader=loaders, channel=channel, role=role, search=search)
+    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p></div>
+<a class="button" href="{url(f["downloadUrl"])}" aria-label="Download {h(title)}">Download</a>
+<details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{parent_link}{requires}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
+
+
+def project_page(p, names, bundles):
+    files = sorted(p["files"], key=lambda f: (f["role"] == "Primary", f["role"] != "Source", f["date"], f["id"]), reverse=True)
+    channels = [c for c in ("Release", "Beta", "Alpha") if any(f["channel"] == c for f in files)]
+    channels += sorted({f["channel"] for f in files} - set(channels))
+    selects = options("game","Minecraft version", facet(files, "gameVersions"), "All versions")
+    if facet(files,"loaders"):
+        selects += options("loader","Loader or server", facet(files, "loaders"), "All platforms")
+    if len(channels) > 1:
+        selects += options("channel","Release type", channels, "All types")
+    roles = sorted({f['role'] for f in files})
+    if len(roles) > 1:
+        selects += options("role", "File type", roles, "All files")
+    controls = filters("Search files", selects, "Version, filename or edition")
+    file_index = {f["id"]: f for f in files}
+    guide = WIKI + "/mods/" + guide_slug(p) + "/"
+    body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / {h(p["name"])}</p><header class="project-head">{cover(p, True)}<div>
+<p class="kind">{h(label(p["kind"]))}</p><h1>{h(p["name"])}</h1><p class="intro">{h(intro(p))}</p>
+<div class="action-set"><a class="text-link" href="{h(guide)}">Installation and guide</a><a class="text-link" href="{url(p["projectUrl"])}">CurseForge project</a></div></div></header>
+<section class="library" id="files"><div class="section-heading"><h2>Downloads</h2><p class="total" role="status" data-count="file">{file_count(len(files))}</p></div>{controls}
+<p class="empty" data-empty hidden>No files match these filters.</p><ul class="files">{"".join(file_row(f,names,p,file_index) for f in files)}</ul></section>{collection_list(bundles)}'''
+    return page(p["name"] + " downloads", intro(p), local_route(p), body)
+
+
+def resource_packs(projects, names):
+    rows = []
+    for p in projects:
+        index = {f["id"]:f for f in p["files"]}
+        for f in index.values():
+            if f["role"] == "Resource pack" or (p["kind"] == "Resource pack" and f["role"] == "Primary"):
+                rows.append((f,p,index))
+    rows.sort(key=lambda t: (t[0]["date"],t[0]["id"]), reverse=True)
+    selector = options("game","Minecraft version",facet([r[0] for r in rows], "gameVersions"), "All versions")
+    body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / Resource packs</p>
+<header class="project-head"><div><h1>Resource packs</h1><p class="intro">Textures, models and sounds for my projects. Open File details on a plugin’s companion pack to find the matching server release.</p></div></header>
+<section class="library"><div class="section-heading"><h2>Pack downloads</h2><p class="total" role="status" data-count="file">{file_count(len(rows))}</p></div>
+{filters("Search packs",selector,"Pack name or version")}<p class="empty" hidden data-empty>No packs match these filters.</p><ul class="files">{"".join(file_row(f,names,p,index) for f,p,index in rows)}</ul></section>'''
+    return page("Resource packs","Minecraft resource packs by Pixistone (TurtleThePro820), including companion packs for server plugins.","/resource-packs/",body)
+
+
+def main():
+    catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8-sig"))
+    projects = sorted((p for p in catalog["projects"] if p["files"]),
+                      key=lambda p: (ORDER.index(p["id"]) if p["id"] in ORDER else len(ORDER),p["name"].casefold()))
+    names = {p["id"]:p for p in projects}
+    bundles = catalog["bundledCollections"]
+    for item in bundles:
+        if not any(f["id"] == item["fileId"] and f.get("edition") == "Complete" and f["downloadUrl"] == item["downloadUrl"]
+                   for f in names[item["parentProjectId"]]["files"]):
+            raise ValueError(f'Unverified containing release for {item["name"]}')
+    if len(names) != len(projects) or len({p["slug"] for p in projects}) != len(projects):
+        raise ValueError("Duplicate project")
+    for p in projects:
+        out = ROOT / local_route(p).strip("/")
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "index.html").write_text(project_page(p,names,[b for b in bundles if b["parentProjectId"] == p["id"]]), encoding="utf-8")
+    (ROOT / "resource-packs").mkdir(exist_ok=True)
+    (ROOT / "resource-packs" / "index.html").write_text(resource_packs(projects,names), encoding="utf-8")
+    (ROOT / "index.html").write_text(homepage(projects,bundles), encoding="utf-8")
+    print(f"Built {len(projects)} project pages and {sum(len(p['files']) for p in projects)} file entries.")
+
+
+if __name__ == "__main__":
+    main()

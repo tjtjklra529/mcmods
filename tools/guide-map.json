@@ -1,0 +1,92 @@
+{
+  "1762839": {
+    "guide": "cinder-tyrant",
+    "title": "Cinder Tyrant",
+    "intro": "Summon a furnace knight, dodge its three attacks and equip a Cinder Heart for extra health."
+  },
+  "1823067": {
+    "guide": "cinder-tyrant-server-edition",
+    "title": "Cinder Tyrant Server Edition",
+    "intro": "Summon the 300-health Cinder Tyrant on Paper, CraftBukkit or Spigot."
+  },
+  "1720494": {
+    "guide": "carry-quarry",
+    "title": "Carry & Quarry",
+    "intro": "Pack a bindle, haul supplies by water or caravan, quarry limestone, and process steel, slag and concrete."
+  },
+  "1821928": {
+    "guide": "heedless-horticulture",
+    "title": "Heedless Horticulture",
+    "intro": "An archived survival botany mod about thorn farming, ironwork, terracotta-colored dye, salted foods and the coastal Salty Marsh."
+  },
+  "1822031": {
+    "guide": "heedless-horticulture-server-edition",
+    "title": "Heedless Horticulture Server Edition",
+    "intro": "The archived Bukkit adapter brings prickly bushes, salt gathering, traps and cursed knots to servers using vanilla clients."
+  },
+  "1821831": {
+    "guide": "useful-stuff-survival-tools",
+    "title": "Useful Stuff: Survival Tools",
+    "intro": "Mine with an Obsidian Hammer, carry torches and ammunition in portable storage, and make shots with a fletching table."
+  },
+  "1822067": {
+    "guide": "useful-stuff-server-tools",
+    "title": "Useful Stuff: Server Tools",
+    "intro": "The server plugin runs the tools, fletching interfaces, portable storage and consumables on Minecraft 26.1.2 with vanilla clients."
+  },
+  "1822077": {
+    "guide": "useful-stuff-server-resources",
+    "title": "Useful Stuff: Server Resources",
+    "intro": "This optional client resource pack supplies the artwork and slingshot sound for the 26.1.2 Server Tools plugin."
+  },
+  "1700306": {
+    "guide": "grand-workshop",
+    "title": "Grand Workshop",
+    "intro": "Turn sixteen materials into architectural pieces at five specialist worktables."
+  },
+  "1700495": {
+    "guide": "grand-workshop-atelier",
+    "title": "Grand Workshop Atelier",
+    "intro": "A Minecraft Java 26.3 Fabric modpack that installs Grand Workshop Complete and Fabric API together for a building and furnishing world."
+  },
+  "1700322": {
+    "guide": "grand-workshop-companions",
+    "title": "Grand Workshop: Companions",
+    "intro": "Assemble a copper Workshop Porter to carry nine stacks and collect the Workshop building pieces you drop while it follows you."
+  },
+  "1700318": {
+    "guide": "grand-workshop-cultivation",
+    "title": "Grand Workshop: Cultivation",
+    "intro": "Moisten or plant up to nine farmland plots per use with a refillable Copper Watering Can and a reusable Seed Planter."
+  },
+  "1700638": {
+    "guide": "grand-workshop-hearthworks",
+    "title": "Grand Workshop: Hearthworks",
+    "intro": "Smelt with four furnace designs and dress the same installation with chimneys, flues and plinths."
+  },
+  "1700457": {
+    "guide": "grand-workshop-passageways",
+    "title": "Grand Workshop: Passageways",
+    "intro": "Fit pedestrian entrances with gates that open by hand or redstone, plus matching posts, finials, lintels and screens."
+  },
+  "1700328": {
+    "guide": "grand-workshop-signalworks",
+    "title": "Grand Workshop: Signalworks",
+    "intro": "Build switchable architectural lights with bright and dark lenses for walls, floors, entrances and work sites."
+  },
+  "1699936": {
+    "guide": "ideas-workshop",
+    "title": "IDEAS Workshop",
+    "intro": "Build with metal, timber and glass, turn mushrooms into colored liquids, travel to custom dimensions and use workshop tools for redstone, farming and inventory tasks."
+  },
+  "1699926": {
+    "guide": "more-ores-more-fun",
+    "title": "More Ores More Fun",
+    "intro": "Explore ore-bearing caves, turn raw metals into alloys, power oil machines, grow giant trees and build with their resin."
+  },
+  "1702292": {
+    "guide": "praseodymium",
+    "title": "Praseodymium",
+    "intro": "Keep building palettes close at hand, inspect a build and tune what Minecraft draws."
+  }
+}
