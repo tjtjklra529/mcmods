@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T11:40:17.817741+00:00",
+  "checkedAt": "2026-12-02T12:33:09.887742+00:00",
   "counts": {
     "projects": 18,
-    "files": 465,
-    "primaryFiles": 432,
-    "additionalFiles": 33
+    "files": 471,
+    "primaryFiles": 434,
+    "additionalFiles": 37
   },
   "projects": [
     {
@@ -6471,6 +6471,61 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/",
       "files": [
         {
+          "id": 9967067,
+          "name": "Cinder Heart HUD 0.0.1 sources for NeoForge 1.21.1",
+          "filename": "cinder-heart-hud-neoforge-1.21.1-source.zip",
+          "channel": "Release",
+          "date": "2026-12-02T12:24:19.91Z",
+          "bytes": 69038,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "NeoForge"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9859667,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9967067",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9967067",
+          "cdnUrl": "https://edge.forgecdn.net/files/9967/67/cinder-heart-hud-neoforge-1.21.1-source.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.1"
+          ]
+        },
+        {
+          "id": 9967064,
+          "name": "Cinder Heart HUD 0.0.1 for NeoForge 1.21.1",
+          "filename": "cinder-tyrant-server-hud-mc1.21.1-neoforge-0.0.1.jar",
+          "channel": "Release",
+          "date": "2026-12-02T12:24:05.49Z",
+          "bytes": 9254,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "NeoForge"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client"
+          ],
+          "role": "Optional client HUD",
+          "parentId": 9859667,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9967064",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9967064",
+          "cdnUrl": "https://edge.forgecdn.net/files/9967/64/cinder-tyrant-server-hud-mc1.21.1-neoforge-0.0.1.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.1"
+          ],
+          "runtimeVersion": "NeoForge 21.1.267"
+        },
+        {
           "id": 9965107,
           "name": "Cinder Tyrant Server Edition 0.0.3 sources – Paper, Spigot and CraftBukkit 1.21",
           "filename": "cinder-tyrant-server-0.0.3-mc1.21-sources.zip",
@@ -6567,7 +6622,9 @@
           "loaders": [
             "Fabric"
           ],
-          "java": [],
+          "java": [
+            "Java 21"
+          ],
           "environments": [
             "Client"
           ],
@@ -6576,23 +6633,36 @@
           "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9861382",
           "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9861382",
           "cdnUrl": "https://edge.forgecdn.net/files/9861/382/cinder-tyrant-server-hud-0.0.1-mc1.21.1-fabric.jar",
-          "dependencies": [],
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8786256,
+              "fileLabel": "Fabric API 0.116.17+1.21.1",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8786256"
+            }
+          ],
           "gameVersionTags": [
             "1.21.1"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.16.14+"
         },
         {
           "id": 9859678,
-          "name": "Cinder Tyrant Server Edition 0.0.3 · Paper 1.21.1 source",
+          "name": "Cinder Tyrant Server Edition 0.0.3 sources – Paper, Spigot and CraftBukkit 1.21.1",
           "filename": "cinder-tyrant-server-0.0.3-mc1.21.1-sources.zip",
-          "channel": "Beta",
+          "channel": "Release",
           "date": "2026-11-28T01:17:15.703Z",
           "bytes": 20009,
           "gameVersions": [
             "1.21.1"
           ],
           "loaders": [
-            "Paper"
+            "Paper",
+            "Spigot",
+            "CraftBukkit"
           ],
           "java": [],
           "environments": [],
@@ -6608,16 +6678,18 @@
         },
         {
           "id": 9859675,
-          "name": "Cinder Tyrant Server Edition 0.0.3 · Paper 1.20.6 source",
+          "name": "Cinder Tyrant Server Edition 0.0.3 sources – Paper, Spigot and CraftBukkit 1.20.6",
           "filename": "cinder-tyrant-server-0.0.3-mc1.20.6-sources.zip",
-          "channel": "Beta",
+          "channel": "Release",
           "date": "2026-11-28T01:17:08.637Z",
           "bytes": 20012,
           "gameVersions": [
             "1.20.6"
           ],
           "loaders": [
-            "Paper"
+            "Paper",
+            "Spigot",
+            "CraftBukkit"
           ],
           "java": [],
           "environments": [],
@@ -6633,16 +6705,18 @@
         },
         {
           "id": 9859674,
-          "name": "Cinder Tyrant Server Edition 0.0.3 · Paper 1.20.4 source",
+          "name": "Cinder Tyrant Server Edition 0.0.3 sources – Paper, Spigot and CraftBukkit 1.20.4",
           "filename": "cinder-tyrant-server-0.0.3-mc1.20.4-sources.zip",
-          "channel": "Beta",
+          "channel": "Release",
           "date": "2026-11-28T01:17:01.323Z",
           "bytes": 20011,
           "gameVersions": [
             "1.20.4"
           ],
           "loaders": [
-            "Paper"
+            "Paper",
+            "Spigot",
+            "CraftBukkit"
           ],
           "java": [],
           "environments": [],
@@ -6658,16 +6732,18 @@
         },
         {
           "id": 9859670,
-          "name": "Cinder Tyrant Server Edition 0.0.3 · Paper 1.20.2 source",
+          "name": "Cinder Tyrant Server Edition 0.0.3 sources – Paper, Spigot and CraftBukkit 1.20.2",
           "filename": "cinder-tyrant-server-0.0.3-mc1.20.2-sources.zip",
-          "channel": "Beta",
+          "channel": "Release",
           "date": "2026-11-28T01:16:54.39Z",
           "bytes": 20013,
           "gameVersions": [
             "1.20.2"
           ],
           "loaders": [
-            "Paper"
+            "Paper",
+            "Spigot",
+            "CraftBukkit"
           ],
           "java": [],
           "environments": [],
@@ -6683,7 +6759,7 @@
         },
         {
           "id": 9859667,
-          "name": "Cinder Tyrant Server Edition 0.0.3 · Paper 1.21.1",
+          "name": "Cinder Tyrant Server Edition 0.0.3 – Paper, Spigot and CraftBukkit 1.21.1",
           "filename": "cinder-tyrant-server-0.0.3-mc1.21.1.jar",
           "channel": "Release",
           "date": "2026-11-28T01:16:37.233Z",
@@ -6692,7 +6768,9 @@
             "1.21.1"
           ],
           "loaders": [
-            "Paper"
+            "Paper",
+            "Spigot",
+            "CraftBukkit"
           ],
           "java": [],
           "environments": [
@@ -6710,7 +6788,7 @@
         },
         {
           "id": 9859665,
-          "name": "Cinder Tyrant Server Edition 0.0.3 · Paper 1.20.6",
+          "name": "Cinder Tyrant Server Edition 0.0.3 – Paper, Spigot and CraftBukkit 1.20.6",
           "filename": "cinder-tyrant-server-0.0.3-mc1.20.6.jar",
           "channel": "Release",
           "date": "2026-11-28T01:16:31.847Z",
@@ -6719,7 +6797,9 @@
             "1.20.6"
           ],
           "loaders": [
-            "Paper"
+            "Paper",
+            "Spigot",
+            "CraftBukkit"
           ],
           "java": [],
           "environments": [
@@ -6737,7 +6817,7 @@
         },
         {
           "id": 9859663,
-          "name": "Cinder Tyrant Server Edition 0.0.3 · Paper 1.20.4",
+          "name": "Cinder Tyrant Server Edition 0.0.3 – Paper, Spigot and CraftBukkit 1.20.4",
           "filename": "cinder-tyrant-server-0.0.3-mc1.20.4.jar",
           "channel": "Release",
           "date": "2026-11-28T01:16:26.13Z",
@@ -6746,7 +6826,9 @@
             "1.20.4"
           ],
           "loaders": [
-            "Paper"
+            "Paper",
+            "Spigot",
+            "CraftBukkit"
           ],
           "java": [],
           "environments": [
@@ -6764,7 +6846,7 @@
         },
         {
           "id": 9859660,
-          "name": "Cinder Tyrant Server Edition 0.0.3 · Paper 1.20.2",
+          "name": "Cinder Tyrant Server Edition 0.0.3 – Paper, Spigot and CraftBukkit 1.20.2",
           "filename": "cinder-tyrant-server-0.0.3-mc1.20.2.jar",
           "channel": "Release",
           "date": "2026-11-28T01:16:16.747Z",
@@ -6773,7 +6855,9 @@
             "1.20.2"
           ],
           "loaders": [
-            "Paper"
+            "Paper",
+            "Spigot",
+            "CraftBukkit"
           ],
           "java": [],
           "environments": [
@@ -7227,7 +7311,9 @@
           "loaders": [
             "Fabric"
           ],
-          "java": [],
+          "java": [
+            "Java 17"
+          ],
           "environments": [
             "Client"
           ],
@@ -7236,10 +7322,21 @@
           "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9747631",
           "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9747631",
           "cdnUrl": "https://edge.forgecdn.net/files/9747/631/cinder-tyrant-server-hud-0.0.1.jar",
-          "dependencies": [],
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 5383715,
+              "fileLabel": "Fabric API 0.92.2+1.20.1",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/5383715"
+            }
+          ],
           "gameVersionTags": [
             "1.20.1"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.16.14+"
         },
         {
           "id": 9747630,
@@ -12764,6 +12861,159 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/",
       "files": [
         {
+          "id": 9967053,
+          "name": "Grand Workshop: Hearthworks 0.1.2 sources for Fabric 26.3",
+          "filename": "hearthworks-26.3-0.1.2-source.zip",
+          "channel": "Release",
+          "date": "2026-12-02T12:22:35.287Z",
+          "bytes": 22981,
+          "gameVersions": [
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9967047,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9967053",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9967053",
+          "cdnUrl": "https://edge.forgecdn.net/files/9967/53/hearthworks-26.3-0.1.2-source.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.3"
+          ]
+        },
+        {
+          "id": 9967047,
+          "name": "Grand Workshop: Hearthworks 0.1.2 for Fabric 26.3",
+          "filename": "gw-hearthworks-26.3-0.1.2.jar",
+          "channel": "Release",
+          "date": "2026-12-02T12:22:18.687Z",
+          "bytes": 77447,
+          "gameVersions": [
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 25"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9967047",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9967047",
+          "cdnUrl": "https://edge.forgecdn.net/files/9967/47/gw-hearthworks-26.3-0.1.2.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9861917,
+              "fileLabel": "Grand Workshop Core 0.9.2 for Fabric 26.3",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9861917"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8882089,
+              "fileLabel": "Fabric API 0.160.5+26.3",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8882089"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.3"
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
+        },
+        {
+          "id": 9966987,
+          "name": "Grand Workshop: Hearthworks 0.0.1 sources for Forge 1.20.1",
+          "filename": "gw-hearthworks-forge-0.0.1-mc1.20.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T12:19:22.573Z",
+          "bytes": 85178,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9966971,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9966987",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9966987",
+          "cdnUrl": "https://edge.forgecdn.net/files/9966/987/gw-hearthworks-forge-0.0.1-mc1.20.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Forge",
+            "Server"
+          ]
+        },
+        {
+          "id": 9966971,
+          "name": "Grand Workshop: Hearthworks 0.0.1 for Forge 1.20.1",
+          "filename": "gw-hearthworks-forge-0.0.1-mc1.20.1.jar",
+          "channel": "Release",
+          "date": "2026-12-02T12:18:00.79Z",
+          "bytes": 78204,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/9966971",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/9966971",
+          "cdnUrl": "https://edge.forgecdn.net/files/9966/971/gw-hearthworks-forge-0.0.1-mc1.20.1.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9858853,
+              "fileLabel": "Grand Workshop Core 0.0.1 for Forge 1.20.1",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9858853"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Forge",
+            "Server"
+          ],
+          "runtimeVersion": "Forge 47.4.28"
+        },
+        {
           "id": 9862211,
           "name": "Grand Workshop: Hearthworks 0.1.1 for Fabric 26.3",
           "filename": "gw-hearthworks-26.3-0.1.1.jar",
@@ -12776,9 +13026,7 @@
           "loaders": [
             "Fabric"
           ],
-          "java": [
-            "Java 25"
-          ],
+          "java": [],
           "environments": [
             "Client",
             "Server"
