@@ -42,12 +42,12 @@
   "1700306": {
     "guide": "grand-workshop",
     "title": "Grand Workshop",
-    "intro": "Turn sixteen materials into architectural pieces at five specialist worktables."
+    "intro": "Turn sixteen materials into architectural pieces at five worktables. Choose Core for individual add-ons or Complete for all nineteen collections."
   },
   "1700495": {
     "guide": "grand-workshop-atelier",
     "title": "Grand Workshop Atelier",
-    "intro": "A Minecraft Java 26.3 Fabric modpack that installs Grand Workshop Complete and Fabric API together for a building and furnishing world."
+    "intro": "Build and furnish a world on Fabric 26.3. Atelier 0.9.2 installs Grand Workshop Complete 0.9.2 and Fabric API together."
   },
   "1700322": {
     "guide": "grand-workshop-companions",
@@ -62,7 +62,7 @@
   "1700638": {
     "guide": "grand-workshop-hearthworks",
     "title": "Grand Workshop: Hearthworks",
-    "intro": "Smelt with four furnace designs and dress the same installation with chimneys, flues and plinths."
+    "intro": "Build a compact furnace, hearth oven, tall stove or forge hearth, then finish it with chimneys, flues and plinths. The individual collection uses Grand Workshop Core."
   },
   "1700457": {
     "guide": "grand-workshop-passageways",

@@ -123,9 +123,10 @@ def card(p, workshop):
     bundle_link = ""
     if p["id"] == 1700306:
         names = " ".join(workshop["modules"].values()).lower()
-        pairs = [f'{b["game"]}~{b["loader"]}' for b in workshop["builds"]]
+        current_builds = [b for b in workshop["builds"] if b.get("current", True)]
+        pairs = [f'{b["game"]}~{b["loader"]}' for b in current_builds]
         files_by_id = {f["id"]: f for f in files}
-        downloads = [[b["game"], b["loader"], files_by_id[b["id"]]["downloadUrl"]] for b in workshop["builds"]]
+        downloads = [[b["game"], b["loader"], files_by_id[b["id"]]["downloadUrl"]] for b in current_builds]
         bundle_link = (f'<a class="text-link" href="/collections/" {attrs(collections=names, builds=pairs)}>'
                        f'Browse all {len(workshop["modules"])} collections</a>'
                        f'<a class="text-link" data-complete-download="{h(json.dumps(downloads, separators=(",",":")))}" hidden></a>')
@@ -234,7 +235,11 @@ def file_row(f, names, project, project_files):
     if "optionalPackId" in f:
         pack = project_files[f["optionalPackId"]]
         pack_link = f'<p><a href="{url(pack["downloadUrl"])}">Download optional artwork</a></p>'
-    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{requires}{pack_link}</div>
+    appliance = ""
+    if f.get("distinctApplianceRecipes") == 16:
+        appliance = (f'<p>Craft four appliance designs with a Workshop block and a furnace. '
+                     f'<a href="{WIKI}/mods/grand-workshop-hearthworks/#craft-a-specific-appliance-in-a-2-2-grid">See the four layouts</a></p>')
+    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{requires}{pack_link}{appliance}</div>
 <a class="button" href="{url(f["downloadUrl"])}" aria-label="Download {h(title)}">Download</a>
 <details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{parent_link}{compatibility}{includes}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
 
@@ -292,7 +297,7 @@ def collection_downloads(project, verified):
             raise ValueError(f'Update the shared list for Complete file {build["id"]}')
         library = build.get("library")
         requirement = f' · <a href="{url(library["url"])}">{h(library["label"])}</a>' if library else ''
-        title = f'Minecraft {game} · {loader}'
+        title = f'Minecraft {game} · {loader} · Complete {build["version"]}' if build.get("version") else f'Minecraft {game} · {loader}'
         choices.append(f'''<li class="file" id="file-{release["id"]}" data-record {attrs(game=game, loader=loader)}>
 <div><h3>{h(title)}</h3><p class="meta">{h(build["runtime"])}{requirement}</p></div>
 <a class="button" aria-label="Download Complete for {h(title)}" href="{url(release["downloadUrl"])}">Download Complete</a>
