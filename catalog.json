@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T18:13:29.286537+00:00",
+  "checkedAt": "2026-12-02T18:27:02.119281+00:00",
   "counts": {
     "projects": 18,
-    "files": 536,
-    "primaryFiles": 473,
-    "additionalFiles": 63
+    "files": 538,
+    "primaryFiles": 474,
+    "additionalFiles": 64
   },
   "projects": [
     {
@@ -19,6 +19,70 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/481/639309518859577156.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/carry-quarry/",
       "files": [
+        {
+          "id": 9974275,
+          "name": "Carry & Quarry 0.0.1 editable source for NeoForge 1.21.1",
+          "filename": "carryandquarry-neoforge-1.21.1-0.0.1-editable.zip",
+          "channel": "Release",
+          "date": "2026-12-02T18:22:08.313Z",
+          "bytes": 1265504,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "NeoForge"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9974261,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/9974275",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9974275",
+          "cdnUrl": "https://edge.forgecdn.net/files/9974/275/carryandquarry-neoforge-1.21.1-0.0.1-editable.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "1.21.1",
+            "NeoForge",
+            "Server"
+          ]
+        },
+        {
+          "id": 9974261,
+          "name": "Carry & Quarry 0.0.1 for NeoForge 1.21.1",
+          "filename": "carryandquarry-neoforge-1.21.1-0.0.1.jar",
+          "channel": "Release",
+          "date": "2026-12-02T18:21:44.447Z",
+          "bytes": 1376843,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "NeoForge"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/9974261",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9974261",
+          "cdnUrl": "https://edge.forgecdn.net/files/9974/261/carryandquarry-neoforge-1.21.1-0.0.1.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "1.21.1",
+            "NeoForge",
+            "Server"
+          ],
+          "runtimeVersion": "NeoForge 21.1.267",
+          "carryNeoForgeVerified": true,
+          "optionalPackId": 9965246
+        },
         {
           "id": 9973412,
           "name": "Carry & Quarry 0.0.1 editable source · Forge 1.20.1",
@@ -416,7 +480,8 @@
             "1.21"
           ],
           "loaders": [
-            "Fabric"
+            "Fabric",
+            "NeoForge"
           ],
           "java": [],
           "environments": [
@@ -435,7 +500,22 @@
             "Server"
           ],
           "compatibleModFileIds": [
-            9205319
+            9205319,
+            9974261
+          ],
+          "testedPlatforms": [
+            [
+              "1.21.1",
+              "Fabric"
+            ],
+            [
+              "1.21",
+              "Fabric"
+            ],
+            [
+              "1.21.1",
+              "NeoForge"
+            ]
           ]
         },
         {

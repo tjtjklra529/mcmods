@@ -287,9 +287,12 @@ def file_row(f, names, file_index, pack_library=False):
                      f'Install Praseodymium for {h(games[0])}</a></p>')
     if f.get("hostingGuide"):
         requires += f'<p><a href="{WIKI}{h(f["hostingGuide"])}">Set up an Atelier server</a></p>'
-    if f.get("carryForgeVerified"):
+    if f.get("carryForgeVerified") or f.get("carryNeoForgeVerified"):
+        family, = f["loaders"]
+        game, = f["gameVersions"]
+        anchor = "install-on-" + family.lower() + "-for-minecraft-" + game.replace(".", "-")
         requires += (f'<p>Install this JAR in the <code>mods/</code> folder on each client and the dedicated server. '
-                     f'<a href="{WIKI}/mods/carry-quarry/#install-on-forge-for-minecraft-1-20-1">Forge installation guide</a></p>')
+                     f'<a href="{WIKI}/mods/carry-quarry/#{h(anchor)}">{h(family)} installation guide</a></p>')
     if f.get("cinderFabricHud"):
         requires += (f'<p>Install this optional HUD in the Fabric client’s <code>mods/</code> folder to see the Hearts equipped on your server. '
                      f'<a href="{WIKI}/mods/cinder-tyrant-server-hud-and-resources/?mc=1.21.4#install-on-minecraft-1-21-4">Heart HUD installation guide</a></p>')
@@ -340,6 +343,9 @@ def file_row(f, names, file_index, pack_library=False):
     if f.get("relicOutlines"):
         pack_link = (f'<p>Changes the native mod’s Heart, Shard and Sigil icons. Enable the ZIP in Resource Packs. '
                      f'On Fabric, place it above Fabric Mods. <a href="{WIKI}/mods/cinder-tyrant/#cinder-relic-outlines">Installation</a></p>')
+    if f["id"] == 9965246 and ["1.21.1", "NeoForge"] in f.get("testedPlatforms", []):
+        pack_link += (f'<p>On NeoForge 1.21.1, move Material Shapes above Mod Resources in the selected Resource Packs column, then choose Done. '
+                      f'<a href="{WIKI}/mods/carry-quarry/#install-on-neoforge-for-minecraft-1-21-1">Installation</a></p>')
     for plugin_id, pairs in f.get("serverPlugins", {}).items():
         owner, plugin = file_index[plugin_id]
         scoped = attrs(companion=[f"{g}~{l}" for g, l in pairs])
