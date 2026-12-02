@@ -72,6 +72,29 @@ def version_pairs(file):
     return [(game, loader) for game in file["gameVersions"] for loader in file["loaders"]]
 
 
+def connect_server_artwork(file_index):
+    """Relate exact published files without adding server loaders to client pack metadata."""
+    for row in json.loads((ROOT / "tools/server-artwork.json").read_bytes()):
+        _, pack = file_index[row["pack"]]
+        assert pack["filename"].endswith(".zip") and re.fullmatch(r"[a-f0-9]{40}", row["sha1"])
+        assert row["directUrl"] == pack["cdnUrl"] and urlparse(row["directUrl"]).hostname == "edge.forgecdn.net"
+        pack["hosting"] = row
+        preferred = {}
+        for plugin_id in row["plugins"]:
+            project, plugin = file_index[plugin_id]
+            assert project["kind"] == "Server plugin" and plugin["role"] == "Primary"
+            pairs = [(g, l) for g, l in version_pairs(plugin) if g in pack["gameVersions"]]
+            assert pairs, (pack["id"], plugin_id)
+            plugin.setdefault("serverArtwork", []).append((pack, pairs))
+            for pair in pairs:
+                # Each game/server has one current recommendation on the reverse link.
+                if pair not in preferred or (plugin["date"], plugin_id) > (preferred[pair]["date"], preferred[pair]["id"]):
+                    preferred[pair] = plugin
+        pack["serverPlugins"] = {}
+        for pair, plugin in preferred.items():
+            pack["serverPlugins"].setdefault(plugin["id"], []).append(pair)
+
+
 def attrs(**pairs):
     return " ".join(f'data-{key}="{h("|".join(map(str, val)) if isinstance(val, (list, tuple, set)) else val)}"' for key, val in pairs.items())
 
@@ -122,8 +145,8 @@ def card_downloads(project):
     files = [f for f in project["files"] if f["role"] == "Primary"]
     if project["id"] == 1700306:
         files = [f for f in files if f.get("edition") == "Complete"]
-    choices = [(game, loader, f) for f in files for game in f["gameVersions"]
-               for loader in (f["loaders"] or [""])]
+    choices = [(game, loader, f) for f in files
+               for game, loader in (version_pairs(f) if f["loaders"] else [(g, "") for g in f["gameVersions"]])]
     choices.sort(key=lambda c: (c[2]["channel"] == "Release", bool(re.fullmatch(r"[\d.]+", c[0])),
                                 natural(c[0]), c[2]["date"], c[2]["id"]), reverse=True)
     links = {}
@@ -217,13 +240,13 @@ def homepage(projects, bundles, workshop):
 <div class="hero-links"><a class="button" href="#projects">Browse downloads</a><a class="text-link" href="{WIKI}/">Read the mod guides</a></div></div>
 <figure {promo(feature, latest, intro(feature))}><a href="{local_route(feature)}" aria-label="View Cinder Tyrant downloads"><img src="/assets/cinder-arena.png" width="1440" height="900" fetchpriority="high" alt="The Cinder Tyrant in its stone arena, between two blazing braziers."></a><figcaption><a href="{local_route(feature)}">Cinder Tyrant</a><a class="capture-download" href="{url(latest["downloadUrl"])}">Download for Fabric 26.3</a></figcaption></figure></section>
 <section class="library" id="projects"><div class="section-heading"><h2>Projects</h2><p class="total" data-count="project" role="status">{len(projects)} projects</p></div>
-<nav class="collection-links" aria-label="Download libraries"><a href="/server-plugins/">Server plugins</a><a href="/resource-packs/">Resource packs</a></nav>{controls}<p class="empty" data-empty hidden>No projects match these filters.</p>
+<nav class="collection-links" aria-label="Download libraries"><a href="/server-plugins/" data-library>Server plugins</a><a href="/resource-packs/" data-library>Resource packs</a></nav>{controls}<p class="empty" data-empty hidden>No projects match these filters.</p>
 <div class="projects">{"".join(card(p, workshop) for p in projects)}</div></section>{collection_list(bundles, complete_promo)}
 <section class="library" data-promo-group><h2>Included in other downloads</h2><div class="projects">{"".join(integrations)}</div></section>'''
     return page("Minecraft downloads", "Minecraft mods, modpacks, resource packs and server plugins by Pixistone (TurtleThePro820). Choose your Minecraft version and download from CurseForge.", "/", body, home=True)
 
 
-def file_row(f, names, file_index):
+def file_row(f, names, file_index, pack_library=False):
     channel = str(f["channel"])
     role = str(f.get("role") or "")
     games = f.get("gameVersions") or []
@@ -237,6 +260,8 @@ def file_row(f, names, file_index):
     if role and role.lower() not in ("primary", "main", "release", "standalone", "main file", "primary file"):
         meta.append(role.replace("_"," ").replace("-"," "))
     search = " ".join([title, f["filename"], *meta]).lower()
+    if pack_library:
+        search += " " + file_index[f["id"]][0]["name"].lower()
     extra = [f.get("runtimeVersion"), *(f.get("java") or []), *(f.get("environments") or [])]
     date = str(f["date"])[:10]
     size = int(f.get("bytes") or 0)
@@ -270,11 +295,22 @@ def file_row(f, names, file_index):
         owner, mod = file_index[fid]
         peer_links.append(f'<a href="{local_route(owner)}#file-{fid}">{h(mod["name"])}</a>')
     compatibility = "<p>Also tested with " + ", ".join(peer_links) + "</p>" if peer_links else ""
+    filter_pairs = version_pairs(f)
+    if pack_library and f.get("serverPlugins"):
+        filter_pairs = [pair for pairs in f["serverPlugins"].values() for pair in pairs]
+        loaders = sorted({loader for _, loader in filter_pairs})
+    if f.get("serverPlugins"):
+        search += " " + " ".join(file_index[pid][0]["name"].lower() for pid in f["serverPlugins"])
     attributes = attrs(game=games, loader=loaders, channel=channel, role=role, search=search)
-    if "testedPlatforms" in f:
-        attributes += " " + attrs(pairs=[f"{g}~{l}" for g, l in version_pairs(f)])
+    if "testedPlatforms" in f or (pack_library and f.get("serverPlugins")):
+        attributes += " " + attrs(pairs=[f"{g}~{l}" for g, l in filter_pairs])
     pack_link = ""
-    if "optionalPackId" in f:
+    if f.get("serverArtwork"):
+        for pack, pairs in f["serverArtwork"]:
+            versions = ", ".join(sorted({g for g, _ in pairs}, key=natural, reverse=True))
+            scoped = attrs(companion=[f"{g}~{l}" for g, l in pairs])
+            pack_link += f'<p {scoped}><a href="{url(pack["downloadUrl"])}">Download optional artwork for {h(versions)}</a></p>'
+    elif "optionalPackId" in f:
         _, pack = file_index[f["optionalPackId"]]
         link_label = "Download optional artwork · Appliance Icons" if pack.get("hearthworksIcons") else "Download optional artwork"
         pack_link = f'<p><a href="{url(pack["downloadUrl"])}">{link_label}</a></p>'
@@ -282,6 +318,22 @@ def file_row(f, names, file_index):
         order = " In Resource Packs, move Appliance Icons above Fabric Mods." if games == ["1.19.2"] else ""
         pack_link = (f'<p>Install Grand Workshop Complete, or Hearthworks and its matching Core.{order} '
                      f'<a href="{WIKI}/mods/grand-workshop-hearthworks/">Hearthworks guide</a></p>')
+    for plugin_id, pairs in f.get("serverPlugins", {}).items():
+        owner, plugin = file_index[plugin_id]
+        scoped = attrs(companion=[f"{g}~{l}" for g, l in pairs])
+        versions = ", ".join(sorted({g for g, _ in pairs}, key=natural, reverse=True))
+        platforms = ", ".join(sorted({l for _, l in pairs}))
+        pack_link += (f'<p {scoped}>For <a href="{local_route(owner)}#file-{plugin_id}">{h(owner["name"])}</a>'
+                      f' · {h(versions)} · {h(platforms)}</p>')
+    hosting = ""
+    if f.get("hosting"):
+        info = f["hosting"]
+        hosting = (f'<p><a href="{h(info["directUrl"])}">Direct ZIP for server configuration</a> · '
+                   f'SHA-1 <code>{h(info["sha1"])}</code></p>')
+    if f["id"] == 9740372:
+        corrected = file_index[9855334][1]
+        pack_link = (f'<p>Minecraft 26.1.2 warns about this older pack format. '
+                     f'<a href="{url(corrected["downloadUrl"])}">Download the corrected 0.0.2 pack</a>.</p>')
     appliance = ""
     if f.get("distinctApplianceRecipes") == 16:
         appliance = (f'<p>Craft four appliance designs with a Workshop block and a furnace. '
@@ -298,7 +350,7 @@ def file_row(f, names, file_index):
         actions = '<div class="file-actions">' + "".join(links) + "</div>"
     return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{requires}{pack_link}{appliance}</div>
 {actions}
-<details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{parent_link}{compatibility}{includes}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
+<details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{hosting}{parent_link}{compatibility}{includes}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
 
 
 def project_page(p, names, bundles, file_index):
@@ -344,17 +396,20 @@ def download_library(projects, names, file_index, plugins=False):
     title = "Server plugins" if plugins else "Resource packs"
     route = "/server-plugins/" if plugins else "/resource-packs/"
     summary = ("Choose the Minecraft version and server software you run. Put the downloaded JAR in your server’s plugins folder and restart the server."
-               if plugins else "Choose artwork for your Minecraft version. File details list the mods or server plugins each pack goes with.")
+               if plugins else "Choose your Minecraft version and the mod loader or server you play on. Server artwork goes on the client. Open File details for the direct ZIP address and SHA-1 to use in your server configuration.")
     files = rows
     selector = options("game","Minecraft version",facet(files, "gameVersions"), "All versions")
     if plugins:
         selector += options("loader","Server software",facet(files, "loaders"),"All servers")
     else:
-        selector += options("loader","Companion mod loader",facet(files, "loaders"),"All packs")
+        platforms = set(facet(files, "loaders"))
+        for f in files:
+            platforms.update(l for pairs in f.get("serverPlugins", {}).values() for _, l in pairs)
+        selector += options("loader","Mod loader or server",sorted(platforms),"All platforms")
     body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / {title}</p>
 <header class="project-head"><div><h1>{title}</h1><p class="intro">{h(summary)}</p></div></header>
 <section class="library"><div class="section-heading"><h2>{noun.title()} downloads</h2><p class="total" role="status" data-count="file">{file_count(len(rows))}</p></div>
-{filters(f"Search {noun}s",selector,f"{noun.title()} name or version")}<p class="empty" hidden data-empty>No {noun}s match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index) for f in files)}</ul></section>'''
+{filters(f"Search {noun}s",selector,f"{noun.title()} name or version")}<p class="empty" hidden data-empty>No {noun}s match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index,pack_library=not plugins) for f in files)}</ul></section>'''
     return page(title,summary,route,body)
 
 
@@ -400,6 +455,7 @@ def main():
                       key=lambda p: (ORDER.index(p["id"]) if p["id"] in ORDER else len(ORDER),p["name"].casefold()))
     names = {p["id"]:p for p in projects}
     file_index = {f["id"]: (p, f) for p in projects for f in p["files"]}
+    connect_server_artwork(file_index)
     bundles = catalog["bundledCollections"]
     for item in bundles:
         if not any(f["id"] == item["fileId"] and f.get("edition") == "Complete" and f["downloadUrl"] == item["downloadUrl"]

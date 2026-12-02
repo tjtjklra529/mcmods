@@ -15,9 +15,18 @@
     .map(link => [link.closest('[data-record]'), { link, choices: JSON.parse(link.dataset.cardDownload) }]));
   for (const control of controls) {
     const saved = params.get(control.name) || '';
-    if (control.tagName !== 'SELECT' || [...control.options].some(option => option.value === saved)) {
-      control.value = saved;
+    if (saved && control.tagName === 'SELECT' && ![...control.options].some(option => option.value === saved)) {
+      control.add(new Option(saved, saved));
     }
+    control.value = saved;
+  }
+  function carryPlatform(link, game, loader) {
+    const target = new URL(link.getAttribute('href'), location.origin);
+    for (const [key, value] of [['game', game], ['loader', loader]]) {
+      if (value) target.searchParams.set(key, value);
+      else target.searchParams.delete(key);
+    }
+    link.href = target.pathname + target.search + target.hash;
   }
   function filter(updateUrl) {
     let visible = 0;
@@ -36,6 +45,9 @@
       const searchable = (row.dataset.search || '') + (compatibleBundle ? ' ' + bundle.dataset.collections : '');
       const matches = correctPair && matchesFilters(row, searchable);
       row.hidden = !matches;
+      for (const companion of row.querySelectorAll('[data-companion]')) {
+        companion.hidden = !companion.dataset.companion.split('|').some(pair => matchesPlatform(...pair.split('~')));
+      }
       const downloads = cardDownloads.get(row);
       if (downloads) {
         const { link, choices } = downloads;
@@ -53,16 +65,13 @@
       }
       if (cardDownloads.has(row)) {
         for (const link of row.querySelectorAll('a[href^="/projects/"], a[href^="/collections/"]')) {
-          const target = new URL(link.getAttribute('href'), location.origin);
-          for (const key of ['game', 'loader']) {
-            const value = form.elements.namedItem(key)?.value;
-            if (value) target.searchParams.set(key, value);
-            else target.searchParams.delete(key);
-          }
-          link.href = target.pathname + target.search + target.hash;
+          carryPlatform(link, selectedGame, selectedLoader);
         }
       }
       if (matches) visible++;
+    }
+    for (const link of document.querySelectorAll('[data-library]')) {
+      carryPlatform(link, selectedGame, selectedLoader);
     }
     if (completeLink) {
       const choices = completeDownloads.filter(([game,loader]) => matchesPlatform(game,loader));

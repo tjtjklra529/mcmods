@@ -1,0 +1,88 @@
+[
+  {
+    "pack": 9747630,
+    "sha1": "391fcd942cff0242381ad731f3d78305355b3840",
+    "directUrl": "https://edge.forgecdn.net/files/9747/630/cinder-tyrant-rewards-0.0.1-mc1.20.1.zip",
+    "plugins": [
+      9859391,
+      9854535,
+      9747605
+    ]
+  },
+  {
+    "pack": 9747790,
+    "sha1": "a6fd4cbfd531c2f00b135962711b21d95c505b92",
+    "directUrl": "https://edge.forgecdn.net/files/9747/790/cinder-tyrant-rewards-0.0.1-mc1.20.2.zip",
+    "plugins": [
+      9859660,
+      9854536,
+      9747772
+    ]
+  },
+  {
+    "pack": 9747793,
+    "sha1": "18f708ae851b042c7503d5735b15d708b266393a",
+    "directUrl": "https://edge.forgecdn.net/files/9747/793/cinder-tyrant-rewards-0.0.1-mc1.20.4.zip",
+    "plugins": [
+      9969458,
+      9859663,
+      9854537,
+      9747776
+    ]
+  },
+  {
+    "pack": 9747794,
+    "sha1": "739d1d9adaf3b0fafdb449051f53a0bbf7bda681",
+    "directUrl": "https://edge.forgecdn.net/files/9747/794/cinder-tyrant-rewards-0.0.1-mc1.20.6.zip",
+    "plugins": [
+      9859665,
+      9854539,
+      9747778
+    ]
+  },
+  {
+    "pack": 9747796,
+    "sha1": "8e032565fdad18625d5643d9f2f6d72c2f5306ae",
+    "directUrl": "https://edge.forgecdn.net/files/9747/796/cinder-tyrant-rewards-0.0.1-mc1.21.1.zip",
+    "plugins": [
+      9965094,
+      9859667,
+      9854498,
+      9747781
+    ]
+  },
+  {
+    "pack": 9751698,
+    "sha1": "87077dfe5691dbe918924f7d18b38bc9574e2cba",
+    "directUrl": "https://edge.forgecdn.net/files/9751/698/heedless-horticulture-server-items-1.20.1-0.0.3.zip",
+    "plugins": [
+      9751674
+    ]
+  },
+  {
+    "pack": 9751706,
+    "sha1": "1790f7d3c053305adac4b4baf5b8d6251088fc47",
+    "directUrl": "https://edge.forgecdn.net/files/9751/706/heedless-horticulture-server-items-1.20.4-0.0.3.zip",
+    "plugins": [
+      9751674
+    ]
+  },
+  {
+    "pack": 9751708,
+    "sha1": "c7302140a99c551df5f083a0e224ca04513a5313",
+    "directUrl": "https://edge.forgecdn.net/files/9751/708/heedless-horticulture-server-items-26.3-0.0.3.zip",
+    "plugins": [
+      9751674
+    ]
+  },
+  {
+    "pack": 9855334,
+    "sha1": "fdad31fe759de412a7131b4e4175733f8f53dd35",
+    "directUrl": "https://edge.forgecdn.net/files/9855/334/useful-stuff-server-resources-26.1.2-0.0.2.zip",
+    "plugins": [
+      9740563,
+      9740555,
+      9740541
+    ]
+  }
+]
