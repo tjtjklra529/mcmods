@@ -245,7 +245,7 @@ def homepage(projects, bundles, workshop):
 <div class="card-action"><a href="{url(file["downloadUrl"])}">Download {h(project["name"])}</a>
 <span class="meta">{h(version)}</span></div></article>''')
     body = f'''<section class="hero"><div><p class="byline">Pixistone / TurtleThePro820</p>
-<h1>Minecraft<br><span>downloads</span></h1><p class="hero-copy">My mods, server plugins and resource packs. Pick your project and Minecraft version to get the file from CurseForge.</p>
+<h1>Minecraft<br><span>downloads</span></h1><p class="hero-copy">My mods, server plugins and resource packs. Choose your Minecraft version and loader to download the matching file from CurseForge.</p>
 <div class="hero-links"><a class="button" href="#projects">Browse downloads</a><a class="text-link" href="{WIKI}/">Read the mod guides</a></div></div>
 <figure {promo(feature, latest, intro(feature))}><a href="{local_route(feature)}" aria-label="View Cinder Tyrant downloads"><img src="/assets/cinder-arena.png" width="1440" height="900" fetchpriority="high" alt="The Cinder Tyrant in its stone arena, between two blazing braziers."></a><figcaption><a href="{local_route(feature)}">Cinder Tyrant</a><a class="capture-download" href="{url(latest["downloadUrl"])}">Download for Fabric 26.3</a></figcaption></figure></section>
 <section class="library" id="projects"><div class="section-heading"><h2>Projects</h2><p class="total" data-count="project" role="status">{len(projects)} projects</p></div>
@@ -286,7 +286,12 @@ def file_row(f, names, file_index, pack_library=False):
         dep_name = dep.get("fileLabel") or dep.get("name") or named.get("name")
         if dep_url and dep_name:
             links = included if relation == "includes" else dependencies
-            links.append(f'<a href="{url(dep_url)}">{h(dep_name)}</a>')
+            label = f'<a href="{url(dep_url)}">{h(dep_name)}</a>'
+            choices = dep.get("filesByGame", {})
+            if choices:
+                installs = [f'<a href="{url(pin["fileUrl"])}">Minecraft {h(game)}</a>' for game,pin in choices.items()]
+                label += ' (' + ' or '.join(installs) + ')'
+            links.append(label)
     technical = h(words([x for x in [date, weight, *extra] if x]))
     requires = '<p class="requirements">Requires ' + ", ".join(dependencies) + "</p>" if dependencies else ""
     if file_index[f["id"]][0]["id"] == 1702292 and f["role"] == "Primary" and len(games) == 1:
@@ -311,10 +316,15 @@ def file_row(f, names, file_index, pack_library=False):
         anchor = "install-on-" + family.lower() + "-for-minecraft-" + game.replace(".", "-")
         requires += (f'<p>Install this JAR in the <code>mods/</code> folder on each client and the dedicated server. '
                      f'<a href="{WIKI}/mods/carry-quarry/#{h(anchor)}">{h(family)} installation guide</a></p>')
+    if f.get("verifiedStackedBindles"):
+        requires += (f'<p><a href="{WIKI}/mods/carry-quarry/#split-a-stack-of-loaded-bindles-on-fabric-1-21-11">'
+                     'How to split a loaded bindle and keep its cargo</a></p>')
     if f.get("cinderFabricHud"):
-        game, = f["gameVersions"]
-        requires += (f'<p>Install this optional HUD in the Fabric client’s <code>mods/</code> folder to see the Hearts equipped on your server. '
-                     f'<a href="{WIKI}/mods/cinder-tyrant-server-hud-and-resources/?mc={h(game)}#install-on-minecraft-{h(game.replace(".","-"))}">Heart HUD installation guide</a></p>')
+        guides = [f'<a href="{WIKI}/mods/cinder-tyrant-server-hud-and-resources/?mc={h(game)}#install-on-minecraft-{h(game.replace(".","-"))}">'
+                  + ('Heart HUD installation guide' if len(f["gameVersions"]) == 1 else 'Install on Minecraft ' + h(game)) + '</a>'
+                  for game in f["gameVersions"]]
+        requires += ('<p>Install this optional HUD in the Fabric client’s <code>mods/</code> folder to see the Hearts equipped on your server. '
+                     + ' · '.join(guides) + '</p>')
     if f.get("standaloneCultivationCore") or f.get("cultivationFabricCore"):
         requires += (f'<p>Install Cultivation with its matching Core on each client and server. '
                      f'<a href="{WIKI}/mods/grand-workshop-cultivation/#cultivation-{f["id"]}">{h(loaders[0])} {h(games[0])} installation guide</a></p>')

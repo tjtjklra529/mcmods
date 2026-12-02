@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T22:29:57.425312+00:00",
+  "checkedAt": "2026-12-02T23:20:19.516014+00:00",
   "counts": {
     "projects": 18,
-    "files": 572,
-    "primaryFiles": 486,
-    "additionalFiles": 86
+    "files": 586,
+    "primaryFiles": 489,
+    "additionalFiles": 97
   },
   "projects": [
     {
@@ -19,6 +19,81 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/481/639309518859577156.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/carry-quarry/",
       "files": [
+        {
+          "id": 9979317,
+          "name": "Carry & Quarry 0.3.62 editable source · Fabric 1.21.11",
+          "filename": "carryandquarry-1.21.11-0.3.62-editable.zip",
+          "channel": "Release",
+          "date": "2026-12-02T23:00:57.25Z",
+          "bytes": 2037163,
+          "gameVersions": [
+            "1.21.11"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9979281,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/9979317",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9979317",
+          "cdnUrl": "https://edge.forgecdn.net/files/9979/317/carryandquarry-1.21.11-0.3.62-editable.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "1.21.11"
+          ]
+        },
+        {
+          "id": 9979281,
+          "name": "Carry & Quarry 0.3.62 · Fabric 1.21.11",
+          "filename": "carryandquarry-1.21.11-0.3.62-port.1.21.11.jar",
+          "channel": "Release",
+          "date": "2026-12-02T22:56:40.4Z",
+          "bytes": 1332961,
+          "gameVersions": [
+            "1.21.11"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/9979281",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9979281",
+          "cdnUrl": "https://edge.forgecdn.net/files/9979/281/carryandquarry-1.21.11-0.3.62-port.1.21.11.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8525513,
+              "fileLabel": "Fabric API 0.141.6+1.21.11",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8525513",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "1.21.11"
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "verifiedStackedBindles": true,
+          "optionalPackId": 9965600,
+          "sourceFileId": 9979317
+        },
         {
           "id": 9974275,
           "name": "Carry & Quarry 0.0.1 editable source for NeoForge 1.21.1",
@@ -312,6 +387,9 @@
             "Fabric",
             "Server",
             "1.21.11"
+          ],
+          "compatibleModFileIds": [
+            9979281
           ]
         },
         {
@@ -1105,9 +1183,7 @@
           "loaders": [
             "Fabric"
           ],
-          "java": [
-            "Java 21"
-          ],
+          "java": [],
           "environments": [
             "Client",
             "Server"
@@ -6713,6 +6789,319 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/",
       "files": [
         {
+          "id": 9979633,
+          "name": "Cinder Heart HUD 0.0.1 editable source · Fabric 1.21.7 and 1.21.8",
+          "filename": "cinder-tyrant-server-hud-0.0.1-mc1.21.7-1.21.8-fabric-source.zip",
+          "channel": "Release",
+          "date": "2026-12-02T23:13:50.153Z",
+          "bytes": 60945,
+          "gameVersions": [
+            "1.21.8",
+            "1.21.7"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9979357,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9979633",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9979633",
+          "cdnUrl": "https://edge.forgecdn.net/files/9979/633/cinder-tyrant-server-hud-0.0.1-mc1.21.7-1.21.8-fabric-source.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.8",
+            "1.21.7"
+          ]
+        },
+        {
+          "id": 9979632,
+          "name": "Cinder Heart HUD 0.0.1 · Fabric 1.21.7 and 1.21.8",
+          "filename": "cinder-tyrant-server-hud-0.0.1-mc1.21.7-1.21.8-fabric.jar",
+          "channel": "Release",
+          "date": "2026-12-02T23:13:47.677Z",
+          "bytes": 8907,
+          "gameVersions": [
+            "1.21.8",
+            "1.21.7"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client"
+          ],
+          "role": "Optional client HUD",
+          "parentId": 9979357,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9979632",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9979632",
+          "cdnUrl": "https://edge.forgecdn.net/files/9979/632/cinder-tyrant-server-hud-0.0.1-mc1.21.7-1.21.8-fabric.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "filesByGame": {
+                "1.21.7": {
+                  "fileId": 6749190,
+                  "fileLabel": "Fabric API 0.129.0+1.21.7",
+                  "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6749190"
+                },
+                "1.21.8": {
+                  "fileId": 7228829,
+                  "fileLabel": "Fabric API 0.136.1+1.21.8",
+                  "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/7228829"
+                }
+              },
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+            }
+          ],
+          "gameVersionTags": [
+            "1.21.8",
+            "1.21.7"
+          ],
+          "cinderFabricHud": true,
+          "sharedHudEvidence": "cinder-server-hud-fabric-1.21.7-1.21.8-2026-12-02",
+          "sourceFileId": 9979633,
+          "runtimeVersion": "Fabric Loader 0.16.14+"
+        },
+        {
+          "id": 9979367,
+          "name": "Cinder Tyrant Server 0.0.3 editable source · Minecraft 1.21.7 and 1.21.8",
+          "filename": "cinder-tyrant-server-0.0.3-mc1.21.7-1.21.8-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T23:02:59.123Z",
+          "bytes": 20408,
+          "gameVersions": [
+            "1.21.8",
+            "1.21.7"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9979357,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9979367",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9979367",
+          "cdnUrl": "https://edge.forgecdn.net/files/9979/367/cinder-tyrant-server-0.0.3-mc1.21.7-1.21.8-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.8",
+            "1.21.7"
+          ]
+        },
+        {
+          "id": 9979366,
+          "name": "Cinder Tyrant boss and reward artwork 0.0.1 · Minecraft 1.21.7 and 1.21.8",
+          "filename": "cinder-tyrant-rewards-0.0.1-mc1.21.7-1.21.8.zip",
+          "channel": "Release",
+          "date": "2026-12-02T23:02:57.007Z",
+          "bytes": 8476,
+          "gameVersions": [
+            "1.21.8",
+            "1.21.7"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9979357,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9979366",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9979366",
+          "cdnUrl": "https://edge.forgecdn.net/files/9979/366/cinder-tyrant-rewards-0.0.1-mc1.21.7-1.21.8.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.8",
+            "1.21.7"
+          ],
+          "serverArtworkHost": {
+            "pack": 9979366,
+            "sha1": "a9d844e09eb7dda978f302e253633d5695ff256b",
+            "directUrl": "https://edge.forgecdn.net/files/9979/366/cinder-tyrant-rewards-0.0.1-mc1.21.7-1.21.8.zip",
+            "plugins": [
+              9979357
+            ]
+          }
+        },
+        {
+          "id": 9979357,
+          "name": "Cinder Tyrant Server Edition 0.0.3 · Minecraft 1.21.7 and 1.21.8",
+          "filename": "cinder-tyrant-server-0.0.3-mc1.21.7-1.21.8.jar",
+          "channel": "Release",
+          "date": "2026-12-02T23:02:38.253Z",
+          "bytes": 42257,
+          "gameVersions": [
+            "1.21.8",
+            "1.21.7"
+          ],
+          "loaders": [
+            "Paper",
+            "Spigot",
+            "CraftBukkit"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9979357",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9979357",
+          "cdnUrl": "https://edge.forgecdn.net/files/9979/357/cinder-tyrant-server-0.0.3-mc1.21.7-1.21.8.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.8",
+            "1.21.7"
+          ],
+          "nativeServerVerified": true,
+          "serverSourceFileId": 9979367,
+          "optionalPackId": 9979366
+        },
+        {
+          "id": 9979173,
+          "name": "Cinder Heart HUD 0.0.2 sources for Fabric 1.21.5",
+          "filename": "cinder-tyrant-server-hud-0.0.2-mc1.21.5-fabric-source.zip",
+          "channel": "Release",
+          "date": "2026-12-02T22:49:29.68Z",
+          "bytes": 61538,
+          "gameVersions": [
+            "1.21.5"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9974886,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9979173",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9979173",
+          "cdnUrl": "https://edge.forgecdn.net/files/9979/173/cinder-tyrant-server-hud-0.0.2-mc1.21.5-fabric-source.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.5"
+          ]
+        },
+        {
+          "id": 9979172,
+          "name": "Cinder Heart HUD 0.0.2 for Fabric 1.21.5",
+          "filename": "cinder-tyrant-server-hud-0.0.2-mc1.21.5-fabric.jar",
+          "channel": "Release",
+          "date": "2026-12-02T22:49:28.11Z",
+          "bytes": 10646,
+          "gameVersions": [
+            "1.21.5"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client"
+          ],
+          "role": "Optional client HUD",
+          "parentId": 9974886,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9979172",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9979172",
+          "cdnUrl": "https://edge.forgecdn.net/files/9979/172/cinder-tyrant-server-hud-0.0.2-mc1.21.5-fabric.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 6863346,
+              "fileLabel": "Fabric API 0.128.2+1.21.5",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6863346"
+            }
+          ],
+          "gameVersionTags": [
+            "1.21.5"
+          ],
+          "cinderFabricHud": true,
+          "hotbarBorderFixed": true,
+          "sourceFileId": 9979173,
+          "runtimeVersion": "Fabric Loader 0.16.14+"
+        },
+        {
+          "id": 9979171,
+          "name": "Cinder Heart HUD 0.0.2 sources for Fabric 1.21.4",
+          "filename": "cinder-tyrant-server-hud-0.0.2-mc1.21.4-fabric-source.zip",
+          "channel": "Release",
+          "date": "2026-12-02T22:49:26.063Z",
+          "bytes": 61535,
+          "gameVersions": [
+            "1.21.4"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9972940,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9979171",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9979171",
+          "cdnUrl": "https://edge.forgecdn.net/files/9979/171/cinder-tyrant-server-hud-0.0.2-mc1.21.4-fabric-source.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.4"
+          ]
+        },
+        {
+          "id": 9979170,
+          "name": "Cinder Heart HUD 0.0.2 for Fabric 1.21.4",
+          "filename": "cinder-tyrant-server-hud-0.0.2-mc1.21.4-fabric.jar",
+          "channel": "Release",
+          "date": "2026-12-02T22:49:23.983Z",
+          "bytes": 10644,
+          "gameVersions": [
+            "1.21.4"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client"
+          ],
+          "role": "Optional client HUD",
+          "parentId": 9972940,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9979170",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9979170",
+          "cdnUrl": "https://edge.forgecdn.net/files/9979/170/cinder-tyrant-server-hud-0.0.2-mc1.21.4-fabric.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 6863303,
+              "fileLabel": "Fabric API 0.119.4+1.21.4",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6863303"
+            }
+          ],
+          "gameVersionTags": [
+            "1.21.4"
+          ],
+          "cinderFabricHud": true,
+          "hotbarBorderFixed": true,
+          "sourceFileId": 9979171,
+          "runtimeVersion": "Fabric Loader 0.16.14+"
+        },
+        {
           "id": 9977950,
           "name": "Cinder Tyrant Server Heart HUD 0.0.1 · Editable source · Fabric 1.21.6",
           "filename": "cinder-tyrant-server-hud-0.0.1-mc1.21.6-fabric-source.zip",
@@ -8191,6 +8580,35 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop/",
       "files": [
         {
+          "id": 9979413,
+          "name": "Grand Workshop Complete 0.0.3 editable sources · Forge 1.20.1",
+          "filename": "grand-workshop-complete-forge-mc1.20.1-0.0.3-sources-portable.zip",
+          "channel": "Release",
+          "date": "2026-12-02T23:04:48.807Z",
+          "bytes": 2228414,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9977827,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9979413",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/9979413",
+          "cdnUrl": "https://edge.forgecdn.net/files/9979/413/grand-workshop-complete-forge-mc1.20.1-0.0.3-sources-portable.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Forge",
+            "Server"
+          ],
+          "edition": "Complete"
+        },
+        {
           "id": 9978055,
           "name": "Grand Workshop · English Worktable Names 0.0.1 · Minecraft 1.20.1–26.3",
           "filename": "grand-workshop-worktable-names-1.20.1-26.3-0.0.1.zip",
@@ -8402,6 +8820,7 @@
           ],
           "edition": "Complete",
           "runtimeVersion": "Forge 47.4.28",
+          "sourceFileId": 9979413,
           "distinctApplianceRecipes": 16
         },
         {
@@ -18114,6 +18533,80 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/487/639309519013673395.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-passageways/",
       "files": [
+        {
+          "id": 9979270,
+          "name": "Grand Workshop Passageways 0.0.1 sources · Forge 1.20.1",
+          "filename": "gw-passageways-forge-0.0.1-mc1.20.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T22:56:22.003Z",
+          "bytes": 86955,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9979256,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-passageways/files/9979270",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-passageways/download/9979270",
+          "cdnUrl": "https://edge.forgecdn.net/files/9979/270/gw-passageways-forge-0.0.1-mc1.20.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Forge",
+            "Server"
+          ]
+        },
+        {
+          "id": 9979256,
+          "name": "Grand Workshop Passageways 0.0.1 · Forge 1.20.1",
+          "filename": "gw-passageways-forge-0.0.1-mc1.20.1.jar",
+          "channel": "Release",
+          "date": "2026-12-02T22:55:52.34Z",
+          "bytes": 76337,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-passageways/files/9979256",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-passageways/download/9979256",
+          "cdnUrl": "https://edge.forgecdn.net/files/9979/256/gw-passageways-forge-0.0.1-mc1.20.1.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9858853,
+              "fileLabel": "Grand Workshop Core 0.0.1 for Forge 1.20.1",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9858853"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Forge",
+            "Server"
+          ],
+          "runtimeVersion": "Forge 47.4.28",
+          "standalonePassagewaysCore": 9858853,
+          "sourceFileId": 9979270
+        },
         {
           "id": 9862212,
           "name": "Grand Workshop: Passageways 0.1.1 for Fabric 26.3",
