@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T19:04:17.962054+00:00",
+  "checkedAt": "2026-12-02T19:13:13.567228+00:00",
   "counts": {
     "projects": 18,
-    "files": 549,
+    "files": 551,
     "primaryFiles": 479,
-    "additionalFiles": 70
+    "additionalFiles": 72
   },
   "projects": [
     {
@@ -6713,6 +6713,73 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/",
       "files": [
         {
+          "id": 9975388,
+          "name": "Cinder Heart HUD 0.0.1 · Fabric 1.21.5 editable source",
+          "filename": "cinder-tyrant-server-hud-0.0.1-mc1.21.5-fabric-source.zip",
+          "channel": "Release",
+          "date": "2026-12-02T19:09:12.197Z",
+          "bytes": 61538,
+          "gameVersions": [
+            "1.21.5"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9974886,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9975388",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9975388",
+          "cdnUrl": "https://edge.forgecdn.net/files/9975/388/cinder-tyrant-server-hud-0.0.1-mc1.21.5-fabric-source.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.5"
+          ]
+        },
+        {
+          "id": 9975385,
+          "name": "Cinder Heart HUD 0.0.1 for Fabric 1.21.5",
+          "filename": "cinder-tyrant-server-hud-0.0.1-mc1.21.5-fabric.jar",
+          "channel": "Release",
+          "date": "2026-12-02T19:09:09.66Z",
+          "bytes": 10646,
+          "gameVersions": [
+            "1.21.5"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client"
+          ],
+          "role": "Optional client HUD",
+          "parentId": 9974886,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9975385",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9975385",
+          "cdnUrl": "https://edge.forgecdn.net/files/9975/385/cinder-tyrant-server-hud-0.0.1-mc1.21.5-fabric.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 6863346,
+              "fileLabel": "Fabric API 0.128.2+1.21.5",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6863346"
+            }
+          ],
+          "gameVersionTags": [
+            "1.21.5"
+          ],
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "cinderFabricHud": true,
+          "sourceFileId": 9975388
+        },
+        {
           "id": 9974893,
           "name": "Cinder Tyrant Server Edition 0.0.3 · Sources for Minecraft 1.21.5",
           "filename": "cinder-tyrant-server-0.0.3-mc1.21.5-sources.zip",
@@ -6799,6 +6866,7 @@
             "1.21.5"
           ],
           "nativeServerVerified": true,
+          "serverSourceFileId": 9974893,
           "optionalPackId": 9974890
         },
         {
@@ -6955,6 +7023,7 @@
             "1.21.4"
           ],
           "nativeServerVerified": true,
+          "serverSourceFileId": 9972975,
           "optionalPackId": 9972967
         },
         {

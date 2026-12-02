@@ -302,8 +302,9 @@ def file_row(f, names, file_index, pack_library=False):
         requires += (f'<p>Install this JAR in the <code>mods/</code> folder on each client and the dedicated server. '
                      f'<a href="{WIKI}/mods/carry-quarry/#{h(anchor)}">{h(family)} installation guide</a></p>')
     if f.get("cinderFabricHud"):
+        game, = f["gameVersions"]
         requires += (f'<p>Install this optional HUD in the Fabric client’s <code>mods/</code> folder to see the Hearts equipped on your server. '
-                     f'<a href="{WIKI}/mods/cinder-tyrant-server-hud-and-resources/?mc=1.21.4#install-on-minecraft-1-21-4">Heart HUD installation guide</a></p>')
+                     f'<a href="{WIKI}/mods/cinder-tyrant-server-hud-and-resources/?mc={h(game)}#install-on-minecraft-{h(game.replace(".","-"))}">Heart HUD installation guide</a></p>')
     if f.get("standaloneCultivationCore"):
         requires += (f'<p>Install Cultivation with its matching Core on each client and server. '
                      f'<a href="{WIKI}/mods/grand-workshop-cultivation/?mc=1.21.1#installation-and-edition">Cultivation installation guide</a></p>')
