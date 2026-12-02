@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T17:08:13.325746+00:00",
+  "checkedAt": "2026-12-02T17:44:45.255647+00:00",
   "counts": {
     "projects": 18,
-    "files": 528,
-    "primaryFiles": 470,
-    "additionalFiles": 58
+    "files": 530,
+    "primaryFiles": 471,
+    "additionalFiles": 59
   },
   "projects": [
     {
@@ -19,6 +19,70 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/481/639309518859577156.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/carry-quarry/",
       "files": [
+        {
+          "id": 9973412,
+          "name": "Carry & Quarry 0.0.1 editable source · Forge 1.20.1",
+          "filename": "carryandquarry-forge-1.20.1-0.0.1-editable.zip",
+          "channel": "Release",
+          "date": "2026-12-02T17:39:07.343Z",
+          "bytes": 1295887,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9973248,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/9973412",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9973412",
+          "cdnUrl": "https://edge.forgecdn.net/files/9973/412/carryandquarry-forge-1.20.1-0.0.1-editable.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Forge",
+            "Server"
+          ]
+        },
+        {
+          "id": 9973248,
+          "name": "Carry & Quarry 0.0.1 · Forge 1.20.1",
+          "filename": "carryandquarry-forge-1.20.1-0.0.1.jar",
+          "channel": "Release",
+          "date": "2026-12-02T17:27:46.59Z",
+          "bytes": 2043223,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/9973248",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9973248",
+          "cdnUrl": "https://edge.forgecdn.net/files/9973/248/carryandquarry-forge-1.20.1-0.0.1.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Forge",
+            "Server"
+          ],
+          "runtimeVersion": "Forge 47.4.28",
+          "carryForgeVerified": true,
+          "optionalPackId": 9965245
+        },
         {
           "id": 9966500,
           "name": "Carry & Quarry 0.0.1 sources – Minecraft 1.20.1 Quilt",
@@ -376,7 +440,7 @@
         },
         {
           "id": 9965245,
-          "name": "Carry & Quarry Material Shapes 0.0.1 – Minecraft 1.20.1 Fabric and Quilt",
+          "name": "Carry & Quarry Material Shapes 0.0.1 · Minecraft 1.20.1 Fabric, Forge and Quilt",
           "filename": "carry-quarry-material-shapes-1.20.1-0.0.1.zip",
           "channel": "Release",
           "date": "2026-12-02T09:38:12.117Z",
@@ -386,7 +450,8 @@
           ],
           "loaders": [
             "Fabric",
-            "Quilt"
+            "Quilt",
+            "Forge"
           ],
           "java": [],
           "environments": [
@@ -405,7 +470,22 @@
             "Server"
           ],
           "compatibleModFileIds": [
-            9966492
+            9966492,
+            9973248
+          ],
+          "testedPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.1",
+              "Quilt"
+            ],
+            [
+              "1.20.1",
+              "Forge"
+            ]
           ]
         },
         {
@@ -1424,7 +1504,10 @@
             "1.21"
           ],
           "loaders": [
-            "Fabric"
+            "Fabric",
+            "Quilt",
+            "Forge",
+            "NeoForge"
           ],
           "java": [],
           "environments": [
@@ -1459,12 +1542,27 @@
             [
               "1.21",
               "Fabric"
+            ],
+            [
+              "1.20.1",
+              "Quilt"
+            ],
+            [
+              "1.20.1",
+              "Forge"
+            ],
+            [
+              "1.21.1",
+              "NeoForge"
             ]
           ],
           "compatibleModFileIds": [
             9966262,
             9862301,
-            9854889
+            9854889,
+            9854907,
+            9854596,
+            9854959
           ]
         },
         {
@@ -2035,6 +2133,7 @@
             "NeoForge",
             "Server"
           ],
+          "optionalPackId": 9972876,
           "runtimeProfile": "NeoForge",
           "runtimeVersion": "NeoForge 21.1.267"
         },
@@ -2080,6 +2179,7 @@
             "Server",
             "Quilt"
           ],
+          "optionalPackId": 9972876,
           "runtimeProfile": "Quilt",
           "runtimeVersion": "Quilt Loader 0.30.2"
         },
@@ -2275,6 +2375,7 @@
             "Forge",
             "Server"
           ],
+          "optionalPackId": 9972876,
           "runtimeProfile": "Forge",
           "runtimeVersion": "Forge 47.4.28"
         },

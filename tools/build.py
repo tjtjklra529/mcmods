@@ -284,6 +284,9 @@ def file_row(f, names, file_index, pack_library=False):
     requires = '<p class="requirements">Requires ' + ", ".join(dependencies) + "</p>" if dependencies else ""
     if f.get("hostingGuide"):
         requires += f'<p><a href="{WIKI}{h(f["hostingGuide"])}">Set up an Atelier server</a></p>'
+    if f.get("carryForgeVerified"):
+        requires += (f'<p>Install this JAR in the <code>mods/</code> folder on each client and the dedicated server. '
+                     f'<a href="{WIKI}/mods/carry-quarry/#install-on-forge-for-minecraft-1-20-1">Forge installation guide</a></p>')
     includes = "<p>Included in this download · " + ", ".join(included) + "</p>" if included else ""
     if included and role == "Primary" and file_index[f["id"]][0]["kind"] == "Modpack":
         requires += '<p class="requirements">CurseForge installs ' + " and ".join(included) + ".</p>"
@@ -319,14 +322,16 @@ def file_row(f, names, file_index, pack_library=False):
             link_label += " · Appliance Icons"
         if pack.get("relicOutlines"):
             link_label += " · Cinder Relic Outlines"
+        if pack["filename"].startswith("carry-quarry-material-shapes-"):
+            link_label += " · Material Shapes"
         pack_link = f'<p><a href="{url(pack["downloadUrl"])}">{link_label}</a></p>'
     if f.get("hearthworksIcons"):
         order = " In Resource Packs, move Appliance Icons above Fabric Mods." if games == ["1.19.2"] else ""
         pack_link = (f'<p>Install Grand Workshop Complete, or Hearthworks and its matching Core.{order} '
                      f'<a href="{WIKI}/mods/grand-workshop-hearthworks/">Hearthworks guide</a></p>')
     if f.get("relicOutlines"):
-        pack_link = (f'<p>For the native Cinder Tyrant mod. Place the ZIP above Fabric Mods in Resource Packs '
-                     f'to change the Heart, Shard and Sigil icons. <a href="{WIKI}/mods/cinder-tyrant/#cinder-relic-outlines">Installation</a></p>')
+        pack_link = (f'<p>Changes the native mod’s Heart, Shard and Sigil icons. Enable the ZIP in Resource Packs. '
+                     f'On Fabric, place it above Fabric Mods. <a href="{WIKI}/mods/cinder-tyrant/#cinder-relic-outlines">Installation</a></p>')
     for plugin_id, pairs in f.get("serverPlugins", {}).items():
         owner, plugin = file_index[plugin_id]
         scoped = attrs(companion=[f"{g}~{l}" for g, l in pairs])
