@@ -211,7 +211,7 @@ def homepage(projects, bundles, workshop):
 <div class="hero-links"><a class="button" href="#projects">Browse downloads</a><a class="text-link" href="{WIKI}/">Read the mod guides</a></div></div>
 <figure {promo(feature, latest, intro(feature))}><a href="{local_route(feature)}" aria-label="View Cinder Tyrant downloads"><img src="/assets/cinder-arena.png" width="1440" height="900" fetchpriority="high" alt="The Cinder Tyrant in its stone arena, between two blazing braziers."></a><figcaption><a href="{local_route(feature)}">Cinder Tyrant</a><a class="capture-download" href="{url(latest["downloadUrl"])}">Download for Fabric 26.3</a></figcaption></figure></section>
 <section class="library" id="projects"><div class="section-heading"><h2>Projects</h2><p class="total" data-count="project" role="status">{len(projects)} projects</p></div>
-<p class="collection-links"><a href="/resource-packs/">Browse all resource packs</a></p>{controls}<p class="empty" data-empty hidden>No projects match these filters.</p>
+<nav class="collection-links" aria-label="Download libraries"><a href="/server-plugins/">Server plugins</a><a href="/resource-packs/">Resource packs</a></nav>{controls}<p class="empty" data-empty hidden>No projects match these filters.</p>
 <div class="projects">{"".join(card(p, workshop) for p in projects)}</div></section>{collection_list(bundles, complete_promo)}
 <section class="library" data-promo-group><h2>Included in other downloads</h2><div class="projects">{"".join(integrations)}</div></section>'''
     return page("Minecraft downloads", "Minecraft mods, modpacks, resource packs and server plugins by Pixistone (TurtleThePro820). Choose your Minecraft version and download from CurseForge.", "/", body, home=True)
@@ -300,20 +300,30 @@ def project_page(p, names, bundles):
     return page(p["name"] + " downloads", intro(p), local_route(p), body)
 
 
-def resource_packs(projects, names):
+def download_library(projects, names, plugins=False):
     rows = []
     for p in projects:
         index = {f["id"]:f for f in p["files"]}
         for f in index.values():
-            if f["role"] == "Resource pack" or (p["kind"] == "Resource pack" and f["role"] == "Primary"):
+            matches = p["kind"] == "Server plugin" and f["role"] == "Primary" if plugins else (
+                f["role"] == "Resource pack" or (p["kind"] == "Resource pack" and f["role"] == "Primary"))
+            if matches:
                 rows.append((f,p,index))
     rows.sort(key=lambda t: (t[0]["date"],t[0]["id"]), reverse=True)
-    selector = options("game","Minecraft version",facet([r[0] for r in rows], "gameVersions"), "All versions")
-    body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / Resource packs</p>
-<header class="project-head"><div><h1>Resource packs</h1><p class="intro">Textures, models and sounds for my projects. Open File details on a plugin’s companion pack to find the matching server release.</p></div></header>
-<section class="library"><div class="section-heading"><h2>Pack downloads</h2><p class="total" role="status" data-count="file">{file_count(len(rows))}</p></div>
-{filters("Search packs",selector,"Pack name or version")}<p class="empty" hidden data-empty>No packs match these filters.</p><ul class="files">{"".join(file_row(f,names,p,index) for f,p,index in rows)}</ul></section>'''
-    return page("Resource packs","Minecraft resource packs by Pixistone (TurtleThePro820), including companion packs for server plugins.","/resource-packs/",body)
+    noun = "plugin" if plugins else "pack"
+    title = "Server plugins" if plugins else "Resource packs"
+    route = "/server-plugins/" if plugins else "/resource-packs/"
+    summary = ("Choose the Minecraft version and server software you run. Put the downloaded JAR in your server’s plugins folder and restart the server."
+               if plugins else "Textures, models and sounds for my projects. Open File details on a plugin’s companion pack to find the matching server release.")
+    files = [r[0] for r in rows]
+    selector = options("game","Minecraft version",facet(files, "gameVersions"), "All versions")
+    if plugins:
+        selector += options("loader","Server software",facet(files, "loaders"),"All servers")
+    body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / {title}</p>
+<header class="project-head"><div><h1>{title}</h1><p class="intro">{h(summary)}</p></div></header>
+<section class="library"><div class="section-heading"><h2>{noun.title()} downloads</h2><p class="total" role="status" data-count="file">{file_count(len(rows))}</p></div>
+{filters(f"Search {noun}s",selector,f"{noun.title()} name or version")}<p class="empty" hidden data-empty>No {noun}s match these filters.</p><ul class="files">{"".join(file_row(f,names,p,index) for f,p,index in rows)}</ul></section>'''
+    return page(title,summary,route,body)
 
 
 def collection_downloads(project, verified):
@@ -368,8 +378,9 @@ def main():
         out = ROOT / local_route(p).strip("/")
         out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(project_page(p,names,[b for b in bundles if b["parentProjectId"] == p["id"]]), encoding="utf-8")
-    (ROOT / "resource-packs").mkdir(exist_ok=True)
-    (ROOT / "resource-packs" / "index.html").write_text(resource_packs(projects,names), encoding="utf-8")
+    for folder, plugins in (("resource-packs", False), ("server-plugins", True)):
+        (ROOT / folder).mkdir(exist_ok=True)
+        (ROOT / folder / "index.html").write_text(download_library(projects,names,plugins), encoding="utf-8")
     (ROOT / "collections").mkdir(exist_ok=True)
     workshop = json.loads((ROOT / "tools/collection-builds.json").read_bytes())
     (ROOT / "collections/index.html").write_text(collection_downloads(names[1700306],workshop), encoding="utf-8")
