@@ -282,6 +282,9 @@ def file_row(f, names, file_index, pack_library=False):
             links.append(f'<a href="{url(dep_url)}">{h(dep_name)}</a>')
     technical = h(words([x for x in [date, weight, *extra] if x]))
     requires = '<p class="requirements">Requires ' + ", ".join(dependencies) + "</p>" if dependencies else ""
+    if file_index[f["id"]][0]["id"] == 1702292 and f["role"] == "Primary" and len(games) == 1:
+        requires += (f'<p><a href="{WIKI}/mods/praseodymium/?mc={h(games[0])}#install-on-your-client">'
+                     f'Install Praseodymium for {h(games[0])}</a></p>')
     if f.get("hostingGuide"):
         requires += f'<p><a href="{WIKI}{h(f["hostingGuide"])}">Set up an Atelier server</a></p>'
     if f.get("carryForgeVerified"):
