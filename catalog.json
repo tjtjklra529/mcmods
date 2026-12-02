@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T09:46:32.703519+00:00",
+  "checkedAt": "2026-12-02T10:01:38.548231+00:00",
   "counts": {
     "projects": 18,
     "files": 454,
@@ -168,7 +168,8 @@
             "Fabric",
             "1.20.1",
             "Server"
-          ]
+          ],
+          "optionalPackId": 9965245
         },
         {
           "id": 9860852,
@@ -288,7 +289,8 @@
             "Fabric",
             "1.21.1",
             "Server"
-          ]
+          ],
+          "optionalPackId": 9965246
         },
         {
           "id": 9856531,
@@ -328,7 +330,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "optionalPackId": 9965247
         },
         {
           "id": 9306071,

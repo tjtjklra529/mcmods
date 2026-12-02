@@ -107,6 +107,11 @@ INTEGRATED = [
 ]
 
 
+def promo(project, file, *text):
+    return "data-promo " + attrs(kind=label(project["kind"]), game=file["gameVersions"], loader=file["loaders"],
+                                search=" ".join([project["name"], file["name"], *text]).lower())
+
+
 def card(p, workshop):
     title = h(p["name"])
     url_local = local_route(p)
@@ -119,8 +124,11 @@ def card(p, workshop):
     if p["id"] == 1700306:
         names = " ".join(workshop["modules"].values()).lower()
         pairs = [f'{b["game"]}~{b["loader"]}' for b in workshop["builds"]]
+        files_by_id = {f["id"]: f for f in files}
+        downloads = [[b["game"], b["loader"], files_by_id[b["id"]]["downloadUrl"]] for b in workshop["builds"]]
         bundle_link = (f'<a class="text-link" href="/collections/" {attrs(collections=names, builds=pairs)}>'
-                       f'Get Complete with all {len(workshop["modules"])} collections</a>')
+                       f'Browse all {len(workshop["modules"])} collections</a>'
+                       f'<a class="text-link" data-complete-download="{h(json.dumps(downloads, separators=(",",":")))}" hidden></a>')
     else:
         children = [item for item in INTEGRATED if item[2] == p["id"]]
         if children:
@@ -135,13 +143,13 @@ def card(p, workshop):
 {bundle_link}<div class="card-action"><a href="{url_local}" aria-label="Choose a download for {title}">Choose a file</a><span class="meta">{file_count(len(files))}</span></div></article>'''
 
 
-def collection_list(bundles):
+def collection_list(bundles, promotion=""):
     if not bundles:
         return ""
     links = "".join(f'<li><a href="{h(item["wikiUrl"])}">{h(item["name"].removeprefix("Grand Workshop: "))}</a></li>'
                     for item in sorted(bundles, key=lambda x:x["name"]))
     bundle = bundles[0]
-    return f'''<section class="bundles"><h2>Inside Grand Workshop Complete</h2>
+    return f'''<section class="bundles"{(" " + promotion) if promotion else ""}><h2>Inside Grand Workshop Complete</h2>
 <p>Cabinetry, Lamplight and the other collections below come in the same Complete download.</p>
 <a class="button" href="{url(bundle["downloadUrl"])}">Download Complete for 26.3</a>
 <a class="text-link" href="/collections/">Choose another version or loader</a>
@@ -157,12 +165,17 @@ def homepage(projects, bundles, workshop):
     feature = next(p for p in projects if p["id"] == 1762839)
     latest = max((f for f in feature["files"] if f["channel"] == "Release" and f["role"] == "Primary"
                   and "26.3" in f["gameVersions"] and "Fabric" in f["loaders"]), key=lambda f:f["date"])
+    complete_promo = ""
+    if bundles:
+        workshop_project = next(p for p in projects if p["id"] == 1700306)
+        promoted_complete = next(f for f in workshop_project["files"] if f["id"] == bundles[0]["fileId"])
+        complete_promo = promo(workshop_project, promoted_complete, *workshop["modules"].values())
     integrations = []
     for slug, title, parent, fid, summary in INTEGRATED:
         project = next(p for p in projects if p["id"] == parent)
         file = next(f for f in project["files"] if f["id"] == fid and f["role"] == "Primary")
         version = words([*file["gameVersions"], *file["loaders"], file["channel"]])
-        integrations.append(f'''<article class="project" data-included="{fid}"><div class="project-top">
+        integrations.append(f'''<article class="project" data-included="{fid}" {promo(project, file, title, summary)}><div class="project-top">
 <img class="cover" width="144" height="144" loading="lazy" src="/assets/covers/{slug}.png" alt="">
 <h3><a href="{WIKI}/mods/{slug}/">{h(title)}</a></h3></div><p>{h(summary)}</p>
 <div class="card-action"><a href="{url(file["downloadUrl"])}">Download {h(project["name"])}</a>
@@ -170,11 +183,11 @@ def homepage(projects, bundles, workshop):
     body = f'''<section class="hero"><div><p class="byline">Pixistone / TurtleThePro820</p>
 <h1>Minecraft<br><span>downloads</span></h1><p class="hero-copy">My mods, server plugins and resource packs. Pick your project and Minecraft version to get the file from CurseForge.</p>
 <div class="hero-links"><a class="button" href="#projects">Browse downloads</a><a class="text-link" href="{WIKI}/">Read the mod guides</a></div></div>
-<figure><a href="{local_route(feature)}" aria-label="View Cinder Tyrant downloads"><img src="/assets/cinder-arena.png" width="1440" height="900" fetchpriority="high" alt="The Cinder Tyrant in its stone arena, between two blazing braziers."></a><figcaption><a href="{local_route(feature)}">Cinder Tyrant</a><a class="capture-download" href="{url(latest["downloadUrl"])}">Download for Fabric 26.3</a></figcaption></figure></section>
+<figure {promo(feature, latest, intro(feature))}><a href="{local_route(feature)}" aria-label="View Cinder Tyrant downloads"><img src="/assets/cinder-arena.png" width="1440" height="900" fetchpriority="high" alt="The Cinder Tyrant in its stone arena, between two blazing braziers."></a><figcaption><a href="{local_route(feature)}">Cinder Tyrant</a><a class="capture-download" href="{url(latest["downloadUrl"])}">Download for Fabric 26.3</a></figcaption></figure></section>
 <section class="library" id="projects"><div class="section-heading"><h2>Projects</h2><p class="total" data-count="project" role="status">{len(projects)} projects</p></div>
 <p class="collection-links"><a href="/resource-packs/">Browse all resource packs</a></p>{controls}<p class="empty" data-empty hidden>No projects match these filters.</p>
-<div class="projects">{"".join(card(p, workshop) for p in projects)}</div></section>{collection_list(bundles)}
-<section class="library"><h2>Included in other downloads</h2><div class="projects">{"".join(integrations)}</div></section>'''
+<div class="projects">{"".join(card(p, workshop) for p in projects)}</div></section>{collection_list(bundles, complete_promo)}
+<section class="library" data-promo-group><h2>Included in other downloads</h2><div class="projects">{"".join(integrations)}</div></section>'''
     return page("Minecraft downloads", "Minecraft mods, modpacks, resource packs and server plugins by Pixistone (TurtleThePro820). Choose your Minecraft version and download from CurseForge.", "/", body, home=True)
 
 
@@ -207,6 +220,11 @@ def file_row(f, names, project, project_files):
     parent = project_files.get(f.get("parentId"))
     parent_link = (f'<p>Parent release · <a href="{local_route(project)}#file-{int(parent["id"])}">{h(parent["name"])}</a></p>'
                    if parent else "")
+    peer_links = []
+    for fid in f.get("compatibleModFileIds", []):
+        mod = project_files[fid]
+        peer_links.append(f'<a href="{local_route(project)}#file-{fid}">{h(mod["name"])}</a>')
+    compatibility = "<p>Also tested with " + ", ".join(peer_links) + "</p>" if peer_links else ""
     attributes = attrs(game=games, loader=loaders, channel=channel, role=role, search=search)
     pack_link = ""
     if "optionalPackId" in f:
@@ -214,7 +232,7 @@ def file_row(f, names, project, project_files):
         pack_link = f'<p><a href="{url(pack["downloadUrl"])}">Download optional artwork</a></p>'
     return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{pack_link}</div>
 <a class="button" href="{url(f["downloadUrl"])}" aria-label="Download {h(title)}">Download</a>
-<details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{parent_link}{requires}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
+<details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{parent_link}{compatibility}{requires}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
 
 
 def project_page(p, names, bundles):
