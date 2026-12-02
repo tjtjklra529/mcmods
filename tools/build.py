@@ -106,7 +106,8 @@ def intro(p):
         profiles = [f for f in p["files"] if f.get("atelier1211") and f["role"] == "Primary"]
         if profiles:
             families = " or ".join(sorted(f["loaders"][0] for f in profiles))
-            return f"Build and furnish a world with Grand Workshop Complete. Minecraft 26.3 uses Fabric. On 1.21.1, choose {families}. Dedicated server downloads are listed beside their matching clients."
+            forge = " Minecraft 1.20.1 uses Forge." if any(f.get("atelierForge1201") for f in p["files"]) else ""
+            return f"Build and furnish a world with Grand Workshop Complete. Minecraft 26.3 uses Fabric. On 1.21.1, choose {families}.{forge} Dedicated server downloads are listed beside their matching clients."
     return GUIDES.get(str(p["id"]), {}).get("intro") or p["summary"]
 
 
@@ -301,6 +302,9 @@ def file_row(f, names, file_index, pack_library=False):
     if f.get("atelier1211"):
         requires += (f'<p><a href="{WIKI}/mods/grand-workshop-atelier/#check-your-minecraft-1-21-1-profile">'
                      f'Check your installed {h(loaders[0])} profile</a></p>')
+    if f.get("atelierForge1201") and f.get("installationChecker"):
+        requires += (f'<p><a href="{WIKI}/mods/grand-workshop-atelier/#check-your-minecraft-1-20-1-forge-profile">'
+                     f'Check your installed Forge profile</a></p>')
     if f.get("carryForgeVerified") or f.get("carryNeoForgeVerified"):
         family, = f["loaders"]
         game, = f["gameVersions"]
@@ -317,6 +321,10 @@ def file_row(f, names, file_index, pack_library=False):
     if f["id"] == 9751674:
         requires += (f'<p><a href="{WIKI}/mods/heedless-horticulture-server-edition/#install-and-configure-the-archived-build">'
                      f'Install Heedless Horticulture and choose the matching server artwork</a></p>')
+    if file_index[f["id"]][0]["id"] == 1823067 and role == "Primary" and len(games) == 1:
+        game = games[0]
+        requires += (f'<p><a href="{WIKI}/mods/cinder-tyrant-server-edition/?mc={h(game)}#cinder-server-{h(game.replace(".","-"))}">'
+                     f'Current server setup and optional client files for {h(game)}</a></p>')
     includes = "<p>Included in this download · " + ", ".join(included) + "</p>" if included else ""
     if included and role == "Primary" and file_index[f["id"]][0]["kind"] == "Modpack":
         requires += '<p class="requirements">CurseForge installs ' + " and ".join(included) + ".</p>"

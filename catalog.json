@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T20:25:40.536697+00:00",
+  "checkedAt": "2026-12-02T20:56:13.743612+00:00",
   "counts": {
     "projects": 18,
-    "files": 560,
-    "primaryFiles": 482,
-    "additionalFiles": 78
+    "files": 565,
+    "primaryFiles": 484,
+    "additionalFiles": 81
   },
   "projects": [
     {
@@ -6713,6 +6713,96 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/",
       "files": [
         {
+          "id": 9977327,
+          "name": "Cinder Tyrant Server Edition 0.0.3 · Sources for Minecraft 1.21.6",
+          "filename": "cinder-tyrant-server-0.0.3-mc1.21.6-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T20:51:31.377Z",
+          "bytes": 20343,
+          "gameVersions": [
+            "1.21.6"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9977317,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9977327",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9977327",
+          "cdnUrl": "https://edge.forgecdn.net/files/9977/327/cinder-tyrant-server-0.0.3-mc1.21.6-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.6"
+          ]
+        },
+        {
+          "id": 9977326,
+          "name": "Cinder Tyrant artwork 0.0.1 for Minecraft 1.21.6",
+          "filename": "cinder-tyrant-rewards-0.0.1-mc1.21.6.zip",
+          "channel": "Release",
+          "date": "2026-12-02T20:51:26.977Z",
+          "bytes": 8476,
+          "gameVersions": [
+            "1.21.6"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9977317,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9977326",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9977326",
+          "cdnUrl": "https://edge.forgecdn.net/files/9977/326/cinder-tyrant-rewards-0.0.1-mc1.21.6.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.6"
+          ],
+          "serverArtworkHost": {
+            "pack": 9977326,
+            "sha1": "727d6254b06762b550e1dfd093764c083f1805e8",
+            "directUrl": "https://edge.forgecdn.net/files/9977/326/cinder-tyrant-rewards-0.0.1-mc1.21.6.zip",
+            "plugins": [
+              9977317
+            ]
+          }
+        },
+        {
+          "id": 9977317,
+          "name": "Cinder Tyrant Server Edition 0.0.3 · Paper, Spigot and CraftBukkit 1.21.6",
+          "filename": "cinder-tyrant-server-0.0.3-mc1.21.6.jar",
+          "channel": "Release",
+          "date": "2026-12-02T20:51:06.45Z",
+          "bytes": 42155,
+          "gameVersions": [
+            "1.21.6"
+          ],
+          "loaders": [
+            "Paper",
+            "Spigot",
+            "CraftBukkit"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9977317",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9977317",
+          "cdnUrl": "https://edge.forgecdn.net/files/9977/317/cinder-tyrant-server-0.0.3-mc1.21.6.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.6"
+          ],
+          "nativeServerVerified": true,
+          "serverSourceFileId": 9977327,
+          "optionalPackId": 9977326
+        },
+        {
           "id": 9975388,
           "name": "Cinder Heart HUD 0.0.1 · Fabric 1.21.5 editable source",
           "filename": "cinder-tyrant-server-hud-0.0.1-mc1.21.5-fabric-source.zip",
@@ -7385,7 +7475,9 @@
             "Spigot",
             "CraftBukkit"
           ],
-          "java": [],
+          "java": [
+            "Java 21"
+          ],
           "environments": [
             "Server"
           ],
@@ -7414,7 +7506,9 @@
             "Spigot",
             "CraftBukkit"
           ],
-          "java": [],
+          "java": [
+            "Java 21"
+          ],
           "environments": [
             "Server"
           ],
@@ -7443,7 +7537,9 @@
             "Spigot",
             "CraftBukkit"
           ],
-          "java": [],
+          "java": [
+            "Java 17"
+          ],
           "environments": [
             "Server"
           ],
@@ -7472,7 +7568,9 @@
             "Spigot",
             "CraftBukkit"
           ],
-          "java": [],
+          "java": [
+            "Java 17"
+          ],
           "environments": [
             "Server"
           ],
@@ -7524,7 +7622,9 @@
             "Spigot",
             "CraftBukkit"
           ],
-          "java": [],
+          "java": [
+            "Java 17"
+          ],
           "environments": [
             "Server"
           ],
@@ -7551,7 +7651,9 @@
           "loaders": [
             "Forge"
           ],
-          "java": [],
+          "java": [
+            "Java 17"
+          ],
           "environments": [
             "Client"
           ],
@@ -7563,7 +7665,8 @@
           "dependencies": [],
           "gameVersionTags": [
             "1.20.1"
-          ]
+          ],
+          "runtimeVersion": "Forge 47.4.28"
         },
         {
           "id": 9854539,
@@ -14084,6 +14187,90 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-cultivation/",
       "files": [
         {
+          "id": 9977258,
+          "name": "Grand Workshop Cultivation 0.0.1 editable source for Quilt 1.20.1",
+          "filename": "gw-cultivation-quilt-0.0.1-mc1.20.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T20:46:46.713Z",
+          "bytes": 6934,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9977247,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/files/9977258",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/download/9977258",
+          "cdnUrl": "https://edge.forgecdn.net/files/9977/258/gw-cultivation-quilt-0.0.1-mc1.20.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Server",
+            "Quilt"
+          ]
+        },
+        {
+          "id": 9977247,
+          "name": "Grand Workshop Cultivation 0.0.1 for Quilt 1.20.1",
+          "filename": "gw-cultivation-quilt-0.0.1-mc1.20.1.jar",
+          "channel": "Release",
+          "date": "2026-12-02T20:46:03.533Z",
+          "bytes": 4190,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Quilt"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/files/9977247",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/download/9977247",
+          "cdnUrl": "https://edge.forgecdn.net/files/9977/247/gw-cultivation-quilt-0.0.1-mc1.20.1.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9855369,
+              "fileLabel": "Grand Workshop Core 0.0.1 for Quilt 1.20.1",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9855369"
+            },
+            {
+              "projectId": 634179,
+              "relation": "Required dependency",
+              "fileId": 5955603,
+              "fileLabel": "Quilted Fabric API 7.7.0 / Quilt Standard Libraries 6.3.0",
+              "name": "Quilted Fabric API (QFAPI) / Quilt Standard Libraries (QSL)",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/qsl",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/qsl/files/5955603"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Server",
+            "Quilt"
+          ],
+          "runtimeVersion": "Quilt Loader 0.30.2",
+          "standaloneCultivationCore": 9855369,
+          "sourceFileId": 9977258,
+          "optionalPackId": 9975969
+        },
+        {
           "id": 9975969,
           "name": "Cultivation Field Tools 0.0.1 for Minecraft 1.20.1",
           "filename": "Cultivation-Field-Tools-0.0.1-mc1.20.1.zip",
@@ -14095,6 +14282,7 @@
           ],
           "loaders": [
             "Forge",
+            "Quilt",
             "Fabric"
           ],
           "java": [],
@@ -14121,10 +14309,15 @@
             ],
             [
               "1.20.1",
+              "Quilt"
+            ],
+            [
+              "1.20.1",
               "Fabric"
             ]
           ],
           "compatibleModFileIds": [
+            9977247,
             9364781
           ]
         },
