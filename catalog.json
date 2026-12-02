@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T09:04:17.429138+00:00",
+  "checkedAt": "2026-12-02T09:46:32.703519+00:00",
   "counts": {
     "projects": 18,
-    "files": 449,
-    "primaryFiles": 428,
-    "additionalFiles": 21
+    "files": 454,
+    "primaryFiles": 429,
+    "additionalFiles": 25
   },
   "projects": [
     {
@@ -19,6 +19,117 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/481/639309518859577156.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/carry-quarry/",
       "files": [
+        {
+          "id": 9965247,
+          "name": "Carry & Quarry Material Shapes 0.0.1 resource pack – Minecraft 26.3",
+          "filename": "carry-quarry-material-shapes-26.3-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-02T09:38:17.16Z",
+          "bytes": 4298,
+          "gameVersions": [
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9856531,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/9965247",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9965247",
+          "cdnUrl": "https://edge.forgecdn.net/files/9965/247/carry-quarry-material-shapes-26.3-0.0.1.zip",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.3"
+          ]
+        },
+        {
+          "id": 9965246,
+          "name": "Carry & Quarry Material Shapes 0.0.1 resource pack – Minecraft 1.21.1",
+          "filename": "carry-quarry-material-shapes-1.21.1-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-02T09:38:15.507Z",
+          "bytes": 4231,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9856757,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/9965246",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9965246",
+          "cdnUrl": "https://edge.forgecdn.net/files/9965/246/carry-quarry-material-shapes-1.21.1-0.0.1.zip",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.21.1",
+            "Server"
+          ]
+        },
+        {
+          "id": 9965245,
+          "name": "Carry & Quarry Material Shapes 0.0.1 resource pack – Minecraft 1.20.1",
+          "filename": "carry-quarry-material-shapes-1.20.1-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-02T09:38:12.117Z",
+          "bytes": 4231,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9860923,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/9965245",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/9965245",
+          "cdnUrl": "https://edge.forgecdn.net/files/9965/245/carry-quarry-material-shapes-1.20.1-0.0.1.zip",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.1",
+            "Server"
+          ]
+        },
         {
           "id": 9860923,
           "name": "Carry & Quarry 0.3.62 · Fabric 1.20.1",
@@ -5851,6 +5962,61 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/",
       "files": [
         {
+          "id": 9965107,
+          "name": "Cinder Tyrant Server Edition 0.0.3 sources – Paper 1.21",
+          "filename": "cinder-tyrant-server-0.0.3-mc1.21-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-02T09:26:34.26Z",
+          "bytes": 58516,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "Paper"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9965094,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9965107",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9965107",
+          "cdnUrl": "https://edge.forgecdn.net/files/9965/107/cinder-tyrant-server-0.0.3-mc1.21-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21"
+          ]
+        },
+        {
+          "id": 9965094,
+          "name": "Cinder Tyrant Server Edition 0.0.3 – Paper 1.21",
+          "filename": "cinder-tyrant-server-0.0.3-mc1.21.jar",
+          "channel": "Release",
+          "date": "2026-12-02T09:25:23.27Z",
+          "bytes": 41696,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "Paper"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9965094",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9965094",
+          "cdnUrl": "https://edge.forgecdn.net/files/9965/94/cinder-tyrant-server-0.0.3-mc1.21.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21"
+          ],
+          "optionalPackId": 9747796
+        },
+        {
           "id": 9861390,
           "name": "Cinder Heart HUD 0.0.1 · Fabric 1.21.1 client source",
           "filename": "cinder-tyrant-server-hud-0.0.1-mc1.21.1-fabric-source.zip",
@@ -6328,13 +6494,14 @@
         },
         {
           "id": 9747796,
-          "name": "Cinder Tyrant reward item pack 0.0.1 – Minecraft 1.21.1",
+          "name": "Cinder Tyrant boss and reward artwork 0.0.1 – Minecraft 1.21 and 1.21.1",
           "filename": "cinder-tyrant-rewards-0.0.1-mc1.21.1.zip",
           "channel": "Release",
           "date": "2026-11-22T08:49:18.923Z",
           "bytes": 9565,
           "gameVersions": [
-            "1.21.1"
+            "1.21.1",
+            "1.21"
           ],
           "loaders": [],
           "java": [],

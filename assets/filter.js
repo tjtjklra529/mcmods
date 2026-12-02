@@ -22,12 +22,19 @@
       const selectedLoader = form.elements.namedItem('loader')?.value;
       const correctPair = !row.hasAttribute('data-pairs') || !selectedGame || !selectedLoader ||
         row.dataset.pairs.split('|').includes(selectedGame + '~' + selectedLoader);
-      const matches = correctPair && words.every(word => row.dataset.search.includes(word)) && controls.every(control => {
+      const bundle = row.querySelector('[data-collections]');
+      const compatibleBundle = bundle && bundle.dataset.builds.split('|').some(pair => {
+        const [game, loader] = pair.split('~');
+        return (!selectedGame || selectedGame === game) && (!selectedLoader || selectedLoader === loader);
+      });
+      if (bundle) bundle.hidden = !compatibleBundle;
+      const searchable = (row.dataset.search || '') + (compatibleBundle ? ' ' + bundle.dataset.collections : '');
+      const matches = correctPair && words.every(word => searchable.includes(word)) && controls.every(control => {
         return control.name === 'q' || !control.value || (row.dataset[control.name] || '').split('|').includes(control.value);
       });
       row.hidden = !matches;
       if (row.hasAttribute('data-pairs')) {
-        for (const link of row.querySelectorAll('a[href^="/projects/"]')) {
+        for (const link of row.querySelectorAll('a[href^="/projects/"], a[href^="/collections/"]')) {
           const target = new URL(link.getAttribute('href'), location.origin);
           for (const key of ['game', 'loader']) {
             const value = form.elements.namedItem(key)?.value;

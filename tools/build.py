@@ -97,7 +97,17 @@ def file_count(n):
     return f'{n} file' + ('' if n == 1 else 's')
 
 
-def card(p):
+INTEGRATED = [
+    ("ideas-workshop-collection", "IDEAS Workshop Collection", 1699936, 9858587,
+     "The Snapshot 6 beta bundles Trailcraft, Glassworks and Farmhand. Install Fabric API and Mo Glass alongside it."),
+    ("ideas-trailcraft", "IDEAS Trailcraft", 1699936, 9858587,
+     "The Trail Marker in the Snapshot 6 beta remembers a block and points you back to it."),
+    ("more-ores-more-fun-adventure-addons", "More Ores More Fun – Adventure Add-ons", 1699926, 8909876,
+     "The All-in-One Beta includes all six adventure modules, from ore surveying to canopy travel."),
+]
+
+
+def card(p, workshop):
     title = h(p["name"])
     url_local = local_route(p)
     files = p["files"]
@@ -105,9 +115,24 @@ def card(p):
     combinations = sorted({f'{g}~{l}' for f in files for g in f["gameVersions"] for l in f["loaders"]})
     attrs_text = attrs(kind=kind, game=facet(files, "gameVersions"), loader=facet(files, "loaders"), pairs=combinations,
                        search=" ".join([p["name"], p["slug"], intro(p), kind, *facet(files, "loaders")]).lower())
+    bundle_link = ""
+    if p["id"] == 1700306:
+        names = " ".join(workshop["modules"].values()).lower()
+        pairs = [f'{b["game"]}~{b["loader"]}' for b in workshop["builds"]]
+        bundle_link = (f'<a class="text-link" href="/collections/" {attrs(collections=names, builds=pairs)}>'
+                       f'Get Complete with all {len(workshop["modules"])} collections</a>')
+    else:
+        children = [item for item in INTEGRATED if item[2] == p["id"]]
+        if children:
+            file = next(f for f in files if f["id"] == children[0][3])
+            assert all(item[3] == file["id"] for item in children)
+            names = " ".join(item[1] for item in children).lower()
+            pairs = [f'{g}~{l}' for g in file["gameVersions"] for l in file["loaders"]]
+            bundle_link = (f'<a class="text-link" href="{url(file["downloadUrl"])}" {attrs(collections=names, builds=pairs)}>'
+                           f'Download with add-ons for {h(", ".join(file["gameVersions"]))}</a>')
     return f'''<article class="project" data-record {attrs_text}><div class="project-top">{cover(p)}
 <div><p class="kind">{h(kind)}</p><h3><a href="{url_local}">{title}</a></h3></div></div><p>{h(intro(p))}</p>
-<div class="card-action"><a href="{url_local}" aria-label="Choose a download for {title}">Choose a file</a><span class="meta">{file_count(len(files))}</span></div></article>'''
+{bundle_link}<div class="card-action"><a href="{url_local}" aria-label="Choose a download for {title}">Choose a file</a><span class="meta">{file_count(len(files))}</span></div></article>'''
 
 
 def collection_list(bundles):
@@ -123,7 +148,7 @@ def collection_list(bundles):
 <ul>{links}</ul></section>'''
 
 
-def homepage(projects, bundles):
+def homepage(projects, bundles, workshop):
     files = [f for p in projects for f in p["files"]]
     kinds = sorted({label(p["kind"]) for p in projects})
     controls = filters("Search projects", options("kind", "Project type", kinds, "All types") +
@@ -132,13 +157,24 @@ def homepage(projects, bundles):
     feature = next(p for p in projects if p["id"] == 1762839)
     latest = max((f for f in feature["files"] if f["channel"] == "Release" and f["role"] == "Primary"
                   and "26.3" in f["gameVersions"] and "Fabric" in f["loaders"]), key=lambda f:f["date"])
+    integrations = []
+    for slug, title, parent, fid, summary in INTEGRATED:
+        project = next(p for p in projects if p["id"] == parent)
+        file = next(f for f in project["files"] if f["id"] == fid and f["role"] == "Primary")
+        version = words([*file["gameVersions"], *file["loaders"], file["channel"]])
+        integrations.append(f'''<article class="project" data-included="{fid}"><div class="project-top">
+<img class="cover" width="144" height="144" loading="lazy" src="/assets/covers/{slug}.png" alt="">
+<h3><a href="{WIKI}/mods/{slug}/">{h(title)}</a></h3></div><p>{h(summary)}</p>
+<div class="card-action"><a href="{url(file["downloadUrl"])}">Download {h(project["name"])}</a>
+<span class="meta">{h(version)}</span></div></article>''')
     body = f'''<section class="hero"><div><p class="byline">Pixistone / TurtleThePro820</p>
 <h1>Minecraft<br><span>downloads</span></h1><p class="hero-copy">My mods, server plugins and resource packs. Pick your project and Minecraft version to get the file from CurseForge.</p>
 <div class="hero-links"><a class="button" href="#projects">Browse downloads</a><a class="text-link" href="{WIKI}/">Read the mod guides</a></div></div>
 <figure><a href="{local_route(feature)}" aria-label="View Cinder Tyrant downloads"><img src="/assets/cinder-arena.png" width="1440" height="900" fetchpriority="high" alt="The Cinder Tyrant in its stone arena, between two blazing braziers."></a><figcaption><a href="{local_route(feature)}">Cinder Tyrant</a><a class="capture-download" href="{url(latest["downloadUrl"])}">Download for Fabric 26.3</a></figcaption></figure></section>
 <section class="library" id="projects"><div class="section-heading"><h2>Projects</h2><p class="total" data-count="project" role="status">{len(projects)} projects</p></div>
 <p class="collection-links"><a href="/resource-packs/">Browse all resource packs</a></p>{controls}<p class="empty" data-empty hidden>No projects match these filters.</p>
-<div class="projects">{"".join(card(p) for p in projects)}</div></section>{collection_list(bundles)}'''
+<div class="projects">{"".join(card(p, workshop) for p in projects)}</div></section>{collection_list(bundles)}
+<section class="library"><h2>Included in other downloads</h2><div class="projects">{"".join(integrations)}</div></section>'''
     return page("Minecraft downloads", "Minecraft mods, modpacks, resource packs and server plugins by Pixistone (TurtleThePro820). Choose your Minecraft version and download from CurseForge.", "/", body, home=True)
 
 
@@ -172,7 +208,11 @@ def file_row(f, names, project, project_files):
     parent_link = (f'<p>Parent release · <a href="{local_route(project)}#file-{int(parent["id"])}">{h(parent["name"])}</a></p>'
                    if parent else "")
     attributes = attrs(game=games, loader=loaders, channel=channel, role=role, search=search)
-    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p></div>
+    pack_link = ""
+    if "optionalPackId" in f:
+        pack = project_files[f["optionalPackId"]]
+        pack_link = f'<p><a href="{url(pack["downloadUrl"])}">Download optional artwork</a></p>'
+    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{pack_link}</div>
 <a class="button" href="{url(f["downloadUrl"])}" aria-label="Download {h(title)}">Download</a>
 <details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{parent_link}{requires}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
 
@@ -216,8 +256,7 @@ def resource_packs(projects, names):
     return page("Resource packs","Minecraft resource packs by Pixistone (TurtleThePro820), including companion packs for server plugins.","/resource-packs/",body)
 
 
-def collection_downloads(project):
-    verified = json.loads((ROOT / "tools/collection-builds.json").read_bytes())
+def collection_downloads(project, verified):
     modules = verified["modules"]
     files = {f["id"]: f for f in project["files"]}
     builds = verified["builds"]
@@ -272,8 +311,9 @@ def main():
     (ROOT / "resource-packs").mkdir(exist_ok=True)
     (ROOT / "resource-packs" / "index.html").write_text(resource_packs(projects,names), encoding="utf-8")
     (ROOT / "collections").mkdir(exist_ok=True)
-    (ROOT / "collections/index.html").write_text(collection_downloads(names[1700306]), encoding="utf-8")
-    (ROOT / "index.html").write_text(homepage(projects,bundles), encoding="utf-8")
+    workshop = json.loads((ROOT / "tools/collection-builds.json").read_bytes())
+    (ROOT / "collections/index.html").write_text(collection_downloads(names[1700306],workshop), encoding="utf-8")
+    (ROOT / "index.html").write_text(homepage(projects,bundles,workshop), encoding="utf-8")
     print(f"Built {len(projects)} project pages and {sum(len(p['files']) for p in projects)} file entries.")
 
 
