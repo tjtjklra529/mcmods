@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T07:06:00.323435+00:00",
+  "checkedAt": "2026-12-03T07:42:12.397099+00:00",
   "counts": {
     "projects": 18,
-    "files": 632,
-    "primaryFiles": 510,
-    "additionalFiles": 122
+    "files": 634,
+    "primaryFiles": 511,
+    "additionalFiles": 123
   },
   "projects": [
     {
@@ -7326,6 +7326,101 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/",
       "files": [
         {
+          "id": 9984341,
+          "name": "Cinder Tyrant Server Edition 0.0.4 · Editable source for 1.21.7 and 1.21.8",
+          "filename": "cinder-tyrant-server-0.0.4-mc1.21.7-1.21.8-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-03T07:31:09.847Z",
+          "bytes": 20481,
+          "gameVersions": [
+            "1.21.8",
+            "1.21.7"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9984337,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9984341",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9984341",
+          "cdnUrl": "https://edge.forgecdn.net/files/9984/341/cinder-tyrant-server-0.0.4-mc1.21.7-1.21.8-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.8",
+            "1.21.7"
+          ]
+        },
+        {
+          "id": 9984337,
+          "name": "Cinder Tyrant Server Edition 0.0.4 · Minecraft 1.21.7 and 1.21.8",
+          "filename": "cinder-tyrant-server-0.0.4-mc1.21.7-1.21.8.jar",
+          "channel": "Release",
+          "date": "2026-12-03T07:30:41.58Z",
+          "bytes": 42421,
+          "gameVersions": [
+            "1.21.8",
+            "1.21.7"
+          ],
+          "loaders": [
+            "Paper",
+            "Spigot",
+            "CraftBukkit"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9984337",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9984337",
+          "cdnUrl": "https://edge.forgecdn.net/files/9984/337/cinder-tyrant-server-0.0.4-mc1.21.7-1.21.8.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.8",
+            "1.21.7"
+          ],
+          "nativeServerVerified": true,
+          "previousServerFileId": 9979357,
+          "serverSourceFileId": 9984341,
+          "optionalPackId": 9979366,
+          "compatibleHudFileId": 9979632,
+          "serverBuildsByGame": {
+            "1.21.7": {
+              "paper": 32,
+              "paperChannel": "stable",
+              "spigot": 4522
+            },
+            "1.21.8": {
+              "paper": 60,
+              "paperChannel": "stable",
+              "spigot": 4534
+            }
+          },
+          "intermediateHeartFire": "1.21.7-1.21.8",
+          "serverMediaEvidence": "cinder-server-1.21.7-1.21.8-2026-12-02",
+          "survivalEncountersByGame": {
+            "1.21.7": [
+              {
+                "outcome": "Victory",
+                "armor": "plain",
+                "hits": 40,
+                "survivors": 1
+              }
+            ],
+            "1.21.8": [
+              {
+                "outcome": "Victory",
+                "armor": "plain",
+                "hits": 38,
+                "survivors": 1
+              }
+            ]
+          }
+        },
+        {
           "id": 9984127,
           "name": "Cinder Tyrant Server Edition 0.0.4 · Editable source for Minecraft 1.21.4",
           "filename": "cinder-tyrant-server-0.0.4-mc1.21.4-sources.zip",
@@ -8283,7 +8378,8 @@
             "sha1": "a9d844e09eb7dda978f302e253633d5695ff256b",
             "directUrl": "https://edge.forgecdn.net/files/9979/366/cinder-tyrant-rewards-0.0.1-mc1.21.7-1.21.8.zip",
             "plugins": [
-              9979357
+              9979357,
+              9984337
             ]
           }
         },
@@ -8321,7 +8417,8 @@
           ],
           "nativeServerVerified": true,
           "serverSourceFileId": 9979367,
-          "optionalPackId": 9979366
+          "optionalPackId": 9979366,
+          "supersededByServerFileId": 9984337
         },
         {
           "id": 9979173,
