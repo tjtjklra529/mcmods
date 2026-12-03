@@ -614,6 +614,10 @@ def file_row(f, names, file_index, pack_library=False):
                 (["1.21.1"], ["Quilt"]), (["1.19.2"], ["Fabric"])
             ] else ""
             pack_link += f'<p>{priority}<a href="{APPLIANCE_ICONS_GUIDE}">How to enable Appliance Icons</a></p>'
+        if f["id"] in {ids[0] for ids in pack.get("forge1201IconProfiles", {}).values()}:
+            pack_link += (f'<p>Put the ZIP in your client’s <code>resourcepacks/</code> folder. In Resource Packs, '
+                          f'move Appliance Icons above Mod Resources and choose Done. '
+                          f'<a href="{APPLIANCE_ICONS_GUIDE}">Appliance Icons guide</a></p>')
     if f.get("worktableNamesPackId"):
         _, language = file_index[f["worktableNamesPackId"]]
         assert f["id"] == language["parentId"] or f["id"] in language["compatibleModFileIds"]
@@ -645,6 +649,18 @@ def file_row(f, names, file_index, pack_library=False):
             order += " On Quilt 1.21.1, move Appliance Icons above Fabric Mods in Resource Packs, then select Done."
         pack_link = (f'<p>Install Grand Workshop Complete, or Hearthworks and its matching Core.{order} '
                      f'<a href="{APPLIANCE_ICONS_GUIDE}">How to enable Appliance Icons</a></p>')
+        if profiles := f.get("forge1201IconProfiles"):
+            choices = []
+            if "complete" in profiles:
+                complete = file_index[profiles["complete"][0]][1]
+                choices.append(f'<a href="{url(complete["downloadUrl"])}">Grand Workshop Complete 0.0.3</a>')
+            if "standalone" in profiles:
+                mod, core = (file_index[fid][1] for fid in profiles["standalone"])
+                choices.append(f'<a href="{url(mod["downloadUrl"])}">Hearthworks 0.0.1</a> with '
+                               f'<a href="{url(core["downloadUrl"])}">Grand Workshop Core 0.0.1</a>')
+            pack_link += (f'<p>For Forge 1.20.1, install {" or ".join(choices)}. Put the ZIP in your client’s '
+                          '<code>resourcepacks/</code> folder. In Resource Packs, move Appliance Icons above Mod Resources '
+                          'and choose Done.</p>')
     if f.get("relicOutlines"):
         pack_link = (f'<p>Changes the native mod’s Heart, Shard and Sigil icons. Enable the ZIP in Resource Packs. '
                      f'On Fabric, place it above Fabric Mods. <a href="{WIKI}/mods/cinder-tyrant/#cinder-relic-outlines">Installation</a></p>')

@@ -10764,7 +10764,8 @@
           "edition": "Complete",
           "runtimeVersion": "Forge 47.4.28",
           "sourceFileId": 9979413,
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "optionalPackId": 9969241
         },
         {
           "id": 9969375,
@@ -10856,7 +10857,9 @@
             9971143,
             9971993,
             9973887,
-            9973951
+            9973951,
+            9966971,
+            9977827
           ],
           "hearthworksIcons": true,
           "testedPlatforms": [
@@ -10923,8 +10926,21 @@
             [
               "1.21.1",
               "Quilt"
+            ],
+            [
+              "1.20.1",
+              "Forge"
             ]
-          ]
+          ],
+          "forge1201IconProfiles": {
+            "standalone": [
+              9966971,
+              9858853
+            ],
+            "complete": [
+              9977827
+            ]
+          }
         },
         {
           "id": 9969190,
@@ -19790,7 +19806,8 @@
             "Server"
           ],
           "runtimeVersion": "Forge 47.4.28",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "optionalPackId": 9969241
         },
         {
           "id": 9862211,
