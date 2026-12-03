@@ -318,12 +318,21 @@ def file_row(f, names, file_index, pack_library=False):
                      f'<a href="{WIKI}/mods/carry-quarry/#{h(anchor)}">{h(family)} installation guide</a></p>')
     if f.get("verifiedStackedBindles"):
         game, = f["gameVersions"]
-        requires += (f'<p><a href="{WIKI}/mods/carry-quarry/#split-a-stack-of-loaded-bindles-on-fabric-{h(game.replace(".", "-"))}">'
-                     'How to split a loaded bindle and keep its cargo</a></p>')
+        links = [f'<a href="{WIKI}/mods/carry-quarry/#split-a-stack-of-loaded-bindles-on-fabric-{h(game.replace(".", "-"))}">'
+                 'How to split a loaded bindle and keep its cargo</a>']
+        if f.get("sourceFileId"):
+            _, source = file_index[f["sourceFileId"]]
+            assert source["role"] == "Source" and source["parentId"] == f["id"]
+            links.append(f'<a href="{url(source["downloadUrl"])}">Editable mod source</a>')
+        requires += '<p>' + ' · '.join(links) + '</p>'
     if f.get("cinderFabricHud"):
         guides = [f'<a href="{WIKI}/mods/cinder-tyrant-server-hud-and-resources/?mc={h(game)}#install-on-minecraft-{h(game.replace(".","-"))}">'
                   + ('Heart HUD installation guide' if len(f["gameVersions"]) == 1 else 'Install on Minecraft ' + h(game)) + '</a>'
                   for game in f["gameVersions"]]
+        if f.get("sourceFileId"):
+            _, source = file_index[f["sourceFileId"]]
+            assert source["role"] == "Source" and source["parentId"] == f["parentId"]
+            guides.append(f'<a href="{url(source["downloadUrl"])}">Editable HUD source</a>')
         requires += ('<p>Install this optional HUD in the Fabric client’s <code>mods/</code> folder to see the Hearts equipped on your server. '
                      + ' · '.join(guides) + '</p>')
     if f.get("standaloneCultivationCore") or f.get("cultivationFabricCore"):
