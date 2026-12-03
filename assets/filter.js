@@ -8,7 +8,9 @@
   const noun = count.dataset.count;
   const empty = document.querySelector('[data-empty]');
   const params = new URLSearchParams(location.search);
-  const promotions = [...document.querySelectorAll('[data-promo]')];
+  const promotions = [...document.querySelectorAll('[data-promo]:not([data-complete-builds])')];
+  const collections = document.querySelector('[data-complete-builds]');
+  const collectionBuilds = collections ? JSON.parse(collections.dataset.completeBuilds) : [];
   const completeLink = document.querySelector('[data-complete-download]');
   const completeDownloads = completeLink ? JSON.parse(completeLink.dataset.completeDownload) : [];
   const cardDownloads = new Map([...document.querySelectorAll('[data-card-download]')]
@@ -34,8 +36,8 @@
     const selectedGame = form.elements.namedItem('game')?.value;
     const selectedLoader = form.elements.namedItem('loader')?.value;
     const matchesPlatform = (game, loader) => (!selectedGame || selectedGame === game) && (!selectedLoader || selectedLoader === loader);
-    const matchesFilters = (row, searchable) => words.every(word => searchable.includes(word)) && controls.every(control =>
-      control.name === 'q' || !control.value || (row.dataset[control.name] || '').split('|').includes(control.value));
+    const matchesFilters = (facets, searchable) => words.every(word => searchable.includes(word)) && controls.every(control =>
+      control.name === 'q' || !control.value || (facets[control.name] || '').split('|').includes(control.value));
     for (const row of rows) {
       const correctPair = !row.hasAttribute('data-pairs') || !selectedGame || !selectedLoader ||
         row.dataset.pairs.split('|').includes(selectedGame + '~' + selectedLoader);
@@ -43,7 +45,7 @@
       const compatibleBundle = bundle && bundle.dataset.builds.split('|').some(pair => matchesPlatform(...pair.split('~')));
       if (bundle) bundle.hidden = !compatibleBundle;
       const searchable = (row.dataset.search || '') + (compatibleBundle ? ' ' + bundle.dataset.collections : '');
-      const matches = correctPair && matchesFilters(row, searchable);
+      const matches = correctPair && matchesFilters(row.dataset, searchable);
       row.hidden = !matches;
       for (const companion of row.querySelectorAll('[data-companion]')) {
         companion.hidden = !companion.dataset.companion.split('|').some(pair => matchesPlatform(...pair.split('~')));
@@ -85,15 +87,39 @@
         completeLink.removeAttribute('href');
       }
     }
-    for (const promo of promotions) promo.hidden = !matchesFilters(promo, promo.dataset.search);
+    for (const promo of promotions) promo.hidden = !matchesFilters(promo.dataset, promo.dataset.search);
+    let matchingBuildCount = 0;
+    if (collections) {
+      const builds = collectionBuilds.filter(([game, loader, , channel, name, filename]) =>
+        matchesFilters({ game, loader, kind: 'Mod', role: 'Primary', channel },
+          [collections.dataset.search, game, loader, name, filename].join(' ').toLowerCase()));
+      matchingBuildCount = builds.length;
+      collections.hidden = !matchingBuildCount;
+      if (matchingBuildCount) {
+        const direct = collections.querySelector('a.button');
+        const selector = collections.querySelector('a.text-link');
+        carryPlatform(selector, selectedGame, selectedLoader);
+        const chooseLoader = matchingBuildCount > 1 && (selectedGame || selectedLoader || words.length);
+        selector.hidden = Boolean(chooseLoader);
+        if (chooseLoader) {
+          direct.href = selector.href;
+          direct.textContent = 'Choose a Complete build';
+        } else {
+          const [game, loader, href] = builds[0];
+          direct.href = href;
+          direct.textContent = 'Download Complete for ' + loader + ' ' + game;
+        }
+      }
+    }
     for (const section of document.querySelectorAll('[data-promo-group]')) {
       section.hidden = !section.querySelector('[data-promo]:not([hidden])');
     }
     const included = document.querySelectorAll('[data-included]:not([hidden])').length;
-    count.textContent = !visible && included
-      ? included + ' included download' + (included === 1 ? '' : 's')
-      : visible + ' ' + noun + (visible === 1 ? '' : 's');
-    empty.hidden = visible !== 0 || included !== 0;
+    const countLabel = (n, label) => n + ' ' + label + (n === 1 ? '' : 's');
+    count.textContent = visible ? countLabel(visible, noun)
+      : included ? countLabel(included, 'included download')
+      : matchingBuildCount ? countLabel(matchingBuildCount, 'Complete build') : countLabel(0, noun);
+    empty.hidden = visible !== 0 || included !== 0 || matchingBuildCount !== 0;
     if (updateUrl) {
       const url = new URL(location.href);
       for (const {name, value} of controls) {

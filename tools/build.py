@@ -218,20 +218,32 @@ def card(p, workshop):
 {bundle_link}<div class="card-action">{direct}<a href="{url_local}" aria-label="Browse all {file_count(len(files))} for {title}">All {file_count(len(files))}</a></div></article>'''
 
 
-def collection_list(bundles, promotion=""):
-    if not bundles:
-        return ""
-    links = "".join(f'<li><a href="{h(item["wikiUrl"])}">{h(item["name"].removeprefix("Grand Workshop: "))}</a></li>'
-                    for item in sorted(bundles, key=lambda x:x["name"]))
-    bundle = bundles[0]
-    return f'''<section class="bundles"{(" " + promotion) if promotion else ""}><h2>Inside Grand Workshop Complete</h2>
-<p>Cabinetry, Lamplight and the other collections below come in the same Complete download.</p>
+def collection_guides(modules):
+    links = []
+    for title in sorted(modules.values()):
+        name = title.removeprefix("Grand Workshop: ")
+        slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+        links.append(f'<li><a href="{WIKI}/mods/grand-workshop-{slug}/">{h(name)}</a></li>')
+    return "".join(links)
+
+
+def collection_list(bundle, workshop, file_index):
+    choices = []
+    for build in workshop["builds"]:
+        if build.get("current", True):
+            _, file = file_index[build["id"]]
+            choices.append([build["game"], build["loader"], file["downloadUrl"], file["channel"],
+                            file["name"], file["filename"]])
+    choices.sort(key=lambda c: c[2] != bundle["downloadUrl"])
+    search = " ".join(["Grand Workshop Complete", *workshop["modules"].values()]).lower()
+    return f'''<section class="bundles" data-promo data-complete-builds="{h(json.dumps(choices, separators=(",",":")))}" {attrs(search=search)}><h2>Inside Grand Workshop Complete</h2>
+<p>One download includes all {len(workshop["modules"])} collections. Open a guide below for recipes and building ideas.</p>
 <a class="button" href="{url(bundle["downloadUrl"])}">Download Complete for {h(bundle["loader"])} {h(bundle["gameVersion"])}</a>
 <a class="text-link" href="/collections/">Choose another version or loader</a>
-<ul>{links}</ul></section>'''
+<ul>{collection_guides(workshop["modules"])}</ul></section>'''
 
 
-def homepage(projects, bundles, workshop):
+def homepage(projects, collection_section, workshop):
     files = [f for p in projects for f in p["files"]]
     kinds = sorted({label(p["kind"]) for p in projects})
     controls = filters("Search projects", options("kind", "Project type", kinds, "All types") +
@@ -240,11 +252,6 @@ def homepage(projects, bundles, workshop):
     feature = next(p for p in projects if p["id"] == 1762839)
     latest = max((f for f in feature["files"] if f["channel"] == "Release" and f["role"] == "Primary"
                   and "26.3" in f["gameVersions"] and "Fabric" in f["loaders"]), key=lambda f:f["date"])
-    complete_promo = ""
-    if bundles:
-        workshop_project = next(p for p in projects if p["id"] == 1700306)
-        promoted_complete = next(f for f in workshop_project["files"] if f["id"] == bundles[0]["fileId"])
-        complete_promo = promo(workshop_project, promoted_complete, *workshop["modules"].values())
     integrations = []
     for slug, title, parent, fid, summary in INTEGRATED:
         project = next(p for p in projects if p["id"] == parent)
@@ -261,7 +268,7 @@ def homepage(projects, bundles, workshop):
 <figure {promo(feature, latest, intro(feature))}><a href="{local_route(feature)}" aria-label="View Cinder Tyrant downloads"><img src="/assets/cinder-arena.png" width="1440" height="900" fetchpriority="high" alt="The Cinder Tyrant in its stone arena, between two blazing braziers."></a><figcaption><a href="{local_route(feature)}">Cinder Tyrant</a><a class="capture-download" href="{url(latest["downloadUrl"])}">Download for Fabric 26.3</a></figcaption></figure></section>
 <section class="library" id="projects"><div class="section-heading"><h2>Projects</h2><p class="total" data-count="project" role="status">{len(projects)} projects</p></div>
 <nav class="collection-links" aria-label="Download libraries"><a href="/server-plugins/" data-library>Server plugins</a><a href="/resource-packs/" data-library>Resource packs</a></nav>{controls}<p class="empty" data-empty hidden>No projects match these filters.</p>
-<div class="projects">{"".join(card(p, workshop) for p in projects)}</div></section>{collection_list(bundles, complete_promo)}
+<div class="projects">{"".join(card(p, workshop) for p in projects)}</div></section>{collection_section}
 <section class="library" data-promo-group><h2>Included in other downloads</h2><div class="projects">{"".join(integrations)}</div></section>'''
     return page("Minecraft downloads", "Minecraft mods, modpacks, resource packs and server plugins by Pixistone (TurtleThePro820). Choose your Minecraft version and download from CurseForge.", "/", body, home=True)
 
@@ -467,7 +474,7 @@ def file_row(f, names, file_index, pack_library=False):
 <details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{hosting}{parent_link}{compatibility}{includes}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
 
 
-def project_page(p, names, bundles, file_index):
+def project_page(p, names, collection_section, file_index):
     files = sorted(p["files"], key=lambda f: (f["role"] == "Primary", f["role"] != "Source", f["date"], f["id"]), reverse=True)
     channels = [c for c in ("Release", "Beta", "Alpha") if any(f["channel"] == c for f in files)]
     channels += sorted({f["channel"] for f in files} - set(channels))
@@ -481,14 +488,6 @@ def project_page(p, names, bundles, file_index):
     if len(roles) > 1:
         selects += options("role", "File type", roles, "All files")
     controls = filters("Search files", selects, "Version, filename or edition")
-    collection_section = ""
-    if bundles:
-        _, featured = file_index[bundles[0]["fileId"]]
-        searchable = " ".join([featured["name"], featured["filename"], *featured["gameVersions"],
-                               *featured["loaders"], *(b["name"] for b in bundles)]).lower()
-        promotion = "data-promo " + attrs(game=featured["gameVersions"], loader=featured["loaders"],
-                                          role=featured["role"], channel=featured["channel"], search=searchable)
-        collection_section = collection_list(bundles, promotion)
     guide = WIKI + "/mods/" + guide_slug(p) + "/"
     body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / {h(p["name"])}</p><header class="project-head">{cover(p, True)}<div>
 <p class="kind">{h(label(p["kind"]))}</p><h1>{h(p["name"])}</h1><p class="intro">{h(intro(p))}</p>
@@ -544,11 +543,6 @@ def collection_downloads(project, verified):
 <div><h3>{h(title)}</h3><p class="meta">{h(build["runtime"])}{requirement}</p></div>
 <a class="button" aria-label="Download Complete for {h(title)}" href="{url(release["downloadUrl"])}">Download Complete</a>
 <details><summary>File details</summary><p>{h(release["filename"])}</p><a href="{url(release["pageUrl"])}">Changelog on CurseForge</a></details></li>''')
-    names = sorted(title.removeprefix("Grand Workshop: ") for title in modules.values())
-    guide_links = []
-    for name in names:
-        slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
-        guide_links.append(f'<li><a href="{WIKI}/mods/grand-workshop-{slug}/">{h(name)}</a></li>')
     selector = options("game","Minecraft version",sorted({b["game"] for b in builds},key=natural,reverse=True),"All versions")
     selector += options("loader","Mod loader",sorted({b["loader"] for b in builds}),"All loaders")
     form = f'<form class="tools" data-filters hidden>{selector}<button type="reset" class="reset">Clear</button></form>'
@@ -557,7 +551,7 @@ def collection_downloads(project, verified):
 <p class="intro">Get all {len(modules)} collections in one file. Choose the build that matches your Minecraft version and mod loader.</p></div></header>
 <section class="library"><div class="section-heading"><h2>Complete downloads</h2><p class="total" data-count="file" role="status">{file_count(len(choices))}</p></div>
 {form}<p class="empty" data-empty hidden>No Complete build matches this version and loader.</p><ul class="files">{"".join(choices)}</ul></section>
-<section class="bundles"><h2>Inside every build</h2><ul>{"".join(guide_links)}</ul></section>'''
+<section class="bundles"><h2>Inside every build</h2><ul>{collection_guides(modules)}</ul></section>'''
     return page("Grand Workshop Complete downloads","Download all 19 Grand Workshop collections for your Minecraft version and mod loader.","/collections/",body)
 
 
@@ -575,17 +569,19 @@ def main():
             raise ValueError(f'Unverified containing release for {item["name"]}')
     if len(names) != len(projects) or len({p["slug"] for p in projects}) != len(projects):
         raise ValueError("Duplicate project")
+    workshop = json.loads((ROOT / "tools/collection-builds.json").read_bytes())
+    collection_section = collection_list(bundles[0], workshop, file_index) if bundles else ""
     for p in projects:
         out = ROOT / local_route(p).strip("/")
         out.mkdir(parents=True, exist_ok=True)
-        (out / "index.html").write_text(project_page(p,names,[b for b in bundles if b["parentProjectId"] == p["id"]],file_index), encoding="utf-8")
+        section = collection_section if bundles and p["id"] == bundles[0]["parentProjectId"] else ""
+        (out / "index.html").write_text(project_page(p,names,section,file_index), encoding="utf-8")
     for folder, plugins in (("resource-packs", False), ("server-plugins", True)):
         (ROOT / folder).mkdir(exist_ok=True)
         (ROOT / folder / "index.html").write_text(download_library(projects,names,file_index,plugins), encoding="utf-8")
     (ROOT / "collections").mkdir(exist_ok=True)
-    workshop = json.loads((ROOT / "tools/collection-builds.json").read_bytes())
     (ROOT / "collections/index.html").write_text(collection_downloads(names[1700306],workshop), encoding="utf-8")
-    (ROOT / "index.html").write_text(homepage(projects,bundles,workshop), encoding="utf-8")
+    (ROOT / "index.html").write_text(homepage(projects,collection_section,workshop), encoding="utf-8")
     print(f"Built {len(projects)} project pages and {sum(len(p['files']) for p in projects)} file entries.")
 
 
