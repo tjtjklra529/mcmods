@@ -335,7 +335,7 @@ def homepage(projects, collection_section, workshop):
     kinds = sorted({label(p["kind"]) for p in projects})
     controls = filters("Search projects and files", options("kind", "Project type", kinds, "All types") +
                        options("game", "Minecraft version", facet(files, "gameVersions"), "All versions") +
-                       options("loader", "Loader or server", download_platforms(files), "All platforms"), "Project, feature, filename or file #")
+                       options("loader", "Loader or server", download_platforms(files), "All platforms"), "Project, filename, file # or CurseForge link")
     feature = next(p for p in projects if p["id"] == 1762839)
     latest = max((f for f in feature["files"] if f["channel"] == "Release" and f["role"] == "Primary"
                   and "26.3" in f["gameVersions"] and "Fabric" in f["loaders"]), key=lambda f:f["date"])

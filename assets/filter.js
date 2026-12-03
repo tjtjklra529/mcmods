@@ -60,14 +60,25 @@
     const title = download.title || download.textContent.replace(/^Download\s+/i, '');
     link.setAttribute('aria-label', 'Install requirements for ' + title);
   }
+  function exactFileMatches(query) {
+    const number = query.match(/^#?(\d+)$/);
+    if (number) {
+      const entry = filesByNumber.get(number[1]);
+      return entry ? [entry] : [];
+    }
+    const link = query.match(/^https?:\/\/(?:www\.)?curseforge\.com(\/minecraft\/[a-z0-9-]+\/[a-z0-9-]+)\/(?:files|download)\/(\d+)\/?(?:[?#]\S*)?$/);
+    if (link) {
+      const entry = filesByNumber.get(link[2]);
+      return entry && new URL(entry.project.url).pathname === link[1] ? [entry] : [];
+    }
+    return filesByName.get(query) || [];
+  }
   function showExactFiles(query, kind, game, loader, matchesPlatform) {
     const shown = new Set();
     if (!fileResults) return shown;
     const list = fileResults.querySelector('ul');
     list.replaceChildren();
-    const number = query.match(/^#?(\d+)$/);
-    const matches = number ? [filesByNumber.get(number[1])].filter(Boolean) : filesByName.get(query) || [];
-    for (const {project, file} of matches) {
+    for (const {project, file} of exactFileMatches(query)) {
       const [id, filename, roleIndex, platformIndex, alternativeUrl] = file;
       const role = fileIndex.roles[roleIndex];
       if (kind && kind !== project.kind && !(kind === 'Resource pack' && role === kind)) continue;

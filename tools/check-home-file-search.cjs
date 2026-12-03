@@ -69,7 +69,7 @@ function ids(testPage) {
   return rows(testPage).map(row => Number(row.dataset.fileMatch)).sort((a, b) => a - b);
 }
 function inspect(testPage, expected) {
-  assert.deepEqual(ids(testPage), expected);
+  assert.deepEqual(ids(testPage), expected, 'results for ' + testPage.window.location.search);
   const d = testPage.window.document;
   assert.equal(d.querySelector('[data-file-results]').hidden, expected.length === 0);
   if (expected.length) assert.equal(d.querySelector('[data-empty]').hidden, true);
@@ -84,7 +84,9 @@ for (const {file} of files.values()) {
 let cases = 0;
 for (const [id, {project, file}] of files) {
   const sameName = filenames.get(file.filename.toLowerCase()).sort((a, b) => a - b);
-  for (const [query, expected] of [[String(id), [id]], ['#' + id, [id]], [file.filename.toUpperCase(), sameName]]) {
+  const queries = [[String(id), [id]], ['#' + id, [id]], [file.filename.toUpperCase(), sameName],
+    [file.pageUrl, [id]], [file.downloadUrl, [id]]];
+  for (const [query, expected] of queries) {
     search(page, query);
     inspect(page, expected);
     const match = rows(page).find(row => Number(row.dataset.fileMatch) === id);
@@ -107,10 +109,42 @@ for (const [id, game, loader, kind, expected] of [
   [9981268, '1.21.10', 'Paper', 'Server plugin', false],
   [9981268, '1.21.10', 'Fabric', 'Resource pack', false],
 ]) {
-  search(page, files.get(id).file.filename, {game, loader, kind});
-  inspect(page, expected ? [id] : []);
-  assert.equal(doc.querySelector('[data-pack-match][data-id="' + id + '"]:not([hidden])'), null, 'duplicate or ineligible pack #' + id);
+  const {file} = files.get(id);
+  for (const q of [file.filename, file.pageUrl, file.downloadUrl]) {
+    search(page, q, {game, loader, kind});
+    inspect(page, expected ? [id] : []);
+    assert.equal(doc.querySelector('[data-pack-match][data-id="' + id + '"]:not([hidden])'), null, 'duplicate or ineligible pack #' + id);
+  }
 }
+const {file: sample} = files.get(9980410);
+const ownerUrl = sample.pageUrl.split('/files/')[0];
+for (const q of [sample.pageUrl + '/', sample.downloadUrl + '/?from=sharing#details', sample.pageUrl + '#comments',
+  sample.pageUrl.replace('www.curseforge.com', 'curseforge.com'), sample.downloadUrl.replace('https://', 'http://')]) {
+  search(page, q);
+  inspect(page, [sample.id]);
+  assert.equal(rows(page)[0].querySelector('.button').href, sample.downloadUrl);
+}
+const shared = openPage('?' + new URLSearchParams({q: sample.pageUrl + '?from=share#files', game:'1.21.9', loader:'Paper'}));
+shared.window.eval(code);
+inspect(shared, [sample.id]);
+assert.equal(shared.window.document.querySelector('[name="q"]').value, sample.pageUrl + '?from=share#files');
+shared.window.close();
+for (const q of [
+  ownerUrl + '/files/999999999',
+  ownerUrl + '/files/9972876',
+  sample.pageUrl.replace('/bukkit-plugins/', '/modpacks/'),
+  sample.pageUrl.replace('www.curseforge.com', 'example.com'),
+  sample.pageUrl.replace('www.curseforge.com', 'www.curseforge.com.example.com'),
+  sample.pageUrl.replace('www.curseforge.com', 'www.curseforge.com@example.com'),
+  sample.pageUrl.replace('www.curseforge.com', 'other@www.curseforge.com'),
+  sample.pageUrl + '/another-file', sample.pageUrl.replace('/files/', '/files/all/'),
+  new URL(sample.pageUrl).pathname,
+]) {
+  search(page, q);
+  inspect(page, []);
+  assert.equal(doc.querySelector('[data-empty]').hidden, false, q);
+}
+assert.match(doc.querySelector('[name="q"]').placeholder, /CurseForge link/);
 search(page, 'Cinder', {kind: 'Server plugin'});
 assert(doc.querySelector('[data-record]:not([hidden])'));
 assert(doc.querySelector('[data-pack-match]:not([hidden])[data-id="9980410"]'));
