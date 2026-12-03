@@ -32,7 +32,7 @@
   "1822067": {
     "guide": "useful-stuff-server-tools",
     "title": "Useful Stuff: Server Tools",
-    "intro": "The server plugin runs the tools, fletching interfaces, portable storage and consumables on Minecraft 26.1.2 with vanilla clients."
+    "intro": "Craft arrows at a fletching table, carry nine stacks in a quiver and place torches straight from a pouch. Players can join a 26.1.2 server with a vanilla client."
   },
   "1822077": {
     "guide": "useful-stuff-server-resources",
@@ -87,6 +87,6 @@
   "1702292": {
     "guide": "praseodymium",
     "title": "Praseodymium",
-    "intro": "Keep building palettes close at hand, inspect a build and tune what Minecraft draws."
+    "intro": "Save nine Creative hotbars, zoom in on distant blocks and check the light level where you build."
   }
 }
