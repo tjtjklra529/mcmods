@@ -717,6 +717,10 @@ def file_row(f, names, file_index, pack_library=False):
         pack_link += ('<p>Put the ZIP in your client’s <code>resourcepacks/</code> folder. Open Resource Packs '
                       'and move Floor Marker Arrows above Fabric Mods on Fabric or to the top of the selected packs '
                       'on Quilt. Choose Done.</p>')
+    if f["id"] == 10022425:
+        pack_link += (f'<p>Stop your Minecraft server, place <code>{h(f["filename"])}</code> in its <code>plugins/</code> folder, '
+                      f'then start it with Java 21. Players can join with the matching vanilla client. '
+                      f'<a href="{WIKI}/mods/useful-stuff-server-tools/#install-server-tools-1-21">Server setup and tested builds</a></p>')
     if f["id"] == 10021715:
         pack_link += (f'<p>Put the ZIP in the Minecraft 1.21 or 1.21.1 client’s <code>resourcepacks/</code> folder. '
                       f'In Resource Packs, move it to Selected and choose Done. '

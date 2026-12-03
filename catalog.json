@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T22:56:50.377006+00:00",
+  "checkedAt": "2026-12-03T23:22:09.177796+00:00",
   "counts": {
     "projects": 18,
-    "files": 693,
-    "primaryFiles": 540,
-    "additionalFiles": 153
+    "files": 695,
+    "primaryFiles": 541,
+    "additionalFiles": 154
   },
   "projects": [
     {
@@ -27510,7 +27510,15 @@
               "1.21.1",
               "Paper"
             ]
-          ]
+          ],
+          "serverArtworkHost": {
+            "pack": 10021715,
+            "plugins": [
+              10022425
+            ],
+            "directUrl": "https://edge.forgecdn.net/files/10021/715/useful-stuff-server-resources-mc1.21-1.21.1-0.0.1.zip",
+            "sha1": "a3abf28d80b89280e1816f3e76164f8a04813bb7"
+          }
         },
         {
           "id": 10021138,
@@ -27673,6 +27681,99 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2229/267/639308918955937681.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/useful-stuff-server-tools/",
       "files": [
+        {
+          "id": 10022427,
+          "name": "Useful Stuff Server Tools 0.0.1 editable source for Minecraft 1.21 and 1.21.1",
+          "filename": "useful-stuff-server-0.0.1-mc1.21-1.21.1-editable-source.zip",
+          "channel": "Release",
+          "date": "2026-12-03T22:11:54.377Z",
+          "bytes": 126098,
+          "gameVersions": [
+            "1.21",
+            "1.21.1"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10022425,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/useful-stuff-server-tools/files/10022427",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/useful-stuff-server-tools/download/10022427",
+          "cdnUrl": "https://edge.forgecdn.net/files/10022/427/useful-stuff-server-0.0.1-mc1.21-1.21.1-editable-source.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "1.21.1"
+          ],
+          "sha256": "ef143bbdd3663e88fa02b96a4c87ab93b47880f4a482d6f0e78401319cea75c6"
+        },
+        {
+          "id": 10022425,
+          "name": "Useful Stuff Server Tools 0.0.1 for Minecraft 1.21 and 1.21.1",
+          "filename": "useful-stuff-server-0.0.1-mc1.21-1.21.1.jar",
+          "channel": "Release",
+          "date": "2026-12-03T22:11:42.693Z",
+          "bytes": 67602,
+          "gameVersions": [
+            "1.21",
+            "1.21.1"
+          ],
+          "loaders": [
+            "Paper",
+            "Spigot",
+            "CraftBukkit"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/useful-stuff-server-tools/files/10022425",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/useful-stuff-server-tools/download/10022425",
+          "cdnUrl": "https://edge.forgecdn.net/files/10022/425/useful-stuff-server-0.0.1-mc1.21-1.21.1.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "1.21.1"
+          ],
+          "sha256": "a24bbd98e8dcf7848c8157cd466e9036e74e06a3c8823b949843a3fa08f916e4",
+          "testedPlatforms": [
+            [
+              "1.21",
+              "Paper"
+            ],
+            [
+              "1.21",
+              "Spigot"
+            ],
+            [
+              "1.21",
+              "CraftBukkit"
+            ],
+            [
+              "1.21.1",
+              "Paper"
+            ],
+            [
+              "1.21.1",
+              "Spigot"
+            ],
+            [
+              "1.21.1",
+              "CraftBukkit"
+            ]
+          ],
+          "standaloneNativeServer": true,
+          "runtimeVersion": "1.21 (Paper 130, Spigot 4289, CraftBukkit 4289) · 1.21.1 (Paper 133, Spigot 4344, CraftBukkit 4344)",
+          "serverSourceFileId": 10022427,
+          "serverArtworkByGame": {
+            "1.21": 10021715,
+            "1.21.1": 10021715
+          }
+        },
         {
           "id": 10020681,
           "name": "Useful Stuff Server Tools 0.0.1 editable source for Minecraft 1.20.1–1.20.4",
