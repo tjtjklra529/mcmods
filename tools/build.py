@@ -283,6 +283,14 @@ def is_resource_pack(project, file):
     return file["role"] == "Resource pack" or (project["kind"] == "Resource pack" and file["role"] == "Primary")
 
 
+PACK_TITLES = {
+    9747630: "Cinder Tyrant reward artwork 0.0.1 for Minecraft 1.20.1",
+    9751698: "Heedless Horticulture item artwork 0.0.3 for Minecraft 1.20.1",
+    9751706: "Heedless Horticulture item artwork 0.0.3 for Minecraft 1.20.4",
+    9751708: "Heedless Horticulture item artwork 0.0.3 for Minecraft 26.3",
+}
+
+
 def search_platforms(file):
     return download_filter_pairs(file) or [(game, "") for game in file["gameVersions"]]
 
@@ -319,14 +327,17 @@ def home_pack_search(projects):
     for project, file in sorted(packs, key=lambda item: (item[1]["date"], item[1]["id"]), reverse=True):
         pairs = search_platforms(file)
         platforms = list(dict.fromkeys(" ".join(filter(None, (loader, game))) for game, loader in pairs))
+        title = PACK_TITLES.get(file["id"], file["name"])
         names = [project["name"], file["name"], file["filename"], *platforms]
+        if title != file["name"]:
+            names.append(title)
         if file.get("workshopGermanNames"):
             names.append("German language names Deutsch")
         metadata = attrs(search=" ".join(names).lower(), pairs=[f"{game}~{loader}" for game, loader in pairs],
                          kind=label(project["kind"]), id=file["id"])
-        rows.append(f'''<li class="file" data-pack-match {metadata}><div><h3>{h(file["name"])}</h3>
+        rows.append(f'''<li class="file" data-pack-match {metadata}><div><h3>{h(title)}</h3>
 <p class="meta">{h(words(platforms))}</p><a href="/resource-packs/#file-{file["id"]}">File details</a></div>
-<a class="button" href="{url(file["downloadUrl"])}" aria-label="Download {h(file["name"])}">Download ZIP</a></li>''')
+<a class="button" href="{url(file["downloadUrl"])}" aria-label="Download {h(title)}">Download ZIP</a></li>''')
     return f'<section class="library" data-pack-results hidden><h2>Resource pack downloads</h2><ul class="files">{"".join(rows)}</ul></section>'
 
 
@@ -370,7 +381,7 @@ def file_row(f, names, file_index, pack_library=False):
     role = str(f.get("role") or "")
     games = f.get("gameVersions") or []
     loaders = f.get("loaders") or []
-    title = f["name"]
+    title = PACK_TITLES.get(f["id"], f["name"])
     meta = list(dict.fromkeys([*games, *loaders, f.get("edition"), channel]))
     if "testedPlatforms" in f:
         meta = [platform + " " + ", ".join(game for game, loader in version_pairs(f) if loader == platform)
@@ -379,6 +390,8 @@ def file_row(f, names, file_index, pack_library=False):
     if role and role.lower() not in ("primary", "main", "release", "standalone", "main file", "primary file"):
         meta.append(role.replace("_"," ").replace("-"," "))
     search = " ".join([title, f["filename"], *meta]).lower()
+    if title != f["name"]:
+        search += " " + f["name"].lower()
     if pack_library:
         search += " " + file_index[f["id"]][0]["name"].lower()
     extra = [f.get("runtimeVersion"), *(f.get("java") or []), *(f.get("environments") or [])]

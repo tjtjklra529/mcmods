@@ -153,6 +153,19 @@ search(page, 'Cinder');
 assert(doc.querySelector('[data-record]:not([hidden])'));
 assert(doc.querySelector('[data-pack-match]:not([hidden])'));
 assert.match(doc.querySelector('[data-count]').textContent, /project.*pack/);
+for (const id of [9747630, 9751698, 9751706, 9751708]) {
+  const {project, file} = files.get(id);
+  const packRow = doc.querySelector('[data-pack-match][data-id="' + id + '"]');
+  const title = packRow.querySelector('h3').textContent;
+  assert(title.startsWith(project.name.split(/[:–]/)[0].trim()));
+  assert(title.includes(file.gameVersions[0]));
+  assert.equal(packRow.querySelector('.button').href, file.downloadUrl);
+  assert.equal(packRow.querySelector('.button').getAttribute('aria-label'), 'Download ' + title);
+  for (const query of [title, file.name]) {
+    search(page, query, {kind: 'Resource pack'});
+    assert.equal(packRow.hidden, false, query);
+  }
+}
 search(page, '#999999999');
 inspect(page, []);
 assert.equal(doc.querySelector('[data-empty]').hidden, false);
