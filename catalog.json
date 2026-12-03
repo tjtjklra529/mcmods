@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T21:39:39.095687+00:00",
+  "checkedAt": "2026-12-03T22:15:52.197352+00:00",
   "counts": {
     "projects": 18,
-    "files": 665,
-    "primaryFiles": 526,
-    "additionalFiles": 139
+    "files": 688,
+    "primaryFiles": 537,
+    "additionalFiles": 151
   },
   "projects": [
     {
@@ -2336,6 +2336,106 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/",
       "files": [
         {
+          "id": 10018799,
+          "name": "Cinder Tyrant 1.2.1 for Fabric 1.20 – Editable Source",
+          "filename": "cinder-tyrant-1.2.1-mc1.20-fabric-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-03T19:15:23.497Z",
+          "bytes": 87567,
+          "gameVersions": [
+            "1.20"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10018794,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10018799",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10018799",
+          "cdnUrl": "https://edge.forgecdn.net/files/10018/799/cinder-tyrant-1.2.1-mc1.20-fabric-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20",
+            "Server"
+          ],
+          "sha256": "982fff93c9d7b18719e82a91451ad1b48d4c13902a59e925aad1d1f9aa4f6c11"
+        },
+        {
+          "id": 10018794,
+          "name": "Cinder Tyrant 1.2.1 for Minecraft 1.20 (Fabric)",
+          "filename": "cinder-tyrant-1.2.1-mc1.20-fabric.jar",
+          "channel": "Release",
+          "date": "2026-12-03T19:15:04.517Z",
+          "bytes": 88114,
+          "gameVersions": [
+            "1.20"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10018794",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10018794",
+          "cdnUrl": "https://edge.forgecdn.net/files/10018/794/cinder-tyrant-1.2.1-mc1.20-fabric.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 4559072,
+              "fileLabel": "Fabric API 0.83.0+1.20",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/4559072"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20",
+            "Server"
+          ],
+          "sha256": "f136500f2df7bdbc10c0bb8f7aa021ee9268169822f9c99b367b068420063b34",
+          "sourceFileId": 10018799,
+          "signedEditableSourceId": 10018799
+        },
+        {
+          "id": 10018538,
+          "name": "Cinder Tyrant 1.2.0 for Fabric 1.20.3 — Editable Source",
+          "filename": "cinder-tyrant-1.2.0-mc1.20.3-fabric-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-03T19:06:03.527Z",
+          "bytes": 81899,
+          "gameVersions": [
+            "1.20.3"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10004233,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10018538",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10018538",
+          "cdnUrl": "https://edge.forgecdn.net/files/10018/538/cinder-tyrant-1.2.0-mc1.20.3-fabric-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.3",
+            "Server"
+          ],
+          "sha256": "cd2bd8552860c4eddd58d38f7fa7a6438b6d5b3cbdb6041a235eae705b19309b"
+        },
+        {
           "id": 10009306,
           "name": "Cinder Tyrant 1.2.0 · Fabric 1.20.2 (editable source)",
           "filename": "cinder-tyrant-1.2.0-mc1.20.2-fabric-editable.zip",
@@ -2457,7 +2557,9 @@
           "previousCinderFabricFileId": 9563621,
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.16.14",
-          "sha256": "0a9e834992357674628169f82630fcdd1972dd4b0cad9e703655522fada7efb1"
+          "sha256": "0a9e834992357674628169f82630fcdd1972dd4b0cad9e703655522fada7efb1",
+          "sourceFileId": 10018538,
+          "signedEditableSourceId": 10018538
         },
         {
           "id": 9972876,
@@ -7604,6 +7706,195 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/",
       "files": [
         {
+          "id": 10018566,
+          "name": "Cinder Tyrant Server 0.0.5 for Minecraft 1.21.3 on Paper — Editable Source",
+          "filename": "cinder-tyrant-server-0.0.5-mc1.21.3-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-03T19:06:42.907Z",
+          "bytes": 20672,
+          "gameVersions": [
+            "1.21.3"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10018385,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/10018566",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/10018566",
+          "cdnUrl": "https://edge.forgecdn.net/files/10018/566/cinder-tyrant-server-0.0.5-mc1.21.3-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.3"
+          ],
+          "sha256": "00b5ba9177b90b2c3c91c7d9b493eefbdfe7d23c79f63dd3c43f28a10d080482"
+        },
+        {
+          "id": 10018563,
+          "name": "Cinder Tyrant Server 0.0.5 for Minecraft 1.21.1 on Paper — Editable Source",
+          "filename": "cinder-tyrant-server-0.0.5-mc1.21.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-03T19:06:37.31Z",
+          "bytes": 20377,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10018380,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/10018563",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/10018563",
+          "cdnUrl": "https://edge.forgecdn.net/files/10018/563/cinder-tyrant-server-0.0.5-mc1.21.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.1"
+          ],
+          "sha256": "18ab3774463c0fcda07f009330323042d1374dde5511feb3c6354bbfe077bc9d"
+        },
+        {
+          "id": 10018557,
+          "name": "Cinder Tyrant Server 0.0.5 for Minecraft 1.20.1 on Paper — Editable Source",
+          "filename": "cinder-tyrant-server-0.0.5-mc1.20.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-03T19:06:31.693Z",
+          "bytes": 20369,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10018358,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/10018557",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/10018557",
+          "cdnUrl": "https://edge.forgecdn.net/files/10018/557/cinder-tyrant-server-0.0.5-mc1.20.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.1"
+          ],
+          "sha256": "166170321da22ee963249ef84b9dff8147e73c2f11eb84ef9e5b223302ec3e77"
+        },
+        {
+          "id": 10018385,
+          "name": "Cinder Tyrant Server 0.0.5 for Minecraft 1.21.3 on Paper",
+          "filename": "cinder-tyrant-server-0.0.5-mc1.21.3.jar",
+          "channel": "Release",
+          "date": "2026-12-03T19:01:03.963Z",
+          "bytes": 42422,
+          "gameVersions": [
+            "1.21.3"
+          ],
+          "loaders": [
+            "Paper"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/10018385",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/10018385",
+          "cdnUrl": "https://edge.forgecdn.net/files/10018/385/cinder-tyrant-server-0.0.5-mc1.21.3.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.3"
+          ],
+          "sha256": "ef249b5d5c88d45a06f9d6ead692a576c23ab93db84e6a51e7092d5293653eb2",
+          "testedPlatforms": [
+            [
+              "1.21.3",
+              "Paper"
+            ]
+          ],
+          "runtimeVersion": "Paper 1.21.3 build 83",
+          "serverSourceFileId": 10018566,
+          "signedEditableSourceId": 10018566
+        },
+        {
+          "id": 10018380,
+          "name": "Cinder Tyrant Server 0.0.5 for Minecraft 1.21.1 on Paper",
+          "filename": "cinder-tyrant-server-0.0.5-mc1.21.1.jar",
+          "channel": "Release",
+          "date": "2026-12-03T19:00:56.787Z",
+          "bytes": 41905,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "Paper"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/10018380",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/10018380",
+          "cdnUrl": "https://edge.forgecdn.net/files/10018/380/cinder-tyrant-server-0.0.5-mc1.21.1.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.1"
+          ],
+          "sha256": "b7d33b4052b14b5ad31d74ceccbf37c472ca45bd1c8fe5766e95897164b121e3",
+          "testedPlatforms": [
+            [
+              "1.21.1",
+              "Paper"
+            ]
+          ],
+          "runtimeVersion": "Paper 1.21.1 build 133",
+          "serverSourceFileId": 10018563,
+          "signedEditableSourceId": 10018563
+        },
+        {
+          "id": 10018358,
+          "name": "Cinder Tyrant Server 0.0.5 for Minecraft 1.20.1 on Paper",
+          "filename": "cinder-tyrant-server-0.0.5-mc1.20.1.jar",
+          "channel": "Release",
+          "date": "2026-12-03T19:00:24.29Z",
+          "bytes": 41856,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Paper"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/10018358",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/10018358",
+          "cdnUrl": "https://edge.forgecdn.net/files/10018/358/cinder-tyrant-server-0.0.5-mc1.20.1.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.1"
+          ],
+          "sha256": "3951a740f1b67f3e5ddef871ea425530b27112f015ec745bc43d34648a2bd672",
+          "testedPlatforms": [
+            [
+              "1.20.1",
+              "Paper"
+            ]
+          ],
+          "runtimeVersion": "Paper 1.20.1 build 196",
+          "serverSourceFileId": 10018557,
+          "signedEditableSourceId": 10018557
+        },
+        {
           "id": 9985537,
           "name": "Cinder Tyrant Server Edition 0.0.4 · Editable source for Paper 1.21.6",
           "filename": "cinder-tyrant-server-0.0.4-mc1.21.6-sources.zip",
@@ -10478,6 +10769,115 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop/",
       "files": [
         {
+          "id": 10018941,
+          "name": "Grand Workshop Core 0.0.1 for Forge 1.21.1 – English r1",
+          "filename": "grand-workshop-core-forge-mc1.21.1-0.0.1-english-r1.jar",
+          "channel": "Release",
+          "date": "2026-12-03T19:30:03.057Z",
+          "bytes": 790503,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10018941",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10018941",
+          "cdnUrl": "https://edge.forgecdn.net/files/10018/941/grand-workshop-core-forge-mc1.21.1-0.0.1-english-r1.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Forge",
+            "1.21.1",
+            "Server"
+          ],
+          "edition": "Core",
+          "sha256": "15d36f55270c86162f958d0b0fc409788f033a7959f35eed3d2a888d905be10c",
+          "runtimeVersion": "Forge 52.1.20"
+        },
+        {
+          "id": 10018879,
+          "name": "Grand Workshop Complete 0.0.3 for Forge 1.21.1",
+          "filename": "grand-workshop-complete-forge-mc1.21.1-0.0.3.jar",
+          "channel": "Release",
+          "date": "2026-12-03T19:21:35.577Z",
+          "bytes": 1956466,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10018879",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10018879",
+          "cdnUrl": "https://edge.forgecdn.net/files/10018/879/grand-workshop-complete-forge-mc1.21.1-0.0.3.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Forge",
+            "1.21.1",
+            "Server"
+          ],
+          "edition": "Complete",
+          "sha256": "d841cff2703d5393dd61030313b045e5dd90d204074cbc27145fd7af62ab4489",
+          "runtimeVersion": "Forge 52.1.20"
+        },
+        {
+          "id": 10018637,
+          "name": "Porter Toolbox 0.0.1 for Forge 1.20.1",
+          "filename": "companions-porter-toolbox-0.0.1-mc1.20.1.zip",
+          "channel": "Release",
+          "date": "2026-12-03T19:08:30.997Z",
+          "bytes": 1830,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9977827,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10018637",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10018637",
+          "cdnUrl": "https://edge.forgecdn.net/files/10018/637/companions-porter-toolbox-0.0.1-mc1.20.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Forge",
+            "Server"
+          ],
+          "sha256": "da7bd79bbe525ae54b9d3258ff74f9004867e320d78d2702b05a60a8b32e4ac4",
+          "testedPlatforms": [
+            [
+              "1.20.1",
+              "Forge"
+            ]
+          ]
+        },
+        {
           "id": 9983912,
           "name": "Grand Workshop Core 0.0.2 editable source for Forge 1.20.1",
           "filename": "grand-workshop-core-forge-mc1.20.1-0.0.2-sources.zip",
@@ -10891,7 +11291,8 @@
           "edition": "Complete",
           "runtimeVersion": "Forge 47.4.28",
           "sourceFileId": 9979413,
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "porterToolboxPackId": 10018637
         },
         {
           "id": 9969375,
@@ -16359,6 +16760,80 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/486/639309518988397452.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-companions/",
       "files": [
+        {
+          "id": 10018575,
+          "name": "Grand Workshop Companions 0.0.1 editable source for Forge 1.20.1",
+          "filename": "gw-companions-forge-0.0.1-mc1.20.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-03T19:07:05.11Z",
+          "bytes": 7857,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10018428,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-companions/files/10018575",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-companions/download/10018575",
+          "cdnUrl": "https://edge.forgecdn.net/files/10018/575/gw-companions-forge-0.0.1-mc1.20.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Forge",
+            "Server"
+          ],
+          "sha256": "a8fbc110dbecd3564408af366b8dc5fb966b6666be5a4f0561212cddf6e5ea3f"
+        },
+        {
+          "id": 10018428,
+          "name": "Grand Workshop Companions 0.0.1 for Forge 1.20.1",
+          "filename": "gw-companions-forge-0.0.1-mc1.20.1.jar",
+          "channel": "Release",
+          "date": "2026-12-03T19:02:54.527Z",
+          "bytes": 4664,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-companions/files/10018428",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-companions/download/10018428",
+          "cdnUrl": "https://edge.forgecdn.net/files/10018/428/gw-companions-forge-0.0.1-mc1.20.1.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9983898,
+              "fileLabel": "Grand Workshop Core 0.0.2 for Forge 1.20.1",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9983898"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Forge",
+            "Server"
+          ],
+          "sha256": "7a8596e11aded712e8f94806332c8443711d545c3534bde1f381d09239907676",
+          "runtimeVersion": "Forge 47.4.28",
+          "sourceFileId": 10018575,
+          "signedEditableSourceId": 10018575
+        },
         {
           "id": 9366591,
           "name": "Grand Workshop: Companions — Minecraft 1.19.2 — recipe unlock fix",
@@ -23392,6 +23867,150 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/heedless-horticulture-server-edition/",
       "files": [
         {
+          "id": 10018547,
+          "name": "Heedless Horticulture Server Items 0.0.1 for Minecraft 1.20.2",
+          "filename": "heedless-horticulture-server-items-1.20.2-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-03T19:06:15.37Z",
+          "bytes": 96634,
+          "gameVersions": [
+            "1.20.2"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9751674,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/heedless-horticulture-server-edition/files/10018547",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/heedless-horticulture-server-edition/download/10018547",
+          "cdnUrl": "https://edge.forgecdn.net/files/10018/547/heedless-horticulture-server-items-1.20.2-0.0.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.2",
+            "1.20.4",
+            "1.20.1",
+            "1.21.1",
+            "26.3"
+          ],
+          "sha256": "dae443340699cf699569472aead18363b6ea863e332a068404f03422cee350ae",
+          "serverArtworkHost": {
+            "pack": 10018547,
+            "sha1": "0c3b4c1031b5ca5e04bf3d7ec803e367997a5721",
+            "directUrl": "https://edge.forgecdn.net/files/10018/547/heedless-horticulture-server-items-1.20.2-0.0.1.zip",
+            "plugins": [
+              9751674
+            ]
+          }
+        },
+        {
+          "id": 10018545,
+          "name": "Heedless Horticulture 0.0.4 editable source",
+          "filename": "heedless-horticulture-server-0.0.4-mc1.20.5-1.20.6-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-03T19:06:09.75Z",
+          "bytes": 25858,
+          "gameVersions": [
+            "1.20.6",
+            "1.20.5"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10018331,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/heedless-horticulture-server-edition/files/10018545",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/heedless-horticulture-server-edition/download/10018545",
+          "cdnUrl": "https://edge.forgecdn.net/files/10018/545/heedless-horticulture-server-0.0.4-mc1.20.5-1.20.6-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.6",
+            "1.20.5"
+          ],
+          "sha256": "e7e4911086d9b64d2bc296e1cfb461bb6ac86da91ebd3d1cd03a10b3268d370a"
+        },
+        {
+          "id": 10018510,
+          "name": "Heedless Horticulture Server Items 0.0.1 for Minecraft 1.20.5 and 1.20.6",
+          "filename": "heedless-horticulture-server-items-0.0.1-mc1.20.5-1.20.6.zip",
+          "channel": "Release",
+          "date": "2026-12-03T19:05:13.677Z",
+          "bytes": 96636,
+          "gameVersions": [
+            "1.20.5",
+            "1.20.6"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 10018331,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/heedless-horticulture-server-edition/files/10018510",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/heedless-horticulture-server-edition/download/10018510",
+          "cdnUrl": "https://edge.forgecdn.net/files/10018/510/heedless-horticulture-server-items-0.0.1-mc1.20.5-1.20.6.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.6",
+            "1.20.5"
+          ],
+          "sha256": "f3a018d67f2ec055d8e3e10eb73a586008aee6ef70ad196d6449c76a5ca238c6",
+          "serverArtworkHost": {
+            "pack": 10018510,
+            "sha1": "90b7ecf953b2812318492843e9b677ab850863ba",
+            "directUrl": "https://edge.forgecdn.net/files/10018/510/heedless-horticulture-server-items-0.0.1-mc1.20.5-1.20.6.zip",
+            "plugins": [
+              10018331
+            ]
+          }
+        },
+        {
+          "id": 10018331,
+          "name": "Heedless Horticulture 0.0.4 for Paper 1.20.5 and 1.20.6",
+          "filename": "heedless-horticulture-server-0.0.4-mc1.20.5-1.20.6.jar",
+          "channel": "Release",
+          "date": "2026-12-03T18:59:35.833Z",
+          "bytes": 64744,
+          "gameVersions": [
+            "1.20.6",
+            "1.20.5"
+          ],
+          "loaders": [
+            "Paper"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/heedless-horticulture-server-edition/files/10018331",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/heedless-horticulture-server-edition/download/10018331",
+          "cdnUrl": "https://edge.forgecdn.net/files/10018/331/heedless-horticulture-server-0.0.4-mc1.20.5-1.20.6.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.6",
+            "1.20.5"
+          ],
+          "sha256": "5c9cdfd4d8e3038475ea6d080785ff79a340cde43a94fe1c7e6936a621fb6f72",
+          "testedPlatforms": [
+            [
+              "1.20.5",
+              "Paper"
+            ],
+            [
+              "1.20.6",
+              "Paper"
+            ]
+          ],
+          "serverSourceFileId": 10018545,
+          "signedEditableSourceId": 10018545
+        },
+        {
           "id": 9976736,
           "name": "Heedless Horticulture 0.0.3 · Optional item pack for Minecraft 1.21.1",
           "filename": "heedless-horticulture-server-items-1.21.1-0.0.3.zip",
@@ -23619,6 +24238,154 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/482/639309518890177216.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/",
       "files": [
+        {
+          "id": 10018638,
+          "name": "IDEAS Workshop editable source 0.0.1.4.8-port.1.21.5 | Fabric 1.21",
+          "filename": "ideas-0.0.1.4.8-port.1.21.5-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-03T19:08:35.227Z",
+          "bytes": 13281811,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10018497,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10018638",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10018638",
+          "cdnUrl": "https://edge.forgecdn.net/files/10018/638/ideas-0.0.1.4.8-port.1.21.5-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "Fabric",
+            "Server"
+          ],
+          "sha256": "23492b5d89cc967d22048a3da6ef33248785a45f7f256f49b6e2d51c9539cb68"
+        },
+        {
+          "id": 10018614,
+          "name": "IDEAS Workshop editable source 0.0.1.4.8-port.1.20.4.6 | Fabric 1.20.4",
+          "filename": "ideas-0.0.1.4.8-port.1.20.4.6-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-03T19:08:00.59Z",
+          "bytes": 13382007,
+          "gameVersions": [
+            "1.20.4"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10018450,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10018614",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10018614",
+          "cdnUrl": "https://edge.forgecdn.net/files/10018/614/ideas-0.0.1.4.8-port.1.20.4.6-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.4",
+            "Server"
+          ],
+          "sha256": "9ae67ab6057d6801333ec2fadefd99f297bd04de20c47ba1b899df38c0e85171"
+        },
+        {
+          "id": 10018497,
+          "name": "IDEAS Workshop 0.0.1.4.8-port.1.21.5 | Fabric 1.21",
+          "filename": "ideas-0.0.1.4.8-port.1.21.5.jar",
+          "channel": "Release",
+          "date": "2026-12-03T19:04:54.99Z",
+          "bytes": 10187109,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10018497",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10018497",
+          "cdnUrl": "https://edge.forgecdn.net/files/10018/497/ideas-0.0.1.4.8-port.1.21.5.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 5605482,
+              "fileLabel": "Fabric API 0.102.0+1.21",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/5605482"
+            }
+          ],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "Fabric",
+            "Server"
+          ],
+          "sha256": "ca3ccdb8a8f215c51b9c73d380170677ab99b94eb824f6c560facaf6bab8a165",
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "sourceFileId": 10018638,
+          "signedEditableSourceId": 10018638
+        },
+        {
+          "id": 10018450,
+          "name": "IDEAS Workshop 0.0.1.4.8-port.1.20.4.6 | Fabric 1.20.4",
+          "filename": "ideas-0.0.1.4.8-port.1.20.4.6.jar",
+          "channel": "Release",
+          "date": "2026-12-03T19:03:30.853Z",
+          "bytes": 10181318,
+          "gameVersions": [
+            "1.20.4"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10018450",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10018450",
+          "cdnUrl": "https://edge.forgecdn.net/files/10018/450/ideas-0.0.1.4.8-port.1.20.4.6.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 6674317,
+              "fileLabel": "Fabric API 0.97.3+1.20.4",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6674317"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.4",
+            "Server"
+          ],
+          "sha256": "ff4467308cba34d3a9d31962aeca368f79f80b10691a80dc67f7b62343abc306",
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "sourceFileId": 10018614,
+          "signedEditableSourceId": 10018614
+        },
         {
           "id": 10010374,
           "name": "IDEAS Workshop editable source 0.0.1.4.8-port.1.20.3.6 | Fabric 1.20.3",
@@ -26588,6 +27355,64 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/useful-stuff-server-resources/",
       "files": [
         {
+          "id": 10021138,
+          "name": "Useful Stuff Server Resources 0.0.1 for Minecraft 1.20.2–1.20.4",
+          "filename": "useful-stuff-server-resources-mc1.20.2-1.20.4-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-03T21:04:27.433Z",
+          "bytes": 35626,
+          "gameVersions": [
+            "1.20.2",
+            "1.20.3",
+            "1.20.4"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/texture-packs/useful-stuff-server-resources/files/10021138",
+          "downloadUrl": "https://www.curseforge.com/minecraft/texture-packs/useful-stuff-server-resources/download/10021138",
+          "cdnUrl": "https://edge.forgecdn.net/files/10021/138/useful-stuff-server-resources-mc1.20.2-1.20.4-0.0.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.2",
+            "1.20.3"
+          ],
+          "sha256": "8048221d3c6a50341581d7102f3e070e841bdd1631e888c37a7a87479a9d17bd",
+          "curseForgeListedGameVersions": [
+            "1.20.2",
+            "1.20.3"
+          ],
+          "distributionListedGameVersions": [
+            "1.20.3"
+          ],
+          "stockClientArtTestedPlatforms": [
+            [
+              "1.20.2",
+              "Paper"
+            ],
+            [
+              "1.20.3",
+              "Spigot"
+            ],
+            [
+              "1.20.4",
+              "Paper"
+            ]
+          ],
+          "serverArtworkHost": {
+            "pack": 10021138,
+            "plugins": [
+              10020665
+            ],
+            "directUrl": "https://edge.forgecdn.net/files/10021/138/useful-stuff-server-resources-mc1.20.2-1.20.4-0.0.1.zip",
+            "sha1": "299b5c1bae058adccec963b92dd8b1d6a5f2d677"
+          }
+        },
+        {
           "id": 9855334,
           "name": "Useful Stuff Server Resources 0.0.2 for Minecraft 26.1.2",
           "filename": "useful-stuff-server-resources-26.1.2-0.0.2.zip",
@@ -26669,13 +27494,22 @@
           "cdnUrl": "https://edge.forgecdn.net/files/10020/681/useful-stuff-server-0.0.1-mc1.20.1-editable-source.zip",
           "dependencies": [],
           "gameVersionTags": [
-            "1.20.1"
+            "1.20.2",
+            "1.20.4",
+            "1.20.1",
+            "1.20.3"
           ],
           "sha256": "f00833cd035e87857e8b869d74c4eaea58900bd0282aaed351c1556b021e7824",
           "curseForgeListedGameVersions": [
-            "1.20.1"
+            "1.20.1",
+            "1.20.2",
+            "1.20.3",
+            "1.20.4"
           ],
-          "distributionListedGameVersions": []
+          "distributionListedGameVersions": [
+            "1.20.1",
+            "1.20.2"
+          ]
         },
         {
           "id": 10020665,
@@ -26708,11 +27542,17 @@
           "cdnUrl": "https://edge.forgecdn.net/files/10020/665/useful-stuff-server-0.0.1-mc1.20.1.jar",
           "dependencies": [],
           "gameVersionTags": [
-            "1.20.1"
+            "1.20.2",
+            "1.20.4",
+            "1.20.1",
+            "1.20.3"
           ],
           "sha256": "553bf56ec1b9111a94d7292fe64a5e07289f8dd3310150a2ddd820dceec110de",
           "curseForgeListedGameVersions": [
-            "1.20.1"
+            "1.20.1",
+            "1.20.2",
+            "1.20.3",
+            "1.20.4"
           ],
           "distributionListedGameVersions": [
             "1.20.1"
@@ -26749,7 +27589,12 @@
               "Paper"
             ]
           ],
-          "serverSourceFileId": 10020681
+          "serverSourceFileId": 10020681,
+          "serverArtworkByGame": {
+            "1.20.2": 10021138,
+            "1.20.3": 10021138,
+            "1.20.4": 10021138
+          }
         },
         {
           "id": 9740563,

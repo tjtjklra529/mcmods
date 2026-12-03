@@ -630,9 +630,21 @@ def file_row(f, names, file_index, pack_library=False):
         _, editable = file_index[source_id]
         assert editable["role"] == "Source" and editable["parentId"] == f["id"]
         requires += f'<p><a href="{url(editable["downloadUrl"])}">Editable artwork source</a></p>'
+    if toolbox_id := f.get("porterToolboxPackId"):
+        _, toolbox = file_index[toolbox_id]
+        assert toolbox["parentId"]==f["id"] and toolbox["role"]=="Resource pack"
+        requires += f'<p><a href="{url(toolbox["downloadUrl"])}">Download optional Porter Toolbox artwork</a></p>'
+    if source_id := f.get("signedEditableSourceId"):
+        _, editable = file_index[source_id]
+        assert editable["role"] == "Source" and editable["parentId"] == f["id"]
+        if url(editable["downloadUrl"]) not in requires:
+            requires += f'<p><a href="{url(editable["downloadUrl"])}">Download editable source</a></p>'
     if f.get("curseForgeListedGameVersions") and set(f["curseForgeListedGameVersions"]) != set(games):
         listed = ", ".join(f["curseForgeListedGameVersions"])
-        detail = "This JAR passed Survival tests on the server builds above." if role == "Primary" else "This is the editable source for the same tested JAR."
+        if f.get("stockClientArtTestedPlatforms"):
+            detail = "This artwork was tested on each listed Minecraft client."
+        else:
+            detail = "This JAR passed Survival tests on the server builds above." if role == "Primary" else "This is the editable source for the same tested JAR."
         requires += f'<p>{detail} The public CurseForge file listing currently shows {h(listed)}.</p>'
     if included and role == "Primary" and file_index[f["id"]][0]["kind"] == "Modpack":
         requires += '<p class="requirements">CurseForge installs ' + " and ".join(included) + ".</p>"
