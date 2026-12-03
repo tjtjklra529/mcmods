@@ -433,6 +433,8 @@ def file_row(f, names, file_index, pack_library=False):
             links.append(label)
     technical = h(words([x for x in [date, weight, *extra] if x]))
     requires = '<p class="requirements">Requires ' + ", ".join(dependencies) + "</p>" if dependencies else ""
+    if f.get("installGuide"):
+        requires += f'<p><a href="{WIKI}{h(f["installGuide"])}">{h(loaders[0])} {h(games[0])} installation guide</a></p>'
     if f.get("workshopCoreLibraryId"):
         guide = f'{WIKI}/mods/grand-workshop/?mc={h(games[0])}#workshop-core-{int(f["id"])}'
         requires += f'<p><a href="{guide}">Core and Complete setup for {h(loaders[0])} {h(games[0])}</a></p>'
