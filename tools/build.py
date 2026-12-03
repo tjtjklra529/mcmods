@@ -37,11 +37,15 @@ def label(kind):
     }.get(kind.lower(), kind[:1].upper() + kind[1:])
 
 
-def page(title, summary, route, body, home=False):
+def page(title, summary, route, body, home=False, preview=None):
+    preview_tags = ""
+    if preview:
+        image, alt = preview
+        preview_tags = f'<meta property="og:image" content="{SITE}{h(image)}"><meta property="og:image:alt" content="{h(alt)}">'
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{h(title)} · Pixistone</title><meta name="description" content="{h(summary)}">
-<link rel="canonical" href="{SITE}{h(route)}"><meta property="og:title" content="{h(title)} · Pixistone"><meta property="og:description" content="{h(summary)}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{h(route)}">
+<link rel="canonical" href="{SITE}{h(route)}"><meta property="og:title" content="{h(title)} · Pixistone"><meta property="og:description" content="{h(summary)}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{h(route)}">{preview_tags}
 <link rel="preload" href="/assets/fonts/orbitron.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/filter.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap"><a class="wordmark" href="/">Pixistone</a><nav aria-label="Primary"><a href="/#projects" aria-current="{'page' if home else 'location'}">Downloads</a><a href="{WIKI}/">Mod guides</a></nav></div></header>
 <main class="wrap" id="main">{body}</main>
@@ -133,12 +137,18 @@ def local_route(p):
     return f"/projects/{slug}/"
 
 
+def cover_preview(p):
+    asset = f"assets/covers/{guide_slug(p)}.png"
+    if (ROOT / asset).is_file():
+        return "/" + asset, p["name"] + " cover art"
+
+
 def cover(p, heading=False):
-    asset = "assets/covers/" + guide_slug(p) + ".png"
-    if not (ROOT / asset).exists():
+    preview = cover_preview(p)
+    if not preview:
         return ""
     lazy = "" if heading else ' loading="lazy"'
-    return f'<img class="cover" src="/{asset}" width="144" height="144" alt=""{lazy}>'
+    return f'<img class="cover" src="{h(preview[0])}" width="144" height="144" alt=""{lazy}>'
 
 
 def file_count(n):
@@ -161,7 +171,7 @@ def promo(project, file, *text):
 
 
 def card_downloads(project):
-    files = [f for f in project["files"] if f["role"] == "Primary"]
+    files = [f for f in project["files"] if f["role"] == "Primary" and not f.get("supersededByServerFileId")]
     if project["id"] == 1700306:
         files = [f for f in files if f.get("edition") == "Complete"]
     choices = [(game, loader, f) for f in files
@@ -270,7 +280,8 @@ def homepage(projects, collection_section, workshop):
 <nav class="collection-links" aria-label="Download libraries"><a href="/server-plugins/" data-library>Server plugins</a><a href="/resource-packs/" data-library>Resource packs</a></nav>{controls}<p class="empty" data-empty hidden>No projects match these filters.</p>
 <div class="projects">{"".join(card(p, workshop) for p in projects)}</div></section>{collection_section}
 <section class="library" data-promo-group><h2>Included in other downloads</h2><div class="projects">{"".join(integrations)}</div></section>'''
-    return page("Minecraft downloads", "Minecraft mods, modpacks, resource packs and server plugins by Pixistone (TurtleThePro820). Choose your Minecraft version and download from CurseForge.", "/", body, home=True)
+    return page("Minecraft downloads", "Minecraft mods, modpacks, resource packs and server plugins by Pixistone (TurtleThePro820). Choose your Minecraft version and download from CurseForge.", "/", body, home=True,
+                preview=("/assets/cinder-arena.png", "The Cinder Tyrant between two blazing braziers in its stone arena."))
 
 
 def file_row(f, names, file_index, pack_library=False):
@@ -417,6 +428,12 @@ def file_row(f, names, file_index, pack_library=False):
     if f.get("worktableNamesPackId"):
         _, language = file_index[f["worktableNamesPackId"]]
         pack_link += f'<p><a href="{url(language["downloadUrl"])}">Download the optional English worktable names pack</a></p>'
+    if f.get("germanNamesPackId"):
+        _, language = file_index[f["germanNamesPackId"]]
+        pack_link += f'<p><a href="{url(language["downloadUrl"])}">Download German names for Grand Workshop</a></p>'
+    if f.get("workshopGermanNames"):
+        pack_link += (f'<p>Enable the ZIP in Resource Packs and select <span lang="de">Deutsch (Deutschland)</span>. '
+                      f'<a href="{WIKI}/mods/grand-workshop/#use-german-names">German names and installation</a></p>')
     if f.get("worktableNames"):
         pack_link += (f'<p>Corrects five English worktable names. Enable this ZIP above the mod resources in Resource Packs. '
                       f'<a href="{WIKI}/mods/grand-workshop/#fix-worktable-names-in-an-older-world">Installation and tested editions</a></p>')
@@ -494,7 +511,7 @@ def project_page(p, names, collection_section, file_index):
 <div class="action-set"><a class="text-link" href="{h(guide)}">Installation and guide</a><a class="text-link" href="{url(p["projectUrl"])}">CurseForge project</a></div></div></header>
 <section class="library" id="files"><div class="section-heading"><h2>Downloads</h2><p class="total" role="status" data-count="file">{file_count(len(files))}</p></div>{controls}
 <p class="empty" data-empty hidden>No files match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index) for f in files)}</ul></section>{collection_section}'''
-    return page(p["name"] + " downloads", intro(p), local_route(p), body)
+    return page(p["name"] + " downloads", intro(p), local_route(p), body, preview=cover_preview(p))
 
 
 def download_library(projects, names, file_index, plugins=False):
@@ -552,7 +569,7 @@ def collection_downloads(project, verified):
 <section class="library"><div class="section-heading"><h2>Complete downloads</h2><p class="total" data-count="file" role="status">{file_count(len(choices))}</p></div>
 {form}<p class="empty" data-empty hidden>No Complete build matches this version and loader.</p><ul class="files">{"".join(choices)}</ul></section>
 <section class="bundles"><h2>Inside every build</h2><ul>{collection_guides(modules)}</ul></section>'''
-    return page("Grand Workshop Complete downloads","Download all 19 Grand Workshop collections for your Minecraft version and mod loader.","/collections/",body)
+    return page("Grand Workshop Complete downloads","Download all 19 Grand Workshop collections for your Minecraft version and mod loader.","/collections/",body, preview=cover_preview(project))
 
 
 def main():

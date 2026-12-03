@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T03:16:22.793260+00:00",
+  "checkedAt": "2026-12-03T03:54:56.806286+00:00",
   "counts": {
     "projects": 18,
-    "files": 608,
+    "files": 609,
     "primaryFiles": 499,
-    "additionalFiles": 109
+    "additionalFiles": 110
   },
   "projects": [
     {
@@ -9307,6 +9307,62 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop/",
       "files": [
         {
+          "id": 9982383,
+          "name": "Grand Workshop auf Deutsch 0.0.1 · Minecraft 1.20.1–26.3",
+          "filename": "grand-workshop-deutsch-1.20.1-26.3-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-03T03:47:17.243Z",
+          "bytes": 11324,
+          "gameVersions": [
+            "1.20.1",
+            "1.21.1",
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9967528,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9982383",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/9982383",
+          "cdnUrl": "https://edge.forgecdn.net/files/9982/383/grand-workshop-deutsch-1.20.1-26.3-0.0.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.3"
+          ],
+          "workshopGermanNames": "1.20.1-26.3",
+          "mappings": 909,
+          "sha256": "75351ee2d370631513d50d777da8b75b4ce8295d271b8e79e601f97b89c136ba",
+          "testedPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.21.1",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9854559,
+            9969126,
+            9854564,
+            9969015,
+            9861917
+          ]
+        },
+        {
           "id": 9979413,
           "name": "Grand Workshop Complete 0.0.3 editable sources · Forge 1.20.1",
           "filename": "grand-workshop-complete-forge-mc1.20.1-0.0.3-sources-portable.zip",
@@ -10186,6 +10242,7 @@
           ],
           "optionalPackId": 9969241,
           "worktableNamesPackId": 9978055,
+          "germanNamesPackId": 9982383,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16
@@ -10282,6 +10339,7 @@
           ],
           "optionalPackId": 9969241,
           "worktableNamesPackId": 9978055,
+          "germanNamesPackId": 9982383,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16
@@ -10570,6 +10628,7 @@
           ],
           "optionalPackId": 9969241,
           "worktableNamesPackId": 9978055,
+          "germanNamesPackId": 9982383,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16
@@ -10613,6 +10672,7 @@
             "Server",
             "26.3"
           ],
+          "germanNamesPackId": 9982383,
           "edition": "Core",
           "runtimeVersion": "Fabric Loader 0.19.5+"
         },
@@ -11925,6 +11985,7 @@
             "1.21.1",
             "Server"
           ],
+          "germanNamesPackId": 9982383,
           "edition": "Core",
           "runtimeVersion": "Fabric Loader 0.19.5+"
         },
@@ -12009,6 +12070,7 @@
             "1.20.1",
             "Server"
           ],
+          "germanNamesPackId": 9982383,
           "edition": "Core",
           "runtimeVersion": "Fabric Loader 0.19.5+"
         },
