@@ -360,6 +360,9 @@ def file_row(f, names, file_index, pack_library=False):
             links.append(label)
     technical = h(words([x for x in [date, weight, *extra] if x]))
     requires = '<p class="requirements">Requires ' + ", ".join(dependencies) + "</p>" if dependencies else ""
+    if f.get("workshopCoreLibraryId"):
+        guide = f'{WIKI}/mods/grand-workshop/?mc={h(games[0])}#workshop-core-{int(f["id"])}'
+        requires += f'<p><a href="{guide}">Core and Complete setup for {h(loaders[0])} {h(games[0])}</a></p>'
     if file_index[f["id"]][0]["id"] == 1702292 and f["role"] == "Primary" and len(games) == 1:
         api, = (d for d in f["dependencies"] if d["projectId"] == 306612 and d.get("fileId"))
         requires += (f'<p><a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api/download/{int(api["fileId"])}">Download the matching Fabric API</a> · '

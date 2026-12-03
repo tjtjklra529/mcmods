@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T09:08:42.029703+00:00",
+  "checkedAt": "2026-12-03T09:25:35.226426+00:00",
   "counts": {
     "projects": 18,
     "files": 642,
@@ -11514,8 +11514,11 @@
             {
               "projectId": 306612,
               "relation": "Required dependency",
+              "fileId": 8882089,
+              "fileLabel": "Fabric API 0.160.5+26.3",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8882089"
             }
           ],
           "gameVersionTags": [
@@ -11526,7 +11529,8 @@
           ],
           "germanNamesPackId": 9982383,
           "edition": "Core",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "workshopCoreLibraryId": 8882089
         },
         {
           "id": 9861916,
@@ -11986,8 +11990,11 @@
             {
               "projectId": 306612,
               "relation": "Required dependency",
+              "fileId": 8786256,
+              "fileLabel": "Fabric API 0.116.17+1.21.1",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8786256"
             }
           ],
           "gameVersionTags": [
@@ -11998,7 +12005,8 @@
           ],
           "worktableNamesPackId": 9978055,
           "edition": "Core",
-          "runtimeVersion": "Quilt Loader 0.30.2"
+          "runtimeVersion": "Quilt Loader 0.30.2",
+          "workshopCoreLibraryId": 8786256
         },
         {
           "id": 9855371,
@@ -12071,8 +12079,11 @@
             {
               "projectId": 634179,
               "relation": "Required dependency",
+              "fileId": 5955603,
+              "fileLabel": "Quilted Fabric API 7.7.0 / Quilt Standard Libraries 6.3.0",
               "name": "Quilted Fabric API (QFAPI) / Quilt Standard Libraries (QSL)",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/qsl"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/qsl",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/qsl/files/5955603"
             }
           ],
           "gameVersionTags": [
@@ -12083,7 +12094,8 @@
           ],
           "worktableNamesPackId": 9978055,
           "edition": "Core",
-          "runtimeVersion": "Quilt Loader 0.30.2"
+          "runtimeVersion": "Quilt Loader 0.30.2",
+          "workshopCoreLibraryId": 5955603
         },
         {
           "id": 9854621,
@@ -12156,8 +12168,11 @@
             {
               "projectId": 306612,
               "relation": "Required dependency",
+              "fileId": 6720807,
+              "fileLabel": "Fabric API 0.128.2+1.21.6",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6720807"
             }
           ],
           "gameVersionTags": [
@@ -12167,7 +12182,8 @@
             "Server"
           ],
           "edition": "Core",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "workshopCoreLibraryId": 6720807
         },
         {
           "id": 9854618,
@@ -12240,8 +12256,11 @@
             {
               "projectId": 306612,
               "relation": "Required dependency",
+              "fileId": 6863303,
+              "fileLabel": "Fabric API 0.119.4+1.21.4",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6863303"
             }
           ],
           "gameVersionTags": [
@@ -12251,7 +12270,8 @@
             "Server"
           ],
           "edition": "Core",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "workshopCoreLibraryId": 6863303
         },
         {
           "id": 9854616,
@@ -12324,8 +12344,11 @@
             {
               "projectId": 306612,
               "relation": "Required dependency",
+              "fileId": 4905493,
+              "fileLabel": "Fabric API 0.91.1+1.20.3",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/4905493"
             }
           ],
           "gameVersionTags": [
@@ -12335,7 +12358,8 @@
             "Server"
           ],
           "edition": "Core",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "workshopCoreLibraryId": 4905493
         },
         {
           "id": 9854610,
@@ -12408,8 +12432,11 @@
             {
               "projectId": 306612,
               "relation": "Required dependency",
+              "fileId": 7853579,
+              "fileLabel": "Fabric API 0.145.1+26.1",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/7853579"
             }
           ],
           "gameVersionTags": [
@@ -12419,7 +12446,8 @@
             "26.1"
           ],
           "edition": "Core",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "workshopCoreLibraryId": 7853579
         },
         {
           "id": 9854608,
@@ -12492,8 +12520,11 @@
             {
               "projectId": 306612,
               "relation": "Required dependency",
+              "fileId": 6674317,
+              "fileLabel": "Fabric API 0.97.3+1.20.4",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6674317"
             }
           ],
           "gameVersionTags": [
@@ -12503,7 +12534,8 @@
             "Server"
           ],
           "edition": "Core",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "workshopCoreLibraryId": 6674317
         },
         {
           "id": 9854603,
@@ -12576,8 +12608,11 @@
             {
               "projectId": 306612,
               "relation": "Required dependency",
+              "fileId": 8831744,
+              "fileLabel": "Fabric API 0.155.3+26.1.2",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8831744"
             }
           ],
           "gameVersionTags": [
@@ -12587,7 +12622,8 @@
             "26.1.2"
           ],
           "edition": "Core",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "workshopCoreLibraryId": 8831744
         },
         {
           "id": 9854600,
@@ -12660,8 +12696,11 @@
             {
               "projectId": 306612,
               "relation": "Required dependency",
+              "fileId": 5605482,
+              "fileLabel": "Fabric API 0.102.0+1.21",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/5605482"
             }
           ],
           "gameVersionTags": [
@@ -12671,7 +12710,8 @@
             "Server"
           ],
           "edition": "Core",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "workshopCoreLibraryId": 5605482
         },
         {
           "id": 9854571,
@@ -12744,8 +12784,11 @@
             {
               "projectId": 306612,
               "relation": "Required dependency",
+              "fileId": 4902659,
+              "fileLabel": "Fabric API 0.77.0+1.19.2",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/4902659"
             }
           ],
           "gameVersionTags": [
@@ -12756,7 +12799,8 @@
           ],
           "germanNamesPackId": 9982455,
           "edition": "Core",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "workshopCoreLibraryId": 4902659
         },
         {
           "id": 9854565,
@@ -12829,8 +12873,11 @@
             {
               "projectId": 306612,
               "relation": "Required dependency",
+              "fileId": 8786256,
+              "fileLabel": "Fabric API 0.116.17+1.21.1",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8786256"
             }
           ],
           "gameVersionTags": [
@@ -12841,7 +12888,8 @@
           ],
           "germanNamesPackId": 9982383,
           "edition": "Core",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "workshopCoreLibraryId": 8786256
         },
         {
           "id": 9854561,
@@ -12914,8 +12962,11 @@
             {
               "projectId": 306612,
               "relation": "Required dependency",
+              "fileId": 8784061,
+              "fileLabel": "Fabric API 0.92.12+1.20.1",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8784061"
             }
           ],
           "gameVersionTags": [
@@ -12926,7 +12977,8 @@
           ],
           "germanNamesPackId": 9982383,
           "edition": "Core",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "workshopCoreLibraryId": 8784061
         },
         {
           "id": 9854534,
@@ -12999,8 +13051,11 @@
             {
               "projectId": 306612,
               "relation": "Required dependency",
+              "fileId": 8913446,
+              "fileLabel": "Fabric API 0.161.0+26.2",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8913446"
             }
           ],
           "gameVersionTags": [
@@ -13010,7 +13065,8 @@
             "26.2"
           ],
           "edition": "Core",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "workshopCoreLibraryId": 8913446
         },
         {
           "id": 9854489,
@@ -13083,8 +13139,11 @@
             {
               "projectId": 306612,
               "relation": "Required dependency",
+              "fileId": 8525513,
+              "fileLabel": "Fabric API 0.141.6+1.21.11",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8525513"
             }
           ],
           "gameVersionTags": [
@@ -13094,7 +13153,8 @@
             "1.21.11"
           ],
           "edition": "Core",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "workshopCoreLibraryId": 8525513
         },
         {
           "id": 9748130,
