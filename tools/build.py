@@ -407,6 +407,12 @@ def file_row(f, names, file_index, pack_library=False):
             paper_channel = ' (upstream alpha)' if build["paperChannel"] == "alpha" else ''
             requires += (f'<p>Minecraft {h(game)} · Paper #{int(build["paper"])}{paper_channel}, '
                          f'Spigot build {int(build["spigot"])} or CraftBukkit build {int(build["spigot"])}.</p>')
+        if f.get("compatibleHudFileId"):
+            _, hud = file_index[f["compatibleHudFileId"]]
+            _, source = file_index[f["serverSourceFileId"]]
+            assert source["parentId"] == f["id"] and hud["parentId"] == f["previousServerFileId"]
+            requires += (f'<p><a href="{url(source["downloadUrl"])}">Editable server source</a> · '
+                         f'<a href="{url(hud["downloadUrl"])}">Optional Fabric Heart HUD</a></p>')
     includes = "<p>Included in this download · " + ", ".join(included) + "</p>" if included else ""
     if included and role == "Primary" and file_index[f["id"]][0]["kind"] == "Modpack":
         requires += '<p class="requirements">CurseForge installs ' + " and ".join(included) + ".</p>"
