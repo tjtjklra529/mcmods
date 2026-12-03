@@ -95,7 +95,7 @@ h2 { font-size: clamp(1.7rem,3.8vw,3rem); letter-spacing: -.035em; line-height: 
 .project-head .intro { max-width: 55rem; margin-block: .8rem; color: var(--muted); }
 .files { list-style: none; margin: 0; padding: 0; }
 .file { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: 1.5rem; padding: 1.25rem 0; border-top: 1px solid var(--rule); }
-.file h3 { font-size: 1.03rem; line-height: 1.45; overflow-wrap: anywhere; }
+.file h3,.file h4 { margin: 0; font-size: 1.03rem; line-height: 1.45; overflow-wrap: anywhere; }
 .file .meta { margin-top: .35rem; overflow-wrap: anywhere; }
 .file .requirements { margin-top: .4rem; overflow-wrap: anywhere; }
 .file details { grid-column: 1/-1; margin-top: .4rem; font-size: .82rem; }

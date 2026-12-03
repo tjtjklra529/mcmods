@@ -1,4 +1,4 @@
-// Every file link is rendered on the server. Filtering only changes which rows are visible.
+// The static project pages list every file. The homepage also indexes them for exact lookup.
 (() => {
   const form = document.querySelector('[data-filters]');
   if (!form) return;
@@ -15,6 +15,19 @@
   const completeDownloads = completeLink ? JSON.parse(completeLink.dataset.completeDownload) : [];
   const packResults = document.querySelector('[data-pack-results]');
   const packRows = packResults ? [...packResults.querySelectorAll('[data-pack-match]')] : [];
+  const fileResults = document.querySelector('[data-file-results]');
+  const fileIndex = fileResults && JSON.parse(document.querySelector('[data-file-index]').textContent);
+  const filesByNumber = new Map();
+  const filesByName = new Map();
+  for (const project of fileIndex?.projects || []) {
+    for (const file of project.files) {
+      const entry = {project, file};
+      filesByNumber.set(String(file[0]), entry);
+      const name = file[1].toLowerCase();
+      if (!filesByName.has(name)) filesByName.set(name, []);
+      filesByName.get(name).push(entry);
+    }
+  }
   const cardDownloads = new Map([...document.querySelectorAll('[data-card-download]')]
     .map(link => [link.closest('[data-record]'), { link, choices: JSON.parse(link.dataset.cardDownload) }]));
   for (const control of controls) {
@@ -47,12 +60,52 @@
     const title = download.title || download.textContent.replace(/^Download\s+/i, '');
     link.setAttribute('aria-label', 'Install requirements for ' + title);
   }
+  function showExactFiles(query, kind, game, loader, matchesPlatform) {
+    const shown = new Set();
+    if (!fileResults) return shown;
+    const list = fileResults.querySelector('ul');
+    list.replaceChildren();
+    const number = query.match(/^#?(\d+)$/);
+    const matches = number ? [filesByNumber.get(number[1])].filter(Boolean) : filesByName.get(query) || [];
+    for (const {project, file} of matches) {
+      const [id, filename, roleIndex, platformIndex, alternativeUrl] = file;
+      const role = fileIndex.roles[roleIndex];
+      if (kind && kind !== project.kind && !(kind === 'Resource pack' && role === kind)) continue;
+      if ((game || loader) && !fileIndex.platforms[platformIndex].some(pair => matchesPlatform(...pair.split('~')))) continue;
+      const row = document.createElement('li');
+      row.className = 'file';
+      row.dataset.fileMatch = id;
+      const description = document.createElement('div');
+      const heading = document.createElement('h4');
+      heading.textContent = filename;
+      const meta = document.createElement('p');
+      meta.className = 'meta';
+      meta.textContent = project.name + ' · ' + role + ' · #' + id;
+      const details = document.createElement('a');
+      details.href = project.local + '#file-' + id;
+      details.textContent = 'File details';
+      const download = document.createElement('a');
+      download.className = 'button';
+      download.href = alternativeUrl || project.url + '/download/' + id;
+      download.textContent = 'Download';
+      download.setAttribute('aria-label', 'Download ' + filename);
+      description.append(heading, meta, details);
+      row.append(description, download);
+      list.append(row);
+      shown.add(String(id));
+    }
+    fileResults.hidden = !shown.size;
+    return shown;
+  }
   function filter(updateUrl) {
     let visible = 0;
-    const words = (form.elements.namedItem('q')?.value || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const query = (form.elements.namedItem('q')?.value || '').trim().toLowerCase();
+    const words = query.split(/\s+/).filter(Boolean);
+    const selectedKind = form.elements.namedItem('kind')?.value;
     const selectedGame = form.elements.namedItem('game')?.value;
     const selectedLoader = form.elements.namedItem('loader')?.value;
     const matchesPlatform = (game, loader) => (!selectedGame || selectedGame === game) && (!selectedLoader || selectedLoader === loader);
+    const exactFiles = showExactFiles(query, selectedKind, selectedGame, selectedLoader, matchesPlatform);
     const matchesFilters = (facets, searchable) => words.every(word => searchable.includes(word)) && controls.every(control =>
       control.name === 'q' || !control.value || (facets[control.name] || '').split('|').includes(control.value));
     for (const row of rows) {
@@ -140,21 +193,20 @@
     const included = document.querySelectorAll('[data-included]:not([hidden])').length;
     let packCount = 0;
     if (packResults) {
-      const kind = form.elements.namedItem('kind')?.value;
-      const searchPacks = kind === 'Resource pack' || (!kind && words.length && !visible && !included && !matchingBuildCount);
       for (const pack of packRows) {
-        pack.hidden = !searchPacks || !words.every(word => pack.dataset.search.includes(word)) ||
+        const searchPacks = selectedKind === 'Resource pack' || (words.length && (!selectedKind || selectedKind === pack.dataset.kind));
+        pack.hidden = !searchPacks || exactFiles.has(pack.dataset.id) || !words.every(word => pack.dataset.search.includes(word)) ||
           !pack.dataset.pairs.split('|').some(pair => matchesPlatform(...pair.split('~')));
         if (!pack.hidden) packCount++;
       }
       packResults.hidden = packCount === 0;
     }
     const countLabel = (n, label) => n + ' ' + label + (n === 1 ? '' : 's');
-    count.textContent = visible ? countLabel(visible, noun) + (packCount ? ' · ' + countLabel(packCount, 'pack') : '')
-      : packCount ? countLabel(packCount, 'pack')
-      : included ? countLabel(included, 'included download')
-      : matchingBuildCount ? countLabel(matchingBuildCount, 'Complete build') : countLabel(0, noun);
-    empty.hidden = visible !== 0 || included !== 0 || matchingBuildCount !== 0 || packCount !== 0;
+    const totals = [[exactFiles.size, 'file'], [visible, noun], [packCount, 'pack']];
+    count.textContent = totals.filter(([n]) => n).map(([n, label]) => countLabel(n, label)).join(' · ') ||
+      (included ? countLabel(included, 'included download') :
+        matchingBuildCount ? countLabel(matchingBuildCount, 'Complete build') : countLabel(0, noun));
+    empty.hidden = visible !== 0 || included !== 0 || matchingBuildCount !== 0 || packCount !== 0 || exactFiles.size !== 0;
     if (updateUrl) {
       const url = new URL(location.href);
       for (const {name, value} of controls) {

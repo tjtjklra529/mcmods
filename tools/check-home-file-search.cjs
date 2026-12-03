@@ -1,0 +1,148 @@
+// From the site root: python -B tools/build.py && node tools/check-home-file-search.cjs
+// Set MCMODS_JSDOM to an installed jsdom package if it isn't on Node's module path.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {JSDOM} = require(process.env.MCMODS_JSDOM || 'jsdom');
+
+const root = path.join(__dirname, '..');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const home = read('index.html');
+const code = read('assets/filter.js');
+const {projects} = JSON.parse(read('catalog.json'));
+const files = new Map(projects.flatMap(project => project.files.map(file => [file.id, {project, file}])));
+const physicalPairs = file => file.testedPlatforms || file.gameVersions.flatMap(game => file.loaders.map(loader => [game, loader]));
+const hosts = JSON.parse(read('tools/server-artwork.json')).concat(
+  [...files.values()].flatMap(({file}) => file.serverArtworkHost ? [file.serverArtworkHost] : []));
+const artPairs = new Map();
+for (const {pack, plugins} of hosts) {
+  const games = files.get(pack).file.gameVersions;
+  const pairs = plugins.flatMap(id => physicalPairs(files.get(id).file)).filter(([game]) => games.includes(game));
+  artPairs.set(pack, [...(artPairs.get(pack) || []), ...pairs]);
+}
+
+function openPage(search = '') {
+  return new JSDOM(home, {url: 'https://mcmods.esmp.app/' + search, runScripts: 'outside-only'});
+}
+const page = openPage('?q=%239980410&loader=Paper&game=1.21.9');
+const doc = page.window.document;
+const index = JSON.parse(doc.querySelector('[data-file-index]').textContent);
+const seen = new Set();
+for (const project of index.projects) {
+  const localPage = read(project.local + 'index.html');
+  for (const [id, filename, roleId, platformId, url] of project.files) {
+    assert(!seen.has(id), 'duplicate file #' + id);
+    seen.add(id);
+    const {project: owner, file} = files.get(id);
+    assert.equal(project.name, owner.name);
+    assert.equal(project.kind, owner.kind);
+    assert.equal(project.local, '/projects/' + owner.slug + '/');
+    assert(localPage.includes('id="file-' + id + '"'), 'missing real local detail anchor #' + id);
+    assert.equal(filename, file.filename);
+    assert.equal(index.roles[roleId], file.role);
+    assert.equal(url || project.url + '/download/' + id, file.downloadUrl);
+    let pairs = [...physicalPairs(file), ...(artPairs.get(id) || [])];
+    if (!pairs.length) pairs = file.gameVersions.map(game => [game, '']);
+    assert.deepEqual(index.platforms[platformId], [...new Set(pairs.map(pair => pair.join('~')))].sort(), 'platforms #' + id);
+  }
+}
+assert.equal(seen.size, files.size);
+assert(doc.querySelector('[data-file-results]').hidden);
+assert(doc.querySelector('[data-filters]').hidden);
+assert(doc.querySelector('[data-record] a[href^="/projects/"]'));
+assert(doc.querySelector('[data-record] a[href*="/download/"]'));
+page.window.eval(code);
+
+function search(testPage, q, filters = {}) {
+  const form = testPage.window.document.querySelector('[data-filters]');
+  for (const key of ['q', 'game', 'loader', 'kind']) {
+    const value = key === 'q' ? q : filters[key] || '';
+    form.elements.namedItem(key).value = value;
+    assert.equal(form.elements.namedItem(key).value, value, 'valid ' + key + ' option');
+  }
+  form.dispatchEvent(new testPage.window.Event('input', {bubbles: true}));
+}
+function rows(testPage) {
+  return [...testPage.window.document.querySelectorAll('[data-file-match]')];
+}
+function ids(testPage) {
+  return rows(testPage).map(row => Number(row.dataset.fileMatch)).sort((a, b) => a - b);
+}
+function inspect(testPage, expected) {
+  assert.deepEqual(ids(testPage), expected);
+  const d = testPage.window.document;
+  assert.equal(d.querySelector('[data-file-results]').hidden, expected.length === 0);
+  if (expected.length) assert.equal(d.querySelector('[data-empty]').hidden, true);
+}
+inspect(page, [9980410]);
+const filenames = new Map();
+for (const {file} of files.values()) {
+  const filename = file.filename.toLowerCase();
+  if (!filenames.has(filename)) filenames.set(filename, []);
+  filenames.get(filename).push(file.id);
+}
+let cases = 0;
+for (const [id, {project, file}] of files) {
+  const useName = ++cases % 2 === 0;
+  search(page, useName ? file.filename.toUpperCase() : (cases % 4 === 1 ? '#' : '') + id);
+  inspect(page, useName ? filenames.get(file.filename.toLowerCase()).sort((a, b) => a - b) : [id]);
+  const match = rows(page).find(row => Number(row.dataset.fileMatch) === id);
+  assert.equal(match.querySelector('h4').textContent, file.filename);
+  assert.equal(match.querySelector('.meta').textContent, project.name + ' · ' + file.role + ' · #' + id);
+  assert.equal(match.querySelector('.button').href, file.downloadUrl);
+  assert.equal(match.querySelector('a:not(.button)').getAttribute('href'), '/projects/' + project.slug + '/#file-' + id);
+}
+
+for (const [id, game, loader, kind, expected] of [
+  [9972876, '1.20.1', 'Forge', 'Resource pack', true],
+  [9972876, '1.21.1', 'Forge', 'Resource pack', false],
+  [9980410, '1.21.10', 'CraftBukkit', 'Server plugin', true],
+  [9980410, '1.21.9', 'Paper', 'Resource pack', true],
+  [9980410, '1.21.9', 'Fabric', '', false],
+  [9980410, '1.21.9', 'Paper', 'Mod', false],
+  [9981268, '1.21.10', 'Fabric', 'Server plugin', true],
+  [9981268, '1.21.10', 'Paper', 'Server plugin', false],
+  [9981268, '1.21.10', 'Fabric', 'Resource pack', false],
+]) {
+  search(page, files.get(id).file.filename, {game, loader, kind});
+  inspect(page, expected ? [id] : []);
+  assert.equal(doc.querySelector('[data-pack-match][data-id="' + id + '"]:not([hidden])'), null, 'duplicate or ineligible pack #' + id);
+}
+search(page, 'Cinder', {kind: 'Server plugin'});
+assert(doc.querySelector('[data-record]:not([hidden])'));
+assert(doc.querySelector('[data-pack-match]:not([hidden])[data-id="9980410"]'));
+assert.equal(doc.querySelector('[data-pack-match]:not([hidden]):not([data-kind="Server plugin"])'), null);
+search(page, 'Cinder');
+assert(doc.querySelector('[data-record]:not([hidden])'));
+assert(doc.querySelector('[data-pack-match]:not([hidden])'));
+assert.match(doc.querySelector('[data-count]').textContent, /project.*pack/);
+search(page, '#999999999');
+inspect(page, []);
+assert.equal(doc.querySelector('[data-empty]').hidden, false);
+search(page, '');
+assert(doc.querySelector('[data-pack-results]').hidden);
+inspect(page, []);
+
+// Two real projects may publish the same physical filename. Keep both real IDs, routes and filters.
+const duplicatePage = openPage();
+const script = duplicatePage.window.document.querySelector('[data-file-index]');
+const testIndex = JSON.parse(script.textContent);
+const packProject = testIndex.projects.find(p => p.files.some(entry => entry[0] === 9980410));
+const otherProject = testIndex.projects.find(p => p.files.some(entry => entry[0] === 9972876));
+assert.notEqual(packProject.local, otherProject.local);
+otherProject.files.find(entry => entry[0] === 9972876)[1] = files.get(9980410).file.filename;
+script.textContent = JSON.stringify(testIndex);
+duplicatePage.window.eval(code);
+search(duplicatePage, files.get(9980410).file.filename);
+inspect(duplicatePage, [9972876, 9980410]);
+for (const row of rows(duplicatePage)) {
+  const {project, file} = files.get(Number(row.dataset.fileMatch));
+  assert.equal(row.querySelector('.button').href, file.downloadUrl);
+  assert.equal(row.querySelector('a:not(.button)').pathname, '/projects/' + project.slug + '/');
+}
+search(duplicatePage, files.get(9980410).file.filename, {game: '1.21.9', loader: 'Paper'});
+inspect(duplicatePage, [9980410]);
+page.window.close();
+duplicatePage.window.close();
+console.log(cases + ' physical entries, local anchors and DOM lookups verified across ' + index.projects.length +
+  ' projects; platform pairs, text/pack overlap, deep link, no-script navigation and duplicate filenames passed.');
