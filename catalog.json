@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T18:18:46.424363+00:00",
+  "checkedAt": "2026-12-03T19:07:40.496186+00:00",
   "counts": {
     "projects": 18,
     "files": 657,
@@ -23235,6 +23235,7 @@
           "cdnUrl": "https://edge.forgecdn.net/files/9976/736/heedless-horticulture-server-items-1.21.1-0.0.3.zip",
           "dependencies": [],
           "gameVersionTags": [
+            "1.20.2",
             "1.20.4",
             "1.20.1",
             "1.21.1",
@@ -23271,6 +23272,7 @@
           "cdnUrl": "https://edge.forgecdn.net/files/9751/708/heedless-horticulture-server-items-26.3-0.0.3.zip",
           "dependencies": [],
           "gameVersionTags": [
+            "1.20.2",
             "1.20.4",
             "1.20.1",
             "1.21.1",
@@ -23299,6 +23301,7 @@
           "cdnUrl": "https://edge.forgecdn.net/files/9751/706/heedless-horticulture-server-items-1.20.4-0.0.3.zip",
           "dependencies": [],
           "gameVersionTags": [
+            "1.20.2",
             "1.20.4",
             "1.20.1",
             "1.21.1",
@@ -23327,6 +23330,7 @@
           "cdnUrl": "https://edge.forgecdn.net/files/9751/698/heedless-horticulture-server-items-1.20.1-0.0.3.zip",
           "dependencies": [],
           "gameVersionTags": [
+            "1.20.2",
             "1.20.4",
             "1.20.1",
             "1.21.1",
@@ -23344,6 +23348,7 @@
             "26.3",
             "1.21.1",
             "1.20.4",
+            "1.20.2",
             "1.20.1"
           ],
           "loaders": [
@@ -23362,6 +23367,7 @@
           "cdnUrl": "https://edge.forgecdn.net/files/9751/674/heedless-horticulture-server-0.0.3.jar",
           "dependencies": [],
           "gameVersionTags": [
+            "1.20.2",
             "1.20.4",
             "1.20.1",
             "1.21.1",
@@ -23407,6 +23413,18 @@
             [
               "1.20.1",
               "Spigot"
+            ],
+            [
+              "1.20.2",
+              "Paper"
+            ],
+            [
+              "1.20.2",
+              "Spigot"
+            ],
+            [
+              "1.20.2",
+              "CraftBukkit"
             ]
           ]
         }
