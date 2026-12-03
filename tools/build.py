@@ -373,6 +373,9 @@ def file_row(f, names, file_index, pack_library=False):
                      f'Install Praseodymium for {h(games[0])}</a></p>')
     if f.get("hostingGuide"):
         requires += f'<p><a href="{WIKI}{h(f["hostingGuide"])}">Set up an Atelier server</a></p>'
+    if bundled := f.get("bundledMods"):
+        mods = [f'<a href="{url(mod["downloadUrl"])}">{h(mod["label"])}</a>' for mod in bundled]
+        requires += '<p>Already in this server ZIP’s <code>mods/</code> folder · ' + ' · '.join(mods) + '</p>'
     if file_index[f["id"]][0]["id"] == 1700495 and role == "Primary":
         requires += (f'<p>In CurseForge, open Minecraft, select Import and choose the downloaded client ZIP. '
                      f'<a href="{WIKI}/mods/grand-workshop-atelier/#atelier-profile-{f["id"]}">Installation and matching files</a></p>')
