@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T17:55:39.872212+00:00",
+  "checkedAt": "2026-12-03T18:18:46.424363+00:00",
   "counts": {
     "projects": 18,
-    "files": 656,
-    "primaryFiles": 521,
+    "files": 657,
+    "primaryFiles": 522,
     "additionalFiles": 135
   },
   "projects": [
@@ -2335,6 +2335,53 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/509/639309520469036536.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/",
       "files": [
+        {
+          "id": 10004233,
+          "name": "Cinder Tyrant 1.2.0 · Fabric 1.20.3",
+          "filename": "cinder-tyrant-1.2.0-mc1.20.3-fabric.jar",
+          "channel": "Release",
+          "date": "2026-12-03T12:20:09.577Z",
+          "bytes": 87688,
+          "gameVersions": [
+            "1.20.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10004233",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10004233",
+          "cdnUrl": "https://edge.forgecdn.net/files/10004/233/cinder-tyrant-1.2.0-mc1.20.3-fabric.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 4905493,
+              "fileLabel": "Fabric API 0.91.1+1.20.3",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/4905493"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.3",
+            "Server"
+          ],
+          "previousCinderFabricFileId": 9563621,
+          "runtimeProfile": "Fabric",
+          "runtimeVersion": "Fabric Loader 0.16.14",
+          "sha256": "0a9e834992357674628169f82630fcdd1972dd4b0cad9e703655522fada7efb1"
+        },
         {
           "id": 9972876,
           "name": "Cinder Relic Outlines 0.0.1 · Resource Pack",
@@ -6849,6 +6896,7 @@
             "1.20.3",
             "Server"
           ],
+          "newerCinderFabricFileId": 10004233,
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.16.14+"
         },

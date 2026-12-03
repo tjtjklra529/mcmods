@@ -497,11 +497,13 @@ def file_row(f, names, file_index, pack_library=False):
     if f.get("previousCinderFabricFileId"):
         game, = f["gameVersions"]
         _, earlier = file_index[f["previousCinderFabricFileId"]]
-        _, source = file_index[f["sourceFileId"]]
-        assert source["parentId"] == f["id"]
-        requires += (f'<p><a href="{WIKI}/mods/cinder-tyrant/?mc={game}#equip-a-cinder-heart-on-fabric-{game.replace(".", "-")}">Equip a Heart and use a Kiln Shard</a> · '
-                     f'<a href="{url(source["downloadUrl"])}">Editable mod source</a> · '
-                     f'<a href="{url(earlier["downloadUrl"])}">Earlier Fabric {game} release</a></p>')
+        links = [f'<a href="{WIKI}/mods/cinder-tyrant/?mc={game}#equip-a-cinder-heart-on-fabric-{game.replace(".", "-")}">Equip a Heart and use a Kiln Shard</a>']
+        if f.get("sourceFileId"):
+            _, source = file_index[f["sourceFileId"]]
+            assert source["parentId"] == f["id"]
+            links.append(f'<a href="{url(source["downloadUrl"])}">Editable mod source</a>')
+        links.append(f'<a href="{url(earlier["downloadUrl"])}">Earlier Fabric {game} release</a>')
+        requires += '<p>' + ' · '.join(links) + '</p>'
     elif f.get("newerCinderFabricFileId"):
         _, newer = file_index[f["newerCinderFabricFileId"]]
         requires += f'<p>The Heart is a crafting ingredient in this release. <a href="{url(newer["downloadUrl"])}">Download 1.2.0 to equip it</a></p>'
