@@ -410,6 +410,13 @@ def file_row(f, names, file_index, pack_library=False):
     if f.get("standaloneCultivationCore") or f.get("cultivationFabricCore"):
         requires += (f'<p>Install Cultivation with its matching Core on each client and server. '
                      f'<a href="{WIKI}/mods/grand-workshop-cultivation/#cultivation-{f["id"]}">{h(loaders[0])} {h(games[0])} installation guide</a></p>')
+        if f.get("previousCultivationFileId"):
+            _, source = file_index[f["sourceFileId"]]
+            assert source["parentId"] == f["id"]
+            requires += (f'<p>Works with Core 0.0.1 and 0.0.2. <a href="{WIKI}/mods/grand-workshop-cultivation/#update-a-cultivation-garden-on-forge-1-20-1">Upgrade a saved garden</a> · '
+                         f'<a href="{url(source["downloadUrl"])}">Editable source ZIP</a></p>')
+        elif f.get("newerCultivationFileId"):
+            requires += '<p>Cultivation 0.0.1 requires Core 0.0.1.</p>'
     if f.get("passagewaysRelease"):
         guide = f'{WIKI}/mods/grand-workshop-passageways/?mc={h(games[0])}#passageways-{f["id"]}'
         links = [f'<a href="{guide}">Install Passageways and use the gates on {h(loaders[0])} {h(games[0])}</a>']
