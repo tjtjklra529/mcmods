@@ -349,6 +349,14 @@ def file_row(f, names, file_index, pack_library=False):
     if f.get("standaloneCultivationCore") or f.get("cultivationFabricCore"):
         requires += (f'<p>Install Cultivation with its matching Core on each client and server. '
                      f'<a href="{WIKI}/mods/grand-workshop-cultivation/#cultivation-{f["id"]}">{h(loaders[0])} {h(games[0])} installation guide</a></p>')
+    if f.get("passagewaysRelease"):
+        guide = f'{WIKI}/mods/grand-workshop-passageways/?mc={h(games[0])}#passageways-{f["id"]}'
+        links = [f'<a href="{guide}">Install Passageways and use the gates on {h(loaders[0])} {h(games[0])}</a>']
+        if source_id := f.get("sourceFileId"):
+            _, source = file_index[source_id]
+            assert source["role"]=="Source" and source["parentId"]==f.get("sharedSourceParentId",f["id"])
+            links.append(f'<a href="{url(source["downloadUrl"])}">Editable source ZIP</a>')
+        requires += '<p>' + ' · '.join(links) + '</p>'
     if f["id"] == 9751674:
         requires += (f'<p><a href="{WIKI}/mods/heedless-horticulture-server-edition/#install-and-configure-the-archived-build">'
                      f'Install Heedless Horticulture and choose the matching server artwork</a></p>')

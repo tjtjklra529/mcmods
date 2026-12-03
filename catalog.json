@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T02:45:59.545779+00:00",
+  "checkedAt": "2026-12-03T03:07:20.074117+00:00",
   "counts": {
     "projects": 18,
-    "files": 601,
-    "primaryFiles": 495,
-    "additionalFiles": 106
+    "files": 604,
+    "primaryFiles": 497,
+    "additionalFiles": 107
   },
   "projects": [
     {
@@ -19110,6 +19110,129 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/487/639309519013673395.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-passageways/",
       "files": [
+        {
+          "id": 9982045,
+          "name": "Editable source · Passageways 0.0.1 · Forge and NeoForge 1.21.1",
+          "filename": "gw-passageways-0.0.1-mc1.21.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-03T03:01:52.207Z",
+          "bytes": 85092,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9982022,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-passageways/files/9982045",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-passageways/download/9982045",
+          "cdnUrl": "https://edge.forgecdn.net/files/9982/45/gw-passageways-0.0.1-mc1.21.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Forge",
+            "1.21.1",
+            "Server"
+          ]
+        },
+        {
+          "id": 9982035,
+          "name": "Grand Workshop: Passageways 0.0.1 · NeoForge 1.21.1",
+          "filename": "gw-passageways-neoforge-0.0.1-mc1.21.1.jar",
+          "channel": "Release",
+          "date": "2026-12-03T03:00:46.03Z",
+          "bytes": 76415,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "NeoForge"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-passageways/files/9982035",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-passageways/download/9982035",
+          "cdnUrl": "https://edge.forgecdn.net/files/9982/35/gw-passageways-neoforge-0.0.1-mc1.21.1.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9857577,
+              "fileLabel": "Grand Workshop Core 0.0.1 for NeoForge 1.21.1",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9857577"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "1.21.1",
+            "NeoForge",
+            "Server"
+          ],
+          "passagewaysRelease": "0.0.1",
+          "standalonePassagewaysCore": 9857577,
+          "runtimeVersion": "NeoForge 21.1.267",
+          "sourceFileId": 9982045,
+          "sharedSourceParentId": 9982022
+        },
+        {
+          "id": 9982022,
+          "name": "Grand Workshop: Passageways 0.0.1 · Forge 1.21.1",
+          "filename": "gw-passageways-forge-0.0.1-mc1.21.1.jar",
+          "channel": "Release",
+          "date": "2026-12-03T02:59:55.64Z",
+          "bytes": 76400,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-passageways/files/9982022",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-passageways/download/9982022",
+          "cdnUrl": "https://edge.forgecdn.net/files/9982/22/gw-passageways-forge-0.0.1-mc1.21.1.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9858219,
+              "fileLabel": "Grand Workshop Core 0.0.1 for Forge 1.21.1",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9858219"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Forge",
+            "1.21.1",
+            "Server"
+          ],
+          "passagewaysRelease": "0.0.1",
+          "standalonePassagewaysCore": 9858219,
+          "runtimeVersion": "Forge 52.1.20",
+          "sourceFileId": 9982045
+        },
         {
           "id": 9979270,
           "name": "Grand Workshop Passageways 0.0.1 sources · Forge 1.20.1",
