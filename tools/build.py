@@ -117,12 +117,6 @@ def attrs(**pairs):
 
 
 def intro(p):
-    if p["id"] == 1700495:
-        profiles = [f for f in p["files"] if f.get("atelier1211") and f["role"] == "Primary"]
-        if profiles:
-            families = " or ".join(sorted(f["loaders"][0] for f in profiles))
-            forge = " Minecraft 1.20.1 uses Forge." if any(f.get("atelierForge1201") for f in p["files"]) else ""
-            return f"Build and furnish a world with Grand Workshop Complete. Minecraft 26.3 uses Fabric. On 1.21.1, choose {families}.{forge} Dedicated server downloads are listed beside their matching clients."
     return GUIDES.get(str(p["id"]), {}).get("intro") or p["summary"]
 
 
