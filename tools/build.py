@@ -170,6 +170,23 @@ def promo(project, file, *text):
                                 search=" ".join([project["name"], file["name"], *text]).lower())
 
 
+REQUIRED_RELATIONS = {"3", "required", "required dependency", "requireddependency"}
+
+
+def install_requirements(project, files, selected=None):
+    required = {f["id"] for f in files if f["role"] == "Primary" and
+                any(str(d.get("relation", "")).lower() in REQUIRED_RELATIONS for d in f.get("dependencies") or [])}
+    if not required:
+        return ""
+    route = local_route(project)
+    if selected and selected["id"] in required:
+        state = f'href="{route}#file-{selected["id"]}" aria-label="Install requirements for {h(selected["name"])}"'
+    else:
+        state = "hidden"
+    return (f'<a class="install-link" data-install-project="{route}" data-required-files="'
+            + " ".join(map(str, sorted(required))) + f'" {state}>Install requirements</a>')
+
+
 def card_downloads(project):
     files = [f for f in project["files"] if f["role"] == "Primary" and not f.get("supersededByServerFileId")]
     if project["id"] == 1700306:
@@ -207,9 +224,10 @@ def card(p, workshop):
         pairs = [f'{b["game"]}~{b["loader"]}' for b in current_builds]
         files_by_id = {f["id"]: f for f in files}
         downloads = [[b["game"], b["loader"], files_by_id[b["id"]]["downloadUrl"]] for b in current_builds]
+        requirements = install_requirements(p, [files_by_id[b["id"]] for b in current_builds])
         bundle_link = (f'<a class="text-link" href="/collections/" {attrs(collections=names, builds=pairs)}>'
                        f'Browse all {len(workshop["modules"])} collections</a>'
-                       f'<a class="text-link" data-complete-download="{h(json.dumps(downloads, separators=(",",":")))}" hidden></a>')
+                       f'<div class="included-actions"><a class="text-link" data-complete-download="{h(json.dumps(downloads, separators=(",",":")))}" hidden></a>{requirements}</div>')
     else:
         children = [item for item in INTEGRATED if item[2] == p["id"]]
         if children:
@@ -217,15 +235,17 @@ def card(p, workshop):
             assert all(item[3] == file["id"] for item in children)
             names = " ".join(item[1] for item in children).lower()
             pairs = [f'{g}~{l}' for g in file["gameVersions"] for l in file["loaders"]]
-            bundle_link = (f'<a class="text-link" href="{url(file["downloadUrl"])}" {attrs(collections=names, builds=pairs)}>'
-                           f'Download with add-ons for {h(", ".join(file["gameVersions"]))}</a>')
+            bundle_link = (f'<div class="included-actions"><a class="text-link" href="{url(file["downloadUrl"])}" title="{h(file["name"])}" {attrs(collections=names, builds=pairs)}>'
+                           f'Download with add-ons for {h(", ".join(file["gameVersions"]))}</a>{install_requirements(p, [file], file)}</div>')
     choices = card_downloads(p)
     first = choices[0]
+    by_download = {f["downloadUrl"]: f for f in files}
+    requirements = install_requirements(p, [by_download[c[2]] for c in choices], by_download[first[2]])
     direct = (f'<a class="button" data-card-download="{h(json.dumps(choices, separators=(",",":")))}" '
               f'href="{url(first[2])}" aria-label="{h(first[3] + " · " + p["name"])}" title="{h(first[4])}">{h(first[3])}</a>')
     return f'''<article class="project" data-record {attrs_text}><div class="project-top">{cover(p)}
 <div><p class="kind">{h(kind)}</p><h3><a href="{url_local}">{title}</a></h3></div></div><p>{h(intro(p))}</p>
-{bundle_link}<div class="card-action">{direct}<a href="{url_local}" aria-label="Browse all {file_count(len(files))} for {title}">All {file_count(len(files))}</a></div></article>'''
+{bundle_link}<div class="card-action">{direct}{requirements}<a href="{url_local}" aria-label="Browse all {file_count(len(files))} for {title}">All {file_count(len(files))}</a></div></article>'''
 
 
 def collection_guides(modules):
@@ -239,16 +259,19 @@ def collection_guides(modules):
 
 def collection_list(bundle, workshop, file_index):
     choices = []
+    files = []
     for build in workshop["builds"]:
         if build.get("current", True):
             _, file = file_index[build["id"]]
+            files.append(file)
             choices.append([build["game"], build["loader"], file["downloadUrl"], file["channel"],
                             file["name"], file["filename"]])
     choices.sort(key=lambda c: c[2] != bundle["downloadUrl"])
+    owner, primary = file_index[bundle["fileId"]]
     search = " ".join(["Grand Workshop Complete", *workshop["modules"].values()]).lower()
     return f'''<section class="bundles" data-promo data-complete-builds="{h(json.dumps(choices, separators=(",",":")))}" {attrs(search=search)}><h2>Inside Grand Workshop Complete</h2>
 <p>One download includes all {len(workshop["modules"])} collections. Open a guide below for recipes and building ideas.</p>
-<a class="button" href="{url(bundle["downloadUrl"])}">Download Complete for {h(bundle["loader"])} {h(bundle["gameVersion"])}</a>
+<a class="button" href="{url(bundle["downloadUrl"])}">Download Complete for {h(bundle["loader"])} {h(bundle["gameVersion"])}</a>{install_requirements(owner, files, primary)}
 <a class="text-link" href="/collections/">Choose another version or loader</a>
 <ul>{collection_guides(workshop["modules"])}</ul></section>'''
 
@@ -290,12 +313,12 @@ def homepage(projects, collection_section, workshop):
         integrations.append(f'''<article class="project" data-included="{fid}" {promo(project, file, title, summary)}><div class="project-top">
 <img class="cover" width="144" height="144" loading="lazy" src="/assets/covers/{slug}.png" alt="">
 <h3><a href="{WIKI}/mods/{slug}/">{h(title)}</a></h3></div><p>{h(summary)}</p>
-<div class="card-action"><a href="{url(file["downloadUrl"])}">Download {h(project["name"])}</a>
+<div class="card-action"><a href="{url(file["downloadUrl"])}">Download {h(project["name"])}</a>{install_requirements(project, [file], file)}
 <span class="meta">{h(version)}</span></div></article>''')
     body = f'''<section class="hero"><div><p class="byline">Pixistone / TurtleThePro820</p>
 <h1>Minecraft<br><span>downloads</span></h1><p class="hero-copy">Choose your Minecraft version and loader to find my mods, modpacks, server plugins and resource packs on CurseForge.</p>
 <div class="hero-links"><a class="button" href="#projects">Browse downloads</a><a class="text-link" href="{WIKI}/">Read the mod guides</a></div></div>
-<figure {promo(feature, latest, intro(feature))}><a href="{local_route(feature)}" aria-label="View Cinder Tyrant downloads"><img src="/assets/cinder-arena.png" width="1440" height="900" fetchpriority="high" alt="The Cinder Tyrant in its stone arena, between two blazing braziers."></a><figcaption><a href="{local_route(feature)}">Cinder Tyrant</a><a class="capture-download" href="{url(latest["downloadUrl"])}">Download for Fabric 26.3</a></figcaption></figure></section>
+<figure {promo(feature, latest, intro(feature))}><a href="{local_route(feature)}" aria-label="View Cinder Tyrant downloads"><img src="/assets/cinder-arena.png" width="1440" height="900" fetchpriority="high" alt="The Cinder Tyrant in its stone arena, between two blazing braziers."></a><figcaption><a href="{local_route(feature)}">Cinder Tyrant</a><span class="capture-actions"><a class="capture-download" href="{url(latest["downloadUrl"])}">Download for Fabric 26.3</a>{install_requirements(feature, [latest], latest)}</span></figcaption></figure></section>
 <section class="library" id="projects"><div class="section-heading"><h2>Projects</h2><p class="total" data-count="project" role="status">{len(projects)} projects</p></div>
 <nav class="collection-links" aria-label="Download libraries"><a href="/server-plugins/" data-library>Server plugins</a><a href="/resource-packs/" data-library>Resource packs</a></nav>{controls}<p class="empty" data-empty hidden>No projects match these filters.</p>
 <div class="projects">{"".join(card(p, workshop) for p in projects)}</div></section>{home_pack_search(projects)}{collection_section}
@@ -328,7 +351,7 @@ def file_row(f, names, file_index, pack_library=False):
     included = []
     for dep in f.get("dependencies") or []:
         relation = str(dep.get('relation','')).lower()
-        if relation not in ('3','required','required dependency','requireddependency','includes'):
+        if relation not in REQUIRED_RELATIONS and relation != "includes":
             continue
         named = names.get(dep.get("projectId"), {})
         dep_url = dep.get("fileUrl") or dep.get("pageUrl") or named.get("projectUrl")

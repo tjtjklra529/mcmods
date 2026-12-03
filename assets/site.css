@@ -52,10 +52,13 @@ h1 { font-size: clamp(2.65rem,5.5vw,5.3rem); line-height: 1.06; letter-spacing: 
 .hero-links,.action-set { display: flex; gap: .8rem 1.35rem; align-items: center; flex-wrap: wrap; }
 .hero figure { overflow: hidden; border-radius: .3rem; background: var(--forest); color: var(--card); }
 .hero figure img { width: 100%; height: auto; aspect-ratio: 1.86; object-fit: cover; object-position: 50% 48%; }
-figcaption { display: flex; justify-content: space-between; align-items: center; gap: .8rem; padding: .73rem 1.1rem; font-size: .82rem; }
+figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem .8rem; padding: .73rem 1.1rem; font-size: .82rem; }
+.capture-actions,.included-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .85rem; }
+.included-actions:has(> a:first-child[hidden]) { display: none; }
 figcaption a { font-size: .97rem; color: var(--lime); text-decoration: none; font-weight: 680; }
 figcaption a:hover { text-decoration: underline; }
-figcaption .capture-download { color: var(--card); font-size: .79rem; text-decoration: underline; }
+figcaption .capture-download,figcaption .install-link { color: var(--card); font-size: .79rem; text-decoration: underline; }
+.install-link { font-size: .83rem; text-underline-offset: .23em; }
 .collection-links { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; margin: .55rem 0 0; color: var(--copper); font-size: .91rem; }
 .library { border-top: 1px solid var(--rule); padding: 2.3rem 0 4.5rem; scroll-margin-top: 1rem; }
 .section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem 1.2rem; }

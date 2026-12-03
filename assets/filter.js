@@ -32,6 +32,21 @@
     }
     link.href = target.pathname + target.search + target.hash;
   }
+  function showRequirements(download, game, loader) {
+    const link = download.nextElementSibling;
+    if (!link?.hasAttribute('data-required-files')) return;
+    const file = download.getAttribute('href')?.match(/\/download\/(\d+)\/?$/)?.[1];
+    link.hidden = download.hidden || !file || !link.dataset.requiredFiles.split(' ').includes(file);
+    if (link.hidden) {
+      link.removeAttribute('href');
+      link.removeAttribute('aria-label');
+      return;
+    }
+    link.href = link.dataset.installProject + '#file-' + file;
+    carryPlatform(link, game, loader);
+    const title = download.title || download.textContent.replace(/^Download\s+/i, '');
+    link.setAttribute('aria-label', 'Install requirements for ' + title);
+  }
   function filter(updateUrl) {
     let visible = 0;
     const words = (form.elements.namedItem('q')?.value || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -45,7 +60,10 @@
         row.dataset.pairs.split('|').includes(selectedGame + '~' + selectedLoader);
       const bundle = row.querySelector('[data-collections]');
       const compatibleBundle = bundle && bundle.dataset.builds.split('|').some(pair => matchesPlatform(...pair.split('~')));
-      if (bundle) bundle.hidden = !compatibleBundle;
+      if (bundle) {
+        bundle.hidden = !compatibleBundle;
+        showRequirements(bundle, selectedGame, selectedLoader);
+      }
       const searchable = (row.dataset.search || '') + (compatibleBundle ? ' ' + bundle.dataset.collections : '');
       const matches = correctPair && matchesFilters(row.dataset, searchable);
       row.hidden = !matches;
@@ -66,6 +84,7 @@
         } else {
           link.removeAttribute('href');
         }
+        showRequirements(link, selectedGame, selectedLoader);
       }
       if (cardDownloads.has(row)) {
         for (const link of row.querySelectorAll('a[href^="/projects/"], a[href^="/collections/"]')) {
@@ -88,6 +107,7 @@
       } else {
         completeLink.removeAttribute('href');
       }
+      showRequirements(completeLink, selectedGame, selectedLoader);
     }
     for (const promo of promotions) promo.hidden = !matchesFilters(promo.dataset, promo.dataset.search);
     let matchingBuildCount = 0;
@@ -111,6 +131,7 @@
           direct.href = href;
           direct.textContent = 'Download Complete for ' + loader + ' ' + game;
         }
+        showRequirements(direct, selectedGame, selectedLoader);
       }
     }
     for (const section of document.querySelectorAll('[data-promo-group]')) {
