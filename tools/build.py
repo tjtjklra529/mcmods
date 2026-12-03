@@ -450,9 +450,11 @@ def file_row(f, names, file_index, pack_library=False):
         requires += (f'<p>In CurseForge, open Minecraft, select Import and choose the downloaded client ZIP. '
                      f'<a href="{WIKI}/mods/grand-workshop-atelier/#atelier-profile-{f["id"]}">Installation and matching files</a></p>')
     if f.get("moreOresQuilt"):
-        _, editable = file_index[f["sourceFileId"]]
-        requires += (f'<p><a href="{WIKI}/mods/more-ores-more-fun/#quilt-1-20-1">Install on Quilt or move a Fabric save</a>'
-                     f' · <a href="{url(editable["downloadUrl"])}">Editable Quilt port source</a></p>')
+        guide_link = f'<a href="{WIKI}/mods/more-ores-more-fun/#quilt-1-20-1">Install on Quilt or move a Fabric save</a>'
+        if f.get("sourceFileId"):
+            _, editable = file_index[f["sourceFileId"]]
+            guide_link += f' · <a href="{url(editable["downloadUrl"])}">Editable Quilt port source</a>'
+        requires += f'<p>{guide_link}</p>'
     if f.get("atelier1211"):
         requires += (f'<p><a href="{WIKI}/mods/grand-workshop-atelier/#check-your-minecraft-1-21-1-profile">'
                      f'Check your installed {h(loaders[0])} profile</a></p>')

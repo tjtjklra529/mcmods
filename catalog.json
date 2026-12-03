@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T17:15:41.641675+00:00",
+  "checkedAt": "2026-12-03T17:55:39.872212+00:00",
   "counts": {
     "projects": 18,
-    "files": 654,
-    "primaryFiles": 520,
-    "additionalFiles": 134
+    "files": 656,
+    "primaryFiles": 521,
+    "additionalFiles": 135
   },
   "projects": [
     {
@@ -25389,7 +25389,8 @@
             "1.20.1"
           ],
           "loaders": [
-            "Fabric"
+            "Fabric",
+            "Quilt"
           ],
           "java": [],
           "environments": [
@@ -25411,6 +25412,10 @@
             [
               "1.20.1",
               "Fabric"
+            ],
+            [
+              "1.20.1",
+              "Quilt"
             ]
           ],
           "oreShapes": {
@@ -25418,7 +25423,95 @@
             "stoneBlocks": 43,
             "deepslateBlocks": 32,
             "packFormat": 15
-          }
+          },
+          "compatibleModFileIds": [
+            10003144
+          ]
+        },
+        {
+          "id": 10003189,
+          "name": "More Ores More Fun 0.0.1 · Quilt 1.20.1 (editable source)",
+          "filename": "moreores-quilt-0.0.1-mc1.20.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-03T12:10:21.213Z",
+          "bytes": 23905,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10003144,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/more-ores-more-fun/files/10003189",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/more-ores-more-fun/download/10003189",
+          "cdnUrl": "https://edge.forgecdn.net/files/10003/189/moreores-quilt-0.0.1-mc1.20.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Server",
+            "Quilt"
+          ],
+          "sha256": "2d91a5d6c054ea29b10443c6c2e658b549fb7613c537ffdf148c1ebd884ca5b8"
+        },
+        {
+          "id": 10003144,
+          "name": "More Ores More Fun 0.0.1 · Quilt 1.20.1",
+          "filename": "moreores-quilt-0.0.1-mc1.20.1.jar",
+          "channel": "Release",
+          "date": "2026-12-03T12:09:31.183Z",
+          "bytes": 7195754,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Quilt"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/more-ores-more-fun/files/10003144",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/more-ores-more-fun/download/10003144",
+          "cdnUrl": "https://edge.forgecdn.net/files/10003/144/moreores-quilt-0.0.1-mc1.20.1.jar",
+          "dependencies": [
+            {
+              "projectId": 634179,
+              "relation": "Required dependency",
+              "fileId": 5955603,
+              "fileLabel": "Quilted Fabric API 7.7.0 and Quilt Standard Libraries 6.3.0",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/qsl/files/5955603",
+              "name": "Quilted Fabric API (QFAPI) / Quilt Standard Libraries (QSL)",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/qsl"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Server",
+            "Quilt"
+          ],
+          "sha256": "82b3faf3343cc4a8c75b9352e8519168c2066da5fa25ea1049a080cdd323b071",
+          "moreOresQuilt": "0.0.1",
+          "includedAdventureModules": [
+            "moreores_canopy_routes",
+            "moreores_deep_delver",
+            "moreores_resin_fieldkit",
+            "moreores_builder",
+            "moreores_resin_workshop",
+            "moreores_salvage"
+          ],
+          "runtimeVersion": "Quilt Loader 0.30.2",
+          "sourceFileId": 10003189,
+          "optionalOreShapesPackId": 10009611
         },
         {
           "id": 8909876,
