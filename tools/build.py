@@ -444,6 +444,15 @@ def file_row(f, names, file_index, pack_library=False):
     requires = '<p class="requirements">Requires ' + ", ".join(dependencies) + "</p>" if dependencies else ""
     if f.get("installGuide"):
         requires += f'<p><a href="{WIKI}{h(f["installGuide"])}">{h(loaders[0])} {h(games[0])} installation guide</a></p>'
+    if f["id"] == 10023252:
+        dependency, = f["dependencies"]
+        api = dependency["fileUrl"].replace("/files/", "/download/")
+        requires += (f'<p>Put Core and <a href="{url(api)}">Fabric API 0.102.0+1.21</a> in the '
+                     'Minecraft 1.21 <code>mods/</code> folder on the server and each client. '
+                     'Start with Quilt Loader 0.30.2 and Java 21.</p>')
+    if f["id"] == 10023255:
+        requires += (f'<p>Stop Paper, replace the previous Cinder Tyrant JAR in the server <code>plugins/</code> '
+                     f'folder with <code>{h(f["filename"])}</code>, then start with Java 21.</p>')
     if f.get("workshopCoreLibraryId"):
         guide = f'{WIKI}/mods/grand-workshop/?mc={h(games[0])}#workshop-core-{int(f["id"])}'
         requires += f'<p><a href="{guide}">Core and Complete setup for {h(loaders[0])} {h(games[0])}</a></p>'
