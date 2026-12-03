@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T23:55:49.741140+00:00",
+  "checkedAt": "2026-12-03T00:20:14.765641+00:00",
   "counts": {
     "projects": 18,
-    "files": 592,
-    "primaryFiles": 492,
-    "additionalFiles": 100
+    "files": 595,
+    "primaryFiles": 493,
+    "additionalFiles": 102
   },
   "projects": [
     {
@@ -7013,6 +7013,115 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/722/639309554855990316.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/",
       "files": [
+        {
+          "id": 9980411,
+          "name": "Cinder Tyrant Server 0.0.3 editable source · Minecraft 1.21.9 and 1.21.10",
+          "filename": "cinder-tyrant-server-0.0.3-mc1.21.9-1.21.10-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-03T00:14:21.347Z",
+          "bytes": 20486,
+          "gameVersions": [
+            "1.21.9",
+            "1.21.10"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9980405,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9980411",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9980411",
+          "cdnUrl": "https://edge.forgecdn.net/files/9980/411/cinder-tyrant-server-0.0.3-mc1.21.9-1.21.10-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.9",
+            "1.21.10"
+          ]
+        },
+        {
+          "id": 9980410,
+          "name": "Cinder Tyrant boss and reward artwork 0.0.1 · Minecraft 1.21.9 and 1.21.10",
+          "filename": "cinder-tyrant-rewards-0.0.1-mc1.21.9-1.21.10.zip",
+          "channel": "Release",
+          "date": "2026-12-03T00:14:16.687Z",
+          "bytes": 8494,
+          "gameVersions": [
+            "1.21.9",
+            "1.21.10"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9980405,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9980410",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9980410",
+          "cdnUrl": "https://edge.forgecdn.net/files/9980/410/cinder-tyrant-rewards-0.0.1-mc1.21.9-1.21.10.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.9",
+            "1.21.10"
+          ],
+          "serverArtworkHost": {
+            "pack": 9980410,
+            "sha1": "d4ee9e557db65a20aaabbd0d7a0377bbb2bf6f99",
+            "directUrl": "https://edge.forgecdn.net/files/9980/410/cinder-tyrant-rewards-0.0.1-mc1.21.9-1.21.10.zip",
+            "plugins": [
+              9980405
+            ]
+          }
+        },
+        {
+          "id": 9980405,
+          "name": "Cinder Tyrant Server Edition 0.0.3 · Minecraft 1.21.9 and 1.21.10",
+          "filename": "cinder-tyrant-server-0.0.3-mc1.21.9-1.21.10.jar",
+          "channel": "Release",
+          "date": "2026-12-03T00:13:44.303Z",
+          "bytes": 42372,
+          "gameVersions": [
+            "1.21.9",
+            "1.21.10"
+          ],
+          "loaders": [
+            "Paper",
+            "Spigot",
+            "CraftBukkit"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9980405",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9980405",
+          "cdnUrl": "https://edge.forgecdn.net/files/9980/405/cinder-tyrant-server-0.0.3-mc1.21.9-1.21.10.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.9",
+            "1.21.10"
+          ],
+          "nativeServerVerified": true,
+          "serverSourceFileId": 9980411,
+          "optionalPackId": 9980410,
+          "serverBuildsByGame": {
+            "1.21.9": {
+              "paper": 59,
+              "paperChannel": "alpha",
+              "spigot": 4540
+            },
+            "1.21.10": {
+              "paper": 130,
+              "paperChannel": "stable",
+              "spigot": 4570
+            }
+          },
+          "sharedServerEvidence": "cinder-server-1.21.9-1.21.10-2026-12-03"
+        },
         {
           "id": 9979633,
           "name": "Cinder Heart HUD 0.0.1 editable source · Fabric 1.21.7 and 1.21.8",

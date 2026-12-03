@@ -337,6 +337,10 @@ def file_row(f, names, file_index, pack_library=False):
                        f'Minecraft {h(game)}</a>' for game in games]
         if setup_links:
             requires += '<p>Server setup and optional client files for ' + ' or '.join(setup_links) + '.</p>'
+        for game, build in f.get("serverBuildsByGame", {}).items():
+            paper_channel = ' (upstream alpha)' if build["paperChannel"] == "alpha" else ''
+            requires += (f'<p>Minecraft {h(game)} · Paper #{int(build["paper"])}{paper_channel}, '
+                         f'Spigot build {int(build["spigot"])} or CraftBukkit build {int(build["spigot"])}.</p>')
     includes = "<p>Included in this download · " + ", ".join(included) + "</p>" if included else ""
     if included and role == "Primary" and file_index[f["id"]][0]["kind"] == "Modpack":
         requires += '<p class="requirements">CurseForge installs ' + " and ".join(included) + ".</p>"
