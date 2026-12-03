@@ -73,6 +73,23 @@
     }
     return filesByName.get(query) || [];
   }
+  function filePlatformLabel(pairs) {
+    const loadersByGame = new Map();
+    for (const [game, loader] of pairs) {
+      if (!loadersByGame.has(game)) loadersByGame.set(game, []);
+      if (loader) loadersByGame.get(game).push(loader);
+    }
+    const gamesByLoaders = new Map();
+    for (const [game, loaders] of loadersByGame) {
+      const platforms = loaders.join(' / ');
+      if (!gamesByLoaders.has(platforms)) gamesByLoaders.set(platforms, []);
+      gamesByLoaders.get(platforms).push(game);
+    }
+    return [...gamesByLoaders].map(([platforms, games]) => {
+      games.sort((a, b) => a.localeCompare(b, 'en', {numeric: true}));
+      return 'Minecraft ' + games.join(', ') + (platforms ? ' · ' + platforms : '');
+    }).join('  |  ');
+  }
   function showExactFiles(query, kind, game, loader, matchesPlatform) {
     const shown = new Set();
     if (!fileResults) return shown;
@@ -82,7 +99,9 @@
       const [id, filename, roleIndex, platformIndex, alternativeUrl] = file;
       const role = fileIndex.roles[roleIndex];
       if (kind && kind !== project.kind && !(kind === 'Resource pack' && role === kind)) continue;
-      if ((game || loader) && !fileIndex.platforms[platformIndex].some(pair => matchesPlatform(...pair.split('~')))) continue;
+      const platforms = fileIndex.platforms[platformIndex].map(pair => pair.split('~'))
+        .filter(pair => matchesPlatform(...pair));
+      if (!platforms.length && (game || loader)) continue;
       const row = document.createElement('li');
       row.className = 'file';
       row.dataset.fileMatch = id;
@@ -92,6 +111,9 @@
       const meta = document.createElement('p');
       meta.className = 'meta';
       meta.textContent = project.name + ' · ' + role + ' · #' + id;
+      const compatibility = document.createElement('p');
+      compatibility.className = 'meta file-platforms';
+      compatibility.textContent = filePlatformLabel(platforms);
       const details = document.createElement('a');
       details.href = project.local + '#file-' + id;
       details.textContent = 'File details';
@@ -100,7 +122,9 @@
       download.href = alternativeUrl || project.url + '/download/' + id;
       download.textContent = 'Download';
       download.setAttribute('aria-label', 'Download ' + filename);
-      description.append(heading, meta, details);
+      description.append(heading, meta);
+      if (platforms.length) description.append(compatibility);
+      description.append(details);
       row.append(description, download);
       list.append(row);
       shown.add(String(id));

@@ -68,6 +68,14 @@ function rows(testPage) {
 function ids(testPage) {
   return rows(testPage).map(row => Number(row.dataset.fileMatch)).sort((a, b) => a - b);
 }
+function displayedPairs(row) {
+  const label = row.querySelector('.file-platforms').textContent;
+  return label.split(/\s*\|\s*/).flatMap(group => {
+    assert(group.startsWith('Minecraft '), group);
+    const [games, platforms = ''] = group.slice('Minecraft '.length).split(' · ');
+    return games.split(', ').flatMap(game => platforms.split(' / ').map(loader => game + '~' + loader));
+  }).sort();
+}
 function inspect(testPage, expected) {
   assert.deepEqual(ids(testPage), expected, 'results for ' + testPage.window.location.search);
   const d = testPage.window.document;
@@ -92,6 +100,9 @@ for (const [id, {project, file}] of files) {
     const match = rows(page).find(row => Number(row.dataset.fileMatch) === id);
     assert.equal(match.querySelector('h4').textContent, file.filename);
     assert.equal(match.querySelector('.meta').textContent, project.name + ' · ' + file.role + ' · #' + id);
+    let pairs = [...physicalPairs(file), ...(artPairs.get(id) || [])];
+    if (!pairs.length) pairs = file.gameVersions.map(game => [game, '']);
+    assert.deepEqual(displayedPairs(match), [...new Set(pairs.map(pair => pair.join('~')))].sort());
     assert.equal(match.querySelector('.button').href, file.downloadUrl);
     assert.equal(match.querySelector('a:not(.button)').getAttribute('href'), '/projects/' + project.slug + '/#file-' + id);
     cases++;
@@ -113,6 +124,7 @@ for (const [id, game, loader, kind, expected] of [
   for (const q of [file.filename, file.pageUrl, file.downloadUrl]) {
     search(page, q, {game, loader, kind});
     inspect(page, expected ? [id] : []);
+    if (expected) assert.deepEqual(displayedPairs(rows(page)[0]), [game + '~' + loader]);
     assert.equal(doc.querySelector('[data-pack-match][data-id="' + id + '"]:not([hidden])'), null, 'duplicate or ineligible pack #' + id);
   }
 }
