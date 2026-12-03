@@ -290,6 +290,9 @@ PACK_TITLES = {
     9751708: "Heedless Horticulture item artwork 0.0.3 for Minecraft 26.3",
 }
 
+APPLIANCE_ICONS_GUIDE = WIKI + "/mods/grand-workshop-hearthworks/#appliance-inventory-icons"
+APPLIANCE_ICONS_PRIORITY = "Move Appliance Icons above Fabric Mods in Resource Packs, then select Done."
+
 
 def search_platforms(file):
     return download_filter_pairs(file) or [(game, "") for game in file["gameVersions"]]
@@ -606,6 +609,11 @@ def file_row(f, names, file_index, pack_library=False):
         if pack["filename"].startswith("carry-quarry-material-shapes-"):
             link_label += " · Material Shapes"
         pack_link = f'<p><a href="{url(pack["downloadUrl"])}">{link_label}</a></p>'
+        if pack.get("hearthworksIcons") and (loaders == ["Quilt"] or games == ["1.19.2"]):
+            priority = APPLIANCE_ICONS_PRIORITY + " " if (games, loaders) in [
+                (["1.21.1"], ["Quilt"]), (["1.19.2"], ["Fabric"])
+            ] else ""
+            pack_link += f'<p>{priority}<a href="{APPLIANCE_ICONS_GUIDE}">How to enable Appliance Icons</a></p>'
     if f.get("worktableNamesPackId"):
         _, language = file_index[f["worktableNamesPackId"]]
         assert f["id"] == language["parentId"] or f["id"] in language["compatibleModFileIds"]
@@ -636,7 +644,7 @@ def file_row(f, names, file_index, pack_library=False):
         if ["1.21.1", "Quilt"] in f.get("testedPlatforms", []):
             order += " On Quilt 1.21.1, move Appliance Icons above Fabric Mods in Resource Packs, then select Done."
         pack_link = (f'<p>Install Grand Workshop Complete, or Hearthworks and its matching Core.{order} '
-                     f'<a href="{WIKI}/mods/grand-workshop-hearthworks/">Hearthworks guide</a></p>')
+                     f'<a href="{APPLIANCE_ICONS_GUIDE}">How to enable Appliance Icons</a></p>')
     if f.get("relicOutlines"):
         pack_link = (f'<p>Changes the native mod’s Heart, Shard and Sigil icons. Enable the ZIP in Resource Packs. '
                      f'On Fabric, place it above Fabric Mods. <a href="{WIKI}/mods/cinder-tyrant/#cinder-relic-outlines">Installation</a></p>')
