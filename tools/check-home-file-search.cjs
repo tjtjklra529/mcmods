@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {JSDOM} = require(process.env.MCMODS_JSDOM || 'jsdom');
 
-const root = path.join(__dirname, '..');
+const root = process.env.MCMODS_HOME_SNAPSHOT || path.join(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const home = read('index.html');
 const code = read('assets/filter.js');
@@ -83,14 +83,17 @@ for (const {file} of files.values()) {
 }
 let cases = 0;
 for (const [id, {project, file}] of files) {
-  const useName = ++cases % 2 === 0;
-  search(page, useName ? file.filename.toUpperCase() : (cases % 4 === 1 ? '#' : '') + id);
-  inspect(page, useName ? filenames.get(file.filename.toLowerCase()).sort((a, b) => a - b) : [id]);
-  const match = rows(page).find(row => Number(row.dataset.fileMatch) === id);
-  assert.equal(match.querySelector('h4').textContent, file.filename);
-  assert.equal(match.querySelector('.meta').textContent, project.name + ' · ' + file.role + ' · #' + id);
-  assert.equal(match.querySelector('.button').href, file.downloadUrl);
-  assert.equal(match.querySelector('a:not(.button)').getAttribute('href'), '/projects/' + project.slug + '/#file-' + id);
+  const sameName = filenames.get(file.filename.toLowerCase()).sort((a, b) => a - b);
+  for (const [query, expected] of [[String(id), [id]], ['#' + id, [id]], [file.filename.toUpperCase(), sameName]]) {
+    search(page, query);
+    inspect(page, expected);
+    const match = rows(page).find(row => Number(row.dataset.fileMatch) === id);
+    assert.equal(match.querySelector('h4').textContent, file.filename);
+    assert.equal(match.querySelector('.meta').textContent, project.name + ' · ' + file.role + ' · #' + id);
+    assert.equal(match.querySelector('.button').href, file.downloadUrl);
+    assert.equal(match.querySelector('a:not(.button)').getAttribute('href'), '/projects/' + project.slug + '/#file-' + id);
+    cases++;
+  }
 }
 
 for (const [id, game, loader, kind, expected] of [
@@ -144,5 +147,5 @@ search(duplicatePage, files.get(9980410).file.filename, {game: '1.21.9', loader:
 inspect(duplicatePage, [9980410]);
 page.window.close();
 duplicatePage.window.close();
-console.log(cases + ' physical entries, local anchors and DOM lookups verified across ' + index.projects.length +
+console.log(files.size + ' physical entries and local anchors, ' + cases + ' DOM lookups verified across ' + index.projects.length +
   ' projects; platform pairs, text/pack overlap, deep link, no-script navigation and duplicate filenames passed.');

@@ -111,13 +111,13 @@
     for (const row of rows) {
       const correctPair = !row.hasAttribute('data-pairs') || !selectedGame || !selectedLoader ||
         row.dataset.pairs.split('|').includes(selectedGame + '~' + selectedLoader);
-      const bundle = row.querySelector('[data-collections]');
-      const compatibleBundle = bundle && bundle.dataset.builds.split('|').some(pair => matchesPlatform(...pair.split('~')));
-      if (bundle) {
-        bundle.hidden = !compatibleBundle;
+      const bundles = [...row.querySelectorAll('[data-collections]')];
+      for (const bundle of bundles) {
+        bundle.hidden = !bundle.dataset.builds.split('|').some(pair => matchesPlatform(...pair.split('~')));
         showRequirements(bundle, selectedGame, selectedLoader);
       }
-      const searchable = (row.dataset.search || '') + (compatibleBundle ? ' ' + bundle.dataset.collections : '');
+      const compatibleBundle = bundles.find(bundle => !bundle.hidden);
+      const searchable = (row.dataset.search || '') + (compatibleBundle ? ' ' + compatibleBundle.dataset.collections : '');
       const matches = correctPair && matchesFilters(row.dataset, searchable);
       row.hidden = !matches;
       for (const companion of row.querySelectorAll('[data-companion]')) {
@@ -162,7 +162,13 @@
       }
       showRequirements(completeLink, selectedGame, selectedLoader);
     }
-    for (const promo of promotions) promo.hidden = !matchesFilters(promo.dataset, promo.dataset.search);
+    for (const promo of promotions) {
+      promo.hidden = !matchesFilters(promo.dataset, promo.dataset.search);
+      for (const action of promo.querySelectorAll('[data-included-loader]')) {
+        action.hidden = Boolean(selectedLoader && !action.dataset.includedLoader.split('|').includes(selectedLoader));
+        showRequirements(action.querySelector('a'), selectedGame, selectedLoader);
+      }
+    }
     let matchingBuildCount = 0;
     if (collections) {
       const builds = collectionBuilds.filter(([game, loader, , channel, name, filename]) =>

@@ -164,6 +164,13 @@ def promo(project, file, *text):
                                 search=" ".join([project["name"], file["name"], *text]).lower())
 
 
+def included_editions(project, original):
+    file = next(f for f in project["files"] if f["id"] == original and f["role"] == "Primary")
+    additions = [f for f in project["files"] if original == 8909876 and f.get("moreOresQuilt")
+                 and len(set(f["includedAdventureModules"])) == 6]
+    return [file, *additions]
+
+
 REQUIRED_RELATIONS = {"3", "required", "required dependency", "requireddependency"}
 
 
@@ -225,12 +232,14 @@ def card(p, workshop):
     else:
         children = [item for item in INTEGRATED if item[2] == p["id"]]
         if children:
-            file = next(f for f in files if f["id"] == children[0][3])
-            assert all(item[3] == file["id"] for item in children)
+            editions = included_editions(p,children[0][3])
+            assert all(item[3] == editions[0]["id"] for item in children)
             names = " ".join(item[1] for item in children).lower()
-            pairs = [f'{g}~{l}' for g in file["gameVersions"] for l in file["loaders"]]
-            bundle_link = (f'<div class="included-actions"><a class="text-link" href="{url(file["downloadUrl"])}" title="{h(file["name"])}" {attrs(collections=names, builds=pairs)}>'
-                           f'Download with add-ons for {h(", ".join(file["gameVersions"]))}</a>{install_requirements(p, [file], file)}</div>')
+            for file in editions:
+                pairs = [f'{g}~{l}' for g in file["gameVersions"] for l in file["loaders"]]
+                platform = " ".join(file["loaders"]) + " " if len(editions) > 1 else ""
+                bundle_link += (f'<div class="included-actions"><a class="text-link" href="{url(file["downloadUrl"])}" title="{h(file["name"])}" {attrs(collections=names, builds=pairs)}>'
+                                f'Download with add-ons for {h(platform + ", ".join(file["gameVersions"]))}</a>{install_requirements(p, [file], file)}</div>')
     choices = card_downloads(p)
     first = choices[0]
     by_download = {f["downloadUrl"]: f for f in files}
@@ -333,13 +342,17 @@ def homepage(projects, collection_section, workshop):
     integrations = []
     for slug, title, parent, fid, summary in INTEGRATED:
         project = next(p for p in projects if p["id"] == parent)
-        file = next(f for f in project["files"] if f["id"] == fid and f["role"] == "Primary")
-        version = words([*file["gameVersions"], *file["loaders"], file["channel"]])
-        integrations.append(f'''<article class="project" data-included="{fid}" {promo(project, file, title, summary)}><div class="project-top">
+        editions = included_editions(project,fid)
+        metadata = {**editions[0], "loaders":facet(editions,"loaders"), "gameVersions":facet(editions,"gameVersions")}
+        actions = []
+        for file in editions:
+            version = words([*file["gameVersions"], *file["loaders"], file["channel"]])
+            platform = " for " + " / ".join(file["loaders"]) if len(editions) > 1 else ""
+            actions.append(f'<div class="card-action" {attrs(**{"included-loader":file["loaders"]})}><a href="{url(file["downloadUrl"])}">Download {h(project["name"]+platform)}</a>{install_requirements(project,[file],file)}<span class="meta">{h(version)}</span></div>')
+        integrations.append(f'''<article class="project" data-included="{fid}" {promo(project, metadata, title, summary, *metadata["loaders"])}><div class="project-top">
 <img class="cover" width="144" height="144" loading="lazy" src="/assets/covers/{slug}.png" alt="">
 <h3><a href="{WIKI}/mods/{slug}/">{h(title)}</a></h3></div><p>{h(summary)}</p>
-<div class="card-action"><a href="{url(file["downloadUrl"])}">Download {h(project["name"])}</a>{install_requirements(project, [file], file)}
-<span class="meta">{h(version)}</span></div></article>''')
+{"".join(actions)}</article>''')
     body = f'''<section class="hero"><div><p class="byline">Pixistone / TurtleThePro820</p>
 <h1>Minecraft<br><span>downloads</span></h1><p class="hero-copy">Choose your Minecraft version and loader to find my mods, modpacks, server plugins and resource packs on CurseForge.</p>
 <div class="hero-links"><a class="button" href="#projects">Browse downloads</a><a class="text-link" href="{WIKI}/">Read the mod guides</a></div></div>
@@ -407,6 +420,10 @@ def file_row(f, names, file_index, pack_library=False):
     if file_index[f["id"]][0]["id"] == 1700495 and role == "Primary":
         requires += (f'<p>In CurseForge, open Minecraft, select Import and choose the downloaded client ZIP. '
                      f'<a href="{WIKI}/mods/grand-workshop-atelier/#atelier-profile-{f["id"]}">Installation and matching files</a></p>')
+    if f.get("moreOresQuilt"):
+        _, editable = file_index[f["sourceFileId"]]
+        requires += (f'<p><a href="{WIKI}/mods/more-ores-more-fun/#quilt-1-20-1">Install on Quilt or move a Fabric save</a>'
+                     f' · <a href="{url(editable["downloadUrl"])}">Editable Quilt port source</a></p>')
     if f.get("atelier1211"):
         requires += (f'<p><a href="{WIKI}/mods/grand-workshop-atelier/#check-your-minecraft-1-21-1-profile">'
                      f'Check your installed {h(loaders[0])} profile</a></p>')
@@ -446,6 +463,29 @@ def file_row(f, names, file_index, pack_library=False):
                      f'<a href="{WIKI}/mods/grand-workshop/#upgrade-core-on-forge-1-20-1">Upgrade an existing Forge world</a> · '
                      f'<a href="{url(source["downloadUrl"])}">Editable Core source</a> · '
                      f'<a href="{url(prior["downloadUrl"])}">Core 0.0.1 for older add-ons</a></p>')
+    if f.get("previousCinderFabricFileId"):
+        game, = f["gameVersions"]
+        _, earlier = file_index[f["previousCinderFabricFileId"]]
+        _, source = file_index[f["sourceFileId"]]
+        assert source["parentId"] == f["id"]
+        requires += (f'<p><a href="{WIKI}/mods/cinder-tyrant/?mc={game}#equip-a-cinder-heart-on-fabric-{game.replace(".", "-")}">Equip a Heart and use a Kiln Shard</a> · '
+                     f'<a href="{url(source["downloadUrl"])}">Editable mod source</a> · '
+                     f'<a href="{url(earlier["downloadUrl"])}">Earlier Fabric {game} release</a></p>')
+    elif f.get("newerCinderFabricFileId"):
+        _, newer = file_index[f["newerCinderFabricFileId"]]
+        requires += f'<p>The Heart is a crafting ingredient in this release. <a href="{url(newer["downloadUrl"])}">Download 1.2.0 to equip it</a></p>'
+    if f.get("previousHearthworksFileId"):
+        _, earlier = file_index[f["previousCompatibleCoreFileId"]]
+        _, source = file_index[f["sourceFileId"]]
+        assert source["parentId"] == f["id"]
+        requires += (f'<p>Hearthworks 0.0.2 works with Core 0.0.1 and 0.0.2. '
+                     f'<a href="{url(earlier["downloadUrl"])}">Use Core 0.0.1 with older add-ons</a> · '
+                     f'<a href="{WIKI}/mods/grand-workshop-hearthworks/#upgrade-a-hearthworks-kitchen-on-forge-1-20-1">Upgrade a saved kitchen</a> · '
+                     f'<a href="{url(source["downloadUrl"])}">Editable Hearthworks source</a></p>')
+    elif f.get("newerHearthworksFileId"):
+        _, newer = file_index[f["newerHearthworksFileId"]]
+        requires += (f'<p>Hearthworks 0.0.1 requires Core 0.0.1. '
+                     f'<a href="{url(newer["downloadUrl"])}">Download Hearthworks 0.0.2 for either Core version</a></p>')
     if f.get("standaloneCultivationCore") or f.get("cultivationFabricCore"):
         requires += (f'<p>Install Cultivation with its matching Core on each client and server. '
                      f'<a href="{WIKI}/mods/grand-workshop-cultivation/#cultivation-{f["id"]}">{h(loaders[0])} {h(games[0])} installation guide</a></p>')
