@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T20:37:23.682456+00:00",
+  "checkedAt": "2026-12-03T21:39:39.095687+00:00",
   "counts": {
     "projects": 18,
-    "files": 663,
-    "primaryFiles": 525,
-    "additionalFiles": 138
+    "files": 665,
+    "primaryFiles": 526,
+    "additionalFiles": 139
   },
   "projects": [
     {
@@ -26646,6 +26646,111 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2229/267/639308918955937681.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/useful-stuff-server-tools/",
       "files": [
+        {
+          "id": 10020681,
+          "name": "Useful Stuff Server Tools 0.0.1 editable source for Minecraft 1.20.1–1.20.4",
+          "filename": "useful-stuff-server-0.0.1-mc1.20.1-editable-source.zip",
+          "channel": "Release",
+          "date": "2026-12-03T20:45:52.23Z",
+          "bytes": 123945,
+          "gameVersions": [
+            "1.20.1",
+            "1.20.2",
+            "1.20.3",
+            "1.20.4"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10020665,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/useful-stuff-server-tools/files/10020681",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/useful-stuff-server-tools/download/10020681",
+          "cdnUrl": "https://edge.forgecdn.net/files/10020/681/useful-stuff-server-0.0.1-mc1.20.1-editable-source.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.1"
+          ],
+          "sha256": "f00833cd035e87857e8b869d74c4eaea58900bd0282aaed351c1556b021e7824",
+          "curseForgeListedGameVersions": [
+            "1.20.1"
+          ],
+          "distributionListedGameVersions": []
+        },
+        {
+          "id": 10020665,
+          "name": "Useful Stuff Server Tools 0.0.1 for Minecraft 1.20.1–1.20.4",
+          "filename": "useful-stuff-server-0.0.1-mc1.20.1.jar",
+          "channel": "Release",
+          "date": "2026-12-03T20:45:11.04Z",
+          "bytes": 64765,
+          "gameVersions": [
+            "1.20.1",
+            "1.20.2",
+            "1.20.3",
+            "1.20.4"
+          ],
+          "loaders": [
+            "Paper",
+            "Spigot",
+            "CraftBukkit"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/useful-stuff-server-tools/files/10020665",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/useful-stuff-server-tools/download/10020665",
+          "cdnUrl": "https://edge.forgecdn.net/files/10020/665/useful-stuff-server-0.0.1-mc1.20.1.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.1"
+          ],
+          "sha256": "553bf56ec1b9111a94d7292fe64a5e07289f8dd3310150a2ddd820dceec110de",
+          "curseForgeListedGameVersions": [
+            "1.20.1"
+          ],
+          "distributionListedGameVersions": [
+            "1.20.1"
+          ],
+          "runtimeVersion": "1.20.1 (Paper 196, Spigot rev 3871, CraftBukkit rev 3871) · 1.20.2 (Paper 318) · 1.20.3 (Spigot rev 3961, CraftBukkit rev 3961) · 1.20.4 (Paper 499)",
+          "standaloneNativeServer": true,
+          "testedPlatforms": [
+            [
+              "1.20.1",
+              "Paper"
+            ],
+            [
+              "1.20.1",
+              "Spigot"
+            ],
+            [
+              "1.20.1",
+              "CraftBukkit"
+            ],
+            [
+              "1.20.2",
+              "Paper"
+            ],
+            [
+              "1.20.3",
+              "Spigot"
+            ],
+            [
+              "1.20.3",
+              "CraftBukkit"
+            ],
+            [
+              "1.20.4",
+              "Paper"
+            ]
+          ],
+          "serverSourceFileId": 10020681
+        },
         {
           "id": 9740563,
           "name": "Useful Stuff 0.0.1 - Spigot 26.1.2",

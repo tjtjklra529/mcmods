@@ -91,6 +91,11 @@ def connect_server_artwork(file_index):
     """Relate exact published files without adding server loaders to client pack metadata."""
     rows = json.loads((ROOT / "tools/server-artwork.json").read_bytes())
     rows.extend(f["serverArtworkHost"] for _, f in file_index.values() if f.get("serverArtworkHost"))
+    for _, plugin in file_index.values():
+        if pack_id := plugin.get("existingServerArtworkId"):
+            host, = (row for row in rows if row["pack"] == pack_id)
+            if plugin["id"] not in host["plugins"]:
+                host["plugins"].append(plugin["id"])
     for row in rows:
         _, pack = file_index[row["pack"]]
         assert pack["filename"].endswith(".zip") and re.fullmatch(r"[a-f0-9]{40}", row["sha1"])
@@ -616,6 +621,19 @@ def file_row(f, names, file_index, pack_library=False):
             requires += (f'<p><a href="{url(source["downloadUrl"])}">Editable server source</a> · '
                          f'<a href="{url(hud["downloadUrl"])}">Optional Fabric Heart HUD</a></p>')
     includes = "<p>Included in this download · " + ", ".join(included) + "</p>" if included else ""
+    if f.get("standaloneNativeServer") and f.get("serverSourceFileId"):
+        _, editable = file_index[f["serverSourceFileId"]]
+        assert editable["parentId"] == f["id"] and editable["role"] == "Source"
+        companion = attrs(companion=[f"{g}~{l}" for g,l in version_pairs(f) if g in editable["gameVersions"]])
+        requires += f'<p data-source {companion}><a href="{url(editable["downloadUrl"])}">Editable server source</a></p>'
+    if source_id := f.get("artworkSourceFileId"):
+        _, editable = file_index[source_id]
+        assert editable["role"] == "Source" and editable["parentId"] == f["id"]
+        requires += f'<p><a href="{url(editable["downloadUrl"])}">Editable artwork source</a></p>'
+    if f.get("curseForgeListedGameVersions") and set(f["curseForgeListedGameVersions"]) != set(games):
+        listed = ", ".join(f["curseForgeListedGameVersions"])
+        detail = "This JAR passed Survival tests on the server builds above." if role == "Primary" else "This is the editable source for the same tested JAR."
+        requires += f'<p>{detail} The public CurseForge file listing currently shows {h(listed)}.</p>'
     if included and role == "Primary" and file_index[f["id"]][0]["kind"] == "Modpack":
         requires += '<p class="requirements">CurseForge installs ' + " and ".join(included) + ".</p>"
         includes = ""
