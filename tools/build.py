@@ -451,6 +451,14 @@ def file_row(f, names, file_index, pack_library=False):
             paper_channel = ' (upstream alpha)' if build["paperChannel"] == "alpha" else ''
             requires += (f'<p>Minecraft {h(game)} · Paper #{int(build["paper"])}{paper_channel}, '
                          f'Spigot build {int(build["spigot"])} or CraftBukkit build {int(build["spigot"])}.</p>')
+        for game, trials in f.get("survivalEncountersByGame", {}).items():
+            trial = next((t for t in trials if t["outcome"] == "Victory"),trials[-1])
+            finish = {0:"The boss defeated both players.",1:"One player died and their teammate finished the fight.",
+                      2:"Both players survived the fight."}[trial["survivors"]]
+            guide = f'{WIKI}/mods/cinder-tyrant-server-edition/#install-on-minecraft-{game.replace(".","-")}'
+            requires += (f'<p>On Paper {int(f["serverBuildsByGame"][game]["paper"])}, two Survival players landed '
+                         f'{int(trial["hits"])} hits on the Tyrant. {finish} '
+                         f'<a href="{guide}">Install the plugin and see the fight details for {h(game)}</a></p>')
         if historical := f.get("historicalHeartFire"):
             game, = f["gameVersions"]
             chapter = "upgrade-the-cinder-heart-on-minecraft-" + game.replace(".", "-")

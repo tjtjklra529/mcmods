@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T06:46:58.265549+00:00",
+  "checkedAt": "2026-12-03T07:06:00.323435+00:00",
   "counts": {
     "projects": 18,
-    "files": 630,
-    "primaryFiles": 509,
-    "additionalFiles": 121
+    "files": 632,
+    "primaryFiles": 510,
+    "additionalFiles": 122
   },
   "projects": [
     {
@@ -7326,6 +7326,84 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/",
       "files": [
         {
+          "id": 9984127,
+          "name": "Cinder Tyrant Server Edition 0.0.4 · Editable source for Minecraft 1.21.4",
+          "filename": "cinder-tyrant-server-0.0.4-mc1.21.4-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-03T06:58:54.74Z",
+          "bytes": 20120,
+          "gameVersions": [
+            "1.21.4"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9984121,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9984127",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9984127",
+          "cdnUrl": "https://edge.forgecdn.net/files/9984/127/cinder-tyrant-server-0.0.4-mc1.21.4-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.4"
+          ]
+        },
+        {
+          "id": 9984121,
+          "name": "Cinder Tyrant Server Edition 0.0.4 · Paper, Spigot and CraftBukkit 1.21.4",
+          "filename": "cinder-tyrant-server-0.0.4-mc1.21.4.jar",
+          "channel": "Release",
+          "date": "2026-12-03T06:57:55.217Z",
+          "bytes": 41863,
+          "gameVersions": [
+            "1.21.4"
+          ],
+          "loaders": [
+            "Paper",
+            "Spigot",
+            "CraftBukkit"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9984121",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9984121",
+          "cdnUrl": "https://edge.forgecdn.net/files/9984/121/cinder-tyrant-server-0.0.4-mc1.21.4.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.4"
+          ],
+          "nativeServerVerified": true,
+          "previousServerFileId": 9972940,
+          "serverSourceFileId": 9984127,
+          "optionalPackId": 9972967,
+          "compatibleHudFileId": 9979170,
+          "serverBuildsByGame": {
+            "1.21.4": {
+              "paper": 232,
+              "paperChannel": "stable",
+              "spigot": 4458
+            }
+          },
+          "intermediateHeartFire": "1.21.4",
+          "serverMediaEvidence": "cinder-server-1.21.4-2026-12-02",
+          "survivalEncountersByGame": {
+            "1.21.4": [
+              {
+                "outcome": "Victory",
+                "armor": "plain",
+                "hits": 38,
+                "survivors": 1
+              }
+            ]
+          }
+        },
+        {
           "id": 9983818,
           "name": "Cinder Tyrant Server Edition 0.0.4 editable source for Minecraft 1.21",
           "filename": "cinder-tyrant-server-0.0.4-mc1.21-sources.zip",
@@ -8814,7 +8892,8 @@
             "sha1": "830ad674e74356a9fd50e131fe96628075e8d68a",
             "directUrl": "https://edge.forgecdn.net/files/9972/967/cinder-tyrant-rewards-0.0.1-mc1.21.4.zip",
             "plugins": [
-              9972940
+              9972940,
+              9984121
             ]
           }
         },
@@ -8850,7 +8929,8 @@
           ],
           "nativeServerVerified": true,
           "serverSourceFileId": 9972975,
-          "optionalPackId": 9972967
+          "optionalPackId": 9972967,
+          "supersededByServerFileId": 9984121
         },
         {
           "id": 9969522,
