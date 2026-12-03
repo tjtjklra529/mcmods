@@ -717,6 +717,10 @@ def file_row(f, names, file_index, pack_library=False):
         pack_link += ('<p>Put the ZIP in your client’s <code>resourcepacks/</code> folder. Open Resource Packs '
                       'and move Floor Marker Arrows above Fabric Mods on Fabric or to the top of the selected packs '
                       'on Quilt. Choose Done.</p>')
+    if f["id"] == 10021715:
+        pack_link += (f'<p>Put the ZIP in the Minecraft 1.21 or 1.21.1 client’s <code>resourcepacks/</code> folder. '
+                      f'In Resource Packs, move it to Selected and choose Done. '
+                      f'<a href="{WIKI}/mods/useful-stuff-server-resources/#client-pack-1-21">See the item textures</a>.</p>')
     if f.get("oreShapes"):
         editions = " and ".join(h(loader) for loader in f["loaders"])
         pack_link += (f'<p>New patterns for 43 minerals on {editions} 1.20.1. Put the ZIP in your client’s <code>resourcepacks</code> folder. '

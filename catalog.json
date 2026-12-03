@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T22:32:27.275190+00:00",
+  "checkedAt": "2026-12-03T22:56:50.377006+00:00",
   "counts": {
     "projects": 18,
-    "files": 692,
-    "primaryFiles": 539,
+    "files": 693,
+    "primaryFiles": 540,
     "additionalFiles": 153
   },
   "projects": [
@@ -10873,8 +10873,8 @@
             "Server"
           ],
           "edition": "Core",
-          "sha256": "15d36f55270c86162f958d0b0fc409788f033a7959f35eed3d2a888d905be10c",
-          "runtimeVersion": "Forge 52.1.20"
+          "runtimeVersion": "Forge 52.1.20",
+          "sha256": "15d36f55270c86162f958d0b0fc409788f033a7959f35eed3d2a888d905be10c"
         },
         {
           "id": 10018879,
@@ -10909,8 +10909,9 @@
             "Server"
           ],
           "edition": "Complete",
-          "sha256": "d841cff2703d5393dd61030313b045e5dd90d204074cbc27145fd7af62ab4489",
-          "runtimeVersion": "Forge 52.1.20"
+          "runtimeVersion": "Forge 52.1.20",
+          "distinctApplianceRecipes": 16,
+          "sha256": "d841cff2703d5393dd61030313b045e5dd90d204074cbc27145fd7af62ab4489"
         },
         {
           "id": 10018637,
@@ -27473,6 +27474,44 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2229/280/639308923913301473.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/useful-stuff-server-resources/",
       "files": [
+        {
+          "id": 10021715,
+          "name": "Useful Stuff Server Resources 0.0.1 for Minecraft 1.21 and 1.21.1",
+          "filename": "useful-stuff-server-resources-mc1.21-1.21.1-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-03T21:27:55.433Z",
+          "bytes": 35570,
+          "gameVersions": [
+            "1.21",
+            "1.21.1"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/texture-packs/useful-stuff-server-resources/files/10021715",
+          "downloadUrl": "https://www.curseforge.com/minecraft/texture-packs/useful-stuff-server-resources/download/10021715",
+          "cdnUrl": "https://edge.forgecdn.net/files/10021/715/useful-stuff-server-resources-mc1.21-1.21.1-0.0.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "1.21.1"
+          ],
+          "sha256": "6c4e94f0f9ceb2083f9692544bf5634883ae0d66274e02e7db8fac854f56afe8",
+          "stockClientArtTestedPlatforms": [
+            [
+              "1.21",
+              "Paper"
+            ],
+            [
+              "1.21.1",
+              "Paper"
+            ]
+          ]
+        },
         {
           "id": 10021138,
           "name": "Useful Stuff Server Resources 0.0.1 for Minecraft 1.20.2–1.20.4",
