@@ -425,9 +425,10 @@ def file_row(f, names, file_index, pack_library=False):
                 requires += f'<p><a href="{url(earlier["downloadUrl"])}">Use Core 0.0.1 with older add-ons</a></p>'
         elif f.get("newerCultivationFileId"):
             requires += '<p>Cultivation 0.0.1 requires Core 0.0.1.</p>'
-    if f.get("passagewaysRelease"):
-        guide = f'{WIKI}/mods/grand-workshop-passageways/?mc={h(games[0])}#passageways-{f["id"]}'
-        links = [f'<a href="{guide}">Install Passageways and use the gates on {h(loaders[0])} {h(games[0])}</a>']
+    if f.get("passagewaysRelease") or f.get("signalworksRelease"):
+        module, action = ("passageways","Install Passageways and use the gates") if f.get("passagewaysRelease") else ("signalworks","Install Signalworks and wire the lamps")
+        guide = f'{WIKI}/mods/grand-workshop-{module}/?mc={h(games[0])}#{module}-{f["id"]}'
+        links = [f'<a href="{guide}">{action} on {h(loaders[0])} {h(games[0])}</a>']
         if source_id := f.get("sourceFileId"):
             _, source = file_index[source_id]
             assert source["role"]=="Source" and source["parentId"]==f.get("sharedSourceParentId",f["id"])
