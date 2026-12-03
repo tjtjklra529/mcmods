@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T20:11:42.719331+00:00",
+  "checkedAt": "2026-12-03T20:30:58.940963+00:00",
   "counts": {
     "projects": 18,
-    "files": 659,
-    "primaryFiles": 523,
-    "additionalFiles": 136
+    "files": 662,
+    "primaryFiles": 525,
+    "additionalFiles": 137
   },
   "projects": [
     {
@@ -20894,6 +20894,85 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-passageways/",
       "files": [
         {
+          "id": 10009988,
+          "name": "Grand Workshop: Passageways 0.0.2 · Editable Forge 1.20.1 source",
+          "filename": "gw-passageways-forge-0.0.2-mc1.20.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-03T14:08:56.577Z",
+          "bytes": 86575,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10009972,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-passageways/files/10009988",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-passageways/download/10009988",
+          "cdnUrl": "https://edge.forgecdn.net/files/10009/988/gw-passageways-forge-0.0.2-mc1.20.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Forge",
+            "Server"
+          ],
+          "sha256": "f1f97e09592518e219deb9ef7342487ff30a9e03275abfd1f822a3748d22f774"
+        },
+        {
+          "id": 10009972,
+          "name": "Grand Workshop: Passageways 0.0.2 · Forge 1.20.1",
+          "filename": "gw-passageways-forge-0.0.2-mc1.20.1.jar",
+          "channel": "Release",
+          "date": "2026-12-03T14:07:26.467Z",
+          "bytes": 76342,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-passageways/files/10009972",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-passageways/download/10009972",
+          "cdnUrl": "https://edge.forgecdn.net/files/10009/972/gw-passageways-forge-0.0.2-mc1.20.1.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9983898,
+              "fileLabel": "Grand Workshop Core 0.0.2 for Forge 1.20.1",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9983898"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Forge",
+            "Server"
+          ],
+          "sha256": "5bf5f3414916b23741f9b2edf84ff02d67b8e02c07e67f9d66b2bb0e6c90b748",
+          "passagewaysRelease": "0.0.2",
+          "previousPassagewaysFileId": 9979256,
+          "standalonePassagewaysCore": 9983898,
+          "previousCompatibleCoreFileId": 9858853,
+          "runtimeVersion": "Forge 47.4.28",
+          "sourceFileId": 10009988
+        },
+        {
           "id": 9985021,
           "name": "Editable source · Grand Workshop: Passageways 0.0.1 · Quilt 1.21.1",
           "filename": "gw-passageways-quilt-0.0.1-mc1.21.1-sources.zip",
@@ -21268,7 +21347,8 @@
           ],
           "runtimeVersion": "Forge 47.4.28",
           "standalonePassagewaysCore": 9858853,
-          "sourceFileId": 9979270
+          "sourceFileId": 9979270,
+          "newerPassagewaysFileId": 10009972
         },
         {
           "id": 9862212,
@@ -23540,6 +23620,53 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/",
       "files": [
         {
+          "id": 10010255,
+          "name": "IDEAS Workshop 0.0.1.4.8-port.1.20.3.6 | Fabric 1.20.3",
+          "filename": "ideas-0.0.1.4.8-port.1.20.3.6.jar",
+          "channel": "Release",
+          "date": "2026-12-03T14:27:13.087Z",
+          "bytes": 10181414,
+          "gameVersions": [
+            "1.20.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10010255",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10010255",
+          "cdnUrl": "https://edge.forgecdn.net/files/10010/255/ideas-0.0.1.4.8-port.1.20.3.6.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 4905493,
+              "fileLabel": "Fabric API 0.91.1+1.20.3",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/4905493"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.3",
+            "Server"
+          ],
+          "previousIdeasEnglishFileId": 9424088,
+          "version": "0.0.1.4.8-port.1.20.3.6",
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "sha256": "2842617ad4c11f01b5f76e90a947cf6dee57dc9455d11e795cb2ac113ce51081"
+        },
+        {
           "id": 9985697,
           "name": "IDEAS Colored Water Names 0.0.1 · Client resource pack",
           "filename": "ideas-colored-water-names-0.0.1.zip",
@@ -24412,7 +24539,8 @@
             "1.20.3",
             "Server"
           ],
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "newerIdeasEnglishFileId": 10010255
         },
         {
           "id": 9424046,

@@ -496,6 +496,19 @@ def file_row(f, names, file_index, pack_library=False):
                      f'<a href="{WIKI}/mods/grand-workshop/#upgrade-core-on-forge-1-20-1">Upgrade an existing Forge world</a> · '
                      f'<a href="{url(source["downloadUrl"])}">Editable Core source</a> · '
                      f'<a href="{url(prior["downloadUrl"])}">Core 0.0.1 for older add-ons</a></p>')
+    if f.get("previousIdeasEnglishFileId"):
+        game = f["gameVersions"][0]
+        chapter = "server-english-on-fabric-" + game.replace(".", "-")
+        _, previous = file_index[f["previousIdeasEnglishFileId"]]
+        links = [f'<a href="{WIKI}/mods/ideas-workshop/#{chapter}">Fix server messages on Fabric {h(game)}</a>',
+                 f'<a href="{url(previous["downloadUrl"])}">Earlier Fabric {h(game)} release</a>']
+        if f.get("sourceFileId"):
+            _, archive = file_index[f["sourceFileId"]]
+            links.append(f'<a href="{url(archive["downloadUrl"])}">Editable source</a>')
+        requires += '<p>' + ' · '.join(links) + '</p>'
+    elif f.get("newerIdeasEnglishFileId"):
+        _, upgrade = file_index[f["newerIdeasEnglishFileId"]]
+        requires += f'<p><a href="{url(upgrade["downloadUrl"])}">Update to restore English server messages</a></p>'
     if f.get("previousCinderFabricFileId"):
         game, = f["gameVersions"]
         _, earlier = file_index[f["previousCinderFabricFileId"]]
@@ -509,6 +522,19 @@ def file_row(f, names, file_index, pack_library=False):
     elif f.get("newerCinderFabricFileId"):
         _, newer = file_index[f["newerCinderFabricFileId"]]
         requires += f'<p>The Heart is a crafting ingredient in this release. <a href="{url(newer["downloadUrl"])}">Download 1.2.0 to equip it</a></p>'
+    if f.get("previousPassagewaysFileId"):
+        _, earlier = file_index[f["previousCompatibleCoreFileId"]]
+        _, archive = file_index[f["sourceFileId"]]
+        _, prior = file_index[f["previousPassagewaysFileId"]]
+        requires += (f'<p>Passageways 0.0.2 also works with Core 0.0.1. '
+                     f'<a href="{url(earlier["downloadUrl"])}">Use the older Core with existing add-ons</a> · '
+                     f'<a href="{url(archive["downloadUrl"])}">Editable source</a> · '
+                     f'<a href="{url(prior["downloadUrl"])}">Earlier Passageways release</a> · '
+                     f'<a href="{WIKI}/mods/grand-workshop-passageways/#passageways-{f["id"]}">Upgrade a saved gate</a></p>')
+    elif f.get("newerPassagewaysFileId"):
+        _, newer = file_index[f["newerPassagewaysFileId"]]
+        requires += (f'<p>Passageways 0.0.1 requires Core 0.0.1. '
+                     f'<a href="{url(newer["downloadUrl"])}">Download Passageways 0.0.2 to upgrade Core</a></p>')
     if f.get("previousHearthworksFileId"):
         _, source = file_index[f["sourceFileId"]]
         assert source["parentId"] == f["id"]
