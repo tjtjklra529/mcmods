@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T10:25:17.867713+00:00",
+  "checkedAt": "2026-12-03T10:38:28.044648+00:00",
   "counts": {
     "projects": 18,
     "files": 651,
@@ -23276,6 +23276,9 @@
           "bytes": 3825,
           "gameVersions": [
             "1.20.1",
+            "1.20.3",
+            "1.20.4",
+            "1.21",
             "1.21.4",
             "1.21.6",
             "1.21.11",
@@ -23304,6 +23307,18 @@
           "testedPlatforms": [
             [
               "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.3",
+              "Fabric"
+            ],
+            [
+              "1.20.4",
+              "Fabric"
+            ],
+            [
+              "1.21",
               "Fabric"
             ],
             [
@@ -23343,6 +23358,36 @@
                 "fileId": 9424046,
                 "packFormat": [
                   15,
+                  0
+                ],
+                "changedBlockNames": 24,
+                "changedBucketNames": 0,
+                "registryReads": 153
+              },
+              "1.20.3": {
+                "fileId": 9424088,
+                "packFormat": [
+                  22,
+                  0
+                ],
+                "changedBlockNames": 24,
+                "changedBucketNames": 0,
+                "registryReads": 153
+              },
+              "1.20.4": {
+                "fileId": 9424138,
+                "packFormat": [
+                  22,
+                  0
+                ],
+                "changedBlockNames": 24,
+                "changedBucketNames": 0,
+                "registryReads": 153
+              },
+              "1.21": {
+                "fileId": 9424192,
+                "packFormat": [
+                  34,
                   0
                 ],
                 "changedBlockNames": 24,
@@ -24016,7 +24061,8 @@
             "Client",
             "Fabric",
             "Server"
-          ]
+          ],
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 9424138,
@@ -24054,7 +24100,8 @@
             "Fabric",
             "1.20.4",
             "Server"
-          ]
+          ],
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 9424088,
@@ -24092,7 +24139,8 @@
             "Fabric",
             "1.20.3",
             "Server"
-          ]
+          ],
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 9424046,
@@ -25235,7 +25283,9 @@
           "loaders": [
             "Fabric"
           ],
-          "java": [],
+          "java": [
+            "Java 17"
+          ],
           "environments": [
             "Client",
             "Server"
@@ -25249,8 +25299,11 @@
             {
               "projectId": 306612,
               "relation": "Required dependency",
+              "fileId": 5383715,
+              "fileLabel": "Fabric API 0.92.2 for Minecraft 1.20.1",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/5383715"
             }
           ],
           "gameVersionTags": [
@@ -25258,7 +25311,8 @@
             "Fabric",
             "1.20.1",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.16.9+"
         },
         {
           "id": 8904791,
