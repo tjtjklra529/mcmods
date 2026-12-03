@@ -20,6 +20,15 @@ for (const {pack, plugins} of hosts) {
   const pairs = plugins.flatMap(id => physicalPairs(files.get(id).file)).filter(([game]) => games.includes(game));
   artPairs.set(pack, [...(artPairs.get(pack) || []), ...pairs]);
 }
+function expectedSearchPairs(file) {
+  const pairs=[...physicalPairs(file), ...(artPairs.get(file.id) || [])];
+  if (file.stockClientArtTestedPlatforms) {
+    for (const game of file.gameVersions) {
+      if (!pairs.some(([version])=>version===game)) pairs.push([game,'']);
+    }
+  }
+  return pairs.length ? pairs : file.gameVersions.map(game=>[game,'']);
+}
 
 function openPage(search = '') {
   return new JSDOM(home, {url: 'https://mcmods.esmp.app/' + search, runScripts: 'outside-only'});
@@ -41,8 +50,7 @@ for (const project of index.projects) {
     assert.equal(filename, file.filename);
     assert.equal(index.roles[roleId], file.role);
     assert.equal(url || project.url + '/download/' + id, file.downloadUrl);
-    let pairs = [...physicalPairs(file), ...(artPairs.get(id) || [])];
-    if (!pairs.length) pairs = file.gameVersions.map(game => [game, '']);
+    const pairs = expectedSearchPairs(file);
     assert.deepEqual(index.platforms[platformId], [...new Set(pairs.map(pair => pair.join('~')))].sort(), 'platforms #' + id);
   }
 }
@@ -100,8 +108,7 @@ for (const [id, {project, file}] of files) {
     const match = rows(page).find(row => Number(row.dataset.fileMatch) === id);
     assert.equal(match.querySelector('h4').textContent, file.filename);
     assert.equal(match.querySelector('.meta').textContent, project.name + ' · ' + file.role + ' · #' + id);
-    let pairs = [...physicalPairs(file), ...(artPairs.get(id) || [])];
-    if (!pairs.length) pairs = file.gameVersions.map(game => [game, '']);
+    const pairs = expectedSearchPairs(file);
     assert.deepEqual(displayedPairs(match), [...new Set(pairs.map(pair => pair.join('~')))].sort());
     assert.equal(match.querySelector('.button').href, file.downloadUrl);
     assert.equal(match.querySelector('a:not(.button)').getAttribute('href'), '/projects/' + project.slug + '/#file-' + id);

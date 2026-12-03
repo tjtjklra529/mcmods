@@ -310,7 +310,11 @@ APPLIANCE_ICONS_PRIORITY = "Move Appliance Icons above Fabric Mods in Resource P
 
 
 def search_platforms(file):
-    return download_filter_pairs(file) or [(game, "") for game in file["gameVersions"]]
+    pairs = download_filter_pairs(file)
+    if file.get("stockClientArtTestedPlatforms"):
+        represented = {game for game, _ in pairs}
+        pairs.extend((game, "") for game in file["gameVersions"] if game not in represented)
+    return pairs or [(game, "") for game in file["gameVersions"]]
 
 
 def home_file_search(projects):
