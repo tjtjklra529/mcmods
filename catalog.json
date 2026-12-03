@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T10:38:28.044648+00:00",
+  "checkedAt": "2026-12-03T17:11:19.452296+00:00",
   "counts": {
     "projects": 18,
-    "files": 651,
-    "primaryFiles": 519,
-    "additionalFiles": 132
+    "files": 653,
+    "primaryFiles": 520,
+    "additionalFiles": 133
   },
   "projects": [
     {
@@ -10761,11 +10761,11 @@
             "Forge",
             "Server"
           ],
+          "optionalPackId": 9969241,
           "edition": "Complete",
           "runtimeVersion": "Forge 47.4.28",
           "sourceFileId": 9979413,
-          "distinctApplianceRecipes": 16,
-          "optionalPackId": 9969241
+          "distinctApplianceRecipes": 16
         },
         {
           "id": 9969375,
@@ -12171,9 +12171,9 @@
             "1.21.1",
             "Server"
           ],
+          "worktableNamesPackId": 9978055,
           "edition": "Core",
-          "runtimeVersion": "Forge 52.1.20",
-          "worktableNamesPackId": 9978055
+          "runtimeVersion": "Forge 52.1.20"
         },
         {
           "id": 9857577,
@@ -18352,6 +18352,86 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/",
       "files": [
         {
+          "id": 10001508,
+          "name": "Grand Workshop: Hearthworks 0.0.2 for Forge 1.20.1 (editable source)",
+          "filename": "gw-hearthworks-forge-0.0.2-mc1.20.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-03T11:56:51.44Z",
+          "bytes": 88440,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10001303,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/10001508",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/10001508",
+          "cdnUrl": "https://edge.forgecdn.net/files/10001/508/gw-hearthworks-forge-0.0.2-mc1.20.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Forge",
+            "Server"
+          ],
+          "sha256": "3f458472a22262e17a2b6d0faa4121da19339ce303bb94de0c6d4b293e7c531c"
+        },
+        {
+          "id": 10001303,
+          "name": "Grand Workshop: Hearthworks 0.0.2 for Forge 1.20.1",
+          "filename": "gw-hearthworks-forge-0.0.2-mc1.20.1.jar",
+          "channel": "Release",
+          "date": "2026-12-03T11:54:38.483Z",
+          "bytes": 78209,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/10001303",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/10001303",
+          "cdnUrl": "https://edge.forgecdn.net/files/10001/303/gw-hearthworks-forge-0.0.2-mc1.20.1.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 9983898,
+              "fileLabel": "Grand Workshop Core 0.0.2 for Forge 1.20.1",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9983898"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "1.20.1",
+            "Forge",
+            "Server"
+          ],
+          "sha256": "7a731a999750add263c06923ea5a0d358b006a85ddb369fe2c8cb84780803e3a",
+          "hearthworksVersion": "0.0.2",
+          "previousHearthworksFileId": 9966971,
+          "standaloneHearthworksCore": 9983898,
+          "previousCompatibleCoreFileId": 9858853,
+          "distinctApplianceRecipes": 16,
+          "runtimeVersion": "Forge 47.4.28",
+          "sourceFileId": 10001508
+        },
+        {
           "id": 9973959,
           "name": "Grand Workshop Hearthworks 0.0.1 sources for Quilt 1.21.1",
           "filename": "gw-hearthworks-quilt-0.0.1-mc1.21.1-sources.zip",
@@ -19807,7 +19887,8 @@
           ],
           "runtimeVersion": "Forge 47.4.28",
           "distinctApplianceRecipes": 16,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "newerHearthworksFileId": 10001303
         },
         {
           "id": 9862211,

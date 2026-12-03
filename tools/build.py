@@ -413,6 +413,9 @@ def file_row(f, names, file_index, pack_library=False):
         if dep_url and dep_name:
             links = included if relation == "includes" else dependencies
             label = f'<a href="{url(dep_url)}">{h(dep_name)}</a>'
+            if dep.get("projectId") == 1700306 and f.get("previousHearthworksFileId"):
+                _, earlier = file_index[f["previousCompatibleCoreFileId"]]
+                label += f' or <a href="{url(earlier["downloadUrl"])}">Core 0.0.1</a>'
             choices = dep.get("filesByGame", {})
             if choices:
                 installs = [f'<a href="{url(pin["fileUrl"])}">Minecraft {h(game)}</a>' for game,pin in choices.items()]
@@ -491,11 +494,10 @@ def file_row(f, names, file_index, pack_library=False):
         _, newer = file_index[f["newerCinderFabricFileId"]]
         requires += f'<p>The Heart is a crafting ingredient in this release. <a href="{url(newer["downloadUrl"])}">Download 1.2.0 to equip it</a></p>'
     if f.get("previousHearthworksFileId"):
-        _, earlier = file_index[f["previousCompatibleCoreFileId"]]
         _, source = file_index[f["sourceFileId"]]
         assert source["parentId"] == f["id"]
-        requires += (f'<p>Hearthworks 0.0.2 works with Core 0.0.1 and 0.0.2. '
-                     f'<a href="{url(earlier["downloadUrl"])}">Use Core 0.0.1 with older add-ons</a> · '
+        requires += (f'<p>For an existing kitchen, update Hearthworks first. You can then change Core to 0.0.2. '
+                     f'The Slate Hearth Oven kept its contents and continued smelting after the upgrade and server restart. '
                      f'<a href="{WIKI}/mods/grand-workshop-hearthworks/#upgrade-a-hearthworks-kitchen-on-forge-1-20-1">Upgrade a saved kitchen</a> · '
                      f'<a href="{url(source["downloadUrl"])}">Editable Hearthworks source</a></p>')
     elif f.get("newerHearthworksFileId"):
