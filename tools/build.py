@@ -407,6 +407,14 @@ def file_row(f, names, file_index, pack_library=False):
             guides.append(f'<a href="{url(source["downloadUrl"])}">Editable HUD source</a>')
         requires += ('<p>Install this optional HUD in the Fabric client’s <code>mods/</code> folder to see the Hearts equipped on your server. '
                      + ' · '.join(guides) + '</p>')
+    if f.get("previousCoreFileId"):
+        _, prior = file_index[f["previousCoreFileId"]]
+        _, source = file_index[f["sourceFileId"]]
+        assert source["parentId"] == f["id"]
+        requires += (f'<p>Core 0.0.2 corrects the English names of five worktables. '
+                     f'<a href="{WIKI}/mods/grand-workshop/#upgrade-core-on-forge-1-20-1">Upgrade an existing Forge world</a> · '
+                     f'<a href="{url(source["downloadUrl"])}">Editable Core source</a> · '
+                     f'<a href="{url(prior["downloadUrl"])}">Core 0.0.1 for older add-ons</a></p>')
     if f.get("standaloneCultivationCore") or f.get("cultivationFabricCore"):
         requires += (f'<p>Install Cultivation with its matching Core on each client and server. '
                      f'<a href="{WIKI}/mods/grand-workshop-cultivation/#cultivation-{f["id"]}">{h(loaders[0])} {h(games[0])} installation guide</a></p>')
@@ -415,6 +423,9 @@ def file_row(f, names, file_index, pack_library=False):
             assert source["parentId"] == f["id"]
             requires += (f'<p>Works with Core 0.0.1 and 0.0.2. <a href="{WIKI}/mods/grand-workshop-cultivation/#update-a-cultivation-garden-on-forge-1-20-1">Upgrade a saved garden</a> · '
                          f'<a href="{url(source["downloadUrl"])}">Editable source ZIP</a></p>')
+            if prior := f.get("previousCompatibleCoreFileId"):
+                _, earlier = file_index[prior]
+                requires += f'<p><a href="{url(earlier["downloadUrl"])}">Use Core 0.0.1 with older add-ons</a></p>'
         elif f.get("newerCultivationFileId"):
             requires += '<p>Cultivation 0.0.1 requires Core 0.0.1.</p>'
     if f.get("passagewaysRelease"):
