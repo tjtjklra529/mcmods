@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T04:08:58.761577+00:00",
+  "checkedAt": "2026-12-03T04:48:26.966193+00:00",
   "counts": {
     "projects": 18,
-    "files": 612,
-    "primaryFiles": 500,
-    "additionalFiles": 112
+    "files": 616,
+    "primaryFiles": 502,
+    "additionalFiles": 114
   },
   "projects": [
     {
@@ -7326,6 +7326,146 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/",
       "files": [
         {
+          "id": 9982869,
+          "name": "Cinder Tyrant Server Edition 0.0.4 editable source for Minecraft 1.21.1",
+          "filename": "cinder-tyrant-server-0.0.4-mc1.21.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-03T04:41:18.837Z",
+          "bytes": 20091,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9982866,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9982869",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9982869",
+          "cdnUrl": "https://edge.forgecdn.net/files/9982/869/cinder-tyrant-server-0.0.4-mc1.21.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.1"
+          ]
+        },
+        {
+          "id": 9982866,
+          "name": "Cinder Tyrant Server Edition 0.0.4 for Minecraft 1.21.1",
+          "filename": "cinder-tyrant-server-0.0.4-mc1.21.1.jar",
+          "channel": "Release",
+          "date": "2026-12-03T04:41:04.363Z",
+          "bytes": 41685,
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "Paper",
+            "Spigot",
+            "CraftBukkit"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9982866",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9982866",
+          "cdnUrl": "https://edge.forgecdn.net/files/9982/866/cinder-tyrant-server-0.0.4-mc1.21.1.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.1"
+          ],
+          "optionalPackId": 9747796,
+          "previousServerFileId": 9859667,
+          "nativeServerVerified": true,
+          "serverSourceFileId": 9982869,
+          "historicalHeartFire": {
+            "paperBuild": 133,
+            "paperChannel": "stable",
+            "spigotBuild": 4344,
+            "previousSource": 9859678,
+            "hudIds": [
+              9967064,
+              9861382
+            ],
+            "defaultPackUrl": "",
+            "engineLabel": "Paper #133, Spigot build 4344, CraftBukkit build 4344"
+          }
+        },
+        {
+          "id": 9982853,
+          "name": "Cinder Tyrant Server Edition 0.0.4 editable source for Minecraft 1.20.1",
+          "filename": "cinder-tyrant-server-0.0.4-mc1.20.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-03T04:39:52.897Z",
+          "bytes": 20085,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9982849,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9982853",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9982853",
+          "cdnUrl": "https://edge.forgecdn.net/files/9982/853/cinder-tyrant-server-0.0.4-mc1.20.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.1"
+          ]
+        },
+        {
+          "id": 9982849,
+          "name": "Cinder Tyrant Server Edition 0.0.4 for Minecraft 1.20.1",
+          "filename": "cinder-tyrant-server-0.0.4-mc1.20.1.jar",
+          "channel": "Release",
+          "date": "2026-12-03T04:39:33.763Z",
+          "bytes": 41643,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Paper",
+            "Spigot",
+            "CraftBukkit"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9982849",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9982849",
+          "cdnUrl": "https://edge.forgecdn.net/files/9982/849/cinder-tyrant-server-0.0.4-mc1.20.1.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.1"
+          ],
+          "optionalPackId": 9747630,
+          "previousServerFileId": 9859391,
+          "nativeServerVerified": true,
+          "serverSourceFileId": 9982853,
+          "historicalHeartFire": {
+            "paperBuild": 196,
+            "paperChannel": "stable",
+            "spigotBuild": 3871,
+            "previousSource": 9859394,
+            "hudIds": [
+              9859252,
+              9747631
+            ],
+            "defaultPackUrl": "",
+            "engineLabel": "Paper #196, Spigot build 3871, CraftBukkit build 3871"
+          }
+        },
+        {
           "id": 9982475,
           "name": "Cinder Tyrant Server 0.0.4 editable source · Minecraft 1.21.9 and 1.21.10",
           "filename": "cinder-tyrant-server-0.0.4-mc1.21.9-1.21.10-sources.zip",
@@ -8751,7 +8891,8 @@
           "dependencies": [],
           "gameVersionTags": [
             "1.21.1"
-          ]
+          ],
+          "supersededByServerFileId": 9982866
         },
         {
           "id": 9859665,
@@ -8898,7 +9039,8 @@
           "dependencies": [],
           "gameVersionTags": [
             "1.20.1"
-          ]
+          ],
+          "supersededByServerFileId": 9982849
         },
         {
           "id": 9859252,

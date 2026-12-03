@@ -293,7 +293,7 @@ def homepage(projects, collection_section, workshop):
 <div class="card-action"><a href="{url(file["downloadUrl"])}">Download {h(project["name"])}</a>
 <span class="meta">{h(version)}</span></div></article>''')
     body = f'''<section class="hero"><div><p class="byline">Pixistone / TurtleThePro820</p>
-<h1>Minecraft<br><span>downloads</span></h1><p class="hero-copy">My mods, server plugins and resource packs. Choose your Minecraft version and loader to download the matching file from CurseForge.</p>
+<h1>Minecraft<br><span>downloads</span></h1><p class="hero-copy">Choose your Minecraft version and loader to find my mods, modpacks, server plugins and resource packs on CurseForge.</p>
 <div class="hero-links"><a class="button" href="#projects">Browse downloads</a><a class="text-link" href="{WIKI}/">Read the mod guides</a></div></div>
 <figure {promo(feature, latest, intro(feature))}><a href="{local_route(feature)}" aria-label="View Cinder Tyrant downloads"><img src="/assets/cinder-arena.png" width="1440" height="900" fetchpriority="high" alt="The Cinder Tyrant in its stone arena, between two blazing braziers."></a><figcaption><a href="{local_route(feature)}">Cinder Tyrant</a><a class="capture-download" href="{url(latest["downloadUrl"])}">Download for Fabric 26.3</a></figcaption></figure></section>
 <section class="library" id="projects"><div class="section-heading"><h2>Projects</h2><p class="total" data-count="project" role="status">{len(projects)} projects</p></div>
@@ -407,6 +407,15 @@ def file_row(f, names, file_index, pack_library=False):
             paper_channel = ' (upstream alpha)' if build["paperChannel"] == "alpha" else ''
             requires += (f'<p>Minecraft {h(game)} · Paper #{int(build["paper"])}{paper_channel}, '
                          f'Spigot build {int(build["spigot"])} or CraftBukkit build {int(build["spigot"])}.</p>')
+        if historical := f.get("historicalHeartFire"):
+            game, = f["gameVersions"]
+            chapter = "upgrade-the-cinder-heart-on-minecraft-" + game.replace(".", "-")
+            _, source = file_index[f["serverSourceFileId"]]
+            assert source["parentId"] == f["id"]
+            requires += (f'<p>{h(historical["engineLabel"])}. '
+                         f'Run with {h(", ".join(f["java"]))}. '
+                         f'<a href="{url(source["downloadUrl"])}">Editable server source</a> · '
+                         f'<a href="{WIKI}/mods/cinder-tyrant-server-edition/#{chapter}">Heart damage and upgrade instructions</a></p>')
         if f.get("compatibleHudFileId"):
             _, hud = file_index[f["compatibleHudFileId"]]
             _, source = file_index[f["serverSourceFileId"]]
