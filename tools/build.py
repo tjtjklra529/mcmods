@@ -524,7 +524,10 @@ def file_row(f, names, file_index, pack_library=False):
         pack_link = f'<p><a href="{url(pack["downloadUrl"])}">{link_label}</a></p>'
     if f.get("worktableNamesPackId"):
         _, language = file_index[f["worktableNamesPackId"]]
-        pack_link += f'<p><a href="{url(language["downloadUrl"])}">Download the optional English worktable names pack</a></p>'
+        assert f["id"] == language["parentId"] or f["id"] in language["compatibleModFileIds"]
+        pack_link += (f'<p><a href="{url(language["downloadUrl"])}">Download the optional English worktable names pack</a>'
+                      ' · <a href="https://wiki.mcmods.esmp.app/mods/grand-workshop/#fix-worktable-names-in-an-older-world">'
+                      'How to enable the pack</a></p>')
     if water_id := f.get("optionalWaterNamesPackId"):
         _, language = file_index[water_id]
         tested = language["waterNames"]["profiles"]
