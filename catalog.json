@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T10:10:41.067591+00:00",
+  "checkedAt": "2026-12-03T10:25:17.867713+00:00",
   "counts": {
     "projects": 18,
     "files": 651,
@@ -23269,13 +23269,18 @@
       "files": [
         {
           "id": 9985697,
-          "name": "IDEAS Colored Water Names 0.0.1 · Resource pack for Fabric 1.20.1",
+          "name": "IDEAS Colored Water Names 0.0.1 · Client resource pack",
           "filename": "ideas-colored-water-names-0.0.1.zip",
           "channel": "Release",
           "date": "2026-12-03T09:44:20.19Z",
           "bytes": 3825,
           "gameVersions": [
-            "1.20.1"
+            "1.20.1",
+            "1.21.4",
+            "1.21.6",
+            "1.21.11",
+            "26.1",
+            "26.1.2"
           ],
           "loaders": [
             "Fabric"
@@ -23300,7 +23305,30 @@
             [
               "1.20.1",
               "Fabric"
+            ],
+            [
+              "1.21.4",
+              "Fabric"
+            ],
+            [
+              "1.21.6",
+              "Fabric"
+            ],
+            [
+              "1.21.11",
+              "Fabric"
+            ],
+            [
+              "26.1",
+              "Fabric"
+            ],
+            [
+              "26.1.2",
+              "Fabric"
             ]
+          ],
+          "curseForgeGameVersions": [
+            "1.20.1"
           ],
           "waterNames": {
             "game": "1.20.1",
@@ -23309,7 +23337,69 @@
             "blockAndBucketPairs": 24,
             "registryReads": 153,
             "changedBlockNames": 24,
-            "changedBucketNames": 0
+            "changedBucketNames": 0,
+            "profiles": {
+              "1.20.1": {
+                "fileId": 9424046,
+                "packFormat": [
+                  15,
+                  0
+                ],
+                "changedBlockNames": 24,
+                "changedBucketNames": 0,
+                "registryReads": 153
+              },
+              "1.21.4": {
+                "fileId": 9424560,
+                "packFormat": [
+                  46,
+                  0
+                ],
+                "changedBlockNames": 24,
+                "changedBucketNames": 24,
+                "registryReads": 153
+              },
+              "1.21.6": {
+                "fileId": 9424882,
+                "packFormat": [
+                  63,
+                  0
+                ],
+                "changedBlockNames": 24,
+                "changedBucketNames": 24,
+                "registryReads": 153
+              },
+              "1.21.11": {
+                "fileId": 9425380,
+                "packFormat": [
+                  75,
+                  0
+                ],
+                "changedBlockNames": 24,
+                "changedBucketNames": 24,
+                "registryReads": 153
+              },
+              "26.1": {
+                "fileId": 9425244,
+                "packFormat": [
+                  84,
+                  0
+                ],
+                "changedBlockNames": 24,
+                "changedBucketNames": 24,
+                "registryReads": 153
+              },
+              "26.1.2": {
+                "fileId": 9425261,
+                "packFormat": [
+                  84,
+                  0
+                ],
+                "changedBlockNames": 24,
+                "changedBucketNames": 24,
+                "registryReads": 153
+              }
+            }
           }
         },
         {
@@ -23693,7 +23783,8 @@
             "Fabric",
             "Server",
             "1.21.11"
-          ]
+          ],
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 9425261,
@@ -23731,7 +23822,8 @@
             "Fabric",
             "Server",
             "26.1.2"
-          ]
+          ],
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 9425244,
@@ -23769,7 +23861,8 @@
             "Fabric",
             "Server",
             "26.1"
-          ]
+          ],
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 9424882,
@@ -23807,7 +23900,8 @@
             "Fabric",
             "1.21.6",
             "Server"
-          ]
+          ],
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 9424560,
@@ -23845,7 +23939,8 @@
             "Fabric",
             "1.21.4",
             "Server"
-          ]
+          ],
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 9424218,

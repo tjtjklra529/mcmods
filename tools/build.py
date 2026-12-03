@@ -527,10 +527,13 @@ def file_row(f, names, file_index, pack_library=False):
         pack_link += f'<p><a href="{url(language["downloadUrl"])}">Download the optional English worktable names pack</a></p>'
     if water_id := f.get("optionalWaterNamesPackId"):
         _, language = file_index[water_id]
-        assert language["parentId"] == f["id"] and language["role"] == "Resource pack"
-        pack_link += f'<p><a href="{url(language["downloadUrl"])}">Optional English colored-water names</a></p>'
+        tested = language["waterNames"]["profiles"]
+        assert language["role"] == "Resource pack" and tested[games[0]]["fileId"] == f["id"]
+        pack_link += (f'<p><a href="{url(language["downloadUrl"])}">Optional English colored-water names</a> · '
+                      f'<a href="{WIKI}/mods/ideas-workshop/#colored-water-names">Pack setup</a></p>')
     if f.get("waterNames"):
-        pack_link += (f'<p>Enable the ZIP above Mod Resources and choose English (US) to name 24 colored-water blocks. '
+        pack_link += (f'<p>One client ZIP for the Fabric versions shown here. Enable it above Mod Resources and choose English (US). '
+                      f'CurseForge attaches this file to the 1.20.1 release. '
                       f'<a href="{WIKI}/mods/ideas-workshop/#colored-water-names">Installation and screenshots</a></p>')
     if f.get("germanNamesPackId"):
         _, language = file_index[f["germanNamesPackId"]]
