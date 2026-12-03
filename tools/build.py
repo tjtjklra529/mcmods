@@ -626,6 +626,18 @@ def file_row(f, names, file_index, pack_library=False):
         pack_link += (f'<p><a href="{url(language["downloadUrl"])}">Download the optional English worktable names pack</a>'
                       ' · <a href="https://wiki.mcmods.esmp.app/mods/grand-workshop/#fix-worktable-names-in-an-older-world">'
                       'How to enable the pack</a></p>')
+    if ore_pack_id := f.get("optionalOreShapesPackId"):
+        _, artwork = file_index[ore_pack_id]
+        assert f["id"] in [artwork["parentId"], *artwork.get("compatibleModFileIds", [])]
+        edition, = f["loaders"]
+        assert ["1.20.1",edition] in artwork["testedPlatforms"]
+        pack_link += (f'<p><a href="{url(artwork["downloadUrl"])}">Download Ore Shapes for {h(edition)} 1.20.1</a> · '
+                      f'<a href="{WIKI}/mods/more-ores-more-fun/#ore-shapes">Compare the ore textures</a></p>')
+    if f.get("oreShapes"):
+        editions = " and ".join(h(loader) for loader in f["loaders"])
+        pack_link += (f'<p>New patterns for 43 minerals on {editions} 1.20.1. Put the ZIP in your client’s <code>resourcepacks</code> folder. '
+                      f'In Options → Resource Packs, enable Ore Shapes above the mod resources. '
+                      f'<a href="{WIKI}/mods/more-ores-more-fun/#ore-shapes">Setup and in-game screenshots</a></p>')
     if water_id := f.get("optionalWaterNamesPackId"):
         _, language = file_index[water_id]
         tested = language["waterNames"]["profiles"]

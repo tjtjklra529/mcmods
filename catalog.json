@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T17:11:19.452296+00:00",
+  "checkedAt": "2026-12-03T17:15:41.641675+00:00",
   "counts": {
     "projects": 18,
-    "files": 653,
+    "files": 654,
     "primaryFiles": 520,
-    "additionalFiles": 133
+    "additionalFiles": 134
   },
   "projects": [
     {
@@ -25379,6 +25379,48 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/more-ores-more-fun/",
       "files": [
         {
+          "id": 10009611,
+          "name": "Ore Shapes 0.0.1 · Client resource pack",
+          "filename": "more-ores-ore-shapes-0.0.1-mc1.20.1.zip",
+          "channel": "Release",
+          "date": "2026-12-03T13:32:53.523Z",
+          "bytes": 345190,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 8909876,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/more-ores-more-fun/files/10009611",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/more-ores-more-fun/download/10009611",
+          "cdnUrl": "https://edge.forgecdn.net/files/10009/611/more-ores-ore-shapes-0.0.1-mc1.20.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.1",
+            "Server"
+          ],
+          "testedPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ]
+          ],
+          "oreShapes": {
+            "families": 43,
+            "stoneBlocks": 43,
+            "deepslateBlocks": 32,
+            "packFormat": 15
+          }
+        },
+        {
           "id": 8909876,
           "name": "More Ores More Fun 0.1.1 - All-in-One Beta",
           "filename": "moreores-0.1.1.jar",
@@ -25420,7 +25462,8 @@
             "1.20.1",
             "Server"
           ],
-          "runtimeVersion": "Fabric Loader 0.16.9+"
+          "runtimeVersion": "Fabric Loader 0.16.9+",
+          "optionalOreShapesPackId": 10009611
         },
         {
           "id": 8904791,
