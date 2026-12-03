@@ -500,7 +500,8 @@ def file_row(f, names, file_index, pack_library=False):
         hosting = f'<p>SHA-256 <code>{h(f["sha256"])}</code></p>'
     if f.get("hosting"):
         info = f["hosting"]
-        hosting = (f'<p><a href="{h(info["directUrl"])}">Direct ZIP for server configuration</a> · '
+        config_url = f'{WIKI}/assets/{f["filename"]}' if file_index[f["id"]][0]["id"] == 1823067 else info["directUrl"]
+        hosting = (f'<p><a href="{h(config_url)}">Direct ZIP for server configuration</a> · '
                    f'SHA-1 <code>{h(info["sha1"])}</code></p>')
     if f["id"] == 9740372:
         corrected = file_index[9855334][1]
