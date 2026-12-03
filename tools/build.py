@@ -72,6 +72,17 @@ def version_pairs(file):
     return [(game, loader) for game in file["gameVersions"] for loader in file["loaders"]]
 
 
+def download_filter_pairs(file):
+    pairs = [tuple(pair) for pair in version_pairs(file)]
+    for server_pairs in file.get("serverPlugins", {}).values():
+        pairs.extend(server_pairs)
+    return list(dict.fromkeys(pairs))
+
+
+def download_platforms(files):
+    return sorted({loader for file in files for _, loader in download_filter_pairs(file)}, key=natural)
+
+
 def connect_server_artwork(file_index):
     """Relate exact published files without adding server loaders to client pack metadata."""
     rows = json.loads((ROOT / "tools/server-artwork.json").read_bytes())
@@ -363,14 +374,12 @@ def file_row(f, names, file_index, pack_library=False):
         owner, mod = file_index[fid]
         peer_links.append(f'<a href="{local_route(owner)}#file-{fid}">{h(mod["name"])}</a>')
     compatibility = "<p>Also tested with " + ", ".join(peer_links) + "</p>" if peer_links else ""
-    filter_pairs = version_pairs(f)
-    if pack_library and f.get("serverPlugins"):
-        filter_pairs = [pair for pairs in f["serverPlugins"].values() for pair in pairs]
-        loaders = sorted({loader for _, loader in filter_pairs})
+    filter_pairs = download_filter_pairs(f)
     if f.get("serverPlugins"):
+        loaders = sorted({loader for _, loader in filter_pairs}, key=natural)
         search += " " + " ".join(file_index[pid][0]["name"].lower() for pid in f["serverPlugins"])
     attributes = attrs(game=games, loader=loaders, channel=channel, role=role, search=search)
-    if "testedPlatforms" in f or (pack_library and f.get("serverPlugins")):
+    if "testedPlatforms" in f or f.get("serverPlugins"):
         attributes += " " + attrs(pairs=[f"{g}~{l}" for g, l in filter_pairs])
     pack_link = ""
     if f.get("serverArtwork"):
@@ -455,8 +464,9 @@ def project_page(p, names, bundles, file_index):
     channels = [c for c in ("Release", "Beta", "Alpha") if any(f["channel"] == c for f in files)]
     channels += sorted({f["channel"] for f in files} - set(channels))
     selects = options("game","Minecraft version", facet(files, "gameVersions"), "All versions")
-    if facet(files,"loaders"):
-        selects += options("loader","Loader or server", facet(files, "loaders"), "All platforms")
+    platforms = download_platforms(files)
+    if platforms:
+        selects += options("loader","Loader or server", platforms, "All platforms")
     if len(channels) > 1:
         selects += options("channel","Release type", channels, "All types")
     roles = sorted({f['role'] for f in files})
@@ -499,10 +509,7 @@ def download_library(projects, names, file_index, plugins=False):
     if plugins:
         selector += options("loader","Server software",facet(files, "loaders"),"All servers")
     else:
-        platforms = set(facet(files, "loaders"))
-        for f in files:
-            platforms.update(l for pairs in f.get("serverPlugins", {}).values() for _, l in pairs)
-        selector += options("loader","Mod loader or server",sorted(platforms),"All platforms")
+        selector += options("loader","Mod loader or server",download_platforms(files),"All platforms")
     body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / {title}</p>
 <header class="project-head"><div><h1>{title}</h1><p class="intro">{h(summary)}</p></div></header>
 <section class="library"><div class="section-heading"><h2>{noun.title()} downloads</h2><p class="total" role="status" data-count="file">{file_count(len(rows))}</p></div>
