@@ -253,6 +253,26 @@ def collection_list(bundle, workshop, file_index):
 <ul>{collection_guides(workshop["modules"])}</ul></section>'''
 
 
+def is_resource_pack(project, file):
+    return file["role"] == "Resource pack" or (project["kind"] == "Resource pack" and file["role"] == "Primary")
+
+
+def home_pack_search(projects):
+    rows = []
+    packs = [(project, file) for project in projects for file in project["files"] if is_resource_pack(project, file)]
+    for project, file in sorted(packs, key=lambda item: (item[1]["date"], item[1]["id"]), reverse=True):
+        pairs = download_filter_pairs(file) or [(game, "") for game in file["gameVersions"]]
+        platforms = list(dict.fromkeys(" ".join(filter(None, (loader, game))) for game, loader in pairs))
+        names = [project["name"], file["name"], file["filename"], *platforms]
+        if file.get("workshopGermanNames"):
+            names.append("German language names Deutsch")
+        metadata = attrs(search=" ".join(names).lower(), pairs=[f"{game}~{loader}" for game, loader in pairs])
+        rows.append(f'''<li class="file" data-pack-match {metadata}><div><h3>{h(file["name"])}</h3>
+<p class="meta">{h(words(platforms))}</p><a href="/resource-packs/#file-{file["id"]}">File details</a></div>
+<a class="button" href="{url(file["downloadUrl"])}" aria-label="Download {h(file["name"])}">Download ZIP</a></li>''')
+    return f'<section class="library" data-pack-results hidden><h2>Resource pack downloads</h2><ul class="files">{"".join(rows)}</ul></section>'
+
+
 def homepage(projects, collection_section, workshop):
     files = [f for p in projects for f in p["files"]]
     kinds = sorted({label(p["kind"]) for p in projects})
@@ -278,7 +298,7 @@ def homepage(projects, collection_section, workshop):
 <figure {promo(feature, latest, intro(feature))}><a href="{local_route(feature)}" aria-label="View Cinder Tyrant downloads"><img src="/assets/cinder-arena.png" width="1440" height="900" fetchpriority="high" alt="The Cinder Tyrant in its stone arena, between two blazing braziers."></a><figcaption><a href="{local_route(feature)}">Cinder Tyrant</a><a class="capture-download" href="{url(latest["downloadUrl"])}">Download for Fabric 26.3</a></figcaption></figure></section>
 <section class="library" id="projects"><div class="section-heading"><h2>Projects</h2><p class="total" data-count="project" role="status">{len(projects)} projects</p></div>
 <nav class="collection-links" aria-label="Download libraries"><a href="/server-plugins/" data-library>Server plugins</a><a href="/resource-packs/" data-library>Resource packs</a></nav>{controls}<p class="empty" data-empty hidden>No projects match these filters.</p>
-<div class="projects">{"".join(card(p, workshop) for p in projects)}</div></section>{collection_section}
+<div class="projects">{"".join(card(p, workshop) for p in projects)}</div></section>{home_pack_search(projects)}{collection_section}
 <section class="library" data-promo-group><h2>Included in other downloads</h2><div class="projects">{"".join(integrations)}</div></section>'''
     return page("Minecraft downloads", "Minecraft mods, modpacks, resource packs and server plugins by Pixistone (TurtleThePro820). Choose your Minecraft version and download from CurseForge.", "/", body, home=True,
                 preview=("/assets/cinder-arena.png", "The Cinder Tyrant between two blazing braziers in its stone arena."))
@@ -518,8 +538,7 @@ def download_library(projects, names, file_index, plugins=False):
     rows = []
     for p in projects:
         for f in p["files"]:
-            matches = p["kind"] == "Server plugin" and f["role"] == "Primary" if plugins else (
-                f["role"] == "Resource pack" or (p["kind"] == "Resource pack" and f["role"] == "Primary"))
+            matches = p["kind"] == "Server plugin" and f["role"] == "Primary" if plugins else is_resource_pack(p, f)
             if matches:
                 rows.append(f)
     rows.sort(key=lambda file: (file["date"], file["id"]), reverse=True)

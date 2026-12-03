@@ -13,6 +13,8 @@
   const collectionBuilds = collections ? JSON.parse(collections.dataset.completeBuilds) : [];
   const completeLink = document.querySelector('[data-complete-download]');
   const completeDownloads = completeLink ? JSON.parse(completeLink.dataset.completeDownload) : [];
+  const packResults = document.querySelector('[data-pack-results]');
+  const packRows = packResults ? [...packResults.querySelectorAll('[data-pack-match]')] : [];
   const cardDownloads = new Map([...document.querySelectorAll('[data-card-download]')]
     .map(link => [link.closest('[data-record]'), { link, choices: JSON.parse(link.dataset.cardDownload) }]));
   for (const control of controls) {
@@ -115,11 +117,23 @@
       section.hidden = !section.querySelector('[data-promo]:not([hidden])');
     }
     const included = document.querySelectorAll('[data-included]:not([hidden])').length;
+    let packCount = 0;
+    if (packResults) {
+      const kind = form.elements.namedItem('kind')?.value;
+      const searchPacks = kind === 'Resource pack' || (!kind && words.length && !visible && !included && !matchingBuildCount);
+      for (const pack of packRows) {
+        pack.hidden = !searchPacks || !words.every(word => pack.dataset.search.includes(word)) ||
+          !pack.dataset.pairs.split('|').some(pair => matchesPlatform(...pair.split('~')));
+        if (!pack.hidden) packCount++;
+      }
+      packResults.hidden = packCount === 0;
+    }
     const countLabel = (n, label) => n + ' ' + label + (n === 1 ? '' : 's');
-    count.textContent = visible ? countLabel(visible, noun)
+    count.textContent = visible ? countLabel(visible, noun) + (packCount ? ' · ' + countLabel(packCount, 'pack') : '')
+      : packCount ? countLabel(packCount, 'pack')
       : included ? countLabel(included, 'included download')
       : matchingBuildCount ? countLabel(matchingBuildCount, 'Complete build') : countLabel(0, noun);
-    empty.hidden = visible !== 0 || included !== 0 || matchingBuildCount !== 0;
+    empty.hidden = visible !== 0 || included !== 0 || matchingBuildCount !== 0 || packCount !== 0;
     if (updateUrl) {
       const url = new URL(location.href);
       for (const {name, value} of controls) {
