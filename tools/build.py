@@ -447,8 +447,20 @@ def file_row(f, names, file_index, pack_library=False):
             requires += '<p>Server setup and optional client files for ' + ' or '.join(setup_links) + '.</p>'
         for game, build in f.get("serverBuildsByGame", {}).items():
             paper_channel = ' (upstream alpha)' if build["paperChannel"] == "alpha" else ''
-            requires += (f'<p>Minecraft {h(game)} · Paper #{int(build["paper"])}{paper_channel}, '
-                         f'Spigot build {int(build["spigot"])} or CraftBukkit build {int(build["spigot"])}.</p>')
+            engines = (f', Spigot build {int(build["spigot"])} or CraftBukkit build {int(build["spigot"])}'
+                       if "spigot" in build else '')
+            if f.get("paperHeartFire") and not paper_channel:
+                paper_channel = ' (stable)'
+            requires += f'<p>Minecraft {h(game)} · Paper #{int(build["paper"])}{paper_channel}{engines}.</p>'
+        if f.get("paperHeartFire") or f.get("supersededByServerFileIdsByLoader"):
+            game, = games
+            group = "cinder-server-" + game.replace(".", "-")
+            choices = (["Paper"] if f.get("paperHeartFire") else ["Spigot","CraftBukkit"])
+            guides = [f'<a href="{WIKI}/mods/cinder-tyrant-server-edition/?mc={h(game)}&amp;loader={h(engine)}#{group}">{h(engine)} setup</a>' for engine in choices]
+            requires += '<p>' + ' · '.join(guides) + '</p>'
+            if f.get("supersededByServerFileIdsByLoader"):
+                replacement = file_index[f["supersededByServerFileIdsByLoader"]["Paper"]][1]
+                requires += f'<p>Use 0.0.3 on Spigot and CraftBukkit. <a href="{url(replacement["downloadUrl"])}">Paper 0.0.4 JAR</a></p>'
         for game, trials in f.get("survivalEncountersByGame", {}).items():
             trial = next((t for t in trials if t["outcome"] == "Victory"),trials[-1])
             finish = {0:"The boss defeated both players.",1:"One player died and their teammate finished the fight.",
@@ -513,6 +525,13 @@ def file_row(f, names, file_index, pack_library=False):
     if f.get("worktableNamesPackId"):
         _, language = file_index[f["worktableNamesPackId"]]
         pack_link += f'<p><a href="{url(language["downloadUrl"])}">Download the optional English worktable names pack</a></p>'
+    if water_id := f.get("optionalWaterNamesPackId"):
+        _, language = file_index[water_id]
+        assert language["parentId"] == f["id"] and language["role"] == "Resource pack"
+        pack_link += f'<p><a href="{url(language["downloadUrl"])}">Optional English colored-water names</a></p>'
+    if f.get("waterNames"):
+        pack_link += (f'<p>Enable the ZIP above Mod Resources and choose English (US) to name 24 colored-water blocks. '
+                      f'<a href="{WIKI}/mods/ideas-workshop/#colored-water-names">Installation and screenshots</a></p>')
     if f.get("germanNamesPackId"):
         _, language = file_index[f["germanNamesPackId"]]
         pack_link += f'<p><a href="{url(language["downloadUrl"])}">Download German names for Grand Workshop</a></p>'

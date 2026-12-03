@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T09:25:35.226426+00:00",
+  "checkedAt": "2026-12-03T09:57:19.806022+00:00",
   "counts": {
     "projects": 18,
-    "files": 642,
-    "primaryFiles": 515,
-    "additionalFiles": 127
+    "files": 647,
+    "primaryFiles": 517,
+    "additionalFiles": 130
   },
   "projects": [
     {
@@ -7326,6 +7326,154 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/",
       "files": [
         {
+          "id": 9985537,
+          "name": "Cinder Tyrant Server Edition 0.0.4 · Editable source for Paper 1.21.6",
+          "filename": "cinder-tyrant-server-0.0.4-mc1.21.6-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-03T09:39:07.017Z",
+          "bytes": 20417,
+          "gameVersions": [
+            "1.21.6"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9985468,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9985537",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9985537",
+          "cdnUrl": "https://edge.forgecdn.net/files/9985/537/cinder-tyrant-server-0.0.4-mc1.21.6-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.6"
+          ]
+        },
+        {
+          "id": 9985468,
+          "name": "Cinder Tyrant Server Edition 0.0.4 · Paper 1.21.6",
+          "filename": "cinder-tyrant-server-0.0.4-mc1.21.6.jar",
+          "channel": "Release",
+          "date": "2026-12-03T09:33:37.707Z",
+          "bytes": 42320,
+          "gameVersions": [
+            "1.21.6"
+          ],
+          "loaders": [
+            "Paper"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9985468",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9985468",
+          "cdnUrl": "https://edge.forgecdn.net/files/9985/468/cinder-tyrant-server-0.0.4-mc1.21.6.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.6"
+          ],
+          "nativeServerVerified": true,
+          "paperHeartFire": "1.21.6",
+          "previousServerFileId": 9977317,
+          "serverSourceFileId": 9985537,
+          "optionalPackId": 9977326,
+          "compatibleHudFileId": 9977946,
+          "serverBuildsByGame": {
+            "1.21.6": {
+              "paper": 48,
+              "paperChannel": "stable"
+            }
+          },
+          "survivalEncountersByGame": {
+            "1.21.6": [
+              {
+                "outcome": "Victory",
+                "armor": "plain",
+                "hits": 39,
+                "survivors": 2
+              }
+            ]
+          }
+        },
+        {
+          "id": 9985456,
+          "name": "Cinder Tyrant Server Edition 0.0.4 · Editable source for Paper 1.21.5",
+          "filename": "cinder-tyrant-server-0.0.4-mc1.21.5-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-03T09:32:43.253Z",
+          "bytes": 20341,
+          "gameVersions": [
+            "1.21.5"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9985444,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9985456",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9985456",
+          "cdnUrl": "https://edge.forgecdn.net/files/9985/456/cinder-tyrant-server-0.0.4-mc1.21.5-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.5"
+          ]
+        },
+        {
+          "id": 9985444,
+          "name": "Cinder Tyrant Server Edition 0.0.4 · Paper 1.21.5",
+          "filename": "cinder-tyrant-server-0.0.4-mc1.21.5.jar",
+          "channel": "Release",
+          "date": "2026-12-03T09:31:26.68Z",
+          "bytes": 42141,
+          "gameVersions": [
+            "1.21.5"
+          ],
+          "loaders": [
+            "Paper"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9985444",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9985444",
+          "cdnUrl": "https://edge.forgecdn.net/files/9985/444/cinder-tyrant-server-0.0.4-mc1.21.5.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.5"
+          ],
+          "nativeServerVerified": true,
+          "paperHeartFire": "1.21.5",
+          "previousServerFileId": 9974886,
+          "serverSourceFileId": 9985456,
+          "optionalPackId": 9974890,
+          "compatibleHudFileId": 9979172,
+          "serverBuildsByGame": {
+            "1.21.5": {
+              "paper": 114,
+              "paperChannel": "alpha"
+            }
+          },
+          "survivalEncountersByGame": {
+            "1.21.5": [
+              {
+                "outcome": "Victory",
+                "armor": "plain",
+                "hits": 41,
+                "survivors": 2
+              }
+            ]
+          }
+        },
+        {
           "id": 9984341,
           "name": "Cinder Tyrant Server Edition 0.0.4 · Editable source for 1.21.7 and 1.21.8",
           "filename": "cinder-tyrant-server-0.0.4-mc1.21.7-1.21.8-sources.zip",
@@ -8675,7 +8823,8 @@
             "sha1": "727d6254b06762b550e1dfd093764c083f1805e8",
             "directUrl": "https://edge.forgecdn.net/files/9977/326/cinder-tyrant-rewards-0.0.1-mc1.21.6.zip",
             "plugins": [
-              9977317
+              9977317,
+              9985468
             ]
           }
         },
@@ -8711,7 +8860,10 @@
           ],
           "nativeServerVerified": true,
           "serverSourceFileId": 9977327,
-          "optionalPackId": 9977326
+          "optionalPackId": 9977326,
+          "supersededByServerFileIdsByLoader": {
+            "Paper": 9985468
+          }
         },
         {
           "id": 9975388,
@@ -8832,7 +8984,8 @@
             "sha1": "c475b05f266c3be915c3ad2122899d350b67be92",
             "directUrl": "https://edge.forgecdn.net/files/9974/890/cinder-tyrant-rewards-0.0.1-mc1.21.5.zip",
             "plugins": [
-              9974886
+              9974886,
+              9985444
             ]
           }
         },
@@ -8868,7 +9021,10 @@
           ],
           "nativeServerVerified": true,
           "serverSourceFileId": 9974893,
-          "optionalPackId": 9974890
+          "optionalPackId": 9974890,
+          "supersededByServerFileIdsByLoader": {
+            "Paper": 9985444
+          }
         },
         {
           "id": 9973856,
@@ -22960,6 +23116,51 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/",
       "files": [
         {
+          "id": 9985697,
+          "name": "IDEAS Colored Water Names 0.0.1 · Resource pack for Fabric 1.20.1",
+          "filename": "ideas-colored-water-names-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-03T09:44:20.19Z",
+          "bytes": 3825,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9424046,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/9985697",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/9985697",
+          "cdnUrl": "https://edge.forgecdn.net/files/9985/697/ideas-colored-water-names-0.0.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.1",
+            "Server"
+          ],
+          "testedPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ]
+          ],
+          "waterNames": {
+            "game": "1.20.1",
+            "loader": "Fabric",
+            "packFormat": 15,
+            "blockAndBucketPairs": 24,
+            "registryReads": 153,
+            "changedBlockNames": 24,
+            "changedBucketNames": 0
+          }
+        },
+        {
           "id": 9859203,
           "name": "IDEAS Workshop · Fabric 1.21.1 · Source for 0.0.1.4.8-port.1.21.1.4",
           "filename": "ideas-0.0.1.4.8-port.1.21.1.4-source-cf.zip",
@@ -23682,7 +23883,8 @@
             "Fabric",
             "1.20.1",
             "Server"
-          ]
+          ],
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 9366573,
