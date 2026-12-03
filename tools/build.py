@@ -444,12 +444,20 @@ def file_row(f, names, file_index, pack_library=False):
     requires = '<p class="requirements">Requires ' + ", ".join(dependencies) + "</p>" if dependencies else ""
     if f.get("installGuide"):
         requires += f'<p><a href="{WIKI}{h(f["installGuide"])}">{h(loaders[0])} {h(games[0])} installation guide</a></p>'
-    if f["id"] == 10023252:
+    if f["id"] in (10023252, 10023312):
         dependency, = f["dependencies"]
         api = dependency["fileUrl"].replace("/files/", "/download/")
-        requires += (f'<p>Put Core and <a href="{url(api)}">Fabric API 0.102.0+1.21</a> in the '
+        edition = h(f["edition"])
+        requires += (f'<p>Put {edition} and <a href="{url(api)}">Fabric API 0.102.0+1.21</a> in the '
                      'Minecraft 1.21 <code>mods/</code> folder on the server and each client. '
                      'Start with Quilt Loader 0.30.2 and Java 21.</p>')
+        if f.get("validatedManualInstall"):
+            requires += '<p>Complete includes the five Core worktables and all nineteen collections. Install one Workshop edition.</p>'
+    if f["id"] == 10023626:
+        dependency, = f["dependencies"]
+        api = dependency["fileUrl"].replace("/files/", "/download/")
+        requires += (f'<p>Put Carry &amp; Quarry and <a href="{url(api)}">Fabric API 0.116.17+1.21.1</a> '
+                     'in <code>mods/</code> on the server and each client. Use Minecraft 1.21.1, Quilt Loader 0.30.2 and Java 21.</p>')
     if f["id"] == 10023255:
         requires += (f'<p>Stop Paper, replace the previous Cinder Tyrant JAR in the server <code>plugins/</code> '
                      f'folder with <code>{h(f["filename"])}</code>, then start with Java 21.</p>')
