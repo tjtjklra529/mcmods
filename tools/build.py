@@ -680,6 +680,8 @@ def file_row(f, names, file_index, pack_library=False):
     elif "optionalPackId" in f:
         _, pack = file_index[f["optionalPackId"]]
         link_label = "Download optional artwork"
+        if pack["id"] == 10019478:
+            link_label += " · Floor Marker Arrows"
         if pack.get("hearthworksIcons"):
             link_label += " · Appliance Icons"
         if pack.get("relicOutlines"):
@@ -711,6 +713,10 @@ def file_row(f, names, file_index, pack_library=False):
         assert ["1.20.1",edition] in artwork["testedPlatforms"]
         pack_link += (f'<p><a href="{url(artwork["downloadUrl"])}">Download Ore Shapes for {h(edition)} 1.20.1</a> · '
                       f'<a href="{WIKI}/mods/more-ores-more-fun/#ore-shapes">Compare the ore textures</a></p>')
+    if f["id"] == 10019478:
+        pack_link += ('<p>Put the ZIP in your client’s <code>resourcepacks/</code> folder. Open Resource Packs '
+                      'and move Floor Marker Arrows above Fabric Mods on Fabric or to the top of the selected packs '
+                      'on Quilt. Choose Done.</p>')
     if f.get("oreShapes"):
         editions = " and ".join(h(loader) for loader in f["loaders"])
         pack_link += (f'<p>New patterns for 43 minerals on {editions} 1.20.1. Put the ZIP in your client’s <code>resourcepacks</code> folder. '

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T22:15:52.197352+00:00",
+  "checkedAt": "2026-12-03T22:32:27.275190+00:00",
   "counts": {
     "projects": 18,
-    "files": 688,
-    "primaryFiles": 537,
-    "additionalFiles": 151
+    "files": 692,
+    "primaryFiles": 539,
+    "additionalFiles": 153
   },
   "projects": [
     {
@@ -7706,6 +7706,77 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/",
       "files": [
         {
+          "id": 10020060,
+          "name": "Cinder Tyrant Server 0.0.5 for Spigot and CraftBukkit 1.20.3 — Editable Source",
+          "filename": "cinder-tyrant-server-0.0.5-mc1.20.3-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-03T20:23:03.523Z",
+          "bytes": 20396,
+          "gameVersions": [
+            "1.20.3"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10020052,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/10020060",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/10020060",
+          "cdnUrl": "https://edge.forgecdn.net/files/10020/60/cinder-tyrant-server-0.0.5-mc1.20.3-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.3"
+          ],
+          "sha256": "c027f57c65e98f7b3b9f08849f55d375e0a007d5c98e702495e44c8cf8325b41"
+        },
+        {
+          "id": 10020052,
+          "name": "Cinder Tyrant Server 0.0.5 for Spigot and CraftBukkit 1.20.3",
+          "filename": "cinder-tyrant-server-0.0.5-mc1.20.3.jar",
+          "channel": "Release",
+          "date": "2026-12-03T20:22:23.9Z",
+          "bytes": 42024,
+          "gameVersions": [
+            "1.20.3"
+          ],
+          "loaders": [
+            "Spigot",
+            "CraftBukkit"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/10020052",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/10020052",
+          "cdnUrl": "https://edge.forgecdn.net/files/10020/52/cinder-tyrant-server-0.0.5-mc1.20.3.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.3"
+          ],
+          "sha256": "7f3151eb8c26f02fa5b3c6874bd503b9c22952e5be3a4e65963069a446a5c107",
+          "optionalPackId": 9747793,
+          "existingServerArtworkId": 9747793,
+          "previousServerFileId": 9983442,
+          "runtimeVersion": "Spigot / CraftBukkit revision 3961",
+          "standaloneNativeServer": true,
+          "testedPlatforms": [
+            [
+              "1.20.3",
+              "Spigot"
+            ],
+            [
+              "1.20.3",
+              "CraftBukkit"
+            ]
+          ],
+          "serverSourceFileId": 10020060
+        },
+        {
           "id": 10018566,
           "name": "Cinder Tyrant Server 0.0.5 for Minecraft 1.21.3 on Paper — Editable Source",
           "filename": "cinder-tyrant-server-0.0.5-mc1.21.3-sources.zip",
@@ -8547,7 +8618,8 @@
             "hudIds": [],
             "defaultPackUrl": "https://mediafilez.forgecdn.net/files/9747/793/cinder-tyrant-rewards-0.0.1-mc1.20.4.zip",
             "engineLabel": "Spigot build 3961, CraftBukkit build 3961"
-          }
+          },
+          "supersededByServerFileId": 10020052
         },
         {
           "id": 9982869,
@@ -22525,6 +22597,51 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-signalworks/",
       "files": [
         {
+          "id": 10019478,
+          "name": "Signalworks Floor Marker Arrows 0.0.1 for Minecraft 1.20.1",
+          "filename": "signalworks-floor-marker-arrows-1.20.1-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-03T20:00:15.807Z",
+          "bytes": 22416,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Fabric",
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9364813,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-signalworks/files/10019478",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-signalworks/download/10019478",
+          "cdnUrl": "https://edge.forgecdn.net/files/10019/478/signalworks-floor-marker-arrows-1.20.1-0.0.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.1",
+            "Server"
+          ],
+          "sha256": "5e5d92331e201106c1bd9e7f0555254b6df483b3129ff4fd0c7c291064f38810",
+          "testedPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.1",
+              "Quilt"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9984923
+          ]
+        },
+        {
           "id": 9985140,
           "name": "Editable source · Grand Workshop: Signalworks 0.0.1 · Quilt 1.21.1",
           "filename": "gw-signalworks-quilt-0.0.1-mc1.21.1-sources.zip",
@@ -22702,7 +22819,8 @@
             "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/qsl/files/5955603"
           },
           "runtimeVersion": "Quilt Loader 0.30.2",
-          "sourceFileId": 9984930
+          "sourceFileId": 9984930,
+          "optionalPackId": 10019478
         },
         {
           "id": 9862213,
@@ -22842,7 +22960,8 @@
             "Server"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
-          "installGuide": "/mods/grand-workshop-signalworks/#fabric-1-20-1-installation"
+          "installGuide": "/mods/grand-workshop-signalworks/#fabric-1-20-1-installation",
+          "optionalPackId": 10019478
         },
         {
           "id": 9364508,
@@ -27379,15 +27498,19 @@
           "dependencies": [],
           "gameVersionTags": [
             "1.20.2",
+            "1.20.4",
             "1.20.3"
           ],
           "sha256": "8048221d3c6a50341581d7102f3e070e841bdd1631e888c37a7a87479a9d17bd",
           "curseForgeListedGameVersions": [
             "1.20.2",
-            "1.20.3"
+            "1.20.3",
+            "1.20.4"
           ],
           "distributionListedGameVersions": [
-            "1.20.3"
+            "1.20.2",
+            "1.20.3",
+            "1.20.4"
           ],
           "stockClientArtTestedPlatforms": [
             [
@@ -27410,6 +27533,46 @@
             ],
             "directUrl": "https://edge.forgecdn.net/files/10021/138/useful-stuff-server-resources-mc1.20.2-1.20.4-0.0.1.zip",
             "sha1": "299b5c1bae058adccec963b92dd8b1d6a5f2d677"
+          }
+        },
+        {
+          "id": 10020415,
+          "name": "Useful Stuff Server Resources 0.0.1 for Minecraft 1.20.1",
+          "filename": "useful-stuff-server-resources-mc1.20.1-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-03T20:35:21.33Z",
+          "bytes": 35561,
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/texture-packs/useful-stuff-server-resources/files/10020415",
+          "downloadUrl": "https://www.curseforge.com/minecraft/texture-packs/useful-stuff-server-resources/download/10020415",
+          "cdnUrl": "https://edge.forgecdn.net/files/10020/415/useful-stuff-server-resources-mc1.20.1-0.0.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.1"
+          ],
+          "sha256": "72302165ca7974d8b67d7bbbdd2ecb73304526505baeb5f4f8144c08fa7f6a2f",
+          "stockClientArtTestedPlatforms": [
+            [
+              "1.20.1",
+              "Paper"
+            ]
+          ],
+          "serverArtworkHost": {
+            "pack": 10020415,
+            "plugins": [
+              10020665
+            ],
+            "directUrl": "https://edge.forgecdn.net/files/10020/415/useful-stuff-server-resources-mc1.20.1-0.0.1.zip",
+            "sha1": "18b9ed505c1a18adc632121a053d8a4729fa48e4"
           }
         },
         {
@@ -27508,7 +27671,9 @@
           ],
           "distributionListedGameVersions": [
             "1.20.1",
-            "1.20.2"
+            "1.20.2",
+            "1.20.3",
+            "1.20.4"
           ]
         },
         {
@@ -27555,7 +27720,10 @@
             "1.20.4"
           ],
           "distributionListedGameVersions": [
-            "1.20.1"
+            "1.20.1",
+            "1.20.2",
+            "1.20.3",
+            "1.20.4"
           ],
           "runtimeVersion": "1.20.1 (Paper 196, Spigot rev 3871, CraftBukkit rev 3871) · 1.20.2 (Paper 318) · 1.20.3 (Spigot rev 3961, CraftBukkit rev 3961) · 1.20.4 (Paper 499)",
           "standaloneNativeServer": true,
@@ -27590,7 +27758,9 @@
             ]
           ],
           "serverSourceFileId": 10020681,
+          "optionalPackId": 10020415,
           "serverArtworkByGame": {
+            "1.20.1": 10020415,
             "1.20.2": 10021138,
             "1.20.3": 10021138,
             "1.20.4": 10021138
