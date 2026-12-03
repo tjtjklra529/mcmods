@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T05:59:50.554534+00:00",
+  "checkedAt": "2026-12-03T06:06:32.346061+00:00",
   "counts": {
     "projects": 18,
-    "files": 622,
-    "primaryFiles": 505,
-    "additionalFiles": 117
+    "files": 624,
+    "primaryFiles": 506,
+    "additionalFiles": 118
   },
   "projects": [
     {
@@ -7326,6 +7326,73 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/",
       "files": [
         {
+          "id": 9983612,
+          "name": "Cinder Tyrant Server Edition 0.0.4 editable source for Minecraft 1.20.6",
+          "filename": "cinder-tyrant-server-0.0.4-mc1.20.6-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-03T05:59:17.177Z",
+          "bytes": 20088,
+          "gameVersions": [
+            "1.20.6"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 9983605,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9983612",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9983612",
+          "cdnUrl": "https://edge.forgecdn.net/files/9983/612/cinder-tyrant-server-0.0.4-mc1.20.6-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.6"
+          ]
+        },
+        {
+          "id": 9983605,
+          "name": "Cinder Tyrant Server Edition 0.0.4 for Minecraft 1.20.6",
+          "filename": "cinder-tyrant-server-0.0.4-mc1.20.6.jar",
+          "channel": "Release",
+          "date": "2026-12-03T05:59:05.44Z",
+          "bytes": 41668,
+          "gameVersions": [
+            "1.20.6"
+          ],
+          "loaders": [
+            "Paper",
+            "Spigot",
+            "CraftBukkit"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9983605",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/9983605",
+          "cdnUrl": "https://edge.forgecdn.net/files/9983/605/cinder-tyrant-server-0.0.4-mc1.20.6.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.6"
+          ],
+          "optionalPackId": 9747794,
+          "previousServerFileId": 9859665,
+          "nativeServerVerified": true,
+          "serverSourceFileId": 9983612,
+          "historicalHeartFire": {
+            "paperBuild": 151,
+            "paperChannel": "stable",
+            "spigotBuild": "4195-b",
+            "previousSource": 9859675,
+            "hudIds": [],
+            "defaultPackUrl": "",
+            "engineLabel": "Paper #151, Spigot build 4195-b, CraftBukkit build 4195-b"
+          }
+        },
+        {
           "id": 9983461,
           "name": "Cinder Tyrant Server Edition 0.0.4 editable source for Minecraft 1.20.4",
           "filename": "cinder-tyrant-server-0.0.4-mc1.20.4-sources.zip",
@@ -9124,7 +9191,8 @@
           "dependencies": [],
           "gameVersionTags": [
             "1.20.6"
-          ]
+          ],
+          "supersededByServerFileId": 9983605
         },
         {
           "id": 9859663,
