@@ -188,10 +188,10 @@ def install_requirements(project, files, selected=None):
             + " ".join(map(str, sorted(required))) + f'" {state}>Install requirements</a>')
 
 
-def card_downloads(project):
+def card_downloads(project, edition=None):
     files = [f for f in project["files"] if f["role"] == "Primary" and not f.get("supersededByServerFileId")]
-    if project["id"] == 1700306:
-        files = [f for f in files if f.get("edition") == "Complete"]
+    if edition:
+        files = [f for f in files if f.get("edition") == edition]
     choices = [(game, loader, f) for f in files
                for game, loader in (version_pairs(f) if f["loaders"] else [(g, "") for g in f["gameVersions"]])]
     choices.sort(key=lambda c: (c[2]["channel"] == "Release", bool(re.fullmatch(r"[\d.]+", c[0])),
@@ -201,10 +201,9 @@ def card_downloads(project):
         if (game, loader) in links:
             continue
         url(file["downloadUrl"])
-        edition = "Complete " if project["id"] == 1700306 else ""
         channel = "" if file["channel"] == "Release" else " · " + file["channel"]
         platform = " ".join(x for x in (loader, game) if x)
-        caption = f"Download {edition}for {platform}{channel}"
+        caption = f"Download {edition + ' ' if edition else ''}for {platform}{channel}"
         links[game, loader] = [game, loader, file["downloadUrl"], caption, file["name"]]
     return list(links.values())
 
@@ -240,15 +239,26 @@ def card(p, workshop):
                 platform = " ".join(file["loaders"]) + " " if len(editions) > 1 else ""
                 bundle_link += (f'<div class="included-actions"><a class="text-link" href="{url(file["downloadUrl"])}" title="{h(file["name"])}" {attrs(collections=names, builds=pairs)}>'
                                 f'Download with add-ons for {h(platform + ", ".join(file["gameVersions"]))}</a>{install_requirements(p, [file], file)}</div>')
-    choices = card_downloads(p)
-    first = choices[0]
     by_download = {f["downloadUrl"]: f for f in files}
-    requirements = install_requirements(p, [by_download[c[2]] for c in choices], by_download[first[2]])
-    direct = (f'<a class="button" data-card-download="{h(json.dumps(choices, separators=(",",":")))}" '
-              f'href="{url(first[2])}" aria-label="{h(first[3] + " · " + p["name"])}" title="{h(first[4])}">{h(first[3])}</a>')
+    direct = ""
+    editions = ("Complete", "Core") if p["id"] == 1700306 else (None,)
+    for edition in editions:
+        choices = card_downloads(p, edition)
+        first = choices[0]
+        key = "data-core-download" if edition == "Core" else "data-card-download"
+        direct += (f'<a class="button" {key}="{h(json.dumps(choices, separators=(",",":")))}" '
+                   f'href="{url(first[2])}" aria-label="{h(first[3] + " · " + p["name"])}" title="{h(first[4])}">{h(first[3])}</a>')
+        direct += install_requirements(p, [by_download[c[2]] for c in choices], by_download[first[2]])
+        if edition == "Core":
+            for choice in choices:
+                file = by_download[choice[2]]
+                if file.get("pinnedLegacyModules"):
+                    state = "" if choice == first else " hidden"
+                    direct += (f'<a class="text-link" data-core-compat="{url(file["downloadUrl"])}" '
+                               f'href="{url_local}#file-{file["id"]}"{state}>Check add-on compatibility</a>')
     return f'''<article class="project" data-record {attrs_text}><div class="project-top">{cover(p)}
 <div><p class="kind">{h(kind)}</p><h3><a href="{url_local}">{title}</a></h3></div></div><p>{h(intro(p))}</p>
-{bundle_link}<div class="card-action">{direct}{requirements}<a href="{url_local}" aria-label="Browse all {file_count(len(files))} for {title}">All {file_count(len(files))}</a></div></article>'''
+{bundle_link}<div class="card-action">{direct}<a href="{url_local}" aria-label="Browse all {file_count(len(files))} for {title}">All {file_count(len(files))}</a></div></article>'''
 
 
 def collection_guides(modules):
@@ -591,6 +601,8 @@ def file_row(f, names, file_index, pack_library=False):
         loaders = sorted({loader for _, loader in filter_pairs}, key=natural)
         search += " " + " ".join(file_index[pid][0]["name"].lower() for pid in f["serverPlugins"])
     attributes = attrs(game=games, loader=loaders, channel=channel, role=role, search=search)
+    if file_index[f["id"]][0]["id"] == 1700306 and f.get("edition"):
+        attributes += " " + attrs(edition=f["edition"])
     if "testedPlatforms" in f or f.get("serverPlugins"):
         attributes += " " + attrs(pairs=[f"{g}~{l}" for g, l in filter_pairs])
     pack_link = ""
@@ -732,6 +744,8 @@ def project_page(p, names, collection_section, file_index):
     platforms = download_platforms(files)
     if platforms:
         selects += options("loader","Loader or server", platforms, "All platforms")
+    if p["id"] == 1700306:
+        selects += options("edition", "Workshop edition", ["Complete", "Core"], "All editions")
     if len(channels) > 1:
         selects += options("channel","Release type", channels, "All types")
     roles = sorted({f['role'] for f in files})

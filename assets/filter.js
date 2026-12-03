@@ -28,8 +28,12 @@
       filesByName.get(name).push(entry);
     }
   }
-  const cardDownloads = new Map([...document.querySelectorAll('[data-card-download]')]
-    .map(link => [link.closest('[data-record]'), { link, choices: JSON.parse(link.dataset.cardDownload) }]));
+  const cardDownloads = new Map();
+  for (const link of document.querySelectorAll('[data-card-download], [data-core-download]')) {
+    const card = link.closest('[data-record]');
+    if (!cardDownloads.has(card)) cardDownloads.set(card, []);
+    cardDownloads.get(card).push({link, choices: JSON.parse(link.dataset.cardDownload || link.dataset.coreDownload)});
+  }
   for (const control of controls) {
     const saved = params.get(control.name) || '';
     if (saved && control.tagName === 'SELECT' && ![...control.options].some(option => option.value === saved)) {
@@ -140,6 +144,8 @@
     const selectedGame = form.elements.namedItem('game')?.value;
     const selectedLoader = form.elements.namedItem('loader')?.value;
     const matchesPlatform = (game, loader) => (!selectedGame || selectedGame === game) && (!selectedLoader || selectedLoader === loader);
+    const coreOnly = words.includes('core') && !words.includes('complete');
+    const completeOnly = words.includes('complete') && !words.includes('core');
     const exactFiles = showExactFiles(query, selectedKind, selectedGame, selectedLoader, matchesPlatform);
     const matchesFilters = (facets, searchable) => words.every(word => searchable.includes(word)) && controls.every(control =>
       control.name === 'q' || !control.value || (facets[control.name] || '').split('|').includes(control.value));
@@ -160,21 +166,26 @@
       }
       const downloads = cardDownloads.get(row);
       if (downloads) {
-        const { link, choices } = downloads;
-        const choice = choices.find(([game, loader]) => matchesPlatform(game, loader));
         const collectionSearch = compatibleBundle && words.some(word => !row.dataset.search.includes(word));
-        link.hidden = !choice || collectionSearch;
-        if (choice && !collectionSearch) {
-          link.href = choice[2];
-          link.textContent = choice[3];
-          link.setAttribute('aria-label', choice[3] + ' · ' + row.querySelector('h3').textContent);
-          link.title = choice[4];
-        } else {
-          link.removeAttribute('href');
+        for (const {link, choices} of downloads) {
+          const choice = choices.find(([game, loader]) => matchesPlatform(game, loader));
+          const otherEdition = downloads.length > 1 && (link.hasAttribute('data-core-download') ? completeOnly : coreOnly);
+          link.hidden = !choice || collectionSearch || otherEdition;
+          if (link.hidden) {
+            link.removeAttribute('href');
+          } else {
+            link.href = choice[2];
+            link.textContent = choice[3];
+            link.setAttribute('aria-label', choice[3] + ' · ' + row.querySelector('h3').textContent);
+            link.title = choice[4];
+          }
+          showRequirements(link, selectedGame, selectedLoader);
+          if (link.hasAttribute('data-core-download')) {
+            for (const note of row.querySelectorAll('[data-core-compat]')) {
+              note.hidden = link.hidden || note.dataset.coreCompat !== link.href;
+            }
+          }
         }
-        showRequirements(link, selectedGame, selectedLoader);
-      }
-      if (cardDownloads.has(row)) {
         for (const link of row.querySelectorAll('a[href^="/projects/"], a[href^="/collections/"]')) {
           carryPlatform(link, selectedGame, selectedLoader);
         }
@@ -187,7 +198,7 @@
     if (completeLink) {
       const choices = completeDownloads.filter(([game,loader]) => matchesPlatform(game,loader));
       const card = completeLink.closest('[data-record]');
-      completeLink.hidden = choices.length !== 1 || card.hidden || !cardDownloads.get(card).link.hidden;
+      completeLink.hidden = choices.length !== 1 || card.hidden || coreOnly || cardDownloads.get(card).some(({link}) => !link.hidden);
       if (!completeLink.hidden) {
         const [game, loader, href] = choices[0];
         completeLink.href = href;
