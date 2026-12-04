@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T23:48:14.340877+00:00",
+  "checkedAt": "2026-12-04T00:00:57.163023+00:00",
   "counts": {
     "projects": 18,
     "files": 701,
@@ -38,10 +38,20 @@
           "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/10023649",
           "cdnUrl": "https://edge.forgecdn.net/files/10023/649/carryandquarry-quilt-0.0.1-mc1.21.1-sources.zip",
           "dependencies": [],
-          "gameVersionTags": [],
+          "gameVersionTags": [
+            "Client",
+            "1.21.1",
+            "Server",
+            "Quilt"
+          ],
           "sha256": "8ed37c7e179880fa9b996050fabcbe96ab5a18ac2f07ca70946f048742413e19",
           "curseForgeListedGameVersions": [],
-          "curseForgeOfficialTags": [],
+          "curseForgeOfficialTags": [
+            "Client",
+            "1.21.1",
+            "Server",
+            "Quilt"
+          ],
           "curseForgeDistributionTags": []
         },
         {
@@ -89,7 +99,10 @@
           "sha256": "66deccb80f186c63fb3c7d21c0f5506da7f3be674d5ebcc77d82f49d6bb321fd",
           "curseForgeListedGameVersions": [],
           "curseForgeOfficialTags": [
-            "Client"
+            "Client",
+            "1.21.1",
+            "Server",
+            "Quilt"
           ],
           "curseForgeDistributionTags": [
             "Client"
@@ -7821,11 +7834,15 @@
             "1.21"
           ],
           "sha256": "374f0db5d0bbad25b3f6f058058941665c7a147976be2e1440950e89a87509c2",
-          "curseForgeListedGameVersions": [],
+          "curseForgeListedGameVersions": [
+            "1.21"
+          ],
           "curseForgeOfficialTags": [
             "1.21"
           ],
-          "curseForgeDistributionTags": []
+          "curseForgeDistributionTags": [
+            "1.21"
+          ]
         },
         {
           "id": 10023255,
@@ -11064,6 +11081,8 @@
           ],
           "curseForgeDistributionTags": [
             "1.21",
+            "Client",
+            "Server",
             "Quilt"
           ],
           "runtimeVersion": "Quilt Loader 0.30.2",
@@ -11090,8 +11109,35 @@
             "gw_storage",
             "gw_terraces"
           ],
-          "publicOfficialDependencyRelations": [],
-          "publicDistributionRelations": []
+          "publicOfficialDependencyRelations": [
+            {
+              "id": 306612,
+              "name": "Fabric API",
+              "authorName": "modmuss50",
+              "logoUrl": "https://media.forgecdn.net/avatars/185/822/636829723898798601.png",
+              "categoryClass": {
+                "id": 6,
+                "dateModified": "2026-05-03T12:03:33.26Z",
+                "gameId": 432,
+                "iconUrl": "https://media.forgecdn.net/avatars/52/101/636111139584399357.png",
+                "name": "Mods",
+                "slug": "mc-mods",
+                "url": "https://www.curseforge.com/minecraft/mc-mods",
+                "classId": null,
+                "displayIndex": 5,
+                "isClass": true,
+                "parentCategoryId": null
+              },
+              "type": "RequiredDependency",
+              "slug": "fabric-api"
+            }
+          ],
+          "publicDistributionRelations": [
+            {
+              "modId": 306612,
+              "relationType": 3
+            }
+          ]
         },
         {
           "id": 10023252,
@@ -11144,7 +11190,9 @@
             "Server",
             "Quilt"
           ],
-          "curseForgeDistributionTags": [],
+          "curseForgeDistributionTags": [
+            "Server"
+          ],
           "runtimeVersion": "Quilt Loader 0.30.2",
           "installGuide": "/mods/grand-workshop/#quilt-on-minecraft-1-21"
         },

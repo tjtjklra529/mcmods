@@ -453,6 +453,9 @@ def file_row(f, names, file_index, pack_library=False):
                      'Start with Quilt Loader 0.30.2 and Java 21.</p>')
         if f.get("validatedManualInstall"):
             requires += '<p>Complete includes the five Core worktables and all nineteen collections. Install one Workshop edition.</p>'
+            if (any(r["id"] == 306612 and r["type"] == "RequiredDependency" for r in f["publicOfficialDependencyRelations"])
+                    and {"modId":306612, "relationType":3} in f["publicDistributionRelations"]):
+                requires += '<p>CurseForge lists Fabric API as required for Complete.</p>'
     if f["id"] == 10023626:
         dependency, = f["dependencies"]
         api = dependency["fileUrl"].replace("/files/", "/download/")
