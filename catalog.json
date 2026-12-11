@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-04T00:00:57.163023+00:00",
+  "checkedAt": "2026-12-11T21:00:06.840256+00:00",
   "counts": {
     "projects": 18,
-    "files": 701,
-    "primaryFiles": 545,
+    "files": 703,
+    "primaryFiles": 547,
     "additionalFiles": 156
   },
   "projects": [
@@ -45,14 +45,21 @@
             "Quilt"
           ],
           "sha256": "8ed37c7e179880fa9b996050fabcbe96ab5a18ac2f07ca70946f048742413e19",
-          "curseForgeListedGameVersions": [],
+          "curseForgeListedGameVersions": [
+            "1.21.1"
+          ],
           "curseForgeOfficialTags": [
             "Client",
             "1.21.1",
             "Server",
             "Quilt"
           ],
-          "curseForgeDistributionTags": []
+          "curseForgeDistributionTags": [
+            "Client",
+            "1.21.1",
+            "Server",
+            "Quilt"
+          ]
         },
         {
           "id": 10023626,
@@ -97,7 +104,9 @@
             "Quilt"
           ],
           "sha256": "66deccb80f186c63fb3c7d21c0f5506da7f3be674d5ebcc77d82f49d6bb321fd",
-          "curseForgeListedGameVersions": [],
+          "curseForgeListedGameVersions": [
+            "1.21.1"
+          ],
           "curseForgeOfficialTags": [
             "Client",
             "1.21.1",
@@ -105,7 +114,10 @@
             "Quilt"
           ],
           "curseForgeDistributionTags": [
-            "Client"
+            "Client",
+            "1.21.1",
+            "Server",
+            "Quilt"
           ],
           "testedPlatforms": [
             [
@@ -7873,11 +7885,15 @@
             "1.21"
           ],
           "sha256": "ddcf2617d31edfa9011c19eb0f6036997f91df6fd1eef3ff0ee91e56356e6b46",
-          "curseForgeListedGameVersions": [],
+          "curseForgeListedGameVersions": [
+            "1.21"
+          ],
           "curseForgeOfficialTags": [
             "1.21"
           ],
-          "curseForgeDistributionTags": [],
+          "curseForgeDistributionTags": [
+            "1.21"
+          ],
           "testedPlatforms": [
             [
               "1.21",
@@ -11027,6 +11043,146 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop/",
       "files": [
         {
+          "id": 10024511,
+          "name": "Grand Workshop Complete 0.0.1 for Minecraft 1.21 (NeoForge)",
+          "filename": "grand-workshop-complete-neoforge-mc1.21-0.0.1.jar",
+          "channel": "Release",
+          "date": "2026-12-04T00:18:56.583Z",
+          "bytes": 1947289,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "NeoForge"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10024511",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10024511",
+          "cdnUrl": "https://edge.forgecdn.net/files/10024/511/grand-workshop-complete-neoforge-mc1.21-0.0.1.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "NeoForge",
+            "Server"
+          ],
+          "edition": "Complete",
+          "sha256": "1ce31366d1c3d3eaf814a9f2d4b58c540ccae2a06eae62931bb33d9df22ee74f",
+          "curseForgeListedGameVersions": [
+            "1.21"
+          ],
+          "curseForgeOfficialTags": [
+            "1.21",
+            "Client",
+            "NeoForge",
+            "Server"
+          ],
+          "curseForgeDistributionTags": [
+            "1.21",
+            "Client",
+            "NeoForge",
+            "Server"
+          ],
+          "testedPlatforms": [
+            [
+              "1.21",
+              "NeoForge"
+            ]
+          ],
+          "runtimeVersion": "NeoForge 21.0.167",
+          "workshopOriginalNeoForge": true,
+          "installGuide": "/mods/grand-workshop/#neoforge-on-minecraft-1-21",
+          "bundledWorkshopModules": [
+            "gw_arcades",
+            "gw_climbworks",
+            "gw_companions",
+            "gw_conservatory",
+            "gw_cultivation",
+            "gw_gallery",
+            "gw_gardens",
+            "gw_hearthworks",
+            "gw_industry",
+            "gw_interiors",
+            "gw_lighting",
+            "gw_passageways",
+            "gw_pergolas",
+            "gw_roofs",
+            "gw_shutters",
+            "gw_signalworks",
+            "gw_stonework",
+            "gw_storage",
+            "gw_terraces"
+          ]
+        },
+        {
+          "id": 10024496,
+          "name": "Grand Workshop Core 0.0.1 for Minecraft 1.21 (NeoForge)",
+          "filename": "grand-workshop-core-neoforge-mc1.21-0.0.1.jar",
+          "channel": "Release",
+          "date": "2026-12-04T00:16:53.227Z",
+          "bytes": 790214,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "NeoForge"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10024496",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10024496",
+          "cdnUrl": "https://edge.forgecdn.net/files/10024/496/grand-workshop-core-neoforge-mc1.21-0.0.1.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "NeoForge",
+            "Server"
+          ],
+          "edition": "Core",
+          "sha256": "86a8a48abb578f09e6f64780ea1bd15cfe6855e33f0c295f253093d4334804db",
+          "curseForgeListedGameVersions": [
+            "1.21"
+          ],
+          "curseForgeOfficialTags": [
+            "1.21",
+            "Client",
+            "NeoForge",
+            "Server"
+          ],
+          "curseForgeDistributionTags": [
+            "1.21",
+            "Client",
+            "NeoForge",
+            "Server"
+          ],
+          "testedPlatforms": [
+            [
+              "1.21",
+              "NeoForge"
+            ]
+          ],
+          "runtimeVersion": "NeoForge 21.0.167",
+          "workshopOriginalNeoForge": true,
+          "installGuide": "/mods/grand-workshop/#neoforge-on-minecraft-1-21",
+          "bundledWorkshopModules": []
+        },
+        {
           "id": 10023312,
           "name": "Grand Workshop Complete 0.0.1 for Quilt 1.21",
           "filename": "grand-workshop-complete-quilt-0.0.1-mc1.21.jar",
@@ -11183,7 +11339,9 @@
           ],
           "edition": "Core",
           "sha256": "330899921811fd07c23e67e933a4c6850ec72c8ae8db9bee07e2a2223caf803a",
-          "curseForgeListedGameVersions": [],
+          "curseForgeListedGameVersions": [
+            "1.21"
+          ],
           "curseForgeOfficialTags": [
             "1.21",
             "Client",
@@ -11191,7 +11349,10 @@
             "Quilt"
           ],
           "curseForgeDistributionTags": [
-            "Server"
+            "1.21",
+            "Client",
+            "Server",
+            "Quilt"
           ],
           "runtimeVersion": "Quilt Loader 0.30.2",
           "installGuide": "/mods/grand-workshop/#quilt-on-minecraft-1-21"

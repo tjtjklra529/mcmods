@@ -444,6 +444,18 @@ def file_row(f, names, file_index, pack_library=False):
     requires = '<p class="requirements">Requires ' + ", ".join(dependencies) + "</p>" if dependencies else ""
     if f.get("installGuide"):
         requires += f'<p><a href="{WIKI}{h(f["installGuide"])}">{h(loaders[0])} {h(games[0])} installation guide</a></p>'
+    if f.get("workshopOriginalNeoForge"):
+        edition = h(f["edition"])
+        requires += (f'<p>Place {edition} in the <code>mods/</code> folder on the server and each client. '
+                     'Use NeoForge 21.0.167 with Java 21.</p>')
+        if f["edition"] == "Complete":
+            requires += '<p>Complete includes Core and all nineteen collections. Install one edition per instance.</p>'
+        else:
+            requires += '<p>Core includes the five worktables, materials and tools. Choose Complete for the collections.</p>'
+        if shared_id := f.get("sharedWorkshopSourceId"):
+            _, editable = file_index[shared_id]
+            assert editable["role"] == "Source" and f["edition"] in editable["sharedWorkshopEditions"]
+            requires += f'<p><a href="{url(editable["downloadUrl"])}">Editable source for Core and Complete</a></p>'
     if f["id"] in (10023252, 10023312):
         dependency, = f["dependencies"]
         api = dependency["fileUrl"].replace("/files/", "/download/")
