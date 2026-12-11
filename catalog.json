@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-11T22:39:24.516871+00:00",
+  "checkedAt": "2026-12-11T23:09:09.137420+00:00",
   "counts": {
     "projects": 18,
     "files": 726,
@@ -2692,7 +2692,8 @@
             "26.3",
             "1.21",
             "1.21.4",
-            "1.21.5"
+            "1.21.5",
+            "1.21.11"
           ],
           "loaders": [
             "Fabric",
@@ -2753,6 +2754,10 @@
             [
               "1.21.5",
               "Fabric"
+            ],
+            [
+              "1.21.11",
+              "Fabric"
             ]
           ],
           "compatibleModFileIds": [
@@ -2763,7 +2768,8 @@
             9854596,
             9854959,
             9858145,
-            9861689
+            9861689,
+            9857751
           ]
         },
         {
@@ -3129,7 +3135,9 @@
             "1.21.11"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.17.3+"
+          "runtimeVersion": "Fabric Loader 0.17.3+",
+          "optionalPackId": 9972876,
+          "installGuide": "/mods/cinder-tyrant/#fabric-on-minecraft-1-21-11"
         },
         {
           "id": 9857370,

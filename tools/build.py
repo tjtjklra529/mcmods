@@ -407,7 +407,10 @@ def file_row(f, names, file_index, pack_library=False):
     edition_label = " and ".join(f.get("sharedWorkshopEditions", [])) or f.get("edition")
     meta = list(dict.fromkeys([*games, *loaders, edition_label, channel]))
     if "testedPlatforms" in f:
-        meta = [platform + " " + ", ".join(game for game, loader in version_pairs(f) if loader == platform)
+        pairs = version_pairs(f)
+        if f.get("relicOutlines"):
+            pairs = sorted(pairs, key=lambda pair: natural(pair[0]), reverse=True)
+        meta = [platform + " " + ", ".join(game for game, loader in pairs if loader == platform)
                 for platform in loaders] + [channel]
     meta = [part for part in meta if part]
     if role and role.lower() not in ("primary", "main", "release", "standalone", "main file", "primary file"):
@@ -759,6 +762,9 @@ def file_row(f, names, file_index, pack_library=False):
         if pack["filename"].startswith("carry-quarry-material-shapes-"):
             link_label += " · Material Shapes"
         pack_link = f'<p><a href="{url(pack["downloadUrl"])}">{link_label}</a></p>'
+        if pack.get("relicOutlines"):
+            pack_link = (f'<p><a href="{url(pack["downloadUrl"])}">{link_label}</a> · '
+                         f'<a href="{WIKI}/mods/cinder-tyrant/#cinder-relic-outlines">How to enable it</a></p>')
         if pack.get("porterToolbox"):
             assert f["id"] in pack["compatibleModFileIds"]
             pack_link += f'<p><a href="{WIKI}{h(f["toolboxGuide"])}">Enable the Porter Toolbox icon</a></p>'
@@ -839,8 +845,13 @@ def file_row(f, names, file_index, pack_library=False):
                           '<code>resourcepacks/</code> folder. In Resource Packs, move Appliance Icons above Mod Resources '
                           'and choose Done.</p>')
     if f.get("relicOutlines"):
-        pack_link = (f'<p>Changes the native mod’s Heart, Shard and Sigil icons. Enable the ZIP in Resource Packs. '
-                     f'On Fabric, place it above Fabric Mods. <a href="{WIKI}/mods/cinder-tyrant/#cinder-relic-outlines">Installation</a></p>')
+        pack_link = (f'<p>Add outlines to the Cinder Heart, Kiln Shard and Cinder Sigil. Put the ZIP in your client’s '
+                     f'<code>resourcepacks/</code> folder and enable it in Resource Packs. Move it above Fabric Mods if that entry appears. '
+                     f'<a href="{WIKI}/mods/cinder-tyrant/#cinder-relic-outlines">See the icons and setup</a></p>')
+        if ["1.21.11","Fabric"] in f["testedPlatforms"]:
+            pack_link += (f'<p>CurseForge lists this ZIP under 1.21.1. On Fabric 1.21.11, use '
+                          f'<a href="/projects/cinder-tyrant/#file-9857751">Cinder Tyrant 1.2.1</a>. '
+                          f'<a href="{WIKI}/mods/cinder-tyrant/#fabric-on-minecraft-1-21-11">Fabric 1.21.11 setup</a></p>')
     if f.get("cultivationFieldTools"):
         pack_link = (f'<p>Changes the copper watering can and oak seed planter. Put the ZIP in your client’s '
                      f'<code>resourcepacks/</code> folder. <a href="{WIKI}/mods/grand-workshop-cultivation/#cultivation-field-tools">'
