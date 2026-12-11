@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-11T23:09:09.137420+00:00",
+  "checkedAt": "2026-12-11T23:40:13.739506+00:00",
   "counts": {
     "projects": 18,
-    "files": 726,
+    "files": 727,
     "primaryFiles": 555,
-    "additionalFiles": 171
+    "additionalFiles": 172
   },
   "projects": [
     {
@@ -2952,9 +2952,9 @@
             "1.21.5",
             "Server"
           ],
+          "optionalPackId": 9972876,
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+",
-          "optionalPackId": 9972876
+          "runtimeVersion": "Fabric Loader 0.16.14+"
         },
         {
           "id": 9858145,
@@ -2998,9 +2998,9 @@
             "1.21.4",
             "Server"
           ],
+          "optionalPackId": 9972876,
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+",
-          "optionalPackId": 9972876
+          "runtimeVersion": "Fabric Loader 0.16.14+"
         },
         {
           "id": 9857766,
@@ -3134,10 +3134,10 @@
             "Server",
             "1.21.11"
           ],
-          "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.17.3+",
+          "installGuide": "/mods/cinder-tyrant/#fabric-on-minecraft-1-21-11",
           "optionalPackId": 9972876,
-          "installGuide": "/mods/cinder-tyrant/#fabric-on-minecraft-1-21-11"
+          "runtimeProfile": "Fabric",
+          "runtimeVersion": "Fabric Loader 0.17.3+"
         },
         {
           "id": 9857370,
@@ -11900,6 +11900,63 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop/",
       "files": [
         {
+          "id": 10228927,
+          "name": "Porter Toolbox 0.0.1 for Minecraft 1.21.11 (Fabric)",
+          "filename": "companions-porter-toolbox-0.0.1-mc1.21.11.zip",
+          "channel": "Release",
+          "date": "2026-12-11T23:32:39.7Z",
+          "bytes": 1847,
+          "gameVersions": [
+            "1.21.11"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9969187,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10228927",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10228927",
+          "cdnUrl": "https://edge.forgecdn.net/files/10228/927/companions-porter-toolbox-0.0.1-mc1.21.11.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "1.21.11"
+          ],
+          "sha256": "53e227b329cb698db3f1c28c5fde4f9cba67bb3ab609c13be0b14a15d35d6ce8",
+          "curseForgeListedGameVersions": [
+            "1.21.11"
+          ],
+          "curseForgeOfficialTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "1.21.11"
+          ],
+          "curseForgeDistributionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "1.21.11"
+          ],
+          "porterToolbox": true,
+          "toolboxGuide": "/mods/grand-workshop-companions/#porter-toolbox-1-21-11",
+          "compatibleModFileIds": [
+            9126874
+          ],
+          "testedPlatforms": [
+            [
+              "1.21.11",
+              "Fabric"
+            ]
+          ]
+        },
+        {
           "id": 10226519,
           "name": "Grand Workshop 0.0.1 for Minecraft 1.21 (Forge) - Editable Source",
           "filename": "grand-workshop-forge-0.0.1-mc1.21-editable.zip",
@@ -13384,7 +13441,9 @@
           "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "porterToolboxPackId": 10228927,
+          "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21-11"
         },
         {
           "id": 9969186,
@@ -19384,14 +19443,20 @@
             {
               "projectId": 1700306,
               "relation": "Required dependency",
+              "fileId": 9854467,
+              "fileLabel": "Grand Workshop Core 0.9.1 for Fabric 1.21.11",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854467"
             },
             {
               "projectId": 306612,
               "relation": "Required dependency",
+              "fileId": 8525513,
+              "fileLabel": "Fabric API 0.141.6+1.21.11",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8525513"
             }
           ],
           "gameVersionTags": [
@@ -19399,7 +19464,9 @@
             "Fabric",
             "Server",
             "1.21.11"
-          ]
+          ],
+          "optionalPackId": 10228927,
+          "toolboxGuide": "/mods/grand-workshop-companions/#porter-toolbox-1-21-11"
         },
         {
           "id": 8907384,
