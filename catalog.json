@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-11T22:14:47.855325+00:00",
+  "checkedAt": "2026-12-11T22:21:51.885021+00:00",
   "counts": {
     "projects": 18,
     "files": 724,
@@ -2690,7 +2690,9 @@
             "1.21.1",
             "1.20.1",
             "26.3",
-            "1.21"
+            "1.21",
+            "1.21.4",
+            "1.21.5"
           ],
           "loaders": [
             "Fabric",
@@ -2743,6 +2745,14 @@
             [
               "1.21.1",
               "NeoForge"
+            ],
+            [
+              "1.21.4",
+              "Fabric"
+            ],
+            [
+              "1.21.5",
+              "Fabric"
             ]
           ],
           "compatibleModFileIds": [
@@ -2751,7 +2761,9 @@
             9854889,
             9854907,
             9854596,
-            9854959
+            9854959,
+            9858145,
+            9861689
           ]
         },
         {
@@ -2935,7 +2947,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalPackId": 9972876
         },
         {
           "id": 9858145,
@@ -2980,7 +2993,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalPackId": 9972876
         },
         {
           "id": 9857766,
