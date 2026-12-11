@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-11T21:00:06.840256+00:00",
+  "checkedAt": "2026-12-11T21:13:56.954559+00:00",
   "counts": {
     "projects": 18,
-    "files": 703,
+    "files": 707,
     "primaryFiles": 547,
-    "additionalFiles": 156
+    "additionalFiles": 160
   },
   "projects": [
     {
@@ -7824,6 +7824,137 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/",
       "files": [
         {
+          "id": 10226107,
+          "name": "Cinder Heart HUD 0.0.2 sources for Fabric 1.21.3",
+          "filename": "cinder-tyrant-server-hud-0.0.2-mc1.21.3-fabric-source.zip",
+          "channel": "Release",
+          "date": "2026-12-11T21:04:40.947Z",
+          "bytes": 59103,
+          "gameVersions": [
+            "1.21.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10018385,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/10226107",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/10226107",
+          "cdnUrl": "https://edge.forgecdn.net/files/10226/107/cinder-tyrant-server-hud-0.0.2-mc1.21.3-fabric-source.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.3"
+          ],
+          "sha256": "9a049befd31cc36d65e06d49b6066beaa475943ed5faabb45ec8b496d1045006",
+          "curseForgeListedGameVersions": [
+            "1.21.3"
+          ],
+          "curseForgeOfficialTags": [
+            "1.21.3"
+          ],
+          "curseForgeDistributionTags": [
+            "1.21.3"
+          ]
+        },
+        {
+          "id": 10226102,
+          "name": "Cinder Tyrant Rewards 0.0.1 for Minecraft 1.21.3",
+          "filename": "cinder-tyrant-rewards-0.0.1-mc1.21.2-1.21.3.zip",
+          "channel": "Release",
+          "date": "2026-12-11T21:04:29.31Z",
+          "bytes": 9430,
+          "gameVersions": [
+            "1.21.3"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 10018385,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/10226102",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/10226102",
+          "cdnUrl": "https://edge.forgecdn.net/files/10226/102/cinder-tyrant-rewards-0.0.1-mc1.21.2-1.21.3.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.3"
+          ],
+          "sha256": "2c835974fd02c2b5e6c123e1d73664a3f1d1fb4d3df2b2b4544e9ecdf08672a1",
+          "curseForgeListedGameVersions": [
+            "1.21.3"
+          ],
+          "curseForgeOfficialTags": [
+            "1.21.3"
+          ],
+          "curseForgeDistributionTags": [
+            "1.21.3"
+          ],
+          "serverArtworkHost": {
+            "pack": 10226102,
+            "sha1": "cfde2af4e2211467d66e1e781c2497135d5c6d15",
+            "directUrl": "https://edge.forgecdn.net/files/10226/102/cinder-tyrant-rewards-0.0.1-mc1.21.2-1.21.3.zip",
+            "plugins": [
+              10018385
+            ]
+          }
+        },
+        {
+          "id": 10226097,
+          "name": "Cinder Heart HUD 0.0.2 for Fabric 1.21.3",
+          "filename": "cinder-tyrant-server-hud-0.0.2-mc1.21.3-fabric.jar",
+          "channel": "Release",
+          "date": "2026-12-11T21:04:17.123Z",
+          "bytes": 10300,
+          "gameVersions": [
+            "1.21.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client"
+          ],
+          "role": "Optional client HUD",
+          "parentId": 10018385,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/10226097",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/10226097",
+          "cdnUrl": "https://edge.forgecdn.net/files/10226/97/cinder-tyrant-server-hud-0.0.2-mc1.21.3-fabric.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 6601214,
+              "fileLabel": "Fabric API 0.114.1+1.21.3",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6601214"
+            }
+          ],
+          "gameVersionTags": [
+            "1.21.3"
+          ],
+          "sha256": "a0e6cd328fa81c22525c5286575109bfc41bf1677ad5077893d2399e3580824b",
+          "curseForgeListedGameVersions": [
+            "1.21.3"
+          ],
+          "curseForgeOfficialTags": [
+            "1.21.3"
+          ],
+          "curseForgeDistributionTags": [
+            "1.21.3"
+          ],
+          "cinderFabricHud": true,
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "hudGuide": "/mods/cinder-tyrant-server-hud-and-resources/#fabric-hud-on-minecraft-1-21-3",
+          "sourceFileId": 10226107
+        },
+        {
           "id": 10023258,
           "name": "Cinder Tyrant Server 0.0.5 for Paper 1.21 – Editable Source",
           "filename": "cinder-tyrant-server-0.0.5-mc1.21-sources.zip",
@@ -8087,7 +8218,10 @@
           ],
           "runtimeVersion": "Paper 1.21.3 build 83",
           "serverSourceFileId": 10018566,
-          "signedEditableSourceId": 10018566
+          "signedEditableSourceId": 10018566,
+          "optionalHudFileId": 10226097,
+          "hudSourceFileId": 10226107,
+          "optionalPackId": 10226102
         },
         {
           "id": 10018380,
@@ -11043,6 +11177,53 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop/",
       "files": [
         {
+          "id": 10225937,
+          "name": "Grand Workshop Core and Complete 0.0.1 for NeoForge 1.21 – Editable Source",
+          "filename": "grand-workshop-neoforge-mc1.21-0.0.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-11T20:59:21.4Z",
+          "bytes": 5832735,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10024511,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10225937",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10225937",
+          "cdnUrl": "https://edge.forgecdn.net/files/10225/937/grand-workshop-neoforge-mc1.21-0.0.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "NeoForge",
+            "Server"
+          ],
+          "edition": "Core",
+          "sha256": "3f085e39736ef192cb8481bee03be252d6c8c53def4241fbc558521888da7424",
+          "curseForgeListedGameVersions": [
+            "1.21"
+          ],
+          "curseForgeOfficialTags": [
+            "1.21",
+            "Client",
+            "NeoForge",
+            "Server"
+          ],
+          "curseForgeDistributionTags": [
+            "1.21",
+            "Client",
+            "NeoForge",
+            "Server"
+          ],
+          "sharedWorkshopEditions": [
+            "Core",
+            "Complete"
+          ]
+        },
+        {
           "id": 10024511,
           "name": "Grand Workshop Complete 0.0.1 for Minecraft 1.21 (NeoForge)",
           "filename": "grand-workshop-complete-neoforge-mc1.21-0.0.1.jar",
@@ -11120,7 +11301,10 @@
             "gw_stonework",
             "gw_storage",
             "gw_terraces"
-          ]
+          ],
+          "sharedWorkshopSourceId": 10225937,
+          "sourceFileId": 10225937,
+          "signedEditableSourceId": 10225937
         },
         {
           "id": 10024496,
@@ -11180,7 +11364,8 @@
           "runtimeVersion": "NeoForge 21.0.167",
           "workshopOriginalNeoForge": true,
           "installGuide": "/mods/grand-workshop/#neoforge-on-minecraft-1-21",
-          "bundledWorkshopModules": []
+          "bundledWorkshopModules": [],
+          "sharedWorkshopSourceId": 10225937
         },
         {
           "id": 10023312,

@@ -404,7 +404,8 @@ def file_row(f, names, file_index, pack_library=False):
     games = f.get("gameVersions") or []
     loaders = f.get("loaders") or []
     title = PACK_TITLES.get(f["id"], f["name"])
-    meta = list(dict.fromkeys([*games, *loaders, f.get("edition"), channel]))
+    edition_label = " and ".join(f.get("sharedWorkshopEditions", [])) or f.get("edition")
+    meta = list(dict.fromkeys([*games, *loaders, edition_label, channel]))
     if "testedPlatforms" in f:
         meta = [platform + " " + ", ".join(game for game, loader in version_pairs(f) if loader == platform)
                 for platform in loaders] + [channel]
@@ -523,6 +524,8 @@ def file_row(f, names, file_index, pack_library=False):
         guides = [f'<a href="{WIKI}/mods/cinder-tyrant-server-hud-and-resources/?mc={h(game)}#install-on-minecraft-{h(game.replace(".","-"))}">'
                   + ('Heart HUD installation guide' if len(f["gameVersions"]) == 1 else 'Install on Minecraft ' + h(game)) + '</a>'
                   for game in f["gameVersions"]]
+        if f.get("hudGuide"):
+            guides = [f'<a href="{WIKI}{h(f["hudGuide"])}">Heart HUD installation guide</a>']
         if f.get("sourceFileId"):
             _, source = file_index[f["sourceFileId"]]
             assert source["role"] == "Source" and source["parentId"] == f["parentId"]
@@ -670,11 +673,22 @@ def file_row(f, names, file_index, pack_library=False):
         _, toolbox = file_index[toolbox_id]
         assert toolbox["parentId"]==f["id"] and toolbox["role"]=="Resource pack"
         requires += f'<p><a href="{url(toolbox["downloadUrl"])}">Download optional Porter Toolbox artwork</a></p>'
+    if hud_id := f.get("optionalHudFileId"):
+        owner, hud = file_index[hud_id]
+        assert hud["role"] == "Optional client HUD" and hud["parentId"] == f["id"]
+        requires += (f'<p><a href="{url(hud["downloadUrl"])}">Optional Fabric Heart HUD</a> for players. '
+                     f'<a href="{local_route(owner)}#file-{hud_id}">Client requirements</a> · '
+                     f'<a href="{WIKI}{h(hud["hudGuide"])}">Install the HUD</a></p>')
+    if hud_source_id := f.get("hudSourceFileId"):
+        _, editable = file_index[hud_source_id]
+        assert editable["role"] == "Source" and editable["parentId"] == f["id"]
+        requires += f'<p><a href="{url(editable["downloadUrl"])}">Editable HUD source</a></p>'
     if source_id := f.get("signedEditableSourceId"):
         _, editable = file_index[source_id]
         assert editable["role"] == "Source" and editable["parentId"] == f["id"]
         if url(editable["downloadUrl"]) not in requires:
-            requires += f'<p><a href="{url(editable["downloadUrl"])}">Download editable source</a></p>'
+            source_label = 'Editable server source' if f.get("hudSourceFileId") else 'Download editable source'
+            requires += f'<p><a href="{url(editable["downloadUrl"])}">{source_label}</a></p>'
     if f.get("curseForgeListedGameVersions") and set(f["curseForgeListedGameVersions"]) != set(games):
         listed = ", ".join(f["curseForgeListedGameVersions"])
         if f.get("stockClientArtTestedPlatforms"):
