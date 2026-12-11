@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-11T21:57:11.562309+00:00",
+  "checkedAt": "2026-12-11T22:07:23.990998+00:00",
   "counts": {
     "projects": 18,
-    "files": 714,
-    "primaryFiles": 550,
-    "additionalFiles": 164
+    "files": 722,
+    "primaryFiles": 554,
+    "additionalFiles": 168
   },
   "projects": [
     {
@@ -7824,6 +7824,374 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/",
       "files": [
         {
+          "id": 10227150,
+          "name": "Cinder Tyrant Server 0.0.5 source for Paper 1.21.7 and 1.21.8",
+          "filename": "cinder-tyrant-server-0.0.5-mc1.21.7-1.21.8-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-11T22:02:30.197Z",
+          "bytes": 20770,
+          "gameVersions": [
+            "1.21.8",
+            "1.21.7"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10227148,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/10227150",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/10227150",
+          "cdnUrl": "https://edge.forgecdn.net/files/10227/150/cinder-tyrant-server-0.0.5-mc1.21.7-1.21.8-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.8",
+            "1.21.7"
+          ],
+          "sha256": "69ce6fa7231d225e642ab8b56feb9c698d739887b659ba5842643b709f5a05aa"
+        },
+        {
+          "id": 10227148,
+          "name": "Cinder Tyrant Server 0.0.5 for Minecraft 1.21.7 and 1.21.8 on Paper",
+          "filename": "cinder-tyrant-server-0.0.5-mc1.21.7-1.21.8.jar",
+          "channel": "Release",
+          "date": "2026-12-11T22:02:22.8Z",
+          "bytes": 42642,
+          "gameVersions": [
+            "1.21.8",
+            "1.21.7"
+          ],
+          "loaders": [
+            "Paper"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/10227148",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/10227148",
+          "cdnUrl": "https://edge.forgecdn.net/files/10227/148/cinder-tyrant-server-0.0.5-mc1.21.7-1.21.8.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.8",
+            "1.21.7"
+          ],
+          "sha256": "dedc0c1c4e1980f38b3274f3e0fc9895a4a2afaa30d99e62839c610e25a04755",
+          "paperRevival005": true,
+          "nativeServerVerified": true,
+          "testedPlatforms": [
+            [
+              "1.21.7",
+              "Paper"
+            ],
+            [
+              "1.21.8",
+              "Paper"
+            ]
+          ],
+          "serverBuildsByGame": {
+            "1.21.7": {
+              "paper": 32,
+              "paperChannel": "stable"
+            },
+            "1.21.8": {
+              "paper": 60,
+              "paperChannel": "stable"
+            }
+          },
+          "survivalEncountersByGame": {
+            "1.21.7": [
+              {
+                "outcome": "Victory",
+                "armor": "plain",
+                "hits": 38,
+                "survivors": 1
+              }
+            ],
+            "1.21.8": [
+              {
+                "outcome": "Victory",
+                "armor": "plain",
+                "hits": 38,
+                "survivors": 2
+              }
+            ]
+          },
+          "installGuide": "/mods/cinder-tyrant-server-edition/#paper-revival-0-0-5",
+          "previousServerFileId": 9984337,
+          "standaloneServerFileId": 9984337,
+          "clientAssetsParentFileId": 9979357,
+          "compatibleHudFileId": 9979632,
+          "optionalPackId": 9979366,
+          "existingServerArtworkId": 9979366,
+          "serverSourceFileId": 10227150,
+          "signedEditableSourceId": 10227150
+        },
+        {
+          "id": 10227145,
+          "name": "Cinder Tyrant Server 0.0.5 source for Paper 1.21.6",
+          "filename": "cinder-tyrant-server-0.0.5-mc1.21.6-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-11T22:02:11.557Z",
+          "bytes": 20705,
+          "gameVersions": [
+            "1.21.6"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10227144,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/10227145",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/10227145",
+          "cdnUrl": "https://edge.forgecdn.net/files/10227/145/cinder-tyrant-server-0.0.5-mc1.21.6-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.6"
+          ],
+          "sha256": "492c486ecd1ec4c7dc575df842e0dc0a7a6cc8e50e99de588e721574c92d55f8"
+        },
+        {
+          "id": 10227144,
+          "name": "Cinder Tyrant Server 0.0.5 for Minecraft 1.21.6 on Paper",
+          "filename": "cinder-tyrant-server-0.0.5-mc1.21.6.jar",
+          "channel": "Release",
+          "date": "2026-12-11T22:02:04.273Z",
+          "bytes": 42541,
+          "gameVersions": [
+            "1.21.6"
+          ],
+          "loaders": [
+            "Paper"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/10227144",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/10227144",
+          "cdnUrl": "https://edge.forgecdn.net/files/10227/144/cinder-tyrant-server-0.0.5-mc1.21.6.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.6"
+          ],
+          "sha256": "820250e3cba23bfc1ff1401218bbf1ed2118778b562c2fafe999872591d2877f",
+          "paperRevival005": true,
+          "nativeServerVerified": true,
+          "testedPlatforms": [
+            [
+              "1.21.6",
+              "Paper"
+            ]
+          ],
+          "serverBuildsByGame": {
+            "1.21.6": {
+              "paper": 48,
+              "paperChannel": "stable"
+            }
+          },
+          "survivalEncountersByGame": {
+            "1.21.6": [
+              {
+                "outcome": "Victory",
+                "armor": "plain",
+                "hits": 39,
+                "survivors": 2
+              }
+            ]
+          },
+          "installGuide": "/mods/cinder-tyrant-server-edition/#paper-revival-0-0-5",
+          "previousServerFileId": 9985468,
+          "standaloneServerFileId": 9977317,
+          "clientAssetsParentFileId": 9977317,
+          "compatibleHudFileId": 9977946,
+          "optionalPackId": 9977326,
+          "existingServerArtworkId": 9977326,
+          "serverSourceFileId": 10227145,
+          "signedEditableSourceId": 10227145
+        },
+        {
+          "id": 10227138,
+          "name": "Cinder Tyrant Server 0.0.5 source for Paper 1.21.5",
+          "filename": "cinder-tyrant-server-0.0.5-mc1.21.5-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-11T22:01:52.663Z",
+          "bytes": 20626,
+          "gameVersions": [
+            "1.21.5"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10227132,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/10227138",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/10227138",
+          "cdnUrl": "https://edge.forgecdn.net/files/10227/138/cinder-tyrant-server-0.0.5-mc1.21.5-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.5"
+          ],
+          "sha256": "dc772ebc983fb9f12e372a866be4b8485adf650a32f5d0b061e6be4d0d1aa4fe"
+        },
+        {
+          "id": 10227132,
+          "name": "Cinder Tyrant Server 0.0.5 for Minecraft 1.21.5 on Paper",
+          "filename": "cinder-tyrant-server-0.0.5-mc1.21.5.jar",
+          "channel": "Release",
+          "date": "2026-12-11T22:01:44.26Z",
+          "bytes": 42360,
+          "gameVersions": [
+            "1.21.5"
+          ],
+          "loaders": [
+            "Paper"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/10227132",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/10227132",
+          "cdnUrl": "https://edge.forgecdn.net/files/10227/132/cinder-tyrant-server-0.0.5-mc1.21.5.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.5"
+          ],
+          "sha256": "7df40078731a11922e3753b137545323b890d0c66416c63f021251fab74b7102",
+          "paperRevival005": true,
+          "nativeServerVerified": true,
+          "testedPlatforms": [
+            [
+              "1.21.5",
+              "Paper"
+            ]
+          ],
+          "serverBuildsByGame": {
+            "1.21.5": {
+              "paper": 114,
+              "paperChannel": "alpha"
+            }
+          },
+          "survivalEncountersByGame": {
+            "1.21.5": [
+              {
+                "outcome": "Victory",
+                "armor": "plain",
+                "hits": 41,
+                "survivors": 2
+              }
+            ]
+          },
+          "installGuide": "/mods/cinder-tyrant-server-edition/#paper-revival-0-0-5",
+          "previousServerFileId": 9985444,
+          "standaloneServerFileId": 9974886,
+          "clientAssetsParentFileId": 9974886,
+          "compatibleHudFileId": 9979172,
+          "optionalPackId": 9974890,
+          "existingServerArtworkId": 9974890,
+          "serverSourceFileId": 10227138,
+          "signedEditableSourceId": 10227138
+        },
+        {
+          "id": 10227126,
+          "name": "Cinder Tyrant Server 0.0.5 source for Paper 1.21.4",
+          "filename": "cinder-tyrant-server-0.0.5-mc1.21.4-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-11T22:01:29.65Z",
+          "bytes": 20410,
+          "gameVersions": [
+            "1.21.4"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10227122,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/10227126",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/10227126",
+          "cdnUrl": "https://edge.forgecdn.net/files/10227/126/cinder-tyrant-server-0.0.5-mc1.21.4-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.4"
+          ],
+          "sha256": "077260f56c66b80314e2ea4c2f13af16b14ceb19a69e84f4c40a5e335b702ef3"
+        },
+        {
+          "id": 10227122,
+          "name": "Cinder Tyrant Server 0.0.5 for Minecraft 1.21.4 on Paper",
+          "filename": "cinder-tyrant-server-0.0.5-mc1.21.4.jar",
+          "channel": "Release",
+          "date": "2026-12-11T22:01:13.663Z",
+          "bytes": 42086,
+          "gameVersions": [
+            "1.21.4"
+          ],
+          "loaders": [
+            "Paper"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/10227122",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/10227122",
+          "cdnUrl": "https://edge.forgecdn.net/files/10227/122/cinder-tyrant-server-0.0.5-mc1.21.4.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.4"
+          ],
+          "sha256": "6ff3bed9c4b69210f8dd7e8ce62c49be9cfbe9eff09f888fd8d32a849da1049f",
+          "paperRevival005": true,
+          "nativeServerVerified": true,
+          "testedPlatforms": [
+            [
+              "1.21.4",
+              "Paper"
+            ]
+          ],
+          "serverBuildsByGame": {
+            "1.21.4": {
+              "paper": 232,
+              "paperChannel": "stable"
+            }
+          },
+          "survivalEncountersByGame": {
+            "1.21.4": [
+              {
+                "outcome": "Victory",
+                "armor": "plain",
+                "hits": 38,
+                "survivors": 2
+              }
+            ]
+          },
+          "installGuide": "/mods/cinder-tyrant-server-edition/#paper-revival-0-0-5",
+          "previousServerFileId": 9984121,
+          "standaloneServerFileId": 9984121,
+          "clientAssetsParentFileId": 9972940,
+          "compatibleHudFileId": 9979170,
+          "optionalPackId": 9972967,
+          "existingServerArtworkId": 9972967,
+          "serverSourceFileId": 10227126,
+          "signedEditableSourceId": 10227126
+        },
+        {
           "id": 10226875,
           "name": "Cinder Tyrant Server 0.0.5 source for Paper 1.21.11",
           "filename": "cinder-tyrant-server-0.0.5-mc1.21.11-sources.zip",
@@ -8500,7 +8868,8 @@
                 "survivors": 2
               }
             ]
-          }
+          },
+          "supersededByServerFileId": 10227144
         },
         {
           "id": 9985456,
@@ -8574,7 +8943,8 @@
                 "survivors": 2
               }
             ]
-          }
+          },
+          "supersededByServerFileId": 10227132
         },
         {
           "id": 9984341,
@@ -8669,6 +9039,9 @@
                 "survivors": 1
               }
             ]
+          },
+          "supersededByServerFileIdsByLoader": {
+            "Paper": 10227148
           }
         },
         {
@@ -8747,6 +9120,9 @@
                 "survivors": 1
               }
             ]
+          },
+          "supersededByServerFileIdsByLoader": {
+            "Paper": 10227122
           }
         },
         {
@@ -9966,7 +10342,7 @@
           "serverSourceFileId": 9977327,
           "optionalPackId": 9977326,
           "supersededByServerFileIdsByLoader": {
-            "Paper": 9985468
+            "Paper": 10227144
           }
         },
         {
@@ -10127,7 +10503,7 @@
           "serverSourceFileId": 9974893,
           "optionalPackId": 9974890,
           "supersededByServerFileIdsByLoader": {
-            "Paper": 9985444
+            "Paper": 10227132
           }
         },
         {

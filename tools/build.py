@@ -444,7 +444,8 @@ def file_row(f, names, file_index, pack_library=False):
     technical = h(words([x for x in [date, weight, *extra] if x]))
     requires = '<p class="requirements">Requires ' + ", ".join(dependencies) + "</p>" if dependencies else ""
     if f.get("installGuide"):
-        requires += f'<p><a href="{WIKI}{h(f["installGuide"])}">{h(loaders[0])} {h(games[0])} installation guide</a></p>'
+        guide_games = " and ".join(games) if f.get("paperRevival005") else games[0]
+        requires += f'<p><a href="{WIKI}{h(f["installGuide"])}">{h(loaders[0])} {h(guide_games)} installation guide</a></p>'
     if f.get("artworkGuide"):
         requires += (f'<p>Use <code>/cindertyrant pack</code> in game to get the optional boss and reward artwork. '
                      f'<a href="{WIKI}{h(f["artworkGuide"])}">Install the artwork manually</a></p>')
@@ -627,18 +628,27 @@ def file_row(f, names, file_index, pack_library=False):
             paper_channel = ' (upstream alpha)' if build["paperChannel"] == "alpha" else ''
             engines = (f', Spigot build {int(build["spigot"])} or CraftBukkit build {int(build["spigot"])}'
                        if "spigot" in build else '')
-            if f.get("paperHeartFire") and not paper_channel:
+            if (f.get("paperHeartFire") or f.get("paperRevival005")) and not paper_channel:
                 paper_channel = ' (stable)'
             requires += f'<p>Minecraft {h(game)} · Paper #{int(build["paper"])}{paper_channel}{engines}.</p>'
-        if f.get("paperHeartFire") or f.get("supersededByServerFileIdsByLoader"):
-            game, = games
-            group = "cinder-server-" + game.replace(".", "-")
-            choices = (["Paper"] if f.get("paperHeartFire") else ["Spigot","CraftBukkit"])
-            guides = [f'<a href="{WIKI}/mods/cinder-tyrant-server-edition/?mc={h(game)}&amp;loader={h(engine)}#{group}">{h(engine)} setup</a>' for engine in choices]
-            requires += '<p>' + ' · '.join(guides) + '</p>'
-            if f.get("supersededByServerFileIdsByLoader"):
-                replacement = file_index[f["supersededByServerFileIdsByLoader"]["Paper"]][1]
-                requires += f'<p>Use 0.0.3 on Spigot and CraftBukkit. <a href="{url(replacement["downloadUrl"])}">Paper 0.0.4 JAR</a></p>'
+        fallback = f.get("supersededByServerFileIdsByLoader",{}).get("Paper")
+        if f.get("paperRevival005") or fallback or f.get("paperHeartFire"):
+            choices = ["Spigot","CraftBukkit"] if fallback else ["Paper"]
+            for game in games:
+                group = "cinder-server-" + game.replace(".", "-")
+                guides = [f'<a href="{WIKI}/mods/cinder-tyrant-server-edition/?mc={h(game)}&amp;loader={h(engine)}#{group}">{h(engine)} setup</a>' for engine in choices]
+                requires += '<p>' + (h(game)+' · ' if len(games)>1 else '') + ' · '.join(guides) + '</p>'
+        if fallback:
+            replacement = file_index[fallback][1]
+            requires += (f'<p>Use this JAR on Spigot and CraftBukkit. '
+                         f'<a href="{url(replacement["downloadUrl"])}">Get the current Paper JAR</a></p>')
+        elif f.get("paperRevival005"):
+            standalone = file_index[f["standaloneServerFileId"]][1]
+            requires += (f'<p>If another plugin cancels a lethal hit, equipped Cinder Hearts stay in place. '
+                         f'<a href="{url(standalone["downloadUrl"])}">Use this build for Spigot or CraftBukkit</a></p>')
+        elif f.get("paperHeartFire") and f.get("supersededByServerFileId"):
+            replacement = file_index[f["supersededByServerFileId"]][1]
+            requires += f'<p>Archived release. <a href="{url(replacement["downloadUrl"])}">Get the current Paper JAR</a></p>'
         for game, trials in f.get("survivalEncountersByGame", {}).items():
             trial = next((t for t in trials if t["outcome"] == "Victory"),trials[-1])
             finish = {0:"The boss defeated both players.",1:"One player died and their teammate finished the fight.",
@@ -659,7 +669,7 @@ def file_row(f, names, file_index, pack_library=False):
         if f.get("compatibleHudFileId"):
             _, hud = file_index[f["compatibleHudFileId"]]
             _, source = file_index[f["serverSourceFileId"]]
-            assert source["parentId"] == f["id"] and hud["parentId"] == f["previousServerFileId"]
+            assert source["parentId"] == f["id"] and hud["parentId"] == f.get("clientAssetsParentFileId",f["previousServerFileId"])
             requires += (f'<p><a href="{url(source["downloadUrl"])}">Editable server source</a> · '
                          f'<a href="{url(hud["downloadUrl"])}">Optional Fabric Heart HUD</a></p>')
     includes = "<p>Included in this download · " + ", ".join(included) + "</p>" if included else ""
