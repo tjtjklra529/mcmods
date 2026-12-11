@@ -445,10 +445,10 @@ def file_row(f, names, file_index, pack_library=False):
     requires = '<p class="requirements">Requires ' + ", ".join(dependencies) + "</p>" if dependencies else ""
     if f.get("installGuide"):
         requires += f'<p><a href="{WIKI}{h(f["installGuide"])}">{h(loaders[0])} {h(games[0])} installation guide</a></p>'
-    if f.get("workshopOriginalNeoForge"):
+    if f.get("workshopOriginalNeoForge") or f.get("workshopOriginalForge"):
         edition = h(f["edition"])
         requires += (f'<p>Place {edition} in the <code>mods/</code> folder on the server and each client. '
-                     'Use NeoForge 21.0.167 with Java 21.</p>')
+                     f'Use {h(f["runtimeVersion"])} with Java 21.</p>')
         if f["edition"] == "Complete":
             requires += '<p>Complete includes Core and all nineteen collections. Install one edition per instance.</p>'
         else:

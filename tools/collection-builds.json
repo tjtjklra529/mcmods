@@ -939,6 +939,37 @@
       ]
     },
     {
+      "id": 10226494,
+      "game": "1.21",
+      "loader": "Forge",
+      "version": "0.0.1",
+      "current": true,
+      "runtime": "Forge 51.0.33",
+      "library": null,
+      "sha256": "6029148c72cd191f6054d7fddc71dbcb371b3ab646cee41eff739e65a4181170",
+      "modules": [
+        "gw_arcades",
+        "gw_climbworks",
+        "gw_companions",
+        "gw_conservatory",
+        "gw_cultivation",
+        "gw_gallery",
+        "gw_gardens",
+        "gw_hearthworks",
+        "gw_industry",
+        "gw_interiors",
+        "gw_lighting",
+        "gw_passageways",
+        "gw_pergolas",
+        "gw_roofs",
+        "gw_shutters",
+        "gw_signalworks",
+        "gw_stonework",
+        "gw_storage",
+        "gw_terraces"
+      ]
+    },
+    {
       "id": 10024511,
       "game": "1.21",
       "loader": "NeoForge",

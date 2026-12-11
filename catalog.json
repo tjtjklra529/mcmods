@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-11T21:27:29.077241+00:00",
+  "checkedAt": "2026-12-11T21:39:44.606615+00:00",
   "counts": {
     "projects": 18,
-    "files": 708,
-    "primaryFiles": 547,
-    "additionalFiles": 161
+    "files": 711,
+    "primaryFiles": 549,
+    "additionalFiles": 162
   },
   "projects": [
     {
@@ -11176,6 +11176,196 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/474/639309517782725007.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop/",
       "files": [
+        {
+          "id": 10226519,
+          "name": "Grand Workshop 0.0.1 for Minecraft 1.21 (Forge) - Editable Source",
+          "filename": "grand-workshop-forge-0.0.1-mc1.21-editable.zip",
+          "channel": "Release",
+          "date": "2026-12-11T21:32:08.42Z",
+          "bytes": 2268466,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10226494,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10226519",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10226519",
+          "cdnUrl": "https://edge.forgecdn.net/files/10226/519/grand-workshop-forge-0.0.1-mc1.21-editable.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "Forge",
+            "Server"
+          ],
+          "sha256": "3efa4c04d32507e23503fa811a3358ba1d70ba80c2a70838ec51902e49419bfb",
+          "curseForgeListedGameVersions": [
+            "1.21"
+          ],
+          "curseForgeOfficialTags": [
+            "1.21",
+            "Client",
+            "Forge",
+            "Server"
+          ],
+          "curseForgeDistributionTags": [
+            "1.21",
+            "Client",
+            "Forge",
+            "Server"
+          ],
+          "sharedWorkshopEditions": [
+            "Core",
+            "Complete"
+          ]
+        },
+        {
+          "id": 10226494,
+          "name": "Grand Workshop Complete 0.0.1 for Minecraft 1.21 (Forge)",
+          "filename": "grand-workshop-complete-forge-mc1.21-0.0.1.jar",
+          "channel": "Release",
+          "date": "2026-12-11T21:29:54.87Z",
+          "bytes": 1974183,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10226494",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10226494",
+          "cdnUrl": "https://edge.forgecdn.net/files/10226/494/grand-workshop-complete-forge-mc1.21-0.0.1.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "Forge",
+            "Server"
+          ],
+          "edition": "Complete",
+          "sha256": "6029148c72cd191f6054d7fddc71dbcb371b3ab646cee41eff739e65a4181170",
+          "curseForgeListedGameVersions": [
+            "1.21"
+          ],
+          "curseForgeOfficialTags": [
+            "1.21",
+            "Client",
+            "Forge",
+            "Server"
+          ],
+          "curseForgeDistributionTags": [
+            "1.21",
+            "Client",
+            "Forge",
+            "Server"
+          ],
+          "testedPlatforms": [
+            [
+              "1.21",
+              "Forge"
+            ]
+          ],
+          "runtimeVersion": "Forge 51.0.33",
+          "workshopOriginalForge": true,
+          "installGuide": "/mods/grand-workshop/#forge-on-minecraft-1-21",
+          "bundledWorkshopModules": [
+            "gw_arcades",
+            "gw_climbworks",
+            "gw_companions",
+            "gw_conservatory",
+            "gw_cultivation",
+            "gw_gallery",
+            "gw_gardens",
+            "gw_hearthworks",
+            "gw_industry",
+            "gw_interiors",
+            "gw_lighting",
+            "gw_passageways",
+            "gw_pergolas",
+            "gw_roofs",
+            "gw_shutters",
+            "gw_signalworks",
+            "gw_stonework",
+            "gw_storage",
+            "gw_terraces"
+          ],
+          "sharedWorkshopSourceId": 10226519,
+          "sourceFileId": 10226519,
+          "signedEditableSourceId": 10226519
+        },
+        {
+          "id": 10226483,
+          "name": "Grand Workshop Core 0.0.1 for Minecraft 1.21 (Forge)",
+          "filename": "grand-workshop-core-forge-mc1.21-0.0.1.jar",
+          "channel": "Release",
+          "date": "2026-12-11T21:28:59.633Z",
+          "bytes": 796142,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10226483",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10226483",
+          "cdnUrl": "https://edge.forgecdn.net/files/10226/483/grand-workshop-core-forge-mc1.21-0.0.1.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "Forge",
+            "Server"
+          ],
+          "edition": "Core",
+          "sha256": "2ba9c0e5ea2d62481046584a8c1b5b5cafb059d8e9cc88e6ebe5496f863728b4",
+          "curseForgeListedGameVersions": [
+            "1.21"
+          ],
+          "curseForgeOfficialTags": [
+            "1.21",
+            "Client",
+            "Forge",
+            "Server"
+          ],
+          "curseForgeDistributionTags": [
+            "1.21",
+            "Client",
+            "Forge",
+            "Server"
+          ],
+          "testedPlatforms": [
+            [
+              "1.21",
+              "Forge"
+            ]
+          ],
+          "runtimeVersion": "Forge 51.0.33",
+          "workshopOriginalForge": true,
+          "installGuide": "/mods/grand-workshop/#forge-on-minecraft-1-21",
+          "bundledWorkshopModules": [],
+          "sharedWorkshopSourceId": 10226519
+        },
         {
           "id": 10226368,
           "name": "Porter Toolbox 0.0.1 for Minecraft 1.21 and 1.21.1 (Fabric)",
