@@ -445,6 +445,9 @@ def file_row(f, names, file_index, pack_library=False):
     requires = '<p class="requirements">Requires ' + ", ".join(dependencies) + "</p>" if dependencies else ""
     if f.get("installGuide"):
         requires += f'<p><a href="{WIKI}{h(f["installGuide"])}">{h(loaders[0])} {h(games[0])} installation guide</a></p>'
+    if f.get("artworkGuide"):
+        requires += (f'<p>Use <code>/cindertyrant pack</code> in game to get the optional boss and reward artwork. '
+                     f'<a href="{WIKI}{h(f["artworkGuide"])}">Install the artwork manually</a></p>')
     if f.get("workshopOriginalNeoForge") or f.get("workshopOriginalForge"):
         edition = h(f["edition"])
         requires += (f'<p>Place {edition} in the <code>mods/</code> folder on the server and each client. '
