@@ -163,7 +163,7 @@ for (const q of [
   inspect(page, []);
   assert.equal(doc.querySelector('[data-empty]').hidden, false, q);
 }
-assert.match(doc.querySelector('[name="q"]').placeholder, /CurseForge link/);
+assert.match(doc.querySelector('[name="q"]').placeholder, /file # or (?:CurseForge )?link/);
 search(page, 'Cinder', {kind: 'Server plugin'});
 assert(doc.querySelector('[data-record]:not([hidden])'));
 assert(doc.querySelector('[data-pack-match]:not([hidden])[data-id="9980410"]'));

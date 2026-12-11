@@ -263,7 +263,7 @@ def card(p, workshop):
                                f'href="{url_local}#file-{file["id"]}"{state}>Check add-on compatibility</a>')
     return f'''<article class="project" data-record {attrs_text}><div class="project-top">{cover(p)}
 <div><p class="kind">{h(kind)}</p><h3><a href="{url_local}">{title}</a></h3></div></div><p>{h(intro(p))}</p>
-{bundle_link}<div class="card-action">{direct}<a href="{url_local}" aria-label="Browse all {file_count(len(files))} for {title}">All {file_count(len(files))}</a></div></article>'''
+{bundle_link}<div class="card-action">{direct}<a href="{url_local}" data-project-files="{file_count(len(files))}" aria-label="Browse all {file_count(len(files))} for {title}">All {file_count(len(files))}</a></div></article>'''
 
 
 def collection_guides(modules):
@@ -368,7 +368,7 @@ def homepage(projects, collection_section, workshop):
     kinds = sorted({label(p["kind"]) for p in projects})
     controls = filters("Search projects and files", options("kind", "Project type", kinds, "All types") +
                        options("game", "Minecraft version", facet(files, "gameVersions"), "All versions") +
-                       options("loader", "Loader or server", download_platforms(files), "All platforms"), "Project, filename, file # or CurseForge link")
+                       options("loader", "Loader or server", download_platforms(files), "All platforms"), "Name, file # or link")
     feature = next(p for p in projects if p["id"] == 1762839)
     latest = max((f for f in feature["files"] if f["channel"] == "Release" and f["role"] == "Primary"
                   and "26.3" in f["gameVersions"] and "Fabric" in f["loaders"]), key=lambda f:f["date"])
@@ -671,8 +671,13 @@ def file_row(f, names, file_index, pack_library=False):
         requires += f'<p><a href="{url(editable["downloadUrl"])}">Editable artwork source</a></p>'
     if toolbox_id := f.get("porterToolboxPackId"):
         _, toolbox = file_index[toolbox_id]
-        assert toolbox["parentId"]==f["id"] and toolbox["role"]=="Resource pack"
-        requires += f'<p><a href="{url(toolbox["downloadUrl"])}">Download optional Porter Toolbox artwork</a></p>'
+        assert f["id"] in [toolbox["parentId"], *toolbox.get("compatibleModFileIds", [])]
+        assert toolbox["role"]=="Resource pack" and toolbox["porterToolbox"]
+        requires += (f'<p><a href="{url(toolbox["downloadUrl"])}">Download optional Porter Toolbox artwork</a> · '
+                     f'<a href="{WIKI}{h(f["toolboxGuide"])}">See the change in game</a></p>')
+    if f.get("porterToolbox"):
+        requires += (f'<p>Give the Porter Assembly Kit a copper toolbox icon. Put this ZIP in your client’s <code>resourcepacks/</code> folder. '
+                     f'<a href="{WIKI}{h(f["toolboxGuide"])}">Porter Toolbox setup</a></p>')
     if hud_id := f.get("optionalHudFileId"):
         owner, hud = file_index[hud_id]
         assert hud["role"] == "Optional client HUD" and hud["parentId"] == f["id"]
@@ -691,7 +696,9 @@ def file_row(f, names, file_index, pack_library=False):
             requires += f'<p><a href="{url(editable["downloadUrl"])}">{source_label}</a></p>'
     if f.get("curseForgeListedGameVersions") and set(f["curseForgeListedGameVersions"]) != set(games):
         listed = ", ".join(f["curseForgeListedGameVersions"])
-        if f.get("stockClientArtTestedPlatforms"):
+        if f.get("porterToolbox"):
+            detail = "The toolbox artwork was tested on Minecraft " + " and ".join(games) + "."
+        elif f.get("stockClientArtTestedPlatforms"):
             detail = "This artwork was tested on each listed Minecraft client."
         else:
             detail = "This JAR passed Survival tests on the server builds above." if role == "Primary" else "This is the editable source for the same tested JAR."
@@ -728,6 +735,8 @@ def file_row(f, names, file_index, pack_library=False):
         link_label = "Download optional artwork"
         if pack["id"] == 10019478:
             link_label += " · Floor Marker Arrows"
+        if pack.get("porterToolbox"):
+            link_label += " · Porter Toolbox"
         if pack.get("hearthworksIcons"):
             link_label += " · Appliance Icons"
         if pack.get("relicOutlines"):
@@ -737,6 +746,9 @@ def file_row(f, names, file_index, pack_library=False):
         if pack["filename"].startswith("carry-quarry-material-shapes-"):
             link_label += " · Material Shapes"
         pack_link = f'<p><a href="{url(pack["downloadUrl"])}">{link_label}</a></p>'
+        if pack.get("porterToolbox"):
+            assert f["id"] in pack["compatibleModFileIds"]
+            pack_link += f'<p><a href="{WIKI}{h(f["toolboxGuide"])}">Enable the Porter Toolbox icon</a></p>'
         if pack.get("hearthworksIcons") and (loaders == ["Quilt"] or games == ["1.19.2"]):
             priority = APPLIANCE_ICONS_PRIORITY + " " if (games, loaders) in [
                 (["1.21.1"], ["Quilt"]), (["1.19.2"], ["Fabric"])
@@ -877,7 +889,7 @@ def project_page(p, names, collection_section, file_index):
     roles = sorted({f['role'] for f in files})
     if len(roles) > 1:
         selects += options("role", "File type", roles, "All files")
-    controls = filters("Search files", selects, "Version, filename or edition")
+    controls = filters("Search files", selects, "Version or filename")
     guide = WIKI + "/mods/" + guide_slug(p) + "/"
     body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / {h(p["name"])}</p><header class="project-head">{cover(p, True)}<div>
 <p class="kind">{h(label(p["kind"]))}</p><h1>{h(p["name"])}</h1><p class="intro">{h(intro(p))}</p>

@@ -188,6 +188,12 @@
         }
         for (const link of row.querySelectorAll('a[href^="/projects/"], a[href^="/collections/"]')) {
           carryPlatform(link, selectedGame, selectedLoader);
+          if (link.dataset.projectFiles) {
+            const filtered = selectedGame || selectedLoader;
+            const label = filtered ? 'matching files' : 'all ' + link.dataset.projectFiles;
+            link.textContent = filtered ? 'Matching files' : 'All ' + link.dataset.projectFiles;
+            link.setAttribute('aria-label', 'Browse ' + label + ' for ' + row.querySelector('h3').textContent);
+          }
         }
       }
       if (matches) visible++;
@@ -273,5 +279,6 @@
   form.addEventListener('input', () => filter(true));
   form.addEventListener('change', () => filter(true));
   form.addEventListener('submit', event => { event.preventDefault(); filter(true); });
-  form.addEventListener('reset', () => queueMicrotask(() => filter(true)));
+  // Firefox can flush microtasks before the form's reset action updates its fields.
+  form.addEventListener('reset', () => setTimeout(() => filter(true), 0));
 })();
