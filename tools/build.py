@@ -635,6 +635,13 @@ def file_row(f, names, file_index, pack_library=False):
             _, archive = file_index[f["sourceFileId"]]
             assert archive["role"] == "Source" and archive["parentId"] == f["id"]
             requires += f'<p><a href="{url(archive["downloadUrl"])}">Editable Cultivation source (ZIP)</a></p>'
+    if f.get("passagewaysNeo121"):
+        requires += ('<p>Install Passageways with Core on each client and the server. '
+                     'Grand Workshop Complete already includes both.</p>')
+        if "sourceFileId" in f:
+            _, archive = file_index[f["sourceFileId"]]
+            assert archive["role"] == "Source" and archive["parentId"] == f["id"]
+            requires += f'<p><a href="{url(archive["downloadUrl"])}">Editable Passageways source (ZIP)</a></p>'
     if f.get("quiltWorkshop121"):
         _, source = file_index[f["sourceFileId"]]
         assert source["parentId"] == f["id"] and source["role"] == "Source"
