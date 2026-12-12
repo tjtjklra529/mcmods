@@ -883,7 +883,7 @@ def file_row(f, names, file_index, pack_library=False):
                      f'<a href="{WIKI}/mods/cinder-tyrant/#cinder-relic-outlines">See the icons and setup</a></p>')
         if ["1.21.11","Fabric"] in f["testedPlatforms"]:
             pack_link += (f'<p>CurseForge lists this ZIP under 1.21.1. On Fabric 1.21.11, use '
-                          f'<a href="/projects/cinder-tyrant/#file-9857751">Cinder Tyrant 1.2.1</a>. '
+                          f'<a href="/projects/cinder-tyrant/#file-10255074">Cinder Tyrant 1.2.2</a> or <a href="/projects/cinder-tyrant/#file-9857751">1.2.1</a>. '
                           f'<a href="{WIKI}/mods/cinder-tyrant/#fabric-on-minecraft-1-21-11">Fabric 1.21.11 setup</a></p>')
     if f.get("cultivationFieldTools"):
         pack_link = (f'<p>Changes the copper watering can and oak seed planter. Put the ZIP in your client’s '

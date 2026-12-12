@@ -41,9 +41,10 @@
     const status = panel.querySelector('[data-font-status]');
     const names = new Map([...select.options].map(o => [o.value, o.textContent]));
     let saved = true;
+    let pending = false;
 
     function show() {
-      select.value = active || 'zen';
+      if (!pending) select.value = active || 'zen';
       panel.dataset.lit = active ? 'on' : 'off';
       reset.hidden = !active;
       const label = active ? 'On · ' + names.get(active) : 'Site default';
@@ -52,6 +53,8 @@
 
     function commit(value) {
       if (value && !allowed.has(value)) return;
+      cancelRestore();
+      pending = false;
       active = value;
       saved = save(value);
       apply(value);
@@ -76,10 +79,16 @@
     select.autocomplete = 'off';
     let restoreTimer;
     function cancelRestore() { clearTimeout(restoreTimer); }
-    select.addEventListener('input', cancelRestore);
-    select.addEventListener('change', cancelRestore);
+    // A choice stays pending even if it matches the last saved value.
+    function pick() {
+      cancelRestore();
+      pending = true;
+    }
+    select.addEventListener('input', pick);
+    select.addEventListener('change', pick);
     window.addEventListener('pageshow', () => {
       cancelRestore();
+      pending = false;
       sync();
       select.value = active || 'zen';
       restoreTimer = setTimeout(() => { select.value = active || 'zen'; }, 0);
