@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Resource packs · Pixistone</title><meta name="description" content="Choose your Minecraft version and the mod loader or server you play on. Server artwork goes on the client. Open File details for the direct ZIP address and SHA-1 to use in your server configuration.">
 <link rel="canonical" href="https://mcmods.esmp.app/resource-packs/"><meta property="og:title" content="Resource packs · Pixistone"><meta property="og:description" content="Choose your Minecraft version and the mod loader or server you play on. Server artwork goes on the client. Open File details for the direct ZIP address and SHA-1 to use in your server configuration."><meta property="og:type" content="website"><meta property="og:url" content="https://mcmods.esmp.app/resource-packs/">
-<link rel="preload" href="/assets/fonts/orbitron.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/filter.js"></script></head>
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/font-override.css"><script src="/assets/font-override.js"></script><script defer src="/assets/filter.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap"><a class="wordmark" href="/">Pixistone</a><nav aria-label="Primary"><a href="/#projects" aria-current="location">Downloads</a><a href="https://wiki.mcmods.esmp.app/">Mod guides</a></nav></div></header>
 <main class="wrap" id="main"><p class="crumbs"><a href="/#projects">Downloads</a> / Resource packs</p>
 <header class="project-head"><div><h1>Resource packs</h1><p class="intro">Choose your Minecraft version and the mod loader or server you play on. Server artwork goes on the client. Open File details for the direct ZIP address and SHA-1 to use in your server configuration.</p></div></header>
@@ -105,4 +105,27 @@
 <details><summary>File details</summary><p>cinder-tyrant-rewards-0.0.1-mc1.20.1.zip · 2026-11-22 · 9.3 KiB · Client</p><p><a href="https://wiki.mcmods.esmp.app/assets/cinder-tyrant-rewards-0.0.1-mc1.20.1.zip">Direct ZIP for server configuration</a> · SHA-1 <code>391fcd942cff0242381ad731f3d78305355b3840</code></p><p>Parent release · <a href="/projects/cinder-tyrant-server-edition/#file-9747605">Cinder Tyrant Server Edition 0.0.1 – Paper 1.20.1</a></p><a href="https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/9747630">Changelog on CurseForge</a></details></li><li class="file" id="file-9740372" data-record data-game="26.1.2" data-loader="" data-channel="Release" data-role="Primary" data-search="useful stuff server resources 0.0.1 - 26.1.2 useful-stuff-server-resources-26.1.2-0.0.1.zip 26.1.2 release useful stuff: server resources"><div><h3>Useful Stuff Server Resources 0.0.1 - 26.1.2</h3><p class="meta">26.1.2 · Release</p><p>Minecraft 26.1.2 warns about this older pack format. <a href="https://www.curseforge.com/minecraft/texture-packs/useful-stuff-server-resources/download/9855334">Download the corrected 0.0.2 pack</a>.</p></div>
 <a class="button" href="https://www.curseforge.com/minecraft/texture-packs/useful-stuff-server-resources/download/9740372" aria-label="Download Useful Stuff Server Resources 0.0.1 - 26.1.2">Download</a>
 <details><summary>File details</summary><p>useful-stuff-server-resources-26.1.2-0.0.1.zip · 2026-11-21 · 27.9 KiB</p><a href="https://www.curseforge.com/minecraft/texture-packs/useful-stuff-server-resources/files/9740372">Changelog on CurseForge</a></details></li></ul></section></main>
-<footer class="foot"><div class="wrap"><span>Minecraft projects by Pixistone (TurtleThePro820).</span><nav aria-label="Footer"><a href="https://wiki.mcmods.esmp.app/">Mod guides</a><a href="https://esmp.app/">ESMP</a></nav></div></footer></body></html>
+<footer class="foot"><div class="wrap"><span>Minecraft projects by Pixistone (TurtleThePro820).</span><nav aria-label="Footer"><a href="https://wiki.mcmods.esmp.app/">Mod guides</a><a href="https://esmp.app/">ESMP</a></nav><div class="font-panel" data-font-panel role="group" aria-labelledby="font-override-label" hidden>
+  <div class="font-info">
+    <label id="font-override-label" for="font-choice">Font override</label>
+    <div class="font-state"><span role="status" aria-live="polite" aria-atomic="true" data-font-status>Site default</span>
+      <button type="button" class="font-reset" data-font-reset hidden>Reset</button>
+    </div>
+  </div>
+  <div class="font-controls">
+    <div class="font-slot">
+      <select id="font-choice" data-font-select>
+        <option value="zen">Zen Kaku Gothic Antique</option>
+        <option value="orbitron">Orbitron</option>
+        <option value="dm">DM Sans</option>
+        <option value="system">System sans</option>
+        <option value="serif">Serif</option>
+        <option value="mono">Monospace</option>
+      </select>
+    </div>
+    <div class="font-switch">
+      <button class="font-override" type="button" data-font-apply>Override</button>
+      <span class="font-lamp" aria-hidden="true"></span>
+    </div>
+  </div>
+</div></div></footer></body></html>

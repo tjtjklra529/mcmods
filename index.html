@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minecraft downloads · Pixistone</title><meta name="description" content="Minecraft mods, modpacks, resource packs and server plugins by Pixistone (TurtleThePro820). Choose your Minecraft version and download from CurseForge.">
 <link rel="canonical" href="https://mcmods.esmp.app/"><meta property="og:title" content="Minecraft downloads · Pixistone"><meta property="og:description" content="Minecraft mods, modpacks, resource packs and server plugins by Pixistone (TurtleThePro820). Choose your Minecraft version and download from CurseForge."><meta property="og:type" content="website"><meta property="og:url" content="https://mcmods.esmp.app/"><meta property="og:image" content="https://mcmods.esmp.app/assets/cinder-arena.png"><meta property="og:image:alt" content="The Cinder Tyrant between two blazing braziers in its stone arena.">
-<link rel="preload" href="/assets/fonts/orbitron.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/filter.js"></script></head>
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/font-override.css"><script src="/assets/font-override.js"></script><script defer src="/assets/filter.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap"><a class="wordmark" href="/">Pixistone</a><nav aria-label="Primary"><a href="/#projects" aria-current="page">Downloads</a><a href="https://wiki.mcmods.esmp.app/">Mod guides</a></nav></div></header>
 <main class="wrap" id="main"><section class="hero"><div><p class="byline">Pixistone / TurtleThePro820</p>
 <h1>Minecraft<br><span>downloads</span></h1><p class="hero-copy">Choose your Minecraft version and loader to find my mods, modpacks, server plugins and resource packs on CurseForge.</p>
@@ -158,4 +158,27 @@
 <img class="cover" width="144" height="144" loading="lazy" src="/assets/covers/more-ores-more-fun-adventure-addons.png" alt="">
 <h3><a href="https://wiki.mcmods.esmp.app/mods/more-ores-more-fun-adventure-addons/">More Ores More Fun – Adventure Add-ons</a></h3></div><p>The All-in-One Beta includes all six adventure modules, from ore surveying to canopy travel.</p>
 <div class="card-action" data-included-loader="Fabric"><a href="https://www.curseforge.com/minecraft/mc-mods/more-ores-more-fun/download/8909876">Download More Ores More Fun for Fabric</a><a class="install-link" data-install-project="/projects/more-ores-more-fun/" data-required-files="8909876" href="/projects/more-ores-more-fun/#file-8909876" aria-label="Install requirements for More Ores More Fun 0.1.1 - All-in-One Beta">Install requirements</a><span class="meta">1.20.1 · Fabric · Beta</span></div><div class="card-action" data-included-loader="Quilt"><a href="https://www.curseforge.com/minecraft/mc-mods/more-ores-more-fun/download/10003144">Download More Ores More Fun for Quilt</a><a class="install-link" data-install-project="/projects/more-ores-more-fun/" data-required-files="10003144" href="/projects/more-ores-more-fun/#file-10003144" aria-label="Install requirements for More Ores More Fun 0.0.1 · Quilt 1.20.1">Install requirements</a><span class="meta">1.20.1 · Quilt · Release</span></div></article></div></section></main>
-<footer class="foot"><div class="wrap"><span>Minecraft projects by Pixistone (TurtleThePro820).</span><nav aria-label="Footer"><a href="https://wiki.mcmods.esmp.app/">Mod guides</a><a href="https://esmp.app/">ESMP</a></nav></div></footer></body></html>
+<footer class="foot"><div class="wrap"><span>Minecraft projects by Pixistone (TurtleThePro820).</span><nav aria-label="Footer"><a href="https://wiki.mcmods.esmp.app/">Mod guides</a><a href="https://esmp.app/">ESMP</a></nav><div class="font-panel" data-font-panel role="group" aria-labelledby="font-override-label" hidden>
+  <div class="font-info">
+    <label id="font-override-label" for="font-choice">Font override</label>
+    <div class="font-state"><span role="status" aria-live="polite" aria-atomic="true" data-font-status>Site default</span>
+      <button type="button" class="font-reset" data-font-reset hidden>Reset</button>
+    </div>
+  </div>
+  <div class="font-controls">
+    <div class="font-slot">
+      <select id="font-choice" data-font-select>
+        <option value="zen">Zen Kaku Gothic Antique</option>
+        <option value="orbitron">Orbitron</option>
+        <option value="dm">DM Sans</option>
+        <option value="system">System sans</option>
+        <option value="serif">Serif</option>
+        <option value="mono">Monospace</option>
+      </select>
+    </div>
+    <div class="font-switch">
+      <button class="font-override" type="button" data-font-apply>Override</button>
+      <span class="font-lamp" aria-hidden="true"></span>
+    </div>
+  </div>
+</div></div></footer></body></html>

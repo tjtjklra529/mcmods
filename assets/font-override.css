@@ -1,0 +1,100 @@
+@font-face {
+  font-family: "Zen Kaku Gothic Antique";
+  src: url("fonts/zen/zen-kaku-gothic-antique-400.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Zen Kaku Gothic Antique";
+  src: url("fonts/zen/zen-kaku-gothic-antique-500.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Zen Kaku Gothic Antique";
+  src: url("fonts/zen/zen-kaku-gothic-antique-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Zen Kaku Gothic Antique";
+  src: url("fonts/zen/zen-kaku-gothic-antique-900.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+:root { --font: "Zen Kaku Gothic Antique", system-ui, sans-serif; font-family: var(--font); }
+:root[data-font="orbitron"] { --font: "Orbitron", system-ui, sans-serif; }
+:root[data-font="dm"] { --font: "DM Sans", system-ui, sans-serif; }
+:root[data-font="system"] { --font: system-ui, sans-serif; }
+:root[data-font="serif"] { --font: Georgia, "Times New Roman", serif; }
+:root[data-font="mono"] { --font: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.font-panel {
+  flex: 1 0 100%; min-width: 0; width: 100%; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: .75rem 2rem;
+  padding-top: 1.15rem; border-top: 1px solid var(--rule); color: var(--ink);
+  font-size: 1rem; line-height: 1.45;
+}
+.font-info label { color: var(--forest); font-size: 1.1rem; font-weight: 700; }
+.font-state { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .9rem; min-height: 1.9rem; font-size: .9rem; color: var(--muted); }
+.font-reset { padding: .2rem .1rem; color: var(--copper); background: none; border: 0; text-decoration: underline; text-underline-offset: .2em; font-weight: 700; }
+.font-reset:hover { color: var(--forest); }
+.font-controls { display: flex; flex: 0 1 29rem; min-width: 0; align-items: center; gap: 1rem; }
+.font-slot { flex: 1; position: relative; min-width: 0; }
+.font-slot::after { content: ""; pointer-events: none; position: absolute; right: 1.1rem; top: 50%; width: .44rem; height: .44rem; border: solid var(--forest); border-width: 0 2px 2px 0; transform: translateY(-70%) rotate(45deg); }
+.font-slot select {
+  display: block; width: 100%; min-width: 0; min-height: 3rem; padding: .55rem 2.45rem .55rem .85rem;
+  appearance: none; background: #fffef8; color: var(--ink); font: inherit; font-weight: 500;
+  cursor: pointer; border: 1px solid #879784; border-radius: .45rem;
+}
+.font-slot select:hover { border-color: var(--forest); }
+.font-switch {
+  flex: none; display: grid; justify-items: center; gap: .62rem;
+  border: 1px solid #879784; border-radius: .95rem; padding: .4rem .42rem .45rem;
+  background: linear-gradient(#f7f8ec, #d6dac8); box-shadow: inset 0 1px #fff, 0 2px 0 #99a58d;
+}
+.font-override {
+  min-width: 7.6rem; min-height: 2.8rem; padding: .48rem 1rem .56rem; cursor: pointer;
+  font: inherit; font-size: .94rem; font-weight: 900; color: #fffef8;
+  border: 1px solid #821e18; border-radius: .61rem;
+  background: linear-gradient(#d2382b, #b8201a 62%);
+  box-shadow: inset 0 2px 0 #f3775b, 0 3px 0 #791810, 0 4px 2px #182f2340;
+  text-shadow: 0 1px 1px #741312;
+}
+.font-override:hover { background: linear-gradient(#da3d2c, #c4241b 65%); }
+.font-override:active { transform: translateY(3px); box-shadow: inset 0 2px 4px #751b18, 0 1px 0 #791810; }
+.font-lamp {
+  display: block; width: 2.65rem; height: .46rem; border-radius: .5rem;
+  border: 1px solid #273c33; background: #68786b; box-shadow: inset 0 2px 2px #23312a99, 0 1px 0 #fff;
+}
+.font-panel[data-lit="on"] .font-lamp {
+  background: #c5ff76; border-color: #376329;
+  box-shadow: inset 0 1px 0 #f2ffdc, 0 0 0 1px #6d965055, 0 0 8px 2px #9ae446ad;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .font-override { transition: transform 80ms ease-out, box-shadow 80ms ease-out; }
+  .font-lamp { transition: background-color .15s, box-shadow .15s; }
+}
+@media (max-width: 52rem) {
+  .font-controls { flex-basis: 100%; }
+}
+@media (max-width: 34rem) {
+  .font-controls { flex-direction: column; align-items: stretch; gap: .8rem; }
+  .font-switch { align-self: flex-start; }
+  .font-slot select { font-size: 1rem; }
+}
+@media (forced-colors: active) {
+  .font-lamp { border: 2px solid ButtonText; }
+  .font-panel[data-lit="on"] .font-lamp { background: Highlight; forced-color-adjust: none; }
+}
+@media print { .font-panel { display: none; } }

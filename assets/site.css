@@ -16,7 +16,7 @@
   --tint: #e9ecdf;
   --lime: #d8eb98;
   --copper: #944c2a;
-  font: 100%/1.6 Orbitron, system-ui, sans-serif;
+  font: 100%/1.6 "Zen Kaku Gothic Antique", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); }

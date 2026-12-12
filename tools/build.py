@@ -9,6 +9,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 WIKI = "https://wiki.mcmods.esmp.app"
+FONT_PANEL = (ROOT / "tools/font-panel.html").read_text(encoding="utf-8").strip()
 SITE = "https://mcmods.esmp.app"
 GUIDES = json.loads((ROOT / "tools/guide-map.json").read_text(encoding="utf-8"))
 ORDER = [1762839, 1700306, 1720494, 1699936, 1823067, 1702292, 1822077, 1699972]
@@ -46,10 +47,10 @@ def page(title, summary, route, body, home=False, preview=None):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{h(title)} · Pixistone</title><meta name="description" content="{h(summary)}">
 <link rel="canonical" href="{SITE}{h(route)}"><meta property="og:title" content="{h(title)} · Pixistone"><meta property="og:description" content="{h(summary)}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{h(route)}">{preview_tags}
-<link rel="preload" href="/assets/fonts/orbitron.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/filter.js"></script></head>
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/font-override.css"><script src="/assets/font-override.js"></script><script defer src="/assets/filter.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap"><a class="wordmark" href="/">Pixistone</a><nav aria-label="Primary"><a href="/#projects" aria-current="{'page' if home else 'location'}">Downloads</a><a href="{WIKI}/">Mod guides</a></nav></div></header>
 <main class="wrap" id="main">{body}</main>
-<footer class="foot"><div class="wrap"><span>Minecraft projects by Pixistone (TurtleThePro820).</span><nav aria-label="Footer"><a href="{WIKI}/">Mod guides</a><a href="https://esmp.app/">ESMP</a></nav></div></footer></body></html>'''
+<footer class="foot"><div class="wrap"><span>Minecraft projects by Pixistone (TurtleThePro820).</span><nav aria-label="Footer"><a href="{WIKI}/">Mod guides</a><a href="https://esmp.app/">ESMP</a></nav>{FONT_PANEL}</div></footer></body></html>'''
 
 
 def options(name, title, values, all_label):

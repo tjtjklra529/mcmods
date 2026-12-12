@@ -1,0 +1,81 @@
+// Apply the saved typeface before the first paint. Only a fixed font key is stored.
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const allowed = new Set(['zen', 'orbitron', 'dm', 'system', 'serif', 'mono']);
+  const key = 'pixistone_font_v1';
+  const shared = ['mcmods.esmp.app', 'wiki.mcmods.esmp.app'].includes(location.hostname);
+
+  function read() {
+    try {
+      const value = shared
+        ? document.cookie.split(';').map(part => part.trim()).find(part => part.startsWith(key + '='))?.slice(key.length + 1)
+        : localStorage.getItem(key);
+      return allowed.has(value) ? value : '';
+    } catch { return ''; }
+  }
+
+  function save(value) {
+    try {
+      if (shared) {
+        const age = value ? 31536000 : 0;
+        document.cookie = key + '=' + value + '; Path=/; Domain=mcmods.esmp.app; Max-Age=' + age + '; SameSite=Lax; Secure';
+      } else if (value) localStorage.setItem(key, value);
+      else localStorage.removeItem(key);
+      return read() === value;
+    } catch { return false; }
+  }
+
+  function apply(value) {
+    if (value) root.dataset.font = value;
+    else delete root.dataset.font;
+  }
+
+  let active = read();
+  apply(active);
+  document.addEventListener('DOMContentLoaded', () => {
+    const panel = document.querySelector('[data-font-panel]');
+    if (!panel) return;
+    const select = panel.querySelector('[data-font-select]');
+    const reset = panel.querySelector('[data-font-reset]');
+    const status = panel.querySelector('[data-font-status]');
+    const names = new Map([...select.options].map(o => [o.value, o.textContent]));
+    let saved = true;
+
+    function show() {
+      select.value = active || 'zen';
+      panel.dataset.lit = active ? 'on' : 'off';
+      reset.hidden = !active;
+      const label = active ? 'On · ' + names.get(active) : 'Site default';
+      status.textContent = saved ? label : label + ' · This page only';
+    }
+
+    function commit(value) {
+      if (value && !allowed.has(value)) return;
+      active = value;
+      saved = save(value);
+      apply(value);
+      show();
+    }
+
+    panel.querySelector('[data-font-apply]').addEventListener('click', () => commit(select.value));
+    reset.addEventListener('click', () => {
+      commit('');
+      select.focus({preventScroll: true});
+    });
+    function sync() {
+      if (!saved) return;
+      const next = read();
+      if (next === active) return;
+      active = next;
+      apply(next);
+      show();
+    }
+    window.addEventListener('pageshow', sync);
+    window.addEventListener('focus', sync);
+    window.addEventListener('storage', sync);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
+    show();
+    panel.hidden = false;
+  }, {once: true});
+})();
