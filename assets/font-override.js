@@ -71,7 +71,19 @@
       apply(next);
       show();
     }
-    window.addEventListener('pageshow', sync);
+    // History navigation can restore an old form value after pageshow.
+    // Keep the saved choice in charge until the visitor picks a new one.
+    select.autocomplete = 'off';
+    let restoreTimer;
+    function cancelRestore() { clearTimeout(restoreTimer); }
+    select.addEventListener('input', cancelRestore);
+    select.addEventListener('change', cancelRestore);
+    window.addEventListener('pageshow', () => {
+      cancelRestore();
+      sync();
+      select.value = active || 'zen';
+      restoreTimer = setTimeout(() => { select.value = active || 'zen'; }, 0);
+    });
     window.addEventListener('focus', sync);
     window.addEventListener('storage', sync);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
