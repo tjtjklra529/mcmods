@@ -18957,13 +18957,19 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854569,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854569"
             },
             {
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 4902659,
+              "fileLabel": "Fabric API 0.77.0+1.19.2",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/4902659"
             }
           ],
           "gameVersionTags": [
@@ -18971,7 +18977,8 @@
             "Fabric",
             "1.19.2",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9364773,
@@ -19003,13 +19010,19 @@
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 8784061,
+              "fileLabel": "Fabric API 0.92.12+1.20.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8784061"
             },
             {
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854559,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854559"
             }
           ],
           "gameVersionTags": [
@@ -19017,7 +19030,8 @@
             "Fabric",
             "1.20.1",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9364497,
@@ -19049,13 +19063,19 @@
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 4905493,
+              "fileLabel": "Fabric API 0.91.1+1.20.3",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/4905493"
             },
             {
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854613,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854613"
             }
           ],
           "gameVersionTags": [
@@ -19063,7 +19083,8 @@
             "Fabric",
             "1.20.3",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9355064,
@@ -19095,13 +19116,19 @@
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 6674317,
+              "fileLabel": "Fabric API 0.97.3+1.20.4",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6674317"
             },
             {
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854605,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854605"
             }
           ],
           "gameVersionTags": [
@@ -19109,7 +19136,8 @@
             "Fabric",
             "1.20.4",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127990,
@@ -19141,13 +19169,19 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854609,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854609"
             },
             {
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 7853579,
+              "fileLabel": "Fabric API 0.145.1+26.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/7853579"
             }
           ],
           "gameVersionTags": [
@@ -19155,7 +19189,8 @@
             "Fabric",
             "Server",
             "26.1"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127942,
@@ -19187,13 +19222,19 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854602,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854602"
             },
             {
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 8831744,
+              "fileLabel": "Fabric API 0.155.3+26.1.2",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8831744"
             }
           ],
           "gameVersionTags": [
@@ -19201,7 +19242,8 @@
             "Fabric",
             "Server",
             "26.1.2"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127858,
@@ -19232,20 +19274,27 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854533,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854533"
             },
             {
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 8913446,
+              "fileLabel": "Fabric API 0.161.0+26.2",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8913446"
             }
           ],
           "gameVersionTags": [
             "Fabric",
             "Server",
             "26.2"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127731,
@@ -19277,13 +19326,19 @@
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 8882089,
+              "fileLabel": "Fabric API 0.160.5+26.3",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8882089"
             },
             {
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9861917,
+              "fileLabel": "Grand Workshop Core 0.9.2",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9861917"
             }
           ],
           "gameVersionTags": [
@@ -19291,7 +19346,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127617,
@@ -19455,13 +19511,19 @@
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 6720807,
+              "fileLabel": "Fabric API 0.128.2+1.21.6",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6720807"
             },
             {
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854620,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854620"
             }
           ],
           "gameVersionTags": [
@@ -19469,7 +19531,8 @@
             "Fabric",
             "1.21.6",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127169,
@@ -19501,13 +19564,19 @@
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 6863303,
+              "fileLabel": "Fabric API 0.119.4+1.21.4",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6863303"
             },
             {
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854617,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854617"
             }
           ],
           "gameVersionTags": [
@@ -19515,7 +19584,8 @@
             "Fabric",
             "1.21.4",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9126883,
@@ -20390,7 +20460,20 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854569,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854569"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 4902659,
+              "fileLabel": "Fabric API 0.77.0+1.19.2 (required by Core)",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/4902659",
+              "viaCoreFileId": 9854569
             }
           ],
           "gameVersionTags": [
@@ -20398,7 +20481,8 @@
             "Fabric",
             "1.19.2",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9364781,
@@ -20485,7 +20569,20 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854613,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854613"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 4905493,
+              "fileLabel": "Fabric API 0.91.1+1.20.3 (required by Core)",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/4905493",
+              "viaCoreFileId": 9854613
             }
           ],
           "gameVersionTags": [
@@ -20493,7 +20590,8 @@
             "Fabric",
             "1.20.3",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9355069,
@@ -20525,7 +20623,20 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854605,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854605"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 6674317,
+              "fileLabel": "Fabric API 0.97.3+1.20.4 (required by Core)",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6674317",
+              "viaCoreFileId": 9854605
             }
           ],
           "gameVersionTags": [
@@ -20533,7 +20644,8 @@
             "Fabric",
             "1.20.4",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127996,
@@ -20565,7 +20677,20 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854609,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854609"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 7853579,
+              "fileLabel": "Fabric API 0.145.1+26.1 (required by Core)",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/7853579",
+              "viaCoreFileId": 9854609
             }
           ],
           "gameVersionTags": [
@@ -20573,7 +20698,8 @@
             "Fabric",
             "Server",
             "26.1"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127955,
@@ -20605,7 +20731,20 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854602,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854602"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8831744,
+              "fileLabel": "Fabric API 0.155.3+26.1.2 (required by Core)",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8831744",
+              "viaCoreFileId": 9854602
             }
           ],
           "gameVersionTags": [
@@ -20613,7 +20752,8 @@
             "Fabric",
             "Server",
             "26.1.2"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127870,
@@ -20645,7 +20785,20 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854533,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854533"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8913446,
+              "fileLabel": "Fabric API 0.161.0+26.2 (required by Core)",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8913446",
+              "viaCoreFileId": 9854533
             }
           ],
           "gameVersionTags": [
@@ -20653,7 +20806,8 @@
             "Fabric",
             "Server",
             "26.2"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127740,
@@ -20685,7 +20839,20 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9861917,
+              "fileLabel": "Grand Workshop Core 0.9.2",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9861917"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8882089,
+              "fileLabel": "Fabric API 0.160.5+26.3 (required by Core)",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8882089",
+              "viaCoreFileId": 9861917
             }
           ],
           "gameVersionTags": [
@@ -20693,7 +20860,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127628,
@@ -20839,7 +21007,20 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854620,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854620"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 6720807,
+              "fileLabel": "Fabric API 0.128.2+1.21.6 (required by Core)",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6720807",
+              "viaCoreFileId": 9854620
             }
           ],
           "gameVersionTags": [
@@ -20847,7 +21028,8 @@
             "Fabric",
             "1.21.6",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127177,
@@ -20879,7 +21061,20 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854617,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854617"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 6863303,
+              "fileLabel": "Fabric API 0.119.4+1.21.4 (required by Core)",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6863303",
+              "viaCoreFileId": 9854617
             }
           ],
           "gameVersionTags": [
@@ -20887,7 +21082,8 @@
             "Fabric",
             "1.21.4",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9126894,
@@ -20957,7 +21153,20 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854599,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854599"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 5605482,
+              "fileLabel": "Fabric API 0.102.0+1.21 (required by Core)",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/5605482",
+              "viaCoreFileId": 9854599
             }
           ],
           "gameVersionTags": [
@@ -20965,7 +21174,8 @@
             "Client",
             "Fabric",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9126889,
@@ -21052,7 +21262,20 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854467,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854467"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8525513,
+              "fileLabel": "Fabric API 0.141.6+1.21.11 (required by Core)",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8525513",
+              "viaCoreFileId": 9854467
             }
           ],
           "gameVersionTags": [
@@ -21060,7 +21283,8 @@
             "Fabric",
             "Server",
             "1.21.11"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         }
       ]
     },
@@ -23972,13 +24196,19 @@
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 8882089,
+              "fileLabel": "Fabric API 0.160.5+26.3",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8882089"
             },
             {
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9861917,
+              "fileLabel": "Grand Workshop Core 0.9.2",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9861917"
             }
           ],
           "gameVersionTags": [
@@ -23986,7 +24216,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9128010,
@@ -24018,13 +24249,19 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854609,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854609"
             },
             {
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 7853579,
+              "fileLabel": "Fabric API 0.145.1+26.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/7853579"
             }
           ],
           "gameVersionTags": [
@@ -24032,7 +24269,8 @@
             "Fabric",
             "Server",
             "26.1"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127969,
@@ -24064,13 +24302,19 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854602,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854602"
             },
             {
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 8831744,
+              "fileLabel": "Fabric API 0.155.3+26.1.2",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8831744"
             }
           ],
           "gameVersionTags": [
@@ -24078,7 +24322,8 @@
             "Fabric",
             "Server",
             "26.1.2"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127882,
@@ -24110,13 +24355,19 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854533,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854533"
             },
             {
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 8913446,
+              "fileLabel": "Fabric API 0.161.0+26.2",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8913446"
             }
           ],
           "gameVersionTags": [
@@ -24124,7 +24375,8 @@
             "Fabric",
             "Server",
             "26.2"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127792,
@@ -24200,13 +24452,19 @@
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 4902659,
+              "fileLabel": "Fabric API 0.77.0+1.19.2",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/4902659"
             },
             {
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854569,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854569"
             }
           ],
           "gameVersionTags": [
@@ -24214,7 +24472,8 @@
             "Fabric",
             "1.19.2",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127501,
@@ -24246,13 +24505,19 @@
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 6674317,
+              "fileLabel": "Fabric API 0.97.3+1.20.4",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6674317"
             },
             {
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854605,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854605"
             }
           ],
           "gameVersionTags": [
@@ -24260,7 +24525,8 @@
             "Fabric",
             "1.20.4",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127495,
@@ -24292,13 +24558,19 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854613,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854613"
             },
             {
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 4905493,
+              "fileLabel": "Fabric API 0.91.1+1.20.3",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/4905493"
             }
           ],
           "gameVersionTags": [
@@ -24306,7 +24578,8 @@
             "Fabric",
             "1.20.3",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127208,
@@ -24338,13 +24611,19 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854617,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854617"
             },
             {
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 6863303,
+              "fileLabel": "Fabric API 0.119.4+1.21.4",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6863303"
             }
           ],
           "gameVersionTags": [
@@ -24352,7 +24631,8 @@
             "Fabric",
             "1.21.4",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127198,
@@ -24384,13 +24664,19 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854620,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854620"
             },
             {
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 6720807,
+              "fileLabel": "Fabric API 0.128.2+1.21.6",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6720807"
             }
           ],
           "gameVersionTags": [
@@ -24398,7 +24684,8 @@
             "Fabric",
             "1.21.6",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9126927,
@@ -24430,13 +24717,19 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854559,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854559"
             },
             {
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 8784061,
+              "fileLabel": "Fabric API 0.92.12+1.20.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8784061"
             }
           ],
           "gameVersionTags": [
@@ -24444,7 +24737,8 @@
             "Fabric",
             "1.20.1",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9126925,
@@ -24476,13 +24770,19 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854599,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854599"
             },
             {
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 5605482,
+              "fileLabel": "Fabric API 0.102.0+1.21",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/5605482"
             }
           ],
           "gameVersionTags": [
@@ -24490,7 +24790,8 @@
             "Client",
             "Fabric",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9126920,
@@ -24522,13 +24823,19 @@
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 8786256,
+              "fileLabel": "Fabric API 0.116.17+1.21.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8786256"
             },
             {
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854564,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854564"
             }
           ],
           "gameVersionTags": [
@@ -24536,7 +24843,8 @@
             "Fabric",
             "1.21.1",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9126916,
@@ -24568,13 +24876,19 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854467,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854467"
             },
             {
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 8525513,
+              "fileLabel": "Fabric API 0.141.6+1.21.11",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8525513"
             }
           ],
           "gameVersionTags": [
@@ -24582,7 +24896,8 @@
             "Fabric",
             "Server",
             "1.21.11"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 8908233,
@@ -24897,13 +25212,19 @@
               "projectId": 306612,
               "relation": "Required dependency",
               "name": "Fabric API",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 8882089,
+              "fileLabel": "Fabric API 0.160.5+26.3",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8882089"
             },
             {
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9861917,
+              "fileLabel": "Grand Workshop Core 0.9.2",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9861917"
             }
           ],
           "gameVersionTags": [
@@ -24911,7 +25232,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9366598,
@@ -24943,7 +25265,20 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854569,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854569"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 4902659,
+              "fileLabel": "Fabric API 0.77.0+1.19.2 (required by Core)",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/4902659",
+              "viaCoreFileId": 9854569
             }
           ],
           "gameVersionTags": [
@@ -24951,7 +25286,8 @@
             "Fabric",
             "1.19.2",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9364813,
@@ -25038,7 +25374,20 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854613,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854613"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 4905493,
+              "fileLabel": "Fabric API 0.91.1+1.20.3 (required by Core)",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/4905493",
+              "viaCoreFileId": 9854613
             }
           ],
           "gameVersionTags": [
@@ -25046,7 +25395,8 @@
             "Fabric",
             "1.20.3",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9355074,
@@ -25078,7 +25428,20 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854605,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854605"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 6674317,
+              "fileLabel": "Fabric API 0.97.3+1.20.4 (required by Core)",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6674317",
+              "viaCoreFileId": 9854605
             }
           ],
           "gameVersionTags": [
@@ -25086,7 +25449,8 @@
             "Fabric",
             "1.20.4",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9128012,
@@ -25118,7 +25482,20 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854609,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854609"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 7853579,
+              "fileLabel": "Fabric API 0.145.1+26.1 (required by Core)",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/7853579",
+              "viaCoreFileId": 9854609
             }
           ],
           "gameVersionTags": [
@@ -25126,7 +25503,8 @@
             "Fabric",
             "Server",
             "26.1"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127973,
@@ -25158,7 +25536,20 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854602,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854602"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8831744,
+              "fileLabel": "Fabric API 0.155.3+26.1.2 (required by Core)",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8831744",
+              "viaCoreFileId": 9854602
             }
           ],
           "gameVersionTags": [
@@ -25166,7 +25557,8 @@
             "Fabric",
             "Server",
             "26.1.2"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127888,
@@ -25198,7 +25590,20 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854533,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854533"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8913446,
+              "fileLabel": "Fabric API 0.161.0+26.2 (required by Core)",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8913446",
+              "viaCoreFileId": 9854533
             }
           ],
           "gameVersionTags": [
@@ -25206,7 +25611,8 @@
             "Fabric",
             "Server",
             "26.2"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127808,
@@ -25390,7 +25796,20 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854620,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854620"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 6720807,
+              "fileLabel": "Fabric API 0.128.2+1.21.6 (required by Core)",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6720807",
+              "viaCoreFileId": 9854620
             }
           ],
           "gameVersionTags": [
@@ -25398,7 +25817,8 @@
             "Fabric",
             "1.21.6",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9127200,
@@ -25430,7 +25850,20 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854617,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854617"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 6863303,
+              "fileLabel": "Fabric API 0.119.4+1.21.4 (required by Core)",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/6863303",
+              "viaCoreFileId": 9854617
             }
           ],
           "gameVersionTags": [
@@ -25438,7 +25871,8 @@
             "Fabric",
             "1.21.4",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9126947,
@@ -25508,7 +25942,20 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854599,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854599"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 5605482,
+              "fileLabel": "Fabric API 0.102.0+1.21 (required by Core)",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/5605482",
+              "viaCoreFileId": 9854599
             }
           ],
           "gameVersionTags": [
@@ -25516,7 +25963,8 @@
             "Client",
             "Fabric",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9126937,
@@ -25548,7 +25996,20 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854564,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854564"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8786256,
+              "fileLabel": "Fabric API 0.116.17+1.21.1 (required by Core)",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8786256",
+              "viaCoreFileId": 9854564
             }
           ],
           "gameVersionTags": [
@@ -25556,7 +26017,8 @@
             "Fabric",
             "1.21.1",
             "Server"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         },
         {
           "id": 9126934,
@@ -25588,7 +26050,20 @@
               "projectId": 1700306,
               "relation": "Required dependency",
               "name": "Grand Workshop",
-              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop"
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileId": 9854467,
+              "fileLabel": "Grand Workshop Core 0.9.1",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/9854467"
+            },
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8525513,
+              "fileLabel": "Fabric API 0.141.6+1.21.11 (required by Core)",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8525513",
+              "viaCoreFileId": 9854467
             }
           ],
           "gameVersionTags": [
@@ -25596,7 +26071,8 @@
             "Fabric",
             "Server",
             "1.21.11"
-          ]
+          ],
+          "runtimeVersion": "Fabric Loader 0.19.5+"
         }
       ]
     },
