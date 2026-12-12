@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-12T17:24:01.171823+00:00",
+  "checkedAt": "2026-12-12T19:37:50.667251+00:00",
   "counts": {
     "projects": 18,
-    "files": 755,
-    "primaryFiles": 569,
+    "files": 756,
+    "primaryFiles": 570,
     "additionalFiles": 186
   },
   "projects": [
@@ -12664,6 +12664,75 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/474/639309517782725007.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop/",
       "files": [
+        {
+          "id": 10253738,
+          "name": "Grand Workshop Complete 0.9.2 · Fabric 1.21.8",
+          "filename": "grand-workshop-complete-mc1.21.8-0.9.2.jar",
+          "channel": "Release",
+          "date": "2026-12-12T19:29:35.06Z",
+          "bytes": 1337953,
+          "sha256": "41619b3a5a6758ad2c92194662ea9e95996548faf356c89ec6a4d96632db0395",
+          "gameVersions": [
+            "1.21.8"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10253738",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10253738",
+          "cdnUrl": "https://edge.forgecdn.net/files/10253/738/grand-workshop-complete-mc1.21.8-0.9.2.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "fileId": 7228829,
+              "relation": "Required dependency",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/7228829",
+              "fileLabel": "Fabric API 0.136.1+1.21.8"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.21.8",
+            "Server"
+          ],
+          "edition": "Complete",
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "installGuide": "/mods/grand-workshop/#install-complete-fabric-1-21-8",
+          "distinctApplianceRecipes": 16,
+          "bundledWorkshopModules": [
+            "gw_arcades",
+            "gw_climbworks",
+            "gw_companions",
+            "gw_conservatory",
+            "gw_cultivation",
+            "gw_gallery",
+            "gw_gardens",
+            "gw_hearthworks",
+            "gw_industry",
+            "gw_interiors",
+            "gw_lighting",
+            "gw_passageways",
+            "gw_pergolas",
+            "gw_roofs",
+            "gw_shutters",
+            "gw_signalworks",
+            "gw_stonework",
+            "gw_storage",
+            "gw_terraces"
+          ]
+        },
         {
           "id": 10228927,
           "name": "Porter Toolbox 0.0.1 for Minecraft 1.21.11 (Fabric)",
