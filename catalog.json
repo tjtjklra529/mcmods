@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-12T21:48:29.570833+00:00",
+  "checkedAt": "2026-12-12T22:46:22.169157+00:00",
   "counts": {
     "projects": 18,
-    "files": 760,
-    "primaryFiles": 572,
-    "additionalFiles": 188
+    "files": 762,
+    "primaryFiles": 573,
+    "additionalFiles": 189
   },
   "projects": [
     {
@@ -22227,6 +22227,84 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/485/639309518962243937.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/",
       "files": [
+        {
+          "id": 10258144,
+          "name": "Editable source for Hearthworks 0.0.1 on NeoForge 1.21",
+          "filename": "gw-hearthworks-neoforge-mc1.21-0.0.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-12T22:39:41.88Z",
+          "bytes": 298983,
+          "sha256": "547be1b62208577faf3942ea132a99c4e80dd8ea4339412049ec1c3a7e53612f",
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "NeoForge"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10258100,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/10258144",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/10258144",
+          "cdnUrl": "https://edge.forgecdn.net/files/10258/144/gw-hearthworks-neoforge-mc1.21-0.0.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "NeoForge",
+            "Server"
+          ]
+        },
+        {
+          "id": 10258100,
+          "name": "Grand Workshop Hearthworks 0.0.1 for NeoForge 1.21",
+          "filename": "gw-hearthworks-neoforge-mc1.21-0.0.1.jar",
+          "channel": "Release",
+          "date": "2026-12-12T22:38:59.553Z",
+          "bytes": 283419,
+          "sha256": "6c832a60e4c28b55273050f01c16dda75e1da3af7b6569255b5091d511e98950",
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "NeoForge"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/10258100",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/10258100",
+          "cdnUrl": "https://edge.forgecdn.net/files/10258/100/gw-hearthworks-neoforge-mc1.21-0.0.1.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 10024496,
+              "fileLabel": "Grand Workshop Core 0.0.1 for NeoForge 1.21",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10024496"
+            }
+          ],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "NeoForge",
+            "Server"
+          ],
+          "runtimeVersion": "NeoForge 21.0.167",
+          "distinctApplianceRecipes": 16,
+          "installGuide": "/mods/grand-workshop-hearthworks/#neoforge-1-21-installation",
+          "hearthworksNeo121": true,
+          "sourceFileId": 10258144
+        },
         {
           "id": 10245546,
           "name": "Editable source for Hearthworks 0.0.1 on Quilt 1.21",

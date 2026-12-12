@@ -621,6 +621,13 @@ def file_row(f, names, file_index, pack_library=False):
         _, newer = file_index[f["newerHearthworksFileId"]]
         requires += (f'<p>Hearthworks 0.0.1 requires Core 0.0.1. '
                      f'<a href="{url(newer["downloadUrl"])}">Download Hearthworks 0.0.2 for either Core version</a></p>')
+    if f.get("hearthworksNeo121"):
+        requires += ('<p>Install Hearthworks with Core on each client and the server. '
+                     'Grand Workshop Complete already includes both.</p>')
+        if "sourceFileId" in f:
+            _, archive = file_index[f["sourceFileId"]]
+            assert archive["role"] == "Source" and archive["parentId"] == f["id"]
+            requires += f'<p><a href="{url(archive["downloadUrl"])}">Editable Hearthworks source (ZIP)</a></p>'
     if f.get("quiltWorkshop121"):
         _, source = file_index[f["sourceFileId"]]
         assert source["parentId"] == f["id"] and source["role"] == "Source"
