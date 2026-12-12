@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-12T14:00:26.651762+00:00",
+  "checkedAt": "2026-12-12T16:09:27.812416+00:00",
   "counts": {
     "projects": 18,
-    "files": 751,
-    "primaryFiles": 567,
-    "additionalFiles": 184
+    "files": 753,
+    "primaryFiles": 568,
+    "additionalFiles": 185
   },
   "projects": [
     {
@@ -25724,6 +25724,92 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/488/639309519039767625.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-signalworks/",
       "files": [
+        {
+          "id": 10249219,
+          "name": "Editable source for Grand Workshop Signalworks 0.0.1 on Quilt 1.21",
+          "filename": "gw-signalworks-quilt-0.0.1-mc1.21-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-12T16:07:02.017Z",
+          "bytes": 369086,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10249208,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-signalworks/files/10249219",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-signalworks/download/10249219",
+          "cdnUrl": "https://edge.forgecdn.net/files/10249/219/gw-signalworks-quilt-0.0.1-mc1.21-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "Server",
+            "Quilt"
+          ],
+          "sha256": "79a13001277f33b69ba046a42ff819c9f98529dd2ad241a0edf215d318ffd7ca"
+        },
+        {
+          "id": 10249208,
+          "name": "Grand Workshop Signalworks 0.0.1 for Quilt 1.21",
+          "filename": "gw-signalworks-quilt-0.0.1-mc1.21.jar",
+          "channel": "Release",
+          "date": "2026-12-12T16:06:07.79Z",
+          "bytes": 345625,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "Quilt"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-signalworks/files/10249208",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-signalworks/download/10249208",
+          "cdnUrl": "https://edge.forgecdn.net/files/10249/208/gw-signalworks-quilt-0.0.1-mc1.21.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 5605482,
+              "fileLabel": "Fabric API 0.102.0+1.21",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/5605482"
+            },
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 10023252,
+              "fileLabel": "Grand Workshop Core 0.0.1 for Quilt 1.21",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10023252"
+            }
+          ],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "Server",
+            "Quilt"
+          ],
+          "sha256": "8b0edb935d34716db3a80a2506e60e90b4faf086c0837c9ba906637b3fa07068",
+          "quiltWorkshop121": "signalworks",
+          "sourceFileId": 10249219,
+          "runtimeVersion": "Quilt Loader 0.30.2",
+          "installGuide": "/mods/grand-workshop-signalworks/#quilt-1-21-installation"
+        },
         {
           "id": 10019478,
           "name": "Signalworks Floor Marker Arrows 0.0.1 for Minecraft 1.20.1",
