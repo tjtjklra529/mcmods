@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-12T07:09:02.765154+00:00",
+  "checkedAt": "2026-12-12T07:24:08.484417+00:00",
   "counts": {
     "projects": 18,
-    "files": 730,
+    "files": 733,
     "primaryFiles": 558,
-    "additionalFiles": 172
+    "additionalFiles": 175
   },
   "projects": [
     {
@@ -2454,6 +2454,93 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/",
       "files": [
         {
+          "id": 10239924,
+          "name": "Cinder Tyrant 1.2.1 for Fabric 1.21.8 – Editable Source",
+          "filename": "cinder-tyrant-1.2.1-mc1.21.8-fabric-source.zip",
+          "channel": "Release",
+          "date": "2026-12-12T07:17:57.437Z",
+          "bytes": 91932,
+          "gameVersions": [
+            "1.21.8"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10231014,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10239924",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10239924",
+          "cdnUrl": "https://edge.forgecdn.net/files/10239/924/cinder-tyrant-1.2.1-mc1.21.8-fabric-source.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.21.8",
+            "Server"
+          ],
+          "sha256": "1a7edd43316a9454de20c0e53cdb68f7eb078abe19693e33c396c4357b41fa2c"
+        },
+        {
+          "id": 10239921,
+          "name": "Cinder Tyrant 1.2.1 for Fabric 1.21.6 – Editable Source",
+          "filename": "cinder-tyrant-1.2.1-mc1.21.6-fabric-source.zip",
+          "channel": "Release",
+          "date": "2026-12-12T07:17:45.097Z",
+          "bytes": 91910,
+          "gameVersions": [
+            "1.21.6"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10231250,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10239921",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10239921",
+          "cdnUrl": "https://edge.forgecdn.net/files/10239/921/cinder-tyrant-1.2.1-mc1.21.6-fabric-source.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.21.6",
+            "Server"
+          ],
+          "sha256": "1f348df725d0b989968516d77b609124261a3b4f202f5bbd480502e133135347"
+        },
+        {
+          "id": 10239918,
+          "name": "Cinder Tyrant 1.2.1 for Fabric 1.21.7 – Editable Source",
+          "filename": "cinder-tyrant-1.2.1-mc1.21.7-fabric-source.zip",
+          "channel": "Release",
+          "date": "2026-12-12T07:17:22.477Z",
+          "bytes": 91913,
+          "gameVersions": [
+            "1.21.7"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10230723,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10239918",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10239918",
+          "cdnUrl": "https://edge.forgecdn.net/files/10239/918/cinder-tyrant-1.2.1-mc1.21.7-fabric-source.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.21.7",
+            "Server"
+          ],
+          "sha256": "2f75154b8ea91253fb048d30b93d50cf387a5bf10aff60a47ad9477dad1c7efb"
+        },
+        {
           "id": 10231250,
           "name": "Cinder Tyrant 1.2.1 for Fabric 1.21.6",
           "filename": "cinder-tyrant-1.2.1-mc1.21.6-fabric.jar",
@@ -2499,7 +2586,8 @@
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.16.14",
           "sha256": "d04629afba9ab762db2085941ac910b28664feb4b18bcaff29485656474af067",
-          "optionalPackId": 9972876
+          "optionalPackId": 9972876,
+          "sourceFileId": 10239921
         },
         {
           "id": 10231014,
@@ -2547,7 +2635,8 @@
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.16.14",
           "sha256": "9e6939e95170953f7b5358ae84637b5bce67607e5513064ede6c26e1094f3de4",
-          "optionalPackId": 9972876
+          "optionalPackId": 9972876,
+          "sourceFileId": 10239924
         },
         {
           "id": 10230723,
@@ -2595,7 +2684,8 @@
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.16.14",
           "sha256": "9c386387fb130ba8b8e7c534fb0f23266d241c5df88f0e3e745a8c2490e9f487",
-          "optionalPackId": 9972876
+          "optionalPackId": 9972876,
+          "sourceFileId": 10239918
         },
         {
           "id": 10018799,
