@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-12T19:37:50.667251+00:00",
+  "checkedAt": "2026-12-12T19:57:48.851850+00:00",
   "counts": {
     "projects": 18,
-    "files": 756,
+    "files": 757,
     "primaryFiles": 570,
-    "additionalFiles": 186
+    "additionalFiles": 187
   },
   "projects": [
     {
@@ -12664,6 +12664,35 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/474/639309517782725007.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop/",
       "files": [
+        {
+          "id": 10254387,
+          "name": "Grand Workshop Complete 0.9.2 · Fabric 1.21.8 · Editable Source",
+          "filename": "grand-workshop-complete-0.9.2-fabric-1.21.8-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-12T19:51:36.7Z",
+          "bytes": 2311361,
+          "sha256": "9e74bbbdb9828b6a5b34a230329ff3521faf6457c842b6d1e0be2ce4e23073df",
+          "gameVersions": [
+            "1.21.8"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10253738,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10254387",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10254387",
+          "cdnUrl": "https://edge.forgecdn.net/files/10254/387/grand-workshop-complete-0.9.2-fabric-1.21.8-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.21.8",
+            "Server"
+          ]
+        },
         {
           "id": 10253738,
           "name": "Grand Workshop Complete 0.9.2 · Fabric 1.21.8",
