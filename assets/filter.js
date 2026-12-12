@@ -136,19 +136,59 @@
     fileResults.hidden = !shown.size;
     return shown;
   }
+  // Interpret whole platform names on the homepage only. On a project page
+  // a dotted number might be a mod release, so keep its filename search literal.
+  const platformNames = new Map();
+  if (fileIndex) {
+    for (const key of ['game', 'loader']) {
+      for (const {value} of form.elements.namedItem(key).options) {
+        if (value) platformNames.set(value.toLowerCase(), {key, value});
+      }
+    }
+  }
+  function parseSearch(query) {
+    const tokens = query.split(/\s+/).filter(Boolean);
+    const words = [];
+    const typed = {};
+    let conflict = false;
+    for (let i = 0; i < tokens.length;) {
+      let found;
+      // Try "26.4 Snapshot 10" and "Legacy Fabric" before shorter terms.
+      for (let n = Math.min(3, tokens.length - i); n > 0; n--) {
+        const phrase = tokens.slice(i, i + n).join(' ').replace(/^mc(?=\d+\.)/, '');
+        found = platformNames.get(phrase);
+        if (found) {
+          i += n;
+          break;
+        }
+      }
+      if (!found) {
+        words.push(tokens[i++]);
+        continue;
+      }
+      const {key, value} = found;
+      if (key === 'game' && ['mc', 'minecraft'].includes(words.at(-1))) words.pop();
+      const previous = typed[key] || form.elements.namedItem(key).value;
+      if (previous && previous !== value) conflict = true;
+      typed[key] = value;
+    }
+    return {words, typed, conflict};
+  }
   function filter(updateUrl) {
     let visible = 0;
     const query = (form.elements.namedItem('q')?.value || '').trim().toLowerCase();
-    const words = query.split(/\s+/).filter(Boolean);
+    const {words, typed, conflict} = parseSearch(query);
     const selectedKind = form.elements.namedItem('kind')?.value;
-    const selectedGame = form.elements.namedItem('game')?.value;
-    const selectedLoader = form.elements.namedItem('loader')?.value;
-    const matchesPlatform = (game, loader) => (!selectedGame || selectedGame === game) && (!selectedLoader || selectedLoader === loader);
+    const selectedGame = typed.game || form.elements.namedItem('game')?.value;
+    const selectedLoader = typed.loader || form.elements.namedItem('loader')?.value;
+    const matchesPlatform = (game, loader) => !conflict && (!selectedGame || selectedGame === game) && (!selectedLoader || selectedLoader === loader);
     const coreOnly = words.includes('core') && !words.includes('complete');
     const completeOnly = words.includes('complete') && !words.includes('core');
     const exactFiles = showExactFiles(query, selectedKind, selectedGame, selectedLoader, matchesPlatform);
-    const matchesFilters = (facets, searchable) => words.every(word => searchable.includes(word)) && controls.every(control =>
-      control.name === 'q' || !control.value || (facets[control.name] || '').split('|').includes(control.value));
+    const matchesFilters = (facets, searchable) => !conflict && words.every(word => searchable.includes(word)) && controls.every(control => {
+      const value = typed[control.name] || control.value;
+      return control.name === 'q' || !value || (facets[control.name] || '').split('|').includes(value);
+    });
     for (const row of rows) {
       const correctPair = !row.hasAttribute('data-pairs') || !selectedGame || !selectedLoader ||
         row.dataset.pairs.split('|').includes(selectedGame + '~' + selectedLoader);
@@ -264,6 +304,9 @@
     count.textContent = totals.filter(([n]) => n).map(([n, label]) => countLabel(n, label)).join(' · ') ||
       (included ? countLabel(included, 'included download') :
         matchingBuildCount ? countLabel(matchingBuildCount, 'Complete build') : countLabel(0, noun));
+    const inferred = [typed.loader, typed.game].filter(Boolean).join(' ');
+    if (conflict) count.textContent = 'Search and filters disagree';
+    else if (inferred) count.textContent += ' · ' + inferred;
     empty.hidden = visible !== 0 || included !== 0 || matchingBuildCount !== 0 || packCount !== 0 || exactFiles.size !== 0;
     if (updateUrl) {
       const url = new URL(location.href);
