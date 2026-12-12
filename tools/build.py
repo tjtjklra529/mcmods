@@ -87,6 +87,20 @@ def download_platforms(files):
     return sorted({loader for file in files for _, loader in download_filter_pairs(file)}, key=natural)
 
 
+def server_artwork_groups(pairs):
+    """Keep versions together only when the plugin supports the same servers on each."""
+    platforms = {}
+    for game, server in pairs:
+        platforms.setdefault(game, set()).add(server)
+    groups = {}
+    for game in sorted(platforms, key=natural, reverse=True):
+        servers = tuple(sorted(platforms[game]))
+        groups.setdefault(servers, []).append(game)
+    for servers, games in groups.items():
+        scope = [f"{game}~{server}" for game, server in pairs if game in games]
+        yield scope, ", ".join(games), ", ".join(servers)
+
+
 def connect_server_artwork(file_index):
     """Relate exact published files without adding server loaders to client pack metadata."""
     rows = json.loads((ROOT / "tools/server-artwork.json").read_bytes())
@@ -877,11 +891,10 @@ def file_row(f, names, file_index, pack_library=False):
                       f'<a href="{WIKI}/mods/carry-quarry/#install-on-neoforge-for-minecraft-1-21-1">Installation</a></p>')
     for plugin_id, pairs in f.get("serverPlugins", {}).items():
         owner, plugin = file_index[plugin_id]
-        scoped = attrs(companion=[f"{g}~{l}" for g, l in pairs])
-        versions = ", ".join(sorted({g for g, _ in pairs}, key=natural, reverse=True))
-        platforms = ", ".join(sorted({l for _, l in pairs}))
-        pack_link += (f'<p {scoped}>For <a href="{local_route(owner)}#file-{plugin_id}">{h(owner["name"])}</a>'
-                      f' · {h(versions)} · {h(platforms)}</p>')
+        for scope, versions, platforms in server_artwork_groups(pairs):
+            scoped = attrs(companion=scope)
+            pack_link += (f'<p {scoped}>For <a href="{local_route(owner)}#file-{plugin_id}">{h(owner["name"])}</a>'
+                          f' · {h(versions)} · {h(platforms)}</p>')
     hosting = ""
     if f.get("worktableNames"):
         hosting = f'<p>SHA-256 <code>{h(f["sha256"])}</code></p>'
