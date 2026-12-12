@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-12T12:28:54.950068+00:00",
+  "checkedAt": "2026-12-12T13:06:30.946932+00:00",
   "counts": {
     "projects": 18,
-    "files": 745,
-    "primaryFiles": 564,
-    "additionalFiles": 181
+    "files": 749,
+    "primaryFiles": 566,
+    "additionalFiles": 183
   },
   "projects": [
     {
@@ -20361,6 +20361,92 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-cultivation/",
       "files": [
         {
+          "id": 10245373,
+          "name": "Editable source for Cultivation 0.0.1 on Quilt 1.21",
+          "filename": "gw-cultivation-quilt-0.0.1-mc1.21-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-12T12:57:12.743Z",
+          "bytes": 36066,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10245366,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/files/10245373",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/download/10245373",
+          "cdnUrl": "https://edge.forgecdn.net/files/10245/373/gw-cultivation-quilt-0.0.1-mc1.21-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "Server",
+            "Quilt"
+          ],
+          "sha256": "66ebddbc28e018278519f58311186d3a834ff79115cc6d514836219f4c646a07"
+        },
+        {
+          "id": 10245366,
+          "name": "Grand Workshop Cultivation 0.0.1 for Quilt 1.21",
+          "filename": "gw-cultivation-quilt-0.0.1-mc1.21.jar",
+          "channel": "Release",
+          "date": "2026-12-12T12:56:44.537Z",
+          "bytes": 25768,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "Quilt"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/files/10245366",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/download/10245366",
+          "cdnUrl": "https://edge.forgecdn.net/files/10245/366/gw-cultivation-quilt-0.0.1-mc1.21.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 5605482,
+              "fileLabel": "Fabric API 0.102.0+1.21",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/5605482"
+            },
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 10023252,
+              "fileLabel": "Grand Workshop Core 0.0.1 for Quilt 1.21",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10023252"
+            }
+          ],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "Server",
+            "Quilt"
+          ],
+          "sha256": "a13874b0f06d88556cd26bc5e06470610bbee7bca0670c2ec44c0a4f526c2f4c",
+          "quiltWorkshop121": "cultivation",
+          "sourceFileId": 10245373,
+          "runtimeVersion": "Quilt Loader 0.30.2",
+          "installGuide": "/mods/grand-workshop-cultivation/#quilt-1-21-installation"
+        },
+        {
           "id": 9983809,
           "name": "Grand Workshop Cultivation 0.0.2 editable source for Forge 1.20.1",
           "filename": "gw-cultivation-forge-0.0.2-mc1.20.1-sources.zip",
@@ -21809,6 +21895,92 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/485/639309518962243937.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/",
       "files": [
+        {
+          "id": 10245546,
+          "name": "Editable source for Hearthworks 0.0.1 on Quilt 1.21",
+          "filename": "gw-hearthworks-quilt-0.0.1-mc1.21-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-12T13:03:25.22Z",
+          "bytes": 316182,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10245542,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/10245546",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/10245546",
+          "cdnUrl": "https://edge.forgecdn.net/files/10245/546/gw-hearthworks-quilt-0.0.1-mc1.21-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "Server",
+            "Quilt"
+          ],
+          "sha256": "265150609881643ee9c25dc9b4ef30a1245822b011b4dcb8ad195e0c7a551408"
+        },
+        {
+          "id": 10245542,
+          "name": "Grand Workshop Hearthworks 0.0.1 for Quilt 1.21",
+          "filename": "gw-hearthworks-quilt-0.0.1-mc1.21.jar",
+          "channel": "Release",
+          "date": "2026-12-12T13:03:10.827Z",
+          "bytes": 297575,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "Quilt"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/10245542",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/10245542",
+          "cdnUrl": "https://edge.forgecdn.net/files/10245/542/gw-hearthworks-quilt-0.0.1-mc1.21.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 5605482,
+              "fileLabel": "Fabric API 0.102.0+1.21",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/5605482"
+            },
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 10023252,
+              "fileLabel": "Grand Workshop Core 0.0.1 for Quilt 1.21",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10023252"
+            }
+          ],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "Server",
+            "Quilt"
+          ],
+          "sha256": "4e08620fad288e8e03b5a1f09dd7555c197dbb32a1469ccccee244abb8606cf4",
+          "quiltWorkshop121": "hearthworks",
+          "sourceFileId": 10245546,
+          "runtimeVersion": "Quilt Loader 0.30.2",
+          "installGuide": "/mods/grand-workshop-hearthworks/#quilt-1-21-installation"
+        },
         {
           "id": 10001508,
           "name": "Grand Workshop: Hearthworks 0.0.2 for Forge 1.20.1 (editable source)",

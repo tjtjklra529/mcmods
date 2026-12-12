@@ -604,6 +604,13 @@ def file_row(f, names, file_index, pack_library=False):
         _, newer = file_index[f["newerHearthworksFileId"]]
         requires += (f'<p>Hearthworks 0.0.1 requires Core 0.0.1. '
                      f'<a href="{url(newer["downloadUrl"])}">Download Hearthworks 0.0.2 for either Core version</a></p>')
+    if f.get("quiltWorkshop121"):
+        _, source = file_index[f["sourceFileId"]]
+        assert source["parentId"] == f["id"] and source["role"] == "Source"
+        requires += (f'<p>Install all three JARs on each client and the server. '
+                     f'If you use Grand Workshop Complete, keep Fabric API and skip the separate '
+                     f'Core and {h(f["quiltWorkshop121"].title())} JARs. '
+                     f'<a href="{url(source["downloadUrl"])}">Editable source ZIP</a></p>')
     if f.get("standaloneCultivationCore") or f.get("cultivationFabricCore"):
         requires += (f'<p>Install Cultivation with its matching Core on each client and server. '
                      f'<a href="{WIKI}/mods/grand-workshop-cultivation/#cultivation-{f["id"]}">{h(loaders[0])} {h(games[0])} installation guide</a></p>')
