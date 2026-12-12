@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-12T22:46:22.169157+00:00",
+  "checkedAt": "2026-12-12T23:21:13.377836+00:00",
   "counts": {
     "projects": 18,
-    "files": 762,
-    "primaryFiles": 573,
-    "additionalFiles": 189
+    "files": 764,
+    "primaryFiles": 574,
+    "additionalFiles": 190
   },
   "projects": [
     {
@@ -20692,6 +20692,84 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/483/639309518914807415.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-cultivation/",
       "files": [
+        {
+          "id": 10259193,
+          "name": "Editable source for Cultivation 0.0.1 on NeoForge 1.21",
+          "filename": "gw-cultivation-neoforge-mc1.21-0.0.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-12T23:15:56.223Z",
+          "bytes": 32232,
+          "sha256": "447fb0af28d0e4ebd98bac113ec9677710c3d128f0d2e71554c2cfd2b8399180",
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "NeoForge"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10259178,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/files/10259193",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/download/10259193",
+          "cdnUrl": "https://edge.forgecdn.net/files/10259/193/gw-cultivation-neoforge-mc1.21-0.0.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "NeoForge",
+            "Server"
+          ]
+        },
+        {
+          "id": 10259178,
+          "name": "Grand Workshop Cultivation 0.0.1 for NeoForge 1.21",
+          "filename": "gw-cultivation-neoforge-mc1.21-0.0.1.jar",
+          "channel": "Release",
+          "date": "2026-12-12T23:15:24.03Z",
+          "bytes": 24121,
+          "sha256": "d91e5ba55133d33490ec7fd09e583e78a4045cdd99379bf04549238f5002df5b",
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "NeoForge"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/files/10259178",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-cultivation/download/10259178",
+          "cdnUrl": "https://edge.forgecdn.net/files/10259/178/gw-cultivation-neoforge-mc1.21-0.0.1.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 10024496,
+              "fileLabel": "Grand Workshop Core 0.0.1 for NeoForge 1.21",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10024496"
+            }
+          ],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "NeoForge",
+            "Server"
+          ],
+          "runtimeVersion": "NeoForge 21.0.167",
+          "cultivationVersion": "0.0.1",
+          "installGuide": "/mods/grand-workshop-cultivation/#neoforge-1-21-installation",
+          "cultivationNeo121": true,
+          "sourceFileId": 10259193
+        },
         {
           "id": 10245373,
           "name": "Editable source for Cultivation 0.0.1 on Quilt 1.21",
