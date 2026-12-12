@@ -563,7 +563,7 @@ def file_row(f, names, file_index, pack_library=False):
     if f.get("previousCinderFabricFileId"):
         game, = f["gameVersions"]
         _, earlier = file_index[f["previousCinderFabricFileId"]]
-        anchor = ("upgrade-a-fabric-world-to-cinder-tyrant-1-2-1" if game in {"1.21.2", "1.21.3", "1.21.6", "1.21.7", "1.21.8", "1.21.9", "1.21.10"}
+        anchor = ("upgrade-a-fabric-world-to-cinder-tyrant-1-2-1" if game in {"1.20.5", "1.20.6", "1.21.2", "1.21.3", "1.21.6", "1.21.7", "1.21.8", "1.21.9", "1.21.10"}
                   else "equip-a-cinder-heart-on-fabric-" + game.replace(".", "-"))
         links = [f'<a href="{WIKI}/mods/cinder-tyrant/?mc={game}#{anchor}">Equip a Heart and use a Kiln Shard</a>']
         if f.get("sourceFileId"):

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-12T10:56:07.664339+00:00",
+  "checkedAt": "2026-12-12T12:28:54.950068+00:00",
   "counts": {
     "projects": 18,
-    "files": 741,
-    "primaryFiles": 562,
-    "additionalFiles": 179
+    "files": 745,
+    "primaryFiles": 564,
+    "additionalFiles": 181
   },
   "projects": [
     {
@@ -2454,6 +2454,162 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/",
       "files": [
         {
+          "id": 10244776,
+          "name": "Cinder Tyrant 1.2.1 for Fabric 1.20.5 (editable source)",
+          "filename": "cinder-tyrant-1.2.1-mc1.20.5-fabric-source.zip",
+          "channel": "Release",
+          "date": "2026-12-12T12:22:54.817Z",
+          "bytes": 92538,
+          "gameVersions": [
+            "1.20.5"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10244764,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10244776",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10244776",
+          "cdnUrl": "https://edge.forgecdn.net/files/10244/776/cinder-tyrant-1.2.1-mc1.20.5-fabric-source.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.5",
+            "Server"
+          ],
+          "sha256": "e737c0c63f4c7897be82ab50b4626b5bf1b9e4512fd34916374db6ff421e6080"
+        },
+        {
+          "id": 10244774,
+          "name": "Cinder Tyrant 1.2.1 for Fabric 1.20.6 (editable source)",
+          "filename": "cinder-tyrant-1.2.1-mc1.20.6-fabric-source.zip",
+          "channel": "Release",
+          "date": "2026-12-12T12:22:52.36Z",
+          "bytes": 92543,
+          "gameVersions": [
+            "1.20.6"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10244759,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10244774",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10244774",
+          "cdnUrl": "https://edge.forgecdn.net/files/10244/774/cinder-tyrant-1.2.1-mc1.20.6-fabric-source.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.6",
+            "Server"
+          ],
+          "sha256": "4f94fa7487ac176535867876f1024960034164ba22d08d0aa97c65d98b6adc14"
+        },
+        {
+          "id": 10244764,
+          "name": "Cinder Tyrant 1.2.1 for Fabric 1.20.5",
+          "filename": "cinder-tyrant-1.2.1-mc1.20.5-fabric.jar",
+          "channel": "Release",
+          "date": "2026-12-12T12:22:17.5Z",
+          "bytes": 88542,
+          "gameVersions": [
+            "1.20.5"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10244764",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10244764",
+          "cdnUrl": "https://edge.forgecdn.net/files/10244/764/cinder-tyrant-1.2.1-mc1.20.5-fabric.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 5298700,
+              "fileLabel": "Fabric API 0.97.8+1.20.5",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/5298700"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.5",
+            "Server"
+          ],
+          "previousCinderFabricFileId": 9563528,
+          "runtimeProfile": "Fabric",
+          "runtimeVersion": "Fabric Loader 0.16.14",
+          "sha256": "d0c931ba900f1d9ebb3f5478dcda8481acd2448b05c8764521a57798b1fcc9e9",
+          "sourceFileId": 10244776,
+          "optionalPackId": 9972876
+        },
+        {
+          "id": 10244759,
+          "name": "Cinder Tyrant 1.2.1 for Fabric 1.20.6",
+          "filename": "cinder-tyrant-1.2.1-mc1.20.6-fabric.jar",
+          "channel": "Release",
+          "date": "2026-12-12T12:21:46.887Z",
+          "bytes": 88543,
+          "gameVersions": [
+            "1.20.6"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10244759",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10244759",
+          "cdnUrl": "https://edge.forgecdn.net/files/10244/759/cinder-tyrant-1.2.1-mc1.20.6-fabric.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 5577501,
+              "fileLabel": "Fabric API 0.100.8+1.20.6",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/5577501"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "1.20.6",
+            "Server"
+          ],
+          "previousCinderFabricFileId": 9563460,
+          "runtimeProfile": "Fabric",
+          "runtimeVersion": "Fabric Loader 0.16.14",
+          "sha256": "8214c17fa3eeb7aade8f77d5a754c1c0e3e6387b5c7f97f4891cd7418eb0c7db",
+          "sourceFileId": 10244774,
+          "optionalPackId": 9972876
+        },
+        {
           "id": 10242795,
           "name": "Cinder Tyrant 1.2.1 for Fabric 1.21.2 — Editable Source",
           "filename": "cinder-tyrant-1.2.1-mc1.21.2-fabric-source.zip",
@@ -3246,7 +3402,9 @@
             "1.21.9",
             "1.21.10",
             "1.21.3",
-            "1.21.2"
+            "1.21.2",
+            "1.20.6",
+            "1.20.5"
           ],
           "loaders": [
             "Fabric",
@@ -3339,6 +3497,14 @@
             [
               "1.21.2",
               "Fabric"
+            ],
+            [
+              "1.20.6",
+              "Fabric"
+            ],
+            [
+              "1.20.5",
+              "Fabric"
             ]
           ],
           "compatibleModFileIds": [
@@ -3357,7 +3523,9 @@
             10241370,
             10242073,
             10242738,
-            10242790
+            10242790,
+            10244759,
+            10244764
           ]
         },
         {
@@ -7940,7 +8108,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "newerCinderFabricFileId": 10244764
         },
         {
           "id": 9563503,
@@ -8031,7 +8200,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "newerCinderFabricFileId": 10244759
         },
         {
           "id": 9563363,
