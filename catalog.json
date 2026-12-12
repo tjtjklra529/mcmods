@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-12T13:06:30.946932+00:00",
+  "checkedAt": "2026-12-12T14:00:26.651762+00:00",
   "counts": {
     "projects": 18,
-    "files": 749,
-    "primaryFiles": 566,
-    "additionalFiles": 183
+    "files": 751,
+    "primaryFiles": 567,
+    "additionalFiles": 184
   },
   "projects": [
     {
@@ -24391,6 +24391,92 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/487/639309519013673395.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-passageways/",
       "files": [
+        {
+          "id": 10246600,
+          "name": "Editable source for Grand Workshop Passageways 0.0.1 on Quilt 1.21",
+          "filename": "gw-passageways-quilt-0.0.1-mc1.21-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-12T13:57:38.06Z",
+          "bytes": 400581,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10246584,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-passageways/files/10246600",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-passageways/download/10246600",
+          "cdnUrl": "https://edge.forgecdn.net/files/10246/600/gw-passageways-quilt-0.0.1-mc1.21-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "Server",
+            "Quilt"
+          ],
+          "sha256": "a7099902d0b72001d7a501d14bd764b37eeb6c5ed45e899f55350d1a940645f5"
+        },
+        {
+          "id": 10246584,
+          "name": "Grand Workshop Passageways 0.0.1 for Quilt 1.21",
+          "filename": "gw-passageways-quilt-0.0.1-mc1.21.jar",
+          "channel": "Release",
+          "date": "2026-12-12T13:56:42.97Z",
+          "bytes": 380727,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "Quilt"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-passageways/files/10246584",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-passageways/download/10246584",
+          "cdnUrl": "https://edge.forgecdn.net/files/10246/584/gw-passageways-quilt-0.0.1-mc1.21.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 5605482,
+              "fileLabel": "Fabric API 0.102.0+1.21",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/5605482"
+            },
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 10023252,
+              "fileLabel": "Grand Workshop Core 0.0.1 for Quilt 1.21",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10023252"
+            }
+          ],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "Server",
+            "Quilt"
+          ],
+          "sha256": "05ec484e51352f32ab86ded838b53ca9f57aa812a92c56f592cd4d27219e896c",
+          "quiltWorkshop121": "passageways",
+          "sourceFileId": 10246600,
+          "runtimeVersion": "Quilt Loader 0.30.2",
+          "installGuide": "/mods/grand-workshop-passageways/#quilt-1-21-installation"
+        },
         {
           "id": 10009988,
           "name": "Grand Workshop: Passageways 0.0.2 · Editable Forge 1.20.1 source",

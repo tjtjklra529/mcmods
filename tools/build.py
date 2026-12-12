@@ -931,9 +931,13 @@ def project_page(p, names, collection_section, file_index):
         selects += options("role", "File type", roles, "All files")
     controls = filters("Search files", selects, "Version or filename")
     guide = WIKI + "/mods/" + guide_slug(p) + "/"
+    horizon_link = (
+        '<a class="text-link" href="https://playhorizon.dev/mods/useful_stuff">Horizon edition for 26.3</a>'
+        if p["id"] == 1821831 else ""
+    )
     body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / {h(p["name"])}</p><header class="project-head">{cover(p, True)}<div>
 <p class="kind">{h(label(p["kind"]))}</p><h1>{h(p["name"])}</h1><p class="intro">{h(intro(p))}</p>
-<div class="action-set"><a class="text-link" href="{h(guide)}">Installation and guide</a><a class="text-link" href="{url(p["projectUrl"])}">CurseForge project</a></div></div></header>
+<div class="action-set"><a class="text-link" href="{h(guide)}">Installation and guide</a><a class="text-link" href="{url(p["projectUrl"])}">CurseForge project</a>{horizon_link}</div></div></header>
 <section class="library" id="files"><div class="section-heading"><h2>Downloads</h2><p class="total" role="status" data-count="file">{file_count(len(files))}</p></div>{controls}
 <p class="empty" data-empty hidden>No files match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index) for f in files)}</ul></section>{collection_section}'''
     return page(p["name"] + " downloads", intro(p), local_route(p), body, preview=cover_preview(p))
