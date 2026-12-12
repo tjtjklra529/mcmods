@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-12T16:09:27.812416+00:00",
+  "checkedAt": "2026-12-12T17:24:01.171823+00:00",
   "counts": {
     "projects": 18,
-    "files": 753,
-    "primaryFiles": 568,
-    "additionalFiles": 185
+    "files": 755,
+    "primaryFiles": 569,
+    "additionalFiles": 186
   },
   "projects": [
     {
@@ -19361,6 +19361,92 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/486/639309518988397452.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-companions/",
       "files": [
+        {
+          "id": 10250841,
+          "name": "Editable source for Grand Workshop Companions 0.0.1 on Quilt 1.21",
+          "filename": "gw-companions-quilt-0.0.1-mc1.21-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-12T17:16:53.087Z",
+          "bytes": 23926,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10250822,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-companions/files/10250841",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-companions/download/10250841",
+          "cdnUrl": "https://edge.forgecdn.net/files/10250/841/gw-companions-quilt-0.0.1-mc1.21-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "Server",
+            "Quilt"
+          ],
+          "sha256": "98428d7556c9b3cf7ffd31ecff0eb93765b7f3f0a01191966bbd8e4dd8e3d42f"
+        },
+        {
+          "id": 10250822,
+          "name": "Grand Workshop Companions 0.0.1 for Quilt 1.21",
+          "filename": "gw-companions-quilt-0.0.1-mc1.21.jar",
+          "channel": "Release",
+          "date": "2026-12-12T17:16:17.73Z",
+          "bytes": 12471,
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "Quilt"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-companions/files/10250822",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-companions/download/10250822",
+          "cdnUrl": "https://edge.forgecdn.net/files/10250/822/gw-companions-quilt-0.0.1-mc1.21.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 5605482,
+              "fileLabel": "Fabric API 0.102.0+1.21",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/5605482"
+            },
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 10023252,
+              "fileLabel": "Grand Workshop Core 0.0.1 for Quilt 1.21",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10023252"
+            }
+          ],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "Server",
+            "Quilt"
+          ],
+          "sha256": "115306e3a81ecef6f6052fd4ff990ccb09e4719d35194ba83b5d9debfdc9942d",
+          "quiltWorkshop121": "companions",
+          "sourceFileId": 10250841,
+          "runtimeVersion": "Quilt Loader 0.30.2",
+          "installGuide": "/mods/grand-workshop-companions/#quilt-1-21-installation"
+        },
         {
           "id": 10018575,
           "name": "Grand Workshop Companions 0.0.1 editable source for Forge 1.20.1",
