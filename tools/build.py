@@ -563,7 +563,9 @@ def file_row(f, names, file_index, pack_library=False):
     if f.get("previousCinderFabricFileId"):
         game, = f["gameVersions"]
         _, earlier = file_index[f["previousCinderFabricFileId"]]
-        links = [f'<a href="{WIKI}/mods/cinder-tyrant/?mc={game}#equip-a-cinder-heart-on-fabric-{game.replace(".", "-")}">Equip a Heart and use a Kiln Shard</a>']
+        anchor = ("upgrade-a-fabric-world-to-cinder-tyrant-1-2-1" if game in {"1.21.6", "1.21.7", "1.21.8"}
+                  else "equip-a-cinder-heart-on-fabric-" + game.replace(".", "-"))
+        links = [f'<a href="{WIKI}/mods/cinder-tyrant/?mc={game}#{anchor}">Equip a Heart and use a Kiln Shard</a>']
         if f.get("sourceFileId"):
             _, source = file_index[f["sourceFileId"]]
             assert source["parentId"] == f["id"]
@@ -572,7 +574,12 @@ def file_row(f, names, file_index, pack_library=False):
         requires += '<p>' + ' · '.join(links) + '</p>'
     elif f.get("newerCinderFabricFileId"):
         _, newer = file_index[f["newerCinderFabricFileId"]]
-        requires += f'<p>The Heart is a crafting ingredient in this release. <a href="{url(newer["downloadUrl"])}">Download 1.2.0 to equip it</a></p>'
+        game, = f["gameVersions"]
+        assert newer["gameVersions"] == [game] and newer["loaders"] == ["Fabric"]
+        match = re.fullmatch(r"cinder-tyrant-(\d+\.\d+\.\d+)-mc" + re.escape(game) + r"-fabric\.jar", newer["filename"])
+        if not match:
+            raise ValueError(f"Unexpected Cinder Tyrant upgrade for Fabric {game}")
+        requires += f'<p>The Heart is a crafting ingredient in this release. <a href="{url(newer["downloadUrl"])}">Download {match[1]} to equip it</a></p>'
     if f.get("previousPassagewaysFileId"):
         _, earlier = file_index[f["previousCompatibleCoreFileId"]]
         _, archive = file_index[f["sourceFileId"]]
@@ -765,6 +772,8 @@ def file_row(f, names, file_index, pack_library=False):
         if pack.get("relicOutlines"):
             pack_link = (f'<p><a href="{url(pack["downloadUrl"])}">{link_label}</a> · '
                          f'<a href="{WIKI}/mods/cinder-tyrant/#cinder-relic-outlines">How to enable it</a></p>')
+            if f.get("previousCinderFabricFileId"):
+                pack_link += '<p>Move Relic Outlines above Fabric Mods in the selected resource packs.</p>'
         if pack.get("porterToolbox"):
             assert f["id"] in pack["compatibleModFileIds"]
             pack_link += f'<p><a href="{WIKI}{h(f["toolboxGuide"])}">Enable the Porter Toolbox icon</a></p>'
