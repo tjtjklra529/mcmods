@@ -471,6 +471,14 @@ def file_row(f, names, file_index, pack_library=False):
         assert not f["dependencies"] and not f.get("optionalPackId") and "sourceFileId" not in f
         requires += ('<p>Use Java 21 and NeoForge 21.0.167. Put the boss JAR in the <code>mods</code> folder '
                      'on each client and the server. No other mod is required.</p>')
+    if f.get("installGuide")=="/mods/grand-workshop/#quilt-on-minecraft-1-21-1":
+        _, source = file_index[f["sourceFileId"]]
+        assert source["parentId"]==f["id"] and source["role"]=="Source"
+        assert f["edition"]=="Complete" and [d["fileId"] for d in f["dependencies"]]==[8786256]
+        requires += ('<p>Install Complete and Fabric API together on each client and the server. '
+                     'Use Java 21 and Quilt Loader 0.30.2. Complete already includes Core and all nineteen collections.</p>'
+                     f'<p><a href="{WIKI}/mods/grand-workshop/#complete-0-0-3-quilt-1-21-1-recipes">See the 80 corrected recipes</a>'
+                     f' · <a href="{url(source["downloadUrl"])}">Editable source ZIP</a></p>')
     if f.get("cinderQuilt1211"):
         _, editable = file_index[f["sourceFileId"]]
         assert editable["role"]=="Source" and editable["parentId"]==f["id"] and not f.get("optionalPackId")
