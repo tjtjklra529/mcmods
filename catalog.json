@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-13T06:48:11.944754+00:00",
+  "checkedAt": "2026-12-13T07:32:18.328772+00:00",
   "counts": {
     "projects": 18,
-    "files": 780,
-    "primaryFiles": 583,
-    "additionalFiles": 197
+    "files": 782,
+    "primaryFiles": 584,
+    "additionalFiles": 198
   },
   "projects": [
     {
@@ -12866,6 +12866,109 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/474/639309517782725007.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop/",
       "files": [
+        {
+          "id": 10269146,
+          "name": "Editable source for Grand Workshop Complete 0.9.3 on Fabric 1.21",
+          "filename": "grand-workshop-complete-0.9.3-mc1.21-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-13T07:23:38.283Z",
+          "bytes": 2183756,
+          "sha256": "46b68030822e4bf3c2dd42a82b4944253531b7a36d4ffec37426157cb06a7927",
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10269135,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10269146",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10269146",
+          "cdnUrl": "https://mediafilez.forgecdn.net/files/10269/146/grand-workshop-complete-0.9.3-mc1.21-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "Fabric",
+            "Server"
+          ]
+        },
+        {
+          "id": 10269135,
+          "name": "Grand Workshop Complete 0.9.3 for Minecraft 1.21 (Fabric)",
+          "filename": "grand-workshop-complete-0.9.3-mc1.21.jar",
+          "channel": "Release",
+          "date": "2026-12-13T07:22:42.287Z",
+          "bytes": 1306541,
+          "sha256": "6e2bcde5a9c42182c133303af3f5dafe309290addef32a4e9754a282d2eddeb9",
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10269135",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10269135",
+          "cdnUrl": "https://mediafilez.forgecdn.net/files/10269/135/grand-workshop-complete-0.9.3-mc1.21.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 5605482,
+              "fileLabel": "Fabric API 0.102.0+1.21",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/5605482"
+            }
+          ],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "Fabric",
+            "Server"
+          ],
+          "edition": "Complete",
+          "distinctApplianceRecipes": 16,
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "testedPlatforms": [
+            [
+              "1.21",
+              "Fabric"
+            ]
+          ],
+          "bundledWorkshopModules": [
+            "gw_arcades",
+            "gw_climbworks",
+            "gw_companions",
+            "gw_conservatory",
+            "gw_cultivation",
+            "gw_gallery",
+            "gw_gardens",
+            "gw_hearthworks",
+            "gw_industry",
+            "gw_interiors",
+            "gw_lighting",
+            "gw_passageways",
+            "gw_pergolas",
+            "gw_roofs",
+            "gw_shutters",
+            "gw_signalworks",
+            "gw_stonework",
+            "gw_storage",
+            "gw_terraces"
+          ],
+          "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-1-21",
+          "sourceFileId": 10269146
+        },
         {
           "id": 10268579,
           "name": "Editable source for Grand Workshop Complete 0.9.3 on Fabric 1.21.1",

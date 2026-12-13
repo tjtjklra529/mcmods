@@ -489,6 +489,15 @@ def file_row(f, names, file_index, pack_library=False):
                      'Keep this ZIP in the client’s resourcepacks folder and enable it above Fabric Mods.</p>'
                      f'<p><a href="{WIKI}/mods/grand-workshop/#complete-0-9-3-fabric-1-21-1-recipes">See the 80 corrected recipes</a>'
                      f' · <a href="{url(source["downloadUrl"])}">Editable source ZIP</a></p>')
+    if f.get("installGuide")=="/mods/grand-workshop/#fabric-on-minecraft-1-21":
+        _, source = file_index[f["sourceFileId"]]
+        assert source["parentId"]==f["id"] and source["role"]=="Source"
+        assert f["edition"]=="Complete" and [d["fileId"] for d in f["dependencies"]]==[5605482]
+        requires += ('<p>Install Complete and Fabric API together on each client and the server. '
+                     'Use Java 21 and Fabric Loader 0.19.5 or newer. Complete already includes Core and all nineteen collections.</p>'
+                     '<p>All five English worktable names are built in. You can disable the older English names pack.</p>'
+                     f'<p><a href="{WIKI}/mods/grand-workshop/?mc=1.21#complete-0-9-3-fabric-1-21-1-recipes">See the 80 corrected recipes</a>'
+                     f' · <a href="{url(source["downloadUrl"])}">Editable source ZIP</a></p>')
     if f.get("cinderQuilt1211"):
         _, editable = file_index[f["sourceFileId"]]
         assert editable["role"]=="Source" and editable["parentId"]==f["id"] and not f.get("optionalPackId")
