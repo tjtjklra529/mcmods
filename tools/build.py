@@ -463,6 +463,10 @@ def file_row(f, names, file_index, pack_library=False):
             links.append(label)
     technical = h(words([x for x in [date, weight, *extra] if x]))
     requires = '<p class="requirements">Requires ' + ", ".join(dependencies) + "</p>" if dependencies else ""
+    if f.get("carryNeo121"):
+        assert not f["dependencies"] and not f.get("optionalPackId") and "sourceFileId" not in f
+        requires += ('<p>Use Java 21 and NeoForge 21.0.167. Put this JAR in the <code>mods</code> folder '
+                     'on each client and the server. MixinExtras is included.</p>')
     if f.get("installGuide"):
         guide_games = " and ".join(games) if f.get("paperRevival005") else games[0]
         requires += f'<p><a href="{WIKI}{h(f["installGuide"])}">{h(loaders[0])} {h(guide_games)} installation guide</a></p>'
