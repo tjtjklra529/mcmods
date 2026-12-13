@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-13T02:16:49.676571+00:00",
+  "checkedAt": "2026-12-13T02:33:25.562179+00:00",
   "counts": {
     "projects": 18,
-    "files": 767,
-    "primaryFiles": 576,
+    "files": 768,
+    "primaryFiles": 577,
     "additionalFiles": 191
   },
   "projects": [
@@ -2491,6 +2491,44 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/509/639309520469036536.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/",
       "files": [
+        {
+          "id": 10264095,
+          "name": "Cinder Tyrant 0.0.1 for NeoForge 1.21",
+          "filename": "cinder-tyrant-neoforge-1.21-0.0.1.jar",
+          "channel": "Release",
+          "date": "2026-12-13T00:42:40.697Z",
+          "bytes": 81427,
+          "sha256": "d0e4a4683cd12b727019d6ca99864f42e55ac8be8af567fd95e411b6ed71f498",
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "NeoForge"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10264095",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10264095",
+          "cdnUrl": "https://edge.forgecdn.net/files/10264/95/cinder-tyrant-neoforge-1.21-0.0.1.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "NeoForge",
+            "Server"
+          ],
+          "runtimeVersion": "NeoForge 21.0.167",
+          "runtimeProfile": "NeoForge",
+          "installGuide": "/mods/cinder-tyrant/#neoforge-on-minecraft-1-21",
+          "cinderNeo121": true
+        },
         {
           "id": 10255074,
           "name": "Cinder Tyrant 1.2.2 for Fabric 1.21.11",
