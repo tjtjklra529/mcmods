@@ -643,6 +643,14 @@ def file_row(f, names, file_index, pack_library=False):
             _, archive = file_index[f["sourceFileId"]]
             assert archive["role"] == "Source" and archive["parentId"] == f["id"]
             requires += f'<p><a href="{url(archive["downloadUrl"])}">Editable Cultivation source (ZIP)</a></p>'
+    if module_key := f.get("workshopAddonNeo121"):
+        assert module_key in ("signalworks","companions") and f["dependencies"][0]["fileId"] == 10024496
+        requires += (f'<p>Install {module_key.capitalize()} with Grand Workshop Core on each client and the server. '
+                     'Grand Workshop Complete already includes both. Use Complete on its own.</p>')
+        if "sourceFileId" in f:
+            _, archive = file_index[f["sourceFileId"]]
+            assert archive["role"] == "Source" and archive["parentId"] == f["id"]
+            requires += f'<p><a href="{url(archive["downloadUrl"])}">Editable {module_key.capitalize()} source (ZIP)</a></p>'
     if f.get("passagewaysNeo121"):
         requires += ('<p>Install Passageways with Core on each client and the server. '
                      'Grand Workshop Complete already includes both.</p>')

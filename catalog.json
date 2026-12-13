@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-13T02:33:25.562179+00:00",
+  "checkedAt": "2026-12-13T03:03:16.161429+00:00",
   "counts": {
     "projects": 18,
-    "files": 768,
-    "primaryFiles": 577,
-    "additionalFiles": 191
+    "files": 772,
+    "primaryFiles": 579,
+    "additionalFiles": 193
   },
   "projects": [
     {
@@ -19684,6 +19684,83 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-companions/",
       "files": [
         {
+          "id": 10265949,
+          "name": "Editable source for Companions 0.0.1 on NeoForge 1.21",
+          "filename": "gw-companions-neoforge-mc1.21-0.0.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-13T02:57:33.16Z",
+          "bytes": 20048,
+          "sha256": "04699fbcdbfb8d95f7387116e1b8fe43178d334389f5fab94aaa71f58d1e72fd",
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "NeoForge"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10265934,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-companions/files/10265949",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-companions/download/10265949",
+          "cdnUrl": "https://edge.forgecdn.net/files/10265/949/gw-companions-neoforge-mc1.21-0.0.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "NeoForge",
+            "Server"
+          ]
+        },
+        {
+          "id": 10265934,
+          "name": "Grand Workshop Companions 0.0.1 for NeoForge 1.21",
+          "filename": "gw-companions-neoforge-mc1.21-0.0.1.jar",
+          "channel": "Release",
+          "date": "2026-12-13T02:56:39.543Z",
+          "bytes": 11404,
+          "sha256": "0ee5c8df471f40c47cac6d286271600e6acf227288a5b4ffaf23519a482b9e30",
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "NeoForge"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-companions/files/10265934",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-companions/download/10265934",
+          "cdnUrl": "https://edge.forgecdn.net/files/10265/934/gw-companions-neoforge-mc1.21-0.0.1.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 10024496,
+              "fileLabel": "Grand Workshop Core 0.0.1 for NeoForge 1.21",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10024496"
+            }
+          ],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "NeoForge",
+            "Server"
+          ],
+          "runtimeVersion": "NeoForge 21.0.167",
+          "workshopAddonNeo121": "companions",
+          "installGuide": "/mods/grand-workshop-companions/#neoforge-1-21-installation",
+          "sourceFileId": 10265949
+        },
+        {
           "id": 10250841,
           "name": "Editable source for Grand Workshop Companions 0.0.1 on Quilt 1.21",
           "filename": "gw-companions-quilt-0.0.1-mc1.21-sources.zip",
@@ -26366,6 +26443,83 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/488/639309519039767625.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-signalworks/",
       "files": [
+        {
+          "id": 10265948,
+          "name": "Editable source for Signalworks 0.0.1 on NeoForge 1.21",
+          "filename": "gw-signalworks-neoforge-mc1.21-0.0.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-13T02:57:32.173Z",
+          "bytes": 346905,
+          "sha256": "78f8e887dab9e51c9f6b6b7fa1d7ddbf45e8acbeb20ba47e0d7166325a90d3b1",
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "NeoForge"
+          ],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10265931,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-signalworks/files/10265948",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-signalworks/download/10265948",
+          "cdnUrl": "https://edge.forgecdn.net/files/10265/948/gw-signalworks-neoforge-mc1.21-0.0.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "NeoForge",
+            "Server"
+          ]
+        },
+        {
+          "id": 10265931,
+          "name": "Grand Workshop Signalworks 0.0.1 for NeoForge 1.21",
+          "filename": "gw-signalworks-neoforge-mc1.21-0.0.1.jar",
+          "channel": "Release",
+          "date": "2026-12-13T02:56:29.027Z",
+          "bytes": 329004,
+          "sha256": "d80318867478d1d9e9dc2dec8c020ba36892b97569d13308e31af2f91938b3b7",
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "NeoForge"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-signalworks/files/10265931",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-signalworks/download/10265931",
+          "cdnUrl": "https://edge.forgecdn.net/files/10265/931/gw-signalworks-neoforge-mc1.21-0.0.1.jar",
+          "dependencies": [
+            {
+              "projectId": 1700306,
+              "relation": "Required dependency",
+              "fileId": 10024496,
+              "fileLabel": "Grand Workshop Core 0.0.1 for NeoForge 1.21",
+              "name": "Grand Workshop",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10024496"
+            }
+          ],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "NeoForge",
+            "Server"
+          ],
+          "runtimeVersion": "NeoForge 21.0.167",
+          "workshopAddonNeo121": "signalworks",
+          "installGuide": "/mods/grand-workshop-signalworks/#neoforge-1-21-installation",
+          "sourceFileId": 10265948
+        },
         {
           "id": 10249219,
           "name": "Editable source for Grand Workshop Signalworks 0.0.1 on Quilt 1.21",
