@@ -86,8 +86,10 @@
     }
     select.addEventListener('input', pick);
     select.addEventListener('change', pick);
-    window.addEventListener('pageshow', () => {
+    window.addEventListener('pageshow', event => {
       cancelRestore();
+      // A slow first load can finish after the visitor has picked a font.
+      if (pending && !event.persisted) return sync();
       pending = false;
       sync();
       select.value = active || 'zen';
