@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-13T03:03:16.161429+00:00",
+  "checkedAt": "2026-12-13T04:07:48.887856+00:00",
   "counts": {
     "projects": 18,
-    "files": 772,
-    "primaryFiles": 579,
-    "additionalFiles": 193
+    "files": 774,
+    "primaryFiles": 580,
+    "additionalFiles": 194
   },
   "projects": [
     {
@@ -12790,6 +12790,98 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2231/474/639309517782725007.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop/",
       "files": [
+        {
+          "id": 10266826,
+          "name": "Editable source for Grand Workshop Complete 0.0.2 on NeoForge 1.21",
+          "filename": "grand-workshop-neoforge-mc1.21-0.0.2-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-13T03:58:01.21Z",
+          "bytes": 2204456,
+          "sha256": "bd57624cc0bcdef43ec5ca87d8b5c675412c7014e8dd538c5963c4f2d0c1df21",
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10266772,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10266826",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10266826",
+          "cdnUrl": "https://edge.forgecdn.net/files/10266/826/grand-workshop-neoforge-mc1.21-0.0.2-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "NeoForge",
+            "Server"
+          ]
+        },
+        {
+          "id": 10266772,
+          "name": "Grand Workshop Complete 0.0.2 for Minecraft 1.21 (NeoForge)",
+          "filename": "grand-workshop-complete-neoforge-mc1.21-0.0.2.jar",
+          "channel": "Release",
+          "date": "2026-12-13T03:50:31.003Z",
+          "bytes": 1942610,
+          "sha256": "44ebc3b35f8f79764ee28bcfa9372cb9680ca8a2e697e49f1a7d52146073b428",
+          "gameVersions": [
+            "1.21"
+          ],
+          "loaders": [
+            "NeoForge"
+          ],
+          "java": [
+            "Java 21"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10266772",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10266772",
+          "cdnUrl": "https://edge.forgecdn.net/files/10266/772/grand-workshop-complete-neoforge-mc1.21-0.0.2.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21",
+            "Client",
+            "NeoForge",
+            "Server"
+          ],
+          "edition": "Complete",
+          "runtimeVersion": "NeoForge 21.0.167",
+          "testedPlatforms": [
+            [
+              "1.21",
+              "NeoForge"
+            ]
+          ],
+          "bundledWorkshopModules": [
+            "gw_arcades",
+            "gw_climbworks",
+            "gw_companions",
+            "gw_conservatory",
+            "gw_cultivation",
+            "gw_gallery",
+            "gw_gardens",
+            "gw_hearthworks",
+            "gw_industry",
+            "gw_interiors",
+            "gw_lighting",
+            "gw_passageways",
+            "gw_pergolas",
+            "gw_roofs",
+            "gw_shutters",
+            "gw_signalworks",
+            "gw_stonework",
+            "gw_storage",
+            "gw_terraces"
+          ],
+          "installGuide": "/mods/grand-workshop/#neoforge-on-minecraft-1-21",
+          "sourceFileId": 10266826
+        },
         {
           "id": 10256707,
           "name": "Grand Workshop Complete 0.9.2 · Fabric 1.21.7 · Editable Source",
