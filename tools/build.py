@@ -453,6 +453,16 @@ def file_row(f, names, file_index, pack_library=False):
         if dep_url and dep_name:
             links = included if relation == "includes" else dependencies
             label = f'<a href="{url(dep_url)}">{h(dep_name)}</a>'
+            # These three Forge 1.21.1 add-ons were also tested together with English r1.
+            if f["id"] in (9975843, 9971993, 9982022) and dep.get("fileId") == 9858219:
+                owner, english = file_index[10018941]
+                assert owner["id"] == dep["projectId"] == 1700306
+                assert english["edition"] == "Core" and english["channel"] == "Release"
+                assert games == english["gameVersions"] == ["1.21.1"] and loaders == english["loaders"] == ["Forge"]
+                assert english["runtimeVersion"] == f["runtimeVersion"] == "Forge 52.1.20"
+                label = (f'one copy of <a href="{url(english["downloadUrl"])}">Grand Workshop Core 0.0.1 for Forge 1.21.1 '
+                         f'(English r1)</a> or the <a href="{url(dep_url)}">original Core 0.0.1</a>. '
+                         'English r1 fixes the names of all five worktables. If you use Complete, skip both Core and this add-on.')
             if dep.get("projectId") == 1700306 and f.get("previousHearthworksFileId"):
                 _, earlier = file_index[f["previousCompatibleCoreFileId"]]
                 label += f' or <a href="{url(earlier["downloadUrl"])}">Core 0.0.1</a>'
