@@ -471,6 +471,13 @@ def file_row(f, names, file_index, pack_library=False):
         assert not f["dependencies"] and not f.get("optionalPackId") and "sourceFileId" not in f
         requires += ('<p>Use Java 21 and NeoForge 21.0.167. Put the boss JAR in the <code>mods</code> folder '
                      'on each client and the server. No other mod is required.</p>')
+    if f.get("cinderQuilt1211"):
+        _, editable = file_index[f["sourceFileId"]]
+        assert editable["role"]=="Source" and editable["parentId"]==f["id"] and not f.get("optionalPackId")
+        assert [d["fileId"] for d in f["dependencies"]]==[8786256]
+        requires += ('<p>Use Java 21 and Quilt Loader 0.30.2. Put the boss JAR and Fabric API in '
+                     '<code>mods</code> on each client and the server. Remove any other edition of Cinder Tyrant.</p>'
+                     f'<p><a href="{url(editable["downloadUrl"])}">Editable source ZIP</a> for developers</p>')
     if f.get("installGuide"):
         guide_games = " and ".join(games) if f.get("paperRevival005") else games[0]
         requires += f'<p><a href="{WIKI}{h(f["installGuide"])}">{h(loaders[0])} {h(guide_games)} installation guide</a></p>'
