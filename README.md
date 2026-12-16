@@ -39,3 +39,11 @@ A current mod file links to its install checklist with the Minecraft version, lo
 The site builder uses the same verified rows as the install planner. Refresh both together. Shared planner links follow the current file for each setup. Use the CurseForge file link when you need to pin a specific release.
 
 After rebuilding, run `node tools/check-file-plans.cjs` with jsdom available.
+
+## Check a CurseForge export
+
+Open [Check a CurseForge export](https://mcmods.esmp.app/install/#profile) and choose a client ZIP or a manifest.json. The reader compares the listed project and file IDs with the local catalog. It reads no overrides and sends no file data to a server. Select **Open current checklist** to see a fresh setup using the recognized required mods. Checking an export leaves your current choices untouched.
+
+The export lists what a pack requests. To verify actual JARs and ZIPs by SHA-256, use [Check your setup](https://mcmods.esmp.app/install/#check). Keep an existing Atelier pack on its original files unless you intend to change versions. Check matching server attachments in the [Atelier guide](https://wiki.mcmods.esmp.app/mods/grand-workshop-atelier/#match-your-pack).
+
+The archive reader accepts a single root manifest up to 2 MiB. For unsupported ZIP layouts choose the extracted JSON file. Run `node tools/check-profile-archive.cjs` and `node tools/check-profiles.cjs` with a current Node.js and jsdom to check the reader and interface.

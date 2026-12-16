@@ -126,6 +126,97 @@
     return {targets, choices, repeats, oldEdition, overlap, canPlan, modCount: mods.length};
   }
 
+  // An export is a list of IDs, never evidence that a specific JAR is installed.
+  function readProfile(text) {
+    const bad = () => { throw new Error('Choose a CurseForge client export with a valid manifest.json.'); };
+    if (typeof text !== 'string' || text.length > 2097152) bad();
+    let pack;
+    try { pack = JSON.parse(text); } catch { bad(); }
+    // JSON.parse takes the last of two equal keys. Reject ambiguous input, including escaped keys.
+    const stack = [];
+    // Reject rounded decimals before using JSON numbers as exact catalog identifiers.
+    const integer = /\s*[1-9]\d*\s*(?=[,}])/y;
+    for (const match of text.matchAll(/"(?:[^"\\]|\\.)*"[\s]*:?|[{}\[\]]/g)) {
+      const part = match[0];
+      if (part === '{' || part === '[') {
+        if (stack.length > 48) bad();
+        stack.push(part === '{' ? new Set() : null);
+      } else if (part === '}' || part === ']') stack.pop();
+      else if (part.endsWith(':')) {
+        const name = JSON.parse(part.slice(0,-1)), fields = stack.at(-1);
+        if (!fields || fields.has(name)) bad();
+        fields.add(name);
+        if (name === 'projectID' || name === 'fileID' || name === 'manifestVersion') {
+          integer.lastIndex = match.index + part.length;
+          if (!integer.test(text)) bad();
+        }
+      }
+    }
+    const mc = pack?.minecraft;
+    if (pack?.manifestType !== 'minecraftModpack' || pack.manifestVersion !== 1 ||
+        typeof mc?.version !== 'string' || !mc.version || !Array.isArray(mc.modLoaders) ||
+        !Array.isArray(pack.files)) bad();
+    if (pack.files.length > 4096) throw new Error('Choose an export with at most 4,096 entries.');
+    const primary = mc.modLoaders.filter(l => l?.primary === true);
+    if (primary.length !== 1 || typeof primary[0].id !== 'string') {
+      throw new Error('This export needs one primary mod loader. Check the Minecraft and loader settings in CurseForge.');
+    }
+    const valid = n => Number.isSafeInteger(n) && n > 0;
+    for (const f of pack.files) {
+      if (!valid(f?.fileID) || !valid(f.projectID) || typeof f.required !== 'boolean') bad();
+    }
+    return {game:mc.version, loaderId:primary[0].id, files:pack.files};
+  }
+
+  function analyzeProfile(text, data) {
+    const {game, loaderId, files} = readProfile(text);
+    const loader = data.platforms.find(name => {
+      const prefix = name.toLowerCase().replaceAll(' ', '-') + '-';
+      return loaderId.startsWith(prefix) && /^\d[a-zA-Z0-9._+-]{0,62}$/.test(loaderId.slice(prefix.length));
+    });
+    const version = loader && loaderId.slice(loader.length + 1);
+    const loaderVersion = version && /^\d+(?:\.\d+){1,4}$/.test(version) ? version : null;
+    const pair = game + '|' + loader;
+    const issues = new Set(), found = [], seen = new Set();
+    const projects = new Set(Object.values(data.ownerByFile));
+    let outside = 0;
+    if (!loader || !Object.hasOwn(data.rows, pair)) {
+      issues.add('There’s no checklist for this Minecraft and loader combination. Use the version finder to compare other setups.');
+    }
+    for (const {fileID:id, projectID:project, required} of files) {
+      const owner = data.ownerByFile[id] ?? data.libraries[id]?.project;
+      if (owner !== project) {
+        if (owner !== undefined) issues.add('A file ID belongs to another project. Check the original export.');
+        else if (required && projects.has(project)) issues.add('A required project has an unrecognized file. Review its release before choosing a replacement.');
+        outside++;
+        continue;
+      }
+      if (seen.has(id)) {
+        issues.add('A file appears twice. Check for duplicate entries in the export.');
+        continue;
+      }
+      seen.add(id);
+      const kind = data.libraries[id] ? 'library' : data.extras[id] ? 'pack' : 'mod';
+      found.push({id, project, required, kind});
+    }
+    const ids = found.filter(f => f.required).map(f => f.id);
+    const reviewed = review(data, catalog(data).index, ids);
+    const {choices, modCount, targets, oldEdition, overlap, repeats} = reviewed;
+    if (oldEdition) issues.add('An early Grand Workshop file predates Core and Complete. Choose an edition manually before moving a world.');
+    if (overlap) issues.add('Complete already includes Core and the collections. Choose Complete alone or Core with individual collections.');
+    if (repeats.size) issues.add('This export requires multiple releases of the same mod or library. Check the duplicate versions first.');
+    if (!modCount) issues.add('No required mods from this catalog were found. Optional entries and libraries don’t select mods.');
+    else if (!targets.includes(pair) && loader && Object.hasOwn(data.rows, pair)) {
+      issues.add('At least one required release lists a different Minecraft version or loader. Check the file links below.');
+    }
+    const plan = issues.size ? null : resolve(data, pair, choices);
+    if (plan && !plan.mods) issues.add('The current releases need different dependencies. Review them separately.');
+    const atelier = data.atelier.find(a => a.pair === pair && a.loaderId === loaderId &&
+      a.files.length === files.length && a.files.length === ids.length && a.files.every(id => seen.has(id)));
+    return {game, loader, loaderVersion, pair, found, outside, issues:[...issues], choices, plan:issues.size ? null : plan,
+      atelier:atelier?.id ?? null};
+  }
+
   async function checkFile(file, pins, candidates, current) {
     if (!candidates?.length) return [];
     const bytes = await file.arrayBuffer();
@@ -135,7 +226,7 @@
     return identify(pins,candidates,file.size,hex);
   }
   if (typeof document === 'undefined') {
-    module.exports = {resolve, identify, catalog, review, findSetups, alternatives};
+    module.exports = {resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile};
     return;
   }
   const $ = id => document.getElementById(id);
@@ -625,8 +716,96 @@
     status.textContent = results.filter(r => r.id).length + ' of ' + results.length + ' recognized.';
     showFiles();
   });
+  function setupProfileCheck() {
+    const input = $('profile-file'), clear = $('profile-clear');
+    const status = $('profile-status'), results = $('profile-review');
+    let revision = 0;
+    function reset() {
+      revision++;
+      input.value = '';
+      status.textContent = '';
+      results.replaceChildren();
+      clear.hidden = true;
+    }
+    function display({game, loader, loaderVersion, pair, found, outside, issues, choices, plan, atelier}) {
+      const knownGame = data.games.includes(game) ? 'Minecraft ' + game : 'Unlisted Minecraft version';
+      status.textContent = knownGame + ' · ' + (loader || 'Unlisted loader') + ' · ' +
+        found.length + (found.length === 1 ? ' file recognized' : ' files recognized');
+      if (loaderVersion) message(results, 'Loader in export · ' + loader + ' ' + loaderVersion);
+      if (atelier) {
+        const note = message(results, 'These file IDs match ');
+        link(note, 'Grand Workshop Atelier #' + atelier, '/projects/grand-workshop-atelier/#file-' + atelier);
+        note.append('. Keep the pack’s versions together for an existing world or server. ');
+        link(note, 'Check the original pack', 'https://wiki.mcmods.esmp.app/mods/grand-workshop-atelier/#match-your-pack');
+      }
+      for (const issue of issues) node(results, 'p', issue, 'warning');
+      if (outside) message(results, outside + (outside === 1 ? ' entry was' : ' entries were') +
+        ' left out. This catalog covers Pixistone mods, selected libraries and packs.');
+      const required = new Set(found.filter(f => f.required).map(f => f.id));
+      const picked = new Set(plan ? [...plan.mods.map(m => m.id), ...plan.libraries] : []);
+      const items = (heading, list, original) => {
+        if (!list.length) return;
+        node(results, 'h3', heading);
+        const ul = node(results, 'ul');
+        for (const id of list) {
+          const info = lookup.index.get(id);
+          const li = node(ul, 'li');
+          if (original) li.dataset.profileId = id;
+          else li.dataset.profilePick = id;
+          link(li, info.title + ' · #' + id, info.details || info.path + '#file-' + id);
+          let hint = data.libraries[id] ? 'Library' : data.extras[id] ? 'Resource pack' : 'Mod';
+          if (original && !required.has(id)) hint = 'Optional in export';
+          else if (original && plan && picked.has(id)) hint = 'Same file in checklist';
+          else if (original && info.pairs && !info.pairs.includes(pair)) {
+            hint = info.pairs.map(p => p.split('|').join(' · ')).join(' / ');
+          } else if (original && data.history[id]) hint = 'Earlier release';
+          else if (!original && data.builds[id]?.hint) hint = data.builds[id].hint;
+          node(li, 'small', hint);
+        }
+      };
+      items('In the export', found.map(f => f.id), true);
+      if (plan) {
+        const additions = [...picked].filter(id => !required.has(id));
+        items('Different or additional files in the checklist', additions, false);
+        message(results, 'Use the current releases in a separate profile. Only recognized required mods and their dependencies carry over. Check the loader version before playing.');
+        const query = new URLSearchParams({game, loader, mods:choices.join(',')});
+        const a = link(results, 'Open current checklist', '/install/?' + query + '#downloads', 'button');
+        a.dataset.profilePlan = '';
+      }
+    }
+    input.addEventListener('change', async () => {
+      const file = input.files[0];
+      if (!file) return;
+      reset();
+      const token = revision;
+      clear.hidden = false;
+      status.textContent = 'Reading the file list…';
+      let text;
+      try {
+        if (!window.readPackManifest) throw new Error('Reload this page to load the file reader.');
+        text = await window.readPackManifest(file);
+      } catch (error) {
+        if (token === revision) status.textContent = error.message;
+        return;
+      }
+      if (token !== revision) return;
+      let profile;
+      try { profile = analyzeProfile(text, data); }
+      catch (error) {
+        status.textContent = error.message;
+        return;
+      }
+      display(profile);
+    });
+    clear.addEventListener('click', () => { reset(); input.focus(); });
+    window.addEventListener('pagehide', reset);
+  }
+
   function revealCheck() {
-    if (location.hash === '#find') {
+    if (location.hash === '#profile') {
+      $('profile').open = true;
+      $('profile').scrollIntoView?.({block:'start'});
+    } else if (location.hash === '#find') {
       $('find').open = true;
       $('find').scrollIntoView?.({block:'start'});
     } else if (location.hash === '#check') {
@@ -695,6 +874,7 @@
   loader.addEventListener('change',() => render(true));
   setup();
   setupFinder();
+  setupProfileCheck();
   render(true,false);
   $('planner').hidden = false;
   revealCheck();

@@ -140,3 +140,15 @@
   #find-choices { grid-template-columns: minmax(0, 1fr); }
   .find-grid { gap: .8rem; }
 }
+
+#profile { scroll-margin-top: 1rem; }
+#profile-status:empty, #profile-review:empty { display: none; }
+#profile-status { font-weight: 700; color: var(--forest); }
+#profile-review .warning { color: var(--copper); }
+#profile-review { max-width: 48rem; overflow-wrap: anywhere; }
+#profile-review h3 { font-size: 1rem; margin: 1rem 0 .4rem; }
+#profile-review ul { list-style: none; padding: 0; margin: .4rem 0; }
+#profile-review li { border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; padding: .5rem 0; font-size: .94rem; }
+#profile-review li > * { min-width: 0; }
+#profile-review small { color: var(--muted); font-size: .86rem; }
+#profile-review .button { margin-top: .9rem; white-space: normal; text-align: center; }

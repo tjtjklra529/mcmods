@@ -171,6 +171,36 @@ def add_history(data, projects, site):
     data["history"] = known
 
 
+def add_export_ids(data, projects):
+    """Match both CurseForge IDs. Never derive a project from a ZIP or JAR name."""
+    ids = set(data["builds"]) | set(data["extras"]) | set(map(int, data["history"]))
+    owners = {f["id"]: p["id"] for p in projects for f in p["files"] if f["id"] in ids}
+    if set(owners) != ids or ids.intersection(data["libraries"]):
+        raise ValueError("Check file IDs for exported profiles")
+    data["ownerByFile"] = owners
+    # Compare the declared file list only. The wiki separately verifies original pack ZIPs.
+    pack = next(p for p in projects if p["id"] == 1700495)
+    bundles = []
+    for f in pack["files"]:
+        if f["role"] != "Primary":
+            continue
+        game, = f["gameVersions"]
+        loader, = f["loaders"]
+        pair = game + "|" + loader
+        runtime = f["runtimeVersion"].split()[-1]
+        entries = []
+        for dep in f["dependencies"]:
+            file_id = dep["fileId"]
+            if dep["relation"] != "Includes" or dep["projectId"] != owners.get(
+                    file_id, data["libraries"].get(file_id, {}).get("project")):
+                raise ValueError("Check Atelier manifest against catalog")
+            entries.append(file_id)
+        if not entries or pair not in data["rows"]:
+            raise ValueError("Unexpected Atelier client setup")
+        bundles.append(dict(id=f["id"], pair=pair, loaderId=loader.lower() + "-" + runtime, files=sorted(entries)))
+    data["atelier"] = bundles
+
+
 def build(projects, site):
     data = manifest(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
@@ -180,6 +210,7 @@ def build(projects, site):
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):
         raise ValueError("Recheck the file hashes")
     add_history(data, projects, site)
+    add_export_ids(data, projects)
     encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace("&", "\\u0026")
     body = (ROOT / "tools/installer.html").read_text(encoding="utf-8").replace("{{DATA}}", encoded)
     summary = "Choose Minecraft mods for one version and loader. Find their required libraries and download each file from CurseForge."
@@ -188,7 +219,7 @@ def build(projects, site):
         digest = hashlib.sha256((ROOT / "assets" / name).read_text(encoding="utf-8").encode()).hexdigest()[:12]
         return "/assets/" + name + "?v=" + digest
     html = html.replace(f'<script defer src="/assets/filter.js?v={site["FILTER_REVISION"]}"></script>',
-                        f'<link rel="stylesheet" href="{asset("install.css")}"><script defer src="{asset("install.js")}"></script>')
+                        f'<link rel="stylesheet" href="{asset("install.css")}"><script defer src="{asset("profile-archive.js")}"></script><script defer src="{asset("install.js")}"></script>')
     if '/assets/filter.js' in html or '/assets/install.js?' not in html:
         raise ValueError("Check the generated planner scripts")
     out = ROOT / "install"

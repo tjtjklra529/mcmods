@@ -51,6 +51,19 @@
     <div id="review"></div>
     <ol id="owned-results" aria-label="Files you checked"></ol>
   </details>
+  <details class="owned" id="profile">
+    <summary>Check a CurseForge export</summary>
+    <p id="profile-help">Choose a client modpack ZIP or its manifest.json. The file list stays in this tab. This checks CurseForge IDs only, without installing anything.</p>
+    <div class="owned-controls">
+      <label class="file-picker">
+        <input id="profile-file" type="file" accept=".zip,.json" autocomplete="off" class="sr-plan" aria-describedby="profile-help">
+        <span>Choose ZIP or JSON</span>
+      </label>
+      <button id="profile-clear" type="button" class="plain" hidden>Clear export</button>
+    </div>
+    <p id="profile-status" role="status" aria-atomic="true"></p>
+    <div id="profile-review"></div>
+  </details>
   <div class="install-columns">
     <div class="chooser">
       <div class="plan-heading"><h2>Choose mods</h2><button class="plain" id="clear" type="button" disabled>Clear choices</button></div>
