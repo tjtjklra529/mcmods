@@ -171,6 +171,7 @@
         const phrase = tokens.slice(i, i + n).join(' ').replace(/^[(\[]+|[)\],:]+$/g, '');
         const name = phrase.replace(/^mc(?=\d+\.)/, '');
         found = platformNames.get(name);
+        if (!found && name === '1.5') found = platformNames.get('1.5.0');
         if (!found && /^(?:1|2[6-9])\.\d+(?:\.\d+)?(?: snapshot \d+)?$/.test(name)) {
           // A missing game must never prefix-match a different patch release.
           found = {key: 'game', value: name.replace('snapshot', 'Snapshot')};
@@ -261,6 +262,14 @@
             }
           }
         }
+        // Bundles can also be the primary file. Keep one visible button for a file.
+        for (const link of bundles) {
+          if (!link.hidden && link.closest('.included-actions') &&
+              downloads.some(({link: primary}) => !primary.hidden && primary.href === link.href)) {
+            link.hidden = true;
+            showRequirements(link, selectedGame, selectedLoader);
+          }
+        }
         for (const link of row.querySelectorAll('a[href^="/projects/"], a[href^="/collections/"]')) {
           carryPlatform(link, selectedGame, selectedLoader);
           if (link.dataset.projectFiles) {
@@ -275,6 +284,18 @@
     }
     for (const link of document.querySelectorAll('[data-library]')) {
       carryPlatform(link, selectedGame, selectedLoader);
+    }
+    for (const link of document.querySelectorAll('[data-installer]')) {
+      const isPlugin = selectedLoader && ['Paper', 'Bukkit', 'CraftBukkit', 'Spigot'].includes(selectedLoader);
+      link.hidden = Boolean(conflict || isPlugin || (selectedKind && selectedKind !== 'Mod'));
+      carryPlatform(link, selectedGame, selectedLoader);
+      if (location.pathname === '/projects/grand-workshop/') {
+        const edition = typed.edition || form.elements.namedItem('edition')?.value;
+        const dest = new URL(link.href);
+        if (edition === 'Core' || edition === 'Complete') dest.searchParams.set('mods', 'grand-workshop-' + edition.toLowerCase());
+        else dest.searchParams.delete('mods');
+        link.href = dest.pathname + dest.search;
+      }
     }
     if (completeLink) {
       const choices = completeDownloads.filter(([game,loader]) => matchesPlatform(game,loader));
@@ -343,6 +364,29 @@
     if (conflict) count.textContent = 'Search and filters disagree';
     else if (inferred) count.textContent += ' · ' + inferred;
     empty.hidden = visible !== 0 || included !== 0 || matchingBuildCount !== 0 || packCount !== 0 || exactFiles.size !== 0;
+    let guide = document.querySelector('[data-runtime-help]');
+    if (guide) guide.remove();
+    if (!empty.hidden && !conflict && selectedGame && selectedLoader === 'Fabric' &&
+        (!selectedKind || selectedKind === 'Mod') && (fileIndex || location.pathname === '/projects/cinder-tyrant/')) {
+      const other = rows.find(row => row.dataset.pairs?.split('|').some(pair =>
+        pair.startsWith(selectedGame + '~') && /~(?:Legacy|Ornithe) Fabric$/.test(pair)) &&
+        words.every(word => (row.dataset.search || '').includes(word)));
+      if (other) {
+        const runtime = other.dataset.pairs.split('|').find(pair =>
+          pair.startsWith(selectedGame + '~') && /~(?:Legacy|Ornithe) Fabric$/.test(pair)).split('~')[1];
+        guide = document.createElement('p');
+        guide.dataset.runtimeHelp = '';
+        guide.className = 'text-link';
+        const link = document.createElement('a');
+        const target = new URL('/projects/cinder-tyrant/', location.origin);
+        target.searchParams.set('game', selectedGame);
+        target.searchParams.set('loader', runtime);
+        link.href = target.pathname + target.search + '#files';
+        link.textContent = 'See Cinder Tyrant for ' + runtime + ' ' + selectedGame;
+        guide.append(link);
+        empty.after(guide);
+      }
+    }
     if (updateUrl) {
       const url = new URL(location.href);
       for (const {name, value} of controls) {

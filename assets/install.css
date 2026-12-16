@@ -1,0 +1,88 @@
+.install-head { max-width: 56rem; padding: 1.65rem 0 1.55rem; }
+.install-head h1 { font-size: clamp(2.35rem, 4.7vw, 4rem); line-height: 1.12; }
+.install-head p { color: var(--muted); font-size: 1.09rem; margin-top: .8rem; }
+.install-fallback { padding: 2rem 0 6rem; }
+.install { margin-bottom: 4.5rem; overflow-wrap: anywhere; }
+.install h2 { font-size: clamp(1.32rem, 2.4vw, 1.7rem); letter-spacing: -.025em; }
+.install .platform { display: flex; flex-wrap: wrap; align-items: end; gap: .85rem 1.35rem; padding: 1.2rem 0 1.6rem; border-block: 1px solid var(--rule); }
+.platform label { flex: 0 1 17rem; min-width: 0; font-size: .88rem; font-weight: 700; }
+.platform select { display: block; width: 100%; padding: .62rem .8rem; margin-top: .33rem; min-height: 3rem; font-size: 1rem; font-weight: 500; background: var(--card); border: 1px solid #728575; border-radius: .26rem; }
+.install-columns { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); align-items: start; gap: clamp(2rem, 5vw, 5rem); margin-block: 2rem 3rem; }
+.install-columns > * { min-width: 0; }
+.install a:not(.button), .install .plain { color: var(--copper); font-weight: 700; }
+.install .plain { padding: .3rem 0; font-size: .9rem; border: 0; background: transparent; text-decoration: underline; text-underline-offset: .22em; }
+.install .plain:disabled { color: var(--muted); text-decoration: none; cursor: default; }
+.install button:not([disabled]):hover { text-decoration: underline; text-underline-offset: .2em; }
+.jump { margin-left: auto; padding: .7rem 0; }
+.plan-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; }
+.choice-count, .install-help { margin-top: .45rem; color: var(--muted); font-size: .93rem; }
+.install-help { margin-top: 1rem; }
+#options { margin-top: .9rem; }
+#options h3 { margin: 1.4rem 0 .45rem; font-size: 1.05rem; }
+#options h3 + p { font-size: .88rem; color: var(--muted); margin: 0 0 .7rem; }
+.pick { display: grid; grid-template-columns: 3.45rem minmax(0, 1fr) 1.4rem; align-items: center; gap: .9rem; padding: .85rem .65rem .85rem .35rem; border-top: 1px solid var(--rule); cursor: pointer; }
+.pick:last-child { border-bottom: 1px solid var(--rule); }
+.pick:hover { background: var(--tint); }
+.pick:has(:checked) { background: #e6efcf; }
+.pick img { width: 3.45rem; height: 3.45rem; border-radius: .3rem; }
+.pick strong { display: block; font-size: 1.05rem; line-height: 1.3; }
+.pick small { display: block; margin-top: .18rem; color: var(--muted); font-size: .89rem; line-height: 1.42; }
+.pick input { width: 1.22rem; height: 1.22rem; margin: 0; accent-color: var(--forest); cursor: pointer; }
+.pick .beta { color: var(--copper); font-size: .78rem; padding-left: .45rem; }
+.checklist { background: var(--card); border: 1px solid var(--rule); border-radius: .5rem; scroll-margin-top: 1rem; }
+.receipt { padding: 1.1rem 1.4rem 1.28rem; background: var(--forest); color: var(--card); border-radius: .46rem .46rem 0 0; }
+.receipt p { font-size: .9rem; font-weight: 600; color: var(--lime); margin-bottom: .35rem; }
+.receipt h2 { color: inherit; }
+#file-count { font-weight: 700; font-size: .95rem; }
+.checklist-body { padding: 1.25rem 1.4rem; }
+.checklist-body p, .install-about p, .plan-alert { font-size: .95rem; color: var(--muted); }
+.checklist-body p + p { margin-top: .55rem; }
+#notice h3 { font-size: 1.22rem; line-height: 1.4; margin: 0 0 .35rem; }
+#notice ul { padding-left: 1.2rem; margin-bottom: 0; }
+#notice li { margin-block: .4rem; }
+#notice .plain { display: block; }
+.plan-alert { margin-top: .85rem; }
+#required, #extra-list { list-style: none; margin: 0; padding: 0; }
+.planned-file { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .5rem 1rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.planned-file h3 { font-size: 1.01rem; line-height: 1.35; letter-spacing: 0; }
+.planned-file p { margin-top: .25rem; font-size: .87rem; line-height: 1.45; }
+.planned-file .button { font-size: .86rem; padding: .52rem .82rem; min-height: 2.55rem; }
+.planned-file .links { display: flex; flex-wrap: wrap; gap: .2rem .8rem; margin-top: .34rem; font-size: .83rem; }
+#extras, #utils { margin-top: 1.15rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
+.install summary { font-weight: 700; cursor: pointer; color: var(--forest); }
+.install summary + p { margin-top: .7rem; }
+.install .actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.actions button { background: var(--card); border: 1px solid var(--forest); border-radius: .25rem; padding: .55rem .9rem; font-weight: 650; font-size: .9rem; }
+.actions button:hover { background: var(--tint); }
+#copy-result:not(:empty) { margin-top: .5rem; }
+#copy-fallback { width: 100%; margin-top: .5rem; padding: .65rem; font: inherit; font-size: .9rem; }
+.install-about { border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+.install-about p { max-width: 48rem; margin-top: .65rem; }
+.sr-plan { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#verify { margin-top: 1.15rem; }
+#files { width: 100%; margin-top: .8rem; font: inherit; font-size: .9rem; }
+#files::file-selector-button { cursor: pointer; font: inherit; padding: .42rem .7rem; border: 1px solid var(--forest); border-radius: .26rem; background: var(--tint); color: var(--forest); }
+#results { font-size: .87rem; margin-bottom: 0; padding-left: 1.1rem; }
+#progress:not(:empty) { color: var(--forest); margin-top: .7rem; font-weight: 700; }
+#results li { margin-block: .3rem; }
+#results .unmatched { color: var(--copper); }
+#pair-help .plain { margin-right: .65rem; }
+.receipt p:empty { display: none; }
+@media (min-width: 58rem) {
+  .checklist:not(:has(#required li:nth-child(4), details[open])) { position: sticky; top: 1rem; }
+}
+@media (max-width: 57.99rem) {
+  .install-columns { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; margin-top: 1.5rem; }
+  .platform label { flex: 1 1 12rem; }
+  .jump { margin-left: 0; }
+}
+@media (max-width: 34rem) {
+  .platform label { flex-basis: 100%; }
+  .install .platform { padding-bottom: .6rem; }
+  .pick { grid-template-columns: 2.7rem minmax(0, 1fr) 1.32rem; gap: .65rem; padding-right: .25rem; }
+  .pick img { width: 2.7rem; height: 2.7rem; }
+  .receipt, .checklist-body { padding: 1.05rem; }
+  .planned-file { grid-template-columns: minmax(0, 1fr); }
+  .planned-file .button { justify-self: start; }
+  .install-head p { font-size: 1rem; }
+}

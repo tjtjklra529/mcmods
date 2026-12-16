@@ -1,0 +1,59 @@
+<p class="crumbs"><a href="/#projects">Downloads</a> / Mod install planner</p>
+<header class="install-head">
+  <h1>Plan a mod install</h1>
+  <p>Pick your Minecraft version and loader, then choose your mods. Shared files appear once.</p>
+</header>
+<noscript><p class="install-fallback">This planner uses JavaScript. <a href="/#projects">Browse all downloads</a> for individual files and requirements.</p></noscript>
+<section class="install" id="planner" hidden aria-label="Mod install planner">
+  <div class="platform">
+    <label>Minecraft version<select id="game" autocomplete="off"></select></label>
+    <label>Mod loader<select id="loader" autocomplete="off"></select></label>
+    <a class="jump" href="#downloads" id="jump">Your downloads ↓</a>
+  </div>
+  <p class="plan-alert" id="pair-help" hidden></p>
+  <div class="install-columns">
+    <div class="chooser">
+      <div class="plan-heading"><h2>Choose mods</h2><button class="plain" id="clear" type="button" disabled>Clear choices</button></div>
+      <p class="choice-count" id="available"></p>
+      <div id="options"></div>
+      <p class="install-help">Looking for older releases? <a id="browse" href="/#projects">Browse project files</a></p>
+    </div>
+    <section class="checklist" id="downloads" aria-labelledby="checklist-label" tabindex="-1">
+      <header class="receipt">
+        <p id="setup"></p>
+        <div class="plan-heading"><h2 id="checklist-label">Your downloads</h2><span id="file-count"></span></div>
+      </header>
+      <div class="checklist-body">
+        <p class="sr-plan" role="status" id="plan-status"></p>
+        <div id="notice"></div>
+        <ol id="required" aria-label="Required downloads"></ol>
+        <details id="extras" hidden><summary>Optional resource packs</summary>
+          <p>Put these ZIPs in <code>resourcepacks</code> and enable them in Minecraft.</p>
+          <ul id="extra-list"></ul>
+        </details>
+        <div id="utils" hidden>
+          <div class="actions">
+            <button type="button" id="share">Copy plan link</button>
+            <button type="button" id="copy-list">Copy file list</button>
+          </div>
+          <p id="copy-result" role="status"></p>
+          <textarea id="copy-fallback" aria-label="Copy manually" readonly hidden rows="4"></textarea>
+          <details id="verify">
+            <summary>Check downloaded files</summary>
+            <p id="file-help">Select your JARs and ZIPs together. Your browser checks each file’s size and SHA-256 against this list. Nothing is uploaded or run.</p>
+            <input id="files" type="file" accept=".jar,.zip" multiple aria-label="Choose files to check" aria-describedby="file-help">
+            <p id="progress" role="status"></p>
+            <ul id="results"></ul>
+          </details>
+        </div>
+      </div>
+    </section>
+  </div>
+  <details class="install-about">
+    <summary>What does this planner check?</summary>
+    <p>It matches current CurseForge files by Minecraft version and loader, adds required libraries and checks for overlapping Grand Workshop editions. You still need the loader itself. Check each mod’s guide for its setup steps.</p>
+    <p>A matching list doesn’t guarantee the mods have been tested together. Try a new profile first and back up your world before changing mods. Keep the collections your builds use.</p>
+    <p>Use the separate <a href="/server-plugins/">server plugin</a> and <a href="/resource-packs/">resource pack</a> lists for those files.</p>
+  </details>
+</section>
+<script type="application/json" id="plan-data">{{DATA}}</script>
