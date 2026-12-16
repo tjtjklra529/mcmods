@@ -31,3 +31,11 @@ Run `node tools/check-finder.cjs` with jsdom available after rebuilding the site
 Open [Server plugins](https://mcmods.esmp.app/server-plugins/#setup), choose a version and server, then uncheck any projects you want to leave out. Copy setup link shares those project choices. The link always selects the latest listed releases for that server. Search by name or file number to browse earlier builds.
 
 The generator uses the same version and server pairs as the file library. It selects a release per project before matching optional client artwork. Two Cinder Tyrant releases reuse earlier artwork as documented in the [server guide](https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/#paper-revival-0-0-5). Keep the early untagged server runtimes in sync with the guides. Review new projects, unknown versions and conflicting artwork before updating the catalog. Run `node tools/check-server-plan.cjs` with jsdom after rebuilding the pages.
+
+## Install checklists on project pages
+
+A current mod file links to its install checklist with the Minecraft version, loader and edition selected. If a file supports two setups, each has its own link. Direct CurseForge downloads and the general planner remain available. Historical releases remain downloadable without a shortcut to a different file.
+
+The site builder uses the same verified rows as the install planner. Refresh both together. Shared planner links follow the current file for each setup. Use the CurseForge file link when you need to pin a specific release.
+
+After rebuilding, run `node tools/check-file-plans.cjs` with jsdom available.

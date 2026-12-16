@@ -194,3 +194,4 @@ def build(projects, site):
     out = ROOT / "install"
     out.mkdir(exist_ok=True)
     (out / "index.html").write_text(html, encoding="utf-8")
+    return data

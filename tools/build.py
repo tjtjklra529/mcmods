@@ -6,7 +6,7 @@ import json
 import re
 from html import escape
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlencode, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 WIKI = "https://wiki.mcmods.esmp.app"
@@ -416,7 +416,36 @@ def homepage(projects, collection_section, workshop):
                 preview=("/assets/cinder-arena.png", "The Cinder Tyrant between two blazing braziers in its stone arena."))
 
 
-def file_row(f, names, file_index, pack_library=False):
+def file_checklists(plan):
+    """Offer a checklist only when the planner currently selects the same file."""
+    setups = {}
+    for pair, choices in plan["rows"].items():
+        game, loader = pair.split("|")
+        for key, file_id in choices.items():
+            setups.setdefault(file_id, []).append((game, loader, key))
+
+    result = {}
+    for file_id, options in setups.items():
+        links = []
+        several_games = len({game for game, _, _ in options}) > 1
+        for game, loader, key in options:
+            query = urlencode({"game": game, "loader": loader, "mods": key})
+            project = plan["projects"][key]["name"]
+            text = "Install checklist"
+            if len(options) > 1:
+                text += f" for {loader}" + (f" {game}" if several_games else "")
+            label = f"{text} · {project}"
+            if not several_games:
+                label += f", Minecraft {game}"
+            if len(options) == 1:
+                label += f" on {loader}"
+            links.append(f'<a class="text-link" data-file-plan href="/install/?{h(query)}#downloads" '
+                         f'aria-label="{h(label)}">{h(text)}</a>')
+        result[file_id] = f'<p class="requirements">{words(links)}</p>'
+    return result
+
+
+def file_row(f, names, file_index, pack_library=False, checklist=""):
     channel = str(f["channel"])
     role = str(f.get("role") or "")
     games = f.get("gameVersions") or []
@@ -1018,12 +1047,12 @@ def file_row(f, names, file_index, pack_library=False):
             assert server["role"] == "Server pack" and server["parentId"] == f["id"]
             links.append(f'<a class="button" href="{url(server["downloadUrl"])}" aria-label="Download server pack {h(server["name"])}">Download server pack</a>')
         actions = '<div class="file-actions">' + "".join(links) + "</div>"
-    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{requires}{pack_link}{appliance}</div>
+    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{requires}{pack_link}{appliance}{checklist}</div>
 {actions}
 <details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{hosting}{parent_link}{compatibility}{includes}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
 
 
-def project_page(p, names, collection_section, file_index):
+def project_page(p, names, collection_section, file_index, checklists):
     files = sorted(p["files"], key=lambda f: (f["role"] == "Primary", f["role"] != "Source", f["date"], f["id"]), reverse=True)
     channels = [c for c in ("Release", "Beta", "Alpha") if any(f["channel"] == c for f in files)]
     channels += sorted({f["channel"] for f in files} - set(channels))
@@ -1052,7 +1081,7 @@ def project_page(p, names, collection_section, file_index):
 <p class="kind">{h(label(p["kind"]))}</p><h1>{h(p["name"])}</h1><p class="intro">{h(intro(p))}</p>
 <div class="action-set"><a class="text-link" href="{h(guide)}">Installation and guide</a><a class="text-link" href="{url(p["projectUrl"])}">CurseForge project</a>{planner}{horizon_link}</div></div></header>
 <section class="library" id="files"><div class="section-heading"><h2>Downloads</h2><p class="total" role="status" data-count="file">{file_count(len(files))}</p></div>{controls}
-<p class="empty" data-empty hidden>No files match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index) for f in files)}</ul></section>{collection_section}'''
+<p class="empty" data-empty hidden>No files match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index,checklist=checklists.get(f["id"], "")) for f in files)}</ul></section>{collection_section}'''
     return page(p["name"] + " downloads", intro(p), local_route(p), body, preview=cover_preview(p))
 
 
@@ -1128,7 +1157,8 @@ def main():
     names = {p["id"]:p for p in projects}
     file_index = {f["id"]: (p, f) for p in projects for f in p["files"]}
     import runpy
-    runpy.run_path(str(ROOT / "tools/installer.py"))["build"](projects, globals())
+    plan = runpy.run_path(str(ROOT / "tools/installer.py"))["build"](projects, globals())
+    checklists = file_checklists(plan)
     connect_server_artwork(file_index)
     bundles = catalog["bundledCollections"]
     for item in bundles:
@@ -1143,7 +1173,7 @@ def main():
         out = ROOT / local_route(p).strip("/")
         out.mkdir(parents=True, exist_ok=True)
         section = collection_section if bundles and p["id"] == bundles[0]["parentProjectId"] else ""
-        (out / "index.html").write_text(project_page(p,names,section,file_index), encoding="utf-8")
+        (out / "index.html").write_text(project_page(p,names,section,file_index,checklists), encoding="utf-8")
     for folder, plugins in (("resource-packs", False), ("server-plugins", True)):
         (ROOT / folder).mkdir(exist_ok=True)
         (ROOT / folder / "index.html").write_text(download_library(projects,names,file_index,plugins), encoding="utf-8")
