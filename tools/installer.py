@@ -201,6 +201,38 @@ def add_export_ids(data, projects):
     data["atelier"] = bundles
 
 
+def carry_notes(data, projects):
+    """Match the inspected releases only. A replacement JAR needs its own review."""
+    checked = {
+        9860852: ('1.19.2', 'Fabric', 'cc7127d48b34c158d27a9589fedb10446147fd246f587a370f639d1936cfe0c8'),
+        9306071: ('1.19.2', 'Fabric', '4192c152db47437a012f1f1aa3e419942cbc92ff5e4932de4e26d6dc0fa23c1b'),
+        9860923: ('1.20.1', 'Fabric', 'a9f62da0a01ca6a039e345b8df2bff1fdf86b15115e83c8f9e8f692f151cbe9a'),
+        9237631: ('1.20.1', 'Fabric', '78baa4886caa0c7ac24857a713a86f2c6d788c532130864ccd96548ae30a36e5'),
+        9966492: ('1.20.1', 'Quilt', '65b6550230b4d26f05ff42b3437943f72f44b3c20c25906dc58b7e1a4fbc62ed'),
+        9973248: ('1.20.1', 'Forge', 'bc287fb0c586d7cb5bd35e8aa40fd2f95da222f4e8ddd480ba61e016083891ed'),
+        9981852: ('1.20.3', 'Fabric', '86c89262e648a0d8dd0e597d7355e5eebd5c0047ef4f3560b87fe281160c8217'),
+        9237500: ('1.20.3', 'Fabric', 'a92541acc1abcf4f0ceb83aa14155d1d76b42266d88e36ea28591f077cf8243e'),
+        9981839: ('1.20.4', 'Fabric', '4f35fedf6a3579e9b34f1adbc77764541c1fe62a43167ac3e14e5954b6b8b6b0'),
+        9237428: ('1.20.4', 'Fabric', '7ff608d9504f2ec8c9d05dd8c574731b75b22ec37c9d42cbedc8f1f7a23468c7'),
+    }
+    files = {f["id"]: f for p in projects if p["id"] == 1720494 for f in p["files"]}
+    notes = {}
+    for file_id, (game, loader, digest) in checked.items():
+        key = str(file_id)
+        file = files[file_id]
+        pin = data["pins"].get(key) or data["history"][key]["pin"]
+        if (file["role"] != "Primary" or file["gameVersions"] != [game] or
+                file["loaders"] != [loader] or pin != [file["bytes"], digest]):
+            raise ValueError(f"Review Carry & Quarry advice for file {file_id}")
+        advice = ("Caravan links can fail in this build. Skip pairing animals and avoid "
+                  "sneak-use on pack animals. Unload your bindle into a chest on land.")
+        if game in ("1.19.2", "1.20.1"):
+            advice += (" Boat upgrades can fail with a dispenser. Right-click the boat "
+                       "with a banner, empty chest or empty barrel instead.")
+        notes[file_id] = advice
+    return notes
+
+
 def build(projects, site):
     data = manifest(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
@@ -211,6 +243,7 @@ def build(projects, site):
         raise ValueError("Recheck the file hashes")
     add_history(data, projects, site)
     add_export_ids(data, projects)
+    data["carryNotes"] = carry_notes(data, projects)
     encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace("&", "\\u0026")
     body = (ROOT / "tools/installer.html").read_text(encoding="utf-8").replace("{{DATA}}", encoded)
     summary = "Choose Minecraft mods for one version and loader. Find their required libraries and download each file from CurseForge."

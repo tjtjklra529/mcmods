@@ -442,6 +442,9 @@ def file_checklists(plan):
             links.append(f'<a class="text-link" data-file-plan href="/install/?{h(query)}#downloads" '
                          f'aria-label="{h(label)}">{h(text)}</a>')
         result[file_id] = f'<p class="requirements">{words(links)}</p>'
+    for file_id, advice in plan["carryNotes"].items():
+        hint = f'<p class="requirements" data-carry-hint="{file_id}"><strong>Before you play</strong> · {h(advice)}</p>'
+        result[file_id] = hint + result.get(file_id, "")
     return result
 
 

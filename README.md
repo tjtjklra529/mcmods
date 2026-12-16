@@ -47,3 +47,9 @@ Open [Check a CurseForge export](https://mcmods.esmp.app/install/#profile) and c
 The export lists what a pack requests. To verify actual JARs and ZIPs by SHA-256, use [Check your setup](https://mcmods.esmp.app/install/#check). Keep an existing Atelier pack on its original files unless you intend to change versions. Check matching server attachments in the [Atelier guide](https://wiki.mcmods.esmp.app/mods/grand-workshop-atelier/#match-your-pack).
 
 The archive reader accepts a single root manifest up to 2 MiB. For unsupported ZIP layouts choose the extracted JSON file. Run `node tools/check-profile-archive.cjs` and `node tools/check-profiles.cjs` with a current Node.js and jsdom to check the reader and interface.
+
+### Carry & Quarry field notes
+
+Ten older player files have a potential leash problem. Six also have a dispenser issue. The advice in `tools/installer.py` is tied to inspected file IDs and verified against the catalog and SHA-256 pins. It comes from reading the packaged code. It does not imply a reproduced crash or guarantee a workaround. Keep the notes on the files themselves, including earlier builds recognized by the local file and profile checks. Reassess replacement files independently.
+
+Run `node tools/check-carry-hints.cjs` with the same jsdom setup as the planner tests. It checks the public file list, selected releases, copied checklists, profile imports and local file matches.
