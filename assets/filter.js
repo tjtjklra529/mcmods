@@ -34,13 +34,6 @@
     if (!cardDownloads.has(card)) cardDownloads.set(card, []);
     cardDownloads.get(card).push({link, choices: JSON.parse(link.dataset.cardDownload || link.dataset.coreDownload)});
   }
-  for (const control of controls) {
-    const saved = params.get(control.name) || '';
-    if (saved && control.tagName === 'SELECT' && ![...control.options].some(option => option.value === saved)) {
-      control.add(new Option(saved, saved));
-    }
-    control.value = saved;
-  }
   function carryPlatform(link, game, loader) {
     const target = new URL(link.getAttribute('href'), location.origin);
     for (const [key, value] of [['game', game], ['loader', loader]]) {
@@ -136,13 +129,32 @@
     fileResults.hidden = !shown.size;
     return shown;
   }
-  // Interpret whole platform names on the homepage only. On a project page
-  // a dotted number might be a mod release, so keep its filename search literal.
+  // Parse the same game and loader names on project pages and in the catalog.
+  // Reserve every known loader even when it is absent from the current menu.
+  // Otherwise "Forge" on a NeoForge-only page would match the name substring.
   const platformNames = new Map();
-  if (fileIndex) {
-    for (const key of ['game', 'loader']) {
-      for (const {value} of form.elements.namedItem(key).options) {
-        if (value) platformNames.set(value.toLowerCase(), {key, value});
+  for (const key of ['game', 'loader', 'edition']) {
+    for (const {value} of form.elements.namedItem(key)?.options || []) {
+      if (value) platformNames.set(value.toLowerCase(), {key, value});
+    }
+  }
+  for (const value of ['Bukkit', 'CraftBukkit', 'Fabric', 'Forge', 'Legacy Fabric',
+    'NeoForge', 'Ornithe Fabric', 'Paper', 'Quilt', 'Spigot']) {
+    const name = value.toLowerCase();
+    const spaced = name.replace(/^(neo|craft)(forge|bukkit)$/, '$1 $2');
+    for (const alias of [spaced, spaced.replace(' ', '-'), spaced.replace(' ', '')]) {
+      platformNames.set(alias, {key: 'loader', value});
+    }
+  }
+  // Old game numbers can double as mod releases (e.g. Cinder Tyrant 1.2.1).
+  // Preserve free-text release lookup unless the player asks for a platform.
+  const releases = new Set();
+  if (!fileIndex) {
+    for (const row of rows) {
+      const title = row.querySelector('h3')?.textContent || '';
+      const games = row.dataset.game.split('|');
+      for (const version of title.match(/\b1\.\d+\.\d+\b/g) || []) {
+        if (!games.includes(version)) releases.add(version);
       }
     }
   }
@@ -151,33 +163,55 @@
     const words = [];
     const typed = {};
     let conflict = false;
+    const terms = [];
     for (let i = 0; i < tokens.length;) {
       let found;
-      // Try "26.4 Snapshot 10" and "Legacy Fabric" before shorter terms.
+      // Try "26.4 Snapshot 10" and "Neo Forge" before shorter terms.
       for (let n = Math.min(3, tokens.length - i); n > 0; n--) {
-        const phrase = tokens.slice(i, i + n).join(' ').replace(/^mc(?=\d+\.)/, '');
-        found = platformNames.get(phrase);
+        const phrase = tokens.slice(i, i + n).join(' ').replace(/^[(\[]+|[)\],:]+$/g, '');
+        const name = phrase.replace(/^mc(?=\d+\.)/, '');
+        found = platformNames.get(name);
+        if (!found && /^(?:1|2[6-9])\.\d+(?:\.\d+)?(?: snapshot \d+)?$/.test(name)) {
+          // A missing game must never prefix-match a different patch release.
+          found = {key: 'game', value: name.replace('snapshot', 'Snapshot')};
+        }
         if (found) {
+          const marked = found.key === 'game' && ['mc', 'minecraft'].includes(words.at(-1));
+          if (marked) words.pop();
+          terms.push({...found, explicit: marked || name !== phrase});
           i += n;
           break;
         }
       }
-      if (!found) {
-        words.push(tokens[i++]);
+      if (!found) words.push(tokens[i++]);
+    }
+    const loader = terms.some(term => term.key === 'loader');
+    const exactGame = terms.some(term => term.key === 'game' && (term.explicit || !releases.has(term.value)));
+    for (const {key, value, explicit} of terms) {
+      if (key === 'game' && !explicit && releases.has(value) && (!loader || exactGame)) {
+        words.push(value);
         continue;
       }
-      const {key, value} = found;
-      if (key === 'game' && ['mc', 'minecraft'].includes(words.at(-1))) words.pop();
-      const previous = typed[key] || form.elements.namedItem(key).value;
+      const previous = typed[key] || form.elements.namedItem(key)?.value;
       if (previous && previous !== value) conflict = true;
       typed[key] = value;
     }
     return {words, typed, conflict};
   }
+  for (const control of controls) {
+    const saved = params.get(control.name) || '';
+    if (saved && control.tagName === 'SELECT' && ![...control.options].some(option => option.value === saved)) {
+      control.add(new Option(saved, saved));
+    }
+    control.value = saved;
+  }
   function filter(updateUrl) {
     let visible = 0;
     const query = (form.elements.namedItem('q')?.value || '').trim().toLowerCase();
-    const {words, typed, conflict} = parseSearch(query);
+    // On file pages, match numbers against the file ID rather than a version,
+    // a dependency or another project's link in the installation notes.
+    const fileNumber = !fileIndex && query.match(/^#?(\d{6,})$/)?.[1];
+    const {words, typed, conflict} = parseSearch(fileNumber ? '' : query);
     const selectedKind = form.elements.namedItem('kind')?.value;
     const selectedGame = typed.game || form.elements.namedItem('game')?.value;
     const selectedLoader = typed.loader || form.elements.namedItem('loader')?.value;
@@ -199,7 +233,8 @@
       }
       const compatibleBundle = bundles.find(bundle => !bundle.hidden);
       const searchable = (row.dataset.search || '') + (compatibleBundle ? ' ' + compatibleBundle.dataset.collections : '');
-      const matches = correctPair && matchesFilters(row.dataset, searchable);
+      const matches = (!fileNumber || row.id === 'file-' + fileNumber) &&
+        correctPair && matchesFilters(row.dataset, searchable);
       row.hidden = !matches;
       for (const companion of row.querySelectorAll('[data-companion]')) {
         companion.hidden = !companion.dataset.companion.split('|').some(pair => matchesPlatform(...pair.split('~')));
@@ -304,7 +339,7 @@
     count.textContent = totals.filter(([n]) => n).map(([n, label]) => countLabel(n, label)).join(' · ') ||
       (included ? countLabel(included, 'included download') :
         matchingBuildCount ? countLabel(matchingBuildCount, 'Complete build') : countLabel(0, noun));
-    const inferred = [typed.loader, typed.game].filter(Boolean).join(' ');
+    const inferred = [typed.edition, typed.loader, typed.game].filter(Boolean).join(' ');
     if (conflict) count.textContent = 'Search and filters disagree';
     else if (inferred) count.textContent += ' · ' + inferred;
     empty.hidden = visible !== 0 || included !== 0 || matchingBuildCount !== 0 || packCount !== 0 || exactFiles.size !== 0;
