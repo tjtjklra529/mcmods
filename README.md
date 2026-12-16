@@ -11,3 +11,9 @@ After updating the public file records in `catalog.json`, run `python tools/buil
 ## Mod install planner
 
 [Choose mods](https://mcmods.esmp.app/install/) and share the selected version and loader. The planner uses primary CurseForge files, exact dependency links and optional resource packs. Install checks happen locally in the browser. Review each new dependency combination against the relevant manifests before adding an exception. Keep Legacy Fabric and Ornithe Fabric distinct from regular Fabric. Run `node tools/check-installer.cjs` with jsdom after rebuilding the site.
+
+## Checking files from an existing profile
+
+Open [Check your setup](https://mcmods.esmp.app/install/#check) and choose JARs and ZIPs from one profile. The browser checks file length and SHA-256 locally, then offers plans for the Minecraft versions and loaders shared by recognized mods. The plan uses current picks. It does not install, update or remove files. Only choices made in the planner appear in share links.
+
+Keep older primary mod checksums in `tools/previous-files.json` when refreshing the catalog. Review the project, edition, platform and byte identity of each file. Do not infer editions from filenames, resource packs or libraries. Run `node tools/check-owned.cjs` with jsdom after rebuilding.

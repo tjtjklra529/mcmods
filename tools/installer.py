@@ -135,6 +135,42 @@ def manifest(projects, site):
                 games=games, platforms=platforms)
 
 
+def add_history(data, projects, site):
+    """Recognize archived player JARs without making them download recommendations."""
+    raw = (ROOT / "tools/previous-files.json").read_text(encoding="utf-8").encode()
+    if hashlib.sha256(raw).hexdigest() != "ba6c903be3a4e055c40142b9c1f2b9f11cb421cb673e1d700023795632a75d8b":
+        raise ValueError("Check previous files against public release evidence")
+    previous = json.loads(raw)
+    known = {}
+    primary = {f["id"]: (p, f) for p in projects if site["label"](p["kind"]) == "Mod"
+               for f in p["files"] if f["role"] == "Primary"}
+    if set(map(int, previous)) != set(primary) - set(data["builds"]):
+        raise ValueError("Check the previous releases when changing the primary picks")
+    for n, pin in previous.items():
+        p, f = primary[int(n)]
+        key = site["guide_slug"](p)
+        if p["id"] == WORKSHOP:
+            # Early development files predate the Core/Complete split.
+            key = key + "-" + f["edition"].lower() if f.get("edition") else None
+        pairs = ["|".join(v) for v in site["version_pairs"](f)]
+        if (not pairs or any(pair not in data["rows"] or
+                             (key and key not in data["rows"][pair]) for pair in pairs)
+                or not f["filename"].endswith(".jar")):
+            raise ValueError(f"Check the edition and supported platforms for {n}")
+        if key and any(primary[data["rows"][pair][key]][1]["date"] <= f["date"] for pair in pairs):
+            raise ValueError(f"Check release order for {n}")
+        known[n] = dict(pin=pin, key=key, pairs=pairs, title=f["name"], path=site["local_route"](p))
+    seen = {}
+    for n, (size, digest) in (data["pins"] | previous).items():
+        if (not 0 < size <= 32 * 1024 * 1024 or not re.fullmatch("[0-9a-f]{64}", digest)
+                or (int(n) in primary and size != primary[int(n)][1]["bytes"])):
+            raise ValueError(f"Invalid file identity for {n}")
+        if digest in seen:
+            raise ValueError(f"Ambiguous content for {n} and {seen[digest]}")
+        seen[digest] = n
+    data["history"] = known
+
+
 def build(projects, site):
     data = manifest(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
@@ -143,6 +179,7 @@ def build(projects, site):
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):
         raise ValueError("Recheck the file hashes")
+    add_history(data, projects, site)
     encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace("&", "\\u0026")
     body = (ROOT / "tools/installer.html").read_text(encoding="utf-8").replace("{{DATA}}", encoded)
     summary = "Choose Minecraft mods for one version and loader. Find their required libraries and download each file from CurseForge."

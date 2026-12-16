@@ -41,8 +41,65 @@
   function identify(pins, expected, size, hash) {
     return expected.filter(n => pins[n]?.[0] === size && pins[n][1] === hash);
   }
+  // Group by exact file ID first. Library and pack choices never imply a loader.
+  function catalog(data) {
+    const index = new Map(), pins = {...data.pins};
+    for (const [pair, choices] of Object.entries(data.rows)) {
+      for (const [key, id] of Object.entries(choices)) {
+        const project = data.projects[key];
+        if (!index.has(id)) index.set(id, {key, pairs: [], title: project.name, path: project.path});
+        index.get(id).pairs.push(pair);
+      }
+    }
+    for (const [id, file] of Object.entries(data.history)) {
+      pins[id] = file.pin;
+      index.set(+id, file);
+    }
+    for (const group of [data.libraries, data.extras]) {
+      for (const [id, file] of Object.entries(group)) index.set(+id, {title: file.name, details: file.details});
+    }
+    const sizes = new Map();
+    for (const [id, [size]] of Object.entries(pins)) {
+      if (!sizes.has(size)) sizes.set(size, []);
+      sizes.get(size).push(+id);
+    }
+    return {index, pins, sizes};
+  }
+
+  function review(data, index, ids) {
+    const groups = new Map(), repeats = new Set(), mods = [];
+    let oldEdition = false;
+    for (const id of new Set(ids)) {
+      const file = index.get(id);
+      if (file.pairs) {
+        mods.push(file);
+        if (!file.key) oldEdition = true;
+      }
+      const group = file.key || data.libraries[id]?.project;
+      if (!group) continue;
+      if (groups.has(group)) {
+        repeats.add(groups.get(group));
+        repeats.add(id);
+      }
+      groups.set(group, id);
+    }
+    const targets = mods.length ? mods[0].pairs.filter(p => mods.every(f => f.pairs.includes(p))) : [];
+    const choices = [...new Set(mods.map(f => f.key).filter(Boolean))];
+    const overlap = choices.includes(complete) && choices.some(key => key === core || isAddon(key));
+    const canPlan = !oldEdition && !overlap && !mods.some(f => repeats.has(groups.get(f.key)));
+    return {targets, choices, repeats, oldEdition, overlap, canPlan, modCount: mods.length};
+  }
+
+  async function checkFile(file, pins, candidates, current) {
+    if (!candidates?.length) return [];
+    const bytes = await file.arrayBuffer();
+    if (!current()) return [];
+    const digest = new Uint8Array(await window.crypto.subtle.digest('SHA-256',bytes));
+    const hex = Array.from(digest,byte => byte.toString(16).padStart(2,'0')).join('');
+    return identify(pins,candidates,file.size,hex);
+  }
   if (typeof document === 'undefined') {
-    module.exports = {resolve, identify};
+    module.exports = {resolve, identify, catalog, review};
     return;
   }
   const $ = id => document.getElementById(id);
@@ -253,8 +310,143 @@
       }
     } else showPlan(notice,result);
     if ($('utils').hidden) $('plan-status').textContent = notice.querySelector('h3').textContent;
+    showFiles();
     if (update && !invalid) history.replaceState(null,'',planURL());
   }
+  const lookup = catalog(data);
+  const ownFiles = $('owned-files'), forget = $('forget');
+  let generation = 0, checked = [];
+
+  function showFiles() {
+    const list = $('owned-results'), host = $('review');
+    list.replaceChildren();
+    host.replaceChildren();
+    for (const badge of document.querySelectorAll('.planned-file .in-hand')) badge.remove();
+    if (!checked.length) return;
+    const ids = checked.flatMap(f => f.id ? [f.id] : []);
+    const found = new Set(ids), seen = new Set();
+    const {targets, choices, repeats, oldEdition, overlap, canPlan, modCount} = review(data, lookup.index, ids);
+    const describe = target => target.split('|').reverse().join(' ');
+    const warn = text => node(host, 'p', text, 'warning');
+    if (ids.length !== found.size) warn('Some files are identical. Keep one copy of each.');
+    if (repeats.size) warn('You picked different releases of the same mod or library. Check which one belongs in this profile.');
+    if (oldEdition) warn('An early Grand Workshop build has no Core or Complete edition. Review it separately before moving a world.');
+    if (overlap) warn('Complete already includes Workshop Core and the individual collections. Choose one edition.');
+    if (modCount && !targets.length) warn('These mod files have no common version and loader. Check one profile at a time.');
+    if (found.size && !modCount) message(host, 'Include a mod JAR to find matching setups. A library or pack alone can belong to several mods.');
+    if (found.has(9858219)) message(host, 'Core #9858219 works with the Workshop add-ons for Forge 1.21.1. The plan lists the English Core instead. Keep only one.');
+    if (ids.some(id => data.history[id])) {
+      message(host, 'Earlier releases are shown for comparison. Back up your world and try current files in a separate profile before switching.');
+    }
+    if (canPlan && targets.length && !invalid) {
+      const actions = node(host, 'div', '', 'actions');
+      for (const target of targets) {
+        if (pair() === target && choices.every(key => selected.has(key))) continue;
+        const action = node(actions, 'button', (selected.size ? 'Include in plan for ' : 'Plan for ') + describe(target));
+        action.type = 'button';
+        action.addEventListener('click', () => {
+          [game.value, loader.value] = target.split('|');
+          for (const key of choices) selected.add(key);
+          render(true);
+          $('downloads').focus();
+        });
+      }
+      if (actions.childElementCount) {
+        const note = message(host, selected.size ? 'Add these mods to your current choices.' : 'Build a plan with the current releases of these mods.');
+        host.insertBefore(note, actions);
+      }
+    }
+    let count = 0;
+    const rows = [...$('required').children];
+    for (const li of [...rows, ...$('extra-list').children]) {
+      if (!found.has(+li.dataset.file)) continue;
+      if (li.parentElement === $('required')) count++;
+      node(li.firstElementChild, 'p', 'You have this file', 'in-hand');
+    }
+    if (rows.length) {
+      message(host, 'Exact matches in your plan · ' + count + ' of ' + rows.length + ' required files.');
+    }
+    for (const {id, name, error} of checked) {
+      const li = node(list, 'li');
+      node(li, 'bdi', name);
+      if (!id) {
+        node(li, 'span', error || 'No exact match in this catalog', 'warning');
+        continue;
+      }
+      const file = lookup.index.get(id);
+      li.dataset.match = id;
+      const label = node(li, 'div');
+      link(label, file.title + ' · #' + id, file.details || file.path + '#file-' + id);
+      if (file.pairs) {
+        const hint = data.builds[id]?.hint;
+        node(label, 'small', [file.pairs.map(describe).join(' / '), hint].filter(Boolean).join(' · '));
+      } else {
+        node(label, 'small', data.libraries[id] ? 'Library' : 'Optional resource pack');
+      }
+      const notes = [];
+      if (seen.has(id)) notes.push('Identical copy');
+      seen.add(id);
+      if (repeats.has(id)) notes.push('Multiple releases');
+      const matched = expected.includes(id);
+      if (matched) notes.push('Matches plan');
+      else if (file.pairs) {
+        const pick = file.key && data.rows[pair()]?.[file.key];
+        if (id === 9858219) notes.push('Alternate Core · keep only one');
+        else if (file.pin) notes.push('Earlier release');
+        if (!file.pairs.includes(pair())) notes.push('Different setup');
+        else if (!file.key) notes.push('Check edition');
+        else if (pick !== id) notes.push('Current pick #' + pick);
+        else notes.push('Current pick');
+      } else if (data.libraries[id]) {
+        const other = expected.find(n => data.libraries[n]?.project === data.libraries[id].project);
+        notes.push(other ? 'Plan uses #' + other : 'Outside this plan');
+      } else notes.push('Outside this plan');
+      node(li, 'span', notes.join(' · '), notes.length > 1 ? 'warning' : matched ? 'matched' : '');
+    }
+  }
+
+  function clearFiles() {
+    generation++;
+    checked = [];
+    ownFiles.value = $('owned-count').textContent = '';
+    forget.hidden = true;
+    showFiles();
+  }
+  forget.addEventListener('click', () => {clearFiles(); ownFiles.focus();});
+  ownFiles.addEventListener('change', async () => {
+    const files = Array.from(ownFiles.files);
+    clearFiles();
+    if (!files.length) return;
+    const status = $('owned-count');
+    if (!window.crypto?.subtle) {
+      status.textContent = 'File checks need a secure connection and a browser with Web Crypto.';
+      return;
+    }
+    forget.hidden = false;
+    const token = generation, results = [];
+    for (const [i, file] of files.entries()) {
+      status.textContent = 'Checking file ' + (i+1) + ' of ' + files.length + '…';
+      let matches, error;
+      try {
+        matches = await checkFile(file, lookup.pins, lookup.sizes.get(file.size), () => token === generation);
+      } catch {
+        error = 'Unable to read or check this file';
+      }
+      if (token !== generation) return;
+      if (matches?.length > 1) error = 'Multiple matches. Check the source of this file.';
+      results.push({name: file.name, id: matches?.length === 1 ? matches[0] : null, error});
+    }
+    checked = results;
+    status.textContent = results.filter(r => r.id).length + ' of ' + results.length + ' recognized.';
+    showFiles();
+  });
+  function revealCheck() {
+    if (location.hash === '#check') {
+      $('check').open = true;
+      $('check').scrollIntoView?.({block: 'start'});
+    }
+  }
+  window.addEventListener('hashchange', revealCheck);
   $('files').addEventListener('change', async event => {
     const current = ++revision;
     const files = Array.from(event.target.files);
@@ -275,11 +467,7 @@
       let note = 'No match in this plan';
       try {
         if (sizes.has(file.size)) {
-          const bytes = await file.arrayBuffer();
-          if (current !== revision) return;
-          const digest = new Uint8Array(await window.crypto.subtle.digest('SHA-256',bytes));
-          const hex = Array.from(digest,byte => byte.toString(16).padStart(2,'0')).join('');
-          matches = identify(data.pins,expected,file.size,hex);
+          matches = await checkFile(file, data.pins, expected, () => current === revision);
         }
       } catch {
         note = 'Unable to read or check this file';
@@ -320,4 +508,5 @@
   setup();
   render(true,false);
   $('planner').hidden = false;
+  revealCheck();
 })();

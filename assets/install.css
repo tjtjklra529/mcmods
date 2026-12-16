@@ -61,7 +61,7 @@
 .sr-plan { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #verify { margin-top: 1.15rem; }
 #files { width: 100%; margin-top: .8rem; font: inherit; font-size: .9rem; }
-#files::file-selector-button { cursor: pointer; font: inherit; padding: .42rem .7rem; border: 1px solid var(--forest); border-radius: .26rem; background: var(--tint); color: var(--forest); }
+#files::file-selector-button, .file-picker span { cursor: pointer; font: inherit; padding: .42rem .7rem; border: 1px solid var(--forest); border-radius: .26rem; background: var(--tint); color: var(--forest); }
 #results { font-size: .87rem; margin-bottom: 0; padding-left: 1.1rem; }
 #progress:not(:empty) { color: var(--forest); margin-top: .7rem; font-weight: 700; }
 #results li { margin-block: .3rem; }
@@ -85,4 +85,24 @@
   .planned-file { grid-template-columns: minmax(0, 1fr); }
   .planned-file .button { justify-self: start; }
   .install-head p { font-size: 1rem; }
+}
+.owned { border-bottom: 1px solid var(--rule); padding: 1rem 0; }
+.owned summary { width: fit-content; }
+.owned p { color: var(--muted); font-size: .95rem; max-width: 48rem; margin-top: .55rem; }
+.owned .owned-controls { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; margin-top: .8rem; }
+.file-picker { position: relative; font-size: .94rem; }
+.file-picker span { display: inline-block; font-weight: 700; padding: .55rem 1rem; }
+.file-picker:hover span { background: #e6efcf; }
+.file-picker input:focus-visible + span { outline: 3px solid var(--copper); outline-offset: 3px; }
+#owned-count:empty, #owned-results:empty, #review:empty { display: none; }
+#owned-count { font-weight: 700; color: var(--forest); }
+#review .actions { margin: .85rem 0; }
+#owned-results { list-style: none; padding: 0; margin: .9rem 0 0; font-size: .9rem; }
+#owned-results li { border-top: 1px solid var(--rule); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); align-items: baseline; gap: .18rem 1.2rem; padding: .65rem 0; }
+#owned-results small { display: block; color: var(--muted); font-size: .86rem; }
+#owned-results .warning, #review .warning { color: var(--copper); }
+#owned-results .matched { color: var(--forest); font-weight: bold; }
+.planned-file .in-hand { font-weight: 700; color: var(--forest); background: var(--tint); padding: .2rem .55rem; border-radius: .2rem; width: fit-content; }
+@media (max-width: 48rem) {
+  #owned-results li { grid-template-columns: minmax(0, 1fr); }
 }
