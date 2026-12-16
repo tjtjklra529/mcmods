@@ -25,3 +25,9 @@ Open [the version finder](https://mcmods.esmp.app/install/#find), tick the mods 
 Results use the same published file IDs, library requirements and Workshop edition rules as the download planner. A match means there are files in the catalog for that version and loader. Test your own mod combination in a separate instance before opening a saved world.
 
 Run `node tools/check-finder.cjs` with jsdom available after rebuilding the site to check the finder and its handoff to the planner.
+
+## Server plugin setups
+
+Open [Server plugins](https://mcmods.esmp.app/server-plugins/#setup), choose a version and server, then uncheck any projects you want to leave out. Copy setup link shares those project choices. The link always selects the latest listed releases for that server. Search by name or file number to browse earlier builds.
+
+The generator uses the same version and server pairs as the file library. It selects a release per project before matching optional client artwork. Two Cinder Tyrant releases reuse earlier artwork as documented in the [server guide](https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/#paper-revival-0-0-5). Keep the early untagged server runtimes in sync with the guides. Review new projects, unknown versions and conflicting artwork before updating the catalog. Run `node tools/check-server-plan.cjs` with jsdom after rebuilding the pages.

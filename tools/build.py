@@ -41,7 +41,7 @@ def label(kind):
     }.get(kind.lower(), kind[:1].upper() + kind[1:])
 
 
-def page(title, summary, route, body, home=False, preview=None):
+def page(title, summary, route, body, home=False, preview=None, extra_head=""):
     preview_tags = ""
     if preview:
         image, alt = preview
@@ -50,7 +50,7 @@ def page(title, summary, route, body, home=False, preview=None):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{h(title)} · Pixistone</title><meta name="description" content="{h(summary)}">
 <link rel="canonical" href="{SITE}{h(route)}"><meta property="og:title" content="{h(title)} · Pixistone"><meta property="og:description" content="{h(summary)}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{h(route)}">{preview_tags}
-<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/font-override.css"><script src="/assets/font-override.js?v={FONT_REVISION}"></script><script defer src="/assets/filter.js?v={FILTER_REVISION}"></script></head>
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/font-override.css"><script src="/assets/font-override.js?v={FONT_REVISION}"></script><script defer src="/assets/filter.js?v={FILTER_REVISION}"></script>{extra_head}</head>
 <body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap"><a class="wordmark" href="/">Pixistone</a><nav aria-label="Primary"><a href="/#projects" aria-current="{'page' if home else 'location'}">Downloads</a><a href="{WIKI}/">Mod guides</a></nav></div></header>
 <main class="wrap" id="main">{body}</main>
 <footer class="foot"><div class="wrap"><span>Minecraft projects by Pixistone (TurtleThePro820).</span><nav aria-label="Footer"><a href="{WIKI}/">Mod guides</a><a href="https://esmp.app/">ESMP</a></nav>{FONT_PANEL}</div></footer></body></html>'''
@@ -1067,7 +1067,7 @@ def download_library(projects, names, file_index, plugins=False):
     noun = "plugin" if plugins else "pack"
     title = "Server plugins" if plugins else "Resource packs"
     route = "/server-plugins/" if plugins else "/resource-packs/"
-    summary = ("Choose the Minecraft version and server software you run. Put the downloaded JAR in your server’s plugins folder and restart the server."
+    summary = ("Choose your Minecraft version and server software for a shareable list of JARs and optional artwork. Search by name to browse all releases."
                if plugins else "Choose your Minecraft version and the mod loader or server you play on. Server artwork goes on the client. Open File details for the direct ZIP address and SHA-1 to use in your server configuration.")
     files = rows
     selector = options("game","Minecraft version",facet(files, "gameVersions"), "All versions")
@@ -1075,11 +1075,19 @@ def download_library(projects, names, file_index, plugins=False):
         selector += options("loader","Server software",facet(files, "loaders"),"All servers")
     else:
         selector += options("loader","Mod loader or server",download_platforms(files),"All platforms")
+    extra_head = setup = anchor = ""
+    if plugins:
+        import runpy
+        plan = runpy.run_path(str(ROOT / "tools/server_plan.py"))
+        setup = plan["panel"](files, file_index, globals())
+        anchor = ' id="setup"'
+        css, js = plan["asset"]("css"), plan["asset"]("js")
+        extra_head = f'<link rel="stylesheet" href="{css}"><script defer src="{js}"></script>'
     body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / {title}</p>
 <header class="project-head"><div><h1>{title}</h1><p class="intro">{h(summary)}</p></div></header>
-<section class="library"><div class="section-heading"><h2>{noun.title()} downloads</h2><p class="total" role="status" data-count="file">{file_count(len(rows))}</p></div>
-{filters(f"Search {noun}s",selector,f"{noun.title()} name or version")}<p class="empty" hidden data-empty>No {noun}s match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index,pack_library=not plugins) for f in files)}</ul></section>'''
-    return page(title,summary,route,body)
+<section class="library"{anchor}><div class="section-heading"><h2>{noun.title()} downloads</h2><p class="total" role="status" data-count="file">{file_count(len(rows))}</p></div>
+{filters(f"Search {noun}s",selector,f"{noun.title()} name or version")}{setup}<p class="empty" hidden data-empty>No {noun}s match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index,pack_library=not plugins) for f in files)}</ul></section>'''
+    return page(title,summary,route,body,extra_head=extra_head)
 
 
 def collection_downloads(project, verified):

@@ -1,0 +1,116 @@
+"""Build the server download picker using the same tested pairs as the file library."""
+import json
+import re
+from collections import defaultdict
+from datetime import datetime
+from hashlib import sha256
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+# The Cinder Server Edition guide documents reuse of the earlier artwork on Paper 0.0.5.
+REUSED = {10018358: 9747630, 10018380: 9747796}
+# Early listings omitted Java tags. These are server runtimes from the installation guides.
+RUNTIMES = {
+    9751674: {"1.20.1": 17, "1.20.2": 17, "1.20.4": 17, "1.21.1": 21, "26.3": 25},
+    9740541: {"26.1.2": 25}, 9740555: {"26.1.2": 25}, 9740563: {"26.1.2": 25},
+}
+LABELS = {1823067: "Cinder Tyrant", 1822031: "Heedless Horticulture", 1822067: "Useful Stuff"}
+
+
+def asset(suffix):
+    path = f"assets/server-plan.{suffix}"
+    data = (ROOT / path).read_text(encoding="utf-8").encode()
+    return f"/{path}?v={sha256(data).hexdigest()[:12]}"
+
+
+def link(file, kind):
+    url = urlparse(file["downloadUrl"])
+    if (url.scheme != "https" or url.netloc != "www.curseforge.com" or
+            not url.path.endswith(f'/download/{file["id"]}') or url.query or url.fragment or
+            file["channel"] != "Release" or not file["filename"].endswith(kind)):
+        raise ValueError(f'Check release {file["id"]} before listing')
+    return file["downloadUrl"]
+
+
+def artwork(file, pair, index):
+    ids = {pack["id"] for pack, pairs in file.get("serverArtwork", []) if pair in pairs}
+    extra = REUSED.get(file["id"])
+    if extra:
+        ids.add(extra)
+    expected = file.get("serverArtworkByGame", {}).get(pair[0], file.get("optionalPackId"))
+    if len(ids) != 1 or (expected and expected not in ids):
+        raise ValueError(f'Check artwork for {file["id"]} on {pair}')
+    pack = index[ids.pop()][1]
+    if pair[0] not in pack["gameVersions"] or not pack.get("hosting"):
+        raise ValueError(f'Check the game version and hosting for pack {pack["id"]}')
+    return pack
+
+
+def details(project, file, game):
+    notes = []
+    if file["id"] == 9740555:
+        notes.append("Choose the file marked Bukkit for CraftBukkit 26.1.2.")
+    if project["id"] == 1823067 and "-0.0.5-" in file["filename"]:
+        notes.append("After respawning, let your health bar settle before equipping a Cinder Heart. Using it too soon can cost you the item.")
+    if file["id"] in (9977317, 9974886):
+        notes.append("On this build, direct fireball hits and campfires still deal normal damage.")
+    server = file.get("serverBuildsByGame", {}).get(game, {})
+    if server.get("paperChannel") == "alpha":
+        notes.append(f'Tested on Paper build {server["paper"]}, an alpha build.')
+    return " ".join(notes)
+
+
+def panel(files, index, env):
+    # Choose only after narrowing to an exact pair. A newer Paper build can coexist
+    # with a different current Spigot or CraftBukkit file for the same project.
+    candidates = defaultdict(lambda: defaultdict(list))
+    for file in files:
+        project = index[file["id"]][0]
+        if file["channel"] == "Release" and file["role"] == "Primary" and project["kind"] == "Server plugin":
+            for game, server in env["version_pairs"](file):
+                candidates[game, server][project["id"]].append(file)
+    projects, jars, packs, plans = {}, {}, {}, []
+    for (game, server), options in sorted(candidates.items(), key=lambda item: env["natural"](item[0][0]), reverse=True):
+        picks, runtimes = [], set()
+        for pid, available in sorted(options.items(), key=lambda row: LABELS[row[0]]):
+            jar = max(available, key=lambda f: (datetime.fromisoformat(f["date"].replace("Z", "+00:00")), f["id"]))
+            jid = jar["id"]
+            project = index[jid][0]
+            pack = artwork(jar, (game, server), index)
+            if jar["java"]:
+                tag, = jar["java"]
+                runtimes.add(int(tag.removeprefix("Java ")))
+            else:
+                runtimes.add(RUNTIMES[jid][game])
+            version = re.search(r"-(\d+\.\d+\.\d+)(?:-mc|\.jar$)", jar["filename"])
+            if not version or jar["dependencies"]:
+                raise ValueError(f"Check plugin requirements for {jid}")
+            projects[pid] = dict(name=LABELS[pid], slug=project["slug"], image=env["cover_preview"](project)[0],
+                                 wiki=f'{env["WIKI"]}/mods/{env["guide_slug"](project)}/')
+            jars[jid] = dict(project=pid, version=version.group(1), name=jar["filename"], url=link(jar, ".jar"))
+            packs[pack["id"]] = dict(name=pack["filename"], url=link(pack, ".zip"))
+            picks.append(dict(jar=jid, pack=pack["id"], note=details(project, jar, game)))
+        java, = runtimes
+        plans.append(dict(game=game, server=server, java=java, picks=picks))
+    data = json.dumps(dict(projects=projects, jars=jars, packs=packs, plans=plans),
+                      ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    return f'''<section data-server-plan hidden aria-label="Server setup">
+<p role="status" data-plan-status></p>
+<div data-choices></div>
+<div data-selection hidden>
+<div class="sp-heading"><h3 data-plan-title></h3><span data-java></span></div>
+<p class="sp-intro">Uncheck any plugins you don’t need. The link opens the latest listed releases for your selection.</p>
+<ul data-plan-rows></ul>
+<div class="sp-install">
+<p>Back up your world and plugin settings. Test on a copy first. Stop the server, put one JAR per plugin in <strong>plugins</strong>, remove older copies of those JARs and restart.</p>
+<p>The artwork is optional. Players can put the ZIPs in <strong>resourcepacks</strong> or you can <a data-combine>offer one combined pack</a>. <a data-check>Check your files</a></p>
+</div>
+<div class="sp-share"><button type="button" class="button" data-copy-plan>Copy setup link</button>
+<input aria-label="Setup link" data-plan-link readonly spellcheck="false">
+<span role="status" data-copy-result></span></div>
+</div>
+</section>
+<script type="application/json" data-server-data>{data}</script>
+<noscript><p>Enable JavaScript to filter and share a setup. You can also use the full list below. Stop the server, place one matching JAR per plugin in the plugins folder and restart.</p></noscript>
+<h3 class="sp-history">Release history</h3>'''
