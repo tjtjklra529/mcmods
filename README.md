@@ -17,3 +17,11 @@ After updating the public file records in `catalog.json`, run `python tools/buil
 Open [Check your setup](https://mcmods.esmp.app/install/#check) and choose JARs and ZIPs from one profile. The browser checks file length and SHA-256 locally, then offers plans for the Minecraft versions and loaders shared by recognized mods. The plan uses current picks. It does not install, update or remove files. Only choices made in the planner appear in share links.
 
 Keep older primary mod checksums in `tools/previous-files.json` when refreshing the catalog. Review the project, edition, platform and byte identity of each file. Do not infer editions from filenames, resource packs or libraries. Run `node tools/check-owned.cjs` with jsdom after rebuilding.
+
+## Find a version for your mods
+
+Open [the version finder](https://mcmods.esmp.app/install/#find), tick the mods you want, and choose a loader and Minecraft version from the matching combinations. The current download plan stays in place until you apply the selection. If no version has every file, review the suggested changes before choosing which mods to keep.
+
+Results use the same published file IDs, library requirements and Workshop edition rules as the download planner. A match means there are files in the catalog for that version and loader. Test your own mod combination in a separate instance before opening a saved world.
+
+Run `node tools/check-finder.cjs` with jsdom available after rebuilding the site to check the finder and its handoff to the planner.

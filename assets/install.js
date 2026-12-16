@@ -38,6 +38,42 @@
     return {libraries: [...required.values()], mods, optional: [...optional], autoCore, unified, english};
   }
 
+  // A match is a complete plan. File tags alone cannot settle library or Core choices.
+  function findSetups(data, selection) {
+    const chosen = new Set(selection);
+    if (!chosen.size || [...chosen].some(k => !Object.hasOwn(data.projects,k))) return [];
+    const ordered = Object.keys(data.projects).filter(k => chosen.has(k));
+    const matches = [];
+    for (const [target,files] of Object.entries(data.rows)) {
+      if (!ordered.every(k => Object.hasOwn(files,k))) continue;
+      const result = resolve(data,target,ordered);
+      if (result.mods) matches.push({target, result});
+    }
+    return matches;
+  }
+
+  // Offer only explicit changes to the draft, never silent replacements or downgrades.
+  function alternatives(data, selection) {
+    const keep = new Set(selection);
+    if (keep.has(complete) && [...keep].some(k => k === core || isAddon(k))) {
+      return [
+        {title: 'Keep Complete', remove: [...keep].filter(k => k === core || isAddon(k))},
+        {title: 'Remove Complete', remove: [complete]}
+      ];
+    }
+    const candidates = new Map();
+    for (const [target,files] of Object.entries(data.rows)) {
+      const subset = [...keep].filter(k => Object.hasOwn(files,k));
+      if (!subset.length || subset.length === keep.size || !resolve(data,target,subset).mods) continue;
+      const remove = [...keep].filter(k => !Object.hasOwn(files,k));
+      const id = remove.join(',');
+      if (!candidates.has(id)) candidates.set(id,{remove, count: 0});
+      candidates.get(id).count++;
+    }
+    return [...candidates.values()].sort((a,b) => a.remove.length - b.remove.length || b.count - a.count)
+      .filter((v,i,all) => v.remove.length === all[0].remove.length).slice(0,3);
+  }
+
   function identify(pins, expected, size, hash) {
     return expected.filter(n => pins[n]?.[0] === size && pins[n][1] === hash);
   }
@@ -99,7 +135,7 @@
     return identify(pins,candidates,file.size,hex);
   }
   if (typeof document === 'undefined') {
-    module.exports = {resolve, identify, catalog, review};
+    module.exports = {resolve, identify, catalog, review, findSetups, alternatives};
     return;
   }
   const $ = id => document.getElementById(id);
@@ -150,6 +186,148 @@
       for (const name of names) control.add(new Option(name,name));
       control.value = current === '?' ? '' : current || other || '';
     }
+  }
+  const draft = new Set();
+  const findLoader = $('find-loader'), findTarget = $('find-target');
+  let matches = [], editing = false;
+
+  function editDraft() {
+    editing = draft.size !== selected.size || [...draft].some(k => !selected.has(k));
+    updateFinder();
+  }
+  function restoreDraft() {
+    editing = false;
+    draft.clear();
+    for (const k of selected) draft.add(k);
+    findLoader.value = '';
+    findTarget.value = pair();
+    updateFinder(true);
+  }
+  function openFinder() {
+    restoreDraft();
+    $('find').open = true;
+    $('find').querySelector('summary').focus();
+    $('find').scrollIntoView?.({block:'start'});
+  }
+  function setupFinder() {
+    const main = keys.filter(k => !k.startsWith('grand-workshop-'));
+    const workshop = [complete,core,...keys.filter(isAddon)];
+    for (const [title,group] of [['Mods',main],['Grand Workshop',workshop]]) {
+      const field = node($('find-choices'),'fieldset');
+      node(field,'legend',title);
+      for (const k of group) {
+        const label = node(field,'label');
+        const input = node(label,'input');
+        input.type = 'checkbox';
+        input.value = k;
+        input.autocomplete = 'off';
+        input.setAttribute('aria-label',projects[k].name);
+        const short = projects[k].name.replace(/^Grand Workshop:? /,'');
+        node(label,'span',short);
+        input.addEventListener('change',() => {
+          if (input.checked) draft.add(k);
+          else draft.delete(k);
+          editDraft();
+        });
+      }
+    }
+    $('find-clear').addEventListener('click',() => {
+      draft.clear();
+      editDraft();
+      $('find-choices').querySelector('input').focus();
+    });
+    $('find-restore').addEventListener('click',() => {
+      restoreDraft();
+      $('find-choices').querySelector('input').focus();
+    });
+    findLoader.addEventListener('change',() => updateTargets());
+    findTarget.addEventListener('change',previewMatch);
+    $('find-apply').addEventListener('click',() => {
+      const match = chosenMatch();
+      if (!match || invalid) return;
+      selected.clear();
+      for (const k of keys) if (draft.has(k)) selected.add(k);
+      [game.value,loader.value] = match.target.split('|');
+      editing = false;
+      $('find').open = false;
+      render(true);
+      $('downloads').focus();
+    });
+  }
+  function updateFinder(preferCurrent = false) {
+    for (const input of $('find-choices').querySelectorAll('input')) input.checked = draft.has(input.value);
+    const status = $('find-status'), fixes = $('find-fixes');
+    fixes.replaceChildren();
+    $('find-clear').disabled = !draft.size;
+    $('find-restore').disabled = !editing;
+    matches = invalid ? [] : findSetups(data,draft);
+    const previous = preferCurrent ? '' : findLoader.value;
+    findLoader.replaceChildren(new Option('All loaders ('+matches.length+')',''));
+    for (const l of data.platforms) {
+      const count = matches.filter(m => m.target.split('|')[1] === l).length;
+      if (count) findLoader.add(new Option(l+' ('+count+')',l));
+    }
+    if (previous && [...findLoader.options].some(o => o.value === previous)) findLoader.value = previous;
+    if (invalid) {
+      status.textContent = 'This link includes an unknown item.';
+      link(fixes,'Review your download choices','#downloads');
+    } else if (!draft.size) {
+      status.textContent = 'Pick a mod to see matching versions and loaders.';
+    } else if (!matches.length) {
+      const overlap = draft.has(complete) && [...draft].some(k => k === core || isAddon(k));
+      status.textContent = overlap ? 'Choose one Workshop edition.' : 'No setup has all these files.';
+      message(fixes,overlap ? 'Complete includes Core and every Workshop collection.' : 'Try a smaller set. These changes apply to your picks here only.');
+      for (const fix of alternatives(data,draft)) {
+        const title = fix.title || 'Remove '+fix.remove.map(k => projects[k].name).join(' + ');
+        const action = node(fixes,'button',title,'plain');
+        action.type = 'button';
+        action.addEventListener('click',() => {
+          for (const key of fix.remove) draft.delete(key);
+          editDraft();
+          (matches.length ? findTarget : $('find-choices').querySelector('input')).focus();
+        });
+      }
+    } else {
+      status.textContent = matches.length+' '+(matches.length === 1 ? 'setup' : 'setups')+' for '+draft.size+(draft.size === 1 ? ' choice' : ' choices');
+    }
+    $('find-options').hidden = !matches.length;
+    updateTargets(preferCurrent);
+  }
+  function updateTargets(preferCurrent = false) {
+    const previous = preferCurrent ? pair() : findTarget.value;
+    const plans = matches.filter(m => !findLoader.value || m.target.split('|')[1] === findLoader.value);
+    findTarget.replaceChildren();
+    for (const {target} of plans) {
+      const [version,platform] = target.split('|');
+      findTarget.add(new Option(version+' · '+platform,target));
+    }
+    for (const want of [previous,pair()]) {
+      if (plans.some(m => m.target === want)) {findTarget.value = want;break;}
+    }
+    previewMatch();
+  }
+  function chosenMatch() {
+    return matches.find(m => m.target === findTarget.value && (!findLoader.value || m.target.split('|')[1] === findLoader.value));
+  }
+  function previewMatch() {
+    const action = $('find-apply'), files = $('find-files'), change = $('find-change');
+    const match = chosenMatch();
+    action.disabled = !match;
+    action.textContent = 'Use this setup';
+    files.textContent = change.textContent = '';
+    if (!match) return;
+    const {mods,libraries,optional,autoCore,unified} = match.result;
+    const total = mods.length + libraries.length;
+    const [version,platform] = match.target.split('|');
+    const beta = mods.some(m => data.builds[m.id].hint.includes('Beta'));
+    const notes = [total+(total === 1 ? ' required file' : ' required files')+(optional.length ? ', '+optional.length+' optional' : '')+'.'];
+    if (autoCore) notes.push('Includes Workshop Core.');
+    if (unified) notes.push('One shared Fabric API file.');
+    if (beta) notes.push('Includes a beta.');
+    files.textContent = notes.join(' ');
+    const removed = [...selected].filter(k => !draft.has(k) && !(k === core && autoCore));
+    if (removed.length) change.textContent = 'This would remove '+removed.map(k => projects[k].name).join(' + ')+' from your plan.';
+    action.textContent = 'Use '+platform+' '+version;
   }
   function planURL() {
     const url = new URL('/install/', location.origin);
@@ -310,6 +488,13 @@
       }
     } else showPlan(notice,result);
     if ($('utils').hidden) $('plan-status').textContent = notice.querySelector('h3').textContent;
+    if (!invalid && selected.size && (!data.rows[pair()] || result.missing || result.conflict)) {
+      const action = node(notice,'button','Find versions for these mods','plain');
+      action.type = 'button';
+      action.addEventListener('click',openFinder);
+    }
+    if (!editing) restoreDraft();
+    else editDraft();
     showFiles();
     if (update && !invalid) history.replaceState(null,'',planURL());
   }
@@ -441,7 +626,10 @@
     showFiles();
   });
   function revealCheck() {
-    if (location.hash === '#check') {
+    if (location.hash === '#find') {
+      $('find').open = true;
+      $('find').scrollIntoView?.({block:'start'});
+    } else if (location.hash === '#check') {
       $('check').open = true;
       $('check').scrollIntoView?.({block: 'start'});
     }
@@ -506,6 +694,7 @@
   game.addEventListener('change',() => render(true));
   loader.addEventListener('change',() => render(true));
   setup();
+  setupFinder();
   render(true,false);
   $('planner').hidden = false;
   revealCheck();

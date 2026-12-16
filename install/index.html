@@ -2,12 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mod install planner · Pixistone</title><meta name="description" content="Choose Minecraft mods for one version and loader. Find their required libraries and download each file from CurseForge.">
 <link rel="canonical" href="https://mcmods.esmp.app/install/"><meta property="og:title" content="Mod install planner · Pixistone"><meta property="og:description" content="Choose Minecraft mods for one version and loader. Find their required libraries and download each file from CurseForge."><meta property="og:type" content="website"><meta property="og:url" content="https://mcmods.esmp.app/install/">
-<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/font-override.css"><script src="/assets/font-override.js?v=3feb758bedab"></script><link rel="stylesheet" href="/assets/install.css?v=dafeaff1b83c"><script defer src="/assets/install.js?v=2711b66fa28a"></script></head>
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/font-override.css"><script src="/assets/font-override.js?v=3feb758bedab"></script><link rel="stylesheet" href="/assets/install.css?v=10fc21b84e9c"><script defer src="/assets/install.js?v=4bcbe12ea5e9"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap"><a class="wordmark" href="/">Pixistone</a><nav aria-label="Primary"><a href="/#projects" aria-current="location">Downloads</a><a href="https://wiki.mcmods.esmp.app/">Mod guides</a></nav></div></header>
 <main class="wrap" id="main"><p class="crumbs"><a href="/#projects">Downloads</a> / Mod install planner</p>
 <header class="install-head">
   <h1>Plan a mod install</h1>
-  <p>Pick your Minecraft version and loader, then choose your mods. Shared files appear once.</p>
+  <p>Start with your Minecraft version or pick the mods first to see where they’re all available.</p>
 </header>
 <noscript><p class="install-fallback">This planner uses JavaScript. <a href="/#projects">Browse all downloads</a> for individual files and requirements.</p></noscript>
 <section class="install" id="planner" hidden aria-label="Mod install planner">
@@ -17,6 +17,32 @@
     <a class="jump" href="#downloads" id="jump">Your downloads ↓</a>
   </div>
   <p class="plan-alert" id="pair-help" hidden></p>
+  <details id="find" class="finder">
+    <summary>Find a version for your mods</summary>
+    <p class="find-intro">Pick any mods below. Your download list stays as it is until you use a match.</p>
+    <div class="find-grid">
+      <div>
+        <div id="find-choices"></div>
+        <div class="find-edits">
+          <button type="button" class="plain" id="find-clear">Clear picks</button>
+          <button type="button" class="plain" id="find-restore">Use current choices</button>
+        </div>
+      </div>
+      <section class="find-preview" aria-labelledby="find-heading">
+        <h2 id="find-heading">Matching setups</h2>
+        <p id="find-status" role="status" aria-atomic="true"></p>
+        <div id="find-fixes"></div>
+        <div id="find-options" hidden>
+          <label>Filter by loader<select id="find-loader" autocomplete="off"></select></label>
+          <label>Minecraft version and loader<select id="find-target" autocomplete="off"></select></label>
+          <p id="find-files"></p>
+          <p id="find-change"></p>
+          <button type="button" id="find-apply" class="button" disabled>Use this setup</button>
+        </div>
+        <p class="find-limit">Matches use published files and listed dependencies. Mods may still interact in game. Try a fresh profile first.</p>
+      </section>
+    </div>
+  </details>
   <details class="owned" id="check">
     <summary>Already have files? Check your setup</summary>
     <p id="owned-help">Choose mod JARs, libraries and resource packs from one profile. Your browser checks the files here by size and SHA-256. Nothing is uploaded or run.</p>

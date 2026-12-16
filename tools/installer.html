@@ -1,7 +1,7 @@
 <p class="crumbs"><a href="/#projects">Downloads</a> / Mod install planner</p>
 <header class="install-head">
   <h1>Plan a mod install</h1>
-  <p>Pick your Minecraft version and loader, then choose your mods. Shared files appear once.</p>
+  <p>Start with your Minecraft version or pick the mods first to see where they’re all available.</p>
 </header>
 <noscript><p class="install-fallback">This planner uses JavaScript. <a href="/#projects">Browse all downloads</a> for individual files and requirements.</p></noscript>
 <section class="install" id="planner" hidden aria-label="Mod install planner">
@@ -11,6 +11,32 @@
     <a class="jump" href="#downloads" id="jump">Your downloads ↓</a>
   </div>
   <p class="plan-alert" id="pair-help" hidden></p>
+  <details id="find" class="finder">
+    <summary>Find a version for your mods</summary>
+    <p class="find-intro">Pick any mods below. Your download list stays as it is until you use a match.</p>
+    <div class="find-grid">
+      <div>
+        <div id="find-choices"></div>
+        <div class="find-edits">
+          <button type="button" class="plain" id="find-clear">Clear picks</button>
+          <button type="button" class="plain" id="find-restore">Use current choices</button>
+        </div>
+      </div>
+      <section class="find-preview" aria-labelledby="find-heading">
+        <h2 id="find-heading">Matching setups</h2>
+        <p id="find-status" role="status" aria-atomic="true"></p>
+        <div id="find-fixes"></div>
+        <div id="find-options" hidden>
+          <label>Filter by loader<select id="find-loader" autocomplete="off"></select></label>
+          <label>Minecraft version and loader<select id="find-target" autocomplete="off"></select></label>
+          <p id="find-files"></p>
+          <p id="find-change"></p>
+          <button type="button" id="find-apply" class="button" disabled>Use this setup</button>
+        </div>
+        <p class="find-limit">Matches use published files and listed dependencies. Mods may still interact in game. Try a fresh profile first.</p>
+      </section>
+    </div>
+  </details>
   <details class="owned" id="check">
     <summary>Already have files? Check your setup</summary>
     <p id="owned-help">Choose mod JARs, libraries and resource packs from one profile. Your browser checks the files here by size and SHA-256. Nothing is uploaded or run.</p>

@@ -146,7 +146,7 @@ async function exercise() {
   assert.deepEqual(p.ids(),[]);
   p.one('#notice li:last-child button').click();
   assert.deepEqual(sorted(p.ids()),[8786256,9126889,9854564,9972681]);
-  p.one('input[value="'+complete+'"]').click();
+  p.one('#options input[value="'+complete+'"]').click();
   assert.deepEqual(p.ids(),[]);
   p.one('#notice button').click();
   assert.ok(p.ids().includes(10268495) && !p.ids().includes(9854564));

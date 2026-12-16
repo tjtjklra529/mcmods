@@ -106,3 +106,37 @@
 @media (max-width: 48rem) {
   #owned-results li { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* A separate draft keeps existing downloads and local file checks visible. */
+.finder { padding: 1rem 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 1rem; }
+.finder summary { width: fit-content; }
+.finder .find-intro { color: var(--muted); font-size: .96rem; }
+.find-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(17rem, 1fr); align-items: start; gap: 1.5rem 2rem; margin: 1.35rem 0 .45rem; }
+#find-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1.6rem; }
+#find-choices fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+#find-choices legend { padding: 0 0 .48rem; font-size: 1rem; font-weight: 900; }
+#find-choices label { display: grid; grid-template-columns: 1.12rem minmax(0, 1fr); align-items: center; gap: .65rem; min-height: 2.8rem; border-top: 1px solid var(--rule); padding: .5rem .3rem; cursor: pointer; font-size: .97rem; line-height: 1.36; }
+#find-choices label:hover { background: var(--tint); }
+#find-choices label:has(:checked) { background: #e6efcf; font-weight: 700; }
+#find-choices input { margin: 0; width: 1.1rem; height: 1.1rem; accent-color: var(--forest); }
+.find-edits { display: flex; flex-wrap: wrap; column-gap: 1.25rem; margin-top: .6rem; }
+.find-preview { border: 1px solid var(--rule); background: var(--card); padding: 1.15rem 1.25rem; border-radius: .5rem; }
+.install .find-preview h2 { font-size: 1.25rem; }
+.find-preview p { font-size: .94rem; line-height: 1.5; margin-top: .45rem; }
+#find-status { color: var(--forest); font-weight: 700; }
+.find-preview label { display: block; font-size: .86rem; font-weight: 700; margin-top: .95rem; }
+.find-preview select { width: 100%; display: block; min-width: 0; padding: .58rem .55rem; margin-top: .25rem; font-size: 1rem; font-weight: 500; background: var(--card); border: 1px solid #728575; border-radius: .26rem; }
+.find-preview .find-limit { font-size: .87rem; color: var(--muted); margin-top: 1rem; padding-top: .85rem; border-top: 1px solid var(--rule); }
+.find-preview #find-files { margin-top: .85rem; }
+#find-apply { width: 100%; margin-top: .95rem; font-size: 1rem; }
+#find-fixes button { display: block; margin-top: .45rem; line-height: 1.45; text-align: left; }
+#find-change, #find-fixes p { color: var(--copper); }
+#find-change:empty { display: none; }
+@media (max-width: 64rem) {
+  .find-grid { grid-template-columns: minmax(0, 1fr); }
+  .find-preview { padding: 1rem; }
+}
+@media (max-width: 40rem) {
+  #find-choices { grid-template-columns: minmax(0, 1fr); }
+  .find-grid { gap: .8rem; }
+}
