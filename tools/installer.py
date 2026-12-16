@@ -298,6 +298,28 @@ def runtime_requirements(data):
     return runtime
 
 
+def workshop_notes(data):
+    """Match published Workshop and Companions IDs to their reviewed bytes before showing tips."""
+    path = ROOT / "tools/workshop.json"
+    blob = path.read_text("utf-8").encode()
+    if hashlib.sha256(blob).hexdigest() != "c4a0e688affd3ca1c94f52f4c43266940357313ec85470504da7cd2adc401ada":
+        raise ValueError("Check Workshop advice before changing the file table")
+    table = json.loads(blob)
+    ids = {int(k) for k, owner in data["ownerByFile"].items() if owner in (WORKSHOP, 1700322) and k not in data["extras"]}
+    if set(map(int, table)) != ids:
+        raise ValueError("Review new Workshop profiles and editions")
+    pins = {}
+    for file_id in sorted(ids):
+        if str(file_id) in data["pins"]:
+            pins[str(file_id)] = data["pins"][str(file_id)]
+        else:
+            pins[str(file_id)] = data["history"][str(file_id)]["pin"]
+    frozen = json.dumps(pins, sort_keys=True, separators=(",", ":")).encode()
+    if hashlib.sha256(frozen).hexdigest() != "ed340d16400c218231d110ea597f2a8a71c66b54d37b6827de4718ce61df10eb":
+        raise ValueError("Review changes to the Workshop and Companions files")
+    return table
+
+
 def build(projects, site):
     data = manifest(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
@@ -311,6 +333,7 @@ def build(projects, site):
     data["carryNotes"] = carry_notes(data, projects)
     data["bindleNotes"] = bindle_notes(data, projects)
     data["runtime"] = runtime_requirements(data)
+    data["workshop"] = workshop_notes(data)
     encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace("&", "\\u0026")
     body = (ROOT / "tools/installer.html").read_text(encoding="utf-8").replace("{{DATA}}", encoded)
     summary = "Choose Minecraft mods for one version and loader. Find their required libraries and download each file from CurseForge."

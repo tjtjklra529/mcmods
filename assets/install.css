@@ -177,3 +177,16 @@
   .install .runtime { padding-inline: 1rem; }
   .runtime > div:last-child { padding-left: .8rem; }
 }
+
+.install .workshop-tips {
+  margin-block: .9rem .35rem;
+  padding: .65rem .9rem;
+  background: #f2f4e5;
+  border-left: .2rem solid var(--forest);
+  font-size: .94rem;
+  overflow-wrap: anywhere;
+}
+.install .workshop-tips summary { width: auto; line-height: 1.5; }
+.install .workshop-tips p { color: var(--ink); margin: .55rem 0 0; line-height: 1.55; }
+.install .workshop-tips strong { display: block; color: var(--forest); }
+.install .workshop-tips[open] { padding-bottom: .95rem; }

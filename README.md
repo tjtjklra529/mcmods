@@ -18,6 +18,12 @@ Keep `tools/runtime.json` aligned with the reviewed primary and library files. E
 
 Run `node tools/check-runtime.cjs` after rebuilding. Recheck the older 26.3 Workshop files 9127722 and 9127724 before changing their API advice. Keep IDEAS Snapshot 6 separate from the final 26.3 release.
 
+## Grand Workshop advice
+
+The checklist, copied list, local file review and export review use the exact file IDs in `tools/workshop.json`. Each row contains the edition, Minecraft and loader pair, and flags for display buckets, respawn batches and manual Porter loading. A Core file requires the matching Companions add-on for Porter tips. Complete already includes the collection. Unlabelled builds never infer a Porter.
+
+For new files, inspect the display callbacks and bundled Gallery blocks, the worktable respawn and load order, and the Porter activation, eligibility and path retry logic. Review historical releases separately. Update both the table and file hashes in `tools/installer.py`. Run `node tools/check-workshop-tips.cjs` after rebuilding.
+
 ## Checking files from an existing profile
 
 Open [Check your setup](https://mcmods.esmp.app/install/#check) and choose JARs and ZIPs from one profile. The browser checks file length and SHA-256 locally, then offers plans for the Minecraft versions and loaders shared by recognized mods. The plan uses current picks. It does not install, update or remove files. Only choices made in the planner appear in share links.

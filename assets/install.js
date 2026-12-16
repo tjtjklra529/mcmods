@@ -145,6 +145,36 @@
     return notes;
   }
 
+  // Match exact files, including older releases in a local export. Companions
+  // enables the Porter on Core only when the game and loader also match.
+  function workshopTips(data, ids) {
+    const matched = [...new Set(ids)].map(id => data.workshop[id]).filter(Boolean);
+    const mods = matched.filter(row => row[0] !== 'addon');
+    if (mods.length !== 1) return [];
+    const [[edition, pair, bucket, batch, manual]] = mods;
+    const tips = [];
+    if (bucket) tips.push({
+      key:'bucket', label:'Buckets near displays',
+      text:'A bucket or water bucket can take the item off a Gallery display. Take it back with an empty hand first, then use the bucket.'
+    });
+    if (batch) tips.push({
+      key:'batch', label:'Crafting batches',
+      text:'Respawning soon after joining can reset your batch to one. Use paper on a worktable after joining to load your settings. Check the batch before crafting.'
+    });
+    const companion = matched.some(row => row[0] === 'addon' && row[1] === pair);
+    if (edition === 'complete' || (edition === 'core' && companion)) {
+      if (manual) tips.push({
+        key:'manual', label:'Porter cargo',
+        text:'On Fabric 1.19.2 a Porter can ignore blocks you drop. Sneak-use it with an empty hand to put blocks directly in its cargo.'
+      });
+      else tips.push({
+        key:'porter', label:'Porter pickups',
+        text:'If your Porter ignores a nearby block, look for a closer drop on a ledge or behind a wall. Pick that one up or clear the path. To load cargo yourself, sneak-use the Porter with an empty hand.'
+      });
+    }
+    return tips;
+  }
+
   function identify(pins, expected, size, hash) {
     return expected.filter(n => pins[n]?.[0] === size && pins[n][1] === hash);
   }
@@ -297,7 +327,7 @@
     return identify(pins,candidates,file.size,hex);
   }
   if (typeof document === 'undefined') {
-    module.exports = {resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings};
+    module.exports = {resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, workshopTips};
     return;
   }
   const $ = id => document.getElementById(id);
@@ -636,6 +666,20 @@
     }
   }
 
+  function showWorkshopTips(parent, ids, heading) {
+    const tips = workshopTips(data, ids);
+    if (!tips.length) return [];
+    const box = node(parent, 'details', '', 'workshop-tips');
+    node(box, 'summary', heading + ' · ' + tips.map(t => t.label).join(' & '));
+    return tips.map(tip => {
+      const row = node(box, 'p');
+      row.dataset.workshopTip = tip.key;
+      node(row, 'strong', tip.label);
+      row.append(' ' + tip.text);
+      return tip.label + ' · ' + tip.text;
+    });
+  }
+
   function showPlan(notice, result) {
     const {libraries,mods,optional,autoCore,unified,english} = result;
     const rules = requirements(data, pair(), result);
@@ -647,7 +691,9 @@
     if (loader.value === 'Quilt' && libraries.includes(5955603)) message(notice,'QFAPI and QSL come together in one file.');
     if (loader.value === 'Quilt' && mods.some(m => [9751439,9740320].includes(m.id))) message(notice,'This selection uses a Fabric-format file on Quilt.');
     if (mods.some(m => m.id === 9146023)) message(notice,'Use Java 21 for this profile. Praseodymium needs it even if another mod lists Java 17.');
-    lines.push('Minecraft '+game.value+' · '+loader.value, rules.text, ...Array.from(notice.children, el => el.textContent), '\nRequired downloads');
+    const notes = Array.from(notice.children, el => el.textContent);
+    const tips = showWorkshopTips(notice, mods.map(m => m.id), 'Workshop tips');
+    lines.push('Minecraft '+game.value+' · '+loader.value, rules.text, ...notes, ...tips, '\nRequired downloads');
     for (const n of libraries) {
       const lib = data.libraries[n];
       row(n,lib.name,lib.url,'Required library',lib.details);
@@ -757,6 +803,7 @@
     const target = targets.length && targets.every(t => t.startsWith('26.3|')) ? targets[0] : null;
     warnAboutLibraries(host, found, target);
     if (canPlan && targets.length && !invalid) {
+      showWorkshopTips(host, found, 'Workshop tips for your files');
       const actions = node(host, 'div', '', 'actions');
       for (const target of targets) {
         if (pair() === target && choices.every(key => selected.has(key))) continue;
@@ -888,6 +935,7 @@
       const required = new Set(found.filter(f => f.required).map(f => f.id));
       warnAboutLibraries(results, required, pair);
       profileRequirements(results, requirements(data, pair, plan), loaderVersion);
+      if (plan) showWorkshopTips(results, required, 'Workshop tips for this export');
       const picked = new Set(plan ? [...plan.mods.map(m => m.id), ...plan.libraries] : []);
       const items = (heading, list, original) => {
         if (!list.length) return;
