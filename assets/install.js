@@ -490,6 +490,23 @@
     if (advice) node(parent, 'p', advice, 'warning').dataset.carryHint = id;
     return advice;
   }
+  function bindleNote(parent, id) {
+    const preview = data.bindleNotes?.[id];
+    if (preview) message(parent, preview).dataset.bindleNote = id;
+    return preview;
+  }
+  function bindlePlan(parent, id) {
+    if (data.rows[pair()]?.['carry-quarry'] !== id) return;
+    const project = projects['carry-quarry'];
+    const target = new URL(project.guide);
+    target.searchParams.set('mc', game.value);
+    target.searchParams.set('loader', loader.value);
+    target.hash = 'bindle-calculator';
+    const a = link(parent, 'Plan bindles', target.href);
+    a.dataset.bindlePlan = '';
+    a.setAttribute('aria-label', 'Plan bindles · ' + project.name + ', Minecraft ' + game.value + ' on ' + loader.value);
+    return target.href;
+  }
   function row(id, name, url, hint, details, guide, optional = false) {
     const li = node($(optional ? 'extra-list' : 'required'),'li','','planned-file');
     li.dataset.file = id;
@@ -497,13 +514,15 @@
     node(copy,'h3',name);
     if (hint) message(copy,hint);
     const advice = carryHint(copy, id);
+    const preview = bindleNote(copy, id);
     const links = node(copy,'div','','links');
     link(links,'File #'+id,details);
     if (guide) link(links,'Guide',guide);
+    const calculator = bindlePlan(links, id);
     const a = link(li,'Download',url,'button');
     a.setAttribute('aria-label','Download '+name);
     expected.push(id);
-    lines.push([name+' · #'+id,data.builds[id]?.filename,hint,advice,url].filter(Boolean).join('\n'));
+    lines.push([name+' · #'+id,data.builds[id]?.filename,hint,advice,preview,calculator,url].filter(Boolean).join('\n'));
   }
   function showPlan(notice, result) {
     const {libraries,mods,optional,autoCore,unified,english} = result;
@@ -671,6 +690,7 @@
       if (repeats.has(id)) notes.push('Multiple releases');
       const matched = expected.includes(id);
       carryHint(label, id);
+      bindleNote(label, id);
       if (matched) notes.push('Matches plan');
       else if (file.pairs) {
         const pick = file.key && data.rows[pair()]?.[file.key];
@@ -769,6 +789,7 @@
           else if (!original && data.builds[id]?.hint) hint = data.builds[id].hint;
           node(li, 'small', hint);
           carryHint(li, id);
+          bindleNote(li, id);
         }
       };
       items('In the export', found.map(f => f.id), true);

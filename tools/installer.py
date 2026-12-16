@@ -233,6 +233,44 @@ def carry_notes(data, projects):
     return notes
 
 
+def bindle_notes(data, projects):
+    """Only these Fabric files have a verified missing preview translation."""
+    inspected = {
+        9025143: ("26.3", 1334524, "fb908f0bce2a1ec094b5e91e13f6ddecec0434d4e7cbfb83269a8197eb302625"),
+        9128694: ("26.3", 1336498, "01c2d7d835e58228a8d69c792251822ac736221cfb0a8381affda25356ea405b"),
+        9129328: ("26.2", 1339983, "62724c82f1f61d21b1463f3b54af2e00ac3e531ebc162c97661ef9d399c8cd25"),
+        9129933: ("1.21.11", 1323747, "3467436d14ab9d9a5f8c7f2290e2fb47d0154d4839a2b8a28a777c6a2f174d99"),
+        9130056: ("26.1.2", 1340037, "d7960739a4772c6520ccd4c2d885d94ea9926fa00b4172164322042eabc7f979"),
+        9130117: ("26.1", 1340034, "9a2b4baf21624516e9584b9a2a80194046a71cbd999cb2179f8cb9bdb3173ab9"),
+        9130274: ("26.3", 1336736, "617d0d1eb6817a0d3d4336d15b3884fc26eb2a35beb292ded99e2baa8b1bb1f7"),
+        9156169: ("26.3", 1342000, "a4da814073a22a9c6a2207e419c717199810884969645c37129d00d9d15f503e"),
+        9156177: ("26.2", 1345249, "09ffb5fd0b85cbc7d5fd06d197dc98024a726d88a824400c17016184d3e336b1"),
+        9156186: ("26.1.2", 1345303, "decba184dfdd6b1120ea5c3ee508a9b3fbe548fb7726753e4b1ca6aa9801aacd"),
+        9156195: ("26.1", 1345300, "182ee6bed9466d9f1468933be1877932eaf7d30001da5d7d6014647ce2640f93"),
+        9156206: ("1.21.11", 1328908, "b64dfd7c3784b38546408456742ea53daaedb3a7cc1f36be624b55a2e82aaf04"),
+        9156518: ("1.21.6", 1333518, "9d38c89afd75600a3c6fa77bf5e4ddda8607cf2161c5d02692b2336ed71d4c1a"),
+        9856531: ("26.3", 1342170, "4dc04c90691d5bf60ce20ddb926e72e09d4f40bce3c62bc59774a2ba60a0a92c"),
+        9857299: ("26.2", 1345413, "8c44db0bd9e32856c1ba52341bd767e6e34250ced1e5c670c59902f8612c6db5"),
+        9979281: ("1.21.11", 1332961, "ff6420c36efbc4576072d5cc1a556b3038bd2b5c6a997302aeeac0f7adb9c3f5"),
+        9980008: ("26.1.2", 1345541, "48b6f3a2751707836dbbed8c0e4a273e5cd3ac9c17c27e72c77c5a29a2f43fab"),
+        9980010: ("26.1", 1345538, "3235a251f8bf8dd66c0835f550dd2e984256d2f1011df04c9c79cce5365a9641"),
+        9980052: ("26.1.1", 1345545, "489a11f4dfe87516b24b54c22df8e46da381208b3746c110e2aa03647701ea35"),
+        9987370: ("1.21.6", 1340826, "435ce1b4d0b39ea67f9b209d122e8e1cc26383ec1bf33131c16f725781d081e8"),
+    }
+    players = {f["id"]: f for p in projects if p["id"] == 1720494 for f in p["files"]}
+    notes = {}
+    for file_id, (game, size, digest) in inspected.items():
+        key = str(file_id)
+        file = players[file_id]
+        pin = data["pins"].get(key) or data["history"][key]["pin"]
+        if (file["role"] != "Primary" or file["gameVersions"] != [game] or
+                file["loaders"] != ["Fabric"] or file["bytes"] != size or pin != [size, digest]):
+            raise ValueError(f"Recheck the bindle preview for file {file_id}")
+        notes[file_id] = ("If a bindle shows item.container.more_items, the count is for stacks "
+                          "beyond the nine shown. An older bindle with 11 stacks has 2 more.")
+    return notes
+
+
 def build(projects, site):
     data = manifest(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
@@ -244,6 +282,7 @@ def build(projects, site):
     add_history(data, projects, site)
     add_export_ids(data, projects)
     data["carryNotes"] = carry_notes(data, projects)
+    data["bindleNotes"] = bindle_notes(data, projects)
     encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace("&", "\\u0026")
     body = (ROOT / "tools/installer.html").read_text(encoding="utf-8").replace("{{DATA}}", encoded)
     summary = "Choose Minecraft mods for one version and loader. Find their required libraries and download each file from CurseForge."

@@ -53,3 +53,9 @@ The archive reader accepts a single root manifest up to 2 MiB. For unsupported Z
 Ten older player files have a potential leash problem. Six also have a dispenser issue. The advice in `tools/installer.py` is tied to inspected file IDs and verified against the catalog and SHA-256 pins. It comes from reading the packaged code. It does not imply a reproduced crash or guarantee a workaround. Keep the notes on the files themselves, including earlier builds recognized by the local file and profile checks. Reassess replacement files independently.
 
 Run `node tools/check-carry-hints.cjs` with the same jsdom setup as the planner tests. It checks the public file list, selected releases, copied checklists, profile imports and local file matches.
+
+### Planning bindles
+
+Each current Carry & Quarry file links to the [bindle calculator](https://wiki.mcmods.esmp.app/mods/carry-quarry/#bindle-calculator) with the selected game and loader. The calculator link follows the current release into the install checklist and its text copy. Keep earlier file IDs separate so a visitor inspecting an older profile can tell which file they have.
+
+Seven current and thirteen earlier Fabric files can show the untranslated label `item.container.more_items` on older bindles with more than nine stacks. The tip explains how to read the count. It applies only to the inspected files pinned in `tools/installer.py`. Check the packaged tooltip and translations again before adding any new release to that list.

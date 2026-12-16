@@ -441,7 +441,16 @@ def file_checklists(plan):
                 label += f" on {loader}"
             links.append(f'<a class="text-link" data-file-plan href="/install/?{h(query)}#downloads" '
                          f'aria-label="{h(label)}">{h(text)}</a>')
+            if key == "carry-quarry":
+                setup = urlencode({"mc": game, "loader": loader})
+                target = f'{plan["projects"][key]["guide"]}?{setup}#bindle-calculator'
+                label = f"Plan bindles · {project}, Minecraft {game} on {loader}"
+                links.append(f'<a class="text-link" data-bindle-plan href="{h(target)}" '
+                             f'aria-label="{h(label)}">Plan bindles</a>')
         result[file_id] = f'<p class="requirements">{words(links)}</p>'
+    for file_id, advice in plan["bindleNotes"].items():
+        tip = f'<p class="requirements" data-bindle-note="{file_id}">{h(advice)}</p>'
+        result[file_id] = tip + result.get(file_id, "")
     for file_id, advice in plan["carryNotes"].items():
         hint = f'<p class="requirements" data-carry-hint="{file_id}"><strong>Before you play</strong> · {h(advice)}</p>'
         result[file_id] = hint + result.get(file_id, "")
