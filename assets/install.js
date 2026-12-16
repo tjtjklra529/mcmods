@@ -74,6 +74,77 @@
       .filter((v,i,all) => v.remove.length === all[0].remove.length).slice(0,3);
   }
 
+  // Version strings in the verified catalog use numeric segments and one known beta floor.
+  // Never order arbitrary version suffixes from an export.
+  function compareVersions(a, b) {
+    const parts = s => s.replace(/-beta$/, '').split('.').map(Number);
+    const left = parts(a), right = parts(b);
+    for (let i = 0; i < Math.max(left.length, right.length); i++) {
+      const diff = (left[i] || 0) - (right[i] || 0);
+      if (diff) return Math.sign(diff);
+    }
+    return Number(b.endsWith('-beta')) - Number(a.endsWith('-beta'));
+  }
+
+  function requirements(data, pair, result) {
+    if (!result?.mods?.length || !Object.hasOwn(data.rows, pair)) return null;
+    const platform = pair.split('|')[1];
+    const nativeQuilt = platform === 'Quilt';
+    const name = nativeQuilt ? 'Quilt Loader' : platform.endsWith('Fabric') ? 'Fabric Loader' : platform;
+    const limits = data.runtime;
+    let java = 0, min = null, end = null, exact = null;
+    function merge([level, floor, ceiling], includeLoader) {
+      java = Math.max(java, level || 0);
+      if (!includeLoader || !floor) return;
+      if (!min || compareVersions(floor, min) > 0) min = floor;
+      if (!ceiling) return;
+      if (floor === ceiling) {
+        if (exact && exact !== floor) throw new Error('Different exact loader requirements');
+        exact = floor;
+      } else if (!end || compareVersions(ceiling, end) < 0) end = ceiling;
+    }
+    for (const {id} of result.mods) merge(limits.overrides[pair]?.[id] || limits.mods[id], true);
+    for (const id of result.libraries) {
+      // A Fabric-format mod on Quilt cannot establish a Quilt Loader version.
+      merge(limits.libraries[id], !nativeQuilt || data.libraries[id].project === 634179);
+    }
+    if (!java || (exact && compareVersions(min, exact) > 0) || (end && compareVersions(min, end) >= 0)) {
+      throw new Error('Review the current Java and loader requirements');
+    }
+    let version = 'Version unspecified';
+    if (exact) version = exact + ' only';
+    else if (min) version = min + '+' + (end ? ' (below ' + end + ')' : '');
+    const label = name + (min ? ' ' : ' · ') + version;
+    const text = label + ' · Java ' + java;
+    return {name, min, end, exact, java, version, text};
+  }
+
+  function compareExport(rules, version) {
+    if (!rules.min) return 'unlisted';
+    if (!version || !/^\d{1,8}(?:\.\d{1,8}){1,4}$/.test(version)) return 'unknown';
+    const compared = compareVersions(version, rules.min);
+    if (compared < 0) return 'older';
+    if ((rules.exact && compared > 0) || (rules.end && compareVersions(version, rules.end) >= 0)) return 'newer';
+    return 'within';
+  }
+
+  function libraryWarnings(ids, pair) {
+    const files = new Set(ids);
+    const notes = [];
+    // Earlier Workshop dev.8 used a newer API than today's default. Keep the two setups separate.
+    for (const id of [9127722, 9127724]) {
+      if (!files.has(id)) continue;
+      const intro = 'Keeping Grand Workshop #' + id + '? It requires Fabric API 0.162.0 or later for 26.3. ';
+      const reason = files.has(8882089) ? 'File #8882089 is too old for this release. ' : '';
+      notes.push({id:9078180, text:intro + reason +
+        (files.has(9078180) ? 'Your selection includes ' : 'For the older mod, use ')});
+    }
+    if (files.has(8527200) && pair?.split('|')[0] === '26.3') {
+      notes.push({id:null, text:'Fabric API #8527200 belongs to 26.3 Snapshot 6. For the final 26.3 release, use the API from the matching checklist.'});
+    }
+    return notes;
+  }
+
   function identify(pins, expected, size, hash) {
     return expected.filter(n => pins[n]?.[0] === size && pins[n][1] === hash);
   }
@@ -226,7 +297,7 @@
     return identify(pins,candidates,file.size,hex);
   }
   if (typeof document === 'undefined') {
-    module.exports = {resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile};
+    module.exports = {resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings};
     return;
   }
   const $ = id => document.getElementById(id);
@@ -405,7 +476,7 @@
     const match = chosenMatch();
     action.disabled = !match;
     action.textContent = 'Use this setup';
-    files.textContent = change.textContent = '';
+    files.textContent = change.textContent = $('find-runtime').textContent = '';
     if (!match) return;
     const {mods,libraries,optional,autoCore,unified} = match.result;
     const total = mods.length + libraries.length;
@@ -416,6 +487,7 @@
     if (unified) notes.push('One shared Fabric API file.');
     if (beta) notes.push('Includes a beta.');
     files.textContent = notes.join(' ');
+    $('find-runtime').textContent = requirements(data, match.target, match.result).text;
     const removed = [...selected].filter(k => !draft.has(k) && !(k === core && autoCore));
     if (removed.length) change.textContent = 'This would remove '+removed.map(k => projects[k].name).join(' + ')+' from your plan.';
     action.textContent = 'Use '+platform+' '+version;
@@ -524,8 +596,50 @@
     expected.push(id);
     lines.push([name+' · #'+id,data.builds[id]?.filename,hint,advice,preview,calculator,url].filter(Boolean).join('\n'));
   }
+  function setupSummary(rules) {
+    const box = $('runtime');
+    box.replaceChildren();
+    box.hidden = !rules;
+    if (!rules) return;
+    for (const [label, value] of [[rules.name, rules.version], ['Java', rules.java]]) {
+      const item = node(box, 'div');
+      node(item, 'dt', label);
+      node(item, 'dd', String(value));
+    }
+  }
+
+  function profileRequirements(results, rules, loaderVersion) {
+    if (!rules) return;
+    const state = compareExport(rules, loaderVersion);
+    const summary = node(results, 'section', '', 'runtime-review');
+    summary.dataset.loaderCheck = state;
+    node(summary, 'h3', 'For the current checklist');
+    message(summary, rules.text);
+    const warning = {
+      older:'The exported loader is too old for this checklist. Choose a matching loader in a new profile.',
+      newer:'The exported loader is newer than this checklist allows. Use a matching loader in a separate profile.',
+      unknown:'Check the loader version manually. The export doesn’t give a comparable version number.',
+      unlisted:'This mod uses Fabric compatibility on Quilt. Its file doesn’t specify a Quilt Loader version.'
+    }[state];
+    if (warning) node(summary, 'p', warning, 'warning');
+    else message(summary, 'The loader version matches. Check Java in your launcher.');
+  }
+
+  function warnAboutLibraries(parent, ids, target) {
+    for (const issue of libraryWarnings(ids, target)) {
+      const note = node(parent, 'p', issue.text, 'warning');
+      note.dataset.apiWarning = '';
+      if (!issue.id) continue;
+      const lib = data.libraries[issue.id];
+      link(note, lib.name + ' · #' + issue.id, lib.details);
+      note.append('. Install only one Fabric API file.');
+    }
+  }
+
   function showPlan(notice, result) {
     const {libraries,mods,optional,autoCore,unified,english} = result;
+    const rules = requirements(data, pair(), result);
+    setupSummary(rules);
     message(notice,'Put these JARs in the mods folder of your '+loader.value+' profile. Keep one copy of each file.');
     if (autoCore) message(notice,'Core is included for your Workshop add-ons.');
     if (english) message(notice,'This list uses the English Core. If you have Core #9858219, it also works with these add-ons. Keep just one.');
@@ -533,7 +647,7 @@
     if (loader.value === 'Quilt' && libraries.includes(5955603)) message(notice,'QFAPI and QSL come together in one file.');
     if (loader.value === 'Quilt' && mods.some(m => [9751439,9740320].includes(m.id))) message(notice,'This selection uses a Fabric-format file on Quilt.');
     if (mods.some(m => m.id === 9146023)) message(notice,'Use Java 21 for this profile. Praseodymium needs it even if another mod lists Java 17.');
-    lines.push('Minecraft '+game.value+' · '+loader.value, ...Array.from(notice.children, el => el.textContent), '\nRequired downloads');
+    lines.push('Minecraft '+game.value+' · '+loader.value, rules.text, ...Array.from(notice.children, el => el.textContent), '\nRequired downloads');
     for (const n of libraries) {
       const lib = data.libraries[n];
       row(n,lib.name,lib.url,'Required library',lib.details);
@@ -551,7 +665,7 @@
       row(n,extra.name,extra.url,'',extra.details,null,true);
     }
     $('utils').hidden = false;
-    $('plan-status').textContent = total+' required, '+optional.length+' optional.';
+    $('plan-status').textContent = total+' required, '+optional.length+' optional. '+rules.text;
     $('jump').textContent = 'Your downloads ('+total+') ↓';
   }
   function render(rebuild, update = true) {
@@ -564,6 +678,7 @@
     expected = [];
     lines = [];
     const notice = $('notice');
+    setupSummary(null);
     notice.replaceChildren();
     $('required').replaceChildren();
     $('extra-list').replaceChildren();
@@ -639,6 +754,8 @@
     if (ids.some(id => data.history[id])) {
       message(host, 'Earlier releases are shown for comparison. Back up your world and try current files in a separate profile before switching.');
     }
+    const target = targets.length && targets.every(t => t.startsWith('26.3|')) ? targets[0] : null;
+    warnAboutLibraries(host, found, target);
     if (canPlan && targets.length && !invalid) {
       const actions = node(host, 'div', '', 'actions');
       for (const target of targets) {
@@ -769,6 +886,8 @@
       if (outside) message(results, outside + (outside === 1 ? ' entry was' : ' entries were') +
         ' left out. This catalog covers Pixistone mods, selected libraries and packs.');
       const required = new Set(found.filter(f => f.required).map(f => f.id));
+      warnAboutLibraries(results, required, pair);
+      profileRequirements(results, requirements(data, pair, plan), loaderVersion);
       const picked = new Set(plan ? [...plan.mods.map(m => m.id), ...plan.libraries] : []);
       const items = (heading, list, original) => {
         if (!list.length) return;
@@ -796,7 +915,7 @@
       if (plan) {
         const additions = [...picked].filter(id => !required.has(id));
         items('Different or additional files in the checklist', additions, false);
-        message(results, 'Use the current releases in a separate profile. Only recognized required mods and their dependencies carry over. Check the loader version before playing.');
+        message(results, 'Use the current releases in a separate profile. Only recognized required mods and their dependencies carry over.');
         const query = new URLSearchParams({game, loader, mods:choices.join(',')});
         const a = link(results, 'Open current checklist', '/install/?' + query + '#downloads', 'button');
         a.dataset.profilePlan = '';

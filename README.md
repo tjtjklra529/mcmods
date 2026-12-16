@@ -12,6 +12,12 @@ After updating the public file records in `catalog.json`, run `python tools/buil
 
 [Choose mods](https://mcmods.esmp.app/install/) and share the selected version and loader. The planner uses primary CurseForge files, exact dependency links and optional resource packs. Install checks happen locally in the browser. Review each new dependency combination against the relevant manifests before adding an exception. Keep Legacy Fabric and Ornithe Fabric distinct from regular Fabric. Run `node tools/check-installer.cjs` with jsdom after rebuilding the site.
 
+The checklist, copied list and version finder show the loader and Java versions for the selected files. The export review compares the primary loader with the current selection, independently of any older release in the export. It cannot inspect the Java version in a launcher.
+
+Keep `tools/runtime.json` aligned with the reviewed primary and library files. Each row gives the Java level, the minimum loader version and the exclusive upper limit. Equal bounds mean an exact requirement. Null means no declared bound. Two Quilt choices use Fabric-format mods with no native Quilt version declaration. Resolve those cases by game and loader.
+
+Run `node tools/check-runtime.cjs` after rebuilding. Recheck the older 26.3 Workshop files 9127722 and 9127724 before changing their API advice. Keep IDEAS Snapshot 6 separate from the final 26.3 release.
+
 ## Checking files from an existing profile
 
 Open [Check your setup](https://mcmods.esmp.app/install/#check) and choose JARs and ZIPs from one profile. The browser checks file length and SHA-256 locally, then offers plans for the Minecraft versions and loaders shared by recognized mods. The plan uses current picks. It does not install, update or remove files. Only choices made in the planner appear in share links.

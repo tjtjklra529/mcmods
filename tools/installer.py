@@ -271,6 +271,33 @@ def bindle_notes(data, projects):
     return notes
 
 
+def runtime_requirements(data):
+    """Match the audited file IDs, published bytes and loader-specific choices before rendering."""
+    content = (ROOT / "tools/runtime.json").read_text(encoding="utf-8").encode()
+    if hashlib.sha256(content).hexdigest() != "ee23f3c72758f33d96eabfaeb3f90738eb13f189034aff60331f243dadda0491":
+        raise ValueError("Recheck loader and Java requirements for the current files")
+    runtime = json.loads(content)
+    if set(runtime["mods"]) != set(map(str, data["builds"])) or set(runtime["libraries"]) != set(map(str, data["libraries"])):
+        raise ValueError("Check every primary mod and library before publishing")
+    for pair, entries in runtime["overrides"].items():
+        if not set(map(int, entries)) <= set(data["rows"][pair].values()):
+            raise ValueError("Review the loader-specific requirements on " + pair)
+    # Both dev.8 packages require a higher API than the current 26.3 Workshop files.
+    for file_id, edition, digest in (
+        (9127722, "complete", "0cd2823b141b02d8210042def95a40cac33aaab0d7b55951cca8d4b1c744cd2f"),
+        (9127724, "core", "947e09fa51a8e0b4312e871cb270201906565f8e163191b41de95eb3fe31d071"),
+    ):
+        old = data["history"][str(file_id)]
+        if (old["key"] != "grand-workshop-" + edition or old["pairs"] != ["26.3|Fabric"]
+                or old["pin"][1] != digest):
+            raise ValueError("Recheck archived Workshop API requirements")
+    if (data["libraries"][9078180]["name"] != "Fabric API 0.162.0+26.3"
+            or data["libraries"][8882089]["name"] != "Fabric API 0.160.5+26.3"
+            or data["libraries"][8527200]["name"] != "Fabric API 0.156.1+26.3"):
+        raise ValueError("Recheck Fabric API versions before publishing")
+    return runtime
+
+
 def build(projects, site):
     data = manifest(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
@@ -283,6 +310,7 @@ def build(projects, site):
     add_export_ids(data, projects)
     data["carryNotes"] = carry_notes(data, projects)
     data["bindleNotes"] = bindle_notes(data, projects)
+    data["runtime"] = runtime_requirements(data)
     encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace("&", "\\u0026")
     body = (ROOT / "tools/installer.html").read_text(encoding="utf-8").replace("{{DATA}}", encoded)
     summary = "Choose Minecraft mods for one version and loader. Find their required libraries and download each file from CurseForge."
