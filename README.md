@@ -12,7 +12,11 @@ After updating the public file records in `catalog.json`, run `python tools/buil
 
 [Choose mods](https://mcmods.esmp.app/install/) and share the selected version and loader. The planner uses primary CurseForge files, exact dependency links and optional resource packs. Install checks happen locally in the browser. Review each new dependency combination against the relevant manifests before adding an exception. Keep Legacy Fabric and Ornithe Fabric distinct from regular Fabric. Run `node tools/check-installer.cjs` with jsdom after rebuilding the site.
 
-The checklist, copied list and version finder show the loader and Java versions for the selected files. The export review compares the primary loader with the current selection, independently of any older release in the export. It cannot inspect the Java version in a launcher.
+The checklist, copied list and version finder show the loader and Java versions for the selected files. The export review checks the primary loader against recognized required and bundled mod files and Cinder Heart HUDs. It checks the suggested current selection separately. For instance, More Ores #8904791 accepts Fabric Loader 0.15.0. Its replacement #8909876 needs at least 0.16.9. The review cannot inspect the Java version in a launcher.
+
+Keep the additional loader bounds for earlier releases and HUDs in `tools/export-loaders.json`. These use the last two fields of a runtime row. Check the release hash, direct descriptor and any embedded restrictions before changing either table. A missing native Quilt requirement remains unspecified. For a NeoForge beta, the numeric version followed by `-beta` precedes the stable version with the same numbers. Unrecognized suffixes need a manual check.
+
+Try [Paper 1.21.1](https://mcmods.esmp.app/server-plugins/?q=Paper+1.21.1#setup) for a server checklist from typed search. Filter a project by loader and **Source** for editable ZIPs. A source without loader metadata uses the exact game and loader combinations of its parent release. Keep installer rows separate. Run the export loader, typed server and source filter tests alongside the runtime and planner suites.
 
 Keep `tools/runtime.json` aligned with the reviewed primary and library files. Each row gives the Java level, the minimum loader version and the exclusive upper limit. Equal bounds mean an exact requirement. Null means no declared bound. Two Quilt choices use Fabric-format mods with no native Quilt version declaration. Resolve those cases by game and loader.
 

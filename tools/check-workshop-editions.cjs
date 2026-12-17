@@ -16,6 +16,14 @@ const project = new JSDOM(read('projects/grand-workshop/index.html'), {
 });
 const card = home.window.document.querySelector('[data-core-download]').closest('[data-record]');
 const installers = {Core: card.querySelector('[data-core-download]'), Complete: card.querySelector('[data-card-download]')};
+const sources = new Map(workshop.files.filter(f => f.role === 'Source').map(f => {
+  const parent = workshop.files.find(o => o.id === f.parentId && o.role === 'Primary');
+  assert(parent);
+  const editions = f.sharedWorkshopEditions || [f.edition || parent.edition];
+  return [f.id, {editions, loaders:f.loaders.length ? f.loaders : parent.loaders}];
+}));
+const hasEdition = (file, edition) => sources.get(file.id)?.editions.includes(edition) ?? file.edition === edition;
+const byLoader = (file, loader) => (sources.get(file.id)?.loaders || file.loaders).includes(loader);
 const primary = workshop.files.filter(f => f.role === 'Primary' && f.edition);
 const pairs = new Map(primary.flatMap(f => f.gameVersions.flatMap(game => f.loaders.map(loader =>
   [JSON.stringify([game, loader]), [game, loader]]))));
@@ -64,7 +72,7 @@ assert.deepEqual(visibleFiles(), workshop.files.filter(f => f.edition === 'Core'
   f.gameVersions.includes('1.20.1') && f.loaders.includes('Forge')).map(f => f.id).sort((a,b) => a-b));
 let downloadChecks = 0, filterChecks = 0;
 for (const [game, loader] of pairs.values()) {
-  const matches = workshop.files.filter(f => f.gameVersions.includes(game) && f.loaders.includes(loader));
+  const matches = workshop.files.filter(f => f.gameVersions.includes(game) && byLoader(f,loader));
   for (const query of ['', 'Grand Workshop Core', 'Grand Workshop Complete']) {
     select(home, {q: query, game, loader});
     for (const [edition, button] of Object.entries(installers)) {
@@ -81,7 +89,7 @@ for (const [game, loader] of pairs.values()) {
   }
   for (const edition of Object.keys(installers)) {
     select(project, {game, loader, edition});
-    assert.deepEqual(visibleFiles(), matches.filter(f => f.edition === edition).map(f => f.id).sort((a,b) => a-b));
+    assert.deepEqual(visibleFiles(), matches.filter(f => hasEdition(f,edition)).map(f => f.id).sort((a,b) => a-b));
     assert.equal(new URL(project.window.location).searchParams.get('edition'), edition);
     filterChecks++;
   }

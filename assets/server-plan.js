@@ -59,6 +59,9 @@
         const clear = item('button', 'Show latest', 'button');
         clear.type = 'button';
         clear.addEventListener('click', () => {
+          // Preserve a platform typed alongside a name when returning to the picker.
+          controls.namedItem('game').value = game;
+          controls.namedItem('loader').value = server;
           controls.namedItem('q').value = '';
           controls.namedItem('q').dispatchEvent(new Event('input', {bubbles: true}));
           rows.querySelector('input')?.focus();
@@ -260,17 +263,22 @@
   }
 
   function refresh() {
-    const game = controls.namedItem('game').value;
-    const server = controls.namedItem('loader').value;
-    const searching = Boolean(controls.namedItem('q').value.trim());
-    const state = JSON.stringify([game, server, searching]);
+    // filter.js runs first on load and on each form event. Fall back to the
+    // menus if the browser still has the previous release of that script.
+    const {game, server, searching, conflict} = form.dataset.serverFilter
+      ? JSON.parse(form.dataset.serverFilter)
+      : {game: controls.namedItem('game').value, server: controls.namedItem('loader').value,
+         searching: Boolean(controls.namedItem('q').value.trim()), conflict: false};
+    const state = JSON.stringify([game, server, searching, conflict]);
     if (state === lastState) return;
     lastState = state;
     revision++;
     // A temporary search hides the picker. Keep its subset for the same pair only.
     const pair = JSON.stringify([game, server]);
-    if (lastPair !== undefined && lastPair !== pair) address(null);
-    lastPair = pair;
+    if (!conflict) {
+      if (lastPair !== undefined && lastPair !== pair) address(null);
+      lastPair = pair;
+    }
     const initial = new URLSearchParams(location.search);
     current = plans.find(p => p.game === game && p.server === server);
     shortcuts.replaceChildren();
@@ -282,6 +290,10 @@
     setOffer([]);
     result.textContent = '';
     panel.hidden = false;
+    if (conflict) {
+      status.textContent = 'Match the Minecraft version and server in the search and menus to pick plugins.';
+      return;
+    }
     if (!current || searching) {
       suggest(game, server, searching);
       return;
@@ -306,6 +318,27 @@
   rows.addEventListener('change', () => sync(true));
   for (const type of ['change', 'input']) form.addEventListener(type, () => refresh());
   form.addEventListener('reset', () => setTimeout(() => refresh(), 0));
+  // A hash navigation can retain an earlier checklist after a later filter
+  // edit replaced the current history entry. Restore that entry's own subset.
+  function restore() {
+    const href = location.href;
+    setTimeout(() => {
+      if (location.href !== href) return;
+      const params = new URLSearchParams(location.search);
+      for (const name of ['q', 'game', 'loader']) {
+        const input = controls.namedItem(name);
+        const value = params.get(name) || '';
+        if (input.options && ![...input.options].some(o => o.value === value)) {
+          input.add(new Option(value, value));
+        }
+        input.value = value;
+      }
+      lastState = lastPair = undefined;
+      form.dispatchEvent(new Event('input', {bubbles: true}));
+    }, 0);
+  }
+  window.addEventListener('popstate', restore);
+  window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
   field.addEventListener('click', () => field.select());
   list.addEventListener('click', () => list.select());
   config.addEventListener('click', () => config.select());

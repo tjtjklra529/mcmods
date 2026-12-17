@@ -418,6 +418,33 @@ def homepage(projects, collection_section, workshop):
                 preview=("/assets/cinder-arena.png", "The Cinder Tyrant between two blazing braziers in its stone arena."))
 
 
+def file_runtimes(plan):
+    """Use the planner's audited bounds only for the current single-mod picks."""
+    limits = plan["runtime"]
+    lines = {}
+    for pair, choices in plan["rows"].items():
+        loader = pair.split("|")[1]
+        name = "Fabric Loader" if loader.endswith("Fabric") else "Quilt Loader" if loader == "Quilt" else loader
+        for file_id in choices.values():
+            key = str(file_id)
+            java, floor, ceiling = limits["overrides"].get(pair, {}).get(key, limits["mods"][key])
+            if not floor:
+                # A Fabric-format mod on Quilt declares no native Quilt Loader floor.
+                label = f"{name} (version unspecified)"
+            elif floor == ceiling:
+                label = f"{name} {floor} only"
+            elif ceiling:
+                label = f"{name} {floor}+ (below {ceiling})"
+            else:
+                label = f"{name} {floor}+"
+            entry = lines.setdefault(file_id, {"java": java, "loaders": []})
+            if entry["java"] != java:
+                raise ValueError(f"Check Java for the different platforms of {file_id}")
+            if label not in entry["loaders"]:
+                entry["loaders"].append(label)
+    return {i: [" or ".join(r["loaders"]), f'Java {r["java"]}'] for i, r in lines.items()}
+
+
 def file_checklists(plan):
     """Offer a checklist only when the planner currently selects the same file."""
     setups = {}
@@ -459,11 +486,20 @@ def file_checklists(plan):
     return result
 
 
-def file_row(f, names, file_index, pack_library=False, checklist=""):
+def file_row(f, names, file_index, pack_library=False, checklist="", runtime=None):
     channel = str(f["channel"])
     role = str(f.get("role") or "")
     games = f.get("gameVersions") or []
     loaders = f.get("loaders") or []
+    if role == "Source" and not loaders:
+        # Keep a development ZIP searchable with its own parent, including sparse
+        # server matrices. Never promote it to a mod, plugin or install choice.
+        project, parent = file_index[f["parentId"]]
+        if (project["id"] != file_index[f["id"]][0]["id"] or parent["role"] != "Primary"
+                or not parent["loaders"] or set(parent["gameVersions"]) != set(games)):
+            raise ValueError(f'Check source archive {f["id"]} against its release')
+        loaders = parent["loaders"]
+        f = dict(f, loaders=loaders, testedPlatforms=version_pairs(parent))
     title = PACK_TITLES.get(f["id"], f["name"])
     edition_label = " and ".join(f.get("sharedWorkshopEditions", [])) or f.get("edition")
     meta = list(dict.fromkeys([*games, *loaders, edition_label, channel]))
@@ -481,7 +517,11 @@ def file_row(f, names, file_index, pack_library=False, checklist=""):
         search += " " + f["name"].lower()
     if pack_library:
         search += " " + file_index[f["id"]][0]["name"].lower()
-    extra = [f.get("runtimeVersion"), *(f.get("java") or []), *(f.get("environments") or [])]
+    platform = runtime or [f.get("runtimeVersion"), *(f.get("java") or [])]
+    if runtime and not f.get("runtimeVersion"):
+        checklist = f'<p class="requirements" data-file-runtime="{int(f["id"])}">{h(words(runtime))}</p>' + checklist
+        platform = []
+    extra = [*platform, *(f.get("environments") or [])]
     if f.get("runtimeProfile", "").startswith(("Legacy Fabric", "Ornithe Fabric")):
         extra.insert(0, f["runtimeProfile"])
     date = str(f["date"])[:10]
@@ -909,8 +949,12 @@ def file_row(f, names, file_index, pack_library=False, checklist=""):
         loaders = sorted({loader for _, loader in filter_pairs}, key=natural)
         search += " " + " ".join(file_index[pid][0]["name"].lower() for pid in f["serverPlugins"])
     attributes = attrs(game=games, loader=loaders, channel=channel, role=role, search=search)
-    if file_index[f["id"]][0]["id"] == 1700306 and f.get("edition"):
-        attributes += " " + attrs(edition=f["edition"])
+    if file_index[f["id"]][0]["id"] == 1700306:
+        editions = f.get("sharedWorkshopEditions") or f.get("edition")
+        if role == "Source" and not editions:
+            editions = file_index[f["parentId"]][1].get("edition")
+        if editions:
+            attributes += " " + attrs(edition=editions)
     if "testedPlatforms" in f or f.get("serverPlugins"):
         attributes += " " + attrs(pairs=[f"{g}~{l}" for g, l in filter_pairs])
     pack_link = ""
@@ -1083,7 +1127,7 @@ CARRY_UPGRADE = (
 )
 
 
-def project_page(p, names, collection_section, file_index, checklists):
+def project_page(p, names, collection_section, file_index, checklists, runtimes):
     files = sorted(p["files"], key=lambda f: (f["role"] == "Primary", f["role"] != "Source", f["date"], f["id"]), reverse=True)
     channels = [c for c in ("Release", "Beta", "Alpha") if any(f["channel"] == c for f in files)]
     channels += sorted({f["channel"] for f in files} - set(channels))
@@ -1114,7 +1158,7 @@ def project_page(p, names, collection_section, file_index, checklists):
 <p class="kind">{h(label(p["kind"]))}</p><h1>{h(p["name"])}</h1><p class="intro">{h(intro(p))}</p>{upgrade}
 <div class="action-set"><a class="text-link" href="{h(guide)}">Installation and guide</a><a class="text-link" href="{url(p["projectUrl"])}">CurseForge project</a>{planner}{horizon_link}</div></div></header>
 <section class="library" id="files"><div class="section-heading"><h2>Downloads</h2><p class="total" role="status" data-count="file">{file_count(len(files))}</p></div>{controls}
-<p class="empty" data-empty hidden>No files match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index,checklist=checklists.get(f["id"], "")) for f in files)}</ul></section>{collection_section}'''
+<p class="empty" data-empty hidden>No files match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index,checklist=checklists.get(f["id"], ""),runtime=runtimes.get(f["id"])) for f in files)}</ul></section>{collection_section}'''
     return page(p["name"] + " downloads", intro(p), local_route(p), body, preview=cover_preview(p))
 
 
@@ -1193,6 +1237,7 @@ def main():
     connect_server_artwork(file_index)
     plan = runpy.run_path(str(ROOT / "tools/installer.py"))["build"](projects, globals())
     checklists = file_checklists(plan)
+    runtimes = file_runtimes(plan)
     bundles = catalog["bundledCollections"]
     for item in bundles:
         if not any(f["id"] == item["fileId"] and f.get("edition") == "Complete" and f["downloadUrl"] == item["downloadUrl"]
@@ -1206,7 +1251,7 @@ def main():
         out = ROOT / local_route(p).strip("/")
         out.mkdir(parents=True, exist_ok=True)
         section = collection_section if bundles and p["id"] == bundles[0]["parentProjectId"] else ""
-        (out / "index.html").write_text(project_page(p,names,section,file_index,checklists), encoding="utf-8")
+        (out / "index.html").write_text(project_page(p,names,section,file_index,checklists,runtimes), encoding="utf-8")
     for folder, plugins in (("resource-packs", False), ("server-plugins", True)):
         (ROOT / folder).mkdir(exist_ok=True)
         (ROOT / folder / "index.html").write_text(download_library(projects,names,file_index,plugins), encoding="utf-8")

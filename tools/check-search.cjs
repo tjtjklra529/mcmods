@@ -124,9 +124,9 @@ for (const route of routes) {
     assert.deepEqual(select('1.19'), []);
   }
   if (route === 'projects/grand-workshop/') {
-    assert.deepEqual(select('Grand Workshop Complete Neo Forge 1.21'), ['10266772','10024511']);
+    assert.deepEqual(select('Grand Workshop Complete Neo Forge 1.21'), ['10266772','10024511','10266826','10225937']);
     assert.deepEqual(select('Core Forge 1.21', {edition:'Complete'}), []);
-    assert.deepEqual(select('0.9.3 Complete Fabric 1.21.1'), ['10268495']);
+    assert.deepEqual(select('0.9.3 Complete Fabric 1.21.1'), ['10268495','10268579']);
   }
   assert.equal(select('').length, rows.length);
   assert.equal(w.location.search,'');

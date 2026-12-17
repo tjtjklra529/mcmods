@@ -260,6 +260,11 @@
     const selectedKind = form.elements.namedItem('kind')?.value;
     const selectedGame = typed.game || form.elements.namedItem('game')?.value;
     const selectedLoader = typed.loader || form.elements.namedItem('loader')?.value;
+    // The server picker uses the same typed platform and conflict rules as the release list.
+    if (document.querySelector('[data-server-plan]')) {
+      form.dataset.serverFilter = JSON.stringify({game: selectedGame, server: selectedLoader,
+        searching: Boolean(fileNumber || words.length), conflict});
+    }
     const matchesPlatform = (game, loader) => !conflict && (!selectedGame || selectedGame === game) && (!selectedLoader || selectedLoader === loader);
     const coreOnly = words.includes('core') && !words.includes('complete');
     const completeOnly = words.includes('complete') && !words.includes('core');

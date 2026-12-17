@@ -10,11 +10,19 @@ const {projects} = JSON.parse(read('catalog.json'));
 const workshop = projects.find(p => p.id === 1700306);
 const route = '/projects/' + workshop.slug + '/';
 const origin = 'https://mcmods.esmp.app';
+const sources = new Map(workshop.files.filter(f => f.role === 'Source').map(f => {
+  const parent = workshop.files.find(o => o.id === f.parentId && o.role === 'Primary');
+  assert(parent);
+  const editions = f.sharedWorkshopEditions || [f.edition || parent.edition];
+  return [f.id, {editions, loaders:f.loaders.length ? f.loaders : parent.loaders}];
+}));
+const hasEdition = (file, edition) => sources.get(file.id)?.editions.includes(edition) ?? file.edition === edition;
+const byLoader = (file, loader) => (sources.get(file.id)?.loaders || file.loaders).includes(loader);
 const primary = workshop.files.filter(f => f.role === 'Primary' && f.edition);
 const pairs = new Set(primary.flatMap(f => f.gameVersions.flatMap(g => f.loaders.map(l => g + '~' + l))));
 const visible = (el, selector) => [...el.querySelectorAll(selector)].filter(a => !a.closest('[hidden]'));
 const ids = rows => rows.map(r => Number(r.id.slice(5))).sort((a,b) => a-b);
-const matches = (file, game, loader) => file.gameVersions.includes(game) && file.loaders.includes(loader);
+const matches = (file, game, loader) => file.gameVersions.includes(game) && byLoader(file,loader);
 const latest = list => [...list].sort((a,b) => Number(b.channel === 'Release') - Number(a.channel === 'Release') ||
   b.date.localeCompare(a.date) || b.id - a.id)[0];
 const records = d => visible(d, '[data-record]');
@@ -71,7 +79,7 @@ function checkPlan(a, edition, game, loader) {
 function verifyEdition(q, edition, game='', loader='', menus=false) {
   home.set(menus ? {q,game,loader} : {q});
   summary.queries++;
-  const files = workshop.files.filter(f => f.edition === edition && (!game || matches(f, game, loader)));
+  const files = workshop.files.filter(f => hasEdition(f,edition) && (!game || matches(f, game, loader)));
   const current = latest(files.filter(f => f.role === 'Primary'));
   if (!current) {
     assert.deepEqual(names(home), [], q);
@@ -133,7 +141,8 @@ async function run() {
   }
   home.set({q:'Grand Workshop Core Forge 1.21'});
   const landing = open(new URL(card.querySelector('[data-project-files]').href));
-  assert.deepEqual(ids(records(landing.doc)), [10226483]);
+  assert.deepEqual(ids(records(landing.doc)), [10226483,10226519]);
+  assert.deepEqual(records(landing.doc).map(f=>f.dataset.role),['Primary','Source']);
   landing.w.close();
   await home.reset();
   await project.reset();

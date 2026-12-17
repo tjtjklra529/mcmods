@@ -318,6 +318,18 @@ def api_rules(data):
     return table
 
 
+def export_loaders(data):
+    """Align the earlier mod and HUD descriptors with the file pins checked by api_rules."""
+    raw = (ROOT / "tools/export-loaders.json").read_text(encoding="utf-8").encode()
+    if hashlib.sha256(raw).hexdigest() != "2a8b372e5b41b62667c3ce838e0e79e4e9f7b8f1471108a2f92647a82d0864b9":
+        raise ValueError("Check loader declarations on previous releases and HUDs")
+    table = json.loads(raw)
+    huds = {str(k) for k, item in data["serverFiles"]["items"].items() if item["type"] == "hud"}
+    if set(table) != set(map(str, data["history"])) | huds:
+        raise ValueError("Recheck export loader coverage")
+    return table
+
+
 def runtime_requirements(data):
     """Match the audited file IDs, published bytes and loader-specific choices before rendering."""
     content = (ROOT / "tools/runtime.json").read_text(encoding="utf-8").encode()
@@ -512,6 +524,7 @@ def build(projects, site):
     data["runtime"] = runtime_requirements(data)
     data["libraryGames"] = library_games(data)
     data["apiRules"] = api_rules(data)
+    data["exportLoaders"] = export_loaders(data)
     data["workshop"] = workshop_notes(data)
     data["recycling"] = recycling_notes(data)
     data["hearth"] = hearth_notes(data)

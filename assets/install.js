@@ -119,12 +119,45 @@
     return {name, min, end, exact, java, version, text};
   }
 
+  function knownLoaderVersion(version, platform) {
+    return Boolean(version) && (/^\d{1,8}(?:\.\d{1,8}){1,4}$/.test(version) ||
+      (platform === 'NeoForge' && /^\d{1,8}(?:\.\d{1,8}){1,4}-beta$/.test(version)));
+  }
+
+  // Check only the required or bundled files in this export. The current
+  // checklist can use different versions and is evaluated independently.
+  function exportLoaders(data, ids, pair, version, index) {
+    const [game, platform] = pair.split('|');
+    const name = platform.endsWith('Fabric') ? 'Fabric Loader' : platform === 'Quilt' ? 'Quilt Loader' : platform;
+    const checks = [];
+    for (const id of new Set(ids)) {
+      const file = index.get(id);
+      const hud = data.serverFiles.items[id];
+      if (hud?.type === 'hud') {
+        if (hud.loader !== platform || !hud.games.includes(game)) continue;
+      } else if (!file?.pairs?.includes(pair)) continue;
+      const limits = data.runtime.overrides[pair]?.[id] || data.runtime.mods[id];
+      const bounds = limits ? limits.slice(1) : data.exportLoaders[id];
+      if (!bounds) continue;
+      const [min, end] = bounds;
+      const exact = Boolean(min && min === end);
+      const state = compareExport({name, min, end, exact}, version);
+      const needs = !min ? name + ' version unspecified' : name + ' ' + (exact ? min + ' only' :
+        end ? min + ' or later, below ' + end : min + ' or later');
+      const subject = hud ? 'Cinder Heart HUD' : data.projects[file.key]?.name || file.title;
+      const text = (state === 'older' || state === 'newer')
+        ? subject + ' #' + id + ' requires ' + needs + '. Your export lists ' + version + '.' : '';
+      checks.push({id, state, needs, text});
+    }
+    return checks;
+  }
+
   function compareExport(rules, version) {
     if (!rules.min) return 'unlisted';
-    if (!version || !/^\d{1,8}(?:\.\d{1,8}){1,4}$/.test(version)) return 'unknown';
+    if (!knownLoaderVersion(version, rules.name)) return 'unknown';
     const compared = compareVersions(version, rules.min);
     if (compared < 0) return 'older';
-    if ((rules.exact && compared > 0) || (rules.end && compareVersions(version, rules.end) >= 0)) return 'newer';
+    if (rules.exact ? compared > 0 : rules.end && compareVersions(version, rules.end) >= 0) return 'newer';
     return 'within';
   }
 
@@ -508,7 +541,7 @@
       return loaderId.startsWith(prefix) && /^\d[a-zA-Z0-9._+-]{0,62}$/.test(loaderId.slice(prefix.length));
     });
     const version = loader && loaderId.slice(loader.length + 1);
-    const loaderVersion = version && /^\d+(?:\.\d+){1,4}$/.test(version) ? version : null;
+    const loaderVersion = knownLoaderVersion(version, loader) ? version : null;
     const pair = game + '|' + loader;
     const issues = new Set(), found = [], seen = new Set();
     const projects = new Set(Object.values(data.ownerByFile));
@@ -533,6 +566,11 @@
         continue;
       }
       if (seen.has(id)) {
+        // A duplicate optional entry must not hide a required copy.
+        if (required) {
+          if (separate[id]) remember(separate[id]).required = true;
+          else found.find(f => f.id === id).required = true;
+        }
         issues.add('A file appears twice. Check for duplicate entries in the export.');
         continue;
       }
@@ -603,9 +641,12 @@
     const mismatches = pairWarnings(data, ids, index);
     const conflicts = libraryConflicts(data, ids, game, plan);
     const huds = [...extra.values()].filter(r => r.file.type === 'hud' && (r.required || r.bundled));
-    const apiIssues = apiConflicts(data, ids.concat(huds.map(r => r.file.id)), pair, loaderVersion, plan);
-    return {game, loader, loaderVersion, pair, found, outside, mismatches, conflicts, apiIssues,
-      issues:[...issues, ...mismatches.concat(conflicts, apiIssues).map(w => w.text)], choices, plan:issues.size ? null : plan,
+    const clientIds = ids.concat(huds.map(r => r.file.id));
+    const apiIssues = apiConflicts(data, clientIds, pair, loaderVersion, plan);
+    const fileLoaders = exportLoaders(data, clientIds, pair, loaderVersion, index);
+    const loaderIssues = fileLoaders.filter(c => c.text);
+    return {game, loader, loaderVersion, pair, found, outside, mismatches, conflicts, apiIssues, fileLoaders,
+      issues:[...issues, ...mismatches.concat(conflicts, apiIssues, loaderIssues).map(w => w.text)], choices, plan:issues.size ? null : plan,
       bundled, unknown, extra:[...extra.values()], atelier:atelier?.id ?? null};
   }
 
@@ -1410,7 +1451,7 @@
     }
     const pins = Object.fromEntries(Object.entries(lookup.pins).filter(([id]) => !data.extras[id]));
     Object.assign(pins, other.pins);
-    function display({game, loader, loaderVersion, pair, found, outside, issues, choices, plan, atelier, mismatches, conflicts, apiIssues, bundled, unknown, extra}, scan) {
+    function display({game, loader, loaderVersion, pair, found, outside, issues, choices, plan, atelier, mismatches, conflicts, apiIssues, fileLoaders, bundled, unknown, extra}, scan) {
       const knownGame = data.games.includes(game) ? 'Minecraft ' + game : 'Unlisted Minecraft version';
       status.textContent = knownGame + ' · ' + (loader || 'Unlisted loader') + ' · ' +
         (found.length + extra.length) + (found.length + extra.length === 1 ? ' file recognized' : ' files recognized');
@@ -1439,6 +1480,8 @@
           const notes = [];
           if (row.required !== undefined) notes.push(row.required ? 'Listed in manifest' : 'Optional in manifest');
           if (row.bundled) notes.push('Bundled in mods' + (row.bundled > 1 ? ' × ' + row.bundled : ''));
+          const limit = fileLoaders.find(c => c.id === row.file.id);
+          if (limit) notes.push(limit.needs);
           node(li, 'small', notes.join(' · '));
           if (row.bundled && row.file.type === 'art') node(li, 'span', 'Artwork in mods. Restore the .zip extension.', 'warning');
         }
@@ -1454,7 +1497,11 @@
       showPairWarnings(results, mismatches);
       showLibraryConflicts(results, conflicts);
       showApiIssues(results, apiIssues);
-      const displayed = new Set(mismatches.concat(conflicts, apiIssues).map(w => w.text));
+      const loaderIssues = fileLoaders.filter(c => c.text);
+      for (const {id, text} of loaderIssues) {
+        node(results, 'p', text, 'warning').dataset.fileLoaderIssue = id;
+      }
+      const displayed = new Set(mismatches.concat(conflicts, apiIssues, loaderIssues).map(w => w.text));
       for (const issue of issues) {
         if (!displayed.has(issue)) node(results, 'p', issue, 'warning');
       }
@@ -1463,7 +1510,7 @@
       const required = new Set(found.filter(f => f.required).map(f => f.id));
       showCarryUpgrade(results, required);
       warnAboutLibraries(results, required, pair);
-      profileRequirements(results, requirements(data, pair, plan), loaderVersion, apiIssues.length > 0);
+      profileRequirements(results, requirements(data, pair, plan), loaderVersion, displayed.size > 0);
       showWorkshopTips(results, required, 'Workshop tips for this export', !plan);
       showHearth(results, required, atelier);
       if (plan) showCinderStart(results, required);
@@ -1485,6 +1532,8 @@
             hint = info.pairs.map(p => p.split('|').join(' · ')).join(' / ');
           } else if (original && data.history[id]) hint = 'Earlier release';
           else if (!original && data.builds[id]?.hint) hint = data.builds[id].hint;
+          const limit = original && fileLoaders.find(c => c.id === id);
+          if (limit) hint += ' · ' + limit.needs;
           if (original && bundled.has(id)) {
             li.dataset.bundledId = id;
             if (found.some(f => f.id === id && f.both)) hint = 'Also listed in the manifest · ' + hint;
