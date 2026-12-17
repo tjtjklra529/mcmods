@@ -347,6 +347,7 @@ def build(projects, site):
     add_history(data, projects, site)
     add_export_ids(data, projects)
     data["carryNotes"] = carry_notes(data, projects)
+    data["carryUpgrade"] = site["CARRY_UPGRADE"]
     data["bindleNotes"] = bindle_notes(data, projects)
     data["runtime"] = runtime_requirements(data)
     data["workshop"] = workshop_notes(data)

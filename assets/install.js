@@ -616,6 +616,15 @@
     back.hash = 'projects';
     $('browse').href = back;
   }
+  // A move between versions affects the world, so show the precaution once
+  // even when a local import includes more than one release of the mod.
+  function showCarryUpgrade(parent, ids) {
+    if (![...ids].some(id => data.ownerByFile[id] === 1720494 && !data.extras[id])) return;
+    const warning = node(parent, 'p', '', 'warning');
+    warning.dataset.carryUpgrade = '';
+    node(warning, 'strong', 'Carry & Quarry · ');
+    warning.append(data.carryUpgrade);
+  }
   function carryHint(parent, id) {
     const advice = data.carryNotes?.[id];
     if (advice) node(parent, 'p', advice, 'warning').dataset.carryHint = id;
@@ -758,6 +767,7 @@
     if (loader.value === 'Quilt' && libraries.includes(5955603)) message(notice,'QFAPI and QSL come together in one file.');
     if (loader.value === 'Quilt' && mods.some(m => [9751439,9740320].includes(m.id))) message(notice,'This selection uses a Fabric-format file on Quilt.');
     if (mods.some(m => m.id === 9146023)) message(notice,'Use Java 21 for this profile. Praseodymium needs it even if another mod lists Java 17.');
+    showCarryUpgrade(notice, mods.map(m => m.id));
     const notes = Array.from(notice.children, el => el.textContent);
     const tips = showWorkshopTips(notice, mods.map(m => m.id), 'Workshop tips');
     lines.push('Minecraft '+game.value+' · '+loader.value, rules.text, ...notes, ...tips, '\nRequired downloads');
@@ -868,6 +878,7 @@
     if (ids.some(id => data.history[id])) {
       message(host, 'Earlier releases are shown for comparison. Back up your world and try current files in a separate profile before switching.');
     }
+    showCarryUpgrade(host, found);
     const target = targets.length && targets.every(t => t.startsWith('26.3|')) ? targets[0] : null;
     warnAboutLibraries(host, found, target);
     if (canPlan && targets.length && !invalid) {
@@ -1002,6 +1013,7 @@
       if (outside) message(results, outside + (outside === 1 ? ' entry was' : ' entries were') +
         ' left out. This catalog covers Pixistone mods, selected libraries and packs.');
       const required = new Set(found.filter(f => f.required).map(f => f.id));
+      showCarryUpgrade(results, required);
       warnAboutLibraries(results, required, pair);
       profileRequirements(results, requirements(data, pair, plan), loaderVersion);
       if (plan) showWorkshopTips(results, required, 'Workshop tips for this export');

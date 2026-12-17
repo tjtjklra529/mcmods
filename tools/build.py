@@ -1064,6 +1064,13 @@ def file_row(f, names, file_index, pack_library=False, checklist=""):
 <details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{hosting}{parent_link}{compatibility}{includes}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
 
 
+CARRY_UPGRADE = (
+    "Moving a world from 1.20.4 or earlier to 1.20.5 or later? Back it up first. "
+    "Cargo can go missing during the upgrade. In the old version, empty bindles and boat holds into ordinary chests. "
+    "Remove attached crates and sails. Upgrade a copy and check it after a restart."
+)
+
+
 def project_page(p, names, collection_section, file_index, checklists):
     files = sorted(p["files"], key=lambda f: (f["role"] == "Primary", f["role"] != "Source", f["date"], f["id"]), reverse=True)
     channels = [c for c in ("Release", "Beta", "Alpha") if any(f["channel"] == c for f in files)]
@@ -1085,12 +1092,14 @@ def project_page(p, names, collection_section, file_index, checklists):
     if label(p["kind"]) == "Mod":
         selection = "?mods=" + guide_slug(p) if p["id"] != 1700306 else ""
         planner = f'<a class="text-link" href="/install/{h(selection)}" data-installer>Plan a mod install</a>'
+    upgrade = ('<p class="intro" data-carry-upgrade><strong>Before moving a world</strong> · '
+               + h(CARRY_UPGRADE) + '</p>') if p["id"] == 1720494 else ""
     horizon_link = (
         '<a class="text-link" href="https://playhorizon.dev/mods/useful_stuff">Horizon edition for 26.3</a>'
         if p["id"] == 1821831 else ""
     )
     body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / {h(p["name"])}</p><header class="project-head">{cover(p, True)}<div>
-<p class="kind">{h(label(p["kind"]))}</p><h1>{h(p["name"])}</h1><p class="intro">{h(intro(p))}</p>
+<p class="kind">{h(label(p["kind"]))}</p><h1>{h(p["name"])}</h1><p class="intro">{h(intro(p))}</p>{upgrade}
 <div class="action-set"><a class="text-link" href="{h(guide)}">Installation and guide</a><a class="text-link" href="{url(p["projectUrl"])}">CurseForge project</a>{planner}{horizon_link}</div></div></header>
 <section class="library" id="files"><div class="section-heading"><h2>Downloads</h2><p class="total" role="status" data-count="file">{file_count(len(files))}</p></div>{controls}
 <p class="empty" data-empty hidden>No files match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index,checklist=checklists.get(f["id"], "")) for f in files)}</ul></section>{collection_section}'''

@@ -30,6 +30,12 @@ Open **Cinder Tyrant · Summoning & rewards** on a matching checklist. One diagr
 
 `tools/cinder.json` maps each reviewed mod file ID to its reward and spacing. Only equippable releases include a Kiln Shard and the interactive dodge map link. For local checks and exports, use the actual recognized file, including an earlier one. Never infer the reward from the newest file, a resource pack or the server plugin. Check both the file hash and advice when adding a release. Run `node tools/check-cinder-start.cjs` with the same jsdom installation as the other planner tests.
 
+## Moving an older Carry & Quarry world
+
+Moving a world from 1.20.4 or earlier to 1.20.5 or later? Back it up first. Cargo can go missing during the upgrade. In the old version, empty bindles and boat holds into ordinary chests. Remove attached crates and sails. Upgrade a copy and check it after a restart.
+
+The reminder appears once per plan, local file review or required exported mod. A library, pack or optional entry alone does not trigger it. Keep the existing file-specific precautions. Run `node tools/check-carry-upgrade.cjs` with jsdom after changing the catalog.
+
 ## Checking files from an existing profile
 
 Open [Check your setup](https://mcmods.esmp.app/install/#check) and choose JARs and ZIPs from one profile. The browser checks file length and SHA-256 locally, then offers plans for the Minecraft versions and loaders shared by recognized mods. The plan uses current picks. It does not install, update or remove files. Only choices made in the planner appear in share links.
