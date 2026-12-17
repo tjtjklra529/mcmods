@@ -37,18 +37,19 @@
     return url.href;
   }
 
-  function address(slugs, hud) {
-    // filter.js owns game, loader and q. Only update the plugin subset here.
+  function address(slugs, hud, keepClient = false) {
+    // filter.js owns game, loader and q. The client loader is independent of the server.
     const url = new URL(location.href);
     if (slugs) url.searchParams.set('plugins', slugs.join(','));
     else url.searchParams.delete('plugins');
-    setClient(url, hud);
+    if (!keepClient) setClient(url, hud);
     if (url.href !== location.href) history.replaceState(null, '', url.pathname + url.search + url.hash);
   }
 
   function shortcut(plan, title) {
     const a = item('a', title);
-    a.href = setupURL(plan);
+    const choices = plan.picks?.find(p => p.huds)?.huds;
+    a.href = setupURL(plan, null, choices && requestedHud(choices));
     shortcuts.append(a);
   }
 
@@ -106,6 +107,15 @@
     return url.href;
   }
 
+  // A shared link without a client preference defaults to Fabric. A stale or
+  // ambiguous preference must still ask for a loader when the link is copied.
+  const chooseHud = {loader: 'choose'};
+  function requestedHud(choices) {
+    const requested = new URLSearchParams(location.search).getAll('hud');
+    if (!requested.length) return null;
+    return (requested.length === 1 && choices.find(c => c.loader === requested[0])) || chooseHud;
+  }
+
   function clientDisplay(plan, choices) {
     const box = item('details');
     box.dataset.clientHud = '';
@@ -113,13 +123,18 @@
     const body = item('div', '', 'sp-client');
     const help = item('p', 'See equipped Hearts above your hotbar. Put the client files in your Minecraft profile’s mods folder. Keep them out of the server’s plugins folder.');
     body.append(help);
-    const requested = new URLSearchParams(location.search).getAll('hud');
-    const selected = requested.length === 1 && choices.find(c => c.loader === requested[0]);
+    const selected = requestedHud(choices);
     const runtime = item('p');
     runtime.dataset.hudRuntime = '';
     runtime.setAttribute('aria-live', 'polite');
     const actions = item('div', '', 'sp-client-files');
     function display(choice) {
+      if (choice === chooseHud) {
+        actions.replaceChildren();
+        runtime.textContent = 'This link needs one supported client loader for Minecraft ' + plan.game +
+          '. Choose your loader or skip the HUD. The server plugin works either way.';
+        return;
+      }
       runtime.textContent = 'Minecraft ' + plan.game + ' · ' + choice.runtime;
       const link = item('a', 'Download ' + choice.loader + ' HUD', 'button');
       link.dataset.hudDownload = '';
@@ -133,14 +148,19 @@
         actions.append(dependency);
       }
     }
-    if (choices.length > 1) {
+    if (choices.length > 1 || selected === chooseHud) {
       const label = item('label', 'Client loader');
       const menu = item('select');
       menu.dataset.hudLoader = '';
       menu.autocomplete = 'off';
+      if (selected === chooseHud) {
+        const prompt = new Option('Choose a loader', chooseHud.loader);
+        prompt.disabled = true;
+        menu.add(prompt);
+      }
       for (const choice of choices) menu.add(new Option(choice.loader, choice.loader));
       menu.value = (selected || choices[0]).loader;
-      menu.addEventListener('change', () => display(choices[menu.selectedIndex]));
+      menu.addEventListener('change', () => display(choices.find(c => c.loader === menu.value) || chooseHud));
       label.append(menu);
       body.append(label);
     }
@@ -155,7 +175,8 @@
     const options = picks.find(p => p.huds)?.huds;
     if (!options) return null;
     const loader = rows.querySelector('[data-hud-loader]')?.value;
-    return options.find(h => h.loader === loader) || options[0];
+    if (loader === undefined) return options[0];
+    return options.find(h => h.loader === loader) || chooseHud;
   }
 
   function setClient(url, hud) {
@@ -202,6 +223,10 @@
     li.append(label, actions);
     if (pick.note) li.append(item('p', pick.note, 'sp-note'));
     if (boss && pick.huds) li.append(clientDisplay(plan, pick.huds));
+    if (boss && !pick.huds && requestedHud([])) {
+      li.append(item('p', 'No Cinder Heart HUD is listed for Minecraft ' + plan.game +
+        '. You can use the server plugin on its own.', 'sp-note'));
+    }
     return li;
   }
 
@@ -274,7 +299,9 @@
         el('config-path').textContent, '', config.value, '', el('config-help').textContent, '');
     }
     const hud = selectedHud(picks);
-    if (hud) {
+    if (hud === chooseHud) {
+      lines.push('', 'Optional Cinder Heart HUD skipped. Choose a client loader on the setup page to include it.');
+    } else if (hud) {
       lines.push('', 'Optional Cinder Heart HUD · client only · ' + hud.runtime,
         'Put these files in the player’s mods folder. Keep them out of the server’s plugins folder.',
         '[ ] HUD #' + hud.id + ' · ' + hud.name, hud.url);
@@ -348,7 +375,7 @@
     // A temporary search hides the picker. Keep its subset for the same pair only.
     const pair = JSON.stringify([game, server]);
     if (!conflict) {
-      if (lastPair !== undefined && lastPair !== pair) address(null);
+      if (lastPair !== undefined && lastPair !== pair) address(null, null, Boolean(game || server));
       lastPair = pair;
     }
     const initial = new URLSearchParams(location.search);
@@ -389,7 +416,11 @@
 
   rows.addEventListener('change', event => sync(true, event.target.matches('[data-hud-loader]')));
   for (const type of ['change', 'input']) form.addEventListener(type, () => refresh());
-  form.addEventListener('reset', () => setTimeout(() => refresh(), 0));
+  form.addEventListener('reset', () => setTimeout(() => {
+    address(null);
+    lastState = lastPair = undefined;
+    refresh();
+  }, 0));
   // A hash navigation can retain an earlier checklist after a later filter
   // edit replaced the current history entry. Restore that entry's own subset.
   function restore() {

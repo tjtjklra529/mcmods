@@ -88,8 +88,31 @@
     if (edition) target.searchParams.set('edition', edition);
     guideHeader.href = target.href;
   }
-  const collectionGuides = [...(collections?.querySelectorAll('li a[href^="https://wiki.mcmods.esmp.app/mods/"]') || [])]
+  // The standalone collections page lists historical builds as well as today's
+  // picks. Its visible file rows determine which selections have a real build.
+  const collectionPage = document.querySelector('.bundles:not([data-complete-builds])');
+  const collectionGuides = [...((collections || collectionPage)?.querySelectorAll('li a[href^="https://wiki.mcmods.esmp.app/mods/"]') || [])]
     .map(link => ({link, original: link.href}));
+  const collectionCrumbs = collectionPage ?
+    [...document.querySelectorAll('.crumbs a[href="/#projects"], .crumbs a[href="/projects/grand-workshop/"]')]
+      .map(link => ({link, original: link.getAttribute('href')})) : [];
+  function updateCollectionGuides(games, game, loader) {
+    const active = games.length && (game || loader);
+    const singleGame = active && new Set(games).size === 1;
+    for (const {link, original} of collectionGuides) {
+      const target = new URL(original);
+      if (singleGame) {
+        target.searchParams.set('mc', games[0]);
+        if (loader) target.searchParams.set('loader', loader);
+        target.searchParams.set('edition', 'Complete');
+      }
+      link.href = target.href;
+    }
+    for (const {link, original} of collectionCrumbs) {
+      link.href = original;
+      if (active) carryPlatform(link, game, loader, 'Complete');
+    }
+  }
   const serverPairs = [...document.querySelectorAll('[data-companion]:not([data-source])')]
     .flatMap(el => el.dataset.companion.split('|'));
   function updateGuides(game, loader, conflict) {
@@ -468,19 +491,11 @@
     let matchingBuildCount = 0;
     if (collections) {
       const builds = fileNumber || edition ? [] : collectionBuilds.filter(([game, loader, , channel, name, filename]) =>
-        matchesFilters({ game, loader, kind: 'Mod', role: 'Primary', channel },
+        matchesFilters({ game, loader, kind: 'Mod', role: 'Primary', edition: 'Complete', channel },
           [collections.dataset.search, game, loader, name, filename].join(' ').toLowerCase()));
       matchingBuildCount = builds.length;
       collections.hidden = !matchingBuildCount;
-      for (const {link, original} of collectionGuides) {
-        const target = new URL(original);
-        if (matchingBuildCount && (selectedGame || selectedLoader) && new Set(builds.map(([g]) => g)).size === 1) {
-          target.searchParams.set('mc', builds[0][0]);
-          if (selectedLoader) target.searchParams.set('loader', selectedLoader);
-          target.searchParams.set('edition', 'Complete');
-        }
-        link.href = target.href;
-      }
+      updateCollectionGuides(builds.map(([game]) => game), selectedGame, selectedLoader);
       if (matchingBuildCount) {
         const direct = collections.querySelector('a.button');
         const selector = collections.querySelector('a.text-link');
@@ -497,6 +512,10 @@
         }
         showRequirements(direct, selectedGame, selectedLoader);
       }
+    }
+    if (collectionPage) {
+      const games = rows.filter(row => !row.hidden).map(row => row.dataset.game);
+      updateCollectionGuides(games, selectedGame, selectedLoader);
     }
     for (const section of document.querySelectorAll('[data-promo-group]')) {
       section.hidden = !section.querySelector('[data-promo]:not([hidden])');

@@ -5,7 +5,20 @@
   const complete = 'grand-workshop-complete';
   const isAddon = key => key.startsWith('grand-workshop-') && key !== complete && key !== core;
 
-  function resolve(data, pair, selection) {
+  // A separate server HUD can raise the API floor even when the mod accepts either file.
+  // Only recommend the pre-verified shared library for this exact game and loader.
+  function hudApi(data, pair, clients) {
+    const shared = data.shared[pair];
+    if (!shared) return;
+    const [game, loader] = pair.split('|');
+    for (const file of clients) {
+      if (file.type !== 'hud' || file.loader !== loader || !file.games.includes(game)) continue;
+      const rule = data.apiRules[file.id];
+      if (rule?.bad.some(id => data.libraries[id].project === 306612) && rule.good.includes(shared)) return shared;
+    }
+  }
+
+  function resolve(data, pair, selection, preferredApi) {
     const options = data.rows[pair] || {};
     const keys = [...new Set(selection)];
     const missing = keys.filter(key => !Object.hasOwn(options, key));
@@ -35,7 +48,14 @@
       for (const n of file.optional) optional.add(n);
       mods.push({id,key});
     }
-    return {libraries: [...required.values()], mods, optional: [...optional], autoCore, unified, english};
+    const plan = {libraries: [...required.values()], mods, optional: [...optional], autoCore, unified, english};
+    // A shared link can choose an audited release, never an arbitrary file or URL.
+    if (preferredApi && preferredApi === data.shared[pair] && required.has(306612) &&
+        hudApi(data, pair, Object.values(data.serverFiles.items)) === preferredApi) {
+      plan.libraries = plan.libraries.map(id => id === required.get(306612) ? preferredApi : id);
+      plan.preferredApi = preferredApi;
+    }
+    return plan;
   }
 
   // A match is a complete plan. File tags alone cannot settle library or Core choices.
@@ -696,7 +716,9 @@
     else if (!targets.includes(pair) && loader && Object.hasOwn(data.rows, pair)) {
       issues.add('At least one required release lists a different Minecraft version or loader. Check the file links below.');
     }
-    const plan = issues.size ? null : resolve(data, pair, choices);
+    const huds = [...extra.values()].filter(r => r.file.type === 'hud' && (r.required || r.bundled));
+    const api = hudApi(data, pair, huds.map(r => r.file));
+    const plan = issues.size ? null : resolve(data, pair, choices, api);
     if (plan && !plan.mods) issues.add('The current releases need different dependencies. Review them separately.');
     const clean = !scan || (!scan.zip || scan.inspected) && !scan.included.length && !scan.skipped;
     const atelier = clean && data.atelier.find(a => a.pair === pair && a.loaderId === loaderId &&
@@ -706,7 +728,6 @@
     const conflicts = libraryConflicts(data, ids, game, plan);
     const packs = packWarnings(data, ids, game, index);
     const optionalNotes = optionalDependencies(data, found, pair, index, unresolved);
-    const huds = [...extra.values()].filter(r => r.file.type === 'hud' && (r.required || r.bundled));
     const clientIds = ids.concat(huds.map(r => r.file.id));
     const apiIssues = apiConflicts(data, clientIds, pair, loaderVersion, plan);
     const fileLoaders = exportLoaders(data, clientIds, pair, loaderVersion, index);
@@ -737,6 +758,8 @@
   const game = $('game'), loader = $('loader');
   const raw = (query.get('mods') || '').split(',').filter(Boolean);
   let invalid = raw.some(key => !Object.hasOwn(projects,key));
+  const requestedApi = query.getAll('api');
+  let preferredApi = requestedApi.length === 1 && /^[1-9]\d{0,9}$/.test(requestedApi[0]) ? Number(requestedApi[0]) : undefined;
   const selected = new Set(raw.filter(key => Object.hasOwn(projects,key)));
   const plans = Object.entries(data.rows);
   const pair = () => game.value + '|' + loader.value;
@@ -927,6 +950,7 @@
     if (loader.value) url.searchParams.set('loader',loader.value);
     const chosen = keys.filter(k => selected.has(k));
     if (chosen.length) url.searchParams.set('mods',chosen.join(','));
+    if (chosen.length && preferredApi && preferredApi === data.shared[pair()]) url.searchParams.set('api', preferredApi);
     return url;
   }
   function choices() {
@@ -983,6 +1007,7 @@
     const back = planURL();
     back.pathname = '/';
     back.searchParams.delete('mods');
+    back.searchParams.delete('api');
     back.hash = 'projects';
     $('browse').href = back;
   }
@@ -1210,6 +1235,7 @@
     setupSummary(rules);
     message(notice,'Put these JARs in the mods folder of your '+loader.value+' profile. Keep one copy of each file.');
     if (autoCore) message(notice,'Core is included for your Workshop add-ons.');
+    if (result.preferredApi) message(notice, hudNote(result.preferredApi));
     if (english) message(notice,'This list uses the English Core. If you have Core #9858219, it also works with these add-ons. Keep just one.');
     if (unified) message(notice,'These mods name different Fabric API versions. The single version below meets their declared requirements. Use Fabric Loader 0.19.5.');
     if (loader.value === 'Quilt' && libraries.includes(5955603)) message(notice,'QFAPI and QSL come together in one file.');
@@ -1259,7 +1285,8 @@
     $('copy-fallback').value = $('copy-result').textContent = $('file-count').textContent = '';
     $('clear').disabled = !invalid && !selected.size;
     $('jump').textContent = 'Your downloads ↓';
-    const result = resolve(data,pair(),keys.filter(k => selected.has(k)));
+    const result = resolve(data, pair(), keys.filter(k => selected.has(k)), preferredApi);
+    preferredApi = result.preferredApi;
     if (invalid) {
       node(notice,'h3','An item in this link is unavailable');
       message(notice,'Check the remaining choices before downloading.');
@@ -1362,6 +1389,10 @@
   const ownFiles = $('owned-files'), forget = $('forget');
   let generation = 0, checked = [];
 
+  function hudNote(id) {
+    return 'Use one copy of ' + data.libraries[id].name + ' (#' + id + '). It also meets the Cinder Heart HUD requirement. The full mod already shows Hearts. The separate HUD is for Server Edition players.';
+  }
+
   function showFiles() {
     const list = $('owned-results'), host = $('review');
     const previous = host.querySelector('.server-matches select')?.value;
@@ -1398,10 +1429,17 @@
     showPackWarnings(host, packWarnings(data, found, games.size === 1 ? [...games][0] : null, lookup.index));
     if (games.size === 1) {
       const target = targets[0];
-      const current = canPlan && targets.length === 1 ? resolve(data, target, choices) : null;
+      const current = canPlan && targets.length === 1 ? resolve(data, target, choices, hudApi(data, target, extras)) : null;
       showLibraryConflicts(host, libraryConflicts(data, found, target.split('|')[0], current));
       warnAboutLibraries(host, found, target);
     } else warnAboutLibraries(host, found, null);
+    // File checks are local. Changing a live checklist requires an explicit action.
+    const suggested = hudApi(data, pair(), extras);
+    if (!invalid && suggested && expected.some(id => data.libraries[id]?.project === 306612 && id !== suggested)) {
+      const note = warn('The API in your current plan is too old for the selected Cinder Heart HUD. ' + hudNote(suggested));
+      button(note, 'Use compatible Fabric API', () => { preferredApi = suggested; });
+    }
+    if (!invalid && suggested && !expected.length && canPlan && targets.includes(pair())) message(host, hudNote(suggested));
     if (canPlan && targets.length && !invalid) {
       showCinderStart(host, found);
       const actions = node(host, 'div', '', 'actions');
@@ -1412,6 +1450,7 @@
         action.addEventListener('click', () => {
           [game.value, loader.value] = target.split('|');
           for (const key of choices) selected.add(key);
+          preferredApi = hudApi(data, target, extras) || preferredApi;
           render(true);
           $('downloads').focus();
         });
@@ -1627,12 +1666,14 @@
       items(bundled.size ? 'In the manifest' : 'In the export', found.filter(f => !bundled.has(f.id)).map(f => f.id), true);
       items('Bundled in the ZIP', [...bundled], true);
       if (plan) {
+        if (plan.preferredApi) message(results, hudNote(plan.preferredApi));
         const additions = [...picked].filter(id => !required.has(id));
         items('Different or additional files in the checklist', additions, false);
         message(results, bundled.size
           ? 'Use a separate profile for the current releases. The checklist includes recognized bundled mods and their required libraries.'
           : 'Use the current releases in a separate profile. Only recognized required mods and their dependencies carry over.');
         const query = new URLSearchParams({game, loader, mods:choices.join(',')});
+        if (plan.preferredApi) query.set('api', plan.preferredApi);
         const a = link(results, 'Open current checklist', '/install/?' + query + '#downloads', 'button');
         a.dataset.profilePlan = '';
       }
