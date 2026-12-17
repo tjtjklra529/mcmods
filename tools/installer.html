@@ -54,7 +54,7 @@
   </details>
   <details class="owned" id="profile">
     <summary>Check a CurseForge export</summary>
-    <p id="profile-help">Choose a client modpack ZIP or its manifest.json. The file list stays in this tab. It compares file IDs and the declared loader with the current checklist. It can’t check the Java installed on your device.</p>
+    <p id="profile-help">Choose a CurseForge client ZIP or its manifest.json. The ZIP also lets you check bundled mod JARs by SHA-256. Everything stays in this tab. Nothing is uploaded or run.</p>
     <div class="owned-controls">
       <label class="file-picker">
         <input id="profile-file" type="file" accept=".zip,.json" autocomplete="off" class="sr-plan" aria-describedby="profile-help">
@@ -110,6 +110,7 @@
     <p>The loader and Java line combines requirements from the selected files and their libraries. A plus sign means that version or later, within the range shown. Use the same Minecraft version throughout. Check the launcher’s Java setting before starting.</p>
     <p>A matching list doesn’t guarantee the mods have been tested together. Try a new profile first and back up your world before changing mods. Keep the collections your builds use.</p>
     <p>The file check recognizes this catalog’s mod JARs and the libraries and optional packs used in current plans. It can identify a renamed file. A match confirms the file contents only. A different file could be another release or an unrelated project. File checks stay on this page and are left out of shared links.</p>
+    <p>The export check compares file IDs and the primary loader. In a ZIP it also checks up to 64 JARs directly inside the override folder’s <code>mods</code> directory. It skips nested folders and limits checks to 16 MiB per JAR and 64 MiB in total. A matching JAR identifies that file only. It can’t verify the whole modpack, other overrides or your installed Java version.</p>
     <p>Use the separate <a href="/server-plugins/">server plugin</a> and <a href="/resource-packs/">resource pack</a> lists for those files.</p>
   </details>
 </section>

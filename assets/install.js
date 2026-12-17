@@ -348,7 +348,7 @@
     return {targets, choices, repeats, oldEdition, overlap, canPlan, modCount: mods.length};
   }
 
-  // An export is a list of IDs, never evidence that a specific JAR is installed.
+  // Hosted entries are declarations. Only a separate local hash check identifies bundled bytes.
   function readProfile(text) {
     const bad = () => { throw new Error('Choose a CurseForge client export with a valid manifest.json.'); };
     if (typeof text !== 'string' || text.length > 2097152) bad();
@@ -390,7 +390,7 @@
     return {game:mc.version, loaderId:primary[0].id, files:pack.files};
   }
 
-  function analyzeProfile(text, data) {
+  function analyzeProfile(text, data, scan = null) {
     const {game, loaderId, files} = readProfile(text);
     const loader = data.platforms.find(name => {
       const prefix = name.toLowerCase().replaceAll(' ', '-') + '-';
@@ -401,6 +401,7 @@
     const pair = game + '|' + loader;
     const issues = new Set(), found = [], seen = new Set();
     const projects = new Set(Object.values(data.ownerByFile));
+    const unresolved = new Set();
     let outside = 0;
     if (!loader || !Object.hasOwn(data.rows, pair)) {
       issues.add('There’s no checklist for this Minecraft and loader combination. Use the version finder to compare other setups.');
@@ -410,6 +411,7 @@
       if (owner !== project) {
         if (owner !== undefined) issues.add('A file ID belongs to another project. Check the original export.');
         else if (required && projects.has(project)) issues.add('A required project has an unrecognized file. Review its release before choosing a replacement.');
+        if (required) unresolved.add(project);
         outside++;
         continue;
       }
@@ -420,6 +422,36 @@
       seen.add(id);
       const kind = data.libraries[id] ? 'library' : data.extras[id] ? 'pack' : 'mod';
       found.push({id, project, required, kind});
+    }
+    // A mod copied into the ZIP is present even when its manifest entry is optional.
+    // Keep the original declarations separate for Atelier identification.
+    const bundled = new Set();
+    let unknown = 0;
+    for (const {id} of scan?.included || []) {
+      const library = data.libraries[id];
+      const project = library?.project ?? data.ownerByFile[id];
+      if (!project || data.extras[id]) {
+        unknown++;
+        continue;
+      }
+      if (bundled.has(id)) {
+        issues.add('The ZIP contains multiple copies of the same JAR. Keep one copy in the mods folder.');
+        continue;
+      }
+      bundled.add(id);
+      if (seen.has(id)) {
+        const row = found.find(f => f.id === id);
+        issues.add(row.required
+          ? 'The same JAR is in the manifest and the ZIP. Check for duplicate copies before launching.'
+          : 'An optional entry is already bundled in the ZIP. Check the mods folder before enabling it.');
+        row.required = true;
+        row.both = true;
+      } else {
+        found.push({id, project, required:true, kind:library ? 'library' : 'mod'});
+      }
+    }
+    if (found.some(f => f.required && f.kind === 'library' && unresolved.has(f.project))) {
+      issues.add('Another required file belongs to the same library project. Check its version before combining these JARs.');
     }
     const ids = found.filter(f => f.required).map(f => f.id);
     const {index} = catalog(data);
@@ -434,13 +466,14 @@
     }
     const plan = issues.size ? null : resolve(data, pair, choices);
     if (plan && !plan.mods) issues.add('The current releases need different dependencies. Review them separately.');
-    const atelier = data.atelier.find(a => a.pair === pair && a.loaderId === loaderId &&
+    const clean = !scan || (!scan.zip || scan.inspected) && !scan.included.length && !scan.skipped;
+    const atelier = clean && data.atelier.find(a => a.pair === pair && a.loaderId === loaderId &&
       a.files.length === files.length && a.files.length === ids.length && a.files.every(id => seen.has(id)));
     // Separate the exported IDs from the proposed current replacements.
     const mismatches = pairWarnings(data, ids, index);
     return {game, loader, loaderVersion, pair, found, outside, mismatches,
       issues:[...issues, ...mismatches.map(w => w.text)], choices, plan:issues.size ? null : plan,
-      atelier:atelier?.id ?? null};
+      bundled, unknown, atelier:atelier?.id ?? null};
   }
 
   async function checkFile(file, pins, candidates, current) {
@@ -1126,11 +1159,27 @@
       results.replaceChildren();
       clear.hidden = true;
     }
-    function display({game, loader, loaderVersion, pair, found, outside, issues, choices, plan, atelier, mismatches}) {
+    const pins = Object.fromEntries(Object.entries(lookup.pins).filter(([id]) => !data.extras[id]));
+    function display({game, loader, loaderVersion, pair, found, outside, issues, choices, plan, atelier, mismatches, bundled, unknown}, scan) {
       const knownGame = data.games.includes(game) ? 'Minecraft ' + game : 'Unlisted Minecraft version';
       status.textContent = knownGame + ' · ' + (loader || 'Unlisted loader') + ' · ' +
         found.length + (found.length === 1 ? ' file recognized' : ' files recognized');
       if (loaderVersion) message(results, 'Loader in export · ' + loader + ' ' + loaderVersion);
+      if (!scan.zip) {
+        message(results, 'Manifest only. Choose the client ZIP to check for bundled JARs too.');
+      } else if (!scan.inspected) {
+        node(results, 'p', 'Only the manifest was read. Check the mods folder separately.', 'warning');
+      } else if (scan.included.length || scan.skipped) {
+        const total = scan.included.length + scan.skipped;
+        const matched = scan.included.length - unknown;
+        message(results, 'Bundled JARs · ' + matched + ' of ' + total + ' matched by SHA-256.');
+        if (unknown || scan.skipped) {
+          const notes = [];
+          if (unknown) notes.push(unknown + ' outside the catalog');
+          if (scan.skipped) notes.push(scan.skipped + ' could not be checked');
+          node(results, 'p', notes.join(' · ') + '. Review these JARs separately before starting Minecraft.', 'warning');
+        }
+      }
       if (atelier) {
         const note = message(results, 'These file IDs match ');
         link(note, 'Grand Workshop Atelier #' + atelier, '/projects/grand-workshop-atelier/#file-' + atelier);
@@ -1168,16 +1217,23 @@
             hint = info.pairs.map(p => p.split('|').join(' · ')).join(' / ');
           } else if (original && data.history[id]) hint = 'Earlier release';
           else if (!original && data.builds[id]?.hint) hint = data.builds[id].hint;
+          if (original && bundled.has(id)) {
+            li.dataset.bundledId = id;
+            if (found.some(f => f.id === id && f.both)) hint = 'Also listed in the manifest · ' + hint;
+          }
           node(li, 'small', hint);
           carryHint(li, id);
           bindleNote(li, id);
         }
       };
-      items('In the export', found.map(f => f.id), true);
+      items(bundled.size ? 'In the manifest' : 'In the export', found.filter(f => !bundled.has(f.id)).map(f => f.id), true);
+      items('Bundled in the ZIP', [...bundled], true);
       if (plan) {
         const additions = [...picked].filter(id => !required.has(id));
         items('Different or additional files in the checklist', additions, false);
-        message(results, 'Use the current releases in a separate profile. Only recognized required mods and their dependencies carry over.');
+        message(results, bundled.size
+          ? 'Use a separate profile for the current releases. The checklist includes recognized bundled mods and their required libraries.'
+          : 'Use the current releases in a separate profile. Only recognized required mods and their dependencies carry over.');
         const query = new URLSearchParams({game, loader, mods:choices.join(',')});
         const a = link(results, 'Open current checklist', '/install/?' + query + '#downloads', 'button');
         a.dataset.profilePlan = '';
@@ -1189,23 +1245,26 @@
       reset();
       const token = revision;
       clear.hidden = false;
-      status.textContent = 'Reading the file list…';
-      let text;
+      status.textContent = 'Reading the file list and checking bundled JARs…';
+      let scan;
       try {
-        if (!window.readPackManifest) throw new Error('Reload this page to load the file reader.');
-        text = await window.readPackManifest(file);
+        const reader = window.readPackManifest;
+        if (!reader) throw new Error('Reload this page to load the file reader.');
+        scan = reader.inspect
+          ? await reader.inspect(file, pins, () => token === revision)
+          : {text:await reader(file), zip:true, inspected:false, included:[], skipped:0};
       } catch (error) {
         if (token === revision) status.textContent = error.message;
         return;
       }
       if (token !== revision) return;
       let profile;
-      try { profile = analyzeProfile(text, data); }
+      try { profile = analyzeProfile(scan.text, data, scan); }
       catch (error) {
         status.textContent = error.message;
         return;
       }
-      display(profile);
+      display(profile, scan);
     });
     clear.addEventListener('click', () => { reset(); input.focus(); });
     window.addEventListener('pagehide', reset);

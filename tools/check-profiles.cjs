@@ -33,6 +33,34 @@ assert.equal(analyze(exportFor([9969015])).atelier,null);
 assert.equal(analyze(exportFor([9969015,entry(8786256,false)])).atelier,null);
 assert.equal(analyze(exportFor([9969015,8786256],undefined,'fabric-0.18.6')).atelier,null);
 
+// Direct override JARs are checked by hash. They are never evidence of a hosted pack.
+function bundled(obj, ids, skipped = 0) {
+  return analyzeProfile(JSON.stringify(obj), data, {
+    inspected:true, zip:true, included:ids.map(id => ({id})), skipped
+  });
+}
+const apiOnly = exportFor([8882089],'26.3|Fabric');
+const restored = bundled(apiOnly,[9861916]);
+assert.deepEqual(restored.plan.mods,[{id:9967528,key:'grand-workshop-complete'}]);
+assert.deepEqual(restored.plan.libraries,[8882089]);
+assert.equal(restored.atelier,null);
+assert.deepEqual([...restored.bundled],[9861916]);
+assert.equal(bundled(pack,[]).atelier,9974898);
+assert.equal(bundled(pack,[null]).atelier,null);
+assert.equal(bundled(pack,[],1).atelier,null);
+assert.equal(bundled(pack,[10268495]).plan,null);
+assert.equal(bundled(pack,[9854564]).plan,null);
+assert.equal(bundled(pack,[8786256]).plan,null);
+assert.equal(bundled(pack,[9969015]).plan,null);
+assert.equal(bundled(apiOnly,[9861916,9861916]).plan,null);
+assert.equal(bundled(exportFor([entry(9969015,false)]),[9969015]).plan,null);
+const foreignApi = {projectID:306612,fileID:99999999,required:true};
+assert.equal(bundled(exportFor([9969015,foreignApi]),[8786256]).plan,null);
+assert.equal(analyze(exportFor([9969015,8786256,foreignApi])).plan,null);
+assert.deepEqual(bundled(exportFor([9969015,{...foreignApi,required:false}]),[8786256]).plan,check.plan);
+assert.deepEqual(bundled(exportFor([9969015]),[8786256]).plan,check.plan);
+assert.deepEqual(bundled(exportFor([8786256]),[9969015]).plan,check.plan);
+
 let pairs = 0, legacy = 0;
 const index = catalog(data).index;
 for (const [id, file] of index) {

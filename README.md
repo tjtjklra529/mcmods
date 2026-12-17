@@ -86,11 +86,11 @@ After rebuilding, run `node tools/check-file-plans.cjs` with jsdom available.
 
 ## Check a CurseForge export
 
-Open [Check a CurseForge export](https://mcmods.esmp.app/install/#profile) and choose a client ZIP or a manifest.json. The reader compares the listed project and file IDs with the local catalog. It reads no overrides and sends no file data to a server. Select **Open current checklist** to see a fresh setup using the recognized required mods. Checking an export leaves your current choices untouched.
+Open [Check a CurseForge export](https://mcmods.esmp.app/install/#profile) and choose a client ZIP or a manifest.json. The reader compares the listed project and file IDs with the local catalog. For a ZIP it also checks JARs directly in the override folder’s `mods` directory against known sizes and SHA-256 hashes. The browser never uploads or runs selected files. Select **Open current checklist** to see a fresh setup using the recognized required mods. Checking an export leaves your current choices untouched.
 
-The export lists what a pack requests. To verify actual JARs and ZIPs by SHA-256, use [Check your setup](https://mcmods.esmp.app/install/#check). Keep an existing Atelier pack on its original files unless you intend to change versions. Check matching server attachments in the [Atelier guide](https://wiki.mcmods.esmp.app/mods/grand-workshop-atelier/#match-your-pack).
+A manifest lists requested downloads. The ZIP can include extra files. The checker recognizes 521 mod JARs and 58 libraries, including older releases. A file listed twice, overlapping editions or two required versions of the same mod or library need review before making a checklist. A ZIP with bundled JARs cannot qualify for an Atelier match. A match from JSON describes the manifest only. To verify the files in your installed profile, use [Check your setup](https://mcmods.esmp.app/install/#check). Keep an existing Atelier pack on its original files unless you intend to change versions. Check matching server attachments in the [Atelier guide](https://wiki.mcmods.esmp.app/mods/grand-workshop-atelier/#match-your-pack).
 
-The archive reader accepts a single root manifest up to 2 MiB. For unsupported ZIP layouts choose the extracted JSON file. Run `node tools/check-profile-archive.cjs` and `node tools/check-profiles.cjs` with a current Node.js and jsdom to check the reader and interface.
+The archive reader accepts a single root manifest up to 2 MiB. It checks up to 64 direct JARs, with a 16 MiB per-file limit and 64 MiB total for hashing. Nested directories and the contents of the JARs are outside the check. For unsupported ZIP layouts choose the extracted JSON file. Run `node tools/check-profile-archive.cjs`, `node tools/check-profile-inclusions.cjs` and `node tools/check-profiles.cjs` with Node.js 24 and jsdom to check the reader and interface.
 
 ### Carry & Quarry field notes
 
