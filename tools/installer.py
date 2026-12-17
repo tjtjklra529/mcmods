@@ -352,6 +352,34 @@ def hearth_notes(data):
     return notes
 
 
+def workshop_pairs(data):
+    """Accepted Core IDs per standalone release, reviewed against the original JARs."""
+    raw = (ROOT / "tools/workshop-pairs.json").read_text("utf-8").encode()
+    if hashlib.sha256(raw).hexdigest() != "3520be235945b8da4b7c1c498b63d18aa0cc2ca6d7841a78b5998d67d230559f":
+        raise ValueError("Check standalone collection manifests and Core versions")
+    pairs = json.loads(raw)
+    ids = {str(k) for k, owner in data["ownerByFile"].items()
+           if owner in (1700318, 1700322, 1700328, 1700457, 1700638) and k not in data["extras"]}
+    cores = {k: v[1] for k, v in data["workshop"].items() if v[0] == "core"}
+    pins = {k: data["pins"].get(k) or data["history"][k]["pin"] for k in ids | cores.keys()}
+    if hashlib.sha256(json.dumps(pins, sort_keys=True, separators=(",", ":")).encode()).hexdigest() != "5f3e8d21b0361216e343ccc321252300b467788b6a0c366b84465e335c2a07d1":
+        raise ValueError("Review updated collection and Core JARs")
+    if set(pairs) != ids or len(cores) != 48:
+        raise ValueError("Unexpected Workshop file set")
+    active = {str(n): (pair, key) for pair, row in data["rows"].items() for key, n in row.items() if str(n) in ids}
+    for n, allowed in pairs.items():
+        target, key = active.get(n) or (data["history"][n]["pairs"][0], data["history"][n]["key"])
+        choices = data["rows"][target]
+        latest = str(choices[key])
+        if not allowed or any(cores[str(c)] != target for c in allowed):
+            raise ValueError("Missing or off-target Core for " + n)
+        if choices["grand-workshop-core"] not in pairs[latest]:
+            raise ValueError("Invalid replacement for " + n)
+        if n in data["hearth"]["cores"] and sorted(data["hearth"]["cores"][n]) != allowed:
+            raise ValueError("Core range disagrees with Hearthworks recipes")
+    return pairs
+
+
 def cinder_notes(data):
     """Only show a recipe and arena rule for reviewed Cinder Tyrant mod files."""
     table = json.loads((ROOT / "tools/cinder.json").read_text("utf-8"))
@@ -385,6 +413,7 @@ def build(projects, site):
     data["workshop"] = workshop_notes(data)
     data["recycling"] = recycling_notes(data)
     data["hearth"] = hearth_notes(data)
+    data["workshopPairs"] = workshop_pairs(data)
     data["cinder"] = cinder_notes(data)
     encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace("&", "\\u0026")
     body = (ROOT / "tools/installer.html").read_text(encoding="utf-8").replace("{{DATA}}", encoded)

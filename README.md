@@ -56,6 +56,10 @@ Open [Check your setup](https://mcmods.esmp.app/install/#check) and choose JARs 
 
 Keep older primary mod checksums in `tools/previous-files.json` when refreshing the catalog. Review the project, edition, platform and byte identity of each file. Do not infer editions from filenames, resource packs or libraries. Run `node tools/check-owned.cjs` with jsdom after rebuilding.
 
+The existing-file check and CurseForge export review compare exact Grand Workshop collection and Core file IDs. For instance, Cultivation #9975842 requires Core 0.0.1. On Forge 1.20.1 the current pair is Cultivation #9983805 with Core #9983898. Back up the world and try the pair in a separate profile.
+
+Review the original JAR manifests before updating `tools/workshop-pairs.json`. It lists acceptable Core IDs per standalone collection file. Preserve the existing profiles and check the new recommendations separately. Run `node tools/check-workshop-pairs.cjs`. A version match alone cannot establish gameplay compatibility.
+
 ## Find a version for your mods
 
 Open [the version finder](https://mcmods.esmp.app/install/#find), tick the mods you want, and choose a loader and Minecraft version from the matching combinations. The current download plan stays in place until you apply the selection. If no version has every file, review the suggested changes before choosing which mods to keep.

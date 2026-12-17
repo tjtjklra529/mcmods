@@ -284,6 +284,46 @@
     return {index, pins, sizes};
   }
 
+  // Match exact file IDs within each game and loader. Never pick an edition
+  // for the player when a profile contains two versions of the same mod.
+  function compareCores(matrix, records) {
+    const rows = [...new Map(records.map(row => [row.id, row])).values()];
+    if (rows.some(row => row.kind === 'complete' || row.kind === 'unlabelled')) return [];
+    const result = [];
+    for (const add of rows) {
+      if (!matrix[add.id]) continue;
+      const same = rows.filter(r => r.target === add.target);
+      const cores = same.filter(r => r.kind === 'core');
+      if (cores.length !== 1 || same.filter(r => r.kind === add.kind).length !== 1) continue;
+      const core = cores[0].id;
+      result.push({module:add.id, core, accepted:matrix[add.id].includes(core)});
+    }
+    return result.sort((a, b) => a.module - b.module);
+  }
+
+  function workshopPairs(data, ids, index = catalog(data).index) {
+    const records = [];
+    for (const id of Array.from(ids, Number)) {
+      const file = index.get(id);
+      const kind = data.workshopPairs[id] ? file?.key : data.workshop[id]?.[0];
+      if (kind && file?.pairs.length === 1) records.push({id, kind, target:file.pairs[0]});
+    }
+    return compareCores(data.workshopPairs, records);
+  }
+
+  function pairWarnings(data, ids, index) {
+    return workshopPairs(data, ids, index).filter(p => !p.accepted).map(({module, core}) => {
+      const {key, pairs:[target]} = index.get(module);
+      const name = data.projects[key].name.replace(/^Grand Workshop: /, '');
+      const [game, loader] = target.split('|');
+      const current = data.rows[target];
+      const text = name + ' #' + module + ' doesn’t accept Core #' + core + '.';
+      const next = 'For ' + loader + ' ' + game + ', use ' + name + ' #' + current[key] +
+        ' with Core #' + current['grand-workshop-core'] + '.';
+      return {module, core, text, next, name};
+    });
+  }
+
   function review(data, index, ids) {
     const groups = new Map(), repeats = new Set(), mods = [];
     let oldEdition = false;
@@ -382,7 +422,8 @@
       found.push({id, project, required, kind});
     }
     const ids = found.filter(f => f.required).map(f => f.id);
-    const reviewed = review(data, catalog(data).index, ids);
+    const {index} = catalog(data);
+    const reviewed = review(data, index, ids);
     const {choices, modCount, targets, oldEdition, overlap, repeats} = reviewed;
     if (oldEdition) issues.add('An early Grand Workshop file predates Core and Complete. Choose an edition manually before moving a world.');
     if (overlap) issues.add('Complete already includes Core and the collections. Choose Complete alone or Core with individual collections.');
@@ -395,7 +436,10 @@
     if (plan && !plan.mods) issues.add('The current releases need different dependencies. Review them separately.');
     const atelier = data.atelier.find(a => a.pair === pair && a.loaderId === loaderId &&
       a.files.length === files.length && a.files.length === ids.length && a.files.every(id => seen.has(id)));
-    return {game, loader, loaderVersion, pair, found, outside, issues:[...issues], choices, plan:issues.size ? null : plan,
+    // Separate the exported IDs from the proposed current replacements.
+    const mismatches = pairWarnings(data, ids, index);
+    return {game, loader, loaderVersion, pair, found, outside, mismatches,
+      issues:[...issues, ...mismatches.map(w => w.text)], choices, plan:issues.size ? null : plan,
       atelier:atelier?.id ?? null};
   }
 
@@ -408,7 +452,7 @@
     return identify(pins,candidates,file.size,hex);
   }
   if (typeof document === 'undefined') {
-    module.exports = {resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, workshopTips, recyclingTip, hearthTip, cinderStart};
+    module.exports = {workshopPairs, resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, workshopTips, recyclingTip, hearthTip, cinderStart};
     return;
   }
   const $ = id => document.getElementById(id);
@@ -773,14 +817,22 @@
     });
   }
 
+  function showPairWarnings(parent, warnings) {
+    if (!warnings.length) return;
+    for (const {module, core, text, next, name} of warnings) {
+      const row = node(parent, 'p', '', 'warning');
+      row.dataset.coreConflict = module + '/' + core;
+      if (name === 'Hearthworks') row.dataset.hearthConflict = '';
+      node(row, 'strong', text);
+      row.append(' ' + next);
+    }
+    message(parent, 'Keep a backup. Test the current files together in a fresh profile before opening a copy of your world.');
+  }
+
   function showHearth(parent, ids, atelier = null) {
     const match = hearthMatch(data, ids, atelier);
     if (!match) return [];
-    if (match.conflict) {
-      const row = node(parent, 'p', match.conflict, 'warning');
-      row.dataset.hearthConflict = '';
-      return [match.conflict];
-    }
+    if (match.conflict) return []; // The shared collection check reports this mismatch.
     const row = node(parent, 'p');
     row.dataset.hearthFile = match.file;
     const title = 'Hearthworks · #' + match.file + (match.core ? ' with Core #' + match.core : '');
@@ -948,9 +1000,11 @@
     if (modCount && !targets.length) warn('These mod files have no common version and loader. Check one profile at a time.');
     if (found.size && !modCount) message(host, 'Include a mod JAR to find matching setups. A library or pack alone can belong to several mods.');
     if (found.has(9858219)) message(host, 'Core #9858219 works with the Workshop add-ons for Forge 1.21.1. The plan lists the English Core instead. Keep only one.');
-    if (ids.some(id => data.history[id])) {
+    const mismatches = pairWarnings(data, found, lookup.index);
+    if (!mismatches.length && ids.some(id => data.history[id])) {
       message(host, 'Earlier releases are shown for comparison. Back up your world and try current files in a separate profile before switching.');
     }
+    showPairWarnings(host, mismatches);
     showCarryUpgrade(host, found);
     showWorkshopTips(host, found, 'Workshop tips for your files', !(canPlan && targets.length && !invalid));
     showHearth(host, found);
@@ -1072,7 +1126,7 @@
       results.replaceChildren();
       clear.hidden = true;
     }
-    function display({game, loader, loaderVersion, pair, found, outside, issues, choices, plan, atelier}) {
+    function display({game, loader, loaderVersion, pair, found, outside, issues, choices, plan, atelier, mismatches}) {
       const knownGame = data.games.includes(game) ? 'Minecraft ' + game : 'Unlisted Minecraft version';
       status.textContent = knownGame + ' · ' + (loader || 'Unlisted loader') + ' · ' +
         found.length + (found.length === 1 ? ' file recognized' : ' files recognized');
@@ -1083,7 +1137,10 @@
         note.append('. Keep the pack’s versions together for an existing world or server. ');
         link(note, 'Check the original pack', 'https://wiki.mcmods.esmp.app/mods/grand-workshop-atelier/#match-your-pack');
       }
-      for (const issue of issues) node(results, 'p', issue, 'warning');
+      showPairWarnings(results, mismatches);
+      for (const issue of issues) {
+        if (!mismatches.some(w => w.text === issue)) node(results, 'p', issue, 'warning');
+      }
       if (outside) message(results, outside + (outside === 1 ? ' entry was' : ' entries were') +
         ' left out. This catalog covers Pixistone mods, selected libraries and packs.');
       const required = new Set(found.filter(f => f.required).map(f => f.id));
