@@ -183,7 +183,10 @@
     const steps = ['For a server offer, host the combined ZIP at a direct HTTPS address. Use its own SHA-1 and let ' +
       (cinder ? 'Cinder Tyrant' : 'Heedless Horticulture') + ' send it.'];
     if (cinder && ids.includes(1822031)) steps.push('Clear the pack URL and SHA-1 in Heedless Horticulture.');
-    if (ids.includes(1822067)) steps.push('Set offer-pack-on-join to false in Useful Stuff.');
+    if (ids.includes(1822067)) {
+      steps.push('In plugins/UsefulStuff/config.yml set offer-pack-on-join and require-resource-pack to false.');
+      steps.push('Set resource-pack-url and resource-pack-sha1 to "" so /usefulstuff pack cannot replace the combined ZIP.');
+    }
     return steps.join(' ');
   }
 
