@@ -504,6 +504,11 @@
     return matches.map(r => {
       const loader = r.server === 'Bukkit' ? 'CraftBukkit' : r.server;
       const query = new URLSearchParams({game:r.game, loader:r.server, plugins:keys.map(k => editions[k][1]).join(',')});
+      // A recognized client HUD can select the player's loader, never the server software.
+      const clients = [...new Set(files)].filter(f => f.type === 'hud' && !f.historical && f.games.includes(r.game));
+      if (keys.includes('c') && clients.length === 1 && clients[0].loader !== 'Fabric') {
+        query.set('hud', clients[0].loader);
+      }
       const ids = i => keys.map(k => r.files[k][i]).join(',');
       const guide = new URLSearchParams({mc:r.game, loader, jars:ids(0), art:ids(1)});
       return {game:r.game, loader, path:'/server-plugins/?' + query + '#setup',

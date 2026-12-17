@@ -20,7 +20,11 @@
   const filesByNumber = new Map();
   const releases = new Set();
   function releaseNumbers(title, games) {
-    return (title.match(/\b[01]\.\d+\.\d+(?:\.\d+)*\b/g) || []).filter(v => !games.includes(v));
+    // A port suffix belongs to its release. In 0.0.1.4.8-port.1.21.5,
+    // the final 5 is a build number for 1.21, not a Minecraft patch.
+    const numbers = title.match(/\b[01]\.\d+\.\d+(?:\.\d+)*(?:-port\.\d+(?:\.\d+)+)?\b/g) || [];
+    return numbers.flatMap(v => v.includes('-port.') ? [v, v.split('-port.')[0]] : [v])
+      .filter(v => !games.includes(v));
   }
   const filesByName = new Map();
   for (const project of fileIndex?.projects || []) {
@@ -169,7 +173,7 @@
   function fileRequest(words) {
     const source = words.some(w => w === 'source' || w === 'sources');
     const hud = words.includes('hud');
-    const version = words.find(w => releases.has(w) && (fileIndex || words.includes('cinder')));
+    const version = words.find(w => releases.has(w) && (fileIndex || words.includes('cinder') || w.includes('-port.')));
     const remaining = words.filter(w => !(source && ['source','sources','code'].includes(w)) && w !== version);
     const matches = (role, search) => {
       if (source && role !== 'Source') return false;
@@ -261,8 +265,8 @@
     for (const row of rows) {
       const title = row.querySelector('h3')?.textContent || '';
       const games = row.dataset.game.split('|');
-      for (const version of title.match(/\b1\.\d+\.\d+\b/g) || []) {
-        if (!games.includes(version)) releases.add(version);
+      for (const version of releaseNumbers(title, games)) {
+        if (/^1\.\d+\.\d+$/.test(version) || version.includes('-port.')) releases.add(version);
       }
     }
   }

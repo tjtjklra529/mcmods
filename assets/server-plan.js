@@ -27,20 +27,22 @@
     return node;
   }
 
-  function setupURL({game, server}, slugs) {
+  function setupURL({game, server}, slugs, hud) {
     const url = new URL('/server-plugins/', location.origin);
     url.searchParams.set('game', game);
     url.searchParams.set('loader', server);
     if (slugs) url.searchParams.set('plugins', slugs.join(','));
+    setClient(url, hud);
     url.hash = 'setup';
     return url.href;
   }
 
-  function address(slugs) {
+  function address(slugs, hud) {
     // filter.js owns game, loader and q. Only update the plugin subset here.
     const url = new URL(location.href);
     if (slugs) url.searchParams.set('plugins', slugs.join(','));
     else url.searchParams.delete('plugins');
+    setClient(url, hud);
     if (url.href !== location.href) history.replaceState(null, '', url.pathname + url.search + url.hash);
   }
 
@@ -104,6 +106,63 @@
     return url.href;
   }
 
+  function clientDisplay(plan, choices) {
+    const box = item('details');
+    box.dataset.clientHud = '';
+    const summary = item('summary', 'Optional Cinder Heart HUD for players');
+    const body = item('div', '', 'sp-client');
+    const help = item('p', 'See equipped Hearts above your hotbar. Put the client files in your Minecraft profile’s mods folder. Keep them out of the server’s plugins folder.');
+    body.append(help);
+    const requested = new URLSearchParams(location.search).getAll('hud');
+    const selected = requested.length === 1 && choices.find(c => c.loader === requested[0]);
+    const runtime = item('p');
+    runtime.dataset.hudRuntime = '';
+    runtime.setAttribute('aria-live', 'polite');
+    const actions = item('div', '', 'sp-client-files');
+    function display(choice) {
+      runtime.textContent = 'Minecraft ' + plan.game + ' · ' + choice.runtime;
+      const link = item('a', 'Download ' + choice.loader + ' HUD', 'button');
+      link.dataset.hudDownload = '';
+      link.href = choice.url;
+      link.title = choice.name;
+      actions.replaceChildren(link);
+      if (choice.api) {
+        const dependency = item('a', 'Required · ' + choice.api.name);
+        dependency.dataset.hudApi = '';
+        dependency.href = choice.api.url;
+        actions.append(dependency);
+      }
+    }
+    if (choices.length > 1) {
+      const label = item('label', 'Client loader');
+      const menu = item('select');
+      menu.dataset.hudLoader = '';
+      menu.autocomplete = 'off';
+      for (const choice of choices) menu.add(new Option(choice.loader, choice.loader));
+      menu.value = (selected || choices[0]).loader;
+      menu.addEventListener('change', () => display(choices[menu.selectedIndex]));
+      label.append(menu);
+      body.append(label);
+    }
+    display(selected || choices[0]);
+    body.append(runtime, actions);
+    box.append(summary, body);
+    box.open = Boolean(selected);
+    return box;
+  }
+
+  function selectedHud(picks) {
+    const options = picks.find(p => p.huds)?.huds;
+    if (!options) return null;
+    const loader = rows.querySelector('[data-hud-loader]')?.value;
+    return options.find(h => h.loader === loader) || options[0];
+  }
+
+  function setClient(url, hud) {
+    if (hud && hud.loader !== 'Fabric') url.searchParams.set('hud', hud.loader);
+    else url.searchParams.delete('hud');
+  }
+
   function row(plan, pick, selected) {
     const jar = jars[pick.jar];
     const project = projects[jar.project];
@@ -142,6 +201,7 @@
     actions.append(files, art, guide);
     li.append(label, actions);
     if (pick.note) li.append(item('p', pick.note, 'sp-note'));
+    if (boss && pick.huds) li.append(clientDisplay(plan, pick.huds));
     return li;
   }
 
@@ -213,17 +273,24 @@
       lines.push('', 'Optional pack on join · ZIP #' + picks[0].pack, el('config-guide').textContent,
         el('config-path').textContent, '', config.value, '', el('config-help').textContent, '');
     }
+    const hud = selectedHud(picks);
+    if (hud) {
+      lines.push('', 'Optional Cinder Heart HUD · client only · ' + hud.runtime,
+        'Put these files in the player’s mods folder. Keep them out of the server’s plugins folder.',
+        '[ ] HUD #' + hud.id + ' · ' + hud.name, hud.url);
+      if (hud.api) lines.push('[ ] Required for this HUD · ' + hud.api.name + ' · #' + hud.api.id, hud.api.url);
+    }
     lines.push('Check these exact files', el('check').href,
       '', 'Latest releases for these plugins', field.value);
     return lines.join('\n');
   }
 
-  function sync(changed = false) {
+  function sync(changed = false, clientOnly = false) {
     revision++;
     const slugs = [];
     for (const li of rows.children) {
       const box = li.querySelector('input');
-      for (const node of li.querySelectorAll('.sp-actions, .sp-note')) node.hidden = !box.checked;
+      for (const node of li.querySelectorAll('.sp-actions, .sp-note, [data-client-hud]')) node.hidden = !box.checked;
       if (box.checked) slugs.push(box.value);
     }
     const picks = current.picks.filter(p => slugs.includes(projects[jars[p.jar].project].slug));
@@ -253,15 +320,17 @@
     }
     el('art-note').textContent = art.join(' ');
     el('art-note').classList.toggle('sp-conflict', sharedFood);
-    setOffer(picks);
+    // Switching the player's loader leaves the pack settings panel intact.
+    if (!clientOnly) setOffer(picks);
     copyList.disabled = copy.disabled = field.hidden = !count;
-    field.value = count ? setupURL(current, slugs) : '';
+    const hud = selectedHud(picks);
+    field.value = count ? setupURL(current, slugs, hud) : '';
     list.hidden = true;
     list.value = count ? checklist(picks) : '';
     result.textContent = count ? count + (count === 1 ? ' plugin' : ' plugins') : 'Choose a plugin to share.';
     if (changed) {
       status.textContent = '';
-      address(slugs);
+      address(slugs, hud);
     }
   }
 
@@ -318,7 +387,7 @@
     sync();
   }
 
-  rows.addEventListener('change', () => sync(true));
+  rows.addEventListener('change', event => sync(true, event.target.matches('[data-hud-loader]')));
   for (const type of ['change', 'input']) form.addEventListener(type, () => refresh());
   form.addEventListener('reset', () => setTimeout(() => refresh(), 0));
   // A hash navigation can retain an earlier checklist after a later filter

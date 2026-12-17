@@ -84,6 +84,46 @@ def details(project, file, game, engine):
     return " ".join(notes)
 
 
+# Reuse only reviewed plugin/HUD combinations. Some client releases are
+# attached to earlier builds, and two shared JARs need different APIs per game.
+HEART_DISPLAYS = {
+    10018358: (9747631, 9859252), 9982849: (9747631, 9859252),
+    10018380: (9861382, 9967064), 9982866: (9861382, 9967064),
+    10018385: (10226097,),
+    10227122: (9979170,), 9984121: (9979170,),
+    10227132: (9979172,), 9974886: (9979172,),
+    10227144: (9977946,), 9977317: (9977946,),
+    10227148: (9979632,), 9984337: (9979632,),
+    10227676: (9981268,), 9982465: (9981268,),
+    10226851: (10227275,),
+}
+
+
+def heart_displays(plugin_id, game, index):
+    options = []
+    for key in HEART_DISPLAYS.get(plugin_id, ()):
+        project, hud = index[key]
+        if (project["id"] != 1823067 or hud["role"] != "Optional client HUD" or
+                hud["environments"] != ["Client"] or game not in hud["gameVersions"]):
+            raise ValueError(f"Review Heart HUD {key} for {plugin_id} on {game}")
+        loader, = hud["loaders"]
+        choice = dict(id=key, loader=loader, runtime=hud["runtimeVersion"],
+                      name=hud["filename"], url=link(hud, ".jar"))
+        if loader == "Fabric":
+            dependency, = hud["dependencies"]
+            api = dependency["filesByGame"][game] if "filesByGame" in dependency else dependency
+            root = "https://www.curseforge.com/minecraft/mc-mods/fabric-api"
+            if (dependency["projectId"] != 306612 or dependency["relation"] != "Required dependency" or
+                    api["fileUrl"] != f'{root}/files/{api["fileId"]}' or
+                    not api["fileLabel"].endswith("+" + game)):
+                raise ValueError(f"Check the Fabric API for HUD {key} on {game}")
+            choice["api"] = dict(id=api["fileId"], name=api["fileLabel"], url=f'{root}/download/{api["fileId"]}')
+        elif loader not in ("Forge", "NeoForge") or hud["dependencies"]:
+            raise ValueError(f"Review client loader and dependencies for HUD {key}")
+        options.append(choice)
+    return options
+
+
 def selections(files, index, env):
     # Choose only after narrowing to an exact pair. A newer Paper build can coexist
     # with a different current Spigot or CraftBukkit file for the same project.
@@ -113,7 +153,10 @@ def selections(files, index, env):
                                  wiki=f'{env["WIKI"]}/mods/{env["guide_slug"](project)}/')
             jars[jid] = dict(project=pid, version=version.group(1), name=jar["filename"], url=link(jar, ".jar"))
             packs[pack["id"]] = pack_offer(pack, pid, env["WIKI"])
-            picks.append(dict(jar=jid, pack=pack["id"], note=details(project, jar, game, server)))
+            pick = dict(jar=jid, pack=pack["id"], note=details(project, jar, game, server))
+            if pid == 1823067 and (huds := heart_displays(jid, game, index)):
+                pick["huds"] = huds
+            picks.append(pick)
         java, = runtimes
         plans.append(dict(game=game, server=server, java=java, picks=picks))
     return dict(projects=projects, jars=jars, packs=packs, plans=plans)
