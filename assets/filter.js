@@ -60,6 +60,32 @@
   const guides = [...document.querySelectorAll('.project-head a[href^="https://wiki.mcmods.esmp.app/mods/"], [data-record] a[href^="https://wiki.mcmods.esmp.app/mods/"]')]
     .filter(link => serverProject.test(link.pathname))
     .map(link => ({link, original: link.href, row: link.closest('[data-record]')}));
+  // Guides for mods and packs have their own release pickers. Use only real
+  // primary builds. A HUD or source ZIP isn't proof that the mod exists there.
+  const guideHeader = document.querySelector('.project-head .action-set a[href^="https://wiki.mcmods.esmp.app/mods/"]');
+  const projectGuide = guideHeader && !serverProject.test(guideHeader.pathname) &&
+    !guideHeader.hash && !guideHeader.search ? guideHeader.href : '';
+  const published = projectGuide ? rows.filter(row => row.dataset.role === 'Primary').flatMap(({dataset}) => {
+    const pairs = dataset.pairs ? dataset.pairs.split('|') :
+      dataset.game.split('|').flatMap(g => dataset.loader.split('|').map(l => g + '~' + l));
+    return pairs.map(pair => [...pair.split('~'), (dataset.edition || '').split('|')]);
+  }) : [];
+  function updateProjectGuide(game, loader, edition, conflict) {
+    if (!projectGuide) return;
+    guideHeader.href = projectGuide;
+    if (conflict || (!game && !loader)) return;
+    const matches = published.filter(([g, l, editions]) =>
+      (!game || g === game) && (!loader || l === loader) && (!edition || editions.includes(edition)));
+    // A loader alone can span many versions. Never choose one arbitrarily.
+    if (new Set(matches.map(([g]) => g)).size !== 1) return;
+    const target = new URL(projectGuide);
+    target.searchParams.set('mc', matches[0][0]);
+    if (loader) target.searchParams.set('loader', loader);
+    if (edition) target.searchParams.set('edition', edition);
+    guideHeader.href = target.href;
+  }
+  const collectionGuides = [...(collections?.querySelectorAll('li a[href^="https://wiki.mcmods.esmp.app/mods/"]') || [])]
+    .map(link => ({link, original: link.href}));
   const serverPairs = [...document.querySelectorAll('[data-companion]:not([data-source])')]
     .flatMap(el => el.dataset.companion.split('|'));
   function updateGuides(game, loader, conflict) {
@@ -399,6 +425,7 @@
       if (matches) visible++;
     }
     updateGuides(selectedGame, selectedLoader, conflict);
+    updateProjectGuide(selectedGame, selectedLoader, typed.edition || form.elements.namedItem('edition')?.value, conflict);
     for (const link of document.querySelectorAll('[data-library]')) {
       carryPlatform(link, selectedGame, selectedLoader);
     }
@@ -441,6 +468,15 @@
           [collections.dataset.search, game, loader, name, filename].join(' ').toLowerCase()));
       matchingBuildCount = builds.length;
       collections.hidden = !matchingBuildCount;
+      for (const {link, original} of collectionGuides) {
+        const target = new URL(original);
+        if (matchingBuildCount && (selectedGame || selectedLoader) && new Set(builds.map(([g]) => g)).size === 1) {
+          target.searchParams.set('mc', builds[0][0]);
+          if (selectedLoader) target.searchParams.set('loader', selectedLoader);
+          target.searchParams.set('edition', 'Complete');
+        }
+        link.href = target.href;
+      }
       if (matchingBuildCount) {
         const direct = collections.querySelector('a.button');
         const selector = collections.querySelector('a.text-link');

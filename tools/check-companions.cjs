@@ -152,6 +152,14 @@ home.choose('1.20.1', 'Forge', '#9972876');
 assert.equal(home.d.querySelector('[data-file-match] a').search, '');
 const mod = open('/projects/cinder-tyrant/');
 mod.choose('1.21.6', 'Fabric');
+assert.equal(header(mod).search, '?mc=1.21.6&loader=Fabric');
+mod.choose('1.20.1', 'Forge');
+assert.equal(header(mod).search, '?mc=1.20.1&loader=Forge');
+mod.choose('1.20.1', 'Forge', 'Fabric');
+assert.equal(header(mod).search, '');
+mod.choose('', '', 'Forge 1.20.1');
+assert.equal(header(mod).search, '?mc=1.20.1&loader=Forge');
+mod.choose();
 assert.equal(header(mod).search, '');
 
 async function reset() {
