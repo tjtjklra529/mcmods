@@ -331,6 +331,27 @@ def recycling_notes(data):
     return table
 
 
+def hearth_notes(data):
+    """Match the reviewed Hearthworks inputs, including the original Atelier manifests."""
+    raw = (ROOT / "tools/hearth.json").read_text("utf-8").encode()
+    if hashlib.sha256(raw).hexdigest() != "4f5652c4ec9b6dd83afba7342d92f906a0f4bfb23bb0b260ba2ea5d8f7c3723c":
+        raise ValueError("Check Hearthworks recipes, Core ranges and worktable guards")
+    notes = json.loads(raw)
+    ids = {str(k) for k, owner in data["ownerByFile"].items() if owner == 1700638}
+    pins = {k: data["pins"].get(k) or data["history"][k]["pin"] for k in ids}
+    frozen = json.dumps([pins, data["atelier"]], sort_keys=True, separators=(",", ":")).encode()
+    if hashlib.sha256(frozen).hexdigest() != "7de9ffaf979b85bb9fb5eca5b03135eddb301079a223d726b8fb02c3a12d6070":
+        raise ValueError("Review Hearthworks releases and Atelier file lists")
+    files = notes["files"]
+    if ids != set(notes["cores"]) or ids != {k for k, row in files.items() if row[0] == "standalone"}:
+        raise ValueError("Unexpected Hearthworks coverage")
+    for pair, row in data["rows"].items():
+        addon = row.get("grand-workshop-hearthworks")
+        if addon and row.get("grand-workshop-core") not in notes["cores"][str(addon)]:
+            raise ValueError("Check the Core requirement for " + pair)
+    return notes
+
+
 def cinder_notes(data):
     """Only show a recipe and arena rule for reviewed Cinder Tyrant mod files."""
     table = json.loads((ROOT / "tools/cinder.json").read_text("utf-8"))
@@ -363,6 +384,7 @@ def build(projects, site):
     data["runtime"] = runtime_requirements(data)
     data["workshop"] = workshop_notes(data)
     data["recycling"] = recycling_notes(data)
+    data["hearth"] = hearth_notes(data)
     data["cinder"] = cinder_notes(data)
     encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace("&", "\\u0026")
     body = (ROOT / "tools/installer.html").read_text(encoding="utf-8").replace("{{DATA}}", encoded)

@@ -189,6 +189,44 @@
     };
   }
 
+  // Match exact reviewed files. Recipes and worktable behavior change independently.
+  function hearthMatch(data, ids, atelier) {
+    const rows = data.hearth.files;
+    const selected = [...new Set(Array.from(ids, String))];
+    if (selected.some(id => data.workshop[id]?.[0] === 'unlabelled')) return null;
+    const cores = selected.filter(id => rows[id]?.[0] === 'core');
+    const recipes = selected.filter(id => ['standalone', 'complete'].includes(rows[id]?.[0]));
+    if (recipes.length !== 1 || cores.length > 1) return null;
+    const core = cores[0] || null;
+    let file = recipes[0];
+    const [edition, pair] = rows[file];
+    if (atelier != null) {
+      const pack = data.atelier.find(a => String(a.id) === String(atelier));
+      if (!pack || !pack.files.includes(Number(file)) || edition !== 'complete') return null;
+      file = String(pack.id);
+    }
+    const [, , mode, guardRisk] = rows[file];
+    if (core && (edition !== 'standalone' || rows[core][1] !== pair)) return null;
+    if (core && !data.hearth.cores[file].includes(Number(core))) {
+      return {conflict:'Hearthworks #' + file + ' doesn’t accept Core #' + core +
+        '. Keep a backup and test the current pair in a separate profile.'};
+    }
+    const risk = core ? rows[core][3] : guardRisk;
+    const safety = risk === null ? 'Check your Core file before using the worktable. Use a plain furnace.' :
+      risk ? 'Store renamed furnaces in a chest first. This worktable can consume them.' : '';
+    const recipe = mode === 'shapeless' ?
+      'The same ingredients can match all four designs. Choose the exact design at a worktable.' :
+      'Put a Workshop block directly above the furnace for a hearth oven. Swap them for a tall stove.';
+    const url = data.projects['grand-workshop-hearthworks'].guide + '?hearth=' + file +
+      (core ? '&core=' + core : '') + '#try-a-hearthworks-recipe';
+    return {file, core, mode, risk, text:[safety, recipe].filter(Boolean).join(' '), url};
+  }
+
+  function hearthTip(data, ids, atelier = null) {
+    const match = hearthMatch(data, ids, atelier);
+    return match?.file ? match : null;
+  }
+
   // The same game and loader can have both crafting-only and equippable Hearts.
   // Never infer the reward from the current plan when inspecting an older file.
   function cinderStart(data, ids) {
@@ -370,7 +408,7 @@
     return identify(pins,candidates,file.size,hex);
   }
   if (typeof document === 'undefined') {
-    module.exports = {resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, workshopTips, recyclingTip, cinderStart};
+    module.exports = {resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, workshopTips, recyclingTip, hearthTip, cinderStart};
     return;
   }
   const $ = id => document.getElementById(id);
@@ -735,6 +773,23 @@
     });
   }
 
+  function showHearth(parent, ids, atelier = null) {
+    const match = hearthMatch(data, ids, atelier);
+    if (!match) return [];
+    if (match.conflict) {
+      const row = node(parent, 'p', match.conflict, 'warning');
+      row.dataset.hearthConflict = '';
+      return [match.conflict];
+    }
+    const row = node(parent, 'p');
+    row.dataset.hearthFile = match.file;
+    const title = 'Hearthworks · #' + match.file + (match.core ? ' with Core #' + match.core : '');
+    node(row, 'strong', title);
+    row.append(' · ' + match.text + ' ');
+    link(row, 'Try the recipe grid', match.url);
+    return [title + ' · ' + match.text, 'Recipe grid · ' + match.url];
+  }
+
   function showCinderStart(parent, ids) {
     const info = cinderStart(data, ids);
     if (!info) return [];
@@ -787,6 +842,7 @@
     showCarryUpgrade(notice, mods.map(m => m.id));
     const notes = Array.from(notice.children, el => el.textContent);
     const tips = showWorkshopTips(notice, mods.map(m => m.id), 'Workshop tips');
+    tips.push(...showHearth(notice, mods.map(m => m.id)));
     lines.push('Minecraft '+game.value+' · '+loader.value, rules.text, ...notes, ...tips, '\nRequired downloads');
     for (const n of libraries) {
       const lib = data.libraries[n];
@@ -897,6 +953,7 @@
     }
     showCarryUpgrade(host, found);
     showWorkshopTips(host, found, 'Workshop tips for your files', !(canPlan && targets.length && !invalid));
+    showHearth(host, found);
     const target = targets.length && targets.every(t => t.startsWith('26.3|')) ? targets[0] : null;
     warnAboutLibraries(host, found, target);
     if (canPlan && targets.length && !invalid) {
@@ -1034,6 +1091,7 @@
       warnAboutLibraries(results, required, pair);
       profileRequirements(results, requirements(data, pair, plan), loaderVersion);
       showWorkshopTips(results, required, 'Workshop tips for this export', !plan);
+      showHearth(results, required, atelier);
       if (plan) showCinderStart(results, required);
       const picked = new Set(plan ? [...plan.mods.map(m => m.id), ...plan.libraries] : []);
       const items = (heading, list, original) => {

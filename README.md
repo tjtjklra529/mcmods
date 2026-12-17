@@ -30,6 +30,14 @@ Open **Cinder Tyrant · Summoning & rewards** on a matching checklist. One diagr
 
 `tools/cinder.json` maps each reviewed mod file ID to its reward and spacing. Only equippable releases include a Kiln Shard and the interactive dodge map link. For local checks and exports, use the actual recognized file, including an earlier one. Never infer the reward from the newest file, a resource pack or the server plugin. Check both the file hash and advice when adding a release. Run `node tools/check-cinder-start.cjs` with the same jsdom installation as the other planner tests.
 
+## Hearthworks recipe grid
+
+Each installation checklist with Hearthworks or Complete opens the recipe grid for the selected file. The link is included in copied plans. Local file checks use exact hashes. Export reviews use required file IDs and recognize all seven Atelier lists. A historic file and a suggested replacement can have different recipes.
+
+Use a plain furnace at the worktable. Earlier Core and Complete releases can consume renamed furnaces. The installer checks the Core version separately from the recipe layout and flags eleven combinations that miss a version requirement even though their game and loader match.
+
+Review the collection, Core dependency ranges, exact worktable ingredient checks and Atelier manifests before changing tools/hearth.json. Run node tools/check-hearth.cjs after rebuilding the site.
+
 ## Recycling in Grand Workshop
 
 The worktable and recycling command share a batch size. To try one piece, use a plain piece, keep room for the return and run /workshop batch 1 before /workshop recycle. The command returns only the base material. Matching drops on the ground can merge, so let your Porter wait and use a chest to hand blocks to another player.
