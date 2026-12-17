@@ -128,6 +128,22 @@
     return 'within';
   }
 
+  // A file can cover more than one patch. Only report explicit Minecraft exclusions.
+  function libraryConflicts(data, ids, game, plan) {
+    if (!data.games.includes(game)) return [];
+    const found = new Set(ids);
+    const conflicts = [];
+    for (const id of found) {
+      const games = data.libraryGames[id];
+      if (!games || games.includes(game)) continue;
+      const lib = data.libraries[id];
+      const pick = plan?.libraries?.find(n => data.libraries[n].project === lib.project);
+      const text = lib.name + ' (#' + id + ') excludes Minecraft ' + game + '.';
+      conflicts.push({id, text, pick, present:found.has(pick)});
+    }
+    return conflicts;
+  }
+
   function libraryWarnings(ids, pair) {
     const files = new Set(ids);
     const notes = [];
@@ -471,8 +487,9 @@
       a.files.length === files.length && a.files.length === ids.length && a.files.every(id => seen.has(id)));
     // Separate the exported IDs from the proposed current replacements.
     const mismatches = pairWarnings(data, ids, index);
-    return {game, loader, loaderVersion, pair, found, outside, mismatches,
-      issues:[...issues, ...mismatches.map(w => w.text)], choices, plan:issues.size ? null : plan,
+    const conflicts = libraryConflicts(data, ids, game, plan);
+    return {game, loader, loaderVersion, pair, found, outside, mismatches, conflicts,
+      issues:[...issues, ...mismatches.concat(conflicts).map(w => w.text)], choices, plan:issues.size ? null : plan,
       bundled, unknown, atelier:atelier?.id ?? null};
   }
 
@@ -485,7 +502,7 @@
     return identify(pins,candidates,file.size,hex);
   }
   if (typeof document === 'undefined') {
-    module.exports = {workshopPairs, resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, workshopTips, recyclingTip, hearthTip, cinderStart};
+    module.exports = {workshopPairs, resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, workshopTips, recyclingTip, hearthTip, cinderStart};
     return;
   }
   const $ = id => document.getElementById(id);
@@ -822,6 +839,22 @@
     else message(summary, 'The loader version matches. Check Java in your launcher.');
   }
 
+  function showLibraryConflicts(parent, conflicts) {
+    for (const {id, text, pick, present} of conflicts) {
+      const note = node(parent, 'p', text, 'warning');
+      note.dataset.libraryConflict = id;
+      if (!pick) {
+        note.append(' Leave this file out and check the library requirements for your mods.');
+        continue;
+      }
+      const lib = data.libraries[pick];
+      note.append(present ? ' For the current checklist, remove #' + id + ' and keep ' :
+        ' For the current checklist, replace it with ');
+      link(note, lib.name + ' · #' + pick, lib.details);
+      note.append('.');
+    }
+  }
+
   function warnAboutLibraries(parent, ids, target) {
     for (const issue of libraryWarnings(ids, target)) {
       const note = node(parent, 'p', issue.text, 'warning');
@@ -1041,8 +1074,14 @@
     showCarryUpgrade(host, found);
     showWorkshopTips(host, found, 'Workshop tips for your files', !(canPlan && targets.length && !invalid));
     showHearth(host, found);
-    const target = targets.length && targets.every(t => t.startsWith('26.3|')) ? targets[0] : null;
-    warnAboutLibraries(host, found, target);
+    // Infer the game from the selected JARs, independent of the planner menus.
+    const games = new Set(targets.map(t => t.split('|')[0]));
+    if (games.size === 1) {
+      const target = targets[0];
+      const current = canPlan && targets.length === 1 ? resolve(data, target, choices) : null;
+      showLibraryConflicts(host, libraryConflicts(data, found, target.split('|')[0], current));
+      warnAboutLibraries(host, found, target);
+    } else warnAboutLibraries(host, found, null);
     if (canPlan && targets.length && !invalid) {
       showCinderStart(host, found);
       const actions = node(host, 'div', '', 'actions');
@@ -1160,7 +1199,7 @@
       clear.hidden = true;
     }
     const pins = Object.fromEntries(Object.entries(lookup.pins).filter(([id]) => !data.extras[id]));
-    function display({game, loader, loaderVersion, pair, found, outside, issues, choices, plan, atelier, mismatches, bundled, unknown}, scan) {
+    function display({game, loader, loaderVersion, pair, found, outside, issues, choices, plan, atelier, mismatches, conflicts, bundled, unknown}, scan) {
       const knownGame = data.games.includes(game) ? 'Minecraft ' + game : 'Unlisted Minecraft version';
       status.textContent = knownGame + ' · ' + (loader || 'Unlisted loader') + ' · ' +
         found.length + (found.length === 1 ? ' file recognized' : ' files recognized');
@@ -1187,8 +1226,10 @@
         link(note, 'Check the original pack', 'https://wiki.mcmods.esmp.app/mods/grand-workshop-atelier/#match-your-pack');
       }
       showPairWarnings(results, mismatches);
+      showLibraryConflicts(results, conflicts);
+      const displayed = new Set(mismatches.concat(conflicts).map(w => w.text));
       for (const issue of issues) {
-        if (!mismatches.some(w => w.text === issue)) node(results, 'p', issue, 'warning');
+        if (!displayed.has(issue)) node(results, 'p', issue, 'warning');
       }
       if (outside) message(results, outside + (outside === 1 ? ' entry was' : ' entries were') +
         ' left out. This catalog covers Pixistone mods, selected libraries and packs.');

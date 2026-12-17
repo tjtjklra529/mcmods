@@ -271,6 +271,24 @@ def bindle_notes(data, projects):
     return notes
 
 
+def library_games(data):
+    """Match reviewed library manifests to this exact set of Minecraft versions."""
+    raw = (ROOT / "tools/library-games.json").read_text(encoding="utf-8").encode()
+    pins = {str(k): data["pins"][str(k)] for k in data["libraries"]}
+    reviewed = json.dumps([data["games"], pins], sort_keys=True, separators=(",", ":")).encode()
+    if (hashlib.sha256(reviewed).hexdigest() != "861b6e157cb9d7210c64da7680e0f945e1c3fdfe68b481a5ea07c97f91be80e6"
+            or hashlib.sha256(raw).hexdigest() != "10c2085cb822fe83be40951d622aaf6228fb8c89cdc8a20cdc82b276d74e4fe2"):
+        raise ValueError("Check library Minecraft requirements against the pinned JARs and game versions")
+    table = json.loads(raw)
+    for pair, row in data["rows"].items():
+        game = pair.split("|")[0]
+        for file_id in row.values():
+            for library in data["builds"][file_id]["required"]:
+                if str(library) in table and game not in table[str(library)]:
+                    raise ValueError(f"Library {library} excludes {game} for file {file_id}")
+    return table
+
+
 def runtime_requirements(data):
     """Match the audited file IDs, published bytes and loader-specific choices before rendering."""
     content = (ROOT / "tools/runtime.json").read_text(encoding="utf-8").encode()
@@ -410,6 +428,7 @@ def build(projects, site):
     data["carryUpgrade"] = site["CARRY_UPGRADE"]
     data["bindleNotes"] = bindle_notes(data, projects)
     data["runtime"] = runtime_requirements(data)
+    data["libraryGames"] = library_games(data)
     data["workshop"] = workshop_notes(data)
     data["recycling"] = recycling_notes(data)
     data["hearth"] = hearth_notes(data)

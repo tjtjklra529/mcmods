@@ -51,6 +51,30 @@
       status.textContent = saved ? label : label + ' · This page only';
     }
 
+    // Changing the typeface can rewrap the whole guide above this footer.
+    // Keep the control visible through the font swap on an explicit press only.
+    let followUp;
+    function keepInView(value) {
+      followUp?.abort();
+      const keep = () => {
+        const target = panel.getBoundingClientRect().height <= window.innerHeight
+          ? panel : value ? panel.querySelector('.font-switch') : select;
+        target.scrollIntoView({block:'nearest', inline:'nearest', behavior:'instant'});
+      };
+      keep();
+      if (document.fonts?.status !== 'loading') return;
+      const task = followUp = new AbortController();
+      // Leave the reader where they choose if they move on before the font arrives.
+      const stop = () => task.abort();
+      for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'pagehide', 'blur']) {
+        window.addEventListener(type, stop, {signal:task.signal, passive:true});
+      }
+      document.fonts.ready.then(() => requestAnimationFrame(() => {
+        if (!task.signal.aborted && !document.hidden) keep();
+        stop();
+      }));
+    }
+
     function commit(value) {
       if (value && !allowed.has(value)) return;
       cancelRestore();
@@ -59,6 +83,7 @@
       saved = save(value);
       apply(value);
       show();
+      keepInView(value);
     }
 
     panel.querySelector('[data-font-apply]').addEventListener('click', () => commit(select.value));

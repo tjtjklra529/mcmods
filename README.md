@@ -18,6 +18,10 @@ Keep `tools/runtime.json` aligned with the reviewed primary and library files. E
 
 Run `node tools/check-runtime.cjs` after rebuilding. Recheck the older 26.3 Workshop files 9127722 and 9127724 before changing their API advice. Keep IDEAS Snapshot 6 separate from the final 26.3 release.
 
+The file and export checks flag a library when its declared Minecraft range excludes the game. A replacement link refers to the current checklist. Optional manifest entries stay out of these checks unless their JAR is bundled. A file with no Minecraft constraint gets no compatibility verdict.
+
+Keep `tools/library-games.json` in sync with the root Fabric or Quilt dependency declarations in the pinned library JARs. Each list covers the reviewed game versions allowed by that declaration. Five files omit a root constraint. When the game list changes, review the entire table before updating the input and table digests in `tools/installer.py`. Run `node tools/check-library-games.cjs` after rebuilding.
+
 ## Grand Workshop advice
 
 The checklist, copied list, local file review and export review use the exact file IDs in `tools/workshop.json`. Each row contains the edition, Minecraft and loader pair, and flags for display buckets, respawn batches and manual Porter loading. A Core file requires the matching Companions add-on for Porter tips. Complete already includes the collection. Unlabelled builds never infer a Porter.
