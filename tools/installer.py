@@ -320,6 +320,22 @@ def workshop_notes(data):
     return table
 
 
+def cinder_notes(data):
+    """Only show a recipe and arena rule for reviewed Cinder Tyrant mod files."""
+    table = json.loads((ROOT / "tools/cinder.json").read_text("utf-8"))
+    ids = {str(k) for k, owner in data["ownerByFile"].items() if owner == 1762839 and k not in data["extras"]}
+    if set(table) != ids:
+        raise ValueError("Check Cinder Sigil and Heart recipes for new files")
+    checked = {}
+    for key, advice in table.items():
+        pin = data["pins"].get(key) or data["history"][key]["pin"]
+        checked[key] = [pin, advice]
+    frozen = json.dumps(checked, sort_keys=True, separators=(",", ":")).encode()
+    if hashlib.sha256(frozen).hexdigest() != "1501a007097276125833d4c69d82a4e9b186f8f183a5c7d90da4523a9f64b4ca":
+        raise ValueError("Review Cinder Tyrant advice against the changed files")
+    return table
+
+
 def build(projects, site):
     data = manifest(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
@@ -334,6 +350,7 @@ def build(projects, site):
     data["bindleNotes"] = bindle_notes(data, projects)
     data["runtime"] = runtime_requirements(data)
     data["workshop"] = workshop_notes(data)
+    data["cinder"] = cinder_notes(data)
     encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace("&", "\\u0026")
     body = (ROOT / "tools/installer.html").read_text(encoding="utf-8").replace("{{DATA}}", encoded)
     summary = "Choose Minecraft mods for one version and loader. Find their required libraries and download each file from CurseForge."

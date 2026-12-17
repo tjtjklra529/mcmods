@@ -175,6 +175,35 @@
     return tips;
   }
 
+  // The same game and loader can have both crafting-only and equippable Hearts.
+  // Never infer the reward from the current plan when inspecting an older file.
+  function cinderStart(data, ids) {
+    const matches = [...new Set(ids)].filter(id => Object.hasOwn(data.cinder, id));
+    if (matches.length !== 1) return null;
+    const id = matches[0];
+    const [reward, spacing] = data.cinder[id];
+    const equip = reward === 'equip';
+    const output = {
+      equip:'a netherite ingot', ingot:'a netherite ingot',
+      enchanted:'an enchanted golden apple', apple:'a golden apple'
+    }[reward];
+    const arena = spacing === 'radius'
+      ? 'Stay more than 64 blocks from any other Tyrant.'
+      : 'The game checks a box around the site. Even a Tyrant 50 blocks east and 50 north can block the summon.';
+    const craft = 'Combine one ' + (equip ? 'unequipped ' : '') + 'Cinder Heart with 4 gold ingots for ' + output + '.';
+    return {
+      id, equip,
+      recipe:'Place 4 obsidian in the corners, 4 blaze powder along the edges and 1 diamond in the center.',
+      use:'Clear a 3 × 3 × 3 space above a stone block. Switch off Peaceful and use the Sigil on top of the block. Each Survival summon costs one Sigil. ' + arena,
+      dodge:'When three lines of flame appear, step outside the fan at close range. The flames mark the middle of each lane.',
+      loot:equip
+        ? 'Right-click a Heart for +2 max health. The first also halves fire damage. Use a Kiln Shard to stop burning and gain 20 seconds of Fire Resistance.'
+        : 'In this version, Hearts are for crafting only. ' + craft,
+      trade:equip ? craft : '',
+      map:equip ? data.projects['cinder-tyrant'].guide + '#dodge-map' : ''
+    };
+  }
+
   function identify(pins, expected, size, hash) {
     return expected.filter(n => pins[n]?.[0] === size && pins[n][1] === hash);
   }
@@ -327,7 +356,7 @@
     return identify(pins,candidates,file.size,hex);
   }
   if (typeof document === 'undefined') {
-    module.exports = {resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, workshopTips};
+    module.exports = {resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, workshopTips, cinderStart};
     return;
   }
   const $ = id => document.getElementById(id);
@@ -680,6 +709,44 @@
     });
   }
 
+  function showCinderStart(parent, ids) {
+    const info = cinderStart(data, ids);
+    if (!info) return [];
+    const box = node(parent, 'details', '', 'cinder-start');
+    box.dataset.cinderFile = info.id;
+    node(box, 'summary', 'Cinder Tyrant · Summoning & rewards');
+    const recipe = node(box, 'div', '', 'sigil-recipe');
+    const grid = node(recipe, 'div', '', 'sigil-grid');
+    grid.setAttribute('aria-hidden', 'true');
+    for (const key of 'OBOBDBOBO') {
+      const material = {O:'obsidian', B:'blaze powder', D:'diamond'}[key];
+      const slot = node(grid, 'span', '', 'sigil-' + key);
+      slot.title = material;
+    }
+    const lines = ['\nCinder Tyrant · File #' + info.id];
+    function step(host, label, text) {
+      const p = node(host, 'p');
+      node(p, 'strong', label);
+      p.append(' ' + text);
+      lines.push(label + ' · ' + text);
+      return p;
+    }
+    step(recipe, 'Craft a Cinder Sigil', info.recipe);
+    step(box, 'Choose an arena', info.use);
+    const dodge = step(box, 'Dodge Furnace Volley', info.dodge);
+    if (info.map) {
+      dodge.append(' ');
+      link(dodge, 'Try the dodge map', info.map);
+      lines.push(info.map);
+    }
+    step(box, info.equip ? 'Equip or craft' : 'Craft with the Heart', info.loot);
+    if (info.trade) {
+      message(box, info.trade);
+      lines.push(info.trade);
+    }
+    return lines;
+  }
+
   function showPlan(notice, result) {
     const {libraries,mods,optional,autoCore,unified,english} = result;
     const rules = requirements(data, pair(), result);
@@ -710,6 +777,7 @@
       const extra = data.extras[n];
       row(n,extra.name,extra.url,'',extra.details,null,true);
     }
+    lines.push(...showCinderStart(notice, mods.map(m => m.id)));
     $('utils').hidden = false;
     $('plan-status').textContent = total+' required, '+optional.length+' optional. '+rules.text;
     $('jump').textContent = 'Your downloads ('+total+') ↓';
@@ -804,6 +872,7 @@
     warnAboutLibraries(host, found, target);
     if (canPlan && targets.length && !invalid) {
       showWorkshopTips(host, found, 'Workshop tips for your files');
+      showCinderStart(host, found);
       const actions = node(host, 'div', '', 'actions');
       for (const target of targets) {
         if (pair() === target && choices.every(key => selected.has(key))) continue;
@@ -936,6 +1005,7 @@
       warnAboutLibraries(results, required, pair);
       profileRequirements(results, requirements(data, pair, plan), loaderVersion);
       if (plan) showWorkshopTips(results, required, 'Workshop tips for this export');
+      if (plan) showCinderStart(results, required);
       const picked = new Set(plan ? [...plan.mods.map(m => m.id), ...plan.libraries] : []);
       const items = (heading, list, original) => {
         if (!list.length) return;

@@ -24,6 +24,12 @@ The checklist, copied list, local file review and export review use the exact fi
 
 For new files, inspect the display callbacks and bundled Gallery blocks, the worktable respawn and load order, and the Porter activation, eligibility and path retry logic. Review historical releases separately. Update both the table and file hashes in `tools/installer.py`. Run `node tools/check-workshop-tips.cjs` after rebuilding.
 
+## Cinder Tyrant first fight
+
+Open **Cinder Tyrant · Summoning & rewards** on a matching checklist. One diagram shows how to place the nine ingredients. The text gives the same recipe, the spacing rule, how to dodge Furnace Volley and what the Heart does in that file. Copy list includes these notes after the downloads.
+
+`tools/cinder.json` maps each reviewed mod file ID to its reward and spacing. Only equippable releases include a Kiln Shard and the interactive dodge map link. For local checks and exports, use the actual recognized file, including an earlier one. Never infer the reward from the newest file, a resource pack or the server plugin. Check both the file hash and advice when adding a release. Run `node tools/check-cinder-start.cjs` with the same jsdom installation as the other planner tests.
+
 ## Checking files from an existing profile
 
 Open [Check your setup](https://mcmods.esmp.app/install/#check) and choose JARs and ZIPs from one profile. The browser checks file length and SHA-256 locally, then offers plans for the Minecraft versions and loaders shared by recognized mods. The plan uses current picks. It does not install, update or remove files. Only choices made in the planner appear in share links.

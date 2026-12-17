@@ -190,3 +190,38 @@
 .install .workshop-tips p { color: var(--ink); margin: .55rem 0 0; line-height: 1.55; }
 .install .workshop-tips strong { display: block; color: var(--forest); }
 .install .workshop-tips[open] { padding-bottom: .95rem; }
+
+.install .cinder-start {
+  margin-block: .9rem .35rem;
+  padding: .65rem .9rem;
+  border-left: .2rem solid var(--copper);
+  background: #f9f0e2;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.install .cinder-start summary { width: auto; line-height: 1.5; color: #733719; font-size: .96rem; }
+.install .cinder-start p { margin: .75rem 0 0; color: var(--ink); line-height: 1.55; font-size: .95rem; }
+.install .cinder-start strong { display: block; color: var(--forest); }
+.install .cinder-start a { color: #773812; text-decoration: underline; text-underline-offset: .15em; }
+.install .cinder-start[open] { padding-bottom: 1rem; }
+.sigil-recipe { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: .9rem; }
+.install .sigil-recipe p { flex: 1 1 12rem; margin: 0; }
+.sigil-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  width: 6.5rem; gap: 2px; padding: 3px; border-radius: .3rem; background: #ccbaa1;
+}
+.sigil-grid span { display: grid; place-items: center; aspect-ratio: 1; background: #fffaf0; }
+.sigil-grid span::before { content: ''; }
+.sigil-O::before {
+  width: 60%; height: 60%; background: #322947; border: 1px solid #221a34;
+  box-shadow: inset 3px 3px #574874, inset -3px -3px #211d30;
+}
+.sigil-B::before {
+  width: 26%; height: 26%; background: #f6a20a; transform: translate(-12%,10%) rotate(18deg);
+  box-shadow: -.34rem .15rem #c85719, .32rem .15rem #e87609, 0 -.36rem #dc680f;
+}
+.sigil-D::before {
+  width: 52%; height: 52%; background: #69e1d7; border: 1px solid #175966;
+  transform: rotate(45deg); box-shadow: inset 3px 3px #bafaf6, inset -3px -3px #2b9ba0;
+}
+@media (forced-colors: active) { .sigil-grid { display: none; } }
