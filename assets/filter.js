@@ -18,10 +18,19 @@
   const fileResults = document.querySelector('[data-file-results]');
   const fileIndex = fileResults && JSON.parse(document.querySelector('[data-file-index]').textContent);
   const filesByNumber = new Map();
+  const releases = new Set();
+  function releaseNumbers(title, games) {
+    return (title.match(/\b[01]\.\d+\.\d+(?:\.\d+)*\b/g) || []).filter(v => !games.includes(v));
+  }
   const filesByName = new Map();
   for (const project of fileIndex?.projects || []) {
     for (const file of project.files) {
-      const entry = {project, file};
+      const [, filename, role, platforms, , title] = file;
+      const games = fileIndex.platforms[platforms].map(pair => pair.split('~')[0]);
+      const versions = releaseNumbers(title, games);
+      for (const version of versions) releases.add(version);
+      const search = [project.name, title, filename, fileIndex.roles[role]].join(' ').toLowerCase();
+      const entry = {project, file, versions, search};
       filesByNumber.set(String(file[0]), entry);
       const name = file[1].toLowerCase();
       if (!filesByName.has(name)) filesByName.set(name, []);
@@ -130,15 +139,39 @@
       return 'Minecraft ' + games.join(', ') + (platforms ? ' · ' + platforms : '');
     }).join('  |  ');
   }
-  function showExactFiles(query, kind, game, loader, matchesPlatform) {
+  // Type words are whole tokens. "Source" must never select "resource" ZIPs.
+  function fileRequest(words) {
+    const source = words.some(w => w === 'source' || w === 'sources');
+    const hud = words.includes('hud');
+    const version = words.find(w => releases.has(w) && (fileIndex || words.includes('cinder')));
+    const remaining = words.filter(w => !(source && ['source','sources','code'].includes(w)) && w !== version);
+    const matches = (role, search) => {
+      if (source && role !== 'Source') return false;
+      if (!source && hud && role !== 'Optional client HUD') return false;
+      return remaining.every(w => search.includes(w));
+    };
+    return {source, hud, version, matches};
+  }
+  function showFiles(query, kind, game, loader, matchesPlatform, request) {
     const shown = new Set();
     if (!fileResults) return shown;
     const list = fileResults.querySelector('ul');
     list.replaceChildren();
-    for (const {project, file} of exactFileMatches(query)) {
+    const exact = exactFileMatches(query);
+    const lookup = !exact.length && (request.source || request.hud || request.version);
+    for (const {project, file, versions, search} of lookup ? filesByNumber.values() : exact) {
       const [id, filename, roleIndex, platformIndex, alternativeUrl] = file;
       const role = fileIndex.roles[roleIndex];
-      if (kind && kind !== project.kind && !(kind === 'Resource pack' && role === kind)) continue;
+      if (lookup) {
+        if (request.version && !versions.includes(request.version)) continue;
+        if (!request.source && role === 'Source') continue;
+        // The pack section already shows the versioned artwork with its public title.
+        if (role === 'Resource pack' || project.kind === 'Resource pack') continue;
+        if (!request.matches(role, search)) continue;
+      }
+      const client = role === 'Optional client HUD' || (role === 'Source' && search.includes('hud'));
+      if (kind && kind !== project.kind && !(kind === 'Resource pack' && role === kind) &&
+          !(kind === 'Mod' && client)) continue;
       const platforms = fileIndex.platforms[platformIndex].map(pair => pair.split('~'))
         .filter(pair => matchesPlatform(...pair));
       if (!platforms.length && (game || loader)) continue;
@@ -147,7 +180,7 @@
       row.dataset.fileMatch = id;
       const description = document.createElement('div');
       const heading = document.createElement('h4');
-      heading.textContent = filename;
+      heading.textContent = lookup ? file[5] : filename;
       const meta = document.createElement('p');
       meta.className = 'meta';
       meta.textContent = project.name + ' · ' + role + ' · #' + id;
@@ -156,14 +189,20 @@
       compatibility.textContent = filePlatformLabel(platforms);
       const details = document.createElement('a');
       details.href = project.local + '#file-' + id;
-      if (serverProject.test(project.local)) carryPlatform(details, game, loader);
+      if (lookup || serverProject.test(project.local)) carryPlatform(details, game, loader);
       details.textContent = 'File details';
       const download = document.createElement('a');
       download.className = 'button';
       download.href = alternativeUrl || project.url + '/download/' + id;
-      download.textContent = 'Download';
+      download.textContent = lookup && role === 'Source' ? 'Download source' : 'Download';
       download.setAttribute('aria-label', 'Download ' + filename);
       description.append(heading, meta);
+      if (lookup) {
+        const name = document.createElement('p');
+        name.className = 'meta';
+        name.textContent = filename;
+        description.append(name);
+      }
       if (platforms.length) description.append(compatibility);
       description.append(details);
       row.append(description, download);
@@ -192,7 +231,6 @@
   }
   // Old game numbers can double as mod releases (e.g. Cinder Tyrant 1.2.1).
   // Preserve free-text release lookup unless the player asks for a platform.
-  const releases = new Set();
   if (!fileIndex) {
     for (const row of rows) {
       const title = row.querySelector('h3')?.textContent || '';
@@ -230,10 +268,11 @@
       }
       if (!found) words.push(tokens[i++]);
     }
-    const loader = terms.some(term => term.key === 'loader');
+    const loader = terms.find(term => term.key === 'loader')?.value;
+    const namedMod = words.includes('cinder') && !['Ornithe Fabric','Legacy Fabric'].includes(loader);
     const exactGame = terms.some(term => term.key === 'game' && (term.explicit || !releases.has(term.value)));
     for (const {key, value, explicit} of terms) {
-      if (key === 'game' && !explicit && releases.has(value) && (!loader || exactGame)) {
+      if (key === 'game' && !explicit && releases.has(value) && (!loader || exactGame || namedMod)) {
         words.push(value);
         continue;
       }
@@ -250,9 +289,11 @@
     }
     control.value = saved;
   }
+  let lastQuery;
   function filter(updateUrl) {
+    lastQuery = form.elements.namedItem('q')?.value;
     let visible = 0;
-    const query = (form.elements.namedItem('q')?.value || '').trim().toLowerCase();
+    const query = (lastQuery || '').trim().toLowerCase();
     // On file pages, match numbers against the file ID rather than a version,
     // a dependency or another project's link in the installation notes.
     const fileNumber = !fileIndex && requestedFile(query);
@@ -278,8 +319,10 @@
       if (index >= 0) words.splice(index, 1);
     }
     const boss = words.includes('boss');
-    const exactFiles = showExactFiles(query, selectedKind, selectedGame, selectedLoader, matchesPlatform);
-    const matchesFilters = (facets, searchable) => !conflict && words.every(word => searchable.includes(word)) && controls.every(control => {
+    const request = fileRequest(words);
+    const filesOnly = fileIndex && (request.version || request.source || request.hud);
+    const exactFiles = showFiles(query, selectedKind, selectedGame, selectedLoader, matchesPlatform, request);
+    const matchesFilters = (facets, searchable) => !conflict && !filesOnly && request.matches(facets.role, searchable) && controls.every(control => {
       const value = typed[control.name] || control.value;
       return control.name === 'q' || !value || (facets[control.name] || '').split('|').includes(value);
     });
@@ -303,7 +346,9 @@
       const searchable = description + (bossRelease ? ' boss' : '') +
         (compatibleBundle ? ' ' + compatibleBundle.dataset.collections : '');
       const matches = hasEdition && (!fileNumber || row.id === 'file-' + fileNumber) &&
-        correctPair && matchesFilters(row.dataset, searchable);
+        correctPair && (fileIndex || !request.version ||
+          releaseNumbers(row.querySelector('h3')?.textContent || '', row.dataset.game.split('|')).includes(request.version)) &&
+        matchesFilters(row.dataset, searchable);
       row.hidden = !matches;
       for (const companion of row.querySelectorAll('[data-companion]')) {
         companion.hidden = !companion.dataset.companion.split('|').some(pair => matchesPlatform(...pair.split('~')));
@@ -420,7 +465,7 @@
     let packCount = 0;
     if (packResults) {
       for (const pack of packRows) {
-        const searchPacks = !edition && (selectedKind === 'Resource pack' ||
+        const searchPacks = !edition && !request.source && !request.hud && (selectedKind === 'Resource pack' ||
           (words.length && (!selectedKind || selectedKind === pack.dataset.kind)));
         pack.hidden = !searchPacks || exactFiles.has(pack.dataset.id) || !words.every(word => pack.dataset.search.includes(word)) ||
           !pack.dataset.pairs.split('|').some(pair => matchesPlatform(...pair.split('~')));
@@ -479,7 +524,12 @@
   form.hidden = false;
   filter(false);
   form.addEventListener('input', () => filter(true));
-  form.addEventListener('change', () => filter(true));
+  form.addEventListener('change', event => {
+    // Blurring a search after typing can fire change between pointerdown and
+    // click. Keep the actual link under the pointer if input already ran.
+    if (event.target.name === 'q' && event.target.value === lastQuery) return;
+    filter(true);
+  });
   form.addEventListener('submit', event => { event.preventDefault(); filter(true); });
   // Firefox can flush microtasks before the form's reset action updates its fields.
   form.addEventListener('reset', () => setTimeout(() => filter(true), 0));

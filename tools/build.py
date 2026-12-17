@@ -337,7 +337,22 @@ def search_platforms(file):
     return pairs or [(game, "") for game in file["gameVersions"]]
 
 
+def with_source_platforms(f, file_index):
+    """Use only the source archive's own release to fill missing loader metadata."""
+    if f["role"] == "Source" and not f.get("loaders"):
+        # Keep a development ZIP searchable with its own parent, including sparse
+        # server matrices. Never promote it to a mod, plugin or install choice.
+        project, parent = file_index[f["parentId"]]
+        if (project["id"] != file_index[f["id"]][0]["id"] or parent["role"] != "Primary"
+                or not parent["loaders"] or set(parent["gameVersions"]) != set(f["gameVersions"])):
+            raise ValueError(f'Check source archive {f["id"]} against its release')
+        loaders = parent["loaders"]
+        f = dict(f, loaders=loaders, testedPlatforms=version_pairs(parent))
+    return f
+
+
 def home_file_search(projects):
+    file_index = {f["id"]: (p, f) for p in projects for f in p["files"]}
     # Most files share their platform sets and use the owning project's download URL.
     roles = {}
     platforms = {}
@@ -346,14 +361,15 @@ def home_file_search(projects):
         project_url = project["projectUrl"].rstrip("/")
         files = []
         for file in project["files"]:
+            file = with_source_platforms(file, file_index)
             role = roles.setdefault(file["role"], len(roles))
             pairs = tuple(sorted(f"{game}~{loader}" for game, loader in search_platforms(file)))
             platform = platforms.setdefault(pairs, len(platforms))
-            entry = [file["id"], file["filename"], role, platform]
+            override = None
             if file["downloadUrl"] != f'{project_url}/download/{file["id"]}':
                 url(file["downloadUrl"])
-                entry.append(file["downloadUrl"])
-            files.append(entry)
+                override = file["downloadUrl"]
+            files.append([file["id"], file["filename"], role, platform, override, file["name"]])
         url(project_url)
         owners.append(dict(name=project["name"], kind=label(project["kind"]), local=local_route(project),
                            url=project_url, files=files))
@@ -370,7 +386,7 @@ def home_pack_search(projects):
         pairs = search_platforms(file)
         platforms = list(dict.fromkeys(" ".join(filter(None, (loader, game))) for game, loader in pairs))
         title = PACK_TITLES.get(file["id"], file["name"])
-        names = [project["name"], file["name"], file["filename"], *platforms]
+        names = ["resource pack", project["name"], file["name"], file["filename"], *platforms]
         if title != file["name"]:
             names.append(title)
         if file.get("workshopGermanNames"):
@@ -486,20 +502,12 @@ def file_checklists(plan):
     return result
 
 
-def file_row(f, names, file_index, pack_library=False, checklist="", runtime=None):
+def file_row(f, names, file_index, checklist="", runtime=None):
     channel = str(f["channel"])
     role = str(f.get("role") or "")
     games = f.get("gameVersions") or []
+    f = with_source_platforms(f, file_index)
     loaders = f.get("loaders") or []
-    if role == "Source" and not loaders:
-        # Keep a development ZIP searchable with its own parent, including sparse
-        # server matrices. Never promote it to a mod, plugin or install choice.
-        project, parent = file_index[f["parentId"]]
-        if (project["id"] != file_index[f["id"]][0]["id"] or parent["role"] != "Primary"
-                or not parent["loaders"] or set(parent["gameVersions"]) != set(games)):
-            raise ValueError(f'Check source archive {f["id"]} against its release')
-        loaders = parent["loaders"]
-        f = dict(f, loaders=loaders, testedPlatforms=version_pairs(parent))
     title = PACK_TITLES.get(f["id"], f["name"])
     edition_label = " and ".join(f.get("sharedWorkshopEditions", [])) or f.get("edition")
     meta = list(dict.fromkeys([*games, *loaders, edition_label, channel]))
@@ -515,8 +523,10 @@ def file_row(f, names, file_index, pack_library=False, checklist="", runtime=Non
     search = " ".join([title, f["filename"], *meta]).lower()
     if title != f["name"]:
         search += " " + f["name"].lower()
-    if pack_library:
-        search += " " + file_index[f["id"]][0]["name"].lower()
+    owner = file_index[f["id"]][0]
+    search += " " + owner["name"].lower()
+    if is_resource_pack(owner, f):
+        search += " resource pack"
     platform = runtime or [f.get("runtimeVersion"), *(f.get("java") or [])]
     if runtime and not f.get("runtimeVersion"):
         checklist = f'<p class="requirements" data-file-runtime="{int(f["id"])}">{h(words(runtime))}</p>' + checklist
@@ -1192,7 +1202,7 @@ def download_library(projects, names, file_index, plugins=False):
     body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / {title}</p>
 <header class="project-head"><div><h1>{title}</h1><p class="intro">{h(summary)}</p></div></header>
 <section class="library"{anchor}><div class="section-heading"><h2>{noun.title()} downloads</h2><p class="total" role="status" data-count="file">{file_count(len(rows))}</p></div>
-{filters(f"Search {noun}s",selector,"Name, file # or link")}{setup}<p class="empty" hidden data-empty>No {noun}s match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index,pack_library=not plugins) for f in files)}</ul></section>'''
+{filters(f"Search {noun}s",selector,"Name, file # or link")}{setup}<p class="empty" hidden data-empty>No {noun}s match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index) for f in files)}</ul></section>'''
     return page(title,summary,route,body,extra_head=extra_head)
 
 

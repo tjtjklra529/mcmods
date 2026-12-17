@@ -21,7 +21,15 @@ for (const {pack, plugins} of hosts) {
   artPairs.set(pack, [...(artPairs.get(pack) || []), ...pairs]);
 }
 function expectedSearchPairs(file) {
-  const pairs=[...physicalPairs(file), ...(artPairs.get(file.id) || [])];
+  let release = file;
+  if (file.role === 'Source' && !file.loaders.length) {
+    const parent = files.get(file.parentId);
+    assert.equal(parent.project.id, files.get(file.id).project.id);
+    assert.equal(parent.file.role, 'Primary');
+    assert.deepEqual(new Set(parent.file.gameVersions), new Set(file.gameVersions));
+    release = parent.file;
+  }
+  const pairs=[...physicalPairs(release), ...(artPairs.get(file.id) || [])];
   if (file.stockClientArtTestedPlatforms) {
     for (const game of file.gameVersions) {
       if (!pairs.some(([version])=>version===game)) pairs.push([game,'']);

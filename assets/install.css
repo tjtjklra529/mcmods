@@ -60,8 +60,13 @@
 .install-about p { max-width: 48rem; margin-top: .65rem; }
 .sr-plan { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #verify { margin-top: 1.15rem; }
-#files { width: 100%; margin-top: .8rem; font: inherit; font-size: .9rem; }
-#files::file-selector-button, .file-picker span { cursor: pointer; font: inherit; padding: .42rem .7rem; border: 1px solid var(--forest); border-radius: .26rem; background: var(--tint); color: var(--forest); }
+.file-picker span { cursor: pointer; font: inherit; padding: .42rem .7rem; border: 1px solid var(--forest); border-radius: .26rem; background: var(--tint); color: var(--forest); }
+#missing { margin-top: .8rem; padding: .8rem 1rem; border-left: .2rem solid var(--forest); background: var(--tint); }
+#missing h3 { font-size: 1rem; margin-bottom: .3rem; }
+#missing p, #missing-files { font-size: .9rem; }
+#missing-files { padding: 0; margin: 0; list-style: none; }
+#missing-files li { margin-top: .6rem; }
+#missing-files small { display: block; font-size: .84rem; color: var(--muted); }
 #results { font-size: .87rem; margin-bottom: 0; padding-left: 1.1rem; }
 #progress:not(:empty) { color: var(--forest); margin-top: .7rem; font-weight: 700; }
 #results li { margin-block: .3rem; }
@@ -89,7 +94,7 @@
 .owned { border-bottom: 1px solid var(--rule); padding: 1rem 0; }
 .owned summary { width: fit-content; }
 .owned p { color: var(--muted); font-size: .95rem; max-width: 48rem; margin-top: .55rem; }
-.owned .owned-controls { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; margin-top: .8rem; }
+.owned-controls { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; margin-top: .8rem; }
 .file-picker { position: relative; font-size: .94rem; }
 .file-picker span { display: inline-block; font-weight: 700; padding: .55rem 1rem; }
 .file-picker:hover span { background: #e6efcf; }

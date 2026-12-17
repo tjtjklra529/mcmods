@@ -177,6 +177,35 @@
     return conflicts;
   }
 
+  // A pack does not select a mod. Only the exact files being checked can
+  // establish a companion, including earlier releases outside today's plans.
+  function packWarnings(data, ids, game, index) {
+    const active = new Set(ids);
+    const mods = [...active].filter(id => index.get(id)?.pairs);
+    const warnings = [];
+    for (const id of active) {
+      const pack = data.extras[id];
+      if (!pack?.games || !pack.companions) continue;
+      const wrongGame = data.games.includes(game) && !pack.games.includes(game);
+      const unpaired = mods.length && !pack.companions.some(n => active.has(n));
+      if (!wrongGame && !unpaired) continue;
+      const text = wrongGame
+        ? 'Resource pack #' + id + ' doesn’t list Minecraft ' + game + '.'
+        : 'No listed companion for resource pack #' + id + ' was found among the recognized mods.';
+      // Suggest a variant only for the same project and purpose and an exact
+      // mod file in this selection. The replacement is always optional.
+      const options = Object.keys(data.extras).map(Number).filter(n => {
+        const other = data.extras[n];
+        return n !== id && data.ownerByFile[n] === data.ownerByFile[id] && other.slot === pack.slot &&
+          other.games?.includes(game) && other.companions?.some(mod =>
+            active.has(mod) && index.get(mod)?.pairs.some(pair => pair.split('|')[0] === game));
+      });
+      const pick = options.length === 1 ? options[0] : null;
+      warnings.push({id, text, pick, present:active.has(pick)});
+    }
+    return warnings;
+  }
+
   // Compare exact published IDs independently of the suggested upgrade. The table
   // contains only API conflicts established from the original mod and library JARs.
   function apiConflicts(data, ids, pair, loaderVersion, plan) {
@@ -534,6 +563,33 @@
     return {game:mc.version, loaderId:primary[0].id, files:pack.files};
   }
 
+  // Compare exact manifest entries after bundled files have been identified.
+  // Never apply a replacement release's dependencies to an older mod.
+  function optionalDependencies(data, found, pair, index, unresolved) {
+    const active = new Set(unresolved), optional = new Map(), needed = new Map();
+    for (const file of found) {
+      // A language pack can have the same project ID as Workshop Core.
+      if (file.kind === 'pack') continue;
+      if (file.required) active.add(file.project);
+      else optional.set(file.id, file.project);
+    }
+    for (const {id, required, kind} of found) {
+      const build = data.builds[id];
+      if (!required || kind !== 'mod' || !build || !index.get(id)?.pairs.includes(pair)) continue;
+      for (const dep of build.core ? [build.core, ...build.required] : build.required) {
+        // Another required version may satisfy it, even if its ID is unknown.
+        if (!optional.has(dep) || active.has(optional.get(dep))) continue;
+        if (!needed.has(dep)) needed.set(dep, []);
+        needed.get(dep).push(index.get(id).title + ' #' + id);
+      }
+    }
+    return [...needed].map(([dep, mods]) => {
+      const name = data.libraries[dep]?.name || data.projects[core].name;
+      return 'The export marks ' + name + ' #' + dep + ' as optional. The catalog lists it as a required dependency for ' +
+        mods.join(', ') + '. Check that a compatible release is enabled.';
+    });
+  }
+
   function analyzeProfile(text, data, scan = null) {
     const {game, loaderId, files} = readProfile(text);
     const loader = data.platforms.find(name => {
@@ -597,9 +653,12 @@
       }
       const library = data.libraries[id];
       const project = library?.project ?? data.ownerByFile[id];
-      if (!project || data.extras[id]) {
+      if (!project) {
         unknown++;
         continue;
+      }
+      if (data.extras[id]) {
+        issues.add('Resource pack #' + id + ' is in mods. Restore its .zip extension and move it to resourcepacks.');
       }
       if (bundled.has(id)) {
         issues.add('The ZIP contains multiple copies of the same JAR. Keep one copy in the mods folder.');
@@ -614,7 +673,7 @@
         row.required = true;
         row.both = true;
       } else {
-        found.push({id, project, required:true, kind:library ? 'library' : 'mod'});
+        found.push({id, project, required:true, kind:library ? 'library' : data.extras[id] ? 'pack' : 'mod'});
       }
     }
     if (found.some(f => f.required && f.kind === 'library' && unresolved.has(f.project))) {
@@ -640,13 +699,15 @@
     // Separate the exported IDs from the proposed current replacements.
     const mismatches = pairWarnings(data, ids, index);
     const conflicts = libraryConflicts(data, ids, game, plan);
+    const packs = packWarnings(data, ids, game, index);
+    const optionalNotes = optionalDependencies(data, found, pair, index, unresolved);
     const huds = [...extra.values()].filter(r => r.file.type === 'hud' && (r.required || r.bundled));
     const clientIds = ids.concat(huds.map(r => r.file.id));
     const apiIssues = apiConflicts(data, clientIds, pair, loaderVersion, plan);
     const fileLoaders = exportLoaders(data, clientIds, pair, loaderVersion, index);
     const loaderIssues = fileLoaders.filter(c => c.text);
-    return {game, loader, loaderVersion, pair, found, outside, mismatches, conflicts, apiIssues, fileLoaders,
-      issues:[...issues, ...mismatches.concat(conflicts, apiIssues, loaderIssues).map(w => w.text)], choices, plan:issues.size ? null : plan,
+    return {game, loader, loaderVersion, pair, found, outside, mismatches, conflicts, packs, apiIssues, fileLoaders,
+      issues:[...issues, ...optionalNotes, ...mismatches.concat(conflicts, packs, apiIssues, loaderIssues).map(w => w.text)], choices, plan:issues.size ? null : plan,
       bundled, unknown, extra:[...extra.values()], atelier:atelier?.id ?? null};
   }
 
@@ -660,7 +721,7 @@
     return {matches:identify(pins,candidates || [],file.size,hex), extra:additional?.get(hex)};
   }
   if (typeof document === 'undefined') {
-    module.exports = {extraCatalog, serverOptions, workshopPairs, resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, apiConflicts, workshopTips, recyclingTip, hearthTip, cinderStart};
+    module.exports = {extraCatalog, serverOptions, workshopPairs, resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, packWarnings, apiConflicts, workshopTips, recyclingTip, hearthTip, cinderStart};
     return;
   }
   const $ = id => document.getElementById(id);
@@ -999,6 +1060,20 @@
       'The loader version matches. Check Java in your launcher.');
   }
 
+  function showPackWarnings(parent, warnings) {
+    for (const {id, text, pick, present} of warnings) {
+      const note = node(parent, 'p', text, 'warning');
+      note.dataset.packWarning = id;
+      if (!pick) {
+        note.append(' Check its file page before enabling it.');
+        continue;
+      }
+      note.append(present ? ' You already have the matching optional pack ' : ' Matching optional pack · ');
+      link(note, '#' + pick, data.extras[pick].details);
+      note.append('.');
+    }
+  }
+
   function showLibraryConflicts(parent, conflicts) {
     for (const {id, text, pick, present} of conflicts) {
       const note = node(parent, 'p', text, 'warning');
@@ -1163,8 +1238,7 @@
   }
   function render(rebuild, update = true) {
     revision++;
-    $('files').value = $('progress').textContent = '';
-    $('results').replaceChildren();
+    clearFileCheck();
     $('verify').open = false;
     $('setup').textContent = game.value && loader.value ? loader.value+' · '+game.value : '';
     if (rebuild) choices();
@@ -1316,6 +1390,7 @@
     const games = new Set(targets.map(t => t.split('|')[0]));
     const active = ids.concat(extras.filter(f => f.type === 'hud').map(f => f.id));
     showApiIssues(host, apiConflicts(data, active));
+    showPackWarnings(host, packWarnings(data, found, games.size === 1 ? [...games][0] : null, lookup.index));
     if (games.size === 1) {
       const target = targets[0];
       const current = canPlan && targets.length === 1 ? resolve(data, target, choices) : null;
@@ -1449,9 +1524,9 @@
       results.replaceChildren();
       clear.hidden = true;
     }
-    const pins = Object.fromEntries(Object.entries(lookup.pins).filter(([id]) => !data.extras[id]));
+    const pins = {...lookup.pins};
     Object.assign(pins, other.pins);
-    function display({game, loader, loaderVersion, pair, found, outside, issues, choices, plan, atelier, mismatches, conflicts, apiIssues, fileLoaders, bundled, unknown, extra}, scan) {
+    function display({game, loader, loaderVersion, pair, found, outside, issues, choices, plan, atelier, mismatches, conflicts, packs, apiIssues, fileLoaders, bundled, unknown, extra}, scan) {
       const knownGame = data.games.includes(game) ? 'Minecraft ' + game : 'Unlisted Minecraft version';
       status.textContent = knownGame + ' · ' + (loader || 'Unlisted loader') + ' · ' +
         (found.length + extra.length) + (found.length + extra.length === 1 ? ' file recognized' : ' files recognized');
@@ -1496,12 +1571,13 @@
       }
       showPairWarnings(results, mismatches);
       showLibraryConflicts(results, conflicts);
+      showPackWarnings(results, packs);
       showApiIssues(results, apiIssues);
       const loaderIssues = fileLoaders.filter(c => c.text);
       for (const {id, text} of loaderIssues) {
         node(results, 'p', text, 'warning').dataset.fileLoaderIssue = id;
       }
-      const displayed = new Set(mismatches.concat(conflicts, apiIssues, loaderIssues).map(w => w.text));
+      const displayed = new Set(mismatches.concat(conflicts, packs, apiIssues, loaderIssues).map(w => w.text));
       for (const issue of issues) {
         if (!displayed.has(issue)) node(results, 'p', issue, 'warning');
       }
@@ -1588,7 +1664,10 @@
   }
 
   function revealCheck() {
-    if (location.hash === '#profile') {
+    if (location.hash === '#verify' && expected.length) {
+      $('verify').open = true;
+      $('verify').scrollIntoView?.({block:'start'});
+    } else if (location.hash === '#profile') {
       $('profile').open = true;
       $('profile').scrollIntoView?.({block:'start'});
     } else if (location.hash === '#find') {
@@ -1600,18 +1679,33 @@
     }
   }
   window.addEventListener('hashchange', revealCheck);
+  function clearFileCheck() {
+    $('files').value = $('progress').textContent = '';
+    $('results').replaceChildren();
+    $('missing-files').replaceChildren();
+    $('missing').hidden = $('verify-clear').hidden = true;
+  }
+  $('verify-clear').addEventListener('click', () => {
+    revision++;
+    clearFileCheck();
+    $('files').focus();
+  });
+  window.addEventListener('pagehide', () => {
+    revision++;
+    clearFileCheck();
+  });
   $('files').addEventListener('change', async event => {
     const current = ++revision;
     const files = Array.from(event.target.files);
     const progress = $('progress'), results = $('results');
-    progress.textContent = '';
-    results.replaceChildren();
+    clearFileCheck();
     if (!files.length) return;
+    $('verify-clear').hidden = false;
     if (!window.crypto?.subtle) {
       progress.textContent = 'File checks need a secure connection and a browser with Web Crypto.';
       return;
     }
-    const required = Array.from($('required').children, el => Number(el.dataset.file));
+    const required = [...$('required').children];
     const sizes = new Set(expected.map(n => data.pins[n][0]));
     const found = new Set();
     for (const [index,file] of files.entries()) {
@@ -1639,11 +1733,25 @@
         const duplicate = matches.every(n => found.has(n));
         note = (duplicate ? 'Duplicate of ' : 'Matches ') + matches.map(n => '#'+n).join(', ');
         if (duplicate) note += '. Keep only one copy';
+        const ending = data.extras[matches[0]] ? '.zip' : '.jar';
+        if (!file.name.toLowerCase().endsWith(ending)) {
+          note += '. The contents match, but the filename needs to end in ' + ending;
+        }
         for (const n of matches) found.add(n);
       }
       node(results,'li',file.name+' — '+note,matches.length ? '' : 'unmatched');
     }
-    const matched = required.filter(n => found.has(n)).length;
+    // Use the resolved rows so shared libraries and automatic Core picks appear once.
+    const missing = required.filter(row => !found.has(Number(row.dataset.file)));
+    for (const row of missing) {
+      const id = row.dataset.file;
+      const item = node($('missing-files'), 'li');
+      const name = row.querySelector('h3').textContent;
+      link(item, 'Download ' + name + ' · #' + id, row.querySelector('a.button').href);
+      if (data.builds[id]?.filename) node(item, 'small', data.builds[id].filename);
+    }
+    $('missing').hidden = !missing.length;
+    const matched = required.length - missing.length;
     progress.textContent = matched+' of '+required.length+' required files matched. '+(found.size-matched)+' optional.';
   });
   async function copy(text, label) {

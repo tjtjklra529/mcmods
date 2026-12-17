@@ -171,6 +171,29 @@ def add_history(data, projects, site):
     data["history"] = known
 
 
+def add_pack_context(data, projects):
+    """Keep catalog game versions and direct links, including earlier companion files."""
+    files = {f["id"]: f for p in projects for f in p["files"]}
+    owners = data["ownerByFile"]
+    linked = {n: set() for n in data["extras"]}
+    for mod, row in files.items():
+        for key, pack in row.items():
+            if key.endswith("PackId") and pack in linked:
+                linked[pack].add(mod)
+    for n, extra in data["extras"].items():
+        pack = files[n]
+        parent = pack["parentId"]
+        # One project can ship distinct packs, e.g. German names and appliance icons.
+        slots = [k for k, v in files[parent].items() if k.endswith("PackId") and v == n]
+        games = pack["gameVersions"]
+        if (len(slots) != 1 or owners.get(parent) != owners[n] or not games
+                or not set(pack.get("compatibleModFileIds", [])) <= linked[n]
+                or any(mod not in owners or files[mod]["role"] != "Primary"
+                       or not set(games).intersection(files[mod]["gameVersions"]) for mod in linked[n])):
+            raise ValueError(f"Check companion mod links and Minecraft versions for resource pack {n}")
+        extra.update(games=games, companions=sorted(linked[n]), slot=slots[0])
+
+
 def add_export_ids(data, projects):
     """Match both CurseForge IDs. Never derive a project from a ZIP or JAR name."""
     ids = set(data["builds"]) | set(data["extras"]) | set(map(int, data["history"]))
@@ -517,6 +540,7 @@ def build(projects, site):
         raise ValueError("Recheck the file hashes")
     add_history(data, projects, site)
     add_export_ids(data, projects)
+    add_pack_context(data, projects)
     data["serverFiles"] = server_files(data, projects, site)
     data["carryNotes"] = carry_notes(data, projects)
     data["carryUpgrade"] = site["CARRY_UPGRADE"]

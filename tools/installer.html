@@ -96,9 +96,20 @@
           <details id="verify">
             <summary>Check downloaded files</summary>
             <p id="file-help">Select your JARs and ZIPs together. Your browser checks each file’s size and SHA-256 against this list. Nothing is uploaded or run.</p>
-            <input id="files" type="file" accept=".jar,.zip" multiple aria-label="Choose files to check" aria-describedby="file-help">
-            <p id="progress" role="status"></p>
-            <ul id="results"></ul>
+            <div class="owned-controls">
+              <label class="file-picker">
+                <input id="files" type="file" accept=".jar,.zip" multiple autocomplete="off" class="sr-plan" aria-label="Choose files to check" aria-describedby="file-help">
+                <span>Choose files</span>
+              </label>
+              <button id="verify-clear" type="button" class="plain" hidden>Clear check</button>
+            </div>
+            <p id="progress" role="status" aria-atomic="true"></p>
+            <section id="missing" aria-labelledby="missing-heading" hidden>
+              <h3 id="missing-heading">Required files without a match</h3>
+              <p>Only the files you chose were checked. If you have another release, <a href="#check">check it separately</a> before switching.</p>
+              <ul id="missing-files"></ul>
+            </section>
+            <ul id="results" aria-label="Files checked against this plan"></ul>
           </details>
         </div>
       </div>
