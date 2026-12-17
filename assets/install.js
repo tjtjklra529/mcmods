@@ -165,14 +165,28 @@
     if (edition === 'complete' || (edition === 'core' && companion)) {
       if (manual) tips.push({
         key:'manual', label:'Porter cargo',
-        text:'On Fabric 1.19.2 a Porter can ignore blocks you drop. Sneak-use it with an empty hand to put blocks directly in its cargo.'
+        text:'On Fabric 1.19.2 a Porter can ignore blocks you drop. Sneak-use it with an empty hand to put blocks directly in its cargo. Nearby drops can merge. Have your Porter wait and use a chest to share blocks.'
       });
       else tips.push({
         key:'porter', label:'Porter pickups',
-        text:'If your Porter ignores a nearby block, look for a closer drop on a ledge or behind a wall. Pick that one up or clear the path. To load cargo yourself, sneak-use the Porter with an empty hand.'
+        text:'If your Porter ignores a nearby block, look for a closer drop on a ledge or behind a wall. Pick that one up or clear the path. To load cargo yourself, sneak-use the Porter with an empty hand. Nearby drops can merge. Have your Porter wait and use a chest to share blocks.'
       });
     }
     return tips;
+  }
+
+  // Match a single reviewed Workshop mod. The same game can have different recycling rules.
+  function recyclingTip(data, ids) {
+    const main = [...new Set(Array.from(ids, String))].filter(id => Object.hasOwn(data.recycling, id));
+    if (main.length !== 1) return null;
+    const file = main[0];
+    const risk = data.recycling[file] === 'unprotected';
+    const caution = risk ?
+      'This build can consume named pieces or erase stored data. Only recycle plain pieces. ' : '';
+    return {
+      file, label:'Recycling',
+      text:caution + 'The worktable and /workshop recycle share a batch size. To recycle one piece, make room for the return and run /workshop batch 1 first. You only get the base material back. Extra ingredients are lost.'
+    };
   }
 
   // The same game and loader can have both crafting-only and equippable Hearts.
@@ -356,7 +370,7 @@
     return identify(pins,candidates,file.size,hex);
   }
   if (typeof document === 'undefined') {
-    module.exports = {resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, workshopTips, cinderStart};
+    module.exports = {resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, workshopTips, recyclingTip, cinderStart};
     return;
   }
   const $ = id => document.getElementById(id);
@@ -704,14 +718,17 @@
     }
   }
 
-  function showWorkshopTips(parent, ids, heading) {
-    const tips = workshopTips(data, ids);
+  function showWorkshopTips(parent, ids, heading, recycleOnly = false) {
+    const tips = recycleOnly ? [] : workshopTips(data, ids);
+    const recycling = recyclingTip(data, ids);
+    if (recycling) tips.push(recycling);
     if (!tips.length) return [];
     const box = node(parent, 'details', '', 'workshop-tips');
     node(box, 'summary', heading + ' · ' + tips.map(t => t.label).join(' & '));
     return tips.map(tip => {
       const row = node(box, 'p');
-      row.dataset.workshopTip = tip.key;
+      if (tip.file) row.dataset.workshopRecycle = tip.file;
+      else row.dataset.workshopTip = tip.key;
       node(row, 'strong', tip.label);
       row.append(' ' + tip.text);
       return tip.label + ' · ' + tip.text;
@@ -879,10 +896,10 @@
       message(host, 'Earlier releases are shown for comparison. Back up your world and try current files in a separate profile before switching.');
     }
     showCarryUpgrade(host, found);
+    showWorkshopTips(host, found, 'Workshop tips for your files', !(canPlan && targets.length && !invalid));
     const target = targets.length && targets.every(t => t.startsWith('26.3|')) ? targets[0] : null;
     warnAboutLibraries(host, found, target);
     if (canPlan && targets.length && !invalid) {
-      showWorkshopTips(host, found, 'Workshop tips for your files');
       showCinderStart(host, found);
       const actions = node(host, 'div', '', 'actions');
       for (const target of targets) {
@@ -1016,7 +1033,7 @@
       showCarryUpgrade(results, required);
       warnAboutLibraries(results, required, pair);
       profileRequirements(results, requirements(data, pair, plan), loaderVersion);
-      if (plan) showWorkshopTips(results, required, 'Workshop tips for this export');
+      showWorkshopTips(results, required, 'Workshop tips for this export', !plan);
       if (plan) showCinderStart(results, required);
       const picked = new Set(plan ? [...plan.mods.map(m => m.id), ...plan.libraries] : []);
       const items = (heading, list, original) => {

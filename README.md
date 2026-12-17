@@ -30,6 +30,12 @@ Open **Cinder Tyrant · Summoning & rewards** on a matching checklist. One diagr
 
 `tools/cinder.json` maps each reviewed mod file ID to its reward and spacing. Only equippable releases include a Kiln Shard and the interactive dodge map link. For local checks and exports, use the actual recognized file, including an earlier one. Never infer the reward from the newest file, a resource pack or the server plugin. Check both the file hash and advice when adding a release. Run `node tools/check-cinder-start.cjs` with the same jsdom installation as the other planner tests.
 
+## Recycling in Grand Workshop
+
+The worktable and recycling command share a batch size. To try one piece, use a plain piece, keep room for the return and run /workshop batch 1 before /workshop recycle. The command returns only the base material. Matching drops on the ground can merge, so let your Porter wait and use a chest to hand blocks to another player.
+
+The installer checks 133 main files. A separate warning applies to 55 earlier builds that can recycle customized items. Only the matching Companions install or Complete gets the Porter advice. Run node tools/check-workshop-recycle.cjs with jsdom after changing the catalog.
+
 ## Moving an older Carry & Quarry world
 
 Moving a world from 1.20.4 or earlier to 1.20.5 or later? Back it up first. Cargo can go missing during the upgrade. In the old version, empty bindles and boat holds into ordinary chests. Remove attached crates and sails. Upgrade a copy and check it after a restart.

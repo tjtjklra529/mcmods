@@ -320,6 +320,17 @@ def workshop_notes(data):
     return table
 
 
+def recycling_notes(data):
+    """Use only the exact file identities checked by workshop_notes."""
+    blob = (ROOT / "tools/recycling.json").read_text("utf-8").encode()
+    if hashlib.sha256(blob).hexdigest() != "7c38e85b12d5d92bde7a23fc2b7fd8d1e3aa7bee64240e175737fa915e3ec62e":
+        raise ValueError("Check recycling behavior against the mod files")
+    table = json.loads(blob)
+    if set(table) != {key for key, row in data["workshop"].items() if row[0] != "addon"}:
+        raise ValueError("Review Workshop recycling on each new file")
+    return table
+
+
 def cinder_notes(data):
     """Only show a recipe and arena rule for reviewed Cinder Tyrant mod files."""
     table = json.loads((ROOT / "tools/cinder.json").read_text("utf-8"))
@@ -351,6 +362,7 @@ def build(projects, site):
     data["bindleNotes"] = bindle_notes(data, projects)
     data["runtime"] = runtime_requirements(data)
     data["workshop"] = workshop_notes(data)
+    data["recycling"] = recycling_notes(data)
     data["cinder"] = cinder_notes(data)
     encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace("&", "\\u0026")
     body = (ROOT / "tools/installer.html").read_text(encoding="utf-8").replace("{{DATA}}", encoded)
