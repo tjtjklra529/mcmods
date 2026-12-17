@@ -88,6 +88,12 @@ The site builder uses the same verified rows as the install planner. Refresh bot
 
 After rebuilding, run `node tools/check-file-plans.cjs` with jsdom available.
 
+## Identify server files
+
+Use [Check your setup](https://mcmods.esmp.app/install/#check) for local JARs and ZIPs. The checker identifies published plugins, optional artwork, Cinder Heart HUDs and combinations from the wiki builder. Choose a matching server to open its downloads or compare the exact file list in the guide. Older files and incompatible combinations link to the server checker.
+
+The client checklist keeps these files separate. Manifest entries need matching project and file IDs. Only a separate hash check identifies the bytes in the export. For the verified sizes and SHA-256 values see `tools/extra-files.json`. When updating them, check the archived release files, the combined ZIPs and the current server picker together. Run `node tools/check-server-files.cjs` and `node tools/check-companions.cjs` with jsdom after generating the pages.
+
 ## Check a CurseForge export
 
 Open [Check a CurseForge export](https://mcmods.esmp.app/install/#profile) and choose a client ZIP or a manifest.json. The reader compares the listed project and file IDs with the local catalog. For a ZIP it also checks JARs directly in the override folder’s `mods` directory against known sizes and SHA-256 hashes. The browser never uploads or runs selected files. Select **Open current checklist** to see a fresh setup using the recognized required mods. Checking an export leaves your current choices untouched.

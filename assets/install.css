@@ -94,6 +94,17 @@
 .file-picker span { display: inline-block; font-weight: 700; padding: .55rem 1rem; }
 .file-picker:hover span { background: #e6efcf; }
 .file-picker input:focus-visible + span { outline: 3px solid var(--copper); outline-offset: 3px; }
+.server-matches {
+  display: flex; flex-wrap: wrap; align-items: end; gap: .55rem 1.15rem;
+  padding: .8rem 1rem; margin-block: .85rem; background: var(--tint); border-left: .2rem solid var(--forest);
+}
+.server-matches label { display: grid; min-width: 0; gap: .3rem; font-weight: 700; }
+.server-matches select {
+  min-height: 2.8rem; min-width: 0; width: 100%; padding: .5rem; border: 1px solid #728575;
+  border-radius: .26rem; font-size: 1rem; font-weight: 500; background: var(--card);
+}
+.server-matches a { padding-block: .6rem; }
+[data-server-file] small { display: block; }
 #owned-count:empty, #owned-results:empty, #review:empty { display: none; }
 #owned-count { font-weight: 700; color: var(--forest); }
 #review .actions { margin: .85rem 0; }

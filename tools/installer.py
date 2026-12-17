@@ -414,6 +414,58 @@ def cinder_notes(data):
     return table
 
 
+def server_files(data, projects, site):
+    """Keep server files and the optional client HUD separate from mod picks."""
+    import runpy
+    index = {f["id"]: (p, f) for p in projects for f in p["files"]}
+    picker = runpy.run_path(str(ROOT / "tools/server_plan.py"))
+    choices = picker["selections"]([f for _, f in index.values()], index, site)
+    keys = {1823067: "c", 1822031: "h", 1822067: "u", 1822077: "u"}
+    routes = []
+    for plan in choices["plans"]:
+        files = {keys[index[p["jar"]][0]["id"]]: [p["jar"], p["pack"]] for p in plan["picks"]}
+        routes.append(dict(game=plan["game"], server=plan["server"], files=files))
+
+    records = (ROOT / "tools/extra-files.json").read_text(encoding="utf-8").encode()
+    if hashlib.sha256(records).hexdigest() != "023f6645479ee06b457714a27e5da0a64bda922aa7d414938edcc9cd9d884a52":
+        raise ValueError("Recheck plugin, artwork and HUD digests against the released archives")
+    pins = list(data["pins"].values()) + [h["pin"] for h in data["history"].values()]
+    seen = {digest for _, digest in pins}
+    items, combined = {}, []
+    for row in json.loads(records):
+        ident, digest = row["id"], row["sha256"]
+        if not re.fullmatch(r"[a-f0-9]{64}", digest) or digest in seen or row["bytes"] < 1:
+            raise ValueError("Invalid or duplicate file hash")
+        seen.add(digest)
+        if row["type"] == "combined":
+            if ident is not None or not any(r["game"] == row["game"] and set(row["keys"]) <= r["files"].keys()
+                                            for r in routes):
+                raise ValueError("Unknown locally built artwork")
+            combined.append(row)
+            continue
+        owner, file = index[ident]
+        role = {("c", "Optional client HUD"): "hud", ("h", "Resource pack"): "art",
+                ("c", "Resource pack"): "art"}.get((row["keys"], file["role"]))
+        if file["role"] == "Primary":
+            role = "art" if owner["id"] == 1822077 else "plugin"
+        if (row["type"] != role or row["keys"] != keys[owner["id"]] or file["channel"] != "Release"
+                or file["bytes"] != row["bytes"] or (file.get("sha256") and file["sha256"] != digest)
+                or ident in items or ident in data["ownerByFile"] or ident in data["libraries"]):
+            raise ValueError(f"Check file {ident} against its published project")
+        item = dict(row, project=owner["id"], path=site["local_route"](owner), games=file["gameVersions"])
+        if role == "hud":
+            item["loader"], = file["loaders"]
+        items[ident] = item
+    for route in routes:
+        for key, pair in route["files"].items():
+            for ident, kind in zip(pair, ("plugin", "art")):
+                file = items[ident]
+                if (file["keys"] != key or file["type"] != kind or file["historical"]
+                        or route["game"] not in file["games"]):
+                    raise ValueError(f"Check server artwork for {ident}")
+    return dict(items=items, combined=combined, routes=routes)
+
+
 def build(projects, site):
     data = manifest(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
@@ -424,6 +476,7 @@ def build(projects, site):
         raise ValueError("Recheck the file hashes")
     add_history(data, projects, site)
     add_export_ids(data, projects)
+    data["serverFiles"] = server_files(data, projects, site)
     data["carryNotes"] = carry_notes(data, projects)
     data["carryUpgrade"] = site["CARRY_UPGRADE"]
     data["bindleNotes"] = bindle_notes(data, projects)

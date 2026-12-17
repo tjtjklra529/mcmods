@@ -364,6 +364,42 @@
     return {targets, choices, repeats, oldEdition, overlap, canPlan, modCount: mods.length};
   }
 
+  // Server releases never enter the client mod or dependency indexes.
+  const editions = {
+    c: ['Cinder Tyrant', 'cinder-tyrant-server-edition'],
+    h: ['Heedless Horticulture', 'heedless-horticulture-server-edition'],
+    u: ['Useful Stuff', 'useful-stuff-server-tools']
+  };
+  function serverOptions(data, files) {
+    const active = [...new Set(files)].filter(f => f.type !== 'hud');
+    const keys = Object.keys(editions).filter(k => active.some(f => f.keys.includes(k)));
+    if (!keys.length || active.some(f => f.historical)) return [];
+    for (const key of keys) {
+      const art = active.filter(f => f.keys.includes(key) && f.type !== 'plugin');
+      if (art.length > 1 || art.some(f => f.type === 'combined' && f.keys !== keys.join(''))) return [];
+    }
+    const matches = data.serverFiles.routes.filter(r => keys.every(k => r.files[k]) && active.every(f =>
+      f.type === 'combined' ? f.game === r.game : r.files[f.keys][f.type === 'plugin' ? 0 : 1] === f.id));
+    return matches.map(r => {
+      const loader = r.server === 'Bukkit' ? 'CraftBukkit' : r.server;
+      const query = new URLSearchParams({game:r.game, loader:r.server, plugins:keys.map(k => editions[k][1]).join(',')});
+      const ids = i => keys.map(k => r.files[k][i]).join(',');
+      const guide = new URLSearchParams({mc:r.game, loader, jars:ids(0), art:ids(1)});
+      return {game:r.game, loader, path:'/server-plugins/?' + query + '#setup',
+        check:'https://wiki.mcmods.esmp.app/mods/' + editions[keys[0]][1] + '/?' + guide + '#server-files'};
+    });
+  }
+
+  function extraCatalog(data) {
+    const sizes = new Map(), pins = {};
+    for (const f of [...Object.values(data.serverFiles.items), ...data.serverFiles.combined]) {
+      if (!sizes.has(f.bytes)) sizes.set(f.bytes, new Map());
+      sizes.get(f.bytes).set(f.sha256, f);
+      if (f.id) pins[f.id] = [f.bytes, f.sha256];
+    }
+    return {sizes, pins};
+  }
+
   // Hosted entries are declarations. Only a separate local hash check identifies bundled bytes.
   function readProfile(text) {
     const bad = () => { throw new Error('Choose a CurseForge client export with a valid manifest.json.'); };
@@ -418,12 +454,18 @@
     const issues = new Set(), found = [], seen = new Set();
     const projects = new Set(Object.values(data.ownerByFile));
     const unresolved = new Set();
+    // Preserve the difference between an exported file ID and a verified local JAR.
+    const extra = new Map(), separate = data.serverFiles.items;
+    function remember(file) {
+      if (!extra.has(file.id)) extra.set(file.id, {file, bundled:0});
+      return extra.get(file.id);
+    }
     let outside = 0;
     if (!loader || !Object.hasOwn(data.rows, pair)) {
       issues.add('There’s no checklist for this Minecraft and loader combination. Use the version finder to compare other setups.');
     }
     for (const {fileID:id, projectID:project, required} of files) {
-      const owner = data.ownerByFile[id] ?? data.libraries[id]?.project;
+      const owner = data.ownerByFile[id] ?? data.libraries[id]?.project ?? separate[id]?.project;
       if (owner !== project) {
         if (owner !== undefined) issues.add('A file ID belongs to another project. Check the original export.');
         else if (required && projects.has(project)) issues.add('A required project has an unrecognized file. Review its release before choosing a replacement.');
@@ -436,6 +478,10 @@
         continue;
       }
       seen.add(id);
+      if (separate[id]) {
+        remember(separate[id]).required = required;
+        continue;
+      }
       const kind = data.libraries[id] ? 'library' : data.extras[id] ? 'pack' : 'mod';
       found.push({id, project, required, kind});
     }
@@ -444,6 +490,14 @@
     const bundled = new Set();
     let unknown = 0;
     for (const {id} of scan?.included || []) {
+      if (separate[id]) {
+        const record = remember(separate[id]);
+        record.bundled++;
+        if (record.bundled > 1 || record.required === true) {
+          issues.add('A server file or HUD appears more than once. Check for duplicate copies.');
+        }
+        continue;
+      }
       const library = data.libraries[id];
       const project = library?.project ?? data.ownerByFile[id];
       if (!project || data.extras[id]) {
@@ -476,7 +530,8 @@
     if (oldEdition) issues.add('An early Grand Workshop file predates Core and Complete. Choose an edition manually before moving a world.');
     if (overlap) issues.add('Complete already includes Core and the collections. Choose Complete alone or Core with individual collections.');
     if (repeats.size) issues.add('This export requires multiple releases of the same mod or library. Check the duplicate versions first.');
-    if (!modCount) issues.add('No required mods from this catalog were found. Optional entries and libraries don’t select mods.');
+    if (!modCount) issues.add(extra.size ? 'Server files and HUDs stay separate from the mod checklist. No required mods from this catalog were found.' :
+      'No required mods from this catalog were found. Optional entries and libraries don’t select mods.');
     else if (!targets.includes(pair) && loader && Object.hasOwn(data.rows, pair)) {
       issues.add('At least one required release lists a different Minecraft version or loader. Check the file links below.');
     }
@@ -490,19 +545,20 @@
     const conflicts = libraryConflicts(data, ids, game, plan);
     return {game, loader, loaderVersion, pair, found, outside, mismatches, conflicts,
       issues:[...issues, ...mismatches.concat(conflicts).map(w => w.text)], choices, plan:issues.size ? null : plan,
-      bundled, unknown, atelier:atelier?.id ?? null};
+      bundled, unknown, extra:[...extra.values()], atelier:atelier?.id ?? null};
   }
 
   async function checkFile(file, pins, candidates, current) {
-    if (!candidates?.length) return [];
+    const additional = other.sizes.get(file.size);
+    if (!additional && !candidates?.length) return {matches:[]};
     const bytes = await file.arrayBuffer();
-    if (!current()) return [];
+    if (!current()) return {matches:[]};
     const digest = new Uint8Array(await window.crypto.subtle.digest('SHA-256',bytes));
     const hex = Array.from(digest,byte => byte.toString(16).padStart(2,'0')).join('');
-    return identify(pins,candidates,file.size,hex);
+    return {matches:identify(pins,candidates || [],file.size,hex), extra:additional?.get(hex)};
   }
   if (typeof document === 'undefined') {
-    module.exports = {workshopPairs, resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, workshopTips, recyclingTip, hearthTip, cinderStart};
+    module.exports = {extraCatalog, serverOptions, workshopPairs, resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, workshopTips, recyclingTip, hearthTip, cinderStart};
     return;
   }
   const $ = id => document.getElementById(id);
@@ -1045,11 +1101,69 @@
     if (update && !invalid) history.replaceState(null,'',planURL());
   }
   const lookup = catalog(data);
+  const other = extraCatalog(data);
+  const wikiCheck = 'https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/#server-files';
+
+  function extraLabel(el, file, target) {
+    const {type, id, keys, games, loader} = file;
+    const project = [...keys].map(k => editions[k][0]).join(' + ');
+    const what = {plugin:'server plugin', art:'server artwork', combined:'combined artwork', hud:'client HUD'}[type];
+    const title = type === 'hud' ? 'Cinder Heart' : project;
+    const href = id ? file.path + '#file-' + id : wikiCheck;
+    el.dataset.serverFile = id || file.game + '/' + keys;
+    el.dataset.role = type;
+    link(el, title + ' ' + what + (id ? ' · #' + id : ''), href);
+    const version = (loader ? loader + ' · ' : '') + (games || [file.game]).join(' / ');
+    node(el, 'small', (file.historical ? 'Earlier release · ' : '') + version);
+    if (type === 'hud' && target && (!games.includes(target.game) || target.loader !== loader)) {
+      node(el, 'span', 'Different Minecraft version or loader', 'warning');
+    }
+  }
+
+  function extraHelp(host, files, previous) {
+    if (!files.length) return;
+    if (files.some(f => f.type === 'hud')) {
+      const p = message(host, 'The Cinder Heart HUD goes in the player’s mods folder. ');
+      link(p, 'Check the HUD and its requirements', 'https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-hud-and-resources/#check-your-pack');
+      if (new Set(files.filter(f => f.type === 'hud')).size > 1) {
+        node(host, 'p', 'Choose one HUD release for your Minecraft version and loader.', 'warning');
+      }
+    }
+    if (files.every(f => f.type === 'hud')) return;
+    if (files.some(f => f.type === 'plugin')) {
+      node(host, 'p', 'Server plugin JARs belong in the server’s plugins folder. Keep them out of the player’s mods folder.', 'warning');
+    }
+    if (files.some(f => f.type === 'art' || f.type === 'combined')) {
+      message(host, 'Keep artwork as a ZIP. Use resourcepacks for local artwork or let the server offer it on join.');
+    }
+    const routes = serverOptions(data, files);
+    if (!routes.length) {
+      const p = node(host, 'p', 'No current setup uses all these server files together. ', 'warning');
+      link(p, 'Compare files in the server guide', wikiCheck);
+      return;
+    }
+    const box = node(host, 'div', '', 'server-matches');
+    const label = node(box, 'label', 'Matching server downloads');
+    const select = node(label, 'select');
+    for (const r of routes) select.add(new Option(r.loader + ' · Minecraft ' + r.game, r.path));
+    if (routes.some(r => r.path === previous)) select.value = previous;
+    const downloads = link(box, 'Get plugins and artwork', routes[0].path);
+    const guide = link(box, 'Check this setup', routes[0].check);
+    function update() {
+      const route = routes[select.selectedIndex];
+      downloads.href = route.path;
+      guide.href = route.check;
+    }
+    update();
+    select.addEventListener('change', update);
+  }
+
   const ownFiles = $('owned-files'), forget = $('forget');
   let generation = 0, checked = [];
 
   function showFiles() {
     const list = $('owned-results'), host = $('review');
+    const previous = host.querySelector('.server-matches select')?.value;
     list.replaceChildren();
     host.replaceChildren();
     for (const badge of document.querySelectorAll('.planned-file .in-hand')) badge.remove();
@@ -1059,7 +1173,9 @@
     const {targets, choices, repeats, oldEdition, overlap, canPlan, modCount} = review(data, lookup.index, ids);
     const describe = target => target.split('|').reverse().join(' ');
     const warn = text => node(host, 'p', text, 'warning');
-    if (ids.length !== found.size) warn('Some files are identical. Keep one copy of each.');
+    const extras = checked.map(f => f.extra).filter(Boolean);
+    extraHelp(host, extras, previous);
+    if (ids.length !== found.size || new Set(extras).size < extras.length) warn('Some files are identical. Keep one copy of each.');
     if (repeats.size) warn('You picked different releases of the same mod or library. Check which one belongs in this profile.');
     if (oldEdition) warn('An early Grand Workshop build has no Core or Complete edition. Review it separately before moving a world.');
     if (overlap) warn('Complete already includes Workshop Core and the individual collections. Choose one edition.');
@@ -1111,9 +1227,20 @@
     if (rows.length) {
       message(host, 'Exact matches in your plan · ' + count + ' of ' + rows.length + ' required files.');
     }
-    for (const {id, name, error} of checked) {
+    for (const {id, name, error, extra} of checked) {
       const li = node(list, 'li');
       node(li, 'bdi', name);
+      if (extra) {
+        const label = node(li, 'div');
+        extraLabel(label, extra, targets.length === 1 ? {game:targets[0].split('|')[0], loader:targets[0].split('|')[1]} : null);
+        const folder = {plugin:'Server · plugins', art:'Artwork ZIP', combined:'Locally built ZIP', hud:'Client · mods'};
+        const extension = extra.type === 'art' || extra.type === 'combined' ? '.zip' : '.jar';
+        const note = seen.has(extra) ? 'Identical copy' :
+          !name.toLowerCase().endsWith(extension) ? 'Restore the ' + extension + ' extension' : '';
+        node(li, 'span', note || folder[extra.type], note || extra.type === 'plugin' ? 'warning' : '');
+        seen.add(extra);
+        continue;
+      }
       if (!id) {
         node(li, 'span', error || 'No exact match in this catalog', 'warning');
         continue;
@@ -1173,18 +1300,18 @@
     const token = generation, results = [];
     for (const [i, file] of files.entries()) {
       status.textContent = 'Checking file ' + (i+1) + ' of ' + files.length + '…';
-      let matches, error;
+      let matches, extra, error;
       try {
-        matches = await checkFile(file, lookup.pins, lookup.sizes.get(file.size), () => token === generation);
+        ({matches, extra} = await checkFile(file, lookup.pins, lookup.sizes.get(file.size), () => token === generation));
       } catch {
         error = 'Unable to read or check this file';
       }
       if (token !== generation) return;
       if (matches?.length > 1) error = 'Multiple matches. Check the source of this file.';
-      results.push({name: file.name, id: matches?.length === 1 ? matches[0] : null, error});
+      results.push({name: file.name, id: matches?.length === 1 ? matches[0] : null, extra, error});
     }
     checked = results;
-    status.textContent = results.filter(r => r.id).length + ' of ' + results.length + ' recognized.';
+    status.textContent = results.filter(r => r.id || r.extra).length + ' of ' + results.length + ' recognized.';
     showFiles();
   });
   function setupProfileCheck() {
@@ -1199,10 +1326,11 @@
       clear.hidden = true;
     }
     const pins = Object.fromEntries(Object.entries(lookup.pins).filter(([id]) => !data.extras[id]));
-    function display({game, loader, loaderVersion, pair, found, outside, issues, choices, plan, atelier, mismatches, conflicts, bundled, unknown}, scan) {
+    Object.assign(pins, other.pins);
+    function display({game, loader, loaderVersion, pair, found, outside, issues, choices, plan, atelier, mismatches, conflicts, bundled, unknown, extra}, scan) {
       const knownGame = data.games.includes(game) ? 'Minecraft ' + game : 'Unlisted Minecraft version';
       status.textContent = knownGame + ' · ' + (loader || 'Unlisted loader') + ' · ' +
-        found.length + (found.length === 1 ? ' file recognized' : ' files recognized');
+        (found.length + extra.length) + (found.length + extra.length === 1 ? ' file recognized' : ' files recognized');
       if (loaderVersion) message(results, 'Loader in export · ' + loader + ' ' + loaderVersion);
       if (!scan.zip) {
         message(results, 'Manifest only. Choose the client ZIP to check for bundled JARs too.');
@@ -1218,6 +1346,21 @@
           if (scan.skipped) notes.push(scan.skipped + ' could not be checked');
           node(results, 'p', notes.join(' · ') + '. Review these JARs separately before starting Minecraft.', 'warning');
         }
+      }
+      if (extra.length) {
+        node(results, 'h3', 'Server files and client HUDs');
+        const list = node(results, 'ul');
+        for (const row of extra) {
+          const li = node(list, 'li');
+          extraLabel(node(li, 'div'), row.file, {game, loader});
+          const notes = [];
+          if (row.required !== undefined) notes.push(row.required ? 'Listed in manifest' : 'Optional in manifest');
+          if (row.bundled) notes.push('Bundled in mods' + (row.bundled > 1 ? ' × ' + row.bundled : ''));
+          node(li, 'small', notes.join(' · '));
+          if (row.bundled && row.file.type === 'art') node(li, 'span', 'Artwork in mods. Restore the .zip extension.', 'warning');
+        }
+        const active = extra.filter(row => row.required || row.bundled);
+        extraHelp(results, active.map(row => row.file));
       }
       if (atelier) {
         const note = message(results, 'These file IDs match ');
@@ -1318,7 +1461,7 @@
     } else if (location.hash === '#find') {
       $('find').open = true;
       $('find').scrollIntoView?.({block:'start'});
-    } else if (location.hash === '#check') {
+    } else if (location.hash === '#check' || location.hash === '#owned-files') {
       $('check').open = true;
       $('check').scrollIntoView?.({block: 'start'});
     }
@@ -1343,8 +1486,17 @@
       let matches = [];
       let note = 'No match in this plan';
       try {
-        if (sizes.has(file.size)) {
-          matches = await checkFile(file, data.pins, expected, () => current === revision);
+        if (sizes.has(file.size) || other.sizes.has(file.size)) {
+          const result = await checkFile(file, data.pins, expected, () => current === revision);
+          if (current !== revision) return;
+          matches = result.matches;
+          if (result.extra) {
+            const li = node(results, 'li', '', 'unmatched');
+            node(li, 'bdi', file.name);
+            extraLabel(node(li, 'div'), result.extra, {game:game.value, loader:loader.value});
+            link(li, 'Check separately', '#check');
+            continue;
+          }
         }
       } catch {
         note = 'Unable to read or check this file';

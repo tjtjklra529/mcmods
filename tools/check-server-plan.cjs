@@ -74,13 +74,11 @@ function latest(game, loader) {
   return top;
 }
 
-// Two Paper 0.0.5 builds reuse earlier artwork without listing it on the file card.
-const extraArt = new Map([[10018380, 9747796], [10018358, 9747630]]);
 function artwork({f, card}, pair) {
   const links = all(card, '[data-companion]').filter(el => el.dataset.companion.split('|').includes(pair))
     .flatMap(el => all(el, 'a')).filter(a => /optional artwork/i.test(a.textContent));
-  assert.ok(links.length <= 1);
-  const pack = files.get(links.length ? Number(links[0].href.split('/').pop()) : extraArt.get(f.id));
+  assert.equal(links.length, 1, 'Expected one artwork link for ' + f.id + ' ' + pair);
+  const pack = files.get(Number(links[0].href.split('/').pop()));
   assert.ok(pack?.filename.endsWith('.zip') && pack.gameVersions.includes(pair.split('~')[0]), f.id);
   return pack;
 }

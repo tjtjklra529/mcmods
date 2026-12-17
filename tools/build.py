@@ -109,8 +109,10 @@ def connect_server_artwork(file_index):
     """Relate exact published files without adding server loaders to client pack metadata."""
     rows = json.loads((ROOT / "tools/server-artwork.json").read_bytes())
     rows.extend(f["serverArtworkHost"] for _, f in file_index.values() if f.get("serverArtworkHost"))
+    import runpy
+    reused = runpy.run_path(str(ROOT / "tools/server_plan.py"))["REUSED"]
     for _, plugin in file_index.values():
-        if pack_id := plugin.get("existingServerArtworkId"):
+        if pack_id := plugin.get("existingServerArtworkId", reused.get(plugin["id"])):
             host, = (row for row in rows if row["pack"] == pack_id)
             if plugin["id"] not in host["plugins"]:
                 host["plugins"].append(plugin["id"])
@@ -916,7 +918,11 @@ def file_row(f, names, file_index, pack_library=False, checklist=""):
         for pack, pairs in f["serverArtwork"]:
             versions = ", ".join(sorted({g for g, _ in pairs}, key=natural, reverse=True))
             scoped = attrs(companion=[f"{g}~{l}" for g, l in pairs])
-            pack_link += f'<p {scoped}><a href="{url(pack["downloadUrl"])}">Download optional artwork for {h(versions)}</a></p>'
+            pack_link += f'<p {scoped}><a href="{url(pack["downloadUrl"])}">Download optional artwork for {h(versions)}</a>'
+            artwork_owner, _ = file_index[pack["id"]]
+            if artwork_owner["id"] == 1822077:
+                pack_link += f' · <a href="{local_route(artwork_owner)}#file-{pack["id"]}">ZIP details</a>'
+            pack_link += '</p>'
     elif "optionalPackId" in f:
         _, pack = file_index[f["optionalPackId"]]
         link_label = "Download optional artwork"
@@ -1184,9 +1190,9 @@ def main():
     names = {p["id"]:p for p in projects}
     file_index = {f["id"]: (p, f) for p in projects for f in p["files"]}
     import runpy
+    connect_server_artwork(file_index)
     plan = runpy.run_path(str(ROOT / "tools/installer.py"))["build"](projects, globals())
     checklists = file_checklists(plan)
-    connect_server_artwork(file_index)
     bundles = catalog["bundledCollections"]
     for item in bundles:
         if not any(f["id"] == item["fileId"] and f.get("edition") == "Complete" and f["downloadUrl"] == item["downloadUrl"]

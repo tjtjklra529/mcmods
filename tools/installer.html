@@ -40,7 +40,7 @@
   </details>
   <details class="owned" id="check">
     <summary>Already have files? Check your setup</summary>
-    <p id="owned-help">Choose mod JARs, libraries and resource packs from one profile. Your browser checks the files here by size and SHA-256. Nothing is uploaded or run.</p>
+    <p id="owned-help">Choose mod JARs, libraries or resource packs. You can also identify server plugins and Cinder Heart HUDs. Your browser checks the files here by size and SHA-256. Nothing is uploaded or run.</p>
     <div class="owned-controls">
       <label class="file-picker">
         <input id="owned-files" type="file" accept=".jar,.zip" multiple autocomplete="off" class="sr-plan" aria-describedby="owned-help">
@@ -109,7 +109,7 @@
     <p>It matches current CurseForge files by Minecraft version and loader, adds required libraries and checks for overlapping Grand Workshop editions. You still need the loader itself. Check each mod’s guide for its setup steps.</p>
     <p>The loader and Java line combines requirements from the selected files and their libraries. A plus sign means that version or later, within the range shown. Use the same Minecraft version throughout. Check the launcher’s Java setting before starting.</p>
     <p>A matching list doesn’t guarantee the mods have been tested together. Try a new profile first and back up your world before changing mods. Keep the collections your builds use.</p>
-    <p>The file check recognizes this catalog’s mod JARs and the libraries and optional packs used in current plans. It can identify a renamed file. A match confirms the file contents only. A different file could be another release or an unrelated project. File checks stay on this page and are left out of shared links.</p>
+    <p>The file check recognizes this catalog’s mod JARs, libraries and optional packs. It keeps server plugins, server artwork and client HUDs separate from mod checklists. It can identify a renamed file. A match confirms the file contents only. A different file could be another release or an unrelated project. File checks stay on this page and are left out of shared links.</p>
     <p>The export check compares file IDs and the primary loader. In a ZIP it also checks up to 64 JARs directly inside the override folder’s <code>mods</code> directory. It skips nested folders and limits checks to 16 MiB per JAR and 64 MiB in total. A matching JAR identifies that file only. It can’t verify the whole modpack, other overrides or your installed Java version.</p>
     <p>Use the separate <a href="/server-plugins/">server plugin</a> and <a href="/resource-packs/">resource pack</a> lists for those files.</p>
   </details>

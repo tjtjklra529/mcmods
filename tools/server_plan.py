@@ -84,7 +84,7 @@ def details(project, file, game, engine):
     return " ".join(notes)
 
 
-def panel(files, index, env):
+def selections(files, index, env):
     # Choose only after narrowing to an exact pair. A newer Paper build can coexist
     # with a different current Spigot or CraftBukkit file for the same project.
     candidates = defaultdict(lambda: defaultdict(list))
@@ -116,8 +116,11 @@ def panel(files, index, env):
             picks.append(dict(jar=jid, pack=pack["id"], note=details(project, jar, game, server)))
         java, = runtimes
         plans.append(dict(game=game, server=server, java=java, picks=picks))
-    data = json.dumps(dict(projects=projects, jars=jars, packs=packs, plans=plans),
-                      ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    return dict(projects=projects, jars=jars, packs=packs, plans=plans)
+
+
+def panel(files, index, env):
+    data = json.dumps(selections(files, index, env), ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     return f'''<section data-server-plan hidden aria-label="Server setup">
 <p role="status" data-plan-status></p>
 <div data-choices></div>

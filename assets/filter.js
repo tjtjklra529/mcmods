@@ -42,6 +42,31 @@
     }
     link.href = target.pathname + target.search + target.hash;
   }
+  const serverProject = /^\/(?:projects|mods)\/(?:cinder-tyrant-server-(?:edition|hud-and-resources)|heedless-horticulture-server-edition|useful-stuff-server-(?:tools|resources))\/$/;
+  // Keep the original chapter and any pinned game or platform when changing filters.
+  const guides = [...document.querySelectorAll('.project-head a[href^="https://wiki.mcmods.esmp.app/mods/"], [data-record] a[href^="https://wiki.mcmods.esmp.app/mods/"]')]
+    .filter(link => serverProject.test(link.pathname))
+    .map(link => ({link, original: link.href, row: link.closest('[data-record]')}));
+  const serverPairs = [...document.querySelectorAll('[data-companion]:not([data-source])')]
+    .flatMap(el => el.dataset.companion.split('|'));
+  function updateGuides(game, loader, conflict) {
+    for (const {link, original, row} of guides) {
+      link.href = original;
+      if (conflict || row?.hidden || (!game && !loader)) continue;
+      const target = new URL(original);
+      const pinned = target.searchParams.get('mc');
+      const version = game || pinned;
+      // The wiki needs a version first. Avoid client HUD loaders and unsupported pairs.
+      if (!version || (pinned && pinned !== version) || target.searchParams.has('loader')) continue;
+      if (!serverPairs.some(pair => loader ? pair === version + '~' + loader : pair.startsWith(version + '~'))) continue;
+      // A single Cinder JAR can link to separate chapters for two Minecraft versions.
+      if (target.hash.startsWith('#install-on-minecraft-') &&
+          target.hash !== '#install-on-minecraft-' + version.replaceAll('.', '-')) continue;
+      target.searchParams.set('mc', version);
+      if (loader) target.searchParams.set('loader', loader === 'Bukkit' ? 'CraftBukkit' : loader);
+      link.href = target.href;
+    }
+  }
   function showRequirements(download, game, loader) {
     const link = download.nextElementSibling;
     if (!link?.hasAttribute('data-required-files')) return;
@@ -113,6 +138,7 @@
       compatibility.textContent = filePlatformLabel(platforms);
       const details = document.createElement('a');
       details.href = project.local + '#file-' + id;
+      if (serverProject.test(project.local)) carryPlatform(details, game, loader);
       details.textContent = 'File details';
       const download = document.createElement('a');
       download.className = 'button';
@@ -239,6 +265,10 @@
       row.hidden = !matches;
       for (const companion of row.querySelectorAll('[data-companion]')) {
         companion.hidden = !companion.dataset.companion.split('|').some(pair => matchesPlatform(...pair.split('~')));
+        for (const link of companion.querySelectorAll('a[href^="/projects/"][href*="#file-"]')) {
+          const active = matches && !companion.hidden;
+          carryPlatform(link, active && selectedGame, active && selectedLoader);
+        }
       }
       const downloads = cardDownloads.get(row);
       if (downloads) {
@@ -282,6 +312,7 @@
       }
       if (matches) visible++;
     }
+    updateGuides(selectedGame, selectedLoader, conflict);
     for (const link of document.querySelectorAll('[data-library]')) {
       carryPlatform(link, selectedGame, selectedLoader);
     }
@@ -351,7 +382,13 @@
         const searchPacks = selectedKind === 'Resource pack' || (words.length && (!selectedKind || selectedKind === pack.dataset.kind));
         pack.hidden = !searchPacks || exactFiles.has(pack.dataset.id) || !words.every(word => pack.dataset.search.includes(word)) ||
           !pack.dataset.pairs.split('|').some(pair => matchesPlatform(...pair.split('~')));
-        if (!pack.hidden) packCount++;
+        if (!pack.hidden) {
+          const file = filesByNumber.get(pack.dataset.id);
+          if (file && serverProject.test(file.project.local)) {
+            carryPlatform(pack.querySelector('a[href^="/resource-packs/"]'), selectedGame, selectedLoader);
+          }
+          packCount++;
+        }
       }
       packResults.hidden = packCount === 0;
     }
