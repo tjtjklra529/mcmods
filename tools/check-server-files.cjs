@@ -39,8 +39,10 @@ for (const {game, server, picks} of setup.plans) {
     const plan = match([...jars, ...art]);
     assert.deepEqual(match(jars), plan);
     assert.deepEqual(match(art), plan);
-    assert.deepEqual(match([...jars, items[9747631]]), plan);
     const query = new URLSearchParams({game,loader:server,plugins:jars.map(f=>slugs[f.keys]).join(',')});
+    const clientQuery = new URLSearchParams(query);
+    if (keys.includes('c') && game !== '1.20.1') clientQuery.set('hud', 'choose');
+    assert.deepEqual(match([...jars, items[9747631]]), {...plan, path:'/server-plugins/?' + clientQuery + '#setup'});
     assert.equal(plan.path, '/server-plugins/?' + query + '#setup');
     const config = new URLSearchParams({mc:game,loader:plan.loader,
       jars:jars.map(f=>f.id).join(','),art:art.map(f=>f.id).join(',')});

@@ -521,13 +521,17 @@
     }
     const matches = data.serverFiles.routes.filter(r => keys.every(k => r.files[k]) && active.every(f =>
       f.type === 'combined' ? f.game === r.game : r.files[f.keys][f.type === 'plugin' ? 0 : 1] === f.id));
+    // Keep incompatible and conflicting HUDs visible until we choose a route.
+    // Dropping them here would silently add Fabric and its API to the checklist.
+    const clients = [...new Set(files.filter(f => f.type === 'hud'))];
     return matches.map(r => {
       const loader = r.server === 'Bukkit' ? 'CraftBukkit' : r.server;
       const query = new URLSearchParams({game:r.game, loader:r.server, plugins:keys.map(k => editions[k][1]).join(',')});
-      // A recognized client HUD can select the player's loader, never the server software.
-      const clients = [...new Set(files)].filter(f => f.type === 'hud' && !f.historical && f.games.includes(r.game));
-      if (keys.includes('c') && clients.length === 1 && clients[0].loader !== 'Fabric') {
-        query.set('hud', clients[0].loader);
+      if (keys.includes('c') && clients.length) {
+        const [hud] = clients;
+        const supported = clients.length === 1 && !hud.historical && hud.games.includes(r.game);
+        if (!supported) query.set('hud', 'choose');
+        else if (hud.loader !== 'Fabric') query.set('hud', hud.loader);
       }
       const ids = i => keys.map(k => r.files[k][i]).join(',');
       const guide = new URLSearchParams({mc:r.game, loader, jars:ids(0), art:ids(1)});
@@ -590,29 +594,73 @@
 
   // Compare exact manifest entries after bundled files have been identified.
   // Never apply a replacement release's dependencies to an older mod.
-  function optionalDependencies(data, found, pair, index, unresolved) {
+  function exportDependencies(data, found, pair, index, unresolved, checkedPlan, apiIssues) {
+    const [game, loader] = pair.split('|');
+    const warnings = [], missing = new Map();
+    const recommended = new Map();
+    if (checkedPlan) {
+      for (const id of checkedPlan.libraries) recommended.set(data.libraries[id].project, id);
+      const plannedCore = checkedPlan.mods.find(m => m.key === core);
+      if (plannedCore) recommended.set(data.ownerByFile[plannedCore.id], plannedCore.id);
+    }
     const active = new Set(unresolved), optional = new Map(), needed = new Map();
     for (const file of found) {
       // A language pack can have the same project ID as Workshop Core.
       if (file.kind === 'pack') continue;
-      if (file.required) active.add(file.project);
-      else optional.set(file.id, file.project);
+      if (!file.required) {
+        optional.set(file.id, file.project);
+        continue;
+      }
+      active.add(file.project);
+      // A matching Minecraft patch doesn't make a Fabric or Quilt API a Forge library.
+      if (file.kind === 'library' && (loader === 'Forge' || loader === 'NeoForge') &&
+          [306612, 634179, 400281].includes(file.project) && data.libraryGames[file.id]?.includes(game)) {
+        const name = data.libraries[file.id].name;
+        warnings.push({id:file.id, text:name + ' (#' + file.id + ') does not target ' + loader +
+          '. Check whether your pack needs this file before launching.'});
+      }
     }
     for (const {id, required, kind} of found) {
       const build = data.builds[id];
       if (!required || kind !== 'mod' || !build || !index.get(id)?.pairs.includes(pair)) continue;
       for (const dep of build.core ? [build.core, ...build.required] : build.required) {
         // Another required version may satisfy it, even if its ID is unknown.
-        if (!optional.has(dep) || active.has(optional.get(dep))) continue;
-        if (!needed.has(dep)) needed.set(dep, []);
-        needed.get(dep).push(index.get(id).title + ' #' + id);
+        const project = data.libraries[dep]?.project ?? data.ownerByFile[dep];
+        if (active.has(project)) continue;
+        const label = index.get(id).title + ' #' + id;
+        // For a fully inspected ZIP a second mod or HUD can raise the API floor.
+        // Preserve the original Core pin when checking optional declarations.
+        const pick = recommended.get(project);
+        const expected = pick && data.libraries[dep] ? pick : dep;
+        if (optional.has(expected)) {
+          if (!needed.has(expected)) needed.set(expected, []);
+          needed.get(expected).push(label);
+          continue;
+        }
+        if (!pick || apiIssues.some(w => w.mods?.includes(id) && w.pick === pick)) continue;
+        if (!missing.has(pick)) missing.set(pick, {mods:[], incompatible:new Set()});
+        const gap = missing.get(pick);
+        gap.mods.push(label);
+        for (const n of data.apiRules[id]?.bad || []) {
+          if (optional.get(n) === project) gap.incompatible.add(n);
+        }
       }
     }
-    return [...needed].map(([dep, mods]) => {
+    for (const [dep, mods] of needed) {
       const name = data.libraries[dep]?.name || data.projects[core].name;
-      return 'The export marks ' + name + ' #' + dep + ' as optional. The catalog lists it as a required dependency for ' +
-        mods.join(', ') + '. Check that a compatible release is enabled.';
-    });
+      warnings.push({id:dep, text:'The export marks ' + name + ' #' + dep +
+        ' as optional. Check that a compatible release is enabled for ' + mods.join(', ') + '.'});
+    }
+    for (const [pick, {mods, incompatible}] of missing) {
+      const project = data.libraries[pick]?.project ?? data.ownerByFile[pick];
+      const alternatives = [...optional].filter(([, p]) => p === project);
+      const notes = alternatives.map(([n]) => 'File #' + n + ' is optional' +
+        (incompatible.has(n) ? ' and does not meet the API requirement.' : '.'));
+      const text = 'The ZIP has no required or bundled copy of ' + index.get(pick).title + ' (#' + pick + '). ' +
+        mods.join(', ') + (mods.length === 1 ? ' needs' : ' need') + ' a compatible release. ' + notes.join(' ');
+      warnings.push({id:pick, pick, text:text.trim()});
+    }
+    return warnings;
   }
 
   function analyzeProfile(text, data, scan = null) {
@@ -727,13 +775,15 @@
     const mismatches = pairWarnings(data, ids, index);
     const conflicts = libraryConflicts(data, ids, game, plan);
     const packs = packWarnings(data, ids, game, index);
-    const optionalNotes = optionalDependencies(data, found, pair, index, unresolved);
     const clientIds = ids.concat(huds.map(r => r.file.id));
     const apiIssues = apiConflicts(data, clientIds, pair, loaderVersion, plan);
+    // A manifest alone or an unchecked JAR cannot rule out a bundled dependency.
+    const checkedPlan = scan?.zip && scan.inspected && !scan.skipped && !unknown && plan?.mods ? plan : null;
+    const dependencyIssues = exportDependencies(data, found, pair, index, unresolved, checkedPlan, apiIssues);
     const fileLoaders = exportLoaders(data, clientIds, pair, loaderVersion, index);
     const loaderIssues = fileLoaders.filter(c => c.text);
-    return {game, loader, loaderVersion, pair, found, outside, mismatches, conflicts, packs, apiIssues, fileLoaders,
-      issues:[...issues, ...optionalNotes, ...mismatches.concat(conflicts, packs, apiIssues, loaderIssues).map(w => w.text)], choices, plan:issues.size ? null : plan,
+    return {game, loader, loaderVersion, pair, found, outside, mismatches, conflicts, packs, apiIssues, fileLoaders, dependencyIssues,
+      issues:[...issues, ...dependencyIssues.concat(mismatches, conflicts, packs, apiIssues, loaderIssues).map(w => w.text)], choices, plan:issues.size ? null : plan,
       bundled, unknown, extra:[...extra.values()], atelier:atelier?.id ?? null};
   }
 
@@ -1570,7 +1620,7 @@
     }
     const pins = {...lookup.pins};
     Object.assign(pins, other.pins);
-    function display({game, loader, loaderVersion, pair, found, outside, issues, choices, plan, atelier, mismatches, conflicts, packs, apiIssues, fileLoaders, bundled, unknown, extra}, scan) {
+    function display({game, loader, loaderVersion, pair, found, outside, issues, choices, plan, atelier, mismatches, conflicts, packs, apiIssues, fileLoaders, dependencyIssues, bundled, unknown, extra}, scan) {
       const knownGame = data.games.includes(game) ? 'Minecraft ' + game : 'Unlisted Minecraft version';
       status.textContent = knownGame + ' · ' + (loader || 'Unlisted loader') + ' · ' +
         (found.length + extra.length) + (found.length + extra.length === 1 ? ' file recognized' : ' files recognized');
@@ -1621,7 +1671,16 @@
       for (const {id, text} of loaderIssues) {
         node(results, 'p', text, 'warning').dataset.fileLoaderIssue = id;
       }
-      const displayed = new Set(mismatches.concat(conflicts, packs, apiIssues, loaderIssues).map(w => w.text));
+      for (const {id, text, pick} of dependencyIssues) {
+        const note = node(results, 'p', text, 'warning');
+        note.dataset.exportDependency = id;
+        if (pick) {
+          const info = lookup.index.get(pick);
+          note.append(' ');
+          link(note, 'Review file #' + pick, info.details || info.path + '#file-' + pick);
+        }
+      }
+      const displayed = new Set(mismatches.concat(conflicts, packs, apiIssues, loaderIssues, dependencyIssues).map(w => w.text));
       for (const issue of issues) {
         if (!displayed.has(issue)) node(results, 'p', issue, 'warning');
       }

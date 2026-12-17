@@ -220,8 +220,8 @@ async function run() {
     const choice = ids => new URL(route(ids).path,base).searchParams.get('hud');
     assert.equal(choice([server,client]),loader);
     assert.equal(choice([server,client,client]),loader);
-    assert.equal(choice([server,client,fabric]),null);
-    assert.equal(choice([server,loader==='Forge'?9967064:9859252]),null);
+    assert.equal(choice([server,client,fabric]),'choose');
+    assert.equal(choice([server,loader==='Forge'?9967064:9859252]),'choose');
     assert.equal(route([server,client]).check,route([server]).check);
     assert.equal(route([client]),undefined);
   }
