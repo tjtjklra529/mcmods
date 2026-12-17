@@ -66,6 +66,8 @@ Run `node tools/check-finder.cjs` with jsdom available after rebuilding the site
 
 ## Server plugin setups
 
+**Copy checklist** keeps the exact CurseForge JAR and optional artwork file numbers. The wiki validates each game, server, JAR and artwork pair before loading the selection. **Check your files** works for one to three plugins. **Combine artwork** appears only for two or three supported plugins. A new combination needs matching hashes in both wiki tools before it goes live.
+
 Open [Server plugins](https://mcmods.esmp.app/server-plugins/#setup), choose a version and server, then uncheck any projects you want to leave out. Copy setup link shares those project choices. The link always selects the latest listed releases for that server. Search by name or file number to browse earlier builds.
 
 The generator uses the same version and server pairs as the file library. It selects a release per project before matching optional client artwork. Two Cinder Tyrant releases reuse earlier artwork as documented in the [server guide](https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/#paper-revival-0-0-5). Keep the early untagged server runtimes in sync with the guides. Review new projects, unknown versions and conflicting artwork before updating the catalog. Run `node tools/check-server-plan.cjs` with jsdom after rebuilding the pages.

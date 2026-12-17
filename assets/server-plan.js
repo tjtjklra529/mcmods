@@ -14,6 +14,8 @@
   const field = el('plan-link');
   const result = el('copy-result');
   const controls = form.elements;
+  const copyList = el('copy-list');
+  const list = el('plan-list');
   let current;
   let revision = 0;
   let lastState, lastPair;
@@ -87,10 +89,14 @@
     }
   }
 
-  function wiki(project, plan, anchor) {
+  function wiki(project, plan, anchor, picks) {
     const url = new URL(project.wiki);
     url.searchParams.set('mc', plan.game);
     url.searchParams.set('loader', plan.server === 'Bukkit' ? 'CraftBukkit' : plan.server);
+    if (picks) {
+      url.searchParams.set('jars', picks.map(p => p.jar).join(','));
+      url.searchParams.set('art', picks.map(p => p.pack).join(','));
+    }
     url.hash = anchor;
     return url.href;
   }
@@ -136,25 +142,65 @@
     return li;
   }
 
+  function checklist(picks) {
+    const software = current.server === 'Bukkit' ? 'CraftBukkit (Bukkit listing)' : current.server;
+    const lines = [
+      'Pixistone (TurtleThePro820) · Server setup',
+      software + ' · Minecraft ' + current.game + ' · Java ' + current.java,
+      '',
+      el('install-note').textContent
+    ];
+    for (const pick of picks) {
+      const jar = jars[pick.jar], pack = packs[pick.pack];
+      const project = projects[jar.project];
+      lines.push('', project.name + ' ' + jar.version,
+        '[ ] Server JAR #' + pick.jar + ' · ' + jar.name, jar.url,
+        '[ ] Optional artwork #' + pick.pack + ' · ' + pack.name, pack.url,
+        'Setup guide', rows.querySelector('[data-jar="' + pick.jar + '"] [data-guide]').href);
+      if (pick.note) lines.push(pick.note);
+    }
+    lines.push('', el('art-note').textContent);
+    if (picks.length > 1) lines.push('Combine the artwork', el('combine').href);
+    lines.push('Check these exact files', el('check').href,
+      '', 'Latest releases for these plugins', field.value);
+    return lines.join('\n');
+  }
+
   function sync(changed = false) {
     revision++;
     const slugs = [];
-    let first;
     for (const li of rows.children) {
       const box = li.querySelector('input');
       for (const node of li.querySelectorAll('.sp-actions, .sp-note')) node.hidden = !box.checked;
-      if (!box.checked) continue;
-      slugs.push(box.value);
-      first ||= projects[jars[li.dataset.jar].project];
+      if (box.checked) slugs.push(box.value);
     }
-    const count = slugs.length;
+    const picks = current.picks.filter(p => slugs.includes(projects[jars[p.jar].project].slug));
+    const count = picks.length;
+    const check = el('check'), combine = el('combine');
     panel.querySelector('.sp-install').hidden = !count;
-    if (first) {
-      el('check').href = wiki(first, current, 'server-files');
-      el('combine').href = wiki(first, current, 'combine-packs');
+    combine.hidden = count < 2;
+    check.removeAttribute('href');
+    combine.removeAttribute('href');
+    if (count) {
+      const first = projects[jars[picks[0].jar].project];
+      check.href = wiki(first, current, 'server-files', picks);
+      if (count > 1) combine.href = wiki(first, current, 'combine-packs', picks);
     }
-    copy.disabled = field.hidden = !count;
+    const sharedFood = [1822031, 1822067].every(id => picks.some(p => jars[p.jar].project === id));
+    el('art-note').textContent = count < 2
+      ? 'Artwork is optional. Players can place the original ZIP in resourcepacks and enable it in game.'
+      : (sharedFood ? 'Heedless Horticulture and Useful Stuff both change cooked chicken and golden apples. Combine their artwork to keep both sets of food models. '
+        : 'To offer one artwork pack when players join, combine the optional ZIPs. ') +
+        'Enable the combined ZIP in resourcepacks and turn off the originals.';
+    if (picks.some(p => jars[p.jar].project === 1823067)) {
+      el('art-note').textContent += ' For the custom boss model, let Cinder Tyrant offer the ' +
+        (count > 1 ? 'combined ' : '') + 'ZIP. Everyone in the boss’s world must accept and load the server offer.';
+    }
+    el('art-note').classList.toggle('sp-conflict', sharedFood);
+    copyList.disabled = copy.disabled = field.hidden = !count;
     field.value = count ? setupURL(current, slugs) : '';
+    list.hidden = true;
+    list.value = count ? checklist(picks) : '';
     result.textContent = count ? count + (count === 1 ? ' plugin' : ' plugins') : 'Choose a plugin to share.';
     if (changed) {
       status.textContent = '';
@@ -179,7 +225,8 @@
     shortcuts.replaceChildren();
     rows.replaceChildren();
     status.textContent = '';
-    field.value = '';
+    field.value = list.value = '';
+    list.hidden = true;
     selection.hidden = true;
     panel.hidden = false;
     if (!current || searching) {
@@ -191,7 +238,7 @@
     if (initial.has('plugins')) {
       const saved = initial.get('plugins');
       include = saved ? saved.split(',') : [];
-      if (initial.getAll('plugins').length !== 1 || include.some(slug => !available.includes(slug))) {
+      if (initial.getAll('plugins').length !== 1 || new Set(include).size !== include.length || include.some(slug => !available.includes(slug))) {
         include = [];
         status.textContent = 'This link includes an unavailable plugin. Choose from the matching releases below.';
       }
@@ -207,18 +254,23 @@
   for (const type of ['change', 'input']) form.addEventListener(type, () => refresh());
   form.addEventListener('reset', () => setTimeout(() => refresh(), 0));
   field.addEventListener('click', () => field.select());
-  copy.addEventListener('click', async () => {
-    if (!field.value) return;
-    const version = revision;
+  list.addEventListener('click', () => list.select());
+  async function copyText(source, success) {
+    if (!source.value) return;
+    const version = ++revision;
+    list.hidden = true;
     try {
-      await navigator.clipboard.writeText(field.value);
-      if (version === revision) result.textContent = 'Link copied';
+      await navigator.clipboard.writeText(source.value);
+      if (version === revision) result.textContent = success;
     } catch {
       if (version !== revision) return;
-      field.focus();
-      field.select();
-      result.textContent = 'Copy the selected link';
+      source.hidden = false;
+      source.focus();
+      source.select();
+      result.textContent = source === field ? 'Copy the selected link' : 'Copy the selected checklist';
     }
-  });
+  }
+  copy.addEventListener('click', () => copyText(field, 'Link copied'));
+  copyList.addEventListener('click', () => copyText(list, 'Checklist copied'));
   refresh();
 })();

@@ -47,8 +47,16 @@ def artwork(file, pair, index):
     return pack
 
 
-def details(project, file, game):
+def details(project, file, game, engine):
     notes = []
+    if file["id"] in (9751674, 10018331):
+        notes.append("Plant generation starts enabled in new chunks. Check generation.enabled before exploring.")
+    if file["id"] == 10020665 and game != "1.20.1":
+        notes.append(f'The filename says 1.20.1. This JAR is also listed for {game}. Use the matching artwork shown here.')
+    if project["id"] == 1823067:
+        notes.append("Empty both hands of Hearts and Kiln Shards before opening chests or doors. A right-click can spend them.")
+    if file["id"] in (10018358,10018380,9982849,9983452,9983457,9983605,9982866):
+        notes.append("Set the pack URL and SHA-1 before using /cindertyrant pack.")
     if file["id"] == 9740555:
         notes.append("Choose the file marked Bukkit for CraftBukkit 26.1.2.")
     if project["id"] == 1823067 and "-0.0.5-" in file["filename"]:
@@ -56,7 +64,7 @@ def details(project, file, game):
     if file["id"] in (9977317, 9974886):
         notes.append("On this build, direct fireball hits and campfires still deal normal damage.")
     server = file.get("serverBuildsByGame", {}).get(game, {})
-    if server.get("paperChannel") == "alpha":
+    if engine == "Paper" and server.get("paperChannel") == "alpha":
         notes.append(f'Tested on Paper build {server["paper"]}, an alpha build.')
     return " ".join(notes)
 
@@ -90,7 +98,7 @@ def panel(files, index, env):
                                  wiki=f'{env["WIKI"]}/mods/{env["guide_slug"](project)}/')
             jars[jid] = dict(project=pid, version=version.group(1), name=jar["filename"], url=link(jar, ".jar"))
             packs[pack["id"]] = dict(name=pack["filename"], url=link(pack, ".zip"))
-            picks.append(dict(jar=jid, pack=pack["id"], note=details(project, jar, game)))
+            picks.append(dict(jar=jid, pack=pack["id"], note=details(project, jar, game, server)))
         java, = runtimes
         plans.append(dict(game=game, server=server, java=java, picks=picks))
     data = json.dumps(dict(projects=projects, jars=jars, packs=packs, plans=plans),
@@ -100,15 +108,18 @@ def panel(files, index, env):
 <div data-choices></div>
 <div data-selection hidden>
 <div class="sp-heading"><h3 data-plan-title></h3><span data-java></span></div>
-<p class="sp-intro">Uncheck any plugins you don’t need. The link opens the latest listed releases for your selection.</p>
+<p class="sp-intro">Choose your plugins. Copy the checklist for these exact files or share a link that follows the latest releases.</p>
 <ul data-plan-rows></ul>
 <div class="sp-install">
-<p>Back up your world and plugin settings. Test on a copy first. Stop the server, put one JAR per plugin in <strong>plugins</strong>, remove older copies of those JARs and restart.</p>
-<p>The artwork is optional. Players can put the ZIPs in <strong>resourcepacks</strong> or you can <a data-combine>offer one combined pack</a>. <a data-check>Check your files</a></p>
+<p data-install-note>Back up your world and plugin settings. Test on a copy first. Stop the server, put one JAR per plugin in <strong>plugins</strong>, remove older copies of those JARs and restart.</p>
+<p data-art-note></p>
+<p class="sp-checks"><a data-check>Check your files</a><a data-combine hidden>Combine artwork</a></p>
 </div>
-<div class="sp-share"><button type="button" class="button" data-copy-plan>Copy setup link</button>
+<div class="sp-share"><button type="button" class="button" data-copy-list>Copy checklist</button>
+<button type="button" class="button" data-copy-plan>Copy setup link</button>
 <input aria-label="Setup link" data-plan-link readonly spellcheck="false">
 <span role="status" data-copy-result></span></div>
+<textarea aria-label="Server checklist" data-plan-list readonly hidden spellcheck="false"></textarea>
 </div>
 </section>
 <script type="application/json" data-server-data>{data}</script>

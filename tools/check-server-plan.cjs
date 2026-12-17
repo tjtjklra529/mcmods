@@ -133,6 +133,31 @@ function check(v, game, loader, slugs = [...latest(game, loader).keys()]) {
   if (!slugs.length) return noPlan(v);
   const field = panel.querySelector('[data-plan-link]');
   assert.ok(field.readOnly && visible(panel, '[data-copy-plan]:enabled').length === 1);
+  const ids = rows.filter(r => r.querySelector('input').checked).map(r => +r.dataset.jar);
+  const art = ids.map(id => artwork([...expected.values()].find(e => e.f.id === id), pair).id);
+  const checkLink = visible(panel, 'a[data-check]')[0];
+  const combineLink = visible(panel, 'a[data-combine]')[0];
+  assert.equal(Boolean(combineLink), ids.length > 1, pair);
+  const checklist = panel.querySelector('[data-plan-list]').value;
+  assert.ok(checklist.includes(checkLink.href) && checklist.includes(field.value), pair);
+  for (const [anchor, link] of [['server-files', checkLink], ['combine-packs', combineLink]]) {
+    if (!link) continue;
+    const dest = new URL(link.href);
+    assert.equal(dest.hash, '#' + anchor);
+    assert.equal(dest.searchParams.get('mc'), game);
+    assert.equal(dest.searchParams.get('loader'), loader === 'Bukkit' ? 'CraftBukkit' : loader);
+    assert.equal(dest.searchParams.get('jars'), ids.join(','));
+    assert.equal(dest.searchParams.get('art'), art.join(','));
+    assert.ok(checklist.includes(link.href));
+  }
+  for (const id of [...ids, ...art]) {
+    const file = files.get(id);
+    assert.ok(checklist.includes(file.downloadUrl) && checklist.includes(file.filename));
+  }
+  assert.equal(checklist.includes('golden apples'), slugs.includes('heedless-horticulture-server-edition') &&
+    slugs.includes('useful-stuff-server-tools'));
+  assert.equal(checklist.includes('boss model'), slugs.includes('cinder-tyrant-server-edition'));
+  if (loader !== 'Paper') assert.ok(!checklist.includes('an alpha build'));
   const u = new URL(field.value);
   assert.equal(u.origin + u.pathname, base);
   assert.equal(u.hash, '#setup');
