@@ -47,6 +47,21 @@ def artwork(file, pair, index):
     return pack
 
 
+def pack_offer(pack, project, wiki):
+    """Use the exact published ZIP. A CurseForge download page cannot be used in config.yml."""
+    info = pack["hosting"]
+    name = pack["filename"]
+    if info["pack"] != pack["id"] or not re.fullmatch(r"[a-zA-Z0-9._-]+[.]zip", name):
+        raise ValueError(f"Check server artwork {pack['id']}")
+    direct = f"{wiki}/assets/{name}" if project == 1823067 else info["directUrl"]
+    url = urlparse(direct)
+    if (url.scheme != "https" or url.netloc not in {"wiki.mcmods.esmp.app", "edge.forgecdn.net", "mediafilez.forgecdn.net"}
+            or url.query or url.params or url.fragment or not url.path.endswith("/" + name)
+            or not re.fullmatch(r"[0-9a-f]{40}", info["sha1"])):
+        raise ValueError(f"Check server offer for {pack['id']}")
+    return dict(name=name, url=link(pack, ".zip"), direct=direct, sha1=info["sha1"])
+
+
 def details(project, file, game, engine):
     notes = []
     if file["id"] in (9751674, 10018331):
@@ -97,7 +112,7 @@ def panel(files, index, env):
             projects[pid] = dict(name=LABELS[pid], slug=project["slug"], image=env["cover_preview"](project)[0],
                                  wiki=f'{env["WIKI"]}/mods/{env["guide_slug"](project)}/')
             jars[jid] = dict(project=pid, version=version.group(1), name=jar["filename"], url=link(jar, ".jar"))
-            packs[pack["id"]] = dict(name=pack["filename"], url=link(pack, ".zip"))
+            packs[pack["id"]] = pack_offer(pack, pid, env["WIKI"])
             picks.append(dict(jar=jid, pack=pack["id"], note=details(project, jar, game, server)))
         java, = runtimes
         plans.append(dict(game=game, server=server, java=java, picks=picks))
@@ -113,6 +128,16 @@ def panel(files, index, env):
 <div class="sp-install">
 <p data-install-note>Back up your world and plugin settings. Test on a copy first. Stop the server, put one JAR per plugin in <strong>plugins</strong>, remove older copies of those JARs and restart.</p>
 <p data-art-note></p>
+<details data-pack-setup hidden>
+<summary>Offer the pack on join <span data-config-label></span></summary>
+<div class="sp-config-body">
+<p data-config-guide>Start the plugin once, then stop the server. Update the matching keys in the file below. Keep your other settings and avoid duplicate keys.</p>
+<label for="sp-config" data-config-path></label>
+<textarea id="sp-config" data-config rows="5" readonly spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="sp-config-actions"><button type="button" class="button" data-copy-config>Copy settings</button><span data-config-status role="status"></span></div>
+<p data-config-help></p>
+</div>
+</details>
 <p class="sp-checks"><a data-check>Check your files</a><a data-combine hidden>Combine artwork</a></p>
 </div>
 <div class="sp-share"><button type="button" class="button" data-copy-list>Copy checklist</button>

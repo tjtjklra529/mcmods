@@ -142,6 +142,48 @@
     return li;
   }
 
+  const configPanel = el('pack-setup');
+  const config = el('config');
+  const configStatus = el('config-status');
+  const copyConfig = el('copy-config');
+
+  function setOffer(picks) {
+    configStatus.textContent = config.value = '';
+    el('config-label').textContent = el('config-path').textContent = el('config-help').textContent = '';
+    configPanel.hidden = copyConfig.disabled = true;
+    configPanel.open = false;
+    if (picks.length !== 1) return;
+    const pick = picks[0], pack = packs[pick.pack];
+    const project = jars[pick.jar].project;
+    const folder = {1823067: 'CinderTyrant', 1822031: 'HeedlessHorticulture', 1822067: 'UsefulStuff'}[project];
+    if (!folder || !pack.direct || !/^[a-f0-9]{40}$/.test(pack.sha1)) return;
+    const url = JSON.stringify(pack.direct);
+    const hash = JSON.stringify(pack.sha1);
+    // Useful Stuff reads flat keys. The other two plugins use a nested resource-pack section.
+    const lines = project === 1822067
+      ? ['resource-pack-url: ' + url, 'resource-pack-sha1: ' + hash,
+        'offer-pack-on-join: true', 'require-resource-pack: false']
+      : ['resource-pack:', '  url: ' + url, '  sha1: ' + hash];
+    if (project === 1823067) lines.push('  offer-on-join: true');
+    config.value = lines.join('\n');
+    el('config-path').textContent = 'plugins/' + folder + '/config.yml';
+    el('config-label').textContent = 'ZIP #' + pick.pack;
+    el('config-help').textContent = (project === 1822031
+      ? 'Keep all 40 SHA-1 characters inside the quotes. A typo can skip the hash check. '
+      : '') + 'Use one pack sender. Restart the server and rejoin to check the offer.';
+    configPanel.hidden = copyConfig.disabled = false;
+  }
+
+  function combinedOffer(picks) {
+    const ids = picks.map(p => jars[p.jar].project);
+    const cinder = ids.includes(1823067);
+    const steps = ['For a server offer, host the combined ZIP at a direct HTTPS address. Use its own SHA-1 and let ' +
+      (cinder ? 'Cinder Tyrant' : 'Heedless Horticulture') + ' send it.'];
+    if (cinder && ids.includes(1822031)) steps.push('Clear the pack URL and SHA-1 in Heedless Horticulture.');
+    if (ids.includes(1822067)) steps.push('Set offer-pack-on-join to false in Useful Stuff.');
+    return steps.join(' ');
+  }
+
   function checklist(picks) {
     const software = current.server === 'Bukkit' ? 'CraftBukkit (Bukkit listing)' : current.server;
     const lines = [
@@ -161,6 +203,10 @@
     }
     lines.push('', el('art-note').textContent);
     if (picks.length > 1) lines.push('Combine the artwork', el('combine').href);
+    if (!configPanel.hidden) {
+      lines.push('', 'Optional pack on join · ZIP #' + picks[0].pack, el('config-guide').textContent,
+        el('config-path').textContent, '', config.value, '', el('config-help').textContent, '');
+    }
     lines.push('Check these exact files', el('check').href,
       '', 'Latest releases for these plugins', field.value);
     return lines.join('\n');
@@ -187,16 +233,21 @@
       if (count > 1) combine.href = wiki(first, current, 'combine-packs', picks);
     }
     const sharedFood = [1822031, 1822067].every(id => picks.some(p => jars[p.jar].project === id));
-    el('art-note').textContent = count < 2
-      ? 'Artwork is optional. Players can place the original ZIP in resourcepacks and enable it in game.'
-      : (sharedFood ? 'Heedless Horticulture and Useful Stuff both change cooked chicken and golden apples. Combine their artwork to keep both sets of food models. '
-        : 'To offer one artwork pack when players join, combine the optional ZIPs. ') +
-        'Enable the combined ZIP in resourcepacks and turn off the originals.';
-    if (picks.some(p => jars[p.jar].project === 1823067)) {
-      el('art-note').textContent += ' For the custom boss model, let Cinder Tyrant offer the ' +
-        (count > 1 ? 'combined ' : '') + 'ZIP. Everyone in the boss’s world must accept and load the server offer.';
+    const hasBoss = picks.some(p => jars[p.jar].project === 1823067);
+    const art = [];
+    if (count === 1) {
+      art.push(hasBoss
+        ? 'To use the custom boss model, have Cinder Tyrant offer the ZIP on join. Everyone in the boss’s world must accept and load it.'
+        : 'Artwork is optional. Players can enable the ZIP in resourcepacks, or you can offer it when they join.');
+    } else if (count > 1) {
+      if (sharedFood) art.push('Heedless Horticulture and Useful Stuff both change cooked chicken and golden apples.');
+      art.push('Combine the artwork and turn off the original ZIPs. For local artwork, enable only the combined ZIP in resourcepacks.');
+      art.push(combinedOffer(picks));
+      if (hasBoss) art.push('For the custom boss model, everyone in the boss’s world must accept and load the server offer.');
     }
+    el('art-note').textContent = art.join(' ');
     el('art-note').classList.toggle('sp-conflict', sharedFood);
+    setOffer(picks);
     copyList.disabled = copy.disabled = field.hidden = !count;
     field.value = count ? setupURL(current, slugs) : '';
     list.hidden = true;
@@ -228,6 +279,8 @@
     field.value = list.value = '';
     list.hidden = true;
     selection.hidden = true;
+    setOffer([]);
+    result.textContent = '';
     panel.hidden = false;
     if (!current || searching) {
       suggest(game, server, searching);
@@ -255,22 +308,27 @@
   form.addEventListener('reset', () => setTimeout(() => refresh(), 0));
   field.addEventListener('click', () => field.select());
   list.addEventListener('click', () => list.select());
+  config.addEventListener('click', () => config.select());
   async function copyText(source, success) {
     if (!source.value) return;
     const version = ++revision;
+    const message = source === config ? configStatus : result;
+    configStatus.textContent = '';
     list.hidden = true;
     try {
       await navigator.clipboard.writeText(source.value);
-      if (version === revision) result.textContent = success;
+      if (version === revision) message.textContent = success;
     } catch {
       if (version !== revision) return;
       source.hidden = false;
       source.focus();
       source.select();
-      result.textContent = source === field ? 'Copy the selected link' : 'Copy the selected checklist';
+      message.textContent = source === config ? 'Copy the selected settings' :
+        source === field ? 'Copy the selected link' : 'Copy the selected checklist';
     }
   }
   copy.addEventListener('click', () => copyText(field, 'Link copied'));
+  copyConfig.addEventListener('click', () => copyText(config, 'Settings copied'));
   copyList.addEventListener('click', () => copyText(list, 'Checklist copied'));
   refresh();
 })();
