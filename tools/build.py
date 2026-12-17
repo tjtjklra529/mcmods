@@ -497,6 +497,12 @@ def file_row(f, names, file_index, pack_library=False, checklist=""):
         if dep_url and dep_name:
             links = included if relation == "includes" else dependencies
             label = f'<a href="{url(dep_url)}">{h(dep_name)}</a>'
+            # dev.8 predates the lower API minimum of the newer 26.3 builds.
+            if f["id"] in (9127722, 9127724) and dep.get("projectId") == 306612:
+                assert games == ["26.3"] and loaders == ["Fabric"]
+                label = ('<a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/9078180">'
+                         'Fabric API 0.162.0+26.3 (#9078180)</a> or later for Minecraft 26.3. '
+                         'Replace #8882089 if installed. Keep only one Fabric API JAR.')
             # These three Forge 1.21.1 add-ons were also tested together with English r1.
             if f["id"] in (9975843, 9971993, 9982022) and dep.get("fileId") == 9858219:
                 owner, english = file_index[10018941]
