@@ -1,0 +1,27 @@
+{
+  "9861382": {
+    "name": "Fabric API",
+    "requires": ">=0.116.17+1.21.1",
+    "bad": [
+      6941910
+    ],
+    "good": [
+      8786256
+    ],
+    "wrongLoader": [],
+    "wrongProvider": []
+  },
+  "9747631": {
+    "name": "Fabric API",
+    "requires": ">=0.92.2",
+    "bad": [],
+    "good": [
+      5383715,
+      8784061
+    ],
+    "wrongLoader": [
+      5955603
+    ],
+    "wrongProvider": []
+  }
+}

@@ -22,6 +22,14 @@ The file and export checks flag a library when its declared Minecraft range excl
 
 Keep `tools/library-games.json` in sync with the root Fabric or Quilt dependency declarations in the pinned library JARs. Each list covers the reviewed game versions allowed by that declaration. Five files omit a root constraint. When the game list changes, review the entire table before updating the input and table digests in `tools/installer.py`. Run `node tools/check-library-games.cjs` after rebuilding.
 
+## File links and API versions
+
+Paste a CurseForge file or download link into the corresponding project, plugin or resource pack search. The download must belong to that project and match the active filters. On the homepage, [Grand Workshop Core for Forge 1.21](https://mcmods.esmp.app/?q=Grand+Workshop+Core+Forge+1.21#projects) keeps Core selected when opening the files or the planner. Searching for "boss" also finds Cinder Tyrant.
+
+The setup check compares API requirements in the selected mods and Cinder Heart HUDs with the actual library files. For example, on Minecraft 1.20.1, Fabric API #5383715 can be used with Cinder Tyrant #9966262, but Grand Workshop Core #9854559 needs #8784061. The check names the incompatible files, shows a matching release when one exists, and keeps suggestions for current versions separate. It ignores optional entries unless the JAR is bundled in the export.
+
+Keep tools/library-rules.json and tools/hud-rules.json aligned with the reviewed files. Each row lists known matching releases and explicit conflicts by file number. Check the original manifest and its bundled providers, then test the exact Minecraft and loader combination before updating a row. A missing row gives no compatibility verdict. Run the file URL, edition link and API rule suites after rebuilding.
+
 ## Grand Workshop advice
 
 The checklist, copied list, local file review and export review use the exact file IDs in `tools/workshop.json`. Each row contains the edition, Minecraft and loader pair, and flags for display buckets, respawn batches and manual Porter loading. A Core file requires the matching Companions add-on for Porter tips. Complete already includes the collection. Unlabelled builds never infer a Porter.

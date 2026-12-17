@@ -144,6 +144,65 @@
     return conflicts;
   }
 
+  // Compare exact published IDs independently of the suggested upgrade. The table
+  // contains only API conflicts established from the original mod and library JARs.
+  function apiConflicts(data, ids, pair, loaderVersion, plan) {
+    const found = new Set(ids);
+    const mods = [...found].filter(id => data.apiRules[id]);
+    const issues = [];
+    const [game, platform] = pair?.split('|') || [];
+    if (!mods.length && !loaderVersion) return [];
+    const {index} = catalog(data);
+    for (const id of found) {
+      const library = data.libraries[id];
+      if (!library) continue;
+      const label = library.name + ' (#' + id + ')';
+      const alternatives = new Map();
+      for (const mod of mods) {
+        const rule = data.apiRules[mod];
+        const reason = rule.bad.includes(id) ? 'version' : rule.wrongLoader.includes(id) ? 'loader' :
+          rule.wrongProvider.includes(id) ? 'provider' : null;
+        if (!reason) continue;
+        const key = index.get(mod)?.key;
+        const name = data.projects[key]?.name || index.get(mod)?.title || 'Cinder Heart HUD';
+        const subject = name + ' #' + mod;
+        const range = rule.requires.startsWith('>=') ? rule.requires.slice(2) + ' or later' :
+          rule.requires.replace(/^=/, '') + ' exactly';
+        const needs = rule.requires === '*' ? rule.name : rule.name + ' ' + range;
+        const text = reason === 'version' ? subject + ' requires ' + needs + '. ' +
+          (rule.requires.startsWith('>=') ? 'File #' + id + ' is too old (' + library.name + ').' : label + ' has a different API version.') :
+          reason === 'loader' ? label + ' is for Quilt. ' + subject + ' needs ' + needs + ' on Fabric.' :
+          label + ' does not provide the ' + rule.name + ' module required by ' + subject + '.';
+        if (!alternatives.has(rule.name)) {
+          const possible = rule.good.filter(n => mods.every(other => {
+            const also = data.apiRules[other];
+            return also.name !== rule.name || also.good.includes(n);
+          }));
+          const pick = possible.find(n => found.has(n)) || possible.find(n => plan?.libraries?.includes(n)) || possible[0];
+          alternatives.set(rule.name, {id, pick, present:found.has(pick), mods:[], messages:[]});
+        }
+        const warning = alternatives.get(rule.name);
+        warning.mods.push(mod);
+        warning.messages.push(text);
+      }
+      for (const warning of alternatives.values()) {
+        issues.push({...warning,text:warning.messages.join(' ')});
+      }
+      // A replacement may need a different loader from the user's actual library.
+      const quilt = library.project === 634179;
+      if (!loaderVersion || !data.libraryGames[id]?.includes(game) ||
+          (quilt ? platform !== 'Quilt' : platform !== 'Fabric' || library.project !== 306612)) continue;
+      const [, min, end] = data.runtime.libraries[id];
+      const exact = min && min === end;
+      const state = compareExport({min, end, exact}, loaderVersion);
+      if (state !== 'older' && state !== 'newer') continue;
+      const limit = exact ? min : state === 'older' ? min + ' or later' : 'below ' + end;
+      issues.push({id, loader:true, text:label + ' requires ' + platform + ' Loader ' + limit +
+        '. Your export lists ' + loaderVersion + '.'});
+    }
+    return issues;
+  }
+
   function libraryWarnings(ids, pair) {
     const files = new Set(ids);
     const notes = [];
@@ -543,8 +602,10 @@
     // Separate the exported IDs from the proposed current replacements.
     const mismatches = pairWarnings(data, ids, index);
     const conflicts = libraryConflicts(data, ids, game, plan);
-    return {game, loader, loaderVersion, pair, found, outside, mismatches, conflicts,
-      issues:[...issues, ...mismatches.concat(conflicts).map(w => w.text)], choices, plan:issues.size ? null : plan,
+    const huds = [...extra.values()].filter(r => r.file.type === 'hud' && (r.required || r.bundled));
+    const apiIssues = apiConflicts(data, ids.concat(huds.map(r => r.file.id)), pair, loaderVersion, plan);
+    return {game, loader, loaderVersion, pair, found, outside, mismatches, conflicts, apiIssues,
+      issues:[...issues, ...mismatches.concat(conflicts, apiIssues).map(w => w.text)], choices, plan:issues.size ? null : plan,
       bundled, unknown, extra:[...extra.values()], atelier:atelier?.id ?? null};
   }
 
@@ -558,7 +619,7 @@
     return {matches:identify(pins,candidates || [],file.size,hex), extra:additional?.get(hex)};
   }
   if (typeof document === 'undefined') {
-    module.exports = {extraCatalog, serverOptions, workshopPairs, resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, workshopTips, recyclingTip, hearthTip, cinderStart};
+    module.exports = {extraCatalog, serverOptions, workshopPairs, resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, apiConflicts, workshopTips, recyclingTip, hearthTip, cinderStart};
     return;
   }
   const $ = id => document.getElementById(id);
@@ -878,7 +939,7 @@
     }
   }
 
-  function profileRequirements(results, rules, loaderVersion) {
+  function profileRequirements(results, rules, loaderVersion, existingConflict) {
     if (!rules) return;
     const state = compareExport(rules, loaderVersion);
     const summary = node(results, 'section', '', 'runtime-review');
@@ -892,7 +953,9 @@
       unlisted:'This mod uses Fabric compatibility on Quilt. Its file doesn’t specify a Quilt Loader version.'
     }[state];
     if (warning) node(summary, 'p', warning, 'warning');
-    else message(summary, 'The loader version matches. Check Java in your launcher.');
+    else message(summary, existingConflict ?
+      'The loader matches this checklist. Resolve the file conflicts above before launching.' :
+      'The loader version matches. Check Java in your launcher.');
   }
 
   function showLibraryConflicts(parent, conflicts) {
@@ -911,8 +974,26 @@
     }
   }
 
+  function showApiIssues(parent, issues) {
+    for (const {id, text, pick, present, loader, mods} of issues) {
+      const note = node(parent, 'p', text, 'warning');
+      note.dataset.apiConflict = id;
+      if (mods?.some(mod => mod === 9127722 || mod === 9127724)) note.dataset.apiWarning = '';
+      if (loader) continue;
+      if (!pick) {
+        note.append(' Check the individual file requirements before combining these releases.');
+        continue;
+      }
+      const lib = data.libraries[pick];
+      note.append(present ? ' Keep the matching file you already selected, ' : ' Matching file · ');
+      link(note, lib.name + ' · #' + pick, lib.details);
+      note.append('.');
+    }
+  }
+
   function warnAboutLibraries(parent, ids, target) {
     for (const issue of libraryWarnings(ids, target)) {
+      if (issue.id && parent.querySelector('[data-api-conflict][data-api-warning]')) continue;
       const note = node(parent, 'p', issue.text, 'warning');
       note.dataset.apiWarning = '';
       if (!issue.id) continue;
@@ -1192,6 +1273,8 @@
     showHearth(host, found);
     // Infer the game from the selected JARs, independent of the planner menus.
     const games = new Set(targets.map(t => t.split('|')[0]));
+    const active = ids.concat(extras.filter(f => f.type === 'hud').map(f => f.id));
+    showApiIssues(host, apiConflicts(data, active));
     if (games.size === 1) {
       const target = targets[0];
       const current = canPlan && targets.length === 1 ? resolve(data, target, choices) : null;
@@ -1327,7 +1410,7 @@
     }
     const pins = Object.fromEntries(Object.entries(lookup.pins).filter(([id]) => !data.extras[id]));
     Object.assign(pins, other.pins);
-    function display({game, loader, loaderVersion, pair, found, outside, issues, choices, plan, atelier, mismatches, conflicts, bundled, unknown, extra}, scan) {
+    function display({game, loader, loaderVersion, pair, found, outside, issues, choices, plan, atelier, mismatches, conflicts, apiIssues, bundled, unknown, extra}, scan) {
       const knownGame = data.games.includes(game) ? 'Minecraft ' + game : 'Unlisted Minecraft version';
       status.textContent = knownGame + ' · ' + (loader || 'Unlisted loader') + ' · ' +
         (found.length + extra.length) + (found.length + extra.length === 1 ? ' file recognized' : ' files recognized');
@@ -1370,7 +1453,8 @@
       }
       showPairWarnings(results, mismatches);
       showLibraryConflicts(results, conflicts);
-      const displayed = new Set(mismatches.concat(conflicts).map(w => w.text));
+      showApiIssues(results, apiIssues);
+      const displayed = new Set(mismatches.concat(conflicts, apiIssues).map(w => w.text));
       for (const issue of issues) {
         if (!displayed.has(issue)) node(results, 'p', issue, 'warning');
       }
@@ -1379,7 +1463,7 @@
       const required = new Set(found.filter(f => f.required).map(f => f.id));
       showCarryUpgrade(results, required);
       warnAboutLibraries(results, required, pair);
-      profileRequirements(results, requirements(data, pair, plan), loaderVersion);
+      profileRequirements(results, requirements(data, pair, plan), loaderVersion, apiIssues.length > 0);
       showWorkshopTips(results, required, 'Workshop tips for this export', !plan);
       showHearth(results, required, atelier);
       if (plan) showCinderStart(results, required);

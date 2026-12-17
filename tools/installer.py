@@ -289,6 +289,35 @@ def library_games(data):
     return table
 
 
+def api_rules(data):
+    """Match the audited mod, HUD and API files to this catalog, including historical versions."""
+    keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
+    snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
+    version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
+    if hashlib.sha256(version).hexdigest() != '608f0df1abbb30a29e462f9b55abf72857b1ba65691e372cec33d1299b7b3ae3':
+        raise ValueError("Recheck API requirements after catalog changes")
+    table = {}
+    for filename, digest in (
+        ("library-rules.json", "b9cf274d1a11cfc15c4f39abf325fded89b6b55b0ff6ad683563cad757ec5190"),
+        ("hud-rules.json", "4994fda36eb2349c50da3c038a06e557f3756b680804fb5fe589d3bd2bf1e8dc"),
+    ):
+        raw = (ROOT / "tools" / filename).read_text(encoding="utf-8").encode()
+        if hashlib.sha256(raw).hexdigest() != digest:
+            raise ValueError("Review API declaration evidence for " + filename)
+        source = json.loads(raw)
+        if table.keys() & source.keys():
+            raise ValueError("Duplicate API requirement")
+        table.update(source)
+    mods = set(snapshot['builds']) | set(snapshot['history'])
+    huds = {k for k, item in snapshot['serverFiles']['items'].items() if item['type'] == 'hud'}
+    for release, rules in table.items():
+        ids = [n for c in ('good', 'bad', 'wrongLoader', 'wrongProvider') for n in rules[c]]
+        if (release not in mods | huds or not rules['good'] or len(set(ids)) != len(ids)
+                or any(str(n) not in snapshot['libraries'] for n in ids)):
+            raise ValueError("Review library choices for file " + release)
+    return table
+
+
 def runtime_requirements(data):
     """Match the audited file IDs, published bytes and loader-specific choices before rendering."""
     content = (ROOT / "tools/runtime.json").read_text(encoding="utf-8").encode()
@@ -482,6 +511,7 @@ def build(projects, site):
     data["bindleNotes"] = bindle_notes(data, projects)
     data["runtime"] = runtime_requirements(data)
     data["libraryGames"] = library_games(data)
+    data["apiRules"] = api_rules(data)
     data["workshop"] = workshop_notes(data)
     data["recycling"] = recycling_notes(data)
     data["hearth"] = hearth_notes(data)

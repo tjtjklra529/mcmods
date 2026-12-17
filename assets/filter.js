@@ -34,11 +34,15 @@
     if (!cardDownloads.has(card)) cardDownloads.set(card, []);
     cardDownloads.get(card).push({link, choices: JSON.parse(link.dataset.cardDownload || link.dataset.coreDownload)});
   }
-  function carryPlatform(link, game, loader) {
+  function carryPlatform(link, game, loader, edition) {
     const target = new URL(link.getAttribute('href'), location.origin);
     for (const [key, value] of [['game', game], ['loader', loader]]) {
       if (value) target.searchParams.set(key, value);
       else target.searchParams.delete(key);
+    }
+    if (target.pathname === '/projects/grand-workshop/') {
+      if (edition) target.searchParams.set('edition', edition);
+      else target.searchParams.delete('edition');
     }
     link.href = target.pathname + target.search + target.hash;
   }
@@ -82,13 +86,27 @@
     const title = download.title || download.textContent.replace(/^Download\s+/i, '');
     link.setAttribute('aria-label', 'Install requirements for ' + title);
   }
+  function curseFileLink(query) {
+    return query.match(/^https?:\/\/(?:www\.)?curseforge\.com(\/minecraft\/[a-z0-9-]+\/[a-z0-9-]+)\/(?:files|download)\/(\d+)\/?(?:[?#]\S*)?$/);
+  }
+  function requestedFile(query) {
+    const number = query.match(/^#?(\d{6,})$/);
+    if (number) return number[1];
+    const link = curseFileLink(query);
+    if (!link) return '';
+    // Match the row's own download. Dependency links and parent releases can mention other IDs.
+    const [, project, id] = link;
+    const row = document.getElementById('file-' + id);
+    const download = row?.querySelector('a.button[href*="/download/"]');
+    return download?.pathname === project + '/download/' + id ? id : 'unmatched';
+  }
   function exactFileMatches(query) {
     const number = query.match(/^#?(\d+)$/);
     if (number) {
       const entry = filesByNumber.get(number[1]);
       return entry ? [entry] : [];
     }
-    const link = query.match(/^https?:\/\/(?:www\.)?curseforge\.com(\/minecraft\/[a-z0-9-]+\/[a-z0-9-]+)\/(?:files|download)\/(\d+)\/?(?:[?#]\S*)?$/);
+    const link = curseFileLink(query);
     if (link) {
       const entry = filesByNumber.get(link[2]);
       return entry && new URL(entry.project.url).pathname === link[1] ? [entry] : [];
@@ -237,7 +255,7 @@
     const query = (form.elements.namedItem('q')?.value || '').trim().toLowerCase();
     // On file pages, match numbers against the file ID rather than a version,
     // a dependency or another project's link in the installation notes.
-    const fileNumber = !fileIndex && query.match(/^#?(\d{6,})$/)?.[1];
+    const fileNumber = !fileIndex && requestedFile(query);
     const {words, typed, conflict} = parseSearch(fileNumber ? '' : query);
     const selectedKind = form.elements.namedItem('kind')?.value;
     const selectedGame = typed.game || form.elements.namedItem('game')?.value;
@@ -245,22 +263,41 @@
     const matchesPlatform = (game, loader) => !conflict && (!selectedGame || selectedGame === game) && (!selectedLoader || selectedLoader === loader);
     const coreOnly = words.includes('core') && !words.includes('complete');
     const completeOnly = words.includes('complete') && !words.includes('core');
+    // "Hearthworks" also mentions Core, and Atelier includes Complete. Only treat a
+    // request for the edition itself as a filter on the main Workshop downloads.
+    const editionSearch = fileIndex && (coreOnly || completeOnly) && words.every(word =>
+      ['grand', 'workshop', 'grand-workshop', 'mod', 'core', 'complete', 'edition'].includes(word));
+    const edition = editionSearch ? (coreOnly ? 'Core' : 'Complete') : '';
+    if (edition) {
+      const index = words.indexOf('edition');
+      if (index >= 0) words.splice(index, 1);
+    }
+    const boss = words.includes('boss');
     const exactFiles = showExactFiles(query, selectedKind, selectedGame, selectedLoader, matchesPlatform);
     const matchesFilters = (facets, searchable) => !conflict && words.every(word => searchable.includes(word)) && controls.every(control => {
       const value = typed[control.name] || control.value;
       return control.name === 'q' || !value || (facets[control.name] || '').split('|').includes(value);
     });
     for (const row of rows) {
+      const downloads = cardDownloads.get(row);
+      const hasEdition = !edition || (downloads?.some(({link}) => link.hasAttribute('data-core-download')) &&
+        downloads.some(({link, choices}) => link.hasAttribute('data-core-download') === coreOnly &&
+          choices.some(pair => matchesPlatform(...pair))));
       const correctPair = !row.hasAttribute('data-pairs') || !selectedGame || !selectedLoader ||
         row.dataset.pairs.split('|').includes(selectedGame + '~' + selectedLoader);
       const bundles = [...row.querySelectorAll('[data-collections]')];
       for (const bundle of bundles) {
-        bundle.hidden = !bundle.dataset.builds.split('|').some(pair => matchesPlatform(...pair.split('~')));
+        bundle.hidden = edition === 'Core' || !bundle.dataset.builds.split('|').some(pair => matchesPlatform(...pair.split('~')));
         showRequirements(bundle, selectedGame, selectedLoader);
       }
       const compatibleBundle = bundles.find(bundle => !bundle.hidden);
-      const searchable = (row.dataset.search || '') + (compatibleBundle ? ' ' + compatibleBundle.dataset.collections : '');
-      const matches = (!fileNumber || row.id === 'file-' + fileNumber) &&
+      const description = row.dataset.search || '';
+      const bossRelease = boss && description.includes('cinder tyrant') && (fileIndex ?
+        downloads?.some(({choices}) => choices.some(pair => matchesPlatform(...pair))) :
+        row.dataset.role === 'Primary');
+      const searchable = description + (bossRelease ? ' boss' : '') +
+        (compatibleBundle ? ' ' + compatibleBundle.dataset.collections : '');
+      const matches = hasEdition && (!fileNumber || row.id === 'file-' + fileNumber) &&
         correctPair && matchesFilters(row.dataset, searchable);
       row.hidden = !matches;
       for (const companion of row.querySelectorAll('[data-companion]')) {
@@ -270,9 +307,8 @@
           carryPlatform(link, active && selectedGame, active && selectedLoader);
         }
       }
-      const downloads = cardDownloads.get(row);
       if (downloads) {
-        const collectionSearch = compatibleBundle && words.some(word => !row.dataset.search.includes(word));
+        const collectionSearch = compatibleBundle && words.some(word => !description.includes(word));
         for (const {link, choices} of downloads) {
           const choice = choices.find(([game, loader]) => matchesPlatform(game, loader));
           const otherEdition = downloads.length > 1 && (link.hasAttribute('data-core-download') ? completeOnly : coreOnly);
@@ -301,9 +337,9 @@
           }
         }
         for (const link of row.querySelectorAll('a[href^="/projects/"], a[href^="/collections/"]')) {
-          carryPlatform(link, selectedGame, selectedLoader);
+          carryPlatform(link, selectedGame, selectedLoader, edition);
           if (link.dataset.projectFiles) {
-            const filtered = selectedGame || selectedLoader;
+            const filtered = selectedGame || selectedLoader || edition;
             const label = filtered ? 'matching files' : 'all ' + link.dataset.projectFiles;
             link.textContent = filtered ? 'Matching files' : 'All ' + link.dataset.projectFiles;
             link.setAttribute('aria-label', 'Browse ' + label + ' for ' + row.querySelector('h3').textContent);
@@ -320,10 +356,10 @@
       const isPlugin = selectedLoader && ['Paper', 'Bukkit', 'CraftBukkit', 'Spigot'].includes(selectedLoader);
       link.hidden = Boolean(conflict || isPlugin || (selectedKind && selectedKind !== 'Mod'));
       carryPlatform(link, selectedGame, selectedLoader);
-      if (location.pathname === '/projects/grand-workshop/') {
-        const edition = typed.edition || form.elements.namedItem('edition')?.value;
+      if (fileIndex || location.pathname === '/projects/grand-workshop/') {
+        const choice = edition || typed.edition || form.elements.namedItem('edition')?.value;
         const dest = new URL(link.href);
-        if (edition === 'Core' || edition === 'Complete') dest.searchParams.set('mods', 'grand-workshop-' + edition.toLowerCase());
+        if (choice === 'Core' || choice === 'Complete') dest.searchParams.set('mods', 'grand-workshop-' + choice.toLowerCase());
         else dest.searchParams.delete('mods');
         link.href = dest.pathname + dest.search;
       }
@@ -342,7 +378,7 @@
       showRequirements(completeLink, selectedGame, selectedLoader);
     }
     for (const promo of promotions) {
-      promo.hidden = !matchesFilters(promo.dataset, promo.dataset.search);
+      promo.hidden = Boolean(edition) || !matchesFilters(promo.dataset, promo.dataset.search);
       for (const action of promo.querySelectorAll('[data-included-loader]')) {
         action.hidden = Boolean(selectedLoader && !action.dataset.includedLoader.split('|').includes(selectedLoader));
         showRequirements(action.querySelector('a'), selectedGame, selectedLoader);
@@ -350,7 +386,7 @@
     }
     let matchingBuildCount = 0;
     if (collections) {
-      const builds = collectionBuilds.filter(([game, loader, , channel, name, filename]) =>
+      const builds = fileNumber || edition ? [] : collectionBuilds.filter(([game, loader, , channel, name, filename]) =>
         matchesFilters({ game, loader, kind: 'Mod', role: 'Primary', channel },
           [collections.dataset.search, game, loader, name, filename].join(' ').toLowerCase()));
       matchingBuildCount = builds.length;
@@ -379,7 +415,8 @@
     let packCount = 0;
     if (packResults) {
       for (const pack of packRows) {
-        const searchPacks = selectedKind === 'Resource pack' || (words.length && (!selectedKind || selectedKind === pack.dataset.kind));
+        const searchPacks = !edition && (selectedKind === 'Resource pack' ||
+          (words.length && (!selectedKind || selectedKind === pack.dataset.kind)));
         pack.hidden = !searchPacks || exactFiles.has(pack.dataset.id) || !words.every(word => pack.dataset.search.includes(word)) ||
           !pack.dataset.pairs.split('|').some(pair => matchesPlatform(...pair.split('~')));
         if (!pack.hidden) {
@@ -407,7 +444,8 @@
         (!selectedKind || selectedKind === 'Mod') && (fileIndex || location.pathname === '/projects/cinder-tyrant/')) {
       const other = rows.find(row => row.dataset.pairs?.split('|').some(pair =>
         pair.startsWith(selectedGame + '~') && /~(?:Legacy|Ornithe) Fabric$/.test(pair)) &&
-        words.every(word => (row.dataset.search || '').includes(word)));
+        words.every(word => (row.dataset.search || '').includes(word) ||
+          (word === 'boss' && row.dataset.search?.includes('cinder tyrant'))));
       if (other) {
         const runtime = other.dataset.pairs.split('|').find(pair =>
           pair.startsWith(selectedGame + '~') && /~(?:Legacy|Ornithe) Fabric$/.test(pair)).split('~')[1];

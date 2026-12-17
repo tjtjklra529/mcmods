@@ -1098,7 +1098,7 @@ def project_page(p, names, collection_section, file_index, checklists):
     roles = sorted({f['role'] for f in files})
     if len(roles) > 1:
         selects += options("role", "File type", roles, "All files")
-    controls = filters("Search files", selects, "Version or filename")
+    controls = filters("Search files", selects, "Version, file or link")
     guide = WIKI + "/mods/" + guide_slug(p) + "/"
     planner = ""
     if label(p["kind"]) == "Mod":
@@ -1148,7 +1148,7 @@ def download_library(projects, names, file_index, plugins=False):
     body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / {title}</p>
 <header class="project-head"><div><h1>{title}</h1><p class="intro">{h(summary)}</p></div></header>
 <section class="library"{anchor}><div class="section-heading"><h2>{noun.title()} downloads</h2><p class="total" role="status" data-count="file">{file_count(len(rows))}</p></div>
-{filters(f"Search {noun}s",selector,f"{noun.title()} name or version")}{setup}<p class="empty" hidden data-empty>No {noun}s match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index,pack_library=not plugins) for f in files)}</ul></section>'''
+{filters(f"Search {noun}s",selector,"Name, file # or link")}{setup}<p class="empty" hidden data-empty>No {noun}s match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index,pack_library=not plugins) for f in files)}</ul></section>'''
     return page(title,summary,route,body,extra_head=extra_head)
 
 
