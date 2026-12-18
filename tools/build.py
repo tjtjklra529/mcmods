@@ -461,6 +461,85 @@ def file_runtimes(plan):
     return {i: [" or ".join(r["loaders"]), f'Java {r["java"]}'] for i, r in lines.items()}
 
 
+def release_requirements(plan, index):
+    """Match the actual archived JAR, including the API required by its Core."""
+    resolved = {}
+    for key, picks in plan["historicalRequirements"].items():
+        number = int(key)
+        game_pair, = plan["history"][key]["pairs"]
+        game, loader = game_pair.split("|")
+        pending = [i for i in picks if i in plan["libraries"]]
+        selected = {}
+        for file_id in picks:
+            if file_id in plan["libraries"]:
+                continue
+            if file_id not in plan["workshopPairs"].get(key, []):
+                raise ValueError(f"Unmatched Workshop Core {file_id} for {key}")
+            project, core = index[file_id]
+            if project["id"] != 1700306 or core.get("edition") != "Core" or selected:
+                raise ValueError(f"Unexpected edition on {key}")
+            selected[project["id"]] = (file_id, core["name"], core["downloadUrl"])
+            # The Forge 1.20.1 add-ons for Core 0.0.1 still need that archived Core.
+            if file_id in plan["builds"]:
+                pending.extend(plan["builds"][file_id]["required"])
+            else:
+                pending.extend(plan["historicalRequirements"][str(file_id)])
+        if (key in plan["workshopPairs"]) != bool(selected):
+            raise ValueError(f"Check the Core selection for {key}")
+        for file_id in dict.fromkeys(pending):
+            lib = plan["libraries"][file_id]
+            games = plan["libraryGames"].get(str(file_id))
+            if lib["project"] in selected or (games is not None and game not in games):
+                raise ValueError(f"Conflicting library {file_id} for {key}")
+            if lib["project"] == 306612 and loader not in ("Fabric", "Quilt"):
+                raise ValueError(f"Check the loader on {key}")
+            selected[lib["project"]] = (file_id, lib["name"], lib["url"])
+        # Preserve exact links supplied by the release, including upgrade choices.
+        # Fail if the archive review would silently remove a listed requirement.
+        existing = index[number][1]["dependencies"]
+        listed = {entry["projectId"]: entry for entry in existing}
+        if (len(existing) != len(listed) or listed.keys() - selected.keys() or
+                any(entry["relation"] != "Required dependency" for entry in existing)):
+            raise ValueError(f"Review the dependency listing for {key}")
+        links = []
+        for pid, (target, title, href) in selected.items():
+            entry = listed.get(pid, {})
+            if entry.get("fileId"):
+                if entry["fileId"] != target or not entry["fileUrl"].endswith(f"/files/{target}"):
+                    raise ValueError(f"Check the published link on {key}")
+                links.append(entry)
+            else:
+                links.append(dict(projectId=pid, relation="Required dependency", fileId=target,
+                                  fileLabel=title, fileUrl=href))
+        resolved[number] = links
+    return resolved
+
+
+def release_notes(plan, index):
+    """Give the same edition and cargo advice when opening a file link directly."""
+    notes = {}
+    for key, cores in plan["workshopPairs"].items():
+        file = index[int(key)][1]
+        # The Quilt and NeoForge 1.21 instructions and Forge English r1 already cover Complete.
+        explained = file.get("installGuide") and file["gameVersions"] == ["1.21"] and file["loaders"] in (["Quilt"], ["NeoForge"])
+        if not explained and int(key) not in (9975843, 9971993, 9982022):
+            notes[int(key)] = ["Using Complete? Skip this add-on and Core."]
+        if 9127724 in cores:
+            notes.setdefault(int(key), []).append(
+                'Keeping <a href="/projects/grand-workshop/#file-9127724">Core #9127724</a>? '
+                'Use Fabric API 0.162.0 or later for 26.3 instead. Keep only one API file.')
+    for key, (edition, pair, _, _, manual) in plan["workshop"].items():
+        number = int(key)
+        if edition == "unlabelled":
+            notes[number] = ["This file predates Core and Complete. Back up your world before changing editions."]
+        if (edition == "complete" and manual) or (edition == "addon" and pair == "1.19.2|Fabric"):
+            notes.setdefault(number, []).append(
+                "On Fabric 1.19.2 the Porter can miss blocks you drop. Sneak and use an empty hand "
+                "on your Porter to load its cargo directly.")
+    return {i: f'<p class="requirements" data-workshop-note="{i}">{" ".join(parts)}</p>'
+            for i, parts in notes.items()}
+
+
 def file_checklists(plan):
     """Offer a checklist only when the planner currently selects the same file."""
     setups = {}
@@ -524,7 +603,7 @@ def release_guides(file, route, label):
     return choices[0] if len(choices) == 1 else '<span class="file-actions">' + "".join(choices) + '</span>'
 
 
-def file_row(f, names, file_index, checklist="", runtime=None):
+def file_row(f, names, file_index, checklist="", runtime=None, requirements=None, note=""):
     channel = str(f["channel"])
     role = str(f.get("role") or "")
     games = f.get("gameVersions") or []
@@ -561,7 +640,7 @@ def file_row(f, names, file_index, checklist="", runtime=None):
     weight = (f'{size / 1048576:.1f} MiB' if size >= 1048576 else f'{size / 1024:.1f} KiB') if size else ''
     dependencies = []
     included = []
-    for dep in f.get("dependencies") or []:
+    for dep in (requirements if requirements is not None else f.get("dependencies") or []):
         relation = str(dep.get('relation','')).lower()
         if relation not in REQUIRED_RELATIONS and relation != "includes":
             continue
@@ -597,6 +676,7 @@ def file_row(f, names, file_index, checklist="", runtime=None):
             links.append(label)
     technical = h(words([x for x in [date, weight, *extra] if x]))
     requires = '<p class="requirements">Requires ' + ", ".join(dependencies) + "</p>" if dependencies else ""
+    requires += note
     if f.get("carryNeo121"):
         assert not f["dependencies"] and not f.get("optionalPackId") and "sourceFileId" not in f
         requires += ('<p>Use Java 21 and NeoForge 21.0.167. Put this JAR in the <code>mods</code> folder '
@@ -1185,7 +1265,7 @@ CARRY_UPGRADE = (
 )
 
 
-def project_page(p, names, collection_section, file_index, checklists, runtimes):
+def project_page(p, names, collection_section, file_index, checklists, runtimes, requirements, notes):
     files = sorted(p["files"], key=lambda f: (f["role"] == "Primary", f["role"] != "Source", f["date"], f["id"]), reverse=True)
     channels = [c for c in ("Release", "Beta", "Alpha") if any(f["channel"] == c for f in files)]
     channels += sorted({f["channel"] for f in files} - set(channels))
@@ -1219,7 +1299,7 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes)
 <p class="kind">{h(label(p["kind"]))}</p><h1>{h(p["name"])}</h1><p class="intro">{h(intro(p))}</p>{upgrade}
 <div class="action-set"><a class="text-link" href="{h(guide)}">Installation and guide</a><a class="text-link" href="{url(p["projectUrl"])}">CurseForge project</a>{planner}{horizon_link}</div></div></header>
 <section class="library" id="files"><div class="section-heading"><h2>Downloads</h2><p class="total" role="status" data-count="file">{file_count(len(files))}</p></div>{controls}
-<p class="empty" data-empty hidden>No files match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index,checklist=checklists.get(f["id"], ""),runtime=runtimes.get(f["id"])) for f in files)}</ul></section>{collection_section}'''
+<p class="empty" data-empty hidden>No files match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index,checklist=checklists.get(f["id"], ""),runtime=runtimes.get(f["id"]),requirements=requirements.get(f["id"]),note=notes.get(f["id"], "")) for f in files)}</ul></section>{collection_section}'''
     return page(p["name"] + " downloads", intro(p), local_route(p), body, preview=cover_preview(p))
 
 
@@ -1257,7 +1337,7 @@ def download_library(projects, names, file_index, plugins=False):
     return page(title,summary,route,body,extra_head=extra_head)
 
 
-def collection_downloads(project, verified):
+def collection_downloads(project, verified, notes):
     modules = verified["modules"]
     files = {f["id"]: f for f in project["files"]}
     builds = verified["builds"]
@@ -1273,7 +1353,7 @@ def collection_downloads(project, verified):
         requirement = f' · <a href="{url(library["url"])}">{h(library["label"])}</a>' if library else ''
         title = f'Minecraft {game} · {loader} · Complete {build["version"]}' if build.get("version") else f'Minecraft {game} · {loader}'
         choices.append(f'''<li class="file" id="file-{release["id"]}" data-record {attrs(game=game, loader=loader)}>
-<div><h3>{h(title)}</h3><p class="meta">{h(build["runtime"])}{requirement}</p></div>
+<div><h3>{h(title)}</h3><p class="meta">{h(build["runtime"])}{requirement}</p>{notes.get(release["id"], "")}</div>
 <a class="button" aria-label="Download Complete for {h(title)}" href="{url(release["downloadUrl"])}">Download Complete</a>
 <details><summary>File details</summary><p>{h(release["filename"])}</p><a href="{url(release["pageUrl"])}">Changelog on CurseForge</a></details></li>''')
     selector = options("game","Minecraft version",sorted({b["game"] for b in builds},key=natural,reverse=True),"All versions")
@@ -1298,6 +1378,8 @@ def main():
     connect_server_artwork(file_index)
     plan = runpy.run_path(str(ROOT / "tools/installer.py"))["build"](projects, globals())
     checklists = file_checklists(plan)
+    requirements = release_requirements(plan, file_index)
+    notes = release_notes(plan, file_index)
     runtimes = file_runtimes(plan)
     bundles = catalog["bundledCollections"]
     for item in bundles:
@@ -1312,12 +1394,12 @@ def main():
         out = ROOT / local_route(p).strip("/")
         out.mkdir(parents=True, exist_ok=True)
         section = collection_section if bundles and p["id"] == bundles[0]["parentProjectId"] else ""
-        (out / "index.html").write_text(project_page(p,names,section,file_index,checklists,runtimes), encoding="utf-8")
+        (out / "index.html").write_text(project_page(p,names,section,file_index,checklists,runtimes,requirements,notes), encoding="utf-8")
     for folder, plugins in (("resource-packs", False), ("server-plugins", True)):
         (ROOT / folder).mkdir(exist_ok=True)
         (ROOT / folder / "index.html").write_text(download_library(projects,names,file_index,plugins), encoding="utf-8")
     (ROOT / "collections").mkdir(exist_ok=True)
-    (ROOT / "collections/index.html").write_text(collection_downloads(names[1700306],workshop), encoding="utf-8")
+    (ROOT / "collections/index.html").write_text(collection_downloads(names[1700306],workshop,notes), encoding="utf-8")
     (ROOT / "index.html").write_text(homepage(projects,collection_section,workshop), encoding="utf-8")
     print(f"Built {len(projects)} project pages and {sum(len(p['files']) for p in projects)} file entries.")
 

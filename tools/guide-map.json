@@ -52,7 +52,7 @@
   "1700322": {
     "guide": "grand-workshop-companions",
     "title": "Grand Workshop: Companions",
-    "intro": "Assemble a copper Workshop Porter to carry nine stacks and collect the Workshop building pieces you drop while it follows you."
+    "intro": "Assemble a copper Workshop Porter to carry nine stacks. It can follow you, wait or collect dropped Workshop building pieces. On Fabric 1.19.2, load it by hand if it misses your drops."
   },
   "1700318": {
     "guide": "grand-workshop-cultivation",
