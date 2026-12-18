@@ -17,6 +17,11 @@
   const packRows = packResults ? [...packResults.querySelectorAll('[data-pack-match]')] : [];
   const fileResults = document.querySelector('[data-file-results]');
   const fileIndex = fileResults && JSON.parse(document.querySelector('[data-file-index]').textContent);
+  const projectKind = document.querySelector('.project-head .kind')?.textContent.trim();
+  // Match the same kind labels as the homepage cards, only for the main files.
+  function primaryKind(kind, role) {
+    return role === 'Primary' && kind ? ' ' + kind.toLowerCase() : '';
+  }
   const filesByNumber = new Map();
   const releases = new Set();
   function releaseNumbers(title, games) {
@@ -33,7 +38,8 @@
       const games = fileIndex.platforms[platforms].map(pair => pair.split('~')[0]);
       const versions = releaseNumbers(title, games);
       for (const version of versions) releases.add(version);
-      const search = [project.name, title, filename, fileIndex.roles[role]].join(' ').toLowerCase();
+      const search = [project.name, title, filename, fileIndex.roles[role]].join(' ').toLowerCase() +
+        primaryKind(project.kind, fileIndex.roles[role]);
       const entry = {project, file, versions, search};
       filesByNumber.set(String(file[0]), entry);
       const name = file[1].toLowerCase();
@@ -297,7 +303,10 @@
     }
   }
   function parseSearch(query) {
-    const tokens = query.split(/\s+/).filter(Boolean);
+    // Keep an explicit game marker for numbers that are also mod releases.
+    // Only collapse edition labels immediately before a whole game version.
+    const gamePrefix = /(^|\s)(?:(?:minecraft|mc)(?::?\s+java(?:\s+edition)?)?|java\s+edition)(?:\s+version)?(?::\s*|\s+)(?=v?(?:1|2[6-9])\.\d+(?:\.\d+)?[)\],:]*(?:\s|$))/g;
+    const tokens = query.replace(gamePrefix, '$1minecraft ').split(/\s+/).filter(Boolean);
     const words = [];
     const typed = {};
     let conflict = false;
@@ -342,11 +351,13 @@
         if (found) {
           const marked = found.key === 'game' && ['mc', 'minecraft'].includes(words.at(-1));
           if (marked) words.pop();
+          if (found.key === 'loader' && words.at(-1) === 'loader:') words.pop();
           // In "Complete for Fabric" the connector names no file. Otherwise
           // "for" accidentally matches Forge while hiding Fabric-only projects.
           if (['for', 'on'].includes(words.at(-1))) words.pop();
           terms.push({...found, explicit: marked || name !== phrase});
           i += n;
+          if (found.key === 'loader' && /^loader[)\],:]*$/.test(tokens[i])) i++;
           break;
         }
       }
@@ -431,7 +442,7 @@
       const bossRelease = boss && description.includes('cinder tyrant') && (fileIndex ?
         downloads?.some(({choices}) => choices.some(pair => matchesPlatform(...pair))) :
         row.dataset.role === 'Primary' || request.source || request.hud);
-      const searchable = description + (bossRelease ? ' boss' : '') +
+      const searchable = description + primaryKind(projectKind, row.dataset.role) + (bossRelease ? ' boss' : '') +
         (compatibleBundle ? ' ' + compatibleBundle.dataset.collections : '');
       const matches = hasEdition && (!fileNumber || row.id === 'file-' + fileNumber) &&
         correctPair && (fileIndex || !request.version ||

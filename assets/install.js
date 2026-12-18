@@ -531,7 +531,7 @@
     h: ['Heedless Horticulture', 'heedless-horticulture-server-edition'],
     u: ['Useful Stuff', 'useful-stuff-server-tools']
   };
-  function serverOptions(data, files) {
+  function serverOptions(data, files, profile) {
     const active = [...new Set(files)].filter(f => f.type !== 'hud');
     const keys = Object.keys(editions).filter(k => active.some(f => f.keys.includes(k)));
     if (!keys.length || active.some(f => f.historical)) return [];
@@ -544,14 +544,29 @@
     // Keep incompatible and conflicting HUDs visible until we choose a route.
     // Dropping them here would silently add Fabric and its API to the checklist.
     const clients = [...new Set(files.filter(f => f.type === 'hud'))];
+    // A server JAR can cover two patches with different client dependencies.
+    // Keep every server match but open the export's patch first.
+    if (profile) matches.sort((a, b) => Number(b.game === profile.game) - Number(a.game === profile.game));
+    let suggested;
+    if (profile && keys.includes('c') && !clients.length) {
+      suggested = Object.values(data.serverFiles.items).find(f => {
+        if (f.type !== 'hud' || f.historical || f.loader !== profile.loader || !f.games.includes(profile.game)) return false;
+        const [min, end] = data.exportLoaders[f.id] || [];
+        return compareExport({name:f.loader, min, end, exact:min === end}, profile.loaderVersion) === 'within';
+      });
+    }
     return matches.map(r => {
       const loader = r.server === 'Bukkit' ? 'CraftBukkit' : r.server;
       const query = new URLSearchParams({game:r.game, loader:r.server, plugins:keys.map(k => editions[k][1]).join(',')});
       if (keys.includes('c') && clients.length) {
         const [hud] = clients;
-        const supported = clients.length === 1 && !hud.historical && hud.games.includes(r.game);
+        const supported = clients.length === 1 && !hud.historical && hud.games.includes(r.game) &&
+          (!profile || (r.game === profile.game && hud.loader === profile.loader));
         if (!supported) query.set('hud', 'choose');
         else if (hud.loader !== 'Fabric') query.set('hud', hud.loader);
+      } else if (keys.includes('c') && profile) {
+        if (!suggested || r.game !== profile.game) query.set('hud', 'none');
+        else if (suggested.loader !== 'Fabric') query.set('hud', suggested.loader);
       }
       const ids = i => keys.map(k => r.files[k][i]).join(',');
       const guide = new URLSearchParams({mc:r.game, loader, jars:ids(0), art:ids(1)});
@@ -615,7 +630,7 @@
   // Shared HUD files can use different Fabric API releases for each game patch.
   // Compare exact manifest entries after bundled files have been identified.
   // Never apply a replacement release's dependencies to an older mod.
-  function exportDependencies(data, found, pair, index, unresolved, checkedPlan, apiIssues, standaloneHud) {
+  function exportDependencies(data, found, pair, index, unresolved, checkedPlan, apiIssues, hud, allowLinks) {
     const warnings = [], missing = new Map();
     const recommended = new Map();
     if (checkedPlan) {
@@ -633,6 +648,20 @@
       }
       active.add(file.project);
     }
+    // Group the actual clients by dependency. A HUD can set a stricter
+    // minimum than the boss mod, even when both use the same API project.
+    function note(id, label, pick, choice) {
+      if (choice) {
+        if (!needed.has(choice)) needed.set(choice, []);
+        needed.get(choice).push(label);
+        return;
+      }
+      if (!pick || apiIssues.some(w => w.mods?.includes(id) && w.pick === pick)) return;
+      if (!missing.has(pick)) missing.set(pick, {mods:[], incompatible:new Set()});
+      const gap = missing.get(pick);
+      gap.mods.push(label);
+      for (const n of data.apiRules[id]?.bad || []) gap.incompatible.add(n);
+    }
     for (const {id, required, kind} of found) {
       const build = data.builds[id];
       if (!required || kind !== 'mod' || !build || !index.get(id)?.pairs.includes(pair)) continue;
@@ -645,33 +674,21 @@
         // Preserve the original Core pin when checking optional declarations.
         const pick = recommended.get(project);
         const expected = pick && data.libraries[dep] ? pick : dep;
-        if (optional.has(expected)) {
-          if (!needed.has(expected)) needed.set(expected, []);
-          needed.get(expected).push(label);
-          continue;
-        }
-        if (!pick || apiIssues.some(w => w.mods?.includes(id) && w.pick === pick)) continue;
-        if (!missing.has(pick)) missing.set(pick, {mods:[], incompatible:new Set()});
-        const gap = missing.get(pick);
-        gap.mods.push(label);
-        for (const n of data.apiRules[id]?.bad || []) {
-          if (optional.get(n) === project) gap.incompatible.add(n);
-        }
+        note(id, label, pick, optional.has(expected) ? expected : null);
       }
     }
-    // A client using just the server HUD still needs its API. Keep the HUD
-    // separate from the full mod checklist and never suggest installing the boss.
-    if (standaloneHud?.loader === 'Fabric') {
-      const {id, games} = standaloneHud;
+    // Keep the HUD out of the full mod checklist. Prefer its shared API
+    // with other clients, or the exact patch's verified file on its own.
+    if (hud?.loader === 'Fabric') {
+      const {id, games} = hud;
       const [game, loader] = pair.split('|');
-      const pick = data.hudLibraries?.[id]?.[game];
-      if (loader === 'Fabric' && games.includes(game) && data.libraries[pick]?.project === 306612 &&
-          !active.has(306612) && !apiIssues.some(w => w.mods?.includes(id) && w.pick)) {
-        const label = 'Cinder Heart HUD #' + id;
-        const rule = data.apiRules[id];
-        const choice = optional.has(pick) ? pick : rule?.good.find(n => optional.has(n));
-        if (choice) needed.set(choice, [label]);
-        else missing.set(pick, {mods:[label], incompatible:new Set(rule?.bad)});
+      const pin = data.hudLibraries?.[id]?.[game];
+      const pick = recommended.get(306612) || pin;
+      const rule = data.apiRules[id];
+      if (loader === 'Fabric' && games.includes(game) && data.libraries[pin]?.project === 306612 &&
+          (pick === pin || rule?.good.includes(pick)) && !active.has(306612)) {
+        const choice = optional.has(pick) ? pick : !checkedPlan && rule?.good.find(n => optional.has(n));
+        note(id, 'Cinder Heart HUD #' + id, pick, choice);
       }
     }
     for (const [dep, mods] of needed) {
@@ -686,7 +703,7 @@
         (incompatible.has(n) ? ' and does not meet the API requirement.' : '.'));
       const text = 'The ZIP has no required or bundled copy of ' + index.get(pick).title + ' (#' + pick + '). ' +
         mods.join(', ') + (mods.length === 1 ? ' needs' : ' need') + ' a compatible release. ' + notes.join(' ');
-      warnings.push({id:pick, pick, text:text.trim()});
+      warnings.push({id:pick, pick:allowLinks ? pick : undefined, text:text.trim()});
     }
     return warnings;
   }
@@ -700,7 +717,7 @@
     const version = loader && loaderId.slice(loader.length + 1);
     const loaderVersion = knownLoaderVersion(version, loader) ? version : null;
     const pair = game + '|' + loader;
-    const issues = new Set(), found = [], seen = new Set();
+    const issues = new Set(), duplicates = new Set(), found = [], seen = new Set();
     const projects = new Set(Object.values(data.ownerByFile));
     const unresolved = new Set();
     // Preserve the difference between an exported file ID and a verified local JAR.
@@ -728,7 +745,7 @@
           if (separate[id]) remember(separate[id]).required = true;
           else found.find(f => f.id === id).required = true;
         }
-        issues.add('A file appears twice. Check for duplicate entries in the export.');
+        duplicates.add('A file appears twice. Check for duplicate entries in the export.');
         continue;
       }
       seen.add(id);
@@ -741,14 +758,24 @@
     }
     // A mod copied into the ZIP is present even when its manifest entry is optional.
     // Keep the original declarations separate for Atelier identification.
-    const bundled = new Set();
+    const bundled = new Set(), inactive = new Map();
     let unknown = 0;
-    for (const {id} of scan?.included || []) {
+    for (const {id, nameIssue} of scan?.included || []) {
+      // A digest identifies a file, but cannot tell us whether the loader
+      // will find it. Never promote an optional row on this evidence alone.
+      if (nameIssue && (separate[id] || data.libraries[id] || data.ownerByFile[id]) &&
+          !data.extras[id] && (!separate[id] || separate[id].type === 'hud')) {
+        const flags = inactive.get(id) || new Set();
+        if (nameIssue !== 'suffix') flags.add('hidden');
+        if (nameIssue !== 'hidden') flags.add('suffix');
+        inactive.set(id, flags);
+        continue;
+      }
       if (separate[id]) {
         const record = remember(separate[id]);
         record.bundled++;
         if (record.bundled > 1 || record.required === true) {
-          issues.add('A server file or HUD appears more than once. Check for duplicate copies.');
+          duplicates.add('A server file or HUD appears more than once. Check for duplicate copies.');
         }
         continue;
       }
@@ -762,13 +789,13 @@
         issues.add('Resource pack #' + id + ' is in mods. Restore its .zip extension and move it to resourcepacks.');
       }
       if (bundled.has(id)) {
-        issues.add('The ZIP contains multiple copies of the same JAR. Keep one copy in the mods folder.');
+        duplicates.add('The ZIP contains multiple copies of the same JAR. Keep one copy in the mods folder.');
         continue;
       }
       bundled.add(id);
       if (seen.has(id)) {
         const row = found.find(f => f.id === id);
-        issues.add(row.required
+        duplicates.add(row.required
           ? 'The same JAR is in the manifest and the ZIP. Check for duplicate copies before launching.'
           : 'An optional entry is already bundled in the ZIP. Check the mods folder before enabling it.');
         row.required = true;
@@ -794,8 +821,11 @@
     }
     const huds = [...extra.values()].filter(r => r.file.type === 'hud' && (r.required || r.bundled));
     const api = hudApi(data, pair, huds.map(r => r.file));
-    const plan = issues.size ? null : resolve(data, pair, choices, api);
-    if (plan && !plan.mods) issues.add('The current releases need different dependencies. Review them separately.');
+    // Exact copies have already been merged. They block checklist links, but
+    // unlike conflicting versions they leave the actual dependencies known.
+    const candidate = issues.size ? null : resolve(data, pair, choices, api);
+    if (candidate && !candidate.mods) issues.add('The current releases need different dependencies. Review them separately.');
+    const plan = duplicates.size ? null : candidate;
     const clean = !scan || (!scan.zip || scan.inspected) && !scan.included.length && !scan.skipped;
     const atelier = clean && data.atelier.find(a => a.pair === pair && a.loaderId === loaderId &&
       a.files.length === files.length && a.files.length === ids.length && a.files.every(id => seen.has(id)));
@@ -807,14 +837,29 @@
     const apiIssues = apiConflicts(data, clientIds, pair, loaderVersion, plan);
     // A manifest alone or an unchecked JAR cannot rule out a bundled dependency.
     const checkedZip = scan?.zip && scan.inspected && !scan.skipped && !unknown;
-    const checkedPlan = checkedZip && plan?.mods ? plan : null;
-    const standaloneHud = checkedZip && !modCount && huds.length === 1 ? huds[0].file : null;
-    const dependencyIssues = exportDependencies(data, found, pair, index, unresolved, checkedPlan, apiIssues, standaloneHud);
+    const checkedPlan = checkedZip && candidate?.mods ? candidate : null;
+    const hud = checkedZip && (!modCount || checkedPlan) && huds.length === 1 ? huds[0].file : null;
+    const dependencyIssues = exportDependencies(data, found, pair, index, unresolved, checkedPlan, apiIssues, hud, !duplicates.size);
+    const issuesForNames = new Set();
+    for (const warning of dependencyIssues) {
+      if (inactive.has(warning.id)) warning.text = warning.text.replace('or bundled copy', 'or usable bundled copy');
+    }
+    for (const [id, flags] of inactive) {
+      const title = index.get(id)?.title || 'client HUD';
+      const reasons = [];
+      if (flags.has('hidden')) reasons.push('a hidden file');
+      if (flags.has('suffix')) reasons.push('an extension other than lowercase .jar');
+      const other = ids.includes(id) || huds.some(h => h.file.id === id);
+      issuesForNames.add('File #' + id + ' matches ' + title + ' by SHA-256. The checker ignored ' +
+        reasons.join(' and ') + ' in the ZIP. ' + (other
+          ? 'Keep just the active copy. Remove the extra file before launching.'
+          : 'If you need this file, keep one visible copy with no leading dot and a lowercase .jar extension.'));
+    }
     dependencyIssues.push(...libraryPlatforms(data, ids, loader, conflicts, apiIssues));
     const fileLoaders = exportLoaders(data, clientIds, pair, loaderVersion, index);
     const loaderIssues = fileLoaders.filter(c => c.text);
     return {game, loader, loaderVersion, pair, found, outside, mismatches, conflicts, packs, apiIssues, fileLoaders, dependencyIssues,
-      issues:[...issues, ...dependencyIssues.concat(mismatches, conflicts, packs, apiIssues, loaderIssues).map(w => w.text)], choices, plan:issues.size ? null : plan,
+      issues:[...duplicates, ...issues, ...issuesForNames, ...dependencyIssues.concat(mismatches, conflicts, packs, apiIssues, loaderIssues).map(w => w.text)], choices, plan:issues.size ? null : plan,
       bundled, unknown, extra:[...extra.values()], atelier:atelier?.id ?? null};
   }
 
@@ -1429,7 +1474,7 @@
     }
   }
 
-  function extraHelp(host, files, previous) {
+  function extraHelp(host, files, {previous, profile} = {}) {
     if (!files.length) return;
     if (files.some(f => f.type === 'hud')) {
       const p = message(host, 'The Cinder Heart HUD goes in the player’s mods folder. ');
@@ -1445,7 +1490,7 @@
     if (files.some(f => f.type === 'art' || f.type === 'combined')) {
       message(host, 'Keep artwork as a ZIP. Use resourcepacks for local artwork or let the server offer it on join.');
     }
-    const routes = serverOptions(data, files);
+    const routes = serverOptions(data, files, profile);
     if (!routes.length) {
       const p = node(host, 'p', 'No current setup uses all these server files together. ', 'warning');
       link(p, 'Compare files in the server guide', wikiCheck);
@@ -1501,7 +1546,7 @@
     const describe = target => target.split('|').reverse().join(' ');
     const warn = text => node(host, 'p', text, 'warning');
     const extras = checked.map(f => f.extra).filter(Boolean);
-    extraHelp(host, extras, previous);
+    extraHelp(host, extras, {previous});
     if (ids.length !== found.size || new Set(extras).size < extras.length) warn('Some files are identical. Keep one copy of each.');
     if (repeats.size) warn('You picked different releases of the same mod or library. Check which one belongs in this profile.');
     if (oldEdition) warn('An early Grand Workshop build has no Core or Complete edition. Review it separately before moving a world.');
@@ -1713,7 +1758,7 @@
           if (row.bundled && row.file.type === 'art') node(li, 'span', 'Artwork in mods. Restore the .zip extension.', 'warning');
         }
         const active = extra.filter(row => row.required || row.bundled);
-        extraHelp(results, active.map(row => row.file));
+        extraHelp(results, active.map(row => row.file), {profile:{game, loader, loaderVersion}});
       }
       if (atelier) {
         const note = message(results, 'These file IDs match ');

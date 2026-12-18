@@ -255,7 +255,12 @@
       if (keys.size) {
         const method = u16(dir,p+10), attr = u32(dir,p+38);
         const leaf = path.slice(folder.length);
+        // Matching bytes alone do not ensure loader discovery. Carry only
+        // portable name flags out of this scope, never any path from a pack.
+        const hidden = leaf.startsWith('.') || !!(attr & 2);
+        const suffix = !leaf.endsWith('.jar');
         const row = {local, boundary:boundary.get(local), flags, method, expected,
+          nameIssue:hidden && suffix ? 'both' : hidden ? 'hidden' : suffix ? 'suffix' : null,
           crc:u32(dir,p+16), packed:u32(dir,p+20), plain:u32(dir,p+24),
           valid:valid && !aliases.length && path.startsWith(folder) &&
             /^[^\\/<>:"|?*\x00-\x1f]+\.jar$/i.test(leaf) &&
@@ -314,7 +319,7 @@
             check(Number.isSafeInteger(id) && id > 0);
           }
         }
-        result.included.push({id});
+        result.included.push(id && row.nameIssue ? {id, nameIssue:row.nameIssue} : {id});
       } catch {
         ++result.skipped;
       }

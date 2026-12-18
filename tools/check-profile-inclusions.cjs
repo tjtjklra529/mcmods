@@ -70,10 +70,72 @@ async function expect(input, ids = [], skipped = 0, options = {}) {
   assert.equal(await read(input),manifest);
   const result = await read.inspect(input, lookup);
   assert.deepEqual(object(result), {
-    text:manifest,zip:trueZip,inspected,included:ids.map(id => ({id})),skipped
+    text:manifest,zip:trueZip,inspected,included:ids.map(id => id === 123 && options.suffix ? {id, nameIssue:'suffix'} : {id}),skipped
   });
   assert.doesNotMatch(JSON.stringify(result),/private\.jar|private-example|sample binary fixture/);
   ++count;
+}
+// Check the ZIP and installer together. Test bytes stand in for the
+// catalog release to exercise the exact digest and manifest paths.
+async function names() {
+  const site = path.resolve(__dirname, '..');
+  const {analyzeProfile} = require(path.join(site, 'assets/install.js'));
+  const html = fs.readFileSync(path.join(site, 'install/index.html'), 'utf8');
+  const data = JSON.parse(html.split('id="plan-data">')[1].split('</script>')[0]);
+  const api = 8786256, hearth = 9972681, core = 9854564, hud = 9861382;
+  const entry = (fileID, required = true) => ({
+    fileID, required, projectID:data.ownerByFile[fileID] || data.libraries[fileID].project
+  });
+  const overrides = 'Test 3.2/files';
+  let cases = 0;
+  async function inspect(rows, more = [], id = api) {
+    const manifest = JSON.stringify({manifestVersion:1, manifestType:'minecraftModpack', overrides,
+      minecraft:{version:'1.21.1',modLoaders:[{id:'fabric-0.19.5',primary:true}]},
+      files:[entry(hearth), entry(core), ...more]});
+    const members = rows.map(([name, attr, data = binary]) => ({name:overrides+'/mods/'+name, attr, data}));
+    const input = file(zip([{data:manifest}, ...members]));
+    const scan = await app.inspect(input, {[id]:pins[123]});
+    assert.doesNotMatch(JSON.stringify(scan),/private|\.jar|sample binary fixture/i);
+    assert.equal(scan.skipped,0);
+    const result = analyzeProfile(scan.text, data, scan);
+    assert.doesNotMatch(JSON.stringify(result.issues),/private|sample binary fixture/i);
+    ++cases;
+    return result;
+  }
+  for (const [name, attr, reason] of [['.private.jar',0,/hidden/], ['private.JAR',0,/lowercase/],
+      ['private.jar',2,/hidden/], ['.private.jAr',0,/hidden.*lowercase/]]) {
+    const result = await inspect([[name,attr]]);
+    assert.ok(result.plan);
+    assert.ok(!result.bundled.has(api));
+    assert.deepEqual(result.dependencyIssues.map(w=>w.id),[api]);
+    assert.match(result.issues.find(s=>s.includes('Fabric API') && s.includes('File #'+api)),reason);
+    assert.ok(result.dependencyIssues[0].text.includes('usable bundled'));
+  }
+  const visible = ['private.jar'], hidden = ['.private.jar'];
+  const good = await inspect([visible]);
+  assert.ok(good.bundled.has(api));
+  assert.deepEqual(good.issues, []);
+  for (const rows of [[visible,hidden],[hidden,visible]]) {
+    const r = await inspect(rows);
+    assert.ok(r.plan && r.bundled.has(api));
+    assert.deepEqual(r.dependencyIssues, []);
+    assert.match(r.issues.join(' '),/Keep just the active copy/);
+  }
+  const optional = await inspect([hidden], [entry(api,false)]);
+  assert.ok(!optional.found.find(f=>f.id===api).required);
+  assert.match(optional.dependencyIssues[0].text,/optional/);
+  const declared = await inspect([hidden],[entry(api)]);
+  assert.ok(declared.plan && !declared.dependencyIssues.length);
+  assert.match(declared.issues.join(' '),/Keep just the active copy/);
+  const other = await inspect([['.private.jar',0,'unknown']]);
+  assert.equal(other.unknown,1);
+  assert.deepEqual(other.dependencyIssues,[]);
+  const disabled = await inspect([['private.jar.disabled']]);
+  assert.deepEqual(disabled.dependencyIssues.map(w=>w.id),[api]);
+  const client = await inspect([hidden],[entry(api)],hud);
+  assert.equal(client.extra.length,0);
+  assert.ok(client.issues.some(s=>s.includes('File #'+hud)));
+  return cases;
 }
 async function main() {
   await expect(file('\uFEFF'+text,'client.json'),[],0,{zip:false,inspected:false});
@@ -81,7 +143,7 @@ async function main() {
   for (const method of [0,8]) for (const descriptor of [null,'signed','unsigned'])
     await expect(file(zip([{...body,method,descriptor},{descriptor:'signed'}],{reverse:true})),[123]);
   for (const name of [jar,jar.replace('.jar','.JAR'),jar.replace('private','Café')])
-    await expect(simple([{...body,name}]),[123]);
+    await expect(simple([{...body,name}]),[123],0,{suffix:name.endsWith('.JAR')});
   const overrides = 'Test 3.2/files';
   const manifest = folder(overrides);
   await expect(file(zip([{data:manifest},body,{...body,name:overrides+'/mods/test.jar'}])),[123],0,{manifest});
@@ -165,6 +227,6 @@ async function main() {
       assert.doesNotMatch(err.message,/private|secret/);
       return true;
     });
-  console.log(JSON.stringify({scans:count,cancellations:2,invalid:4}));
+  console.log(JSON.stringify({scans:count,cancellations:2,invalid:4,names:await names()}));
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});
