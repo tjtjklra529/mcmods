@@ -45,7 +45,8 @@ for (const project of JSON.parse(read('catalog.json')).projects) {
   }
 }
 assert.equal(counts.historicalPins,23);
-assert.deepEqual(suggestions(inspect([9126904],'1.21.1|Fabric')),[]); // Unpinned.
+assert.deepEqual(suggestions(inspect([9126904],'1.21.1|Fabric')),[9854564,8786256]);
+assert.deepEqual(suggestions(inspect([9126904],'1.21.1|Fabric',[],{inspected:false})),[]);
 assert.deepEqual(suggestions(inspect([9564570],'1.21.8|Fabric',[],{skipped:1})),[]);
 assert.deepEqual(suggestions(inspect([9564570],'1.21.8|Fabric',[null])),[]);
 assert.deepEqual(suggestions(inspect([9564570],'1.21.8|Fabric',[],{zip:false})),[]);

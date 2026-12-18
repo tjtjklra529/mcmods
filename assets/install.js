@@ -295,8 +295,8 @@
     const options = mods.map(n => {
       const rule = data.apiRules[n];
       if (rule) return rule.good;
-      const pin = data.hudLibraries[n]?.[game] || earlierDependencies[n];
-      return pin ? [pin] : data.builds[n]?.required || [];
+      const pin = data.hudLibraries[n]?.[game];
+      return pin ? [pin] : data.historicalRequirements[n] || data.builds[n]?.required || [];
     });
     const possible = options[0].filter(n => data.libraries[n]?.project === 306612 &&
       !earlyApis.has(n) && options.every(ids => ids.includes(n)) &&
@@ -726,16 +726,14 @@
     return {game:mc.version, loaderId:primary[0].id, files:pack.files};
   }
 
-  // The compact history leaves out the dependency IDs in catalog.json.
-  // check-export-repairs.cjs verifies each explicit historical pin against it.
-  const earlierDependencies = {
-    9237428:6674317, 9237500:4905493, 9364761:8784061, 9563248:4559072,
-    9563460:5577501, 9563503:5065018, 9563528:5298700, 9563621:4905493,
-    9563646:5830307, 9563811:6601214, 9564363:6720807, 9564521:6749190,
-    9564570:7228829, 9565278:7343486, 9578201:7343466, 9857751:8525513,
-    9966971:9858853, 9968896:8786256, 9969015:8786256, 9969131:5605482,
-    9975842:9858853, 9979256:9858853, 10023312:5605482
-  };
+  // Historical dependencies come from the matching JAR and its nested
+  // providers. The selected Core may impose its own Fabric API floor.
+  function historicalNeeds(data, id, coreId) {
+    const direct = data.historicalRequirements[id];
+    if (!data.workshopPairs[id] || !coreId) return direct;
+    const libraries = data.builds[coreId]?.required || data.historicalRequirements[coreId];
+    return [coreId, ...libraries];
+  }
 
   // Shared HUD files can use different Fabric API releases for each game patch.
   // Compare exact manifest entries after bundled files have been identified.
@@ -746,21 +744,27 @@
     const clients = found.filter(f => f.required && f.kind === 'mod' && index.get(f.id)?.pairs.includes(pair));
     const modules = clients.map(f => data.workshopPairs[f.id]).filter(Boolean);
     const fitsCore = id => modules.every(accepted => accepted.includes(id));
+    // Respect an accepted Core marked optional. A different file could
+    // require a different API. A required library or Core takes priority.
+    const plannedCore = checkedPlan?.mods.find(m => m.key === core);
+    const coreFits = n => fitsCore(n) && index.get(n)?.pairs.includes(pair);
+    const earlierAddon = clients.some(f => data.history[f.id] && data.workshopPairs[f.id]);
+    const opted = earlierAddon && found.find(f => !f.required && f.kind === 'mod' &&
+      index.get(f.id)?.key === core && coreFits(f.id));
+    const haveCore = plannedCore && (unresolved.has(data.ownerByFile[plannedCore.id]) ||
+      clients.some(f => index.get(f.id)?.key === core));
+    const selectedCore = plannedCore && !haveCore && modules.length ?
+      [opted?.id, plannedCore.id, ...modules[0]].find(n => n && coreFits(n)) : null;
     if (checkedPlan) {
-      // Older files can need a higher API or an earlier Core than the
-      // upgrade checklist. Only consider audited alternatives for this pair.
       const rules = clients.map(f => data.apiRules[f.id]).filter(Boolean);
+      if (data.apiRules[selectedCore]) rules.push(data.apiRules[selectedCore]);
       for (const id of checkedPlan.libraries) {
         const project = data.libraries[id].project;
         const pick = [id, data.shared[pair]].find(n => data.libraries[n]?.project === project &&
           !rules.some(rule => rule.bad.includes(n) || rule.wrongProvider.includes(n) || rule.wrongLoader.includes(n)));
         if (pick) recommended.set(project, pick);
       }
-      const plannedCore = checkedPlan.mods.find(m => m.key === core);
-      if (plannedCore) {
-        const pick = [plannedCore.id, ...(modules[0] || [])].find(n => fitsCore(n) && index.get(n)?.pairs.includes(pair));
-        if (pick) recommended.set(data.ownerByFile[plannedCore.id], pick);
-      }
+      if (selectedCore) recommended.set(data.ownerByFile[selectedCore], selectedCore);
     }
     const active = new Set(unresolved), optional = new Map(), needed = new Map();
     for (const file of found) {
@@ -771,6 +775,20 @@
         continue;
       }
       active.add(file.project);
+    }
+    // A suggested Core can require a newer API than the one in the ZIP.
+    // Explain the condition without claiming an optional Core is installed.
+    if (selectedCore && earlierAddon && active.has(306612)) {
+      const ids = found.filter(f => f.required).map(f => f.id);
+      if (hud) ids.push(hud.id);
+      for (const warning of apiConflicts(data, [...ids,selectedCore], pair, null, checkedPlan)) {
+        if (!warning.mods?.includes(selectedCore) || apiIssues.some(w => w.id === warning.id && w.pick === warning.pick)) continue;
+        const pick = warning.pick;
+        const candidate = allowLinks && !warning.present && !optional.has(pick) ? pick : undefined;
+        const start = optional.has(selectedCore) ? 'If you enable Core #' : 'If you install Core #';
+        warnings.push({id:warning.id, pick:candidate, text:start + selectedCore + ', check the library. ' +
+          warning.text + (optional.has(pick) ? ' File #' + pick + ' is optional.' : '')});
+      }
     }
     // Group the actual clients by dependency. A HUD can set a stricter
     // minimum than the boss mod, even when both use the same API project.
@@ -785,20 +803,22 @@
       const gap = missing.get(pick);
       gap.mods.push(label);
       for (const n of data.apiRules[id]?.bad || []) gap.incompatible.add(n);
+      if (data.libraries[pick]?.project === 306612) {
+        for (const n of data.apiRules[selectedCore]?.bad || []) gap.incompatible.add(n);
+      }
     }
     for (const {id} of clients) {
       const build = data.builds[id];
-      // Workshop dev.8 has a verified API rule in addition to the catalog
-      // releases with an explicit dependency ID. Do not infer other old pins.
-      const earlier = checkedPlan && data.history[id] && (earlierDependencies[id] ||
-        ([9127722, 9127724].includes(id) && data.apiRules[id]?.good[0]));
+      const earlier = checkedPlan && data.history[id];
       if (!build && !earlier) continue;
-      const dependencies = earlier ? [earlier] : build.core ? [build.core, ...build.required] : build.required;
+      const dependencies = earlier ? historicalNeeds(data, id, selectedCore) :
+        build.core ? [build.core, ...build.required] : build.required;
       for (const dep of dependencies) {
         // Another required version may satisfy it, even if its ID is unknown.
         const project = data.libraries[dep]?.project ?? data.ownerByFile[dep];
         if (active.has(project)) continue;
-        const label = index.get(id).title + ' #' + id;
+        const via = earlier && data.workshopPairs[id] && data.libraries[dep] ? ' via Core #' + selectedCore : '';
+        const label = index.get(id).title + ' #' + id + via;
         // For a fully inspected ZIP a second mod or HUD can raise the API floor.
         // Keep a declared optional Core only when all these collections accept it.
         const pick = recommended.get(project);
@@ -985,6 +1005,21 @@
       }
     }
     const dependencyIssues = exportDependencies(data, found, pair, index, unresolved, checkedPlan, apiIssues, hud, !duplicates.size);
+    // Pre-edition Workshop has no automatic upgrade path. Its actual API
+    // requirement is still known when every entry in this ZIP was inspected.
+    if (checkedZip && oldEdition && !unresolved.size && !duplicates.size && !repeats.size &&
+        !found.some(f => f.required && f.project === 306612)) {
+      for (const f of found) {
+        const old = data.history[f.id];
+        if (!f.required || !old || old.key || !old.pairs.includes(pair)) continue;
+        const rule = data.apiRules[f.id];
+        const available = found.find(o => !o.required && rule.good.includes(o.id));
+        const text = available ? 'Enable Fabric API #' + available.id + ' if you keep this release.' :
+          'No required or bundled Fabric API was found. Check the original release before moving a world.';
+        dependencyIssues.push({id:f.id, text:'Grand Workshop #' + f.id + ' requires Fabric API ' +
+          rule.requires.replace(/^>=/, '') + ' or later. ' + text});
+      }
+    }
     const issuesForNames = new Set();
     for (const warning of dependencyIssues) {
       if (inactive.has(warning.id)) warning.text = warning.text.replace('or bundled copy', 'or usable bundled copy');

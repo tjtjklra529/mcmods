@@ -49,7 +49,8 @@ assert.deepEqual(notes(inspect(example,[core,api])),[]);
 assert.deepEqual(notes(inspect([...mods,core,api])),[]);
 assert.deepEqual(notes(inspect([optional(mods[0]),optional(core),optional(api)])),[]);
 assert.equal(notes(inspect([optional(mods[0]),optional(core),optional(api)],[mods[0]])).length,2);
-assert.deepEqual(notes(inspect([9126904,optional(core),optional(api)])),[]); // Earlier Hearthworks.
+assert.equal(notes(inspect([9126904,optional(core),optional(api)])).length,2);
+assert.deepEqual(notes(inspect([9126904,optional(core),optional(api)],[core,api])),[]);
 assert.deepEqual(notes(inspect(example,[],'1.20.1|Fabric')),[]);
 assert.deepEqual(notes(inspect([mods[0],optional(core),9061425])),[]); // Accepted earlier Core.
 assert.deepEqual(notes(inspect([9964750,optional(6941910),api])),[]); // Another API release.

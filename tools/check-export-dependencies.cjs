@@ -61,7 +61,9 @@ assert.deepEqual(gaps([9964750, hud, api]), []);
 assert.deepEqual(gaps([9972681, 9126889, 9978055]), [core, api]); // Language pack shares Core's project.
 assert.deepEqual(gaps([9972681, 9061425, api]), []); // Compatible earlier Core.
 assert.deepEqual(gaps([9971993], {pair:'1.21.1|Forge',version:'52.1.20'}), [10018941]);
-assert.deepEqual(gaps([9126904]), []); // No guessing requirements for historical files.
+assert.deepEqual(gaps([9126904]), [core,api]); // Archived Hearthworks requires this Core and its API.
+assert.deepEqual(gaps([9126904,9061425]), [api]);
+assert.deepEqual(gaps([9126904,9061425,api]), []);
 assert.deepEqual(gaps([optional(carry)]), []);
 assert.deepEqual(gaps([carry, {...entry(api),fileID:1}]), []);
 assert.deepEqual(gaps([carry], {pair:'1.20.1|Fabric'}), []);

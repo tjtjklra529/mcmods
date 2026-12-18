@@ -141,6 +141,14 @@ def add_history(data, projects, site):
     if hashlib.sha256(raw).hexdigest() != "ba6c903be3a4e055c40142b9c1f2b9f11cb421cb673e1d700023795632a75d8b":
         raise ValueError("Check previous files against public release evidence")
     previous = json.loads(raw)
+    # External requirements from the exact published JARs, including nested
+    # providers. A different edition's upgrade plan cannot prove these.
+    raw = (ROOT / "tools/history-requirements.json").read_text(encoding="utf-8").encode()
+    if hashlib.sha256(raw).hexdigest() != "eaf61e0771befe99b977b5479c0398de2087bfe6818c4c2493c38c81a68fcc28":
+        raise ValueError("Check historical dependency choices against the release archives")
+    requirements = json.loads(raw)
+    if previous.keys() != requirements.keys():
+        raise ValueError("Missing or obsolete historical dependency choice")
     known = {}
     primary = {f["id"]: (p, f) for p in projects if site["label"](p["kind"]) == "Mod"
                for f in p["files"] if f["role"] == "Primary"}
@@ -159,6 +167,10 @@ def add_history(data, projects, site):
             raise ValueError(f"Check the edition and supported platforms for {n}")
         if key and any(primary[data["rows"][pair][key]][1]["date"] <= f["date"] for pair in pairs):
             raise ValueError(f"Check release order for {n}")
+        deps = requirements[n]
+        if (len(deps) != len(set(deps)) or any(not isinstance(i, int) or
+                (i not in primary and i not in data["libraries"]) for i in deps)):
+            raise ValueError(f"Unknown or repeated dependency for {n}")
         known[n] = dict(pin=pin, key=key, pairs=pairs, title=f["name"], path=site["local_route"](p))
     seen = {}
     for n, (size, digest) in (data["pins"] | previous).items():
@@ -169,6 +181,7 @@ def add_history(data, projects, site):
             raise ValueError(f"Ambiguous content for {n} and {seen[digest]}")
         seen[digest] = n
     data["history"] = known
+    data["historicalRequirements"] = requirements
 
 
 def add_pack_context(data, projects):
