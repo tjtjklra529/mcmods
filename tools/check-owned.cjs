@@ -60,7 +60,7 @@ async function exercise() {
   one('#plan-data').textContent = JSON.stringify(fake);
   w.eval(read('assets/install.js'));
   assert.ok(one('#check').open);
-  const file = id => ({name:'<img onerror=evil> secret-' + id + '.jar',size:bytes(id).length,arrayBuffer:async () => bytes(id)});
+  const file = id => ({name:'<img onerror=evil> secret-' + id + (data.extras[id] ? '.zip' : '.jar'),size:bytes(id).length,arrayBuffer:async () => bytes(id)});
   function select(...files) {
     const input = one('#owned-files');
     Object.defineProperty(input,'files',{value:files.map(f => typeof f === 'number' ? file(f) : f),configurable:true});

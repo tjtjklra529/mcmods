@@ -530,6 +530,34 @@ def server_files(data, projects, site):
     return dict(items=items, combined=combined, routes=routes)
 
 
+def hud_libraries(data, projects):
+    """Reuse the HUD release's per-game requirements, including shared JARs."""
+    catalog = {f["id"]: f for p in projects for f in p["files"]}
+    required = {}
+    for ident, hud in data["serverFiles"]["items"].items():
+        if hud["type"] != "hud":
+            continue
+        deps = catalog[ident]["dependencies"]
+        if hud["loader"] != "Fabric":
+            if deps:
+                raise ValueError(f"Check the client libraries for HUD {ident}")
+            continue
+        api, = deps
+        if api["projectId"] != 306612 or api["relation"] != "Required dependency":
+            raise ValueError(f"Check Fabric API for HUD {ident}")
+        by_game = {}
+        for game in hud["games"]:
+            row = api["filesByGame"][game] if "filesByGame" in api else api
+            key = row["fileId"]
+            lib = data["libraries"][key]
+            if (lib["project"] != api["projectId"] or lib["details"] != row["fileUrl"]
+                    or game not in data["libraryGames"][str(key)]):
+                raise ValueError(f"Check dependency {key} for HUD {ident} on {game}")
+            by_game[game] = key
+        required[ident] = by_game
+    return required
+
+
 def build(projects, site):
     data = manifest(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
@@ -554,6 +582,7 @@ def build(projects, site):
     data["hearth"] = hearth_notes(data)
     data["workshopPairs"] = workshop_pairs(data)
     data["cinder"] = cinder_notes(data)
+    data["hudLibraries"] = hud_libraries(data, projects)
     encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace("&", "\\u0026")
     body = (ROOT / "tools/installer.html").read_text(encoding="utf-8").replace("{{DATA}}", encoded)
     summary = "Choose Minecraft mods for one version and loader. Find their required libraries and download each file from CurseForge."

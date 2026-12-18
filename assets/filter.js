@@ -196,12 +196,15 @@
   function fileRequest(words, explicitRelease) {
     const source = words.some(w => w === 'source' || w === 'sources');
     const hud = words.includes('hud');
+    const boss = words.includes('boss') && !hud;
     const version = explicitRelease || words.find(w => releases.has(w) &&
       (fileIndex || words.includes('cinder') || words.includes('boss') || w.includes('-port.')));
     const remaining = words.filter(w => !(source && ['source','sources','code'].includes(w)) && w !== version);
     const matches = (role, search) => {
       if (source && role !== 'Source') return false;
       if (!source && hud && role !== 'Optional client HUD') return false;
+      // The HUD can share a release number with the boss, but cannot spawn it.
+      if (boss && (role === 'Optional client HUD' || (role === 'Source' && search.includes('hud')))) return false;
       return remaining.every(w => search.includes(w));
     };
     return {source, hud, version, matches};
@@ -339,6 +342,9 @@
         if (found) {
           const marked = found.key === 'game' && ['mc', 'minecraft'].includes(words.at(-1));
           if (marked) words.pop();
+          // In "Complete for Fabric" the connector names no file. Otherwise
+          // "for" accidentally matches Forge while hiding Fabric-only projects.
+          if (['for', 'on'].includes(words.at(-1))) words.pop();
           terms.push({...found, explicit: marked || name !== phrase});
           i += n;
           break;
@@ -372,7 +378,10 @@
   function filter(updateUrl) {
     lastQuery = form.elements.namedItem('q')?.value;
     let visible = 0;
-    const query = (lastQuery || '').trim().toLowerCase();
+    const raw = (lastQuery || '').trim().toLowerCase();
+    // Drop the standalone action word before exact file lookup too. Leave
+    // filenames, /download/ links and the original shared query intact.
+    const query = filesByName.has(raw) ? raw : raw.replace(/(^|\s)downloads?(?=\s|$)/g, ' ').trim();
     // On file pages, match numbers against the file ID rather than a version,
     // a dependency or another project's link in the installation notes.
     const fileNumber = !fileIndex && requestedFile(query);

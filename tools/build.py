@@ -502,6 +502,28 @@ def file_checklists(plan):
     return result
 
 
+def release_guides(file, route, label):
+    """Keep the exact release context on chapters shared by several games."""
+    chapter = urlparse(route)
+    pairs = version_pairs(file)
+    if not (chapter.path.startswith("/mods/") and chapter.fragment and not chapter.query
+            and pairs and len({loader for _, loader in pairs}) == 1):
+        raise ValueError(f'Check release guide for {file["id"]}')
+    choices = []
+    for game, loader in pairs:
+        params = {"mc": game, "loader": loader}
+        if file.get("edition") in ("Core", "Complete"):
+            params["edition"] = file["edition"]
+        target = chapter._replace(query=urlencode(params)).geturl()
+        text = f"{loader} {game} installation guide" if not label else label
+        if len(pairs) > 1 and label:
+            text += f" for {game}"
+        # The existing page filter hides sibling choices on a shared release.
+        attrs = f' data-companion="{h(game)}~{h(loader)}"' if len(pairs) > 1 else ""
+        choices.append(f'<a{attrs} href="{WIKI}{h(target)}">{h(text)}</a>')
+    return choices[0] if len(choices) == 1 else '<span class="file-actions">' + "".join(choices) + '</span>'
+
+
 def file_row(f, names, file_index, checklist="", runtime=None):
     channel = str(f["channel"])
     role = str(f.get("role") or "")
@@ -626,9 +648,10 @@ def file_row(f, names, file_index, checklist="", runtime=None):
         requires += ('<p>Use Java 21 and Quilt Loader 0.30.2. Put the boss JAR and Fabric API in '
                      '<code>mods</code> on each client and the server. Remove any other edition of Cinder Tyrant.</p>'
                      f'<p><a href="{url(editable["downloadUrl"])}">Editable source ZIP</a> for developers</p>')
-    if f.get("installGuide"):
-        guide_games = " and ".join(games) if f.get("paperRevival005") else games[0]
-        requires += f'<p><a href="{WIKI}{h(f["installGuide"])}">{h(loaders[0])} {h(guide_games)} installation guide</a></p>'
+    if f.get("paperRevival005"):
+        requires += f'<p>{release_guides(f, f["installGuide"], "")}</p>'
+    elif f.get("installGuide"):
+        requires += f'<p><a href="{WIKI}{h(f["installGuide"])}">{h(loaders[0])} {h(games[0])} installation guide</a></p>'
     if f.get("artworkGuide"):
         requires += (f'<p>Use <code>/cindertyrant pack</code> in game to get the optional boss and reward artwork. '
                      f'<a href="{WIKI}{h(f["artworkGuide"])}">Install the artwork manually</a></p>')
@@ -913,10 +936,10 @@ def file_row(f, names, file_index, checklist="", runtime=None):
         assert f["id"] in [toolbox["parentId"], *toolbox.get("compatibleModFileIds", [])]
         assert toolbox["role"]=="Resource pack" and toolbox["porterToolbox"]
         requires += (f'<p><a href="{url(toolbox["downloadUrl"])}">Download optional Porter Toolbox artwork</a> · '
-                     f'<a href="{WIKI}{h(f["toolboxGuide"])}">See the change in game</a></p>')
+                     f'{release_guides(f, f["toolboxGuide"], "See the change in game")}</p>')
     if f.get("porterToolbox"):
         requires += (f'<p>Give the Porter Assembly Kit a copper toolbox icon. Put this ZIP in your client’s <code>resourcepacks/</code> folder. '
-                     f'<a href="{WIKI}{h(f["toolboxGuide"])}">Porter Toolbox setup</a></p>')
+                     f'{release_guides(f, f["toolboxGuide"], "Porter Toolbox setup")}</p>')
     if hud_id := f.get("optionalHudFileId"):
         owner, hud = file_index[hud_id]
         assert hud["role"] == "Optional client HUD" and hud["parentId"] == f["id"]
@@ -1000,7 +1023,7 @@ def file_row(f, names, file_index, checklist="", runtime=None):
                 pack_link += '<p>Move Relic Outlines above Fabric Mods in the selected resource packs.</p>'
         if pack.get("porterToolbox"):
             assert f["id"] in pack["compatibleModFileIds"]
-            pack_link += f'<p><a href="{WIKI}{h(f["toolboxGuide"])}">Enable the Porter Toolbox icon</a></p>'
+            pack_link += f'<p>{release_guides(f, f["toolboxGuide"], "Enable the Porter Toolbox icon")}</p>'
         if pack.get("hearthworksIcons") and (loaders == ["Quilt"] or games == ["1.19.2"]):
             priority = APPLIANCE_ICONS_PRIORITY + " " if (games, loaders) in [
                 (["1.21.1"], ["Quilt"]), (["1.19.2"], ["Fabric"])

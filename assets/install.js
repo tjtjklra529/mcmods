@@ -612,9 +612,10 @@
     return {game:mc.version, loaderId:primary[0].id, files:pack.files};
   }
 
+  // Shared HUD files can use different Fabric API releases for each game patch.
   // Compare exact manifest entries after bundled files have been identified.
   // Never apply a replacement release's dependencies to an older mod.
-  function exportDependencies(data, found, pair, index, unresolved, checkedPlan, apiIssues) {
+  function exportDependencies(data, found, pair, index, unresolved, checkedPlan, apiIssues, standaloneHud) {
     const warnings = [], missing = new Map();
     const recommended = new Map();
     if (checkedPlan) {
@@ -656,6 +657,21 @@
         for (const n of data.apiRules[id]?.bad || []) {
           if (optional.get(n) === project) gap.incompatible.add(n);
         }
+      }
+    }
+    // A client using just the server HUD still needs its API. Keep the HUD
+    // separate from the full mod checklist and never suggest installing the boss.
+    if (standaloneHud?.loader === 'Fabric') {
+      const {id, games} = standaloneHud;
+      const [game, loader] = pair.split('|');
+      const pick = data.hudLibraries?.[id]?.[game];
+      if (loader === 'Fabric' && games.includes(game) && data.libraries[pick]?.project === 306612 &&
+          !active.has(306612) && !apiIssues.some(w => w.mods?.includes(id) && w.pick)) {
+        const label = 'Cinder Heart HUD #' + id;
+        const rule = data.apiRules[id];
+        const choice = optional.has(pick) ? pick : rule?.good.find(n => optional.has(n));
+        if (choice) needed.set(choice, [label]);
+        else missing.set(pick, {mods:[label], incompatible:new Set(rule?.bad)});
       }
     }
     for (const [dep, mods] of needed) {
@@ -790,8 +806,10 @@
     const clientIds = ids.concat(huds.map(r => r.file.id));
     const apiIssues = apiConflicts(data, clientIds, pair, loaderVersion, plan);
     // A manifest alone or an unchecked JAR cannot rule out a bundled dependency.
-    const checkedPlan = scan?.zip && scan.inspected && !scan.skipped && !unknown && plan?.mods ? plan : null;
-    const dependencyIssues = exportDependencies(data, found, pair, index, unresolved, checkedPlan, apiIssues);
+    const checkedZip = scan?.zip && scan.inspected && !scan.skipped && !unknown;
+    const checkedPlan = checkedZip && plan?.mods ? plan : null;
+    const standaloneHud = checkedZip && !modCount && huds.length === 1 ? huds[0].file : null;
+    const dependencyIssues = exportDependencies(data, found, pair, index, unresolved, checkedPlan, apiIssues, standaloneHud);
     dependencyIssues.push(...libraryPlatforms(data, ids, loader, conflicts, apiIssues));
     const fileLoaders = exportLoaders(data, clientIds, pair, loaderVersion, index);
     const loaderIssues = fileLoaders.filter(c => c.text);
@@ -1456,6 +1474,19 @@
     return 'Use one copy of ' + data.libraries[id].name + ' (#' + id + '). It also meets the Cinder Heart HUD requirement. The full mod already shows Hearts. The separate HUD is for Server Edition players.';
   }
 
+  // Hashes identify the bytes even when a loader would skip the filename.
+  // Use portable lowercase suffixes. Fabric also skips dot-prefixed JARs.
+  function filenameAdvice(name, id, extra) {
+    const pack = data.extras[id] || extra?.type === 'art' || extra?.type === 'combined';
+    const suffix = pack ? '.zip' : '.jar';
+    const folder = pack ? 'resourcepacks' : extra?.type === 'plugin' ? 'plugins' : 'mods';
+    const hidden = name.startsWith('.');
+    if (!hidden && name.endsWith(suffix)) return '';
+    const prefix = /\.disabled$/i.test(name) ? 'If you want to enable it, use ' : 'Use ';
+    return prefix + (hidden ? 'a name without a leading dot' : 'a filename') +
+      ' ending in lowercase ' + suffix + ' in the ' + folder + ' folder.';
+  }
+
   function showFiles() {
     const list = $('owned-results'), host = $('review');
     const previous = host.querySelector('.server-matches select')?.value;
@@ -1465,6 +1496,7 @@
     if (!checked.length) return;
     const ids = checked.flatMap(f => f.id ? [f.id] : []);
     const found = new Set(ids), seen = new Set();
+    const ready = new Set(checked.filter(f => f.id && !f.advice).map(f => f.id));
     const {targets, choices, repeats, oldEdition, overlap, canPlan, modCount} = review(data, lookup.index, ids);
     const describe = target => target.split('|').reverse().join(' ');
     const warn = text => node(host, 'p', text, 'warning');
@@ -1535,23 +1567,24 @@
     let count = 0;
     const rows = [...$('required').children];
     for (const li of [...rows, ...$('extra-list').children]) {
-      if (!found.has(+li.dataset.file)) continue;
+      if (!ready.has(+li.dataset.file)) continue;
       if (li.parentElement === $('required')) count++;
       node(li.firstElementChild, 'p', 'You have this file', 'in-hand');
     }
     if (rows.length) {
       message(host, 'Exact matches in your plan · ' + count + ' of ' + rows.length + ' required files.');
     }
-    for (const {id, name, error, extra} of checked) {
+    if ([...found].some(id => !ready.has(id))) {
+      warn('Some recognized files need a new name. Check the highlighted filenames before installing.');
+    }
+    for (const {id, name, error, extra, advice} of checked) {
       const li = node(list, 'li');
       node(li, 'bdi', name);
       if (extra) {
         const label = node(li, 'div');
         extraLabel(label, extra, targets.length === 1 ? {game:targets[0].split('|')[0], loader:targets[0].split('|')[1]} : null);
         const folder = {plugin:'Server · plugins', art:'Artwork ZIP', combined:'Locally built ZIP', hud:'Client · mods'};
-        const extension = extra.type === 'art' || extra.type === 'combined' ? '.zip' : '.jar';
-        const note = seen.has(extra) ? 'Identical copy' :
-          !name.toLowerCase().endsWith(extension) ? 'Restore the ' + extension + ' extension' : '';
+        const note = [seen.has(extra) && 'Identical copy', advice].filter(Boolean).join(' · ');
         node(li, 'span', note || folder[extra.type], note || extra.type === 'plugin' ? 'warning' : '');
         seen.add(extra);
         continue;
@@ -1577,7 +1610,7 @@
       const matched = expected.includes(id);
       carryHint(label, id);
       bindleNote(label, id);
-      if (matched) notes.push('Matches plan');
+      if (matched) notes.push(advice ? 'Contents match' : 'Matches plan');
       else if (file.pairs) {
         const pick = file.key && data.rows[pair()]?.[file.key];
         if (id === 9858219) notes.push('Alternate Core · keep only one');
@@ -1590,7 +1623,8 @@
         const other = expected.find(n => data.libraries[n]?.project === data.libraries[id].project);
         notes.push(other ? 'Plan uses #' + other : 'Outside this plan');
       } else notes.push('Outside this plan');
-      node(li, 'span', notes.join(' · '), notes.length > 1 ? 'warning' : matched ? 'matched' : '');
+      if (advice) notes.push(advice);
+      node(li, 'span', notes.join(' · '), advice || notes.length > 1 ? 'warning' : matched ? 'matched' : '');
     }
   }
 
@@ -1623,7 +1657,9 @@
       }
       if (token !== generation) return;
       if (matches?.length > 1) error = 'Multiple matches. Check the source of this file.';
-      results.push({name: file.name, id: matches?.length === 1 ? matches[0] : null, extra, error});
+      const id = matches?.length === 1 ? matches[0] : null;
+      const advice = id || extra ? filenameAdvice(file.name, id, extra) : '';
+      results.push({name:file.name, id, extra, error, advice});
     }
     checked = results;
     status.textContent = results.filter(r => r.id || r.extra).length + ' of ' + results.length + ' recognized.';
@@ -1834,11 +1870,11 @@
     }
     const required = [...$('required').children];
     const sizes = new Set(expected.map(n => data.pins[n][0]));
-    const found = new Set();
+    const found = new Set(), ready = new Set();
     for (const [index,file] of files.entries()) {
       progress.textContent = 'Checking file '+(index+1)+' of '+files.length+'…';
       let matches = [];
-      let note = 'No match in this plan';
+      let note = 'No match in this plan', advice = '';
       try {
         if (sizes.has(file.size) || other.sizes.has(file.size)) {
           const result = await checkFile(file, data.pins, expected, () => current === revision);
@@ -1848,6 +1884,8 @@
             const li = node(results, 'li', '', 'unmatched');
             node(li, 'bdi', file.name);
             extraLabel(node(li, 'div'), result.extra, {game:game.value, loader:loader.value});
+            advice = filenameAdvice(file.name, null, result.extra);
+            if (advice) node(li, 'span', advice);
             link(li, 'Check separately', '#check');
             continue;
           }
@@ -1858,15 +1896,16 @@
       if (current !== revision) return;
       if (matches.length) {
         const duplicate = matches.every(n => found.has(n));
-        note = (duplicate ? 'Duplicate of ' : 'Matches ') + matches.map(n => '#'+n).join(', ');
-        if (duplicate) note += '. Keep only one copy';
-        const ending = data.extras[matches[0]] ? '.zip' : '.jar';
-        if (!file.name.toLowerCase().endsWith(ending)) {
-          note += '. The contents match, but the filename needs to end in ' + ending;
+        advice = filenameAdvice(file.name, matches[0]);
+        note = (duplicate ? 'Duplicate of ' : advice ? 'Contents match ' : 'Matches ') + matches.map(n => '#'+n).join(', ');
+        if (duplicate) note += '. Keep one copy with the correct filename';
+        if (advice) note += '. ' + advice;
+        for (const n of matches) {
+          found.add(n);
+          if (!advice) ready.add(n);
         }
-        for (const n of matches) found.add(n);
       }
-      node(results,'li',file.name+' — '+note,matches.length ? '' : 'unmatched');
+      node(results,'li',file.name+' — '+note,matches.length && !advice ? '' : 'unmatched');
     }
     // Use the resolved rows so shared libraries and automatic Core picks appear once.
     const missing = required.filter(row => !found.has(Number(row.dataset.file)));
@@ -1878,8 +1917,11 @@
       if (data.builds[id]?.filename) node(item, 'small', data.builds[id].filename);
     }
     $('missing').hidden = !missing.length;
-    const matched = required.length - missing.length;
-    progress.textContent = matched+' of '+required.length+' required files matched. '+(found.size-matched)+' optional.';
+    // Renaming is enough for matching bytes. Only offer downloads for missing files.
+    const matched = required.filter(row => ready.has(Number(row.dataset.file))).length;
+    const rename = found.size - ready.size;
+    progress.textContent = matched+' of '+required.length+' required files matched. '+(ready.size-matched)+' optional.' +
+      (rename ? ' Rename '+rename+(rename === 1 ? ' file' : ' files')+' before installing.' : '');
   });
   async function copy(text, label) {
     const current = revision;

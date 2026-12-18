@@ -110,9 +110,11 @@
   // A shared link without a client preference defaults to Fabric. A stale or
   // ambiguous preference must still ask for a loader when the link is copied.
   const chooseHud = {loader: 'choose'};
+  const noHud = {loader: 'none'};
   function requestedHud(choices) {
     const requested = new URLSearchParams(location.search).getAll('hud');
     if (!requested.length) return null;
+    if (requested.length === 1 && requested[0] === 'none') return noHud;
     return (requested.length === 1 && choices.find(c => c.loader === requested[0])) || chooseHud;
   }
 
@@ -124,17 +126,37 @@
     const help = item('p', 'See equipped Hearts above your hotbar. Put the client files in your Minecraft profile’s mods folder. Keep them out of the server’s plugins folder.');
     body.append(help);
     const selected = requestedHud(choices);
+    const toggle = item('input');
+    toggle.type = 'checkbox';
+    toggle.dataset.hudToggle = '';
+    toggle.autocomplete = 'off';
+    toggle.checked = selected !== noHud;
+    const include = item('label', '', 'sp-include');
+    include.append(toggle, 'Include client mods in the checklist');
+    body.append(include);
     const runtime = item('p');
     runtime.dataset.hudRuntime = '';
     runtime.setAttribute('aria-live', 'polite');
     const actions = item('div', '', 'sp-client-files');
-    function display(choice) {
+    let choice = selected && selected !== noHud ? selected : choices[0];
+    let picker;
+    function display() {
+      if (picker) {
+        picker.hidden = !toggle.checked;
+        picker.querySelector('select').disabled = !toggle.checked;
+      }
+      if (!toggle.checked) {
+        actions.replaceChildren();
+        runtime.textContent = 'Players can join without installing the HUD. The shared checklist leaves out the client files.';
+        return;
+      }
       if (choice === chooseHud) {
         actions.replaceChildren();
         runtime.textContent = 'This link needs one supported client loader for Minecraft ' + plan.game +
           '. Choose your loader or skip the HUD. The server plugin works either way.';
         return;
       }
+
       runtime.textContent = 'Minecraft ' + plan.game + ' · ' + choice.runtime;
       const link = item('a', 'Download ' + choice.loader + ' HUD', 'button');
       link.dataset.hudDownload = '';
@@ -159,12 +181,17 @@
         menu.add(prompt);
       }
       for (const choice of choices) menu.add(new Option(choice.loader, choice.loader));
-      menu.value = (selected || choices[0]).loader;
-      menu.addEventListener('change', () => display(choices.find(c => c.loader === menu.value) || chooseHud));
+      menu.value = choice.loader;
+      menu.addEventListener('change', () => {
+        choice = choices.find(c => c.loader === menu.value) || chooseHud;
+        display();
+      });
+      picker = label;
       label.append(menu);
       body.append(label);
     }
-    display(selected || choices[0]);
+    toggle.addEventListener('change', display);
+    display();
     body.append(runtime, actions);
     box.append(summary, body);
     box.open = Boolean(selected);
@@ -174,6 +201,7 @@
   function selectedHud(picks) {
     const options = picks.find(p => p.huds)?.huds;
     if (!options) return null;
+    if (rows.querySelector('[data-hud-toggle]')?.checked === false) return noHud;
     const loader = rows.querySelector('[data-hud-loader]')?.value;
     if (loader === undefined) return options[0];
     return options.find(h => h.loader === loader) || chooseHud;
@@ -223,7 +251,7 @@
     li.append(label, actions);
     if (pick.note) li.append(item('p', pick.note, 'sp-note'));
     if (boss && pick.huds) li.append(clientDisplay(plan, pick.huds));
-    if (boss && !pick.huds && requestedHud([])) {
+    if (boss && !pick.huds && requestedHud([]) === chooseHud) {
       li.append(item('p', 'No Cinder Heart HUD is listed for Minecraft ' + plan.game +
         '. You can use the server plugin on its own.', 'sp-note'));
     }
@@ -301,7 +329,7 @@
     const hud = selectedHud(picks);
     if (hud === chooseHud) {
       lines.push('', 'Optional Cinder Heart HUD skipped. Choose a client loader on the setup page to include it.');
-    } else if (hud) {
+    } else if (hud && hud !== noHud) {
       lines.push('', 'Optional Cinder Heart HUD · client only · ' + hud.runtime,
         'Put these files in the player’s mods folder. Keep them out of the server’s plugins folder.',
         '[ ] HUD #' + hud.id + ' · ' + hud.name, hud.url);
@@ -414,7 +442,7 @@
     sync();
   }
 
-  rows.addEventListener('change', event => sync(true, event.target.matches('[data-hud-loader]')));
+  rows.addEventListener('change', event => sync(true, event.target.matches('[data-hud-loader], [data-hud-toggle]')));
   for (const type of ['change', 'input']) form.addEventListener(type, () => refresh());
   form.addEventListener('reset', () => setTimeout(() => {
     address(null);
