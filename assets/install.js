@@ -255,12 +255,18 @@
     const [game, platform] = pair?.split('|') || [];
     if (!mods.length && !loaderVersion) return [];
     const {index} = catalog(data);
+    // The export already flags a misplaced mod or HUD. Its own API must
+    // never replace the right API for the profile's actual game and loader.
+    const clients = pair ? mods.filter(id => {
+      const hud = data.serverFiles.items[id];
+      return hud ? hud.loader === platform && hud.games.includes(game) : index.get(id)?.pairs.includes(pair);
+    }) : mods;
     for (const id of found) {
       const library = data.libraries[id];
       if (!library) continue;
       const label = library.name + ' (#' + id + ')';
       const alternatives = new Map();
-      for (const mod of mods) {
+      for (const mod of clients) {
         const rule = data.apiRules[mod];
         const reason = rule.bad.includes(id) ? 'version' : rule.wrongLoader.includes(id) ? 'loader' :
           rule.wrongProvider.includes(id) ? 'provider' : null;
@@ -276,10 +282,19 @@
           reason === 'loader' ? label + ' is for Quilt. ' + subject + ' needs ' + needs + ' on Fabric.' :
           label + ' does not provide the ' + rule.name + ' module required by ' + subject + '.';
         if (!alternatives.has(rule.name)) {
-          const possible = rule.good.filter(n => mods.every(other => {
+          const possible = rule.good.filter(n => clients.every(other => {
             const also = data.apiRules[other];
             return also.name !== rule.name || also.good.includes(n);
           }));
+          // A current mod can also use its audited shared plan (for example
+          // Heedless on Fabric 26.3). Historical files still need an explicit match.
+          const shared = data.shared[pair];
+          if (!possible.length && shared && rule.name === 'Fabric API' && clients.every(other => {
+            const also = data.apiRules[other];
+            return also.name !== rule.name || also.good.includes(shared) ||
+              (data.builds[other] && also.requires.startsWith('>=') && !also.bad.includes(shared) &&
+                !also.wrongLoader.includes(shared) && !also.wrongProvider.includes(shared));
+          })) possible.push(shared);
           const pick = possible.find(n => found.has(n)) || possible.find(n => plan?.libraries?.includes(n)) || possible[0];
           alternatives.set(rule.name, {id, pick, present:found.has(pick), mods:[], messages:[]});
         }
@@ -310,7 +325,7 @@
     const notes = [];
     // Earlier Workshop dev.8 used a newer API than today's default. Keep the two setups separate.
     for (const id of [9127722, 9127724]) {
-      if (!files.has(id)) continue;
+      if (!files.has(id) || (pair && pair !== '26.3|Fabric')) continue;
       const intro = 'Keeping Grand Workshop #' + id + '? It requires Fabric API 0.162.0 or later for 26.3. ';
       const reason = files.has(8882089) ? 'File #8882089 is too old for this release. ' : '';
       notes.push({id:9078180, text:intro + reason +
@@ -643,16 +658,41 @@
     return {game:mc.version, loaderId:primary[0].id, files:pack.files};
   }
 
+  // The compact history leaves out the dependency IDs in catalog.json.
+  // check-export-repairs.cjs verifies each explicit historical pin against it.
+  const earlierDependencies = {
+    9237428:6674317, 9237500:4905493, 9364761:8784061, 9563248:4559072,
+    9563460:5577501, 9563503:5065018, 9563528:5298700, 9563621:4905493,
+    9563646:5830307, 9563811:6601214, 9564363:6720807, 9564521:6749190,
+    9564570:7228829, 9565278:7343486, 9578201:7343466, 9857751:8525513,
+    9966971:9858853, 9968896:8786256, 9969015:8786256, 9969131:5605482,
+    9975842:9858853, 9979256:9858853, 10023312:5605482
+  };
+
   // Shared HUD files can use different Fabric API releases for each game patch.
   // Compare exact manifest entries after bundled files have been identified.
   // Never apply a replacement release's dependencies to an older mod.
   function exportDependencies(data, found, pair, index, unresolved, checkedPlan, apiIssues, hud, allowLinks) {
     const warnings = [], missing = new Map();
     const recommended = new Map();
+    const clients = found.filter(f => f.required && f.kind === 'mod' && index.get(f.id)?.pairs.includes(pair));
+    const modules = clients.map(f => data.workshopPairs[f.id]).filter(Boolean);
+    const fitsCore = id => modules.every(accepted => accepted.includes(id));
     if (checkedPlan) {
-      for (const id of checkedPlan.libraries) recommended.set(data.libraries[id].project, id);
+      // Older files can need a higher API or an earlier Core than the
+      // upgrade checklist. Only consider audited alternatives for this pair.
+      const rules = clients.map(f => data.apiRules[f.id]).filter(Boolean);
+      for (const id of checkedPlan.libraries) {
+        const project = data.libraries[id].project;
+        const pick = [id, data.shared[pair]].find(n => data.libraries[n]?.project === project &&
+          !rules.some(rule => rule.bad.includes(n) || rule.wrongProvider.includes(n) || rule.wrongLoader.includes(n)));
+        if (pick) recommended.set(project, pick);
+      }
       const plannedCore = checkedPlan.mods.find(m => m.key === core);
-      if (plannedCore) recommended.set(data.ownerByFile[plannedCore.id], plannedCore.id);
+      if (plannedCore) {
+        const pick = [plannedCore.id, ...(modules[0] || [])].find(n => fitsCore(n) && index.get(n)?.pairs.includes(pair));
+        if (pick) recommended.set(data.ownerByFile[plannedCore.id], pick);
+      }
     }
     const active = new Set(unresolved), optional = new Map(), needed = new Map();
     for (const file of found) {
@@ -678,18 +718,23 @@
       gap.mods.push(label);
       for (const n of data.apiRules[id]?.bad || []) gap.incompatible.add(n);
     }
-    for (const {id, required, kind} of found) {
+    for (const {id} of clients) {
       const build = data.builds[id];
-      if (!required || kind !== 'mod' || !build || !index.get(id)?.pairs.includes(pair)) continue;
-      for (const dep of build.core ? [build.core, ...build.required] : build.required) {
+      // Workshop dev.8 has a verified API rule in addition to the catalog
+      // releases with an explicit dependency ID. Do not infer other old pins.
+      const earlier = checkedPlan && data.history[id] && (earlierDependencies[id] ||
+        ([9127722, 9127724].includes(id) && data.apiRules[id]?.good[0]));
+      if (!build && !earlier) continue;
+      const dependencies = earlier ? [earlier] : build.core ? [build.core, ...build.required] : build.required;
+      for (const dep of dependencies) {
         // Another required version may satisfy it, even if its ID is unknown.
         const project = data.libraries[dep]?.project ?? data.ownerByFile[dep];
         if (active.has(project)) continue;
         const label = index.get(id).title + ' #' + id;
         // For a fully inspected ZIP a second mod or HUD can raise the API floor.
-        // Preserve the original Core pin when checking optional declarations.
+        // Keep a declared optional Core only when all these collections accept it.
         const pick = recommended.get(project);
-        const expected = pick && data.libraries[dep] ? pick : dep;
+        const expected = pick && (data.libraries[dep] || !fitsCore(dep) || !optional.has(dep)) ? pick : dep;
         note(id, label, pick, optional.has(expected) ? expected : null);
       }
     }
@@ -716,7 +761,8 @@
       const project = data.libraries[pick]?.project ?? data.ownerByFile[pick];
       const alternatives = [...optional].filter(([, p]) => p === project);
       const notes = alternatives.map(([n]) => 'File #' + n + ' is optional' +
-        (incompatible.has(n) ? ' and does not meet the API requirement.' : '.'));
+        (incompatible.has(n) ? ' and does not meet the API requirement.' :
+          !data.libraries[pick] && !fitsCore(n) ? ' and does not work with every collection here.' : '.'));
       const text = 'The ZIP has no required or bundled copy of ' + index.get(pick).title + ' (#' + pick + '). ' +
         mods.join(', ') + (mods.length === 1 ? ' needs' : ' need') + ' a compatible release. ' + notes.join(' ');
       warnings.push({id:pick, pick:allowLinks ? pick : undefined, text:text.trim()});
@@ -1294,7 +1340,7 @@
 
   function warnAboutLibraries(parent, ids, target) {
     for (const issue of libraryWarnings(ids, target)) {
-      if (issue.id && parent.querySelector('[data-api-conflict][data-api-warning]')) continue;
+      if (issue.id && parent.querySelector('[data-api-conflict][data-api-warning], [data-export-dependency="' + issue.id + '"]')) continue;
       const note = node(parent, 'p', issue.text, 'warning');
       note.dataset.apiWarning = '';
       if (!issue.id) continue;
