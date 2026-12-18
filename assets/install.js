@@ -197,6 +197,26 @@
     return conflicts;
   }
 
+  // These pinned libraries have Fabric or Quilt metadata only. An absent game
+  // range does not imply Forge support. Prefer a more specific existing warning.
+  function libraryPlatforms(data, ids, loader, gameIssues, apiIssues) {
+    const covered = new Set([...gameIssues, ...apiIssues].map(w => w.id));
+    const warnings = [];
+    for (const id of new Set(ids)) {
+      const file = data.libraries[id];
+      if (!file || covered.has(id)) continue;
+      const quilt = file.project === 634179;
+      const fabric = [306612, 400281, 353426].includes(file.project);
+      const forge = loader === 'Forge' || loader === 'NeoForge';
+      if (!(forge && (fabric || quilt)) && !(quilt && loader?.endsWith('Fabric'))) continue;
+      const target = quilt ? 'Quilt' : file.project === 400281 ? 'Legacy Fabric' : 'Fabric';
+      const text = file.name + ' (#' + id + ') targets ' + target + '. Your setup uses ' + loader +
+        '. Check the library requirements before launching.';
+      warnings.push({id, text});
+    }
+    return warnings;
+  }
+
   // A pack does not select a mod. Only the exact files being checked can
   // establish a companion, including earlier releases outside today's plans.
   function packWarnings(data, ids, game, index) {
@@ -296,7 +316,7 @@
       notes.push({id:9078180, text:intro + reason +
         (files.has(9078180) ? 'Your selection includes ' : 'For the older mod, use ')});
     }
-    if (files.has(8527200) && pair?.split('|')[0] === '26.3') {
+    if (files.has(8527200) && pair === '26.3|Fabric') {
       notes.push({id:null, text:'Fabric API #8527200 belongs to 26.3 Snapshot 6. For the final 26.3 release, use the API from the matching checklist.'});
     }
     return notes;
@@ -595,7 +615,6 @@
   // Compare exact manifest entries after bundled files have been identified.
   // Never apply a replacement release's dependencies to an older mod.
   function exportDependencies(data, found, pair, index, unresolved, checkedPlan, apiIssues) {
-    const [game, loader] = pair.split('|');
     const warnings = [], missing = new Map();
     const recommended = new Map();
     if (checkedPlan) {
@@ -612,13 +631,6 @@
         continue;
       }
       active.add(file.project);
-      // A matching Minecraft patch doesn't make a Fabric or Quilt API a Forge library.
-      if (file.kind === 'library' && (loader === 'Forge' || loader === 'NeoForge') &&
-          [306612, 634179, 400281].includes(file.project) && data.libraryGames[file.id]?.includes(game)) {
-        const name = data.libraries[file.id].name;
-        warnings.push({id:file.id, text:name + ' (#' + file.id + ') does not target ' + loader +
-          '. Check whether your pack needs this file before launching.'});
-      }
     }
     for (const {id, required, kind} of found) {
       const build = data.builds[id];
@@ -780,6 +792,7 @@
     // A manifest alone or an unchecked JAR cannot rule out a bundled dependency.
     const checkedPlan = scan?.zip && scan.inspected && !scan.skipped && !unknown && plan?.mods ? plan : null;
     const dependencyIssues = exportDependencies(data, found, pair, index, unresolved, checkedPlan, apiIssues);
+    dependencyIssues.push(...libraryPlatforms(data, ids, loader, conflicts, apiIssues));
     const fileLoaders = exportLoaders(data, clientIds, pair, loaderVersion, index);
     const loaderIssues = fileLoaders.filter(c => c.text);
     return {game, loader, loaderVersion, pair, found, outside, mismatches, conflicts, packs, apiIssues, fileLoaders, dependencyIssues,
@@ -797,7 +810,7 @@
     return {matches:identify(pins,candidates || [],file.size,hex), extra:additional?.get(hex)};
   }
   if (typeof document === 'undefined') {
-    module.exports = {extraCatalog, serverOptions, workshopPairs, resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, packWarnings, apiConflicts, workshopTips, recyclingTip, hearthTip, cinderStart};
+    module.exports = {extraCatalog, serverOptions, workshopPairs, resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, libraryPlatforms, packWarnings, apiConflicts, workshopTips, recyclingTip, hearthTip, cinderStart};
     return;
   }
   const $ = id => document.getElementById(id);
@@ -1475,14 +1488,23 @@
     // Infer the game from the selected JARs, independent of the planner menus.
     const games = new Set(targets.map(t => t.split('|')[0]));
     const active = ids.concat(extras.filter(f => f.type === 'hud').map(f => f.id));
-    showApiIssues(host, apiConflicts(data, active));
+    const apiIssues = apiConflicts(data, active);
+    showApiIssues(host, apiIssues);
     showPackWarnings(host, packWarnings(data, found, games.size === 1 ? [...games][0] : null, lookup.index));
+    const loaders = new Set(targets.map(t => t.split('|')[1]));
+    let conflicts = [];
     if (games.size === 1) {
       const target = targets[0];
       const current = canPlan && targets.length === 1 ? resolve(data, target, choices, hudApi(data, target, extras)) : null;
-      showLibraryConflicts(host, libraryConflicts(data, found, target.split('|')[0], current));
+      conflicts = libraryConflicts(data, found, target.split('|')[0], current);
+      showLibraryConflicts(host, conflicts);
       warnAboutLibraries(host, found, target);
     } else warnAboutLibraries(host, found, null);
+    if (loaders.size === 1) {
+      for (const {id, text} of libraryPlatforms(data, found, [...loaders][0], conflicts, apiIssues)) {
+        warn(text).dataset.libraryPlatform = id;
+      }
+    }
     // File checks are local. Changing a live checklist requires an explicit action.
     const suggested = hudApi(data, pair(), extras);
     if (!invalid && suggested && expected.some(id => data.libraries[id]?.project === 306612 && id !== suggested)) {
