@@ -679,6 +679,9 @@ def file_row(f, names, file_index, checklist="", runtime=None):
             if (any(r["id"] == 306612 and r["type"] == "RequiredDependency" for r in f["publicOfficialDependencyRelations"])
                     and {"modId":306612, "relationType":3} in f["publicDistributionRelations"]):
                 requires += '<p>CurseForge lists Fabric API as required for Complete.</p>'
+    if f["id"] == 9030711:
+        requires += (f'<p class="requirements" data-shulker-advice="snapshot"><strong>Before crafting</strong> · '
+                     f'{h(SHULKER_ADVICE["snapshot"])} <a href="{WIKI}/mods/ideas-workshop/#shulker-boxes-and-dyes">Dye guide</a></p>')
     if f["id"] == 10023626:
         dependency, = f["dependencies"]
         api = dependency["fileUrl"].replace("/files/", "/download/")
@@ -1153,6 +1156,28 @@ def file_row(f, names, file_index, checklist="", runtime=None):
 <details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{hosting}{parent_link}{compatibility}{includes}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
 
 
+# Reviewed Fabric downloads only. Recheck replacements before adding their IDs.
+SHULKER_ADVICE = {
+    "pair": "Use vanilla dyes on placed shulker boxes. An extra IDEAS dye can cause an error and put the contents at risk.",
+    "snapshot": "Empty a plain shulker box before dyeing it in the crafting grid. This beta’s recipe makes a fresh box without the contents.",
+    "versions": {
+        "1.19.2": [[9306071, 9860852], [9366573]],
+        "1.20.1": [[9237631, 9860923], [9364743, 9424046]],
+        "1.20.3": [[9237500, 9981852], [9354031, 9355282, 9365200, 9424088, 10010255]],
+        "1.20.4": [[9237428, 9981839], [9353723, 9355002, 9365118, 9424138, 10018450]],
+        "1.21": [[9205319, 9982076], [9350603, 9365501, 9424192, 10018497]],
+        "1.21.1": [[9205151, 9856757, 9982079], [9350471, 9364937, 9424218, 9859202]],
+        "1.21.11": [[9129933, 9156206, 9979281], [9319090, 9425380]],
+        "1.21.4": [[9170782, 9987264], [9347322, 9424560]],
+        "1.21.6": [[9156518, 9987370], [9346881, 9424882]],
+        "26.1": [[9130117, 9156195, 9980010], [9306658, 9319105, 9425244]],
+        "26.1.2": [[9130056, 9156186, 9980008], [9306448, 9319112, 9425261]],
+        "26.2": [[9129328, 9156177, 9857299], [9206160, 9306512, 9319128, 9425450, 9859149]],
+        "26.3": [[9025143, 9128694, 9130274, 9156169, 9856531], [9129820, 9130209, 9306605, 9319150, 9425462, 9858754]],
+    },
+}
+
+
 CARRY_UPGRADE = (
     "Moving a world from 1.20.4 or earlier to 1.20.5 or later? Back it up first. "
     "Cargo can go missing during the upgrade. In the old version, empty bindles and boat holds into ordinary chests. "
@@ -1183,6 +1208,9 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes)
         planner = f'<a class="text-link" href="/install/{h(selection)}" data-installer>Plan a mod install</a>'
     upgrade = ('<p class="intro" data-carry-upgrade><strong>Before moving a world</strong> · '
                + h(CARRY_UPGRADE) + '</p>') if p["id"] == 1720494 else ""
+    if p["id"] in (1720494, 1699936):
+        upgrade += (f'<p class="intro" data-shulker-advice="pair"><strong>Using Carry &amp; Quarry with IDEAS Workshop?</strong> '
+                    f'{h(SHULKER_ADVICE["pair"])} <a href="{h(guide)}#shulker-boxes-and-dyes">Dye guide</a></p>')
     horizon_link = (
         '<a class="text-link" href="https://playhorizon.dev/mods/useful_stuff">Horizon edition for 26.3</a>'
         if p["id"] == 1821831 else ""

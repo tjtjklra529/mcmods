@@ -501,6 +501,22 @@
     });
   }
 
+  // Only warn for a reviewed pair on the same game patch. An old Snapshot 6
+  // recipe is separate and applies even when Carry & Quarry is absent.
+  function shulkerAdvice(data, ids) {
+    const advice = data.shulkerAdvice;
+    if (!advice) return [];
+    const active = new Set(ids);
+    const matches = [];
+    if (Object.values(advice.versions).some(groups => groups.every(group => group.some(id => active.has(id))))) {
+      matches.push({kind:'pair', title:'Carry & Quarry with IDEAS Workshop', message:advice.pair, key:'carry-quarry'});
+    }
+    if (active.has(9030711)) {
+      matches.push({kind:'snapshot', title:'IDEAS Workshop · File #9030711', message:advice.snapshot, key:'ideas-workshop'});
+    }
+    return matches;
+  }
+
   function review(data, index, ids) {
     const groups = new Map(), repeats = new Set(), mods = [];
     let oldEdition = false;
@@ -873,7 +889,7 @@
     return {matches:identify(pins,candidates || [],file.size,hex), extra:additional?.get(hex)};
   }
   if (typeof document === 'undefined') {
-    module.exports = {extraCatalog, serverOptions, workshopPairs, resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, libraryPlatforms, packWarnings, apiConflicts, workshopTips, recyclingTip, hearthTip, cinderStart};
+    module.exports = {shulkerAdvice, extraCatalog, serverOptions, workshopPairs, resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, libraryPlatforms, packWarnings, apiConflicts, workshopTips, recyclingTip, hearthTip, cinderStart};
     return;
   }
   const $ = id => document.getElementById(id);
@@ -1146,6 +1162,19 @@
     node(warning, 'strong', 'Carry & Quarry · ');
     warning.append(data.carryUpgrade);
   }
+  function showShulkerAdvice(parent, ids) {
+    const urls = [];
+    for (const info of shulkerAdvice(data, ids)) {
+      const row = node(parent, 'p', '', 'warning');
+      row.dataset.shulkerAdvice = info.kind;
+      node(row, 'strong', info.title + ' · ');
+      row.append(info.message + ' ');
+      const guide = projects[info.key].guide + '#shulker-boxes-and-dyes';
+      link(row, 'Dye guide', guide);
+      urls.push(guide);
+    }
+    return urls;
+  }
   function carryHint(parent, id) {
     const advice = data.carryNotes?.[id];
     if (advice) node(parent, 'p', advice, 'warning').dataset.carryHint = id;
@@ -1367,8 +1396,11 @@
     if (loader.value === 'Quilt' && libraries.includes(5955603)) message(notice,'QFAPI and QSL come together in one file.');
     if (loader.value === 'Quilt' && mods.some(m => [9751439,9740320].includes(m.id))) message(notice,'This selection uses a Fabric-format file on Quilt.');
     if (mods.some(m => m.id === 9146023)) message(notice,'Use Java 21 for this profile. Praseodymium needs it even if another mod lists Java 17.');
-    showCarryUpgrade(notice, mods.map(m => m.id));
+    const selectedIds = mods.map(m => m.id);
+    showCarryUpgrade(notice, selectedIds);
+    const adviceLinks = showShulkerAdvice(notice, selectedIds);
     const notes = Array.from(notice.children, el => el.textContent);
+    notes.push(...adviceLinks);
     const tips = showWorkshopTips(notice, mods.map(m => m.id), 'Workshop tips');
     tips.push(...showHearth(notice, mods.map(m => m.id)));
     lines.push('Minecraft '+game.value+' · '+loader.value, rules.text, ...notes, ...tips, '\nRequired downloads');
@@ -1560,6 +1592,7 @@
     }
     showPairWarnings(host, mismatches);
     showCarryUpgrade(host, found);
+    showShulkerAdvice(host, ready);
     showWorkshopTips(host, found, 'Workshop tips for your files', !(canPlan && targets.length && !invalid));
     showHearth(host, found);
     // Infer the game from the selected JARs, independent of the planner menus.
@@ -1791,6 +1824,7 @@
         ' left out. This catalog covers Pixistone mods, selected libraries and packs.');
       const required = new Set(found.filter(f => f.required).map(f => f.id));
       showCarryUpgrade(results, required);
+      showShulkerAdvice(results, required);
       warnAboutLibraries(results, required, pair);
       profileRequirements(results, requirements(data, pair, plan), loaderVersion, displayed.size > 0);
       showWorkshopTips(results, required, 'Workshop tips for this export', !plan);

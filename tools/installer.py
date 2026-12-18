@@ -572,6 +572,16 @@ def build(projects, site):
     data["serverFiles"] = server_files(data, projects, site)
     data["carryNotes"] = carry_notes(data, projects)
     data["carryUpgrade"] = site["CARRY_UPGRADE"]
+    data["shulkerAdvice"] = site["SHULKER_ADVICE"]
+    for game, groups in data["shulkerAdvice"]["versions"].items():
+        for key, ids in zip(("carry-quarry", "ideas-workshop"), groups, strict=True):
+            for file_id in ids:
+                old = data["history"].get(str(file_id), {})
+                target = game + "|Fabric"
+                if data["rows"].get(target, {}).get(key) != file_id and (
+                    old.get("key") != key or old.get("pairs") != [target]
+                ):
+                    raise ValueError(f"Recheck the dye advice for file {file_id}")
     data["bindleNotes"] = bindle_notes(data, projects)
     data["runtime"] = runtime_requirements(data)
     data["libraryGames"] = library_games(data)
