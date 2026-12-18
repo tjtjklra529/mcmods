@@ -175,6 +175,16 @@
   function curseFileLink(query) {
     return query.match(/^https?:\/\/(?:www\.)?curseforge\.com(\/minecraft\/[a-z0-9-]+\/[a-z0-9-]+)\/(?:files|download)\/(\d+)\/?(?:[?#]\S*)?$/);
   }
+  // A pasted project link must select its own card, even when two editions
+  // share a name. Never use a pasted host, path or query as a download URL.
+  const projectPaths = new Map((fileIndex?.projects || []).map(p => [new URL(p.url).pathname, p.local]));
+  const projectLink = document.querySelector('.project-head a[href^="https://www.curseforge.com/"]');
+  if (projectLink) projectPaths.set(projectLink.pathname, location.pathname);
+  const cardRoutes = new Map(rows.map(row => [row, row.querySelector('[data-project-files]')?.pathname]));
+  function projectRoute(word) {
+    const link = word.match(/^https?:\/\/(?:www\.)?curseforge\.com(\/minecraft\/[a-z0-9-]+\/[a-z0-9-]+)(?:\/files(?:\/all)?)?\/?(?:[?#]\S*)?$/);
+    return link && projectPaths.get(link[1]);
+  }
   function requestedFile(query) {
     const number = query.match(/^#?(\d{6,})$/);
     if (number) return number[1];
@@ -244,6 +254,9 @@
     for (const {project, file, versions, search} of lookup ? filesByNumber.values() : exact) {
       const [id, filename, roleIndex, platformIndex, alternativeUrl] = file;
       const role = fileIndex.roles[roleIndex];
+      if (request.route && request.route !== project.local) continue;
+      if (request.edition && (project.local !== '/projects/grand-workshop/' ||
+          !filename.toLowerCase().startsWith('grand-workshop-' + request.edition + '-'))) continue;
       if (lookup) {
         if (request.version && !versions.includes(request.version)) continue;
         if (!request.source && role === 'Source') continue;
@@ -399,6 +412,25 @@
     }
     return {words, typed, conflict, explicitRelease};
   }
+  // A pasted title can itself contain a list of supported games. Parse
+  // only the extra platform filters outside that title, longest match first.
+  const publishedTitles = [...filesByTitle.keys()].sort((a, b) => b.length - a.length);
+  function releaseQuery(query) {
+    const key = titleKey(query);
+    if (!filesByName.has(query)) {
+      if (filesByTitle.has(key)) return {title:key, ...parseSearch('')};
+      for (const title of publishedTitles) {
+        if (key.length <= title.length) continue;
+        const start = key.indexOf(title);
+        if (start < 0 || (start && key[start - 1] !== ' ')) continue;
+        const end = start + title.length;
+        if (end < key.length && key[end] !== ' ') continue;
+        const extra = parseSearch(key.slice(0, start) + ' ' + key.slice(end));
+        if (!extra.words.length && Object.keys(extra.typed).length) return {title, ...extra};
+      }
+    }
+    return parseSearch(query);
+  }
   for (const control of controls) {
     const saved = params.get(control.name) || '';
     if (saved && control.tagName === 'SELECT' && ![...control.options].some(option => option.value === saved)) {
@@ -416,9 +448,21 @@
     const query = filesByName.has(raw) ? raw : raw.replace(/(^|\s)downloads?(?=\s|$)/g, ' ').trim();
     // Keep an exact title intact. Otherwise remove only recognized platform
     // terms before trying an ID, filename or full CurseForge file URL.
-    const pastedTitle = !filesByName.has(query) && filesByTitle.get(titleKey(query));
-    const {words, typed, conflict, explicitRelease} = parseSearch(pastedTitle ? '' : query);
-    const lookup = words.length === 1 && !explicitRelease ? words[0] : query;
+    const {title, words, typed, conflict, explicitRelease} = releaseQuery(query);
+    const pastedTitle = title && filesByTitle.get(title);
+    const projectAt = words.findIndex(word => projectRoute(word));
+    const route = projectAt < 0 ? null : projectRoute(words.splice(projectAt, 1)[0]);
+    // The homepage has no edition menu. Bind an edition next to a file
+    // identifier to that exact Workshop file, never to the latest build.
+    let fileEdition;
+    if (fileIndex && words.length === 2) {
+      const i = words.findIndex(w => w === 'core' || w === 'complete');
+      const other = words[1 - i];
+      if (i >= 0 && (/^#?\d{6,}$/.test(other) || curseFileLink(other) || filesByName.has(other))) {
+        fileEdition = words.splice(i, 1)[0];
+      }
+    }
+    const lookup = title || (words.length === 1 && !explicitRelease ? words[0] : query);
     const fileNumber = !fileIndex && requestedFile(lookup);
     const requestedRows = !fileIndex && (pastedTitle || (fileNumber && new Set([fileNumber])));
     if (requestedRows) words.length = 0;
@@ -443,8 +487,8 @@
       if (index >= 0) words.splice(index, 1);
     }
     const boss = words.includes('boss');
-    const request = fileRequest(words, explicitRelease);
-    const filesOnly = fileIndex && (pastedTitle || request.version || request.source || request.hud);
+    const request = {...fileRequest(words, explicitRelease), route, edition:fileEdition};
+    const filesOnly = fileIndex && (pastedTitle || fileEdition || request.version || request.source || request.hud);
     const exactFiles = showFiles(lookup, selectedKind, selectedGame, selectedLoader, matchesPlatform, request);
     const matchesFilters = (facets, searchable) => !conflict && !filesOnly && request.matches(facets.role, searchable) && controls.every(control => {
       const value = typed[control.name] || control.value;
@@ -459,7 +503,7 @@
         row.dataset.pairs.split('|').includes(selectedGame + '~' + selectedLoader);
       const bundles = [...row.querySelectorAll('[data-collections]')];
       for (const bundle of bundles) {
-        bundle.hidden = edition === 'Core' || !bundle.dataset.builds.split('|').some(pair => matchesPlatform(...pair.split('~')));
+        bundle.hidden = Boolean(route) || edition === 'Core' || !bundle.dataset.builds.split('|').some(pair => matchesPlatform(...pair.split('~')));
         showRequirements(bundle, selectedGame, selectedLoader);
       }
       const compatibleBundle = bundles.find(bundle => !bundle.hidden);
@@ -469,7 +513,8 @@
         row.dataset.role === 'Primary' || request.source || request.hud);
       const searchable = description + primaryKind(projectKind, row.dataset.role) + (bossRelease ? ' boss' : '') +
         (compatibleBundle ? ' ' + compatibleBundle.dataset.collections : '');
-      const matches = hasEdition && (!requestedRows || requestedRows.has(row.id.slice(5))) &&
+      const matches = (!route || !fileIndex || cardRoutes.get(row) === route) &&
+        hasEdition && (!requestedRows || requestedRows.has(row.id.slice(5))) &&
         correctPair && (fileIndex || !request.version ||
           releaseNumbers(row.querySelector('h3')?.textContent || '', row.dataset.game.split('|')).includes(request.version)) &&
         matchesFilters(row.dataset, searchable);
@@ -553,7 +598,7 @@
       showRequirements(completeLink, selectedGame, selectedLoader);
     }
     for (const promo of promotions) {
-      promo.hidden = Boolean(edition) || !matchesFilters(promo.dataset, promo.dataset.search);
+      promo.hidden = Boolean(route || edition) || !matchesFilters(promo.dataset, promo.dataset.search);
       for (const action of promo.querySelectorAll('[data-included-loader]')) {
         action.hidden = Boolean(selectedLoader && !action.dataset.includedLoader.split('|').includes(selectedLoader));
         showRequirements(action.querySelector('a'), selectedGame, selectedLoader);
@@ -561,7 +606,9 @@
     }
     let matchingBuildCount = 0;
     if (collections) {
-      const builds = requestedRows || edition ? [] : collectionBuilds.filter(([game, loader, , channel, name, filename]) =>
+      // Exact release searches already list the matching rows. The
+      // collection shortcut only knows the latest file for each pair.
+      const builds = requestedRows || request.version || route || edition ? [] : collectionBuilds.filter(([game, loader, , channel, name, filename]) =>
         matchesFilters({ game, loader, kind: 'Mod', role: 'Primary', edition: 'Complete', channel },
           [collections.dataset.search, game, loader, name, filename].join(' ').toLowerCase()));
       matchingBuildCount = builds.length;
@@ -599,6 +646,7 @@
           ((pastedTitle || words.length) && (!selectedKind || selectedKind === pack.dataset.kind)));
         const match = pastedTitle ? pastedTitle.has(pack.dataset.id) : words.every(word => pack.dataset.search.includes(word));
         pack.hidden = !searchPacks || exactFiles.has(pack.dataset.id) || !match ||
+          Boolean(route && filesByNumber.get(pack.dataset.id)?.project.local !== route) ||
           !pack.dataset.pairs.split('|').some(pair => matchesPlatform(...pair.split('~')));
         if (!pack.hidden) {
           const file = filesByNumber.get(pack.dataset.id);

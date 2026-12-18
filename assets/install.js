@@ -246,6 +246,69 @@
     return warnings;
   }
 
+  // These early libraries declare "fabric". Neither the root nor their
+  // nested modules supply "fabric-api". No Minecraft range is inferred.
+  const earlyApis = new Set([2702281, 2712283, 2722319, 2742310]);
+  // Only pinned JARs with a direct fabric-api dependency in fabric.mod.json.
+  // Cinder Tyrant for older Minecraft versions can still require "fabric".
+  const needsFabricApi = new Set([
+    8904791, 8907285, 8907872, 8908049, 8908188, 8908415, 8908701, 8909158, 8909286, 8909449,
+    8909876, 8909908, 8910554, 8918322, 9025143, 9030711, 9039426, 9061072, 9061324, 9061352,
+    9061379, 9061406, 9061425, 9061464, 9061532, 9127014, 9127142, 9127147, 9127153, 9127156,
+    9127287, 9127296, 9127298, 9127300, 9127303, 9127308, 9127408, 9127422, 9127425, 9127436,
+    9127597, 9127605, 9127722, 9127724, 9127836, 9127843, 9127897, 9127930, 9127979, 9127987,
+    9128615, 9128694, 9129004, 9129177, 9129328, 9129395, 9129684, 9129820, 9129933, 9130056,
+    9130117, 9130209, 9130274, 9130501, 9144928, 9145586, 9145738, 9146023, 9156169, 9156177,
+    9156186, 9156195, 9156206, 9156518, 9156957, 9170782, 9205151, 9205319, 9206160, 9237428,
+    9237500, 9237631, 9306071, 9306430, 9306432, 9306442, 9306448, 9306512, 9306605, 9306658,
+    9319090, 9319105, 9319112, 9319128, 9319150, 9346881, 9347322, 9350471, 9350603, 9353723,
+    9354031, 9355002, 9355025, 9355054, 9355282, 9355291, 9355300, 9364743, 9364749, 9364761,
+    9364937, 9364942, 9364943, 9365118, 9365200, 9365490, 9365497, 9365501, 9366573, 9366577,
+    9366584, 9424046, 9424088, 9424138, 9424192, 9424218, 9424560, 9424882, 9425244, 9425261,
+    9425380, 9425450, 9425462, 9563234, 9563246, 9563248, 9563255, 9563258, 9563281, 9563363,
+    9563460, 9563503, 9563528, 9563534, 9563602, 9563621, 9563646, 9563811, 9564022, 9564282,
+    9564363, 9564400, 9564517, 9564521, 9564570, 9565278, 9565374, 9578201, 9630291, 9740320,
+    9747631, 9748126, 9748130, 9751439, 9751654, 9751655, 9751664, 9751666, 9751669, 9751679,
+    9751680, 9751682, 9854467, 9854489, 9854533, 9854534, 9854559, 9854561, 9854564, 9854565,
+    9854569, 9854571, 9854599, 9854600, 9854602, 9854603, 9854605, 9854608, 9854609, 9854610,
+    9854613, 9854616, 9854617, 9854618, 9854620, 9854621, 9854649, 9854651, 9854889, 9854895,
+    9855957, 9856531, 9856757, 9856997, 9857299, 9857328, 9857370, 9857751, 9857763, 9857766,
+    9858145, 9858587, 9858754, 9859149, 9859202, 9860852, 9860923, 9861382, 9861689, 9861916,
+    9861917, 9862301, 9964750, 9966262, 9967528, 9969015, 9969021, 9969126, 9969131, 9969159,
+    9969171, 9969179, 9969181, 9969186, 9969187, 9969188, 9969190, 9973847, 9975385, 9976106,
+    9977946, 9979170, 9979172, 9979281, 9979632, 9980008, 9980010, 9980052, 9981268, 9981839,
+    9981852, 9982076, 9982079, 9987264, 9987370, 10004233, 10009303, 10010255, 10018450, 10018497,
+    10018794, 10226097, 10227275, 10230723, 10231014, 10231250, 10241370, 10242073, 10242738, 10242790,
+    10244759, 10244764, 10253738, 10255074, 10256652, 10268495, 10269135
+  ]);
+  function providerWarning(data, index, found, pair, plan, id) {
+    const [game, loader] = pair?.split('|') || [];
+    const mods = [...found].filter(n => {
+      if (!needsFabricApi.has(n)) return false;
+      if (!pair) return true;
+      const hud = data.serverFiles.items[n];
+      return hud ? hud.loader === loader && hud.games.includes(game) : index.get(n)?.pairs.includes(pair);
+    });
+    if (!mods.length) return;
+    // Keep only files explicitly accepted by every affected client. A
+    // historical mod without a verified pin still gets the warning.
+    const options = mods.map(n => {
+      const rule = data.apiRules[n];
+      if (rule) return rule.good;
+      const pin = data.hudLibraries[n]?.[game] || earlierDependencies[n];
+      return pin ? [pin] : data.builds[n]?.required || [];
+    });
+    const possible = options[0].filter(n => data.libraries[n]?.project === 306612 &&
+      !earlyApis.has(n) && options.every(ids => ids.includes(n)) &&
+      (!game || data.libraryGames[n]?.includes(game)));
+    const pick = possible.find(n => found.has(n)) || possible.find(n => plan?.libraries?.includes(n)) || possible[0];
+    const names = mods.map(n => (data.serverFiles.items[n] ? 'Cinder Heart HUD' :
+      data.projects[index.get(n)?.key]?.name || index.get(n)?.title) + ' #' + n);
+    const text = data.libraries[id].name + ' (#' + id + ') provides fabric. ' +
+      names.join(', ') + ' ' + (mods.length === 1 ? 'requires' : 'require') + ' the fabric-api module.';
+    return {id, pick, mods, text, present:found.has(pick)};
+  }
+
   // Compare exact published IDs independently of the suggested upgrade. The table
   // contains only API conflicts established from the original mod and library JARs.
   function apiConflicts(data, ids, pair, loaderVersion, plan) {
@@ -253,7 +316,7 @@
     const mods = [...found].filter(id => data.apiRules[id]);
     const issues = [];
     const [game, platform] = pair?.split('|') || [];
-    if (!mods.length && !loaderVersion) return [];
+    if (!mods.length && !loaderVersion && !ids.some(id => earlyApis.has(id))) return [];
     const {index} = catalog(data);
     // The export already flags a misplaced mod or HUD. Its own API must
     // never replace the right API for the profile's actual game and loader.
@@ -264,6 +327,11 @@
     for (const id of found) {
       const library = data.libraries[id];
       if (!library) continue;
+      if (earlyApis.has(id)) {
+        const warning = providerWarning(data, index, found, pair, plan, id);
+        if (warning) issues.push(warning);
+        continue;
+      }
       const label = library.name + ' (#' + id + ')';
       const alternatives = new Map();
       for (const mod of clients) {
@@ -901,6 +969,21 @@
     const checkedZip = scan?.zip && scan.inspected && !scan.skipped && !unknown;
     const checkedPlan = checkedZip && candidate?.mods ? candidate : null;
     const hud = checkedZip && (!modCount || checkedPlan) && huds.length === 1 ? huds[0].file : null;
+    // A standalone HUD has no full-mod checklist. Its replacement library
+    // belongs to the exact patch of the inspected archive, even for a HUD
+    // whose own JAR covers two different Minecraft versions.
+    if (!modCount && hud?.loader === 'Fabric' && loader === hud.loader && hud.games.includes(game) &&
+        !unresolved.size && !duplicates.size && !repeats.size) {
+      const pin = data.hudLibraries[hud.id]?.[game];
+      if (data.libraries[pin]?.project === 306612 && data.libraryGames[pin]?.includes(game)) {
+        for (const warning of conflicts) {
+          if (data.libraries[warning.id].project !== 306612 || apiIssues.some(w => w.id === warning.id && w.pick)) continue;
+          warning.pick = pin;
+          warning.hud = hud.id;
+          warning.present = ids.includes(pin);
+        }
+      }
+    }
     const dependencyIssues = exportDependencies(data, found, pair, index, unresolved, checkedPlan, apiIssues, hud, !duplicates.size);
     const issuesForNames = new Set();
     for (const warning of dependencyIssues) {
@@ -1306,7 +1389,7 @@
   }
 
   function showLibraryConflicts(parent, conflicts) {
-    for (const {id, text, pick, present} of conflicts) {
+    for (const {id, text, pick, present, hud} of conflicts) {
       const note = node(parent, 'p', text, 'warning');
       note.dataset.libraryConflict = id;
       if (!pick) {
@@ -1314,8 +1397,8 @@
         continue;
       }
       const lib = data.libraries[pick];
-      note.append(present ? ' For the current checklist, remove #' + id + ' and keep ' :
-        ' For the current checklist, replace it with ');
+      const target = hud ? 'Cinder Heart HUD #' + hud : 'the current checklist';
+      note.append(' For ' + target + (present ? ', remove #' + id + ' and keep ' : ', replace it with '));
       link(note, lib.name + ' · #' + pick, lib.details);
       note.append('.');
     }
