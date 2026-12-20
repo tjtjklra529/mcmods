@@ -426,6 +426,12 @@ def home_pack_search(projects):
     return f'<section class="library" data-pack-results hidden><h2>Resource pack downloads</h2><ul class="files">{"".join(rows)}</ul></section>'
 
 
+def native_result():
+    return ('<div data-native-result class="empty" hidden><a class="text-link" href="/horizon/">'
+            'Useful Stuff for Horizon</a> · Minecraft 26.3 · Native 0.0.1 revision 2 · '
+            '<a href="/horizon/#identify">Identify an older .hmod</a></div>')
+
+
 def homepage(projects, collection_section, workshop):
     files = [f for p in projects for f in p["files"]]
     kinds = sorted({label(p["kind"]) for p in projects})
@@ -454,7 +460,7 @@ def homepage(projects, collection_section, workshop):
 <div class="hero-links"><a class="button" href="#projects">Browse downloads</a><a class="text-link" href="{WIKI}/">Read the mod guides</a></div></div>
 <figure {promo(feature, latest, intro(feature))}><a href="{local_route(feature)}" aria-label="View Cinder Tyrant downloads"><img src="/assets/cinder-arena.png" width="1440" height="900" fetchpriority="high" alt="The Cinder Tyrant in its stone arena, between two blazing braziers."></a><figcaption><a href="{local_route(feature)}">Cinder Tyrant</a><span class="capture-actions"><a class="capture-download" href="{url(latest["downloadUrl"])}">Download for Fabric 26.3</a>{install_requirements(feature, [latest], latest)}</span></figcaption></figure></section>
 <section class="library" id="projects"><div class="section-heading"><h2>Projects</h2><p class="total" data-count="project" role="status">{len(projects)} projects</p></div>
-<nav class="collection-links" aria-label="Download libraries"><a href="/install/" data-installer>Plan a mod install</a><a href="/server-plugins/" data-library>Server plugins</a><a href="/resource-packs/" data-library>Resource packs</a></nav>{controls}<p class="empty" data-empty hidden>No downloads match these filters.</p>{home_file_search(projects)}
+<nav class="collection-links" aria-label="Download libraries"><a href="/install/" data-installer>Plan a mod install</a><a href="/server-plugins/" data-library>Server plugins</a><a href="/resource-packs/" data-library>Resource packs</a><a href="/horizon/">Horizon</a></nav>{controls}<p class="empty" data-empty hidden>No downloads match these filters.</p>{native_result()}{home_file_search(projects)}
 <div class="projects">{"".join(card(p, workshop) for p in projects)}</div></section>{home_pack_search(projects)}{collection_section}
 <section class="library" data-promo-group><h2>Included in other downloads</h2><div class="projects">{"".join(integrations)}</div></section>'''
     return page("Minecraft downloads", "Minecraft mods, modpacks, resource packs and server plugins by Pixistone (TurtleThePro820). Choose your Minecraft version and download from CurseForge.", "/", body, home=True,
@@ -540,6 +546,37 @@ def release_requirements(plan, index):
                                   fileLabel=title, fileUrl=href))
         resolved[number] = links
     return resolved
+
+
+
+# Pin these observations to checked release files. A later fix must not inherit them by game version.
+ITEM_ADVICE = [
+    dict(project=1699936, title="Protect your gear", label="Dye guide",
+         url=WIKI + "/mods/ideas-workshop/#colored-liquids-and-other-worlds",
+         files=[9859149,9858754,9858587,9425462,9425450,9425261,9425244,9319150,9319128,9319112,
+                9319105,9306658,9306605,9306512,9306448,9206160,9130209,9129820,9039426],
+         text="Use loose dye for colored water, heated Dye Basins and Chromatic blocks. Bundles and harnesses in the eight extra IDEAS colors can be used up as dye, including everything inside a bundle."),
+    dict(project=1821831, title="Choosing ammunition", label="Slingshot guide",
+         url=WIKI + "/mods/useful-stuff-survival-tools/#load-a-slingshot-or-assemble-arrows",
+         files=[9740687,9740320,9738575],
+         text="Hold the unloaded slingshot in your main hand and the shot you want in your offhand. With the hands reversed, the quiver or an earlier inventory slot can take priority."),
+    dict(project=1821831, title="Moving a quiver", label="Storage guide",
+         url=WIKI + "/mods/useful-stuff-survival-tools/#carry-light-and-ammunition",
+         files=[9740687,9740320,9738575],
+         text="Empty any slots beyond the ninth in the old setup before switching. Close the quiver before changing its contents elsewhere to avoid overwriting those changes."),
+]
+
+
+def item_notes(index):
+    notes = {}
+    for entry in ITEM_ADVICE:
+        for i in entry["files"]:
+            project, file = index[i]
+            assert file["role"] == "Primary" and project["id"] == entry["project"]
+            notes[i] = notes.get(i, "") + (
+                f'<p class="requirements" data-item-advice="{i}"><strong>{h(entry["title"])}</strong> · {h(entry["text"])} '
+                f'<a href="{h(entry["url"])}">{h(entry["label"])}</a></p>')
+    return notes
 
 
 def release_notes(plan, index):
@@ -1317,14 +1354,16 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
         upgrade += (f'<p class="intro" data-shulker-advice="pair"><strong>Using Carry &amp; Quarry with IDEAS Workshop?</strong> '
                     f'{h(SHULKER_ADVICE["pair"])} <a href="{h(guide)}#shulker-boxes-and-dyes">Dye guide</a></p>')
     horizon_link = (
-        '<a class="text-link" href="https://playhorizon.dev/mods/useful_stuff">Horizon edition for 26.3</a>'
+        '<a class="text-link" href="https://playhorizon.dev/mods/useful_stuff">Horizon catalog for 26.3</a>'
+        '<a class="text-link" href="/horizon/">Horizon setup and file check</a>'
+        '<a class="text-link" href="https://wiki.mcmods.esmp.app/mods/useful-stuff-horizon/#identify-your-0-0-1-world-before-upgrading">Horizon world upgrades</a>'
         if p["id"] == 1821831 else ""
     )
     body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / {h(p["name"])}</p><header class="project-head">{cover(p, True)}<div>
 <p class="kind">{h(label(p["kind"]))}</p><h1>{h(p["name"])}</h1><p class="intro">{h(intro(p))}</p>{upgrade}
 <div class="action-set"><a class="text-link" href="{h(guide)}">Installation and guide</a><a class="text-link" href="{url(p["projectUrl"])}">CurseForge project</a>{planner}{horizon_link}</div></div></header>
 <section class="library" id="files"><div class="section-heading"><h2>Downloads</h2><p class="total" role="status" data-count="file">{file_count(len(files))}</p></div>{controls}
-<p class="empty" data-empty hidden>No files match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index,checklist=checklists.get(f["id"], ""),runtime=runtimes.get(f["id"]),requirements=requirements.get(f["id"]),note=notes.get(f["id"], "")) for f in files)}</ul></section>{collection_section}'''
+<p class="empty" data-empty hidden>No files match these filters.</p>{native_result() if horizon_link else ""}<ul class="files">{"".join(file_row(f,names,file_index,checklist=checklists.get(f["id"], ""),runtime=runtimes.get(f["id"]),requirements=requirements.get(f["id"]),note=notes.get(f["id"], "")) for f in files)}</ul></section>{collection_section}'''
     return page(p["name"] + " downloads", intro(p), local_route(p), body, preview=cover_preview(p))
 
 
@@ -1400,11 +1439,14 @@ def main():
     names = {p["id"]:p for p in projects}
     file_index = {f["id"]: (p, f) for p in projects for f in p["files"]}
     import runpy
+    runpy.run_path(str(ROOT / "tools/horizon.py"))["build"](names[1821831], globals())
     connect_server_artwork(file_index)
     plan = runpy.run_path(str(ROOT / "tools/installer.py"))["build"](projects, globals())
     checklists = file_checklists(plan)
     requirements = release_requirements(plan, file_index)
     notes = release_notes(plan, file_index)
+    for number, line in item_notes(file_index).items():
+        notes[number] = notes.get(number, "") + line
     runtimes = file_runtimes(plan)
     bundles = catalog["bundledCollections"]
     for item in bundles:

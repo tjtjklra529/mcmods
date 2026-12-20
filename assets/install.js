@@ -1326,6 +1326,21 @@
     node(warning, 'strong', 'Carry & Quarry · ');
     warning.append(data.carryUpgrade);
   }
+  // The actual file IDs matter, including when a player checks an older local copy.
+  function showItemAdvice(parent, ids) {
+    const urls = [];
+    const selected = new Set(ids);
+    for (const info of data.itemAdvice || []) {
+      if (!info.files.some(n => selected.has(n))) continue;
+      const row = node(parent, 'p', '', 'warning');
+      row.dataset.itemAdvice = info.project;
+      node(row, 'strong', info.title + ' · ');
+      row.append(info.text + ' ');
+      link(row, info.label, info.url);
+      urls.push(info.url);
+    }
+    return urls;
+  }
   function showShulkerAdvice(parent, ids) {
     const urls = [];
     for (const info of shulkerAdvice(data, ids)) {
@@ -1563,6 +1578,7 @@
     const selectedIds = mods.map(m => m.id);
     showCarryUpgrade(notice, selectedIds);
     const adviceLinks = showShulkerAdvice(notice, selectedIds);
+    adviceLinks.push(...showItemAdvice(notice, selectedIds));
     const notes = Array.from(notice.children, el => el.textContent);
     notes.push(...adviceLinks);
     const tips = showWorkshopTips(notice, mods.map(m => m.id), 'Workshop tips');
@@ -1757,6 +1773,7 @@
     showPairWarnings(host, mismatches);
     showCarryUpgrade(host, found);
     showShulkerAdvice(host, ready);
+    showItemAdvice(host, found);
     showWorkshopTips(host, found, 'Workshop tips for your files', !(canPlan && targets.length && !invalid));
     showHearth(host, found);
     // Infer the game from the selected JARs, independent of the planner menus.
@@ -1989,6 +2006,7 @@
       const required = new Set(found.filter(f => f.required).map(f => f.id));
       showCarryUpgrade(results, required);
       showShulkerAdvice(results, required);
+      showItemAdvice(results, required);
       warnAboutLibraries(results, required, pair);
       profileRequirements(results, requirements(data, pair, plan), loaderVersion, displayed.size > 0);
       showWorkshopTips(results, required, 'Workshop tips for this export', !plan);

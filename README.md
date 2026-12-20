@@ -12,6 +12,12 @@ The browser reads the file locally and does not upload it. A match confirms the 
 
 When adding releases, record a verified SHA-256 by CurseForge file ID in `tools/release-digests.json` or the catalog. Run `node tools/check-release-files.cjs` with jsdom to check the generated pages.
 
+## Horizon and saved worlds
+
+The [native Useful Stuff page](https://mcmods.esmp.app/horizon/) links the official Horizon catalog. It identifies the original 0.0.1 preview and revision 2 by file size and SHA-256, including renamed copies. A file match cannot tell you which package created your world. Keep both versions out of Java plans and CurseForge exports. The [world guide](https://wiki.mcmods.esmp.app/mods/useful-stuff-horizon/#identify-your-0-0-1-world-before-upgrading) explains the different item IDs.
+
+The file list and installer show IDEAS dye and Useful Stuff ammunition guidance only for reviewed releases. Check the original item registrations and release behavior before extending the list in `tools/build.py`. Run `node tools/check-native.cjs` and `node tools/check-item-advice.cjs` with jsdom after rebuilding. You can provide the directory containing the two published .hmod files as a final argument to check-native.cjs to exercise both matches.
+
 ## Find a release
 
 Try [Cinder Tyrant Fabric 1.21.6](https://mcmods.esmp.app/?q=Cinder+Tyrant+Fabric+1.21.6#projects) or [Grand Workshop Core Forge 1.21](https://mcmods.esmp.app/?q=Grand+Workshop+Core+Forge+1.21#projects). Typing the game and platform into the homepage search selects the same downloads and requirements as the menus. On a project page, try `Fabric 1.21.1` or `Neo Forge 1.21` for exact matches. For older game versions that double as mod versions, type `Minecraft 1.2.1`. You can also paste a filename or file ID. Run `node tools/check-search.cjs` with jsdom installed to check project search. Run `node tools/check-typed-platforms.cjs` with jsdom installed to compare the search results with the menus.

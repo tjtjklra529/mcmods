@@ -439,6 +439,17 @@
     control.value = saved;
   }
   let lastQuery;
+  // Horizon packages use a separate catalog. Never count them as Java projects or files.
+  const nativeResult = document.querySelector('[data-native-result]');
+  function matchesNative(query, kind, game, loader, conflict) {
+    if (conflict || (kind && kind !== 'Mod') || loader || (game && game !== '26.3')) return false;
+    if (['role','channel'].some(name => form.elements.namedItem(name)?.value)) return false;
+    if (/^useful-stuff-horizon-0\.0\.1(?:-r2)?\.hmod$/.test(query) ||
+        /^https:\/\/playhorizon\.dev\/mods\/useful_stuff\/?$/.test(query)) return true;
+    const terms = query.replace(/useful[-_]stuff/g,'useful stuff').trim().split(/\s+/);
+    const allowed = ['horizon','xhorizon','hmod','.hmod','native','useful','stuff','26.3','minecraft','for','on','0.0.1','revision','2','r2','preview','mod','mods','edition'];
+    return terms.some(t => ['horizon','xhorizon','hmod','.hmod'].includes(t)) && terms.every(t => allowed.includes(t));
+  }
   function filter(updateUrl) {
     lastQuery = form.elements.namedItem('q')?.value;
     let visible = 0;
@@ -667,6 +678,13 @@
     if (conflict) count.textContent = 'Search and filters disagree';
     else if (inferred) count.textContent += ' · ' + inferred;
     empty.hidden = visible !== 0 || included !== 0 || matchingBuildCount !== 0 || packCount !== 0 || exactFiles.size !== 0;
+    if (nativeResult) {
+      nativeResult.hidden = !matchesNative(query, selectedKind, selectedGame, selectedLoader, conflict);
+      if (!nativeResult.hidden) {
+        count.textContent = empty.hidden ? count.textContent + ' · 1 Horizon edition' : '1 Horizon edition';
+        empty.hidden = true;
+      }
+    }
     let guide = document.querySelector('[data-runtime-help]');
     if (guide) guide.remove();
     if (!empty.hidden && !conflict && selectedGame && selectedLoader === 'Fabric' &&
