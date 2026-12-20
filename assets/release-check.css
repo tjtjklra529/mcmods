@@ -1,0 +1,26 @@
+.file .release-check {
+  max-width: 46rem;
+  margin: .8rem 0;
+  padding: .8rem 1rem;
+  border-inline-start: .22rem solid var(--forest);
+  background: #eef3e8;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+}
+.release-check code { display: block; font-size: .9rem; line-height: 1.6; user-select: all; }
+.release-check strong { font-size: .88rem; }
+.release-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; margin-top: .65rem; }
+.release-actions button {
+  max-width: 100%; padding: .42rem .8rem; min-height: 2.75rem;
+  color: var(--forest); background: var(--card); border: 1px solid var(--forest); border-radius: .26rem;
+  font-size: .9375rem; font-weight: 700;
+}
+.release-actions button:first-child { color: white; background: var(--forest); }
+.release-actions button:hover { color: white; background: #295742; }
+.release-actions button:focus-visible { outline: 3px solid var(--copper); outline-offset: 3px; }
+.release-actions button:disabled { cursor: progress; }
+.release-check [data-outcome="match"] { font-weight: 700; color: var(--forest); }
+.release-check [data-outcome="different"] { font-weight: 700; color: #842e16; }
+.file .release-check .release-note, .release-actions span { color: var(--muted); font-size: .9rem; }
+.file .release-check p:empty { margin: 0; }

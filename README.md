@@ -4,6 +4,16 @@ The download directory for Pixistone (TurtleThePro820) lives at [mcmods.esmp.app
 
 The site serves ordinary HTML through GitHub Pages. Each file has a CurseForge download, changelog, Minecraft versions and loader information. Companion files link to the server or mod release they belong to. Search and filters run in the browser.
 
+## Check a download
+
+Open **File details** for the release you downloaded. Choose **Check a download** and select the JAR or ZIP on your device. The page compares the size and SHA-256 with that release. A renamed file can still match. If it differs, check your Minecraft version and loader before downloading another copy. You can also copy the displayed SHA-256 to compare it yourself.
+
+The browser reads the file locally and does not upload it. A match confirms the file contents for that release. For help choosing dependencies, use the [installation checker](https://mcmods.esmp.app/install/#check).
+
+When adding releases, record a verified SHA-256 by CurseForge file ID in `tools/release-digests.json` or the catalog. Run `node tools/check-release-files.cjs` with jsdom to check the generated pages.
+
+## Find a release
+
 Try [Cinder Tyrant Fabric 1.21.6](https://mcmods.esmp.app/?q=Cinder+Tyrant+Fabric+1.21.6#projects) or [Grand Workshop Core Forge 1.21](https://mcmods.esmp.app/?q=Grand+Workshop+Core+Forge+1.21#projects). Typing the game and platform into the homepage search selects the same downloads and requirements as the menus. On a project page, try `Fabric 1.21.1` or `Neo Forge 1.21` for exact matches. For older game versions that double as mod versions, type `Minecraft 1.2.1`. You can also paste a filename or file ID. Run `node tools/check-search.cjs` with jsdom installed to check project search. Run `node tools/check-typed-platforms.cjs` with jsdom installed to compare the search results with the menus.
 
 Try the [Cinder Heart HUD](https://mcmods.esmp.app/?q=Cinder+Heart+HUD+Fabric+1.21.1#projects) or [Paper resource packs](https://mcmods.esmp.app/?q=resource+pack+Paper+1.21.1#projects). Search for `source code` to see development archives. A mod version like `Cinder Tyrant 1.2.2` finds that release. Use `Minecraft 1.2.2` for the older game. The file details link opens the matching release and its installation notes.

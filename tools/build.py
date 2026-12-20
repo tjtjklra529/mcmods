@@ -41,7 +41,34 @@ def label(kind):
     }.get(kind.lower(), kind[:1].upper() + kind[1:])
 
 
+RELEASE_DIGESTS = json.loads((ROOT / "tools/release-digests.json").read_text(encoding="utf-8"))
+CHECK_ASSETS = "".join(
+    tag.format(rev=hashlib.sha256((ROOT / "assets" / name).read_text(encoding="utf-8").encode()).hexdigest()[:12])
+    for name, tag in [
+        ("release-check.css", '<link rel="stylesheet" href="/assets/release-check.css?v={rev}">'),
+        ("release-check.js", '<script defer src="/assets/release-check.js?v={rev}"></script>'),
+    ]
+)
+
+
+def release_check(record):
+    known = RELEASE_DIGESTS.get(str(record["id"]))
+    declared = record.get("sha256")
+    if declared and known and known != declared.lower():
+        raise ValueError(f'Conflicting file fingerprints for #{record["id"]}')
+    digest = known or declared
+    # Keep new unverified downloads available without a misleading verification button.
+    if not digest:
+        return ""
+    if not re.fullmatch(r"[a-f0-9]{64}", digest) or not isinstance(record["bytes"], int) or record["bytes"] <= 0:
+        raise ValueError(f'Invalid release fingerprint for #{record["id"]}')
+    return (f'<div class="release-check" data-bytes="{record["bytes"]}">'
+            f'<strong>SHA-256</strong><code>{digest}</code></div>')
+
+
 def page(title, summary, route, body, home=False, preview=None, extra_head=""):
+    if 'class="release-check"' in body:
+        extra_head += CHECK_ASSETS
     preview_tags = ""
     if preview:
         image, alt = preview
@@ -1205,8 +1232,6 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             pack_link += (f'<p {scoped}>For <a href="{local_route(owner)}#file-{plugin_id}">{h(owner["name"])}</a>'
                           f' · {h(versions)} · {h(platforms)}</p>')
     hosting = ""
-    if f.get("worktableNames"):
-        hosting = f'<p>SHA-256 <code>{h(f["sha256"])}</code></p>'
     if f.get("hosting"):
         info = f["hosting"]
         config_url = f'{WIKI}/assets/{f["filename"]}' if file_index[f["id"]][0]["id"] == 1823067 else info["directUrl"]
@@ -1233,7 +1258,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         actions = '<div class="file-actions">' + "".join(links) + "</div>"
     return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{requires}{pack_link}{appliance}{checklist}</div>
 {actions}
-<details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{hosting}{parent_link}{compatibility}{includes}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
+<details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{hosting}{parent_link}{compatibility}{includes}{release_check(f)}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
 
 
 # Reviewed Fabric downloads only. Recheck replacements before adding their IDs.
@@ -1355,7 +1380,7 @@ def collection_downloads(project, verified, notes):
         choices.append(f'''<li class="file" id="file-{release["id"]}" data-record {attrs(game=game, loader=loader)}>
 <div><h3>{h(title)}</h3><p class="meta">{h(build["runtime"])}{requirement}</p>{notes.get(release["id"], "")}</div>
 <a class="button" aria-label="Download Complete for {h(title)}" href="{url(release["downloadUrl"])}">Download Complete</a>
-<details><summary>File details</summary><p>{h(release["filename"])}</p><a href="{url(release["pageUrl"])}">Changelog on CurseForge</a></details></li>''')
+<details><summary>File details</summary><p>{h(release["filename"])}</p>{release_check(release)}<a href="{url(release["pageUrl"])}">Changelog on CurseForge</a></details></li>''')
     selector = options("game","Minecraft version",sorted({b["game"] for b in builds},key=natural,reverse=True),"All versions")
     selector += options("loader","Mod loader",sorted({b["loader"] for b in builds}),"All loaders")
     form = f'<form class="tools" data-filters hidden>{selector}<button type="reset" class="reset">Clear</button></form>'
