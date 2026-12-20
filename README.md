@@ -68,6 +68,14 @@ Open **Cinder Tyrant · Summoning & rewards** on a matching checklist. One diagr
 
 `tools/cinder.json` maps each reviewed mod file ID to its reward and spacing. Only equippable releases include a Kiln Shard and the interactive dodge map link. For local checks and exports, use the actual recognized file, including an earlier one. Never infer the reward from the newest file, a resource pack or the server plugin. Check both the file hash and advice when adding a release. Run `node tools/check-cinder-start.cjs` with the same jsdom installation as the other planner tests.
 
+### Cinder Heart uses
+
+On the [Cinder Tyrant download page](https://mcmods.esmp.app/projects/cinder-tyrant/), select your Minecraft version and loader. Choose **Equip for health** or **Crafting only** under **Heart use**. The filter applies to playable files. Clear it to see source archives and resource packs again. Each mod file shows what a Heart crafts.
+
+[Read the Heart row](https://mcmods.esmp.app/projects/cinder-tyrant/#heart-row) uses the 16×16 item image from the published mod. The last visible icon groups Hearts after the first eight. Try nine, ten and twelve. In Survival or Adventure use the normal health bar to check missing HP.
+
+The installer and file list share the reviewed file IDs in tools/cinder.json. Before adding a release, verify the item use, recipe, client row and any cap changes against the exact JAR. Run both check-cinder-start.cjs and check-heart-reader.cjs with jsdom.
+
 ## Hearthworks recipe grid
 
 Each installation checklist with Hearthworks or Complete opens the recipe grid for the selected file. The link is included in copied plans. Local file checks use exact hashes. Export reviews use required file IDs and recognize all seven Atelier lists. A historic file and a suggested replacement can have different recipes.

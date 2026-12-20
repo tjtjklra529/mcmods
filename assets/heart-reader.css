@@ -1,0 +1,69 @@
+.heart-reader {
+  border-top: 1px solid var(--rule);
+}
+.heart-reader summary {
+  padding: .8rem 0;
+  color: var(--forest);
+  cursor: pointer;
+  font-weight: 720;
+}
+.heart-reader img { image-rendering: pixelated; }
+.heart-reader summary img {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: .55rem;
+}
+.heart-reader-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, .84fr);
+  gap: clamp(1.25rem, 3vw, 3rem);
+  align-items: start;
+  padding: .45rem 0 1.4rem;
+}
+.heart-reader-body > * { min-width: 0; }
+.heart-reader h3 { margin: 0; font-size: 1.1rem; }
+.heart-reader p { margin: .55rem 0; }
+.heart-reader .text-link { display: inline-block; margin-top: .25rem; }
+.heart-example {
+  background: var(--forest);
+  color: var(--card);
+  border-radius: .45rem;
+  padding: clamp(.85rem, 2.4vw, 1.5rem);
+}
+.heart-example small { display: block; color: var(--tint); }
+.heart-strip {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  align-items: center;
+  max-width: 100%;
+  padding: .72rem .4rem .92rem;
+  margin: .8rem 0;
+  border-radius: .25rem;
+  background: var(--ink);
+}
+.heart-strip span { display: grid; position: relative; justify-items: center; }
+.heart-strip img { width: min(100%, 2rem); height: auto; }
+.heart-strip [data-vacant] { visibility: hidden; }
+.heart-strip b {
+  position: absolute;
+  inset: auto 0 -.5rem auto;
+  font-size: 1rem;
+  color: white;
+  line-height: 1;
+  text-shadow: 1px 1px 1px #000, -1px -1px 2px #000;
+}
+.heart-example label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: .92rem;
+  font-weight: 650;
+}
+.heart-example output, .heart-example [data-heart-health] { color: var(--lime); font-weight: 720; }
+.heart-example input { display: block; width: 100%; margin: 0; min-height: 2rem; accent-color: var(--lime); }
+.heart-example input:focus-visible { outline-color: var(--lime); }
+.heart-note strong { color: var(--copper); }
+@media (max-width: 46rem) {
+  .heart-reader-body { grid-template-columns: minmax(0, 1fr); }
+}
+.heart-clear { background: transparent; padding: .25rem; border: 0; color: var(--forest); text-decoration: underline; text-underline-offset: .18em; }

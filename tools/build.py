@@ -671,6 +671,29 @@ def release_guides(file, route, label):
     return choices[0] if len(choices) == 1 else '<span class="file-actions">' + "".join(choices) + '</span>'
 
 
+def heart_reader():
+    # Keep the no-script view useful with the same example as the interactive preview.
+    icon = '<img src="/assets/cinder-heart.png" width="32" height="32" alt="">'
+    strip = f"<span>{icon}</span>" * 8 + f"<span>{icon}<b>4</b></span>"
+    panel = (ROOT / "tools/heart-reader.html").read_text("utf-8").replace("@icons@", strip)
+    def asset(name):
+        version = hashlib.sha256((ROOT / "assets" / name).read_text("utf-8").encode()).hexdigest()[:12]
+        return f"/assets/{name}?v={version}"
+    head = (f'<link rel="stylesheet" href="{asset("heart-reader.css")}">'
+            f'<script defer src="{asset("heart-reader.js")}"></script>')
+    return panel, head
+
+
+def heart_use(reward):
+    if reward == "equip":
+        return ("equip", " cinder hearts equip equippable health hp kiln shard crafting netherite ingot",
+                '<strong>Equip for health.</strong> Tap Use once for +2 max HP, up to the health limit. '
+                'You can also craft a netherite ingot with one unequipped Heart and four gold ingots.')
+    item = {"apple": "a golden apple", "enchanted": "an enchanted golden apple", "ingot": "a netherite ingot"}[reward]
+    return ("craft", " cinder hearts crafting only ingredient " + item,
+            f'<strong>Crafting only.</strong> Combine one Cinder Heart and four gold ingots in any pattern for {item}.')
+
+
 def file_row(f, names, file_index, checklist="", runtime=None, requirements=None, note=""):
     channel = str(f["channel"])
     role = str(f.get("role") or "")
@@ -933,7 +956,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         match = re.fullmatch(r"cinder-tyrant-(\d+\.\d+\.\d+)-mc" + re.escape(game) + r"-fabric\.jar", newer["filename"])
         if not match:
             raise ValueError(f"Unexpected Cinder Tyrant upgrade for Fabric {game}")
-        requires += f'<p>The Heart is a crafting ingredient in this release. <a href="{url(newer["downloadUrl"])}">Download {match[1]} to equip it</a></p>'
+        requires += f'<p><a href="{url(newer["downloadUrl"])}">Download {match[1]} to equip it</a></p>'
     if f.get("previousPassagewaysFileId"):
         _, earlier = file_index[f["previousCompatibleCoreFileId"]]
         _, archive = file_index[f["sourceFileId"]]
@@ -1132,7 +1155,14 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
     if f.get("serverPlugins"):
         loaders = sorted({loader for _, loader in filter_pairs}, key=natural)
         search += " " + " ".join(file_index[pid][0]["name"].lower() for pid in f["serverPlugins"])
+    heart = ""
+    if "heartReward" in f:
+        use, terms, message = heart_use(f["heartReward"])
+        heart = f'<p class="requirements heart-note">{message}</p>'
+        search += terms
     attributes = attrs(game=games, loader=loaders, channel=channel, role=role, search=search)
+    if heart:
+        attributes += " " + attrs(heart=use)
     if file_index[f["id"]][0]["id"] == 1700306:
         editions = f.get("sharedWorkshopEditions") or f.get("edition")
         if role == "Source" and not editions:
@@ -1297,7 +1327,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             assert server["role"] == "Server pack" and server["parentId"] == f["id"]
             links.append(f'<a class="button" href="{url(server["downloadUrl"])}" aria-label="Download server pack {h(server["name"])}">Download server pack</a>')
         actions = '<div class="file-actions">' + "".join(links) + "</div>"
-    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{requires}{pack_link}{appliance}{checklist}</div>
+    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{heart}{requires}{pack_link}{appliance}{checklist}</div>
 {actions}
 <details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{hosting}{parent_link}{compatibility}{includes}{release_check(f)}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
 
@@ -1341,6 +1371,13 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
         selects += options("loader","Loader or server", platforms, "All platforms")
     if p["id"] == 1700306:
         selects += options("edition", "Workshop edition", ["Complete", "Core"], "All editions")
+    panel = extra_head = ""
+    summary = intro(p)
+    if p["id"] == 1762839:
+        panel, extra_head = heart_reader()
+        summary = "Summon the furnace knight and dodge three attacks. Check your version below to see whether you can equip the Heart or use it for crafting only."
+        selects += ('<label>Heart use<select name="heart"><option value="">All uses</option>'
+                    '<option value="equip">Equip for health</option><option value="craft">Crafting only</option></select></label>')
     if len(channels) > 1:
         selects += options("channel","Release type", channels, "All types")
     roles = sorted({f['role'] for f in files})
@@ -1364,11 +1401,11 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
         if p["id"] == 1821831 else ""
     )
     body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / {h(p["name"])}</p><header class="project-head">{cover(p, True)}<div>
-<p class="kind">{h(label(p["kind"]))}</p><h1>{h(p["name"])}</h1><p class="intro">{h(intro(p))}</p>{upgrade}
-<div class="action-set"><a class="text-link" href="{h(guide)}">Installation and guide</a><a class="text-link" href="{url(p["projectUrl"])}">CurseForge project</a>{planner}{horizon_link}</div></div></header>
+<p class="kind">{h(label(p["kind"]))}</p><h1>{h(p["name"])}</h1><p class="intro">{h(summary)}</p>{upgrade}
+<div class="action-set"><a class="text-link" href="{h(guide)}">Installation and guide</a><a class="text-link" href="{url(p["projectUrl"])}">CurseForge project</a>{planner}{horizon_link}</div></div></header>{panel}
 <section class="library" id="files"><div class="section-heading"><h2>Downloads</h2><p class="total" role="status" data-count="file">{file_count(len(files))}</p></div>{controls}
 <p class="empty" data-empty hidden>No files match these filters.</p>{native_result() if horizon_link else ""}<ul class="files">{"".join(file_row(f,names,file_index,checklist=checklists.get(f["id"], ""),runtime=runtimes.get(f["id"]),requirements=requirements.get(f["id"]),note=notes.get(f["id"], "")) for f in files)}</ul></section>{collection_section}'''
-    return page(p["name"] + " downloads", intro(p), local_route(p), body, preview=cover_preview(p))
+    return page(p["name"] + " downloads", summary, local_route(p), body, preview=cover_preview(p), extra_head=extra_head)
 
 
 def download_library(projects, names, file_index, plugins=False):
@@ -1446,6 +1483,12 @@ def main():
     runpy.run_path(str(ROOT / "tools/horizon.py"))["build"](names[1821831], globals())
     connect_server_artwork(file_index)
     plan = runpy.run_path(str(ROOT / "tools/installer.py"))["build"](projects, globals())
+    # cinder_notes in installer.py has already checked the complete ID, digest and advice set.
+    for number, (reward, _) in plan["cinder"].items():
+        owner, file = file_index[int(number)]
+        if owner["id"] != 1762839 or file["role"] != "Primary":
+            raise ValueError(f"Expected a playable Cinder Tyrant file for #{number}")
+        file["heartReward"] = reward
     checklists = file_checklists(plan)
     requirements = release_requirements(plan, file_index)
     notes = release_notes(plan, file_index)

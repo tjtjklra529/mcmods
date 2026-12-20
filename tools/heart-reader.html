@@ -1,0 +1,21 @@
+<details class="heart-reader" id="heart-row">
+  <summary><img src="/assets/cinder-heart.png" width="24" height="24" alt="">How to read the Heart row</summary>
+  <div class="heart-reader-body">
+    <div>
+      <h3>Equip one Heart at a time</h3>
+      <p>Choose <strong>Equip for health</strong> under Heart use. Hold one Cinder Heart in your main hand, empty your offhand and tap Use while looking into open air. Holding Use can spend a second Heart or trigger an item in your other hand.</p>
+      <p>In Survival or Adventure, watch your health bar for damage and healing. The separate row above your hotbar counts equipped Hearts. Once you have ten, the last icon groups all the Hearts after the first eight.</p>
+      <p>With the usual 20 HP and no other bonuses, 502 Hearts reach Minecraft’s limit of 1,024 HP. You can still spend another Heart without raising that limit.</p>
+      <a class="text-link" href="https://wiki.mcmods.esmp.app/mods/cinder-tyrant/#equip-a-cinder-heart">What happens when you die?</a>
+    </div>
+    <div class="heart-example">
+      <h3>Count the icons</h3>
+      <div class="heart-strip" aria-hidden="true">@icons@</div>
+      <label for="heart-count" hidden>Equipped Hearts <output for="heart-count">12</output></label>
+      <input id="heart-count" type="range" min="0" max="24" step="1" value="12" hidden>
+      <p data-heart-count>8 single Hearts + 4 on the last icon = 12 equipped.</p>
+      <p data-heart-health>20 base HP + 24 bonus HP = 44 max HP.</p>
+      <small>Preview of the first 24 Hearts with no other health bonuses.</small>
+    </div>
+  </div>
+</details>
