@@ -12,12 +12,15 @@ const html = read('install/index.html'), script = read('assets/install.js'), arc
 const data = JSON.parse(html.split('id="plan-data">')[1].split('</script>')[0]);
 const projects = JSON.parse(read('catalog.json')).projects;
 const ideas = projects.find(p => p.id === 1699936), tools = projects.find(p => p.id === 1821831);
-const builds = [ideas, tools].flatMap(p => p.files);
+const pr = projects.find(p => p.id === 1702292);
+const startup = [9976106,9156957,9146023,9145738,9145586,9144928,9130501,9129684,9129395,9129177,9129004,9128615,9127014,8918322];
+const builds = [ideas, tools, pr].flatMap(p => p.files);
 const byId = new Map(builds.map(f => [f.id, f]));
 const dye = [9859149,9858754,9858587,9425462,9425450,9425261,9425244,9319150,9319128,9319112,
              9319105,9306658,9306605,9306512,9306448,9206160,9130209,9129820,9039426];
 const ammo = [9740687,9740320,9738575];
 const rules = [
+  [pr, startup, 'Before you launch', 'Graphics guide', 'praseodymium/#adaptive-visuals-and-render-controls', /turns off VSync.*Unlimited.*saves.*each time.*Video Settings/i],
   [ideas, dye, 'Protect your gear', 'Dye guide', 'ideas-workshop/#colored-liquids-and-other-worlds', /loose dye.*inside a bundle/i],
   [tools, ammo, 'Choosing ammunition', 'Slingshot guide', 'useful-stuff-survival-tools/#load-a-slingshot-or-assemble-arrows', /main hand.*offhand.*quiver/i],
   [tools, ammo, 'Moving a quiver', 'Storage guide', 'useful-stuff-survival-tools/#carry-light-and-ammunition', /beyond the ninth.*quiver/i]
@@ -37,7 +40,7 @@ const rules = [
   return {...entry, files:ids};
 });
 assert.equal(data.itemAdvice.length, rules.length);
-assert.equal(new Set([...dye, ...ammo]).size, 22);
+assert.equal(new Set([...dye, ...ammo, ...startup]).size, 36);
 const wanted = ids => rules.filter(r => r.files.some(n => ids.includes(n)));
 const marker = '[data-item-advice]';
 const errors = [];
@@ -61,7 +64,7 @@ function projectPages() {
   for (const p of projects) {
     const page = read('projects/' + p.slug + '/index.html');
     counts.pages++;
-    if (p !== ideas && p !== tools) {
+    if (p !== ideas && p !== tools && p !== pr) {
       assert(!page.includes('data-item-advice'), p.slug);
       continue;
     }
@@ -104,7 +107,7 @@ function open(game, loader, mods, local=false) {
 function plans() {
   const tested = new Set();
   for (const [pair, available] of Object.entries(data.rows)) {
-    for (const key of ['ideas-workshop', 'useful-stuff-survival-tools']) {
+    for (const key of ['ideas-workshop', 'useful-stuff-survival-tools', 'praseodymium']) {
       const id = available[key];
       if (!id) continue;
       const [game, loader] = pair.split('|');
@@ -128,7 +131,7 @@ function plans() {
     }
   }
   assert.deepEqual([...tested].filter(id => wanted([id]).length).sort(),
-                   [...ammo,9859149,9858754,9858587,9425261,9425244].sort());
+                   [...startup,...ammo,9859149,9858754,9858587,9425261,9425244].sort());
   assert(tested.has(9859202) && tested.has(9425380));
 }
 async function select(w, input, files, busy) {
@@ -167,6 +170,8 @@ async function localFiles() {
     }
     assert.equal(counts.historical, 14);
     await review([9039426,9039426,9740687]);
+    await review([9129177,9129177,9976106]);
+    await review([9976106],true);
     await review([9030711]);
     await review([9859149,9740320],true);
     await review([9738575]);
@@ -198,6 +203,8 @@ async function imports() {
       await review([entry(id,false)], []);
       await review([entry(id,true,data.ownerByFile[id]===ideas.id ? tools.id : ideas.id)], []);
     }
+    await review([entry(9129177,false),entry(9129177)], [9129177]);
+    await review([entry(9129177),entry(9129177)], [9129177]);
     await review([entry(9039426,false),entry(9039426)], [9039426]);
     await review([entry(9740687),entry(9740687,false)], [9740687]);
     await review([entry(9030711),entry(9858587,false)], []);

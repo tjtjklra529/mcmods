@@ -18,6 +18,10 @@ The [native Useful Stuff page](https://mcmods.esmp.app/horizon/) links the offic
 
 The file list and installer show IDEAS dye and Useful Stuff ammunition guidance only for reviewed releases. Check the original item registrations and release behavior before extending the list in `tools/build.py`. Run `node tools/check-native.cjs` and `node tools/check-item-advice.cjs` with jsdom after rebuilding. You can provide the directory containing the two published .hmod files as a final argument to check-native.cjs to exercise both matches.
 
+## Praseodymium video settings
+
+The 14 reviewed Fabric players turn off VSync, set the frame limit to Unlimited and save both options during startup. The download cards, suggested installations, copied checklists, local file matches and required CurseForge export entries show this behavior for those exact file IDs. Source ZIPs receive no launch warning. Check any future player's startup routine before adding its ID to the list. See the [graphics guide](https://wiki.mcmods.esmp.app/mods/praseodymium/#adaptive-visuals-and-render-controls).
+
 ## Find a release
 
 Try [Cinder Tyrant Fabric 1.21.6](https://mcmods.esmp.app/?q=Cinder+Tyrant+Fabric+1.21.6#projects) or [Grand Workshop Core Forge 1.21](https://mcmods.esmp.app/?q=Grand+Workshop+Core+Forge+1.21#projects). Typing the game and platform into the homepage search selects the same downloads and requirements as the menus. On a project page, try `Fabric 1.21.1` or `Neo Forge 1.21` for exact matches. For older game versions that double as mod versions, type `Minecraft 1.2.1`. You can also paste a filename or file ID. Run `node tools/check-search.cjs` with jsdom installed to check project search. Run `node tools/check-typed-platforms.cjs` with jsdom installed to compare the search results with the menus.

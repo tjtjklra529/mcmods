@@ -564,6 +564,10 @@ ITEM_ADVICE = [
          url=WIKI + "/mods/useful-stuff-survival-tools/#carry-light-and-ammunition",
          files=[9740687,9740320,9738575],
          text="Empty any slots beyond the ninth in the old setup before switching. Close the quiver before changing its contents elsewhere to avoid overwriting those changes."),
+    dict(project=1702292, title="Before you launch", label="Graphics guide",
+         url=WIKI + "/mods/praseodymium/#adaptive-visuals-and-render-controls",
+         files=[9976106,9156957,9146023,9145738,9145586,9144928,9130501,9129684,9129395,9129177,9129004,9128615,9127014,8918322],
+         text="This build turns off VSync, sets the frame limit to Unlimited and saves both settings each time you launch Minecraft. To use your preferred settings for this session, change them in Video Settings after startup."),
 ]
 
 
