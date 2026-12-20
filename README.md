@@ -76,6 +76,14 @@ On the [Cinder Tyrant download page](https://mcmods.esmp.app/projects/cinder-tyr
 
 The installer and file list share the reviewed file IDs in tools/cinder.json. Before adding a release, verify the item use, recipe, client row and any cap changes against the exact JAR. Run both check-cinder-start.cjs and check-heart-reader.cjs with jsdom.
 
+## Cinder Hearts on a server
+
+The [death calculator](https://mcmods.esmp.app/projects/cinder-tyrant-server-edition/#heart-odds) shows the chance of keeping an exact number of equipped Hearts. Try the individual 1.20.3 test outcomes or compare them with keepInventory. The [revival filter](https://mcmods.esmp.app/projects/cinder-tyrant-server-edition/?loader=Paper&revival=checked#files) selects ten Paper JARs with cancelled-death tests covering twelve game versions.
+
+The 45 reviewed Server Edition JARs all restore a saved count after death. Equipping during the delay can spend an item without keeping its benefit. The server checklist carries that warning. File details list the damage sources for that JAR. All twelve published artwork packs contain the same 16×16 Heart used here.
+
+When adding a plugin, check its actual reward listener and SHA-256 before extending tools/server-hearts.json. Only add Paper build numbers backed by early and late death cancellation tests. Recheck the per-Heart roll, fire causes, equipment timing and cap behavior. Keep the 1.20.3 examples attached to file 10020052. Run check-server-hearts.cjs and check-server-plan.cjs with jsdom.
+
 ## Hearthworks recipe grid
 
 Each installation checklist with Hearthworks or Complete opens the recipe grid for the selected file. The link is included in copied plans. Local file checks use exact hashes. Export reviews use required file IDs and recognize all seven Atelier lists. A historic file and a suggested replacement can have different recipes.

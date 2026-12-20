@@ -15,6 +15,7 @@ RUNTIMES = {
     9751674: {"1.20.1": 17, "1.20.2": 17, "1.20.4": 17, "1.21.1": 21, "26.3": 25},
     9740541: {"26.1.2": 25}, 9740555: {"26.1.2": 25}, 9740563: {"26.1.2": 25},
 }
+HEARTS = json.loads((ROOT / "tools/server-hearts.json").read_bytes())
 LABELS = {1823067: "Cinder Tyrant", 1822031: "Heedless Horticulture", 1822067: "Useful Stuff"}
 
 
@@ -74,7 +75,7 @@ def details(project, file, game, engine):
         notes.append("Set the pack URL and SHA-1 before using /cindertyrant pack.")
     if file["id"] == 9740555:
         notes.append("Choose the file marked Bukkit for CraftBukkit 26.1.2.")
-    if project["id"] == 1823067 and "-0.0.5-" in file["filename"]:
+    if str(file["id"]) in HEARTS:
         notes.append("After respawning, let your health bar settle before equipping a Cinder Heart. Using it too soon can cost you the item.")
     if file["id"] in (9977317, 9974886):
         notes.append("On this build, direct fireball hits and campfires still deal normal damage.")

@@ -125,7 +125,7 @@ function check(v, game, loader, slugs = [...latest(game, loader).keys()]) {
     const wikiLoader = game === '26.1.2' && loader === 'Bukkit' ? 'CraftBukkit' : loader;
     assert.equal(query.get('loader'), wikiLoader);
     if (entry.f.id === 9740555) assert.match(row.textContent, /CraftBukkit 26\.1\.2/);
-    if (entry.f.filename.includes('tyrant-server-0.0.5-')) assert.match(row.textContent, /respawn/i);
+    if (entry.f.filename.startsWith('cinder-tyrant-server-')) assert.match(row.textContent, /respawn/i);
     if ([9977317, 9974886].includes(entry.f.id)) assert.match(row.textContent, /campfires/i);
   }
   if (!slugs.length) return noPlan(v);
@@ -137,6 +137,7 @@ function check(v, game, loader, slugs = [...latest(game, loader).keys()]) {
   const combineLink = visible(panel, 'a[data-combine]')[0];
   assert.equal(Boolean(combineLink), ids.length > 1, pair);
   const checklist = panel.querySelector('[data-plan-list]').value;
+  assert.equal(checklist.includes('After respawning'), slugs.includes('cinder-tyrant-server-edition'), pair);
   assert.ok(checklist.includes(checkLink.href) && checklist.includes(field.value), pair);
   for (const [anchor, link] of [['server-files', checkLink], ['combine-packs', combineLink]]) {
     if (!link) continue;

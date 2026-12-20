@@ -1,0 +1,38 @@
+<details id="heart-odds" class="heart-odds">
+  <summary><img src="/assets/cinder-heart.png" width="32" height="32" alt="">How many Hearts will I keep if I die?</summary>
+  <div class="odds-layout">
+    <div class="odds-copy">
+      <h2>Each Heart gets its own roll</h2>
+      <p>With <code>keepInventory</code> off, each equipped Heart has a 35% chance to stay equipped. The rest drop where you die. You could keep every Heart or lose them all.</p>
+      <p>With <code>keepInventory</code> on, you keep all your equipped Hearts. A Totem that saves you prevents death, so there’s no roll.</p>
+      <h3>Two deaths, 128 Hearts each</h3>
+      <p>In two Minecraft 1.20.3 tests, the player started with 128 equipped Hearts and died with <code>keepInventory</code> off. Spigot kept 47 and dropped 81. CraftBukkit kept 42 and dropped 86.</p>
+      <div class="odds-trials" hidden>
+        <button type="button" data-trial="47">Try Spigot’s 47</button>
+        <button type="button" data-trial="42">Try CraftBukkit’s 42</button>
+      </div>
+      <p><a href="https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/#totem-and-hearts-1-20-3">Read the 1.20.3 tests</a></p>
+    </div>
+    <div class="odds-calculator" hidden>
+      <div class="odds-head">
+        <label for="hearts-start">Equipped before death</label>
+        <output for="hearts-start" id="hearts-total">6</output>
+      </div>
+      <input id="hearts-start" type="range" min="1" max="128" step="1" value="6">
+      <label class="odds-keep"><input type="checkbox" id="hearts-keep"> Keep inventory on death</label>
+      <div class="odds-result" role="status" aria-atomic="true">
+        <p data-result></p>
+        <strong data-probability></strong>
+      </div>
+      <div class="odds-bars" aria-hidden="true"></div>
+      <div class="odds-scale" aria-hidden="true"><span>Keep 0</span><span data-all>Keep 6</span></div>
+      <label for="hearts-end">Explore another outcome</label>
+      <input id="hearts-end" type="range" min="0" max="6" step="1" value="2">
+      <p class="odds-hint">Taller bars mean more likely outcomes. Try up to 128 Hearts here. Your server sets the health limit.</p>
+    </div>
+  </div>
+  <div class="odds-help">
+    <p><strong>Using a revival plugin on Paper?</strong> In 0.0.5 the server checks whether the death event was cancelled before it changes your Heart count. Earlier builds can change it even if you survive. <a href="?loader=Paper&amp;revival=checked#files">Find tested Paper files</a></p>
+    <p><strong>At your health limit?</strong> Equipping another Heart can still spend it in Survival. It can heal up to 2 HP without raising your maximum. Save it for later if you’re already at full health.</p>
+  </div>
+</details>

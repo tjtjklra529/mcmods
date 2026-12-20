@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import runpy
 import json
 import re
 from html import escape
@@ -671,6 +672,9 @@ def release_guides(file, route, label):
     return choices[0] if len(choices) == 1 else '<span class="file-actions">' + "".join(choices) + '</span>'
 
 
+SERVER_HEARTS = runpy.run_path(str(ROOT / "tools/server_hearts.py"))
+
+
 def heart_reader():
     # Keep the no-script view useful with the same example as the interactive preview.
     icon = '<img src="/assets/cinder-heart.png" width="32" height="32" alt="">'
@@ -1161,6 +1165,11 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         heart = f'<p class="requirements heart-note">{message}</p>'
         search += terms
     attributes = attrs(game=games, loader=loaders, channel=channel, role=role, search=search)
+    server_heart_details = ""
+    if file_index[f["id"]][0]["id"] == 1823067 and role == "Primary":
+        server_heart_details, revival = SERVER_HEARTS["details"](f, RELEASE_DIGESTS.get(str(f["id"])))
+        if revival:
+            attributes += ' data-revival="checked"'
     if heart:
         attributes += " " + attrs(heart=use)
     if file_index[f["id"]][0]["id"] == 1700306:
@@ -1329,7 +1338,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         actions = '<div class="file-actions">' + "".join(links) + "</div>"
     return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{heart}{requires}{pack_link}{appliance}{checklist}</div>
 {actions}
-<details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{hosting}{parent_link}{compatibility}{includes}{release_check(f)}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
+<details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{server_heart_details}{hosting}{parent_link}{compatibility}{includes}{release_check(f)}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
 
 
 # Reviewed Fabric downloads only. Recheck replacements before adding their IDs.
@@ -1373,6 +1382,10 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
         selects += options("edition", "Workshop edition", ["Complete", "Core"], "All editions")
     panel = extra_head = ""
     summary = intro(p)
+    if p["id"] == 1823067:
+        panel, extra_head = SERVER_HEARTS["panel"]()
+        selects += ('<label>Revival plugins<select name="revival"><option value="">All files</option>'
+                    '<option value="checked">Tested on Paper</option></select></label>')
     if p["id"] == 1762839:
         panel, extra_head = heart_reader()
         summary = "Summon the furnace knight and dodge three attacks. Check your version below to see whether you can equip the Heart or use it for crafting only."
@@ -1391,6 +1404,8 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
         planner = f'<a class="text-link" href="/install/{h(selection)}" data-installer>Plan a mod install</a>'
     upgrade = ('<p class="intro" data-carry-upgrade><strong>Before moving a world</strong> · '
                + h(CARRY_UPGRADE) + '</p>') if p["id"] == 1720494 else ""
+    if p["id"] == 1823067:
+        upgrade = '<p class="intro"><strong>Equipping Hearts</strong> · ' + h(SERVER_HEARTS["RECOVERY"]) + '</p>'
     if p["id"] in (1720494, 1699936):
         upgrade += (f'<p class="intro" data-shulker-advice="pair"><strong>Using Carry &amp; Quarry with IDEAS Workshop?</strong> '
                     f'{h(SHULKER_ADVICE["pair"])} <a href="{h(guide)}#shulker-boxes-and-dyes">Dye guide</a></p>')
