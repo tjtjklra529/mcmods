@@ -1,0 +1,77 @@
+<p class="crumbs"><a href="/#projects">Downloads</a> / <a id="h-project" href="/projects/cinder-tyrant/">Cinder Tyrant</a> / Hunt planner</p>
+<article class="hunt">
+  <header class="h-heading"><div>
+    <h1>Plan a Cinder Tyrant hunt</h1>
+    <p>One Heart drops for the whole group. Work out how many wins you need and who brings what.</p>
+  </div><img src="/assets/cinder-heart.png" width="64" height="64" alt=""></header>
+  <noscript>Turn on JavaScript to split supplies or <a href="https://wiki.mcmods.esmp.app/mods/cinder-tyrant/">read the guide</a>.</noscript>
+  <div id="h-bad" role="alert" hidden>
+    <p>This link contains an unknown file or an invalid plan. Choose your release to start fresh.</p>
+    <p><a href="/hunt/">Mod</a> · <a href="/hunt/?edition=server">Server Edition</a></p>
+  </div>
+  <div id="h-tool" hidden>
+    <div class="h-pick">
+      <label>Edition<select id="h-edition"><option value="mod">Mod</option><option value="server">Server plugin</option></select></label>
+      <label>Minecraft<select id="h-game"></select></label>
+      <label>Installed file<select id="h-file"></select></label>
+      <div class="h-links"><a id="h-details">File details</a><a id="h-download">CurseForge download</a></div>
+    </div>
+    <p id="h-platforms"></p>
+    <p id="h-notice" role="status"></p>
+    <div class="h-grid">
+      <section class="h-controls" aria-labelledby="h-target">
+        <div class="h-line"><h2 id="h-target">Group goals</h2><button class="h-quiet" id="h-reset" type="button">Reset counts</button></div>
+        <div class="h-fields" id="h-requests"></div>
+        <p id="h-rules"></p>
+        <details id="h-stash"><summary>Subtract supplies on hand</summary>
+          <p>Count loose items only. Leave equipped Hearts out.</p>
+          <div class="h-fields" id="h-owned"></div>
+        </details>
+        <p id="h-error" role="alert"></p>
+      </section>
+      <section class="h-plan" aria-label="Hunt results">
+        <div id="h-invalid" hidden>Check the highlighted counts to update the plan.</div>
+        <div id="h-result">
+          <div class="h-score" role="status" aria-atomic="true">
+            <div><strong id="h-wins"></strong><span id="h-wins-label"></span></div>
+            <div><strong id="h-make"></strong><span id="h-make-label"></span></div>
+          </div>
+          <p id="h-balance"></p>
+          <h2>Left to gather</h2>
+          <ul id="h-list"></ul>
+          <p id="h-ready" hidden>You have all the ingredients.</p>
+          <p id="h-rods"></p>
+          <details id="h-split"><summary>Split the shopping list</summary><p>Each player in a range brings the amount shown.</p>
+            <div id="h-shares"></div>
+          </details>
+          <div class="h-buttons"><button id="h-copy" type="button">Copy plan</button><button id="h-link" type="button">Copy link</button></div>
+          <p id="h-message" role="status"></p>
+          <textarea hidden id="h-text" readonly aria-label="Copy manually" rows="6"></textarea>
+        </div>
+      </section>
+      <section class="h-recipe" aria-labelledby="h-bench">
+        <h2 id="h-bench">Craft one Sigil</h2>
+        <div class="h-bench">
+          <svg viewBox="0 0 96 96" width="132" height="132" aria-hidden="true">
+            <defs>
+              <g id="obs"><path fill="#292638" d="M4 10 16 4 28 10V23L16 29 4 23Z"/><path fill="#62557d" d="M4 10 16 4 28 10 16 16Z"/><path fill="#453e60" d="M4 10 16 16V29L4 23Z"/><path fill="#9c87bc" d="M8 10 16 6 13 10 17 10 12 12Z"/><path fill="#393149" d="M5 14 12 18 10 19 14 21V25L5 20Z"/></g>
+              <g id="pow"><path fill="#8a3718" d="M3 23 8 16 11 15 14 9 18 11 21 16 26 19 29 24 12 27Z"/><path fill="#eb7521" d="M5 22 11 17 15 10 19 18 25 21 18 23 11 24Z"/><path fill="#ffd250" d="M10 19 15 12 18 18 14 17 12 21ZM20 7 22 3 24 8 22 10ZM6 13 6 10 9 10 9 13Z"/></g>
+              <g id="dia"><path fill="#164949" d="M2 14 9 6H23L30 14 16 29Z"/><path fill="#33ccbf" d="M4 14 10 8H22L28 14 16 26Z"/><path fill="#14877f" d="M4 14H11L16 26ZM28 14H21L16 26Z"/><path fill="#c6fff7" d="M4 14 10 8 11 14 16 8 21 14H11L16 26 17 14Z"/></g>
+            </defs>
+            <path fill="#ecebdc" d="M0 0H96V96H0Z"/><path stroke="#fffef8" stroke-width="2" d="M32 0V96M64 0V96M0 32H96M0 64H96"/>
+            <use href="#obs"/><use href="#pow" x="32"/><use href="#obs" x="64"/>
+            <use href="#pow" y="32"/><use href="#dia" x="32" y="32"/><use href="#pow" x="64" y="32"/>
+            <use href="#obs" y="64"/><use href="#pow" x="32" y="64"/><use href="#obs" x="64" y="64"/>
+          </svg>
+          <p>Put four obsidian in the corners of a crafting table and a diamond in the center. Fill the four remaining slots with blaze powder.</p>
+        </div>
+        <p id="h-craft"></p>
+      </section>
+    </div>
+    <div class="h-end">
+      <p>Each successful Survival summon spends one Sigil. Fight one Tyrant at a time. This plan assumes normal mob drops, every drop collected and no server overrides. Reserve extra Sigils for retries.</p>
+      <div class="h-links"><a id="h-dodge">Practice dodging</a><a id="h-guide">Read the guide</a></div>
+    </div>
+  </div>
+  <script type="application/json" id="h-files">{{FILES}}</script>
+</article>

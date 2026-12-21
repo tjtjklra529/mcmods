@@ -1509,8 +1509,8 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
     practice_link = {
         1821831: '<a class="text-link" href="/fletching/">Plan arrows and sling shots</a>',
         1702292: '<a class="text-link" href="/hotbars/">Compare saved hotbars</a>',
-        1762839: '<a class="text-link" href="/dodge/">Practice dodging</a>',
-        1823067: '<a class="text-link" href="/dodge/?edition=server">Practice dodging</a>',
+        1762839: '<a class="text-link" href="/dodge/">Practice dodging</a><a class="text-link" href="/hunt/">Plan a hunt</a>',
+        1823067: '<a class="text-link" href="/dodge/?edition=server">Practice dodging</a><a class="text-link" href="/hunt/?edition=server">Plan a hunt</a>',
     }.get(p["id"], "")
     pairing_link = ('<a class="text-link" href="/pair/">Compare player and server mods</a>'
                     if p["id"] in (1700306, 1700322, 1702292) else "")
@@ -1620,7 +1620,7 @@ def main():
     notes = release_notes(plan, file_index)
     for number, line in runpy.run_path(str(ROOT / "tools/pieces.py"))["build"](plan, file_index, globals()).items():
         notes[number] = notes.get(number, "") + line
-    for helper in ("pair.py", "dodge.py", "ideas.py", "quarry.py", "cargo.py", "hotbars.py", "fletching.py", "launch.py", "upgrade_links.py"):
+    for helper in ("pair.py", "dodge.py", "hunt.py", "ideas.py", "quarry.py", "cargo.py", "hotbars.py", "fletching.py", "launch.py", "upgrade_links.py"):
         for number, line in runpy.run_path(str(ROOT / "tools" / helper))["build"](plan, file_index, globals()).items():
             notes[number] = notes.get(number, "") + line
     for number, line in item_notes(file_index).items():
