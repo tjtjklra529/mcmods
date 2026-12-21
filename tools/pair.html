@@ -1,0 +1,76 @@
+<div class="pair">
+<p class="crumbs"><a href="/#projects">Downloads</a> / <a href="/install/">Install planner</a> / Multiplayer</p>
+<header class="pair-head">
+  <div><h1>Compare mods</h1>
+  <p>Joining a server? Compare your <strong>mods</strong> folder with the host’s to spot missing files, duplicate JARs and different releases.</p></div>
+  <svg class="pair-art" viewBox="0 0 360 112" fill="none" stroke="#183f32" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <g fill="#e1e9cf" stroke="none"><path d="M24 92Q72 44 117 74T210 65T340 93Z"/><circle cx="216" cy="33" r="18" fill="#efc499"/></g>
+    <path d="M13 95h333M63 101h42m172 0h31m-177-6v-8l-5-4m5 7 6-7m99 12v-8l6-6m-6 10-5-7"/>
+    <g fill="#fffef8"><rect x="28" y="21" width="92" height="61" rx="5"/><path d="M66 82v8l-11 5h38l-11-5v-8Z"/><path d="M36 29h76v43H36Z" fill="#183f32"/>
+    <path d="m60 43 14-7 14 7v15l-14 8-14-8Z" fill="#d8eb98"/><path d="m60 43 14 8 14-8m-14 8v15"/>
+    <path d="M254 94V24l10-11h48l13 11v70Z" fill="#d8eb98"/><path d="M254 24h71v70h-71Z"/>
+    <path d="M254 47h71m-71 23h71M266 35h13m-13 23h13m-13 24h13"/>
+    <path d="M304 35h5m-5 23h5m-5 24h5" stroke="#944c2a" stroke-width="5"/></g>
+    <path d="M120 45h28v22h74V45h32" stroke="#944c2a" stroke-dasharray="4 6"/>
+    <path d="m173 50 12-6 12 6v14l-12 6-12-6Z" fill="#fffef8"/><path d="m173 50 12 7 12-7m-12 7v13"/>
+    <path d="m159 20 9-9 8 9m-8-9v19" stroke="#944c2a"/>
+  </svg>
+</header>
+<noscript><p>Turn on JavaScript for this local check or <a href="/install/">look up the install instructions</a>.</p></noscript>
+<section class="pair-work" aria-label="Compare two selections">
+  <div class="pair-bar">
+    <p>Choose files on each device. Use <strong>Copy list</strong> to send one side to the other.</p>
+    <button id="pair-demo" class="under" type="button">Try an example</button>
+    <button id="pair-reset" class="under" type="button" hidden>Start over</button>
+  </div>
+  <div class="pair-panels">
+    <section class="pair-side" id="pair-player" aria-labelledby="pair-player-label">
+      <div class="pair-heading"><h2 id="pair-player-label">Player</h2><button class="under clear" hidden type="button">Clear</button></div>
+      <p class="progress" role="status">Your Minecraft mods folder</p>
+      <div class="pair-actions">
+        <input type="file" multiple autocomplete="off" hidden>
+        <button class="choose" type="button">Choose files</button>
+        <button class="paste" type="button" aria-expanded="false" aria-controls="paste-player">Paste list</button>
+        <button class="copy" type="button" hidden>Copy list</button>
+      </div>
+      <div id="paste-player" class="pair-paste" hidden>
+        <label>Paste the player list<textarea rows="2" autocomplete="off" spellcheck="false"></textarea></label>
+        <button type="button" class="apply">Use list</button>
+      </div>
+      <p class="notice" role="status"></p>
+      <label class="manual" hidden>Copy this list manually<textarea rows="2" autocomplete="off" readonly></textarea></label>
+      <details class="unchecked" hidden><summary>Unchecked on this device</summary><ul></ul></details>
+    </section>
+    <section class="pair-side" id="pair-server" aria-labelledby="pair-server-label">
+      <div class="pair-heading"><h2 id="pair-server-label">Server</h2><button class="under clear" hidden type="button">Clear</button></div>
+      <p class="progress" role="status">The host’s mods folder</p>
+      <div class="pair-actions">
+        <input type="file" multiple autocomplete="off" hidden>
+        <button class="choose" type="button">Choose files</button>
+        <button class="paste" type="button" aria-expanded="false" aria-controls="paste-server">Paste list</button>
+        <button class="copy" type="button" hidden>Copy list</button>
+      </div>
+      <div id="paste-server" class="pair-paste" hidden>
+        <label>Paste the server list<textarea rows="2" autocomplete="off" spellcheck="false"></textarea></label>
+        <button type="button" class="apply">Use list</button>
+      </div>
+      <p class="notice" role="status"></p>
+      <label class="manual" hidden>Copy this list manually<textarea rows="2" autocomplete="off" readonly></textarea></label>
+      <details class="unchecked" hidden><summary>Unchecked on this device</summary><ul></ul></details>
+    </section>
+  </div>
+  <p class="pair-private"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M4 8V5a4 4 0 0 1 8 0v3M8 11v3"/></svg>Files stay on your device. A copied list contains only the side, public file IDs and the number of unchecked files.</p>
+</section>
+<p id="pair-status" role="status"></p>
+<section id="pair-results" hidden aria-labelledby="pair-title">
+  <div class="pair-heading"><h2 id="pair-title">Comparison</h2><span id="pair-platform"></span></div>
+  <p id="pair-scope">This compares selected files. Matching files alone can’t confirm that you can join. Check dependencies, loader versions and settings in the <a href="/install/#check">install planner</a>.</p>
+  <div id="pair-rows"></div>
+</section>
+<details class="pair-info"><summary>Which files should I choose?</summary>
+  <p>Select the JARs in your instance’s <strong>mods</strong> folder, including libraries. The host can do the same for the server’s mods folder, then share the server list in a message. Paste that list on the server side here. Compare up to 512 files per side.</p>
+  <p>This page checks size and SHA-256 against Pixistone’s public releases and the libraries in the planner. Files are never opened as programs. Other mods and unreadable files count as unchecked. A pasted list reports what someone shared and can’t verify their device.</p>
+  <p>Use the <a href="/server-plugins/">server plugin guide</a> for Bukkit, Spigot or Paper. If you have a modpack, import the profile before comparing files. Back up your world before changing a server’s mods.</p>
+</details>
+</div>
+<script id="pair-data" type="application/json">{{DATA}}</script>

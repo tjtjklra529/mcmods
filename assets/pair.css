@@ -1,0 +1,64 @@
+.pair { max-width: 68rem; margin-inline: auto; padding-bottom: 3rem; overflow-wrap: anywhere; }
+.pair-head, .pair-bar, .pair-heading, .pair-actions, .pair-private { display: flex; align-items: center; gap: .75rem; }
+.pair-head, .pair-heading, .pair-bar { justify-content: space-between; }
+.pair-head { padding: clamp(1.4rem,3vw,2.4rem) 0; gap: 2rem; }
+.pair-head h1 { font-size: clamp(2.6rem,5vw,4.4rem); margin: 0 0 .85rem; }
+.pair-head p { max-width: 40rem; font-size: 1.12rem; }
+.pair-art { width: 34%; flex: none; }
+.pair p, .pair h2, .pair h3, .pair h4 { margin: 0; }
+.pair p.crumbs { padding-top: 1.3rem; }
+.pair h2 { font-size: 1.6rem; letter-spacing: -.035em; }
+.pair-bar { background: var(--forest); color: var(--card); padding: .8rem 1.35rem; border-radius: .7rem .7rem 0 0; font-weight: 500; }
+.pair-bar p { flex: 1; }
+.pair-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--rule); border-top: 0; background: var(--rule); border-radius: 0 0 .7rem .7rem; overflow: hidden; }
+.pair-side { background: var(--card); padding: 1.2rem 1.4rem 1.5rem; min-width: 0; }
+.pair-heading { flex-wrap: wrap; }
+.pair button { border: 1px solid var(--forest); border-radius: .35rem; padding: .62rem 1.05rem; line-height: 1.3; min-height: 2.8rem; font-size: .96rem; font-weight: 700; background: transparent; }
+.pair button:hover { background: var(--tint); }
+.pair button.under { border: none; min-height: 2.2rem; text-decoration: underline; text-underline-offset: .24rem; color: var(--copper); padding: .3rem 0; }
+.pair .pair-bar button { color: var(--lime); }
+.pair .pair-bar button:focus-visible { outline-color: var(--lime); }
+.pair .under:hover { background: none; text-decoration-thickness: .14rem; }
+.pair .choose, .pair .apply { background: var(--forest); color: var(--card); }
+.pair .choose:hover, .pair .apply:hover { background: #2b5946; }
+.pair .copy { background: var(--lime); }
+.pair-actions { flex-wrap: wrap; gap: .55rem; margin-top: 1.15rem; }
+.pair .progress, .pair .pair-private, #pair-scope, #pair-platform { color: var(--muted); }
+.pair .progress { margin-top: .2rem; }
+.pair .pair-private { align-items: start; font-size: .91rem; gap: .5rem; margin: .85rem .1rem; }
+.pair-private svg { flex: none; margin-top: .2rem; }
+.pair label { display: block; font-weight: 650; }
+.pair textarea { display: block; width: 100%; margin: .4rem 0 .75rem; border: 1px solid var(--muted); border-radius: .3rem; background: var(--paper); color: var(--ink); font: 1rem/1.45 monospace; padding: .45rem; resize: vertical; }
+.pair .notice:not(:empty), .pair-paste, .pair .manual, .pair .unchecked { margin-top: .75rem; }
+.pair .notice, .pair .review h3 { font-weight: 700; color: var(--copper); }
+#pair-status:not(:empty) { font-weight: 700; padding: .75rem 1rem; background: var(--tint); margin: 1.25rem 0; border-left: .25rem solid var(--forest); }
+#pair-results { margin-top: 1.5rem; }
+.pair-group { margin: 1.5rem 0; }
+.pair-group h3 { font-size: 1.13rem; padding: .55rem 0; border-bottom: 2px solid currentColor; }
+.pair-group article { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 1.25rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+.pair-group article > :only-child { grid-column: 1/-1; }
+.pair-group article .column-server { grid-column: 3; }
+.pair-group h4 { font-size: 1.05rem; }
+.pair-group p, .pair-group a { display: block; color: var(--muted); font-size: .95rem; }
+.pair-group a { margin: .2rem 0; color: var(--forest); }
+.pair-group strong { font-size: .8rem; color: var(--muted); }
+.pair summary { font-weight: 700; cursor: pointer; }
+.pair-info { border-top: 1px solid var(--rule); padding: 1rem 0; margin-top: 1.4rem; }
+.pair-info p { margin: .65rem 0 0; max-width: 54rem; }
+@media (max-width: 53rem) {
+  .pair-art { width: 29%; }
+  .pair-side { padding: 1rem; }
+  .pair-panels { grid-template-columns: 1fr; }
+  .pair-group article { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem; }
+  .pair-group article > div:first-child { grid-column: 1/-1; }
+  .pair-group article .column-server { grid-column: auto; }
+}
+@media (max-width: 40rem) {
+  .pair-art { display: none; }
+  .pair-head p { font-size: 1rem; }
+  .pair-bar { display: block; padding: .75rem 1rem .5rem; }
+  .pair button { padding: .55rem .8rem; }
+  .pair-actions { margin-top: .75rem; }
+  .pair-group article { display: block; }
+  .pair-group article > div + div { margin-top: .6rem; }
+}
