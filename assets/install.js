@@ -509,8 +509,10 @@
       use:'Clear a 3 × 3 × 3 space above a stone block. Switch off Peaceful and use the Sigil on top of the block. Each Survival summon costs one Sigil. ' + arena,
       dodge:'When three lines of flame appear, step outside the fan at close range. The flames mark the middle of each lane.',
       loot:equip
-        ? 'Right-click once with a Heart in your main hand and your offhand empty. Holding Use can spend another Heart. Each adds 2 max HP up to the health limit. The first also halves fire damage. Use a Kiln Shard to stop burning and gain 20 seconds of Fire Resistance.'
-        : 'In this version, Hearts are for crafting only. ' + craft,
+        ? 'Right-click once with a Heart in your main hand and your offhand empty. Holding Use can spend another Heart. Each adds 2 max HP up to the health limit. The first also halves fire damage. Your group also gets one Kiln Shard.'
+        : 'In this version, Hearts are for crafting only. ' + craft + ' The boss drops no Shard.',
+      shard:equip ? 'Tap Use to put out the flames. You spend one in Survival. The 20 seconds of Fire Resistance overlap any time left on your potion. The cooldown also lasts 20 seconds.' : '',
+      timer:equip ? data.projects['cinder-tyrant'].guide + '#use-a-kiln-shard' : '',
       row:equip ? 'The row above the hotbar counts equipped Hearts. With 12 equipped, the first eight count once each and the ninth shows 4. Use the Survival or Adventure health bar to check damage and healing.' : '',
       trade:equip ? craft : '',
       map:equip ? data.projects['cinder-tyrant'].guide + '#dodge-map' : ''
@@ -1557,6 +1559,12 @@
       lines.push(info.map);
     }
     step(box, info.equip ? 'Equip or craft' : 'Craft with the Heart', info.loot);
+    if (info.shard) {
+      const tip = step(box, 'Time your Shard', info.shard);
+      tip.append(' ');
+      link(tip, 'Compare the timers', info.timer);
+      lines.push(info.timer);
+    }
     if (info.row) {
       const row = step(box, 'Count your Hearts', info.row);
       row.append(' ');

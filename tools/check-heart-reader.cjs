@@ -61,6 +61,8 @@ async function run(){
     const expected=({apple:'a golden apple',enchanted:'an enchanted golden apple',ingot:'a netherite ingot',equip:'a netherite ingot'})[use];
     assert.equal(row.dataset.heart,info.equip?'equip':'craft');
     assert(note.textContent.includes(expected));
+    assert.equal(!!note.querySelector('a[href$="/mods/cinder-tyrant/#use-a-kiln-shard"]'),info.equip);
+    assert.equal(note.textContent.includes('no Kiln Shard'),!info.equip);
     assert((info.trade || info.loot).includes(expected));
     if(info.equip) {
       assert.match(note.textContent,/\+2 max HP/);
@@ -104,6 +106,8 @@ async function run(){
   one('.heart-clear').click();
   check(files.filter(f=>f.role==='Source'));
   change({role:'',q:'equippable'});
+  check(equip);
+  change({q:'kiln shard'});
   check(equip);
   change({q:'crafting only'});
   check(legacy);

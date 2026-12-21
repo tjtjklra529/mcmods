@@ -55,6 +55,10 @@ for(const f of releases) {
   assert(note.includes(fire[r.fire]),String(f.id));
   for (const [game,n] of Object.entries(r.paper))assert(note.includes(game+' (Paper #'+n+')'));
 }
+change({q:'kiln shard'});
+assert.deepEqual(visible(),sorted(plugins.map(f=>f.id)));
+assert.equal(all('a[href$="/mods/cinder-tyrant-server-edition/#use-a-kiln-shard"]').length,45);
+change({q:''});
 let filters=0;
 for(const game of ['',...games]) for(const loader of ['','Paper','CraftBukkit','Spigot','Fabric','Forge','NeoForge']) {
   change({game,loader,revival:'checked'});

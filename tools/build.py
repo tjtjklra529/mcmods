@@ -690,12 +690,14 @@ def heart_reader():
 
 def heart_use(reward):
     if reward == "equip":
-        return ("equip", " cinder hearts equip equippable health hp kiln shard crafting netherite ingot",
+        return ("equip", " cinder hearts equip equippable health hp kiln shard fire resistance crafting netherite ingot",
                 '<strong>Equip for health.</strong> Tap Use once for +2 max HP, up to the health limit. '
-                'You can also craft a netherite ingot with one unequipped Heart and four gold ingots.')
+                'You can also craft a netherite ingot with one unequipped Heart and four gold ingots. '
+                f'The boss drops one <a href="{WIKI}/mods/cinder-tyrant/#use-a-kiln-shard">Kiln Shard</a> for the group.')
     item = {"apple": "a golden apple", "enchanted": "an enchanted golden apple", "ingot": "a netherite ingot"}[reward]
     return ("craft", " cinder hearts crafting only ingredient " + item,
-            f'<strong>Crafting only.</strong> Combine one Cinder Heart and four gold ingots in any pattern for {item}.')
+            f'<strong>Crafting only.</strong> Combine one Cinder Heart and four gold ingots in any pattern for {item}. '
+            'The boss drops no Kiln Shard in this file.')
 
 
 def file_row(f, names, file_index, checklist="", runtime=None, requirements=None, note=""):
@@ -1162,8 +1164,22 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
     heart = ""
     if "heartReward" in f:
         use, terms, message = heart_use(f["heartReward"])
+        # Match the exact release, including the two different early builds on 26.2.
+        rod_fixes = {9563281: 9857763, 9563255: 9857766, 9563258: 9857370, 9856997: 9857328, 9563234: 9857328}
+        if f["id"] in rod_fixes:
+            target = rod_fixes[f["id"]]
+            _, fixed = file_index[target]
+            assert fixed["gameVersions"] == games and fixed["loaders"] == f["loaders"] == ["Fabric"]
+            observed = ("This file may drop only one blaze rod." if f["id"] == 9563234
+                        else "In 96 test rolls this file gave one blaze rod each time.")
+            message += (f' {observed} <a href="?q={target}#file-{target}">'
+                        f'See 1.2.2 for Fabric {h(games[0])}</a> for three to six rods.')
+        elif f["id"] in rod_fixes.values():
+            message += ' This version restores the three to six blaze rods per kill.'
         heart = f'<p class="requirements heart-note">{message}</p>'
         search += terms
+    if file_index[f["id"]][0]["id"] == 1823067 and role == "Primary":
+        search += " kiln shard fire resistance"
     attributes = attrs(game=games, loader=loaders, channel=channel, role=role, search=search)
     server_heart_details = ""
     if file_index[f["id"]][0]["id"] == 1823067 and role == "Primary":

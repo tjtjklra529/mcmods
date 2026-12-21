@@ -46,6 +46,9 @@ def details(file, digest):
     fire = FIRE[rule["fire"]]
     message = ("<p><strong>Cinder Hearts.</strong> " + RECOVERY + "</p>"
                "<p>One equipped Heart halves damage from fire, burning, lava and hot floors. " + fire + "</p>")
+    message += ('<p><strong>Kiln Shard.</strong> The group gets one per kill. Use it to put out the flames. '
+                'If your Fire Resistance still has 20 seconds left, save it. '
+                '<a href="https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/#use-a-kiln-shard">Compare the timers</a></p>')
     if revival:
         message += "<p>" + revival + "</p>"
     return message, bool(guards)

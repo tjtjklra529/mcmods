@@ -40,6 +40,9 @@ for (const [file, [reward, spacing]] of rows) {
   assert.equal(info.map.endsWith('#dodge-map'),info.equip);
   assert.equal(info.loot.includes('Kiln Shard'),info.equip);
   assert.equal(info.loot.includes('Right-click'),info.equip);
+  assert.equal(info.timer.endsWith('/mods/cinder-tyrant/#use-a-kiln-shard'),info.equip);
+  assert.equal(info.shard.includes('overlap'),info.equip);
+  assert.equal(info.loot.includes('no Shard'),!info.equip);
   assert.equal(info.loot.includes('crafting only'),!info.equip);
   assert.equal(info.use.includes('box'),spacing === 'box');
   assert.match(info.trade || info.loot,/4 gold ingots/);
