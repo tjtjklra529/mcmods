@@ -1,0 +1,62 @@
+<p class="crumbs"><a href="/#projects">Downloads</a> / <a href="/projects/carry-quarry/">Carry &amp; Quarry</a> / Recipes</p>
+<article class="quarry">
+  <header>
+    <h1>Carry &amp; Quarry recipes</h1>
+    <p>Pick your file and what you want to make. Check the recipe, then take the shopping list with you.</p>
+  </header>
+  <noscript>Choose a recipe with JavaScript enabled, or <a href="https://wiki.mcmods.esmp.app/mods/carry-quarry/">browse the field guide</a>.</noscript>
+  <div id="book" hidden>
+    <div class="q-filters">
+      <label>Installed file<select id="q-file" autocomplete="off"></select></label>
+      <label>Find an item or ingredient<input type="search" id="q-search" autocomplete="off" placeholder="Try steel, ladder or leaves"></label>
+      <label>Recipe<select id="q-item" autocomplete="off"></select></label>
+    </div>
+    <p id="q-error" role="alert" hidden></p>
+    <div id="q-recipe" hidden>
+      <div class="q-sheet">
+        <section class="q-left" aria-labelledby="q-name">
+          <div class="q-hero">
+            <div class="q-icon" id="q-icon" aria-hidden="true"></div>
+            <div><p id="q-station"></p><h2 id="q-name"></h2></div>
+          </div>
+          <div class="q-method">
+            <div id="q-diagram" aria-hidden="true"></div>
+            <div>
+              <h3 id="q-portion"></h3>
+              <ul id="q-cost"></ul>
+            </div>
+          </div>
+          <p id="q-tip"></p>
+          <p id="q-note" hidden></p>
+          <p><a id="q-guide">Read the field guide</a></p>
+        </section>
+        <section class="q-right" aria-labelledby="q-title">
+          <div class="q-count">
+            <label><span id="q-label">How many do you need?</span><input id="q-amount" type="number" min="1" max="4096" step="1" value="1" inputmode="numeric" autocomplete="off"></label>
+            <p id="q-result" role="status" aria-atomic="true"></p>
+          </div>
+          <div id="q-plan">
+            <h2 id="q-title">Gather these materials</h2>
+            <p id="q-detail"></p>
+            <ul id="q-list"></ul>
+            <h3 id="q-step-title">Make them in this order</h3>
+            <ol id="q-steps"></ol>
+            <p id="q-waste" hidden></p>
+            <div class="q-actions">
+              <button class="button" type="button" id="q-copy">Copy list</button>
+              <button type="button" class="q-share" id="q-share">Copy recipe link</button>
+            </div>
+            <p id="q-copied" role="status"></p>
+            <label id="q-manual" hidden>Copy the text below<textarea id="q-text" readonly rows="4"></textarea></label>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <div><h3 id="q-version"></h3><p id="q-filename"></p></div>
+        <p><a id="q-download">File details</a> · <a id="q-source">View on CurseForge</a></p>
+      </footer>
+    </div>
+    <p class="q-info">These recipes come from the published mod files. Servers and data packs can change them. Check your in-game recipe book before a big batch.</p>
+  </div>
+</article>
+<script type="application/json" id="q-data">{{BOOK}}</script>

@@ -1,0 +1,264 @@
+// Menu keys are recipe paths. A single block can have two different furnace recipes.
+(() => {
+  'use strict';
+  function plan(book, key, amount) {
+    if (!Object.hasOwn(book, key) || !Number.isInteger(amount) || amount < 1 || amount > 4096) return null;
+    const root = book[key];
+    const chance = root.kind === 'chance';
+    const rounds = chance ? amount : Math.ceil(amount / root.yieldCount);
+    const goods = new Map(), spares = new Map(), work = new Map();
+    // Only expand unique, deterministic mod recipes. Keep copper ingots, vanilla
+    // bundles, tags and custom equipment as supplies the player can already own.
+    const options = new Map();
+    for (const [k,r] of Object.entries(book)) {
+      if (!r.out.startsWith('carryandquarry:') || r.kind === 'special' || r.kind === 'chance') continue;
+      options.set(r.out, options.has(r.out) ? null : k);
+    }
+    const add = (map, id, n) => map.set(id, (map.get(id) || 0) + n);
+    function make(k, runs, path) {
+      if (path.includes(k)) throw Error('Circular recipe ' + k);
+      const r = book[k], inputs = new Map();
+      for (const id of r.slots) if (id) add(inputs, id, runs);
+      for (const [id,n] of inputs) {
+        const part = options.get(id);
+        if (!part) { add(goods, id, n); continue; }
+        const used = Math.min(n, spares.get(id) || 0);
+        add(spares, id, -used);
+        if (n === used) continue;
+        const batch = book[part].yieldCount, times = Math.ceil((n - used) / batch);
+        make(part, times, path.concat(k));
+        add(spares, id, times * batch - (n - used));
+      }
+      add(work,k,runs);
+    }
+    make(key, rounds, []);
+    const steps = [...work].map(([key,runs])=>({key,runs,output:book[key].yieldCount*runs}));
+    return {rounds, output:root.yieldCount*rounds, chance, goods, steps,
+      spare:[...spares].filter(([,n]) => n > 0)};
+  }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = {plan}; return; }
+  const $ = id => document.getElementById('q-'+id);
+  const data = JSON.parse($('data').textContent);
+  const file = $('file'), item = $('item'), amount = $('amount'), search = $('search');
+  const files = data.files;
+  const labels = {
+    'custom:armor':'Shulker Camouflage armor piece','custom:block':'Eligible full block',
+    'custom:disguise':'Disguised Shulker armor','custom:dye':'Dye of your choice','custom:dyed_bindle':'Dyed Bindle',
+    '#minecraft:leaves':'Any leaves','#minecraft:planks':'Any planks',
+    '#minecraft:stone_tool_materials':'Stone tool material','#carryandquarry:hardened_concrete':'Hardened Concrete, any color',
+    'carryandquarry:copper_nugget':'Carry & Quarry Copper Nugget',
+    'minecraft:rabbit_foot':"Rabbit’s Foot",'minecraft:slime_ball':'Slimeball',
+    'minecraft:bundle':'Minecraft Bundle','minecraft:netherite_upgrade_smithing_template':'Netherite Upgrade template'
+  };
+  const names = {crafting_shaped:'Crafting table',crafting_shapeless:'Crafting table',special:'Crafting table',
+    chance:'Furnace',smelting:'Furnace',stonecutting:'Stonecutter',smithing:'Smithing table',smithing_transform:'Smithing table'};
+  function name(id) {
+    return labels[id] || data.names[id] || id.split(':').pop().replaceAll('_',' ').replace(/\b[a-z]/g,c=>c.toUpperCase());
+  }
+  function text(id, value) { $(id).textContent = value; }
+  function put(parent, tag, content) {
+    const child = document.createElement(tag);
+    if (content) child.textContent = content;
+    parent.append(child);
+    return child;
+  }
+  function picture(parent,id) {
+    const image = data.icons[id]?.find(v=>v.files.includes(Number(file.value)));
+    if (!image) return false;
+    const img = put(parent, 'img');
+    img.src = image.src;
+    img.alt = '';
+    return true;
+  }
+  function selected() { return files.find(f=>String(f.id) === file.value); }
+  function title(r) {
+    return name(r.out)+(r.kind === 'smelting' ? ' · from '+name(r.slots[0]) : '');
+  }
+  function clean(s) { return s.toLowerCase().replaceAll(/[_:./-]+/g,' ').trim(); }
+  function choose(recommended) {
+    const set = data.sets[selected()?.book] || {};
+    const terms = clean(search.value).split(/\s+/);
+    const choices = Object.keys(set).filter(key => {
+      const r = set[key];
+      const index = clean([key, name(r.out),r.out,names[r.kind], ...r.slots.filter(Boolean).map(name)].join(' '));
+      return terms.every(t=>index.includes(t));
+    }).sort((a,b)=>title(set[a]).localeCompare(title(set[b]),'en'));
+    item.replaceChildren();
+    for (const key of choices) item.add(new Option(title(set[key]), key));
+    if (choices.includes(recommended)) item.value = recommended;
+    else if (recommended && !search.value && !Object.hasOwn(set,recommended)) item.value = '';
+    item.disabled = !choices.length;
+    return choices.length;
+  }
+  function needs(r) {
+    const costs = new Map();
+    for (const id of r.slots) if (id) costs.set(id,(costs.get(id) || 0)+1);
+    return costs;
+  }
+  function diagram(r) {
+    const costs = needs(r), keys = [...costs.keys()];
+    const grid = $('diagram');
+    grid.replaceChildren();
+    const matrix = names[r.kind] === 'Crafting table';
+    grid.className = matrix ? 'q-grid' : 'q-line';
+    const n = matrix ? 9 : r.slots.length;
+    for (let i=0; i<n; i++) {
+      const id = r.slots[i];
+      const slot = put(grid,'span');
+      if (!id) continue;
+      slot.dataset.swatch = keys.indexOf(id);
+      slot.textContent = String.fromCharCode(65+keys.indexOf(id));
+      slot.title = name(id);
+    }
+    $('cost').replaceChildren();
+    keys.forEach((id,i)=>{
+      const row = put($('cost'),'li');
+      const badge=put(row,'span',String.fromCharCode(65+i));
+      badge.dataset.swatch = i;
+      badge.setAttribute('aria-hidden','true');
+      put(row,'b',costs.get(id)+' × '); row.append(name(id));
+    });
+  }
+  function notes(key,r) {
+    const kind = r.kind;
+    let hint = 'Use one slot per ingredient. Any arrangement works.';
+    if (kind === 'crafting_shaped') {
+      hint = {
+        bundle:'Put string directly above leather.',
+        shulker_camouflage_helmet:'Fill the top row, then put a shaving at each end of the middle row.',
+        shulker_camouflage_boots:'Place two shavings down the left column and two down the right. Leave the middle empty.',
+        shulker_camouflage_chestplate:'Fill every slot except the top center.',
+        shulker_camouflage_leggings:'Fill the outer columns and add one shaving in the top center.'
+      }[key];
+    } else if (kind === 'stonecutting') {
+      hint = 'Put the block in a stonecutter, then select the button.';
+    } else if (kind === 'smithing') {
+      hint = 'Put the Diamond Chisel on the left and the Netherite Ingot on the right. This version needs no template.';
+    } else if (kind === 'smithing_transform') {
+      hint = 'From left to right, use the upgrade template, Diamond Chisel and Netherite Ingot.';
+    } else if (kind === 'smelting') {
+      hint = 'Smelt one block per operation. Allow 200 ticks per block and bring fuel.';
+    } else if (kind === 'chance') {
+      hint = 'One attempt uses one Glass Shard and takes 200 ticks. Each attempt has a 1 in 1,000 chance of producing an impurity. Bring fuel.';
+    }
+    let note = '';
+    if (key === 'ceramic_cream') note = r.slots.includes('#minecraft:leaves') ?
+      'Use three blocks of leaves in this file. Leaf litter is a different item.' :
+      'Use three pieces of Leaf Litter in this file. Leaf blocks won’t work.';
+    if (key === 'copper_ingot_from_nuggets') note='Check the item ID on the nuggets. This recipe requires carryandquarry:copper_nugget.';
+    if (key === 'bindle') note='Start with a Minecraft Bundle. Its name, color and contents carry over. Check the storage guide before moving a loaded bindle between versions.';
+    if (key === 'bindle_dyeing') note='Use one existing bindle per dye. Check the color in the result slot before taking it.';
+    if (key === 'shulker_disguise') note='Use an ordinary full block with no stored items or custom data. Check the result before taking it.';
+    if (key.endsWith('_hardened_concrete')) note='Start with already hardened concrete from this mod. The plain block and all sixteen colors are in the recipe group.';
+    if (key === 'sediment_sieve') note='This recipe specifically calls for Oak Planks.';
+    if (key === 'petrified_steel_block') note='Choose the placement carefully. The finished block is unbreakable in ordinary Survival play.';
+    if (key === 'stone_chisel') note='Choose ingredients from the Minecraft stone_tool_materials group.';
+    if (key === 'steel_ingot') note='Collect one Slag from the crafting grid for each Steel Ingot you make.';
+    text('tip',hint); text('note',note); $('note').hidden = !note;
+    const anchor = key.includes('bindle')||key==='bundle' ? 'craft-your-first-bindle' :
+      key.includes('shulker') ? 'shulker-camouflage' :
+      key.includes('chisel')||key.includes('limestone')||key==='rope_ladder' ? 'quarries-chisels-and-ladders' :
+      key==='sediment_sieve' ? 'sediment-caves-and-hazards' : 'steel-slag-copper-and-concrete';
+    $('guide').href = 'https://wiki.mcmods.esmp.app/mods/carry-quarry/#'+anchor;
+  }
+  function url(key,n) {
+    const params=new URLSearchParams({file:file.value,recipe:key,amount:n});
+    return location.pathname+'?'+params;
+  }
+  let copyText = '', revision = 0;
+  function show(update=true) {
+    const f=selected(), key=item.value, book=data.sets[f?.book], r=book?.[key];
+    text('copied',''); $('manual').hidden=true; revision++;
+    $('error').hidden = !!r;
+    $('recipe').hidden = !r;
+    if (!r) {
+      text('error', !f ? 'Choose the exact file you installed.' :
+        !item.options.length ? 'No matching recipes in this file. Try another item or ingredient.' :
+        'This file has no matching mod recipe. Choose a recipe above. Vanilla recipes can still be available.');
+      if (update) history.replaceState(null,'',location.pathname+(f?'?file='+f.id:''));
+      return;
+    }
+    const qty = amount.valueAsNumber, p=plan(book,key,qty);
+    text('station',names[r.kind]); text('name',name(r.out));
+    $('icon').replaceChildren();
+    if (!picture($('icon'),r.out)) {
+      const image=put($('icon'),'img'); image.src='/assets/covers/carry-quarry.png'; image.alt=''; image.className='q-cover';
+    }
+    text('portion',r.kind==='chance'?'One attempt':'One recipe makes '+r.yieldCount);
+    diagram(r); notes(key,r);
+    text('version',f.loader+' '+f.game+' · #'+f.id+' · '+(f.current?'Current':'Earlier')+' '+f.channel);
+    text('filename',f.name);
+    $('download').href='/projects/carry-quarry/?q='+f.id+'#file-'+f.id;
+    $('source').href=f.url;
+    text('label',r.kind==='chance'?'How many attempts?':'How many do you need?');
+    $('plan').hidden=!p;
+    if (!p) {
+      text('result','Use a whole number from 1 to 4,096.');
+      return;
+    }
+    if (update) history.replaceState(null,'',url(key,qty));
+    const message = p.chance ? qty+' attempt'+(qty===1?'':'s')+'. You may get none.' :
+      'Makes '+p.output+' in '+p.rounds+(p.rounds===1?' batch':' batches')+(p.output>qty?' · '+(p.output-qty)+' extra':'');
+    text('result',message);
+    text('detail',p.steps.length>1?'This list includes the ingredients for each step. Bring vanilla items ready to use.' :
+      (p.chance||r.kind==='smelting'?'Furnace fuel is separate.':'Totals for the quantity above.'));
+    $('list').replaceChildren();
+    const checklist = [name(r.out)+' · '+f.loader+' '+f.game+' #'+f.id,message,$('detail').textContent];
+    for (const [id,n] of p.goods) {
+      const row=put($('list'),'li');
+      row.dataset.id = id;
+      put(row,'b',String(n));
+      put(row,'span',name(id));
+      picture(row,id);
+      checklist.push(n+' × '+name(id));
+    }
+    $('steps').replaceChildren();
+    $('step-title').hidden=$('steps').hidden=p.steps.length<2;
+    if (p.steps.length>1) {
+      checklist.push('','Make in order');
+      p.steps.forEach((s,i)=>{
+        const product=name(book[s.key].out);
+        const row=put($('steps'),'li'), label=s.output+' × '+product;
+        if (i===p.steps.length-1 || s.output>4096) put(row,'span',label);
+        else put(row,'a',label).href=url(s.key,s.output);
+        checklist.push((i+1)+'. '+label);
+      });
+    }
+    $('waste').hidden=!p.spare.length;
+    if (p.spare.length) {
+      const extra='Unused parts · '+p.spare.map(([id,n])=>n+' × '+name(id)).join(', ');
+      text('waste',extra); checklist.push(extra);
+    }
+    checklist.push('',$('tip').textContent);
+    if (!$('note').hidden) checklist.push($('note').textContent);
+    checklist.push(new URL(url(key,qty),location.origin).href);
+    copyText=checklist.join('\n');
+  }
+  async function copy(value) {
+    const tick=revision;
+    try {
+      await navigator.clipboard.writeText(value);
+      if (tick===revision) text('copied','Copied');
+    } catch {
+      if (tick!==revision) return;
+      $('manual').hidden=false; $('text').value=value; $('text').focus(); $('text').select();
+    }
+  }
+  const params=new URLSearchParams(location.search);
+  const groups=[true,false].map(current=>{
+    const el=put(file,'optgroup'); el.label=current?'Current files':'Earlier files'; return el;
+  });
+  for (const f of files) groups[f.current?0:1].append(new Option(f.loader+' '+f.game+' · #'+f.id+' · '+f.channel, f.id));
+  file.value=params.get('file') ?? '9856531';
+  amount.value=params.get('amount') ?? '1';
+  search.value='';
+  choose(params.get('recipe') ?? 'steel_ingot');
+  file.addEventListener('change',()=>{choose(item.value || 'steel_ingot');show();});
+  search.addEventListener('input',()=>{choose(item.value);show();});
+  item.addEventListener('change',()=>{search.value='';choose(item.value);show();});
+  amount.addEventListener('input',()=>show());
+  $('copy').addEventListener('click',()=>copy(copyText));
+  $('share').addEventListener('click',()=>copy(new URL(url(item.value,amount.valueAsNumber),location.origin).href));
+  document.getElementById('book').hidden=false;
+  show(false);
+})();

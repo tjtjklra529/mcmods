@@ -1339,6 +1339,18 @@
   }
   // A move between versions affects the world, so show the precaution once
   // even when a local import includes more than one release of the mod.
+  function showAshes(parent, ids) {
+    for (const id of ids) {
+      const current = data.ashes?.[id];
+      if (!current) continue;
+      const previous = data.history[id];
+      const game = previous.pairs[0].split('|')[0];
+      const box = node(parent, 'p', 'Cinder Tyrant #' + id + ' · Ashes to Ashes fails to load in this file. ' +
+        'The first kill misses the 200 XP challenge reward. Back up your world and update players and server before the fight. ', 'warning');
+      box.dataset.ashes = id;
+      link(box, 'See 1.2.2 for Fabric ' + game, previous.path + '?q=' + current + '#file-' + current);
+    }
+  }
   function showCarryUpgrade(parent, ids) {
     if (![...ids].some(id => data.ownerByFile[id] === 1720494 && !data.extras[id])) return;
     const warning = node(parent, 'p', '', 'warning');
@@ -1412,6 +1424,10 @@
       lines.push('Grand Workshop recipes · '+recipe.href);
     }
     const calculator = bindlePlan(links, id);
+    if (!host.checked && data.rows[pair()]?.['carry-quarry'] === id) {
+      const guide = link(links,'Recipes and quantities','/quarry/?file='+id);
+      lines.push('Carry & Quarry recipes · '+guide.href);
+    }
     const a = link(li,'Download',url,'button');
     a.setAttribute('aria-label','Download '+name);
     expected.push(id);
@@ -1828,6 +1844,7 @@
       message(host, 'Earlier releases are shown for comparison. Back up your world and try current files in a separate profile before switching.');
     }
     showPairWarnings(host, mismatches);
+    showAshes(host, found);
     showCarryUpgrade(host, found);
     showShulkerAdvice(host, ready);
     showItemAdvice(host, found);
@@ -2062,6 +2079,7 @@
       if (outside) message(results, outside + (outside === 1 ? ' entry was' : ' entries were') +
         ' left out. This catalog covers Pixistone mods, selected libraries and packs.');
       const required = new Set(found.filter(f => f.required).map(f => f.id));
+      showAshes(results, new Set(found.map(f => f.id)));
       showCarryUpgrade(results, required);
       showShulkerAdvice(results, required);
       showItemAdvice(results, required);

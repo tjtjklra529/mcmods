@@ -1,0 +1,41 @@
+"""Build the Carry & Quarry lookup from checked, published JAR resources."""
+from pathlib import Path
+import hashlib, json
+ROOT=Path(__file__).resolve().parents[1]
+ROUTE='/quarry/'
+
+def digest(name):
+    return hashlib.sha256((ROOT/name).read_text(encoding='utf-8').encode()).hexdigest()
+
+def build(plan, index, site):
+    if digest('tools/quarry.json')!='f5c54f473764d09c4775f3d4239de13f7a28eb696bb2a3977a36fa1940d4fa93':
+        raise ValueError('Check Carry & Quarry recipes against the release archives.')
+    book=json.loads((ROOT/'tools/quarry.json').read_bytes())
+    all_files={n:f for n,(p,f)in index.items() if p['id']==1720494 and f['role']=='Primary'}
+    current={row['carry-quarry']for row in plan['rows'].values()if 'carry-quarry' in row}
+    if set(all_files)!=set(map(int,book['books'])) or not current<=set(all_files):
+        raise ValueError('Review the Carry & Quarry release list.')
+    notes={}
+    files=[]
+    for n,f in sorted(all_files.items(),key=lambda pair:(pair[0]in current,pair[1]['date']),reverse=True):
+        if site['RELEASE_DIGESTS'][str(n)]!=book['sha256'][str(n)]:
+            raise ValueError(f'Check Carry & Quarry #{n}')
+        game,=f['gameVersions']
+        loader,=f['loaders']
+        if f['pageUrl']!='https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/'+str(n):
+            raise ValueError('Unexpected listing for '+str(n))
+        files.append(dict(id=n,game=game,loader=loader,channel=f['channel'],current=n in current,name=f['filename'],url=f['pageUrl'],book=book['books'][str(n)]))
+        notes[n]=(f'<p class="requirements"><a data-quarry-book="{n}" href="{ROUTE}?file={n}">'
+                  'Find recipes and count materials for this file</a></p>')
+    document={k:book[k]for k in ('names','sets','icons')}
+    document['files']=files
+    data=json.dumps(document,separators=(',',':'),ensure_ascii=False)
+    template=(ROOT/'tools/quarry.html').read_text(encoding='utf-8')
+    content=template.replace('{{BOOK}}',data.replace('<','\\u003c').replace('&','\\u0026'))
+    assets=(f'<link rel="stylesheet" href="/assets/quarry.css?v={digest("assets/quarry.css")[:12]}">'
+            f'<script defer src="/assets/quarry.js?v={digest("assets/quarry.js")[:12]}"></script>')
+    markup=site['page']('Carry & Quarry recipes','Check the recipe in your Carry & Quarry file. Choose a quantity to see each step, the materials to gather and any leftovers.', ROUTE,content,extra_head=assets)
+    dest=ROOT/ROUTE.strip('/')
+    dest.mkdir(exist_ok=True)
+    (dest/'index.html').write_text(markup,encoding='utf-8')
+    return notes

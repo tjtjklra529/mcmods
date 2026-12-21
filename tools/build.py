@@ -1253,6 +1253,11 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                         else "In 96 test rolls this file gave one blaze rod each time.")
             message += (f' {observed} <a href="?q={target}#file-{target}">'
                         f'See 1.2.2 for Fabric {h(games[0])}</a> for three to six rods.')
+            if "ashesFix" in f:
+                assert f["ashesFix"] == target
+                message += (' Ashes to Ashes fails to load in this file, so a first kill misses the 200 XP challenge reward.'
+                            ' Back up your world and update players and server to 1.2.2 before the fight.')
+                search += " ashes to ashes 200 xp challenge advancement"
         elif f["id"] in rod_fixes.values():
             message += ' This version restores the three to six blaze rods per kill.'
         heart = f'<p class="requirements heart-note">{message}</p>'
@@ -1596,11 +1601,16 @@ def main():
         if owner["id"] != 1762839 or file["role"] != "Primary":
             raise ValueError(f"Expected a playable Cinder Tyrant file for #{number}")
         file["heartReward"] = reward
+        if number in plan["ashes"]:
+            file["ashesFix"] = plan["ashes"][number]
     checklists = file_checklists(plan)
     requirements = release_requirements(plan, file_index)
     notes = release_notes(plan, file_index)
     for number, line in runpy.run_path(str(ROOT / "tools/pieces.py"))["build"](plan, file_index, globals()).items():
         notes[number] = notes.get(number, "") + line
+    for helper in ("quarry.py", "upgrade_links.py"):
+        for number, line in runpy.run_path(str(ROOT / "tools" / helper))["build"](plan, file_index, globals()).items():
+            notes[number] = notes.get(number, "") + line
     for number, line in item_notes(file_index).items():
         notes[number] = notes.get(number, "") + line
     runtimes = file_runtimes(plan)

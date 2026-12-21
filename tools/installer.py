@@ -596,6 +596,14 @@ def build(projects, site):
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):
         raise ValueError("Recheck the file hashes")
     add_history(data, projects, site)
+    # Fabric 1.1.0 uses the wrong advancement condition format on these four games.
+    data["ashes"] = {"9563281": 9857763, "9563255": 9857766, "9563258": 9857370, "9563234": 9857328}
+    for old, fixed in data["ashes"].items():
+        prior = data["history"][old]
+        pair, = prior["pairs"]
+        if (prior["key"] != "cinder-tyrant" or not pair.endswith("|Fabric")
+                or data["rows"][pair]["cinder-tyrant"] != fixed):
+            raise ValueError(f"Check Ashes to Ashes on #{old} and #{fixed}")
     add_export_ids(data, projects)
     add_pack_context(data, projects)
     data["serverFiles"] = server_files(data, projects, site)
