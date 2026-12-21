@@ -57,9 +57,11 @@ function check(container, ids, direct=false) {
     const el = matches[0];
     assert.equal(Number(el.dataset.itemAdvice), direct ? ids[0] : r.project);
     assert.equal(el.querySelector('a').textContent, r.label);
+    const fletch=!direct && Number(r.project)===1821831 && r.title==='Choosing ammunition';
+    assert.equal(el.querySelectorAll('a[href="/fletching/"]').length, Number(fletch));
     const palette=!direct && Number(r.project)===1702292;
     assert.equal(el.querySelectorAll('a[href="/hotbars/"]').length, Number(palette));
-    assert.equal(el.textContent.trim(), r.title + ' · ' + r.text + ' ' + r.label + (palette?' · Compare saved hotbars':''));
+    assert.equal(el.textContent.trim(), r.title + ' · ' + r.text + ' ' + r.label + (palette?' · Compare saved hotbars':'') + (fletch?' · Plan arrows and sling shots':''));
   }
 }
 function projectPages() {

@@ -1,0 +1,92 @@
+<p class="crumbs"><a href="/#projects">Downloads</a> / <a href="/projects/useful-stuff-tjtjklra529/">Useful Stuff</a> / Fletching</p>
+<article id="fletch">
+  <header class="f-intro">
+    <div><p class="kind">Survival Tools · Java 26.1.2</p>
+      <h1>Fletching table</h1>
+      <p>Pick a core and try different effects. Get the recipe and a packing list for your next trip.</p>
+    </div>
+    <a class="f-jump" href="#get-tools">Get the mod ↓</a>
+  </header>
+  <noscript>Turn on JavaScript to calculate a recipe. The <a href="https://wiki.mcmods.esmp.app/mods/useful-stuff-survival-tools/">written guide</a> also lists the materials.</noscript>
+  <p id="f-alert" hidden role="alert"></p>
+  <div id="f-work" hidden>
+    <section class="f-left" aria-label="Recipe options">
+      <div class="f-mode" role="group" aria-label="Ammunition">
+        <button data-mode="arrows">Make arrows</button><button data-mode="shots">Sling shots</button><button data-mode="rework">Rework arrows</button>
+      </div>
+      <p id="f-how"></p>
+      <div class="f-quick"><strong>Try</strong><button data-example="cave">Cave scout</button><button data-example="ice">Ice &amp; iron</button><button data-example="skip">Bank shot</button><button id="f-reset">Reset</button></div>
+      <div class="f-rows">
+        <label id="f-corewrap">Core<select id="f-core"></select></label>
+        <label id="f-shaftwrap">Shaft<select id="f-shaft"></select></label>
+        <label id="f-qtywrap">Wanted<input id="f-qty" type="number" min="1" max="4096" step="1" inputmode="numeric" required aria-describedby="f-number"></label>
+      </div>
+      <p id="f-number" hidden>Enter a whole number from 1 to 4,096.</p>
+      <div class="f-group"><h2>Effects</h2><span id="f-cap"></span></div>
+      <div class="f-options" id="f-effects" role="group" aria-label="Choose up to three effects"></div>
+      <div id="f-chosen"></div>
+      <details id="f-extras" class="f-extras"><summary>Potions and trail dyes</summary>
+        <p>Standard potions use one effect slot each. Water and effectless brews won't work. The same bottle type with the same contents counts once.</p>
+        <div class="f-brew"><label>Bottle<select id="f-form"></select></label><label>Contents<select id="f-brew"></select></label><button id="f-add">Add</button></div>
+        <p id="f-potionnote"></p>
+        <div class="f-dyes"><label>Trail dye<select id="f-dye1"></select></label><label>Second dye<select id="f-dye2"></select></label></div>
+        <p>Dyes use ingredient slots but leave all three effects available. Reworking a trail can change its color.</p>
+      </details>
+    </section>
+    <div class="f-right">
+      <section id="f-result" aria-label="Crafted ammunition">
+        <div class="f-cardtop"><p id="f-card-label"></p><span id="f-count"></span></div>
+        <h2 id="f-name"></h2>
+        <svg id="f-drawing" viewBox="0 0 442 104" aria-hidden="true">
+          <defs>
+            <linearGradient id="f-shine" x1="0" x2="0.5" y1="0" y2="1"><stop stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <pattern id="f-dash" width="12" height="10" patternUnits="userSpaceOnUse"><path d="M1 2v3" stroke="#f1ecc9" opacity=".45"/></pattern>
+          </defs>
+          <path d="M10 89h422v9H10z" fill="url(#f-dash)"/>
+          <path d="M12 14h418M12 86h418" stroke="#f1ecc9" opacity=".23"/>
+          <g id="f-arrow" transform="rotate(-4 221 52)">
+            <path d="M18 45h353v10H18l8-5z" fill="#bc8857"/><path id="f-wood" d="M22 45h347v5H25z" fill="#f3ce8b"/>
+            <path d="M38 45 18 23h89l27 22z" fill="#f3e5b6"/><path d="m38 55-20 22h89l27-22z" fill="#e1a36d"/>
+            <path d="M35 23l24 22m-4-22 24 22m1-22 24 22M35 77l24-22m-4 22 24-22m1 22 24-22" stroke="#214237" stroke-width="2"/>
+            <path d="M134 42h19v16h-19zM330 42h20v16h-20z" fill="#6b4537"/>
+            <path d="M137 42l5 16m2-16 5 16m184-16 5 16m2-16 5 16" stroke="#f1bc8a" stroke-width="4"/>
+            <path d="M345 50l-8-26 83 26-83 26z" id="f-head" stroke="#f2eddb" stroke-width="1.6"/>
+            <path d="m345 50-8-26 83 26z" fill="url(#f-shine)"/><path d="m345 50 75 0-83 26z" fill="#021b19" fill-opacity=".29"/>
+            <path d="m345 50 28-8 47 8-47 8z" fill="#fff" fill-opacity=".38"/>
+          </g>
+          <g id="f-pellet">
+            <path d="M64 50h94M89 36h76m-52 28h48M285 50h93m-97-14h68m-68 28h40" stroke="#e1ebbe" opacity=".4"/>
+            <path id="f-chip" d="m181 53 24-31 31-4 26 22-4 25-42 17-28-10z" stroke="#fff4dd" stroke-width="2"/>
+            <path d="m181 53 24-31 31-4 26 22-44-8z" fill="#fff" fill-opacity=".55"/>
+            <path d="m181 53 37-21-2 50-28-10zm35 29 17-28 29-13-4 24z" fill="#03221c" opacity=".35"/>
+            <path d="m218 32 15 21-17 29z" fill="url(#f-shine)"/>
+          </g>
+        </svg>
+        <dl id="f-stats"></dl><p id="f-caveat"></p>
+        <ul id="f-notes"></ul>
+      </section>
+      <section class="f-pack">
+        <div class="f-group"><h2>What to bring</h2><span id="f-batches"></span></div>
+        <ul id="f-items"></ul>
+        <p id="f-returns"></p>
+        <div class="f-actions"><a href="#f-recipe">See steps ↓</a><button id="f-link">Copy link</button><button id="f-save">Save list</button></div>
+        <input id="f-manual" hidden readonly aria-label="Select and copy recipe link">
+        <p id="f-feedback" role="status"></p>
+      </section>
+      <span class="f-sr" id="f-live" aria-live="polite"></span>
+    </div>
+  </div>
+  <section id="f-recipe" tabindex="-1" hidden>
+    <div class="f-group"><h2>At the table</h2><a href="#f-work">Change recipe ↑</a></div>
+    <p id="f-repeats"></p>
+    <ol id="f-steps"></ol>
+    <p id="f-advice"></p>
+  </section>
+  <section id="get-tools">
+    <div><h2>Useful Stuff</h2><p>Survival Tools 0.0.1 · Minecraft 26.1.2</p><p>Pick your loader for the CurseForge file.</p>
+      <div class="f-releases">@@FILES@@</div></div>
+    <div><h2>How to read the numbers</h2><p>Speed and gravity scale the normal projectile values. Lower gravity means less drop. A hit also depends on the weapon, draw, target and armor.</p>
+      <p>These recipes use the default mod data. Custom data packs can change the ingredients and stats.</p>
+      <a href="https://wiki.mcmods.esmp.app/mods/useful-stuff-survival-tools/#load-a-slingshot-or-assemble-arrows">Slingshot and quiver guide ↗</a></div>
+  </section>
+</article>

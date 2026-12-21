@@ -1,0 +1,353 @@
+{
+  "schema": 1,
+  "minecraft": "26.1.2",
+  "version": "0.0.1",
+  "files": {
+    "forge": 9740687,
+    "quilt": 9740320,
+    "neoforge": 9738575
+  },
+  "cores": [
+    {
+      "id": "amethyst",
+      "name": "Amethyst",
+      "damage": 5,
+      "speed": 1,
+      "gravity": 1,
+      "color": "ae83dc",
+      "items": [
+        "minecraft:amethyst_shard"
+      ]
+    },
+    {
+      "id": "clay",
+      "name": "Clay",
+      "damage": 3,
+      "speed": 1.1,
+      "gravity": 0.8,
+      "color": "a9b4c5",
+      "items": [
+        "minecraft:clay_ball"
+      ]
+    },
+    {
+      "id": "copper",
+      "name": "Copper",
+      "damage": 4.5,
+      "speed": 1,
+      "gravity": 1.05,
+      "color": "ce8058",
+      "items": [
+        "minecraft:copper_ingot"
+      ]
+    },
+    {
+      "id": "diamond",
+      "name": "Diamond",
+      "damage": 6,
+      "speed": 1.1,
+      "gravity": 1,
+      "color": "71e8de",
+      "items": [
+        "minecraft:diamond"
+      ]
+    },
+    {
+      "id": "flint",
+      "name": "Flint",
+      "damage": 4,
+      "speed": 1,
+      "gravity": 1,
+      "color": "929292",
+      "items": [
+        "minecraft:flint"
+      ]
+    },
+    {
+      "id": "gold",
+      "name": "Gold",
+      "damage": 4,
+      "speed": 0.85,
+      "gravity": 1.35,
+      "color": "f8d34a",
+      "items": [
+        "minecraft:gold_nugget"
+      ]
+    },
+    {
+      "id": "iron",
+      "name": "Iron",
+      "damage": 5,
+      "speed": 0.95,
+      "gravity": 1.15,
+      "color": "c4c4c4",
+      "items": [
+        "minecraft:iron_nugget"
+      ]
+    },
+    {
+      "id": "netherite",
+      "name": "Netherite",
+      "damage": 7,
+      "speed": 0.9,
+      "gravity": 1.2,
+      "color": "746769",
+      "items": [
+        "minecraft:netherite_scrap"
+      ]
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "damage": 6,
+      "speed": 0.8,
+      "gravity": 1.5,
+      "color": "655383",
+      "items": [
+        "minecraft:obsidian"
+      ]
+    },
+    {
+      "id": "prismarine",
+      "name": "Prismarine",
+      "damage": 4.5,
+      "speed": 1.05,
+      "gravity": 0.9,
+      "color": "74b7a7",
+      "items": [
+        "minecraft:prismarine_shard"
+      ]
+    },
+    {
+      "id": "quartz",
+      "name": "Quartz",
+      "damage": 4.5,
+      "speed": 1.15,
+      "gravity": 0.85,
+      "color": "eee6d5",
+      "items": [
+        "minecraft:quartz"
+      ]
+    },
+    {
+      "id": "stone",
+      "name": "Stone",
+      "damage": 4,
+      "speed": 0.95,
+      "gravity": 1.1,
+      "color": "888888",
+      "items": [
+        "minecraft:cobblestone",
+        "minecraft:cobbled_deepslate",
+        "minecraft:stone",
+        "minecraft:deepslate"
+      ]
+    }
+  ],
+  "modifiers": [
+    {
+      "id": "blindness",
+      "name": "Blinding",
+      "effect": "blindness",
+      "duration": 60,
+      "strength": 1,
+      "items": [
+        "minecraft:ink_sac",
+        "minecraft:sculk",
+        "minecraft:sculk_vein"
+      ]
+    },
+    {
+      "id": "fire",
+      "name": "Burning",
+      "effect": "fire",
+      "duration": 80,
+      "strength": 1,
+      "items": [
+        "minecraft:blaze_powder",
+        "minecraft:magma_cream",
+        "minecraft:fire_charge",
+        "minecraft:magma_block"
+      ]
+    },
+    {
+      "id": "frost",
+      "name": "Freezing",
+      "effect": "frost",
+      "duration": 120,
+      "strength": 1,
+      "items": [
+        "minecraft:snowball",
+        "minecraft:ice",
+        "minecraft:packed_ice",
+        "minecraft:blue_ice",
+        "minecraft:snow_block"
+      ]
+    },
+    {
+      "id": "glow",
+      "name": "Glowing",
+      "effect": "glow",
+      "duration": 200,
+      "strength": 1,
+      "items": [
+        "minecraft:glowstone_dust",
+        "minecraft:glow_ink_sac",
+        "minecraft:glow_berries",
+        "minecraft:glowstone",
+        "minecraft:prismarine_crystals",
+        "minecraft:sea_lantern"
+      ]
+    },
+    {
+      "id": "heavy",
+      "name": "Weighted",
+      "effect": "weight",
+      "duration": 100,
+      "strength": 1,
+      "items": [
+        "minecraft:iron_ingot",
+        "minecraft:iron_block",
+        "minecraft:copper_block"
+      ]
+    },
+    {
+      "id": "knockback",
+      "name": "Bouncy",
+      "effect": "bounce",
+      "duration": 100,
+      "strength": 1.5,
+      "items": [
+        "minecraft:slime_ball",
+        "minecraft:slime_block"
+      ]
+    },
+    {
+      "id": "levitation",
+      "name": "Levitating",
+      "effect": "levitation",
+      "duration": 40,
+      "strength": 1,
+      "items": [
+        "minecraft:shulker_shell",
+        "minecraft:chorus_fruit",
+        "minecraft:phantom_membrane"
+      ]
+    },
+    {
+      "id": "poison",
+      "name": "Poisonous",
+      "effect": "poison",
+      "duration": 80,
+      "strength": 1,
+      "items": [
+        "minecraft:spider_eye",
+        "minecraft:pufferfish",
+        "minecraft:poisonous_potato"
+      ]
+    },
+    {
+      "id": "slow",
+      "name": "Slowing",
+      "effect": "slow",
+      "duration": 120,
+      "strength": 1,
+      "items": [
+        "minecraft:honeycomb",
+        "minecraft:honey_bottle",
+        "minecraft:honey_block",
+        "minecraft:cobweb"
+      ]
+    },
+    {
+      "id": "swift",
+      "name": "Swift",
+      "effect": "swift",
+      "duration": 100,
+      "strength": 1,
+      "items": [
+        "minecraft:sugar",
+        "minecraft:rabbit_foot",
+        "minecraft:redstone"
+      ]
+    },
+    {
+      "id": "weakness",
+      "name": "Weakening",
+      "effect": "weakness",
+      "duration": 120,
+      "strength": 1,
+      "items": [
+        "minecraft:fermented_spider_eye",
+        "minecraft:rotten_flesh",
+        "minecraft:wither_rose"
+      ]
+    },
+    {
+      "id": "wind",
+      "name": "Knockback",
+      "effect": "knockback",
+      "duration": 100,
+      "strength": 1.5,
+      "items": [
+        "minecraft:wind_charge",
+        "minecraft:gunpowder",
+        "minecraft:breeze_rod"
+      ]
+    }
+  ],
+  "shafts": [
+    {
+      "id": "minecraft:stick",
+      "name": "Stick",
+      "speed": 1,
+      "gravity": 1,
+      "burning": false
+    },
+    {
+      "id": "minecraft:bamboo",
+      "name": "Bamboo",
+      "speed": 1.1,
+      "gravity": 0.85,
+      "burning": false
+    },
+    {
+      "id": "minecraft:breeze_rod",
+      "name": "Breeze Rod",
+      "speed": 1.2,
+      "gravity": 0.65,
+      "burning": false
+    },
+    {
+      "id": "minecraft:blaze_rod",
+      "name": "Blaze Rod",
+      "speed": 1,
+      "gravity": 1,
+      "burning": true
+    }
+  ],
+  "dyes": [
+    "minecraft:white_dye",
+    "minecraft:orange_dye",
+    "minecraft:magenta_dye",
+    "minecraft:light_blue_dye",
+    "minecraft:yellow_dye",
+    "minecraft:lime_dye",
+    "minecraft:pink_dye",
+    "minecraft:gray_dye",
+    "minecraft:light_gray_dye",
+    "minecraft:cyan_dye",
+    "minecraft:purple_dye",
+    "minecraft:blue_dye",
+    "minecraft:brown_dye",
+    "minecraft:green_dye",
+    "minecraft:red_dye",
+    "minecraft:black_dye"
+  ],
+  "bottles": [
+    "minecraft:potion",
+    "minecraft:splash_potion",
+    "minecraft:lingering_potion",
+    "minecraft:honey_bottle"
+  ]
+}
