@@ -688,6 +688,23 @@ def heart_reader():
     return panel, head
 
 
+SERVER_PICKER = json.loads((ROOT / "tools/cinder-server-picker.json").read_text(encoding="utf-8"))
+
+
+def server_picker(file):
+    # Only route files recognized by the dedicated artwork and HUD checker.
+    key = str(file["id"])
+    if key not in SERVER_PICKER:
+        return ""
+    if SERVER_PICKER[key] != RELEASE_DIGESTS.get(key):
+        raise ValueError(f"Check the Server Edition picker entry for {key}")
+    label = {"Primary": "Find matching artwork and HUDs",
+             "Optional client HUD": "Check this HUD with your server",
+             "Resource pack": "Find plugins for this artwork"}[file["role"]]
+    return (f'<p class="requirements ct-pair"><a href="{WIKI}/mods/cinder-tyrant-server-edition/'
+            f'?ctFile={key}#check-your-pack">{label}</a></p>')
+
+
 def heart_use(reward):
     if reward == "equip":
         return ("equip", " cinder hearts equip equippable health hp kiln shard fire resistance crafting netherite ingot",
@@ -1352,7 +1369,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             assert server["role"] == "Server pack" and server["parentId"] == f["id"]
             links.append(f'<a class="button" href="{url(server["downloadUrl"])}" aria-label="Download server pack {h(server["name"])}">Download server pack</a>')
         actions = '<div class="file-actions">' + "".join(links) + "</div>"
-    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{heart}{requires}{pack_link}{appliance}{checklist}</div>
+    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{heart}{requires}{pack_link}{appliance}{checklist}{server_picker(f)}</div>
 {actions}
 <details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{server_heart_details}{hosting}{parent_link}{compatibility}{includes}{release_check(f)}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
 

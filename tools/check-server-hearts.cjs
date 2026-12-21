@@ -55,6 +55,15 @@ for(const f of releases) {
   assert(note.includes(fire[r.fire]),String(f.id));
   for (const [game,n] of Object.entries(r.paper))assert(note.includes(game+' (Paper #'+n+')'));
 }
+const pairLinks = all('.ct-pair a');
+const pairPins = require('./cinder-server-picker.json');
+assert.equal(pairLinks.length,70);
+assert.deepEqual(pairLinks.map(a=>a.closest('li').id.slice(5)).sort(),Object.keys(pairPins).sort());
+for(const a of pairLinks) {
+  const id = a.closest('li').id.slice(5);
+  assert.equal(a.href,'https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?ctFile='+id+'#check-your-pack');
+  assert.equal(pairPins[id],require('./release-digests.json')[id]);
+}
 change({q:'kiln shard'});
 assert.deepEqual(visible(),sorted(plugins.map(f=>f.id)));
 assert.equal(all('a[href$="/mods/cinder-tyrant-server-edition/#use-a-kiln-shard"]').length,45);
