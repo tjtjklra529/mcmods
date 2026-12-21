@@ -62,6 +62,12 @@ The setup check compares API requirements in the selected mods and Cinder Heart 
 
 Keep tools/library-rules.json and tools/hud-rules.json aligned with the reviewed files. Each row lists known matching releases and explicit conflicts by file number. Check the original manifest and its bundled providers, then test the exact Minecraft and loader combination before updating a row. A missing row gives no compatibility verdict. Run the file URL, edition link and API rule suites after rebuilding.
 
+## Grand Workshop room planner
+
+[Lay out a room](https://mcmods.esmp.app/workshop/room/) on a six by six grid with a second layer two blocks overhead. Share the file, design, camera angle, lighting, recipe method and both layers in a room link. The materials link opens the recipe page with every occupied square counted once. Edits to those quantities stay separate from the room.
+
+Models and textures belong to Grand Workshop by Pixistone (TurtleThePro820). All rights reserved. The empty and powered item models come from the original mod. The unpowered preview replaces the frosted glass lens with the original slate texture. Check the texture indices, 80 IDs, orientations and recipe paths against each new release. Preserve the v1 ordering in tools/pieces.json for room and list links. Run node tools/check-room.cjs with jsdom after changes.
+
 ## Grand Workshop materials
 
 Choose a [Complete file and design](https://mcmods.esmp.app/workshop/). Add the quantities you want, then use **Copy list link** to share the file, recipe method and pieces. **Copy list** includes the totals and worktables. The older shared recipes require worktables to choose an exact result. Five releases also have distinct crafting layouts that start with finished Workshop blocks.

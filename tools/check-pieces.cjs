@@ -110,7 +110,8 @@ function sources() {
     const data = JSON.parse(raw.get('piece-data').textContent);
     assert.deepEqual(data.pieces,pieces);
     assert.deepEqual(nums(data.files.map(f=>f.id)),nums(lookup.keys()));
-    assert.equal(all(projectPage.d,'a[href^="/workshop/"]').length,76);
+    assert.equal(all(projectPage.d,'a[href^="/workshop/?file="]').length,76);
+    assert.equal(all(projectPage.d,'.project-head a[href="/workshop/room/"]').length,1);
     for(const f of project.files) {
       const row = projectPage.get('file-'+f.id);
       const entry = all(row,'a[href^="/workshop/"]');

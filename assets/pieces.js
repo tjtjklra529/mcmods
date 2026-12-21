@@ -110,6 +110,12 @@
     const valid = file && p && p.material === finish.value;
     $('bad-choice').hidden = Boolean(valid);
     $('recipe').hidden = !valid;
+    const room = new URL('/workshop/room/',location.origin);
+    if (valid) {
+      room.searchParams.set('file',file.id);
+      room.searchParams.set('piece',p.id);
+    }
+    $('open-room').href = room;
     if (!valid) {
       if (list) list(null,null,null,false);
       return;

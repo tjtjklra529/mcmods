@@ -1,0 +1,79 @@
+<p class="crumbs"><a href="/#projects">Downloads</a> / <a href="/projects/grand-workshop/?edition=Complete">Grand Workshop Complete</a> / <a href="/workshop/">Recipes</a> / Room planner</p>
+<article class="room">
+  <header class="room-top">
+    <div><h1>Plan a Workshop room</h1>
+      <p>Pick a piece, then tap a square. Take the materials list with you when you build.</p>
+    </div>
+    <label>Complete file<select id="room-file" autocomplete="off"></select></label>
+  </header>
+  <noscript>Turn on JavaScript for the room planner or <a href="https://wiki.mcmods.esmp.app/mods/grand-workshop/#make-your-first-piece">read the crafting guide</a>.</noscript>
+  <div id="room-editor" hidden>
+    <p id="room-alert" role="alert" hidden>We couldn’t read this room link. Check the full address or <a href="/workshop/room/">start with the example</a>.</p>
+    <div class="room-split">
+      <section class="room-board" aria-label="Room layout">
+        <div class="room-bar">
+          <div class="room-toggle" role="group" aria-label="Editing layer">
+            <button type="button" data-layer="0">Floor</button>
+            <button type="button" data-layer="2">Overhead</button>
+            <button type="button" data-layer="1">Full view</button>
+          </div>
+          <div class="room-turn" role="group" aria-label="Rotate view">
+            <button type="button" id="turn-left" aria-label="Rotate view left" title="Rotate view left"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg></button>
+            <button type="button" id="turn-right" aria-label="Rotate view right" title="Rotate view right"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4v6h-6m6 0a9 9 0 1 0-2 8"/></svg></button>
+          </div>
+        </div>
+        <div class="room-canvas">
+          <canvas id="room-map" width="1440" height="1080" tabindex="0" role="application" aria-label="Six by six room. Move with arrow keys. Press Enter to place, Delete to remove." aria-describedby="room-key"></canvas>
+          <span id="room-pos"></span>
+        </div>
+        <div class="room-tools">
+          <button type="button" id="room-erase" aria-pressed="false">Erase</button>
+          <button type="button" id="room-undo" disabled>Undo</button>
+          <button type="button" id="room-redo" disabled>Redo</button>
+          <button type="button" id="room-power" aria-pressed="true" aria-label="Lamp power">Lamps on</button>
+          <button type="button" id="room-clear" disabled>Clear room</button>
+        </div>
+      </section>
+      <section class="room-shelf" aria-label="Choose a design">
+        <div class="room-chooser">
+          <label>Collection<select id="room-family" autocomplete="off"><option value="gw_storage">Storage</option><option value="gw_gallery">Gallery</option><option value="gw_signalworks">Lamps</option></select></label>
+          <label>Finish<select id="room-finish" autocomplete="off"></select></label>
+        </div>
+        <div id="room-palette" role="group" aria-label="Pieces"></div>
+        <div class="room-picked"><strong id="room-picked"></strong> <a id="room-recipe">Recipe</a></div>
+        <p id="room-prompt"></p>
+        <div class="room-actions">
+          <a id="room-bill" target="_blank" rel="noopener">View materials ↗</a>
+          <button type="button" id="room-share">Copy room link</button>
+        </div>
+        <p role="status" id="room-news"></p>
+        <input id="room-manual" readonly hidden aria-label="Room link to copy">
+      </section>
+    </div>
+    <div class="room-row">
+      <label>Try a layout<select id="room-example" autocomplete="off"><option value="studio">Walnut gallery</option><option value="tools">Cedar workshop</option><option value="path">Lamp walk</option></select></label>
+      <button type="button" id="room-load">Load layout</button>
+      <label>Recipes<select id="room-method" autocomplete="off"><option value="table">Worktables</option><option value="grid">Crafting grids</option></select></label>
+      <a id="room-file-link"></a>
+    </div>
+    <p id="room-rule"></p>
+    <p id="room-care" hidden>Use plain ingredients on this earlier file. Worktables can consume named or customized items.</p>
+    <section class="room-pack">
+      <h2 id="room-count">Your pieces</h2>
+      <p id="room-caption">Choose a name to place more of that piece. The letters and numbers show its squares.</p>
+      <div id="room-stock"></div>
+    </section>
+    <details id="room-access">
+      <summary>Place by square</summary>
+      <p id="room-key">Choose Floor or Overhead. Use a button below, or focus the preview and move with the arrow keys. Right goes from A to F and Down goes from 1 to 6, even when you turn the view. Enter places a piece. Delete removes it.</p>
+      <div id="room-grid" role="group" aria-label="Squares"></div>
+    </details>
+    <details>
+      <summary>How to read the preview</summary>
+      <p>Each square is one block. The upper layer sits two blocks above the floor. Use Full view to see both together. The arrows turn the view and all pieces keep their original orientation.</p>
+      <p>These are the mod’s item models. Use the lamp switch to compare lens textures. Storage appears empty. Check support, facing, access and redstone in your world. The list includes the pieces you placed. Supply your own room, wiring and supports.</p>
+      <p>Open the materials list in a separate tab to change quantities or check off ingredients. Changes there stay separate from the room. Keep a room link to bring back your layout.</p>
+    </details>
+  </div>
+</article>
+<script type="application/json" id="room-data">{{PIECES}}</script>

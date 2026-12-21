@@ -83,6 +83,19 @@
     ctx.putImageData(frame,0,0);
   }
 
+  // The lens is material 2 on all 32 lamps. Keep the original lit palette intact.
+  // Grand Workshop by Pixistone (TurtleThePro820). All rights reserved.
+  let unpowered;
+  window.workshopRoomModels = async function (lit=true) {
+    if (!palette) palette = Promise.all(png.map(decode));
+    const textures = await palette;
+    if (lit) return {pieces, textures};
+    if (!unpowered) unpowered = decode('iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACxElEQVR4nB2SWWsjRxRGT1X1vkmyNTOYjMYPQwZCAtleEshDyC/I/08CtoTHcluSW70v1V2hu7iPxeW75zvij7/+NtvtDdlbhpmg7mpWcULXd1iWTRjFVEVJ3RZEwZphqLEcl6HvkVIgN5sbng4HtNaczym7+3vatsFWiklPDF1Pnl9IwhWWpRDCIr9m+F6w/JPZ9UwQRLw+H1htNuTZlTmK5bpUbcU0TYTJCqRk//AfbVsigXEcAYlVFxXXLMUPVxR5Rte2CGFI//0HISYEhnmK8YrruuhxQkiLl+NXRj1grTdroiRifu/ffSCKYx4fHojjDYHv0Q2arm3ww4BT+sr9p3vSlxe2ux3dzGGaJpgmttt3HA6PGCNBKq7XE0WZ09Q1QkpOx6/0XUlZVti2Q16UVFWF1OPI7fY9j/s9rhvgWIokCAnDkKqq8XwPrXuSzQ2OE9J2DQgzD0KA+P6n30xXz9U4OI6DJRVVXWArG5Si69olodbTAtf1A4a+wxiDaztYd3efsG2bYRiJVwnp8xOfv/uB9PhC+rzn519/5+mwZ73e0nUNbd8hETieRz80SDMaLtkZ23U4pUc+3H3knJ4wk+bj/Wde0xNK2TRtTd00jLpnfXuDHgZ0PyA73XI6PlHkF3zfI315xnFsijzH8wKUJfFCfxFNmPkUjcQwDD226yJ+/OVPE62SZaMxME4jQ9sgUEhbEScJb+cTURyhDdi2y9i3NE3NOAxY3+x2DOOApWzapubbL1+Wm7NrvjTgOg5C3DKOE11ZEPsRje7ZbDZ4fogsyoJ1klDXFVUzq2so5q6lpOlaiqJckpnJLOIYRpJkhZAOWXZGBn7I6+lEWeYoI1FKYTsuRVNiSwszTYuyWg+LQDODqi65nGdWDrIsMqqyxHU98irncnmjrgviKKGZpZESKRXSUgunWZ4yLwmCBInifw1WnqBtnUpVAAAAAElFTkSuQmCC');
+    const off = textures.slice();
+    off[2] = await unpowered;
+    return {pieces, textures:off};
+  };
+
   window.drawWorkshopPiece = async function (canvas, identifier) {
     const request = {};
     pending.set(canvas,request);

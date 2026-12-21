@@ -1514,6 +1514,8 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
     }.get(p["id"], "")
     pairing_link = ('<a class="text-link" href="/pair/">Compare player and server mods</a>'
                     if p["id"] in (1700306, 1700322, 1702292) else "")
+    room_link = ('<a class="text-link" href="/workshop/room/">Plan a room in Complete</a>'
+                 if p["id"] == 1700306 else "")
     horizon_link = (
         '<a class="text-link" href="https://playhorizon.dev/mods/useful_stuff">Horizon catalog for 26.3</a>'
         '<a class="text-link" href="/horizon/">Horizon setup and file check</a>'
@@ -1522,7 +1524,7 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
     )
     body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / {h(p["name"])}</p><header class="project-head">{cover(p, True)}<div>
 <p class="kind">{h(label(p["kind"]))}</p><h1>{h(p["name"])}</h1><p class="intro">{h(summary)}</p>{upgrade}
-<div class="action-set"><a class="text-link" href="{h(guide)}">Installation and guide</a><a class="text-link" href="{url(p["projectUrl"])}">CurseForge project</a>{planner}{pairing_link}{horizon_link}{practice_link}</div></div></header>{panel}
+<div class="action-set"><a class="text-link" href="{h(guide)}">Installation and guide</a><a class="text-link" href="{url(p["projectUrl"])}">CurseForge project</a>{planner}{room_link}{pairing_link}{horizon_link}{practice_link}</div></div></header>{panel}
 <section class="library" id="files"><div class="section-heading"><h2>Downloads</h2><p class="total" role="status" data-count="file">{file_count(len(files))}</p></div>{controls}
 <p class="empty" data-empty hidden>No files match these filters.</p>{native_result() if horizon_link else ""}<ul class="files">{"".join(file_row(f,names,file_index,checklist=checklists.get(f["id"], ""),runtime=runtimes.get(f["id"]),requirements=requirements.get(f["id"]),note=notes.get(f["id"], "")) for f in files)}</ul></section>{collection_section}'''
     return page(p["name"] + " downloads", summary, local_route(p), body, preview=cover_preview(p), extra_head=extra_head)

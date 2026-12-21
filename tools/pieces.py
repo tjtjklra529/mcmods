@@ -57,4 +57,15 @@ def build(plan, index, site):
     out = ROOT / ROUTE.strip('/')
     out.mkdir(exist_ok=True)
     (out / 'index.html').write_text(html, encoding='utf-8')
+    room = (ROOT / 'tools/room.html').read_text(encoding='utf-8')
+    content = room.replace('{{PIECES}}', data.replace('<', '\\u003c').replace('&', '\\u0026'))
+    tags = (f'<link rel="stylesheet" href="{asset("room.css")}">'
+            f'<script defer src="{asset("piece-models.js")}"></script>'
+            f'<script defer src="{asset("room-plan.js")}"></script>'
+            f'<script defer src="{asset("room-render.js")}"></script>'
+            f'<script defer src="{asset("room.js")}"></script>')
+    html = site['page']('Grand Workshop room planner', 'Arrange storage, gallery pieces and lamps on a 6 × 6 floor. '
+                        'Share your layout and get a materials list for your Complete release.', ROUTE + 'room/', content, extra_head=tags)
+    (out / 'room').mkdir(exist_ok=True)
+    (out / 'room/index.html').write_text(html, encoding='utf-8')
     return notes
