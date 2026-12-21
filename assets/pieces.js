@@ -37,6 +37,16 @@
     pick.value = (rows.find(p => p.design === keep) || rows[0])?.id || '';
     pick.disabled = !rows.length;
   }
+  const list = window.installPieceList?.({
+    pieces, fileLabel, recipeUrl:url, query,
+    choose(p) {
+      finish.value = p.material;
+      chooseDesign(p.design);
+      render(true);
+      pick.focus({preventScroll:true});
+      $('recipe-app').scrollIntoView?.({block:'start'});
+    }
+  });
   let revision = 0;
   async function draw(canvas,p,large) {
     const stamp = revision;
@@ -100,7 +110,10 @@
     const valid = file && p && p.material === finish.value;
     $('bad-choice').hidden = Boolean(valid);
     $('recipe').hidden = !valid;
-    if (!valid) return;
+    if (!valid) {
+      if (list) list(null,null,null,false);
+      return;
+    }
     const name = p.material+' '+p.design;
     const wood = p.grid.includes('C');
     const material = p.base.endsWith(' Planks') ? p.base.slice(0,-1) : p.base;
@@ -140,7 +153,8 @@
     $('download').href = file.download;
     $('download').textContent = file.current ? 'Download Complete' : 'Download earlier file #'+file.id;
     $('announcement').textContent = name+'. '+fileLabel(file)+'. '+(file.grid ? 'Crafting table or ' : '')+p.table+'.';
-    if (change) history.replaceState(null,'',url(file,p));
+    if (list) list(file,p,newer,change);
+    else if (change) history.replaceState(null,'',url(file,p));
   }
   const exact = query.getAll('file').length <= 1 && query.getAll('piece').length <= 1;
   release.value = exact ? query.get('file') ?? '9967528' : '';

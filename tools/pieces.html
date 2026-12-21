@@ -2,7 +2,7 @@
 <article class="pieces">
   <header>
     <h1>Make a Workshop piece</h1>
-    <p>Pick your file and the piece you want. The recipe changes between releases.</p>
+    <p>Choose your Complete file to see the right recipe. Add cabinets, displays and lamps to a materials list you can share.</p>
   </header>
   <noscript>Turn on JavaScript for the recipe selector, or <a href="https://wiki.mcmods.esmp.app/mods/grand-workshop/#make-your-first-piece">read the worktable guide</a>.</noscript>
   <div id="recipe-app" hidden>
@@ -12,6 +12,7 @@
       <label>Piece<select id="piece" autocomplete="off"></select></label>
     </div>
     <p id="bad-choice" role="alert" hidden>We couldn’t match this link to a Complete file and piece. Choose a file, material and piece above.</p>
+    <p id="list-warn" role="alert" hidden>We couldn’t load this list for the selected file. Check the full link or start a fresh list.</p>
     <div id="recipe" hidden>
       <div class="workshop">
         <figure>
@@ -48,6 +49,15 @@
               <code>/workshop batch 1</code><code id="command"></code>
             </details>
           </section>
+          <div id="list-start" hidden>
+            <p id="list-old" hidden>On this earlier file, put named or customized ingredients away before using the worktable. They can be used up.</p>
+            <div class="list-actions">
+              <label>Quantity<input type="number" inputmode="numeric" id="list-amount" min="1" max="999" step="1" value="1" autocomplete="off"></label>
+              <button type="button" id="list-add">Add to list</button>
+              <a href="#materials">View list ↓</a>
+            </div>
+            <p id="list-feedback" role="status"></p>
+          </div>
         </div>
       </div>
       <div class="file-line">
@@ -56,8 +66,59 @@
         <div class="recipe-actions"><a class="button" id="download">Download Complete</a><button type="button" id="copy-recipe">Copy recipe link</button></div>
         <p id="copied" role="status"></p><input type="text" aria-label="Recipe link to copy" id="manual-link" readonly hidden>
       </div>
+      <section id="materials" aria-labelledby="materials-title" hidden>
+        <div class="list-top">
+          <h2 id="materials-title">Materials list <span id="list-count"></span></h2>
+          <button type="button" class="list-link" id="list-undo" hidden>Undo</button>
+        </div>
+        <div id="list-empty">
+          <p>Mix cabinets, displays and lamps. Pick a design above, or try a display wall with two cabinets, a pedestal and four strip lights.</p>
+          <button type="button" id="list-example">Try a display wall</button>
+        </div>
+        <div id="list-plan" hidden>
+          <div class="list-head">
+            <p id="list-file"></p>
+            <label>Recipe method
+              <select id="list-method" autocomplete="off">
+                <option value="table">Worktables</option>
+                <option value="grid">Crafting table</option>
+              </select>
+            </label>
+          </div>
+          <div class="list-columns">
+            <div class="list-project">
+              <h3>Pieces</h3>
+              <p>Pick a name to open its recipe.</p>
+              <ul id="list-body"></ul>
+              <a href="#release">Choose another piece ↑</a>
+            </div>
+            <div class="gather">
+              <h3>What to gather</h3>
+              <p id="list-progress" role="status"></p>
+              <ul id="list-totals"></ul>
+              <h3 id="list-stations"></h3>
+              <p id="list-note"></p>
+              <p id="list-limit">Several pieces share a crafting recipe in this file. Use the worktables to choose the exact design.</p>
+              <details id="list-setup">
+                <summary>Making your first worktables?</summary>
+                <p>These are reusable. Bring one sheet of paper for the catalog. For each table below, use one crafting table and four planks of any type, plus the three items shown.</p>
+                <ul id="list-tools"></ul>
+                <p>Fill the top row with the three items. Put the crafting table in the center. Fill the sides of the middle and bottom rows with planks.</p>
+              </details>
+            </div>
+          </div>
+          <div class="list-actions">
+            <button type="button" id="list-copy">Copy list</button>
+            <button type="button" id="list-share">Copy list link</button>
+            <button type="button" id="list-clear">Clear list</button>
+          </div>
+          <p class="list-help">The link keeps your file, method and quantities. Gathered items are checked off on this page only.</p>
+        </div>
+        <p id="list-status" role="status"></p>
+        <textarea id="list-fallback" aria-label="List text to copy" rows="5" readonly hidden></textarea>
+      </section>
       <section class="alternatives"><h2 id="other-title"></h2><div id="tray"></div></section>
-      <p class="guide-foot">For more materials, furniture and tools, see the <a href="https://wiki.mcmods.esmp.app/mods/grand-workshop/">Grand Workshop guide</a>. These previews use the mod’s block models. Lamps are shown lit.</p>
+      <p class="guide-foot">For more designs, visit the <a href="https://wiki.mcmods.esmp.app/mods/grand-workshop/#find-a-workshop-piece">896-piece finder</a> in the <a href="https://wiki.mcmods.esmp.app/mods/grand-workshop/">Grand Workshop guide</a>. These previews use the mod’s block models. Lamps are shown lit.</p>
       <p class="recipe-sr" id="announcement" role="status"></p>
     </div>
   </div>

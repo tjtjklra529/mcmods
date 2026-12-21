@@ -62,6 +62,12 @@ The setup check compares API requirements in the selected mods and Cinder Heart 
 
 Keep tools/library-rules.json and tools/hud-rules.json aligned with the reviewed files. Each row lists known matching releases and explicit conflicts by file number. Check the original manifest and its bundled providers, then test the exact Minecraft and loader combination before updating a row. A missing row gives no compatibility verdict. Run the file URL, edition link and API rule suites after rebuilding.
 
+## Grand Workshop materials
+
+Choose a [Complete file and design](https://mcmods.esmp.app/workshop/). Add the quantities you want, then use **Copy list link** to share the file, recipe method and pieces. **Copy list** includes the totals and worktables. The older shared recipes require worktables to choose an exact result. Five releases also have distinct crafting layouts that start with finished Workshop blocks.
+
+The link identifies designs by their original position in tools/pieces.json. Keep the v1 sequence stable when approving more files. Check new worktable costs and grid patterns against the actual JARs. Run node tools/check-pieces.cjs and node tools/check-piece-list.cjs with jsdom after rebuilding the site.
+
 ## Grand Workshop advice
 
 The checklist, copied list, local file review and export review use the exact file IDs in `tools/workshop.json`. Each row contains the edition, Minecraft and loader pair, and flags for display buckets, respawn batches and manual Porter loading. A Core file requires the matching Companions add-on for Porter tips. Complete already includes the collection. Unlabelled builds never infer a Porter.

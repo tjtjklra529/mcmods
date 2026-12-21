@@ -12,7 +12,7 @@ const html = read('workshop/index.html'), install = read('install/index.html');
 const plan = JSON.parse(install.split('id="plan-data">')[1].split('</script>')[0]);
 const project = json('catalog.json').projects.find(p => p.id === 1700306);
 const source = json('tools/pieces.json'), hashes = json('tools/release-digests.json');
-const scripts = Object.fromEntries(['install','pieces','piece-models'].map(key =>
+const scripts = Object.fromEntries(['install','pieces','piece-models','piece-list'].map(key =>
   [key,new Script(read('assets/'+key+'.js'),{filename:'assets/'+key+'.js'})]));
 const all = (root,selector) => [...root.querySelectorAll(selector)];
 const nums = ids => [...ids].map(Number).sort((a,b)=>a-b);
@@ -70,6 +70,7 @@ function start(url,draw=async()=>true) {
     v.w.HTMLCanvasElement.prototype.getContext = ()=>null;
     v.run('piece-models');
   }
+  v.run('piece-list');
   v.run('pieces');
   assert.equal(v.get('recipe-app').hidden,false);
   return v;
@@ -129,7 +130,7 @@ function sources() {
       assert.equal(hashes[f.id],source.sha256[f.id]);
       assert.equal(f.downloadUrl,'https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/'+f.id);
       assert.deepEqual(data.files.find(r=>r.id===f.id),{
-        id:f.id,name:f.filename,game:f.gameVersions[0],loader:f.loaders[0],grid:grids.has(f.id),
+        id:f.id,name:f.filename,game:f.gameVersions[0],loader:f.loaders[0],grid:grids.has(f.id),legacyCost:f.id<=9366577,
         channel:f.channel,download:f.downloadUrl,current:latest
       });
       stats.files++;
