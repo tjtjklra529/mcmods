@@ -17,7 +17,7 @@ const startup = [9976106,9156957,9146023,9145738,9145586,9144928,9130501,9129684
 const builds = [ideas, tools, pr].flatMap(p => p.files);
 const byId = new Map(builds.map(f => [f.id, f]));
 const dye = [9859149,9858754,9858587,9425462,9425450,9425261,9425244,9319150,9319128,9319112,
-             9319105,9306658,9306605,9306512,9306448,9206160,9130209,9129820,9039426];
+             9319105,9306658,9306605,9306512,9306448,9206160,9130209,9129820,9039426,9030711];
 const ammo = [9740687,9740320,9738575];
 const rules = [
   [pr, startup, 'Before you launch', 'Graphics guide', 'praseodymium/#adaptive-visuals-and-render-controls', /turns off VSync.*Unlimited.*saves.*each time.*Video Settings/i],
@@ -40,7 +40,7 @@ const rules = [
   return {...entry, files:ids};
 });
 assert.equal(data.itemAdvice.length, rules.length);
-assert.equal(new Set([...dye, ...ammo, ...startup]).size, 36);
+assert.equal(new Set([...dye, ...ammo, ...startup]).size, 37);
 const wanted = ids => rules.filter(r => r.files.some(n => ids.includes(n)));
 const marker = '[data-item-advice]';
 const errors = [];
@@ -168,7 +168,7 @@ async function localFiles() {
       if (wanted([id]).length && data.history[id]) counts.historical++;
       if (inventory) counts.archivedBytes += inventory[id].bytes;
     }
-    assert.equal(counts.historical, 14);
+    assert.equal(counts.historical, 15);
     await review([9039426,9039426,9740687]);
     await review([9129177,9129177,9976106]);
     await review([9976106],true);
@@ -207,7 +207,7 @@ async function imports() {
     await review([entry(9129177),entry(9129177)], [9129177]);
     await review([entry(9039426,false),entry(9039426)], [9039426]);
     await review([entry(9740687),entry(9740687,false)], [9740687]);
-    await review([entry(9030711),entry(9858587,false)], []);
+    await review([entry(9030711),entry(9858587,false)], [9030711]);
     await review([entry(9039426),entry(9858587)], [9039426,9858587]);
     el('profile-clear').click();
     check(el('profile-review'), []);

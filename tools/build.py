@@ -575,7 +575,7 @@ ITEM_ADVICE = [
     dict(project=1699936, title="Protect your gear", label="Dye guide",
          url=WIKI + "/mods/ideas-workshop/#colored-liquids-and-other-worlds",
          files=[9859149,9858754,9858587,9425462,9425450,9425261,9425244,9319150,9319128,9319112,
-                9319105,9306658,9306605,9306512,9306448,9206160,9130209,9129820,9039426],
+                9319105,9306658,9306605,9306512,9306448,9206160,9130209,9129820,9039426,9030711],
          text="Use loose dye for colored water, heated Dye Basins and Chromatic blocks. Bundles and harnesses in the eight extra IDEAS colors can be used up as dye, including everything inside a bundle."),
     dict(project=1821831, title="Choosing ammunition", label="Slingshot guide",
          url=WIKI + "/mods/useful-stuff-survival-tools/#load-a-slingshot-or-assemble-arrows",
@@ -1608,7 +1608,7 @@ def main():
     notes = release_notes(plan, file_index)
     for number, line in runpy.run_path(str(ROOT / "tools/pieces.py"))["build"](plan, file_index, globals()).items():
         notes[number] = notes.get(number, "") + line
-    for helper in ("quarry.py", "upgrade_links.py"):
+    for helper in ("ideas.py", "quarry.py", "upgrade_links.py"):
         for number, line in runpy.run_path(str(ROOT / "tools" / helper))["build"](plan, file_index, globals()).items():
             notes[number] = notes.get(number, "") + line
     for number, line in item_notes(file_index).items():

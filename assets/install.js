@@ -1423,6 +1423,10 @@
       const recipe = link(links,'Choose a Workshop piece','/workshop/?file='+id);
       lines.push('Grand Workshop recipes · '+recipe.href);
     }
+    if (!host.checked && data.rows[pair()]?.['ideas-workshop'] === id) {
+      const recipes=link(links,'Compare IDEAS recipes','/ideas/?file='+id);
+      lines.push('IDEAS Workshop recipes · '+recipes.href);
+    }
     const calculator = bindlePlan(links, id);
     if (!host.checked && data.rows[pair()]?.['carry-quarry'] === id) {
       const guide = link(links,'Recipes and quantities','/quarry/?file='+id);

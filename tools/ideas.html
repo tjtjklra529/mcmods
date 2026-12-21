@@ -1,0 +1,47 @@
+<p class="crumbs"><a href="/#projects">Downloads</a> / <a href="/projects/ideas-workshop/">IDEAS Workshop</a> / Recipes</p>
+<article class="ideas" id="ideas">
+  <header class="i-head">
+    <h1>Compare IDEAS recipes</h1>
+    <p>Find an item or ingredient in your file. Pick a second file to see what changed. <a class="i-jump" href="#i-detail">Jump to recipe</a></p>
+  </header>
+  <noscript>Turn on JavaScript to compare recipes, or <a href="/projects/ideas-workshop/">browse the files</a>.</noscript>
+  <p id="i-error" role="alert" hidden></p>
+  <div id="i-loading" role="status">Reading recipe lists…</div>
+  <div id="i-main" hidden>
+    <div class="i-picks">
+      <label>File A · Your file<select id="i-first" autocomplete="off"></select></label>
+      <button id="i-swap" aria-label="Swap files" title="Swap files"><span aria-hidden="true">⇄</span></button>
+      <label>File B · Compare with<select id="i-second" autocomplete="off"></select></label>
+    </div>
+    <div id="i-notices"></div>
+    <div class="i-top"><div id="i-summary" role="group" aria-label="Filter by recipe changes"></div>
+      <button class="i-copy" id="i-copy">Copy link</button>
+    </div>
+    <p id="i-feedback" role="status"></p>
+    <input id="i-link" aria-label="Recipe link to copy" readonly hidden>
+    <div class="i-work">
+      <section class="i-rail" aria-label="Find a recipe">
+        <label>Item or ingredient<input type="search" id="i-find" placeholder="Try copper or planks" autocomplete="off" maxlength="160"></label>
+        <div id="i-shortcuts"></div>
+        <p id="i-count" role="status"></p>
+        <div class="i-scroll" id="i-results"></div>
+      </section>
+      <section class="i-detail" id="i-detail" aria-label="Selected recipe">
+        <div class="i-name">
+          <div><h2 id="i-title"></h2><code id="i-key"></code></div>
+          <label id="i-times">Crafts<input id="i-crafts" type="number" step="1" value="1" min="1" max="999" inputmode="numeric" autocomplete="off"></label>
+        </div>
+        <p id="i-hint" role="status"></p>
+        <div id="i-cards"></div>
+        <div id="i-where"></div>
+      </section>
+    </div>
+    <details class="i-guide"><summary>Which recipes are included?</summary>
+      <p>These lists come from the IDEAS Workshop files on CurseForge and the mods bundled inside them. A separate library, a server or a data pack can change what you see in the game. A recipe in a file can still be unavailable in play.</p>
+      <p>The comparison pairs recipes by their Minecraft ID. “Changed” means the recipe definition differs. Moving a recipe into another module or changing which patterns overlap does not count. A shared item can have several recipes.</p>
+      <p>Ingredient totals cover the selected recipe only. Fuel is separate. A # marks a group of possible ingredients. When two recipes share a pattern, check the output slot before taking anything.</p>
+      <p>Back up your world before changing versions. Keep Snapshot 6 worlds separate from release worlds. <a href="https://wiki.mcmods.esmp.app/mods/ideas-workshop/">Open the IDEAS Workshop guide</a></p>
+    </details>
+  </div>
+</article>
+<script type="application/json" id="i-data">{{DATA}}</script>
