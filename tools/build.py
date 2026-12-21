@@ -712,6 +712,27 @@ def lamp_guide(file):
     return f'<p class="requirements lamp-plan"><a href="{h(target)}">Plan Signalworks lamps and materials</a></p>'
 
 
+PASSAGEWAYS_PROFILES = json.loads((ROOT / "tools/passageways-profiles.json").read_text(encoding="utf-8"))
+
+
+def passageways_guide(project, file):
+    key = str(file["id"])
+    profile = PASSAGEWAYS_PROFILES.get(key)
+    if not profile:
+        return ""
+    edition = {1700457: "standalone", 1700306: "complete", 1700495: "atelier"}.get(project["id"])
+    if (not edition or profile["edition"] != edition or profile["sha256"] != RELEASE_DIGESTS.get(key)
+            or file["role"] != "Primary" or file.get("parentId") is not None or file["channel"] != "Release"
+            or file["gameVersions"] != [profile["game"]] or file["loaders"] != [profile["loader"]]
+            or (edition == "complete" and file.get("edition") != "Complete")):
+        raise ValueError(f"Check the Passageways guide entry for {key}")
+    params = {"gateFile": key, "mc": profile["game"], "loader": profile["loader"]}
+    if edition == "complete":
+        params["edition"] = "Complete"
+    target = f"{WIKI}/mods/grand-workshop-passageways/?{urlencode(params)}#gate-list"
+    return f'<p class="requirements gate-plan"><a href="{h(target)}">Plan Passageways gates and trim</a></p>'
+
+
 def server_picker(file):
     # Only route files recognized by the dedicated artwork and HUD checker.
     key = str(file["id"])
@@ -1390,7 +1411,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             assert server["role"] == "Server pack" and server["parentId"] == f["id"]
             links.append(f'<a class="button" href="{url(server["downloadUrl"])}" aria-label="Download server pack {h(server["name"])}">Download server pack</a>')
         actions = '<div class="file-actions">' + "".join(links) + "</div>"
-    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{heart}{requires}{pack_link}{appliance}{checklist}{server_picker(f)}{lamp_guide(f)}</div>
+    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{heart}{requires}{pack_link}{appliance}{checklist}{server_picker(f)}{lamp_guide(f)}{passageways_guide(file_index[f["id"]][0], f)}</div>
 {actions}
 <details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{server_heart_details}{hosting}{parent_link}{compatibility}{includes}{release_check(f)}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
 

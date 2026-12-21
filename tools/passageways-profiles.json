@@ -1,0 +1,290 @@
+{
+  "9126916": {
+    "edition": "standalone",
+    "game": "1.21.11",
+    "loader": "Fabric",
+    "sha256": "bf99712f43f1fc0e2aa8392be713c9deb9c1d0c801cec0e4bf705fe53aabd886"
+  },
+  "9126920": {
+    "edition": "standalone",
+    "game": "1.21.1",
+    "loader": "Fabric",
+    "sha256": "e9eb5f1ecca73808ba578545a9e455750edb5b5206cc5ddfe270e0ccd52f01a8"
+  },
+  "9126925": {
+    "edition": "standalone",
+    "game": "1.21",
+    "loader": "Fabric",
+    "sha256": "0821019dee90a66d345d26b71c011349dddc03ff90117f776081b102331ce9d4"
+  },
+  "9126927": {
+    "edition": "standalone",
+    "game": "1.20.1",
+    "loader": "Fabric",
+    "sha256": "10a7b5386addc3ba10e26492eb2b14766ea62c523389bfbfc933bd070057155a"
+  },
+  "9127198": {
+    "edition": "standalone",
+    "game": "1.21.6",
+    "loader": "Fabric",
+    "sha256": "f84efd406e1ed68c13bddbbe9eed6fd6c3369e66b5a9bdd0e64933debef8340d"
+  },
+  "9127208": {
+    "edition": "standalone",
+    "game": "1.21.4",
+    "loader": "Fabric",
+    "sha256": "34903440ad67846d9c915654f89bdf2cff82fe5f456150080cc6408e00913c6e"
+  },
+  "9127495": {
+    "edition": "standalone",
+    "game": "1.20.3",
+    "loader": "Fabric",
+    "sha256": "409681f38dfc822b12e21abfe19e2748db2bada7907386837ae0c159c4ab13e3"
+  },
+  "9127501": {
+    "edition": "standalone",
+    "game": "1.20.4",
+    "loader": "Fabric",
+    "sha256": "cd26b4482dbd3e873a4974d428015f69cb235af4f412d86d9ccbe443d5e0d4bc"
+  },
+  "9127655": {
+    "edition": "standalone",
+    "game": "1.19.2",
+    "loader": "Fabric",
+    "sha256": "952f4065bd8d881e35a2c5cedfc8df217e0c0ca676e522e08c5e0c436e2c5f01"
+  },
+  "9127882": {
+    "edition": "standalone",
+    "game": "26.2",
+    "loader": "Fabric",
+    "sha256": "7f35c8e5f4de9b096e54b9bf628b1a70cca6a943836e6fc83eb776f3a8c0317a"
+  },
+  "9127969": {
+    "edition": "standalone",
+    "game": "26.1.2",
+    "loader": "Fabric",
+    "sha256": "48d929700687e444acaebcf5146558fcf48fbc664561dd9dfed0b4bb20c654a7"
+  },
+  "9128010": {
+    "edition": "standalone",
+    "game": "26.1",
+    "loader": "Fabric",
+    "sha256": "469188f1931bdb3bbb256114b07d86484d2128b518cf49c267176764f5ccfa8c"
+  },
+  "9862212": {
+    "edition": "standalone",
+    "game": "26.3",
+    "loader": "Fabric",
+    "sha256": "521c617e656e662063d3d328acc1a9d5098d7342b0626cb08f6a7fa9ac5c3abb"
+  },
+  "9967528": {
+    "edition": "complete",
+    "game": "26.3",
+    "loader": "Fabric",
+    "sha256": "ca7d669af762471f071b8097a9be26174ca70d9bd7e6bc76700f982d2de59124"
+  },
+  "9967530": {
+    "edition": "complete",
+    "game": "26.3",
+    "loader": "NeoForge",
+    "sha256": "0b57efbefbe26619f1dd1b826edeb40b9a180942f1a2544ff0f506c9a815b7aa"
+  },
+  "9968887": {
+    "edition": "complete",
+    "game": "1.21.1",
+    "loader": "NeoForge",
+    "sha256": "dcc5e4de1e2142170b686a2b2ebbef4a0efde7a54bd014f3117ab15b97c78766"
+  },
+  "9968893": {
+    "edition": "complete",
+    "game": "1.20.1",
+    "loader": "Quilt",
+    "sha256": "e26db523da237717c9903f17ec343392fdfaa7b6621d0bc8e7b4b9ccd1e86c7c"
+  },
+  "9969021": {
+    "edition": "complete",
+    "game": "26.1.2",
+    "loader": "Fabric",
+    "sha256": "692313c77d5e90be1ee30c4dcb820b06cc5f04a6ae106ef2e763f96ca50dcedc"
+  },
+  "9969126": {
+    "edition": "complete",
+    "game": "1.20.1",
+    "loader": "Fabric",
+    "sha256": "1f85851d144a48b08b0b993d96025b32a034be8109ab00ed85f745c2a72b56ff"
+  },
+  "9969159": {
+    "edition": "complete",
+    "game": "1.21.4",
+    "loader": "Fabric",
+    "sha256": "b64c5f13decd00c3fe49526a1af335399bf3587a800b73d17cee92ea3f180c02"
+  },
+  "9969171": {
+    "edition": "complete",
+    "game": "1.20.4",
+    "loader": "Fabric",
+    "sha256": "5cca667e7faab4e0716b80f4f90af877e05c204078526e1542f56b9ef22f71dd"
+  },
+  "9969179": {
+    "edition": "complete",
+    "game": "1.19.2",
+    "loader": "Fabric",
+    "sha256": "06a13c5ca1b58a68f0c8277313f33603d006c03116464884a3357e190f15364a"
+  },
+  "9969181": {
+    "edition": "complete",
+    "game": "1.20.3",
+    "loader": "Fabric",
+    "sha256": "081dd0ce7b425ab6824a32a2d6bea049954e1f5e981717ad5e62ab4a2c2bf1ef"
+  },
+  "9969186": {
+    "edition": "complete",
+    "game": "1.21.6",
+    "loader": "Fabric",
+    "sha256": "1f3a152096ccc1c55de7e56c95caa8ba9c719545aadb316f0720997d503b1065"
+  },
+  "9969187": {
+    "edition": "complete",
+    "game": "1.21.11",
+    "loader": "Fabric",
+    "sha256": "e95772ab502494599b22d9220b9da16ea244a84a72b951c755191b2f2ca4800f"
+  },
+  "9969188": {
+    "edition": "complete",
+    "game": "26.1",
+    "loader": "Fabric",
+    "sha256": "bdedab30251889fbcff611c45323d39ddd48486dd917f09e16a7ca5b50b69e9d"
+  },
+  "9969190": {
+    "edition": "complete",
+    "game": "26.2",
+    "loader": "Fabric",
+    "sha256": "266ef5a6fb13d1139ddeff7154fd4f1e0c168184bc94187e1085da4e698c5adb"
+  },
+  "9971294": {
+    "edition": "atelier",
+    "game": "26.3",
+    "loader": "Fabric",
+    "sha256": "b109061ec5f9e26e24f27590fe4233f3b10f8a8ba9b9dd47107d19c5ad129fc6"
+  },
+  "9974898": {
+    "edition": "atelier",
+    "game": "1.21.1",
+    "loader": "Fabric",
+    "sha256": "4f960b3a897038363313c66a885733a6d33dd13c7a2df7e802eb617eea21a99b"
+  },
+  "9974900": {
+    "edition": "atelier",
+    "game": "1.21.1",
+    "loader": "NeoForge",
+    "sha256": "874fbca4d3b803f92785af7953bab4cba38776bb540db3c12f2f5a0a0309ce15"
+  },
+  "9977827": {
+    "edition": "complete",
+    "game": "1.20.1",
+    "loader": "Forge",
+    "sha256": "3ec80c33505e732bfc3711914abc85e05929105d8570eed72bfad95994691e98"
+  },
+  "9978345": {
+    "edition": "atelier",
+    "game": "1.20.1",
+    "loader": "Forge",
+    "sha256": "46ae415c4e03fabd2d54e2ee05022cf4a8fd65658fe567b20187439b07474a58"
+  },
+  "9982022": {
+    "edition": "standalone",
+    "game": "1.21.1",
+    "loader": "Forge",
+    "sha256": "c70566efde56a18a1f69aeb10f90a7a8de0584f7da3b187f9a6089e999a6b9c9"
+  },
+  "9982035": {
+    "edition": "standalone",
+    "game": "1.21.1",
+    "loader": "NeoForge",
+    "sha256": "316ebd9c987c884ec45cbd58e00bf8dc3a60c01de84cef17ca9055c5788ae13b"
+  },
+  "9984873": {
+    "edition": "standalone",
+    "game": "1.20.1",
+    "loader": "Quilt",
+    "sha256": "cbd9633d4e38d67d6f97fcc6ee2abf57447bbf2cf266600743355378a5b07f7d"
+  },
+  "9985017": {
+    "edition": "standalone",
+    "game": "1.21.1",
+    "loader": "Quilt",
+    "sha256": "0fcb48dd26c377de174ed19beaef4f451ee074dbeab8d0a91df168ee04a7c1fe"
+  },
+  "10009972": {
+    "edition": "standalone",
+    "game": "1.20.1",
+    "loader": "Forge",
+    "sha256": "5bf5f3414916b23741f9b2edf84ff02d67b8e02c07e67f9d66b2bb0e6c90b748"
+  },
+  "10018879": {
+    "edition": "complete",
+    "game": "1.21.1",
+    "loader": "Forge",
+    "sha256": "d841cff2703d5393dd61030313b045e5dd90d204074cbc27145fd7af62ab4489"
+  },
+  "10226494": {
+    "edition": "complete",
+    "game": "1.21",
+    "loader": "Forge",
+    "sha256": "6029148c72cd191f6054d7fddc71dbcb371b3ab646cee41eff739e65a4181170"
+  },
+  "10246584": {
+    "edition": "standalone",
+    "game": "1.21",
+    "loader": "Quilt",
+    "sha256": "05ec484e51352f32ab86ded838b53ca9f57aa812a92c56f592cd4d27219e896c"
+  },
+  "10253738": {
+    "edition": "complete",
+    "game": "1.21.8",
+    "loader": "Fabric",
+    "sha256": "41619b3a5a6758ad2c92194662ea9e95996548faf356c89ec6a4d96632db0395"
+  },
+  "10256652": {
+    "edition": "complete",
+    "game": "1.21.7",
+    "loader": "Fabric",
+    "sha256": "b88a7e437c24e4450d44d7599e1d0dd4dc9a8dcab5e78734ec54e44d74acb7aa"
+  },
+  "10260031": {
+    "edition": "standalone",
+    "game": "1.21",
+    "loader": "NeoForge",
+    "sha256": "659e6d5e65e4548ffe1338ef0f6c4f7edac866eb6f61f09dc1af7131b4c1044c"
+  },
+  "10266772": {
+    "edition": "complete",
+    "game": "1.21",
+    "loader": "NeoForge",
+    "sha256": "44ebc3b35f8f79764ee28bcfa9372cb9680ca8a2e697e49f1a7d52146073b428"
+  },
+  "10268003": {
+    "edition": "complete",
+    "game": "1.21.1",
+    "loader": "Quilt",
+    "sha256": "373b1e1fa03b43e8663658b98544054d94a2be65f05a2883dd99adf1e9612d9a"
+  },
+  "10268495": {
+    "edition": "complete",
+    "game": "1.21.1",
+    "loader": "Fabric",
+    "sha256": "aae8bb4572b441a58c0174cd88ecc3c18cee05d2d00fbe4b051e0f25847b15c8"
+  },
+  "10269135": {
+    "edition": "complete",
+    "game": "1.21",
+    "loader": "Fabric",
+    "sha256": "6e2bcde5a9c42182c133303af3f5dafe309290addef32a4e9754a282d2eddeb9"
+  },
+  "10269615": {
+    "edition": "complete",
+    "game": "1.21",
+    "loader": "Quilt",
+    "sha256": "93095e704509e5a161a6e82140a7137cbe094c89d007146f7c8a362f65b967ae"
+  }
+}

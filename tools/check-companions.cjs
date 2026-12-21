@@ -64,7 +64,15 @@ function checkGuide(page, slug, game, loader) {
         (original.hash.startsWith('#install-on-minecraft-') && !original.hash.endsWith('-' + game.replaceAll('.', '-')))) {
       assert.equal(link.href, original.href);
     } else {
-      assert.equal(link.search, selection, original.href);
+      const expected = new URL(original);
+      expected.searchParams.set('mc', game);
+      expected.searchParams.set('loader', platform);
+      if (original.searchParams.has('ctFile')) {
+        const card = link.closest('[data-record]');
+        assert.equal(card.id, 'file-' + original.searchParams.get('ctFile'));
+        assert.equal(original.hash, '#check-your-pack');
+      }
+      assert.equal(link.href, expected.href, original.href);
       visited.add(link.pathname.split('/')[2]);
       chapters++;
     }
