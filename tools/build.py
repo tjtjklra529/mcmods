@@ -691,6 +691,27 @@ def heart_reader():
 SERVER_PICKER = json.loads((ROOT / "tools/cinder-server-picker.json").read_text(encoding="utf-8"))
 
 
+LAMP_PROFILES = json.loads((ROOT / "tools/lamp-profiles.json").read_text(encoding="utf-8"))
+
+
+def lamp_guide(file):
+    key = str(file["id"])
+    profile = LAMP_PROFILES.get(key)
+    if not profile:
+        return ""
+    if (profile["sha256"] != RELEASE_DIGESTS.get(key) or file["role"] != "Primary"
+            or len(file["gameVersions"]) != 1 or len(file["loaders"]) != 1):
+        raise ValueError(f"Check the Signalworks guide entry for {key}")
+    params = {"lampFile": key}
+    if profile["edition"] != "atelier":
+        params.update(mc=file["gameVersions"][0], loader=file["loaders"][0])
+        if profile["edition"] == "complete":
+            params["edition"] = "Complete"
+    from urllib.parse import urlencode
+    target = f"{WIKI}/mods/grand-workshop-signalworks/?{urlencode(params)}#lamp-bench"
+    return f'<p class="requirements lamp-plan"><a href="{h(target)}">Plan Signalworks lamps and materials</a></p>'
+
+
 def server_picker(file):
     # Only route files recognized by the dedicated artwork and HUD checker.
     key = str(file["id"])
@@ -1369,7 +1390,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             assert server["role"] == "Server pack" and server["parentId"] == f["id"]
             links.append(f'<a class="button" href="{url(server["downloadUrl"])}" aria-label="Download server pack {h(server["name"])}">Download server pack</a>')
         actions = '<div class="file-actions">' + "".join(links) + "</div>"
-    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{heart}{requires}{pack_link}{appliance}{checklist}{server_picker(f)}</div>
+    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{heart}{requires}{pack_link}{appliance}{checklist}{server_picker(f)}{lamp_guide(f)}</div>
 {actions}
 <details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{server_heart_details}{hosting}{parent_link}{compatibility}{includes}{release_check(f)}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
 
