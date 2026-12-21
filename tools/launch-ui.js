@@ -10,6 +10,7 @@
   };
   const catalog=JSON.parse(document.getElementById('example-data').textContent);
   const sample={
+    loot:"Description: Ticking entity\njava.lang.IllegalStateException: Can not retrieve LootModifierManager until resources have loaded once.\nMinecraft Version: 1.21\nForge: 51.0.33",
     core:"Minecraft Version: 1.20.1\nForge: 47.4.28\nMod ID: 'grandworkshop', Requested by: 'gw_hearthworks', Expected range: '[0.0.1,0.0.2]', Actual version: '[MISSING]'",
     duplicate:"Minecraft Version: 1.21\nNeoForge: 21.0.167\nERROR: fml.modloadingissue.duplicate_mod [gw_companions; a.jar, b.jar]ERROR: fml.modloadingissue.duplicate_mod [gw_signalworks; a.jar, c.jar]",
     java:"java.lang.UnsupportedClassVersionError: Example has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0"
@@ -123,4 +124,5 @@
   drop.ondrop=e=>{e.preventDefault();const files=e.dataTransfer.files;inspect(files.length===1?files[0]:null);};
   window.addEventListener('pagehide',reset);
   reset();$('app').hidden=false;
+  if(location.hash==='#forge-loot')inspect(sample.loot,true);
 })();

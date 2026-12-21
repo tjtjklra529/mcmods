@@ -61,7 +61,13 @@ const launchAdvice=(()=>{
     }
     const name=label(data,mod), need=label(data,dep);
     let title,body;
-    if(fixes[kind]) {
+    if(kind==='forgeLoot') {
+      title='Open the world from Singleplayer';
+      body='Forge 51.0.33 on Minecraft 1.21 couldn’t read the loot rules. '+
+        (issue.quickSingle?'This launch used Quick Play. ':'If you used Quick Play, try opening the world manually. ')+
+        'Quit Minecraft, back up your world and launch the same installation to the title screen. Choose Singleplayer, open a copy of the world and try breaking dirt in Survival. '+
+        'We saw this error with Forge alone. If it returns, keep the new log and crash report.';
+    } else if(fixes[kind]) {
       [title,body]=fixes[kind];
       if(kind==='java'&&issue.target)
         body='The failing class targets Java '+issue.target+'. This process reads up to Java '+issue.runtime+'. Check the runtime selected for this specific instance and the build you installed.';

@@ -9,6 +9,8 @@ function inspectLog(text, data) {
   const library = new Set(['minecraft','fabric','fabric-api','fabricloader','quilt_loader','quilted_fabric_api','forge','neoforge','java','grandworkshop']);
   const prefixes = Object.keys(data.packages).sort((a,b)=>b.length-a.length);
   const games = new Set(), loaders = new Set(), reports = new Map(), traces = new Set();
+  const forgeBuilds = new Set();
+  let quickSingle=false, lootLine=0;
   library.add('quilt_base');
   let total=0, long=0, dedicated=false, started=false, pending=null, args=null, omitted=false, boots=0;
   function environment(game,loader) {
@@ -58,21 +60,35 @@ function inspectLog(text, data) {
     if (/^at net\.fabricmc\.loader\.impl\.launch\.(?:knot\.KnotServer|server\.FabricServerLauncher)\.main\(/.test(s)) dedicated=true;
     let m;
     if (/\bLoading Minecraft [\w.-]+(?: Snapshot \d+)? with (Fabric|Quilt) Loader\b|ModLauncher running: args|\[bootstrap\] Loading (?:Paper|Spigot)\b/i.test(s)) boots++;
-    if ((m=s.match(/\b(Forge|NeoForge) mod loading, version [\w.-]+, for MC ([\w.-]+(?: (?:Snapshot|Pre-Release|Release Candidate) \d+)?)/i))) environment(m[2],m[1]);
-    if ((m=s.match(/\|\s*(Forge|NeoForge)\s*\|\s*\1\s*\|\s*\d/i))) environment(null,m[1]);
+    if ((m=s.match(/\b(Forge|NeoForge) mod loading, version ([\w.+-]+), for MC ([\w.-]+(?: (?:Snapshot|Pre-Release|Release Candidate) \d+)?)/i))) {
+      environment(m[3],m[1]);
+      if(/^Forge$/i.test(m[1])) forgeBuilds.add(m[2]);
+    }
+    if ((m=s.match(/\|\s*(Forge|NeoForge)\s*\|\s*\1\s*\|\s*(\d[^\s|]*)/i))) {
+      environment(null,m[1]);
+      if(/^Forge$/i.test(m[1])) forgeBuilds.add(m[2]);
+    }
     if (/^fabricloader:\s*Fabric Loader \d/i.test(s)) environment(null,'Fabric');
     if (/^Quilt Loader Version: \d/i.test(s)) environment(null,'Quilt');
     if (/Failed to initialize GLFW|GLFW error during init:/i.test(s)) report('display');
     if (/^Description: Ticking (?:entity|block entity|world|player|server)\b/i.test(s)) report('runtime');
+    if (!lootLine && /^(?:Caused by: )?java\.lang\.IllegalStateException: Can not retrieve LootModifierManager until resources have loaded once\.$/.test(s)) lootLine=total;
+    if (/^Type:\s*Dedicated Server\b/i.test(s)) dedicated=true;
     if ((m=s.match(/\bLoading Minecraft ([a-z0-9._-]+(?: Snapshot \d+)?) with (Fabric|Quilt) Loader\b/i))) environment(m[1],m[2]);
     if ((m=s.match(/^(?:Minecraft Version(?: ID)?|Game Version):\s*([\w.-]+(?: Snapshot \d+)?)$/i))) environment(m[1]);
     if (/ModLauncher running: args/i.test(s)) {
       const game=s.match(/--fml\.mcVersion(?:,\s*|=)([\w.-]+)/i);
       const platform=/--fml\.neoForgeVersion\b/i.test(s)?'NeoForge':/--fml\.forgeVersion\b/i.test(s)?'Forge':'';
       environment(game?.[1],platform);
-      if(/--launchTarget(?:,\s*|=)(?:neo)?forgeserver\b/i.test(s)) dedicated=true;
+      if(/--launchTarget(?:,\s*|=)(?:neo)?forge_?server\b/i.test(s)) dedicated=true;
+      const build=s.match(/--fml\.forgeVersion(?:,\s*|=)([\w.+-]+)/i);
+      if(build)forgeBuilds.add(build[1]);
+      if(/(?:^|[\s,\[])--quickPlaySingleplayer(?:,\s*|=)\S/.test(s))quickSingle=true;
     }
-    if ((m=s.match(/^((?:Neo)?Forge)(?: version)?:\s*(?:net\.(?:minecraftforge|neoforged):(?:(?:forge|neoforge):)?)?\d/i))) environment(null,m[1]);
+    if ((m=s.match(/^((?:Neo)?Forge)(?: version)?:\s*(?:net\.(?:minecraftforge|neoforged):(?:(?:forge|neoforge):)?)?(\d\S*)/i))) {
+      environment(null,m[1]);
+      if(/^Forge$/i.test(m[1]))forgeBuilds.add(m[2]);
+    }
     if ((m=s.match(/(?:^|:\s+)(?:This server is running |Loading )(Paper|Spigot|CraftBukkit)\b.{0,220}?\((?:MC:\s*|for Minecraft )([\w.-]+(?: (?:Snapshot|Pre-Release|Release Candidate) \d+)?)\)/i))) {
       const impl=/CraftBukkit version \S*-Spigot-/i.test(s)?'Spigot':m[1];
       environment(m[2],impl);dedicated=true;
@@ -126,8 +142,14 @@ function inspectLog(text, data) {
       dependency(id,m[2],true,total);
     }
   }
-  const mixed=boots>1||games.size>1||loaders.size>1;
+  const mixed=boots>1||games.size>1||loaders.size>1||forgeBuilds.size>1;
   const first=(set)=>set.size===1?[...set][0]:'';
+  // Crash reports can put the game and loader AFTER the stack trace.
+  if(lootLine && !dedicated && !mixed && first(games)==='1.21' &&
+      first(loaders)==='Forge' && first(forgeBuilds)==='51.0.33') {
+    reports.delete('runtime//');
+    report('forgeLoot','','',lootLine,{quickSingle});
+  }
   return {game:first(games),loader:first(loaders),mixed,dedicated,started,total,long,omitted,
           issues:[...reports.values()].sort((a,b)=>Number(b.kind==='disk')-Number(a.kind==='disk')||a.line-b.line),
           traces:[...traces]};

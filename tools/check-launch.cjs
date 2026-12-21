@@ -42,6 +42,30 @@ const paper=test('Loading Paper 1.21.8-11 for Minecraft 1.21.8\nError occurred w
 assert(first(paper).links[0].url.includes('plugins=cinder-tyrant-server-edition'));
 assert.deepEqual(test('Caused by: java.io.IOException: No space left on device\n'+req).issues.map(i=>i.kind),['disk','version']);
 assert.equal(test('Description: Ticking entity').issues[0].kind,'runtime');
+const problem='java.lang.IllegalStateException: Can not retrieve LootModifierManager until resources have loaded once.';
+const manual='Description: Ticking entity\n'+problem+'\nMinecraft Version: 1.21\nForge: net.minecraftforge:51.0.33';
+const banner='Forge mod loading, version 51.0.33, for MC 1.21 with MCP 20240613.102039';
+const auto='ModLauncher running: args [--launchTarget, forge_client, --quickPlaySingleplayer, WORLD_PRIVATE]\n'+banner+'\nCaused by: '+problem;
+const report=test(manual),direct=test(auto);
+assert.deepEqual(report.issues,[{kind:'forgeLoot',mod:'',dep:'',line:2,quickSingle:false}]);
+assert.match(first(report).body,/If you used Quick Play/);
+assert.match(first(direct).body,/This launch used Quick Play/);
+assert.equal(direct.issues[0].line,3);
+assert(!first(report).links.length&&!first(direct).links.length);
+assert(!JSON.stringify([direct,first(direct)]).includes('WORLD_PRIVATE'));
+assert.equal(test(banner+'\n'+problem+'\n'+problem).issues.length,1);
+assert.deepEqual(test('Caused by: java.io.IOException: No space left on device\n'+manual).issues.map(i=>i.kind),['disk','forgeLoot']);
+assert.equal(test(manual.replace('Forge: net.minecraftforge:51.0.33','| Forge | forge | 51.0.33 |')).issues[0].kind,'forgeLoot');
+assert.equal(test('ModLauncher running: args [--fml.mcVersion=1.21, --fml.forgeVersion=51.0.33]\n'+problem).issues[0].kind,'forgeLoot');
+for(const s of [
+  problem,banner,banner+'\n[CHAT] '+problem,manual.replace(problem,problem+'No'),manual.replace('1.21','1.21.1'),
+  manual.replace('Forge:', 'NeoForge:'),manual.replace('51.0.33','51.0.330'),manual.replace('51.0.33','51.0.33-beta'),
+  manual+'\nForge: 51.0.32',manual+'\nType: Dedicated Server (map_server.txt)',auto.replace('forge_client','forge_server'),
+  auto+'\nStarting minecraft server version 1.21',auto+'\n'+auto,manual+'\n'+mod,manual.replace('Forge:','FakeForge:'),
+  banner+'\njava.lang.IllegalArgumentException: Can not retrieve LootModifierManager until resources have loaded once.'
+])assert(!test(s).issues.some(i=>i.kind==='forgeLoot'),s);
+assert.equal(test(manual.replace('51.0.33','51.0.34')).issues[0].kind,'runtime');
+assert.equal(test(manual+'\n[CHAT] ModLauncher running: args [--quickPlaySingleplayer, WORLD_PRIVATE]').issues[0].quickSingle,false);
 assert.equal(test('java.lang.OutOfMemoryError: Java heap space').issues[0].kind,'heap');
 assert.equal(test('Failed to initialize GLFW').issues[0].kind,'display');
 assert.equal(test('Attempted to load class net/minecraft/client/Minecraft for invalid dist DEDICATED_SERVER').issues[0].kind,'side');

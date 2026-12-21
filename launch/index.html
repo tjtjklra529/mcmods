@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; font-src data:; img-src data:; worker-src blob:; style-src 'sha256-agylsQajUbpV+FNA+1KpcxEdch3BXGliKwLdfo0dMVk='; script-src 'sha256-HggMPvjTVZZ/xpb7w6rjvparzGK9ncp0KTNelWbbwVY=' 'sha256-sgPF6DaZa4bYExMgRQ5GW0l49ub2XzFxsquGsASLUS4='"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; font-src data:; img-src data:; worker-src blob:; style-src 'sha256-agylsQajUbpV+FNA+1KpcxEdch3BXGliKwLdfo0dMVk='; script-src 'sha256-HggMPvjTVZZ/xpb7w6rjvparzGK9ncp0KTNelWbbwVY=' 'sha256-bhTzNjskIspzpydyM6gwcQQMlOz+su26r0X6GgJ98xo='"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minecraft launch help · Pixistone</title><meta name="description" content="Check a log or crash report locally for missing mods, duplicate collections and failed starts. Find the matching Pixistone files.">
 <link rel="canonical" href="https://mcmods.esmp.app/launch/"><meta property="og:title" content="Minecraft launch help · Pixistone"><meta property="og:description" content="Check a log or crash report locally for missing mods, duplicate collections and failed starts. Find the matching Pixistone files."><meta property="og:type" content="website"><meta property="og:url" content="https://mcmods.esmp.app/launch/">
 <style>@font-face {
@@ -704,7 +704,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <p class="crumbs"><a href="https://mcmods.esmp.app/#projects">Downloads</a> / Launch help</p>
   <header>
     <h1>Why won’t it start?</h1>
-    <p>Check a Minecraft log for missing mods, duplicate files and startup errors. Follow the line numbers back to the original and find matching Pixistone downloads.</p>
+    <p>Check a Minecraft log or crash report for missing mods, duplicate files and errors during play. Follow the line numbers back to the original and find matching Pixistone downloads.</p>
   </header>
   <noscript>Enable JavaScript to read a log, or <a href="https://mcmods.esmp.app/install/#check">check the files in your profile</a>.</noscript>
   <div class="lg-grid" hidden id="lg-app">
@@ -743,6 +743,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <button type="button" data-demo="core">Missing Core</button>
         <button type="button" data-demo="duplicate">Two collections</button>
         <button type="button" data-demo="java">Java mismatch</button>
+        <button type="button" data-demo="loot">Forge loot error</button>
       </div>
     </section>
   </div>
@@ -762,6 +763,8 @@ function inspectLog(text, data) {
   const library = new Set(['minecraft','fabric','fabric-api','fabricloader','quilt_loader','quilted_fabric_api','forge','neoforge','java','grandworkshop']);
   const prefixes = Object.keys(data.packages).sort((a,b)=>b.length-a.length);
   const games = new Set(), loaders = new Set(), reports = new Map(), traces = new Set();
+  const forgeBuilds = new Set();
+  let quickSingle=false, lootLine=0;
   library.add('quilt_base');
   let total=0, long=0, dedicated=false, started=false, pending=null, args=null, omitted=false, boots=0;
   function environment(game,loader) {
@@ -811,21 +814,35 @@ function inspectLog(text, data) {
     if (/^at net\.fabricmc\.loader\.impl\.launch\.(?:knot\.KnotServer|server\.FabricServerLauncher)\.main\(/.test(s)) dedicated=true;
     let m;
     if (/\bLoading Minecraft [\w.-]+(?: Snapshot \d+)? with (Fabric|Quilt) Loader\b|ModLauncher running: args|\[bootstrap\] Loading (?:Paper|Spigot)\b/i.test(s)) boots++;
-    if ((m=s.match(/\b(Forge|NeoForge) mod loading, version [\w.-]+, for MC ([\w.-]+(?: (?:Snapshot|Pre-Release|Release Candidate) \d+)?)/i))) environment(m[2],m[1]);
-    if ((m=s.match(/\|\s*(Forge|NeoForge)\s*\|\s*\1\s*\|\s*\d/i))) environment(null,m[1]);
+    if ((m=s.match(/\b(Forge|NeoForge) mod loading, version ([\w.+-]+), for MC ([\w.-]+(?: (?:Snapshot|Pre-Release|Release Candidate) \d+)?)/i))) {
+      environment(m[3],m[1]);
+      if(/^Forge$/i.test(m[1])) forgeBuilds.add(m[2]);
+    }
+    if ((m=s.match(/\|\s*(Forge|NeoForge)\s*\|\s*\1\s*\|\s*(\d[^\s|]*)/i))) {
+      environment(null,m[1]);
+      if(/^Forge$/i.test(m[1])) forgeBuilds.add(m[2]);
+    }
     if (/^fabricloader:\s*Fabric Loader \d/i.test(s)) environment(null,'Fabric');
     if (/^Quilt Loader Version: \d/i.test(s)) environment(null,'Quilt');
     if (/Failed to initialize GLFW|GLFW error during init:/i.test(s)) report('display');
     if (/^Description: Ticking (?:entity|block entity|world|player|server)\b/i.test(s)) report('runtime');
+    if (!lootLine && /^(?:Caused by: )?java\.lang\.IllegalStateException: Can not retrieve LootModifierManager until resources have loaded once\.$/.test(s)) lootLine=total;
+    if (/^Type:\s*Dedicated Server\b/i.test(s)) dedicated=true;
     if ((m=s.match(/\bLoading Minecraft ([a-z0-9._-]+(?: Snapshot \d+)?) with (Fabric|Quilt) Loader\b/i))) environment(m[1],m[2]);
     if ((m=s.match(/^(?:Minecraft Version(?: ID)?|Game Version):\s*([\w.-]+(?: Snapshot \d+)?)$/i))) environment(m[1]);
     if (/ModLauncher running: args/i.test(s)) {
       const game=s.match(/--fml\.mcVersion(?:,\s*|=)([\w.-]+)/i);
       const platform=/--fml\.neoForgeVersion\b/i.test(s)?'NeoForge':/--fml\.forgeVersion\b/i.test(s)?'Forge':'';
       environment(game?.[1],platform);
-      if(/--launchTarget(?:,\s*|=)(?:neo)?forgeserver\b/i.test(s)) dedicated=true;
+      if(/--launchTarget(?:,\s*|=)(?:neo)?forge_?server\b/i.test(s)) dedicated=true;
+      const build=s.match(/--fml\.forgeVersion(?:,\s*|=)([\w.+-]+)/i);
+      if(build)forgeBuilds.add(build[1]);
+      if(/(?:^|[\s,\[])--quickPlaySingleplayer(?:,\s*|=)\S/.test(s))quickSingle=true;
     }
-    if ((m=s.match(/^((?:Neo)?Forge)(?: version)?:\s*(?:net\.(?:minecraftforge|neoforged):(?:(?:forge|neoforge):)?)?\d/i))) environment(null,m[1]);
+    if ((m=s.match(/^((?:Neo)?Forge)(?: version)?:\s*(?:net\.(?:minecraftforge|neoforged):(?:(?:forge|neoforge):)?)?(\d\S*)/i))) {
+      environment(null,m[1]);
+      if(/^Forge$/i.test(m[1]))forgeBuilds.add(m[2]);
+    }
     if ((m=s.match(/(?:^|:\s+)(?:This server is running |Loading )(Paper|Spigot|CraftBukkit)\b.{0,220}?\((?:MC:\s*|for Minecraft )([\w.-]+(?: (?:Snapshot|Pre-Release|Release Candidate) \d+)?)\)/i))) {
       const impl=/CraftBukkit version \S*-Spigot-/i.test(s)?'Spigot':m[1];
       environment(m[2],impl);dedicated=true;
@@ -879,8 +896,14 @@ function inspectLog(text, data) {
       dependency(id,m[2],true,total);
     }
   }
-  const mixed=boots>1||games.size>1||loaders.size>1;
+  const mixed=boots>1||games.size>1||loaders.size>1||forgeBuilds.size>1;
   const first=(set)=>set.size===1?[...set][0]:'';
+  // Crash reports can put the game and loader AFTER the stack trace.
+  if(lootLine && !dedicated && !mixed && first(games)==='1.21' &&
+      first(loaders)==='Forge' && first(forgeBuilds)==='51.0.33') {
+    reports.delete('runtime//');
+    report('forgeLoot','','',lootLine,{quickSingle});
+  }
   return {game:first(games),loader:first(loaders),mixed,dedicated,started,total,long,omitted,
           issues:[...reports.values()].sort((a,b)=>Number(b.kind==='disk')-Number(a.kind==='disk')||a.line-b.line),
           traces:[...traces]};
@@ -959,7 +982,13 @@ const launchAdvice=(()=>{
     }
     const name=label(data,mod), need=label(data,dep);
     let title,body;
-    if(fixes[kind]) {
+    if(kind==='forgeLoot') {
+      title='Open the world from Singleplayer';
+      body='Forge 51.0.33 on Minecraft 1.21 couldn’t read the loot rules. '+
+        (issue.quickSingle?'This launch used Quick Play. ':'If you used Quick Play, try opening the world manually. ')+
+        'Quit Minecraft, back up your world and launch the same installation to the title screen. Choose Singleplayer, open a copy of the world and try breaking dirt in Survival. '+
+        'We saw this error with Forge alone. If it returns, keep the new log and crash report.';
+    } else if(fixes[kind]) {
       [title,body]=fixes[kind];
       if(kind==='java'&&issue.target)
         body='The failing class targets Java '+issue.target+'. This process reads up to Java '+issue.runtime+'. Check the runtime selected for this specific instance and the build you installed.';
@@ -1026,6 +1055,7 @@ if(typeof module!=='undefined')module.exports=launchAdvice;
   };
   const catalog=JSON.parse(document.getElementById('example-data').textContent);
   const sample={
+    loot:"Description: Ticking entity\njava.lang.IllegalStateException: Can not retrieve LootModifierManager until resources have loaded once.\nMinecraft Version: 1.21\nForge: 51.0.33",
     core:"Minecraft Version: 1.20.1\nForge: 47.4.28\nMod ID: 'grandworkshop', Requested by: 'gw_hearthworks', Expected range: '[0.0.1,0.0.2]', Actual version: '[MISSING]'",
     duplicate:"Minecraft Version: 1.21\nNeoForge: 21.0.167\nERROR: fml.modloadingissue.duplicate_mod [gw_companions; a.jar, b.jar]ERROR: fml.modloadingissue.duplicate_mod [gw_signalworks; a.jar, c.jar]",
     java:"java.lang.UnsupportedClassVersionError: Example has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0"
@@ -1139,6 +1169,7 @@ if(typeof module!=='undefined')module.exports=launchAdvice;
   drop.ondrop=e=>{e.preventDefault();const files=e.dataTransfer.files;inspect(files.length===1?files[0]:null);};
   window.addEventListener('pagehide',reset);
   reset();$('app').hidden=false;
+  if(location.hash==='#forge-loot')inspect(sample.loot,true);
 })();
 </script></main>
 <footer class="foot"><div class="wrap"><span>Minecraft projects by Pixistone (TurtleThePro820).</span><nav aria-label="Footer"><a href="https://wiki.mcmods.esmp.app/">Mod guides</a><a href="https://esmp.app/">ESMP</a></nav><div class="font-panel" data-font-panel role="group" aria-labelledby="font-override-label" hidden>
