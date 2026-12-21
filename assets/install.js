@@ -1370,6 +1370,10 @@
       node(row, 'strong', info.title + ' · ');
       row.append(info.text + ' ');
       link(row, info.label, info.url);
+      if (info.project === 1702292) {
+        row.append(' · ');
+        link(row, 'Compare saved hotbars', '/hotbars/');
+      }
       urls.push(info.url);
     }
     return urls;

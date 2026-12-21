@@ -1,0 +1,102 @@
+<p class="crumbs"><a href="/#projects">Downloads</a> / <a href="/projects/praseodymium/">Praseodymium</a> / Saved hotbars</p>
+<article id="hb">
+  <header class="hb-intro">
+    <div>
+      <p class="kind">Praseodymium · Creative</p>
+      <h1>Compare hotbars</h1>
+      <p>Find a missing stack, a changed count or a different item in any of your nine saved rows.</p>
+    </div>
+    <div class="hb-instructions">
+      <strong>Close Minecraft first.</strong> Copy <code>config/praseodymium-hotbars.json</code> and its <code>.bak</code> file somewhere safe. The next save can replace the backup.
+      <p>Open the older copy as A and the newer one as B. One file works too.</p>
+    </div>
+  </header>
+
+  <div class="hb-load">
+    <div class="hb-pickers">
+      <div>
+        <input hidden type="file" id="file-a">
+        <button id="open-a" disabled>Open copy A</button>
+        <bdi id="name-a">No file open</bdi>
+      </div>
+      <button id="reverse" aria-label="Swap A and B" title="Swap A and B" disabled>⇄</button>
+      <div>
+        <input hidden type="file" id="file-b">
+        <button id="open-b" disabled>Open copy B</button>
+        <bdi id="name-b">Optional</bdi>
+      </div>
+    </div>
+    <div class="hb-actions">
+      <button id="example" disabled>Try example</button>
+      <button id="clear" disabled>Clear view</button>
+      <a id="offline" href="/hotbars/index.html" download="Pixistone-Hotbars.html">Save offline copy ↓</a>
+    </div>
+  </div>
+  <div class="hb-message">
+    <strong id="state" role="status">Preparing the viewer…</strong>
+    <span>Read-only · Files stay on this device · 16 MiB per copy</span>
+  </div>
+  <noscript>Enable JavaScript to compare local files.</noscript>
+  <p id="issue" role="alert" hidden></p>
+  <section id="report" hidden aria-label="Saved hotbar report">
+    <div class="hb-board">
+      <div class="hb-overview">
+        <h2 id="board-title">Saved rows</h2>
+        <div id="grid" role="group" aria-label="Rows 1 to 9, slots 1 to 9. Use the arrow keys to move."></div>
+        <p id="legend"></p>
+      </div>
+      <div class="hb-detail">
+        <div class="hb-heading">
+          <h2 id="summary"></h2>
+          <div class="hb-step">
+            <button id="prev" aria-label="Previous changed slot">←</button>
+            <button id="next" aria-label="Next changed slot">→</button>
+          </div>
+        </div>
+        <p id="totals"></p>
+        <p id="notice" hidden></p>
+        <div id="inspect" aria-live="polite" aria-atomic="true"></div>
+        <details id="raw">
+          <summary>Inspect saved fields</summary>
+          <p>These details can contain private text. Keep them out of screenshots.</p>
+          <div id="fields"></div>
+        </details>
+      </div>
+    </div>
+    <section class="hb-list">
+      <div class="hb-heading">
+        <h2>Slot list</h2>
+        <button id="save">Save list (.txt)</button>
+      </div>
+      <p>Save the visible list with item IDs and counts. Personal text and filenames stay out of the list.</p>
+      <div class="hb-filters">
+        <label>Find an item<input type="search" id="find" placeholder="Item name or mod ID" maxlength="160" autocomplete="off"></label>
+        <label>Show<select id="show">
+          <option value="changes">All changes</option>
+          <option value="lost">Empty in B</option>
+          <option value="added">Added in B</option>
+          <option value="replaced">Replaced</option>
+          <option value="count">Count changes only</option>
+          <option value="data">Other saved fields</option>
+          <option value="filled">Occupied on either side</option>
+          <option value="all">Every slot</option>
+        </select></label>
+        <label>Row<select id="row"><option value="0">All rows</option></select></label>
+      </div>
+      <p id="matches" role="status"></p>
+      <div id="results"></div>
+    </section>
+  </section>
+  <section class="hb-guide">
+    <h2>Before switching versions</h2>
+    <p>Only saved rows appear here. Base and the live hotbar stay in your session. The game reads the main file. The <code>.bak</code> file may contain an earlier save. Check the names and swap A and B if the order looks wrong.</p>
+    <p>With the current Fabric downloads, press Esc and reopen the menu if Clear shows <strong>Sure?</strong> before another edit. Check the active row after Undo. If something is missing, keep both copies and use the slot list to rebuild the row by hand in Creative.</p>
+    <details>
+      <summary>What can the viewer tell me?</summary>
+      <p>It compares saved JSON. Object key order and spacing are ignored. Array order, number spelling and extra fields matter. A count of one may be implicit. Older versions use Count and tag. Newer versions use count and components. Equivalent stacks can be written differently.</p>
+      <p>The viewer cannot test your item registry, confirm that a save will load or convert items between versions. It rejects unreadable, overly complex and unrecognized files. No changes are made to your game.</p>
+      <p>Reviewed Fabric downloads for @@GAMES@@.</p>
+    </details>
+    <p><a href="/projects/praseodymium/">Praseodymium downloads</a> · <a href="https://wiki.mcmods.esmp.app/mods/praseodymium/#hotbar-practice">Practice with a sample hotbar</a></p>
+  </section>
+</article>

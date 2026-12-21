@@ -1507,6 +1507,7 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
         upgrade += (f'<p class="intro" data-shulker-advice="pair"><strong>Using Carry &amp; Quarry with IDEAS Workshop?</strong> '
                     f'{h(SHULKER_ADVICE["pair"])} <a href="{h(guide)}#shulker-boxes-and-dyes">Dye guide</a></p>')
     practice_link = {
+        1702292: '<a class="text-link" href="/hotbars/">Compare saved hotbars</a>',
         1762839: '<a class="text-link" href="/dodge/">Practice dodging</a>',
         1823067: '<a class="text-link" href="/dodge/?edition=server">Practice dodging</a>',
     }.get(p["id"], "")
@@ -1614,7 +1615,7 @@ def main():
     notes = release_notes(plan, file_index)
     for number, line in runpy.run_path(str(ROOT / "tools/pieces.py"))["build"](plan, file_index, globals()).items():
         notes[number] = notes.get(number, "") + line
-    for helper in ("pair.py", "dodge.py", "ideas.py", "quarry.py", "cargo.py", "upgrade_links.py"):
+    for helper in ("pair.py", "dodge.py", "ideas.py", "quarry.py", "cargo.py", "hotbars.py", "upgrade_links.py"):
         for number, line in runpy.run_path(str(ROOT / "tools" / helper))["build"](plan, file_index, globals()).items():
             notes[number] = notes.get(number, "") + line
     for number, line in item_notes(file_index).items():
