@@ -1,0 +1,80 @@
+.pieces { padding-block: 1.35rem 4rem; overflow-wrap: anywhere; }
+.pieces header { margin-bottom: 1.6rem; }
+.pieces h1 { font-size: clamp(2.15rem,4.35vw,3.8rem); line-height: 1.14; }
+.pieces h2 { font-size: clamp(1.45rem,2.4vw,2rem); line-height: 1.2; letter-spacing: -.03em; }
+.pieces h3 { font-size: 1.12rem; line-height: 1.42; }
+.pieces header p { margin-top: .6rem; font-size: 1.08rem; color: var(--muted); }
+.selectors { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 1rem; border-block: 1px solid var(--rule); padding-block: 1rem 1.4rem; }
+.selectors label { font-size: .9rem; font-weight: bold; min-width: 0; }
+.selectors select, #manual-link { display: block; width: 100%; margin-top: .4rem; background: var(--card); padding: .68rem; border: 1px solid #728575; border-radius: .3rem; font-weight: 500; font-size: 1rem; }
+#bad-choice { padding-top: 1rem; color: var(--copper); }
+.workshop { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 13fr); gap: clamp(1.5rem,4vw,4rem); margin-block: 1.8rem; align-items: start; }
+.workshop figure { background: var(--tint); overflow: hidden; border-radius: .5rem; border: 1px solid var(--rule); }
+.drawing {
+  padding: clamp(1rem, 3vw, 2rem);
+  background-image: linear-gradient(#183f320a 1px, transparent 1px),linear-gradient(90deg, #183f320a 1px, transparent 1px);
+  background-position: center center; background-size: 1.65rem 1.65rem;
+}
+.workshop canvas { display: block; width: min(100%,19rem); margin: auto; height: auto; filter: drop-shadow(0 .55rem .5rem #183f3225); }
+.workshop figcaption { display: block; padding: 1.1rem 1.5rem 1.24rem; background: var(--forest); color: var(--card); }
+.workshop figcaption span { font-size: .88rem; font-weight: 700; color: var(--lime); }
+.workshop figcaption h2 { margin: .25rem 0; color: inherit; }
+.workshop figcaption p { font-size: .84rem; }
+.method { padding-block: .35rem; }
+.method h2 + p { max-width: 59ch; margin-top: .58rem; }
+.method h3 { margin-top: 1.25rem; }
+.method ol { margin: 1rem 0; padding-left: 1.45rem; }
+.method li + li { margin-top: .45rem; }
+.method li::marker { color: var(--copper); font-weight: bold; }
+#ingredients { margin: .68rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+#ingredients li { background: var(--tint); padding: .32rem .75rem; border-radius: .25rem; list-style: none; font-weight: 600; margin: 0; }
+.method details { padding-block: .92rem; border-block: 1px solid var(--rule); }
+.method summary { cursor: pointer; color: var(--copper); font-weight: 700; }
+.method details p { margin-block: .6rem; }
+.method code { display: block; font-size: .91rem; padding: .32rem .68rem; background: var(--card); user-select: all; }
+.formula { display: flex; flex-wrap: wrap; align-items: center; gap: 1.35rem; margin-block: 1rem; }
+#squares { display: grid; grid-template-columns: repeat(3, 1fr); gap: .17rem; padding: .3rem; border: 1px solid var(--rule); border-radius: .32rem; background: var(--card); }
+#squares span, #legend span { display: inline-grid; place-items: center; font-weight: 800; border-radius: .18rem; }
+#squares span { width: 2.85rem; height: 2.85rem; }
+#legend { padding: 0; margin: 0; list-style: none; }
+#legend span { width: 1.95rem; height: 1.95rem; margin-right: .55rem; }
+.pieces [data-symbol="."] { background: var(--tint); }
+.pieces [data-symbol=M] { background: var(--forest); color: var(--card); }
+.pieces [data-symbol=C] { background: #e6b16e; }
+.pieces [data-symbol=R] { background: #923632; color: var(--card); }
+.pieces [data-symbol=G] { background: #f3d87c; }
+.file-line { display: flex; gap: .7rem 1.5rem; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 1.35rem; background: var(--card); border: 1px solid var(--rule); border-radius: .45rem; }
+.file-line > div:first-child { flex: 1 1 21rem; min-width: 0; }
+.file-line h3 { margin-bottom: .3rem; }
+.file-line a:not(.button), .guide-foot a { font-weight: 700; color: var(--copper); }
+#history { margin-top: .45rem; }
+.recipe-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.recipe-actions button { padding: .68rem 1rem; border: 1px solid var(--forest); color: var(--forest); background: transparent; border-radius: .3rem; font-weight: 700; min-height: 2.8rem; }
+#copied { width: 100%; }
+#copied:empty { display: none; }
+.alternatives { margin-top: 2.2rem; }
+#tray { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,8.6rem),1fr)); gap: .72rem; margin-top: 1rem; }
+#tray button { display: grid; align-content: start; justify-items: center; padding: .86rem .4rem; border: 1px solid var(--rule); background: var(--card); border-radius: .4rem; font-size: .94rem; font-weight: 600; }
+#tray button:hover, .recipe-actions button:hover { background: var(--tint); }
+#tray button[aria-pressed=true] { border-color: var(--forest); box-shadow: inset 0 0 0 1px var(--forest); background: var(--lime); }
+#tray canvas { display: block; width: min(6rem,100%); height: auto; margin-bottom: .4rem; }
+.guide-foot { max-width: 70ch; color: var(--muted); margin-top: 1.5rem; }
+.recipe-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 760px) {
+  .workshop { grid-template-columns: 100%; gap: 1.2rem; margin-block: 1.2rem; }
+  .selectors { grid-template-columns: 1fr 1fr; gap: .65rem; }
+  .selectors label:first-child { grid-column: 1/-1; }
+  .workshop figure { display: flex; align-items: stretch; }
+  .drawing { display: grid; place-items: center; width: 36%; padding: .55rem; }
+  .workshop figcaption { flex: 1; padding: .94rem 1rem; }
+  .workshop figcaption h2 { font-size: 1.24rem; }
+  .selectors select { padding-inline: .33rem; }
+  .file-line { padding: 1rem; }
+}
+@media (max-width: 390px) {
+  .selectors { grid-template-columns: 1fr; }
+  .selectors select { padding-inline: .65rem; }
+}
+@media (max-width: 360px) {
+  #tray { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}

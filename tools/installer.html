@@ -1,7 +1,7 @@
 <p class="crumbs"><a href="/#projects">Downloads</a> / Mod install planner</p>
 <header class="install-head">
   <h1>Plan a mod install</h1>
-  <p>Start with your Minecraft version or pick the mods first to see where they’re all available.</p>
+  <p>Pick your mods and Minecraft version. Switch between the files each player needs and the ones to put on a dedicated server.</p>
 </header>
 <noscript><p class="install-fallback">This planner uses JavaScript. <a href="/#projects">Browse all downloads</a> for individual files and requirements.</p></noscript>
 <section class="install" id="planner" hidden aria-label="Mod install planner">
@@ -77,6 +77,11 @@
         <p id="setup"></p>
         <div class="plan-heading"><h2 id="checklist-label">Your downloads</h2><span id="file-count"></span></div>
       </header>
+      <fieldset class="install-side" id="location" hidden>
+        <legend class="sr-plan">Install location</legend>
+        <label><input id="player" type="radio" name="side" value="player" autocomplete="off" checked>Player</label>
+        <label><input id="host" type="radio" name="side" value="server" autocomplete="off">Dedicated server</label>
+      </fieldset>
       <dl id="runtime" class="runtime" aria-label="Profile requirements" hidden></dl>
       <div class="checklist-body">
         <p class="sr-plan" role="status" id="plan-status"></p>
@@ -117,6 +122,7 @@
   </div>
   <details class="install-about">
     <summary>What does this planner check?</summary>
+    <p>Use Player for singleplayer and for each person joining a modded server. Use Dedicated server for the host’s <code>mods</code> folder. Both lists use the same mod versions and shared libraries. Client-only mods and optional resource packs stay on the player’s computer. Switching lists keeps your choices and resets the download check.</p>
     <p>It matches current CurseForge files by Minecraft version and loader, adds required libraries and checks for overlapping Grand Workshop editions. You still need the loader itself. Check each mod’s guide for its setup steps.</p>
     <p>The loader and Java line combines requirements from the selected files and their libraries. A plus sign means that version or later, within the range shown. Use the same Minecraft version throughout. Check the launcher’s Java setting before starting.</p>
     <p>A matching list doesn’t guarantee the mods have been tested together. Try a new profile first and back up your world before changing mods. Keep the collections your builds use.</p>

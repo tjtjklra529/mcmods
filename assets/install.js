@@ -58,6 +58,16 @@
     return plan;
   }
 
+  // Start with the resolved player list so shared APIs and auto-added Core
+  // stay identical on both machines. A client-only dependency can drop out.
+  function serverPlan(data, plan) {
+    if (!plan?.mods) return plan;
+    const mods = plan.mods.filter(m => !data.clientOnly.includes(m.id));
+    const needed = new Set(mods.flatMap(m => data.builds[m.id].required.map(n => data.libraries[n].project)));
+    const libraries = plan.libraries.filter(n => needed.has(data.libraries[n].project));
+    return {...plan, mods, libraries, optional: [], clientMods: plan.mods.filter(m => data.clientOnly.includes(m.id))};
+  }
+
   // A match is a complete plan. File tags alone cannot settle library or Core choices.
   function findSetups(data, selection) {
     const chosen = new Set(selection);
@@ -1056,7 +1066,7 @@
     return {matches:identify(pins,candidates || [],file.size,hex), extra:additional?.get(hex)};
   }
   if (typeof document === 'undefined') {
-    module.exports = {shulkerAdvice, extraCatalog, serverOptions, workshopPairs, resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, libraryPlatforms, packWarnings, apiConflicts, workshopTips, recyclingTip, hearthTip, cinderStart};
+    module.exports = {shulkerAdvice, extraCatalog, serverOptions, serverPlan, workshopPairs, resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, libraryPlatforms, packWarnings, apiConflicts, workshopTips, recyclingTip, hearthTip, cinderStart};
     return;
   }
   const $ = id => document.getElementById(id);
@@ -1065,6 +1075,9 @@
   const keys = Object.keys(projects);
   const query = new URLSearchParams(location.search);
   const game = $('game'), loader = $('loader');
+  const host = $('host');
+  host.checked = query.getAll('side').length === 1 && query.get('side') === 'server';
+  $('player').checked = !host.checked;
   const raw = (query.get('mods') || '').split(',').filter(Boolean);
   let invalid = raw.some(key => !Object.hasOwn(projects,key));
   const requestedApi = query.getAll('api');
@@ -1239,7 +1252,8 @@
     action.textContent = 'Use this setup';
     files.textContent = change.textContent = $('find-runtime').textContent = '';
     if (!match) return;
-    const {mods,libraries,optional,autoCore,unified} = match.result;
+    const preview = host.checked ? serverPlan(data, match.result) : match.result;
+    const {mods,libraries,optional,autoCore,unified} = preview;
     const total = mods.length + libraries.length;
     const [version,platform] = match.target.split('|');
     const beta = mods.some(m => data.builds[m.id].hint.includes('Beta'));
@@ -1247,8 +1261,9 @@
     if (autoCore) notes.push('Includes Workshop Core.');
     if (unified) notes.push('One shared Fabric API file.');
     if (beta) notes.push('Includes a beta.');
-    files.textContent = notes.join(' ');
-    $('find-runtime').textContent = requirements(data, match.target, match.result).text;
+    if (host.checked) notes.unshift('Dedicated server ·');
+    files.textContent = total ? notes.join(' ') : 'Player only. No server downloads needed.';
+    $('find-runtime').textContent = requirements(data, match.target, preview)?.text || '';
     const removed = [...selected].filter(k => !draft.has(k) && !(k === core && autoCore));
     if (removed.length) change.textContent = 'This would remove '+removed.map(k => projects[k].name).join(' + ')+' from your plan.';
     action.textContent = 'Use '+platform+' '+version;
@@ -1260,6 +1275,7 @@
     const chosen = keys.filter(k => selected.has(k));
     if (chosen.length) url.searchParams.set('mods',chosen.join(','));
     if (chosen.length && preferredApi && preferredApi === data.shared[pair()]) url.searchParams.set('api', preferredApi);
+    if (host.checked) url.searchParams.set('side','server');
     return url;
   }
   function choices() {
@@ -1317,6 +1333,7 @@
     back.pathname = '/';
     back.searchParams.delete('mods');
     back.searchParams.delete('api');
+    back.searchParams.delete('side');
     back.hash = 'projects';
     $('browse').href = back;
   }
@@ -1390,6 +1407,10 @@
     const links = node(copy,'div','','links');
     link(links,'File #'+id,details);
     if (guide) link(links,'Guide',guide);
+    if (!host.checked && data.rows[pair()]?.[complete] === id) {
+      const recipe = link(links,'Choose a Workshop piece','/workshop/?file='+id);
+      lines.push('Grand Workshop recipes · '+recipe.href);
+    }
     const calculator = bindlePlan(links, id);
     const a = link(li,'Download',url,'button');
     a.setAttribute('aria-label','Download '+name);
@@ -1413,7 +1434,7 @@
     const state = compareExport(rules, loaderVersion);
     const summary = node(results, 'section', '', 'runtime-review');
     summary.dataset.loaderCheck = state;
-    node(summary, 'h3', 'For the current checklist');
+    node(summary, 'h3', host.checked ? 'For the current player checklist' : 'For the current checklist');
     message(summary, rules.text);
     const warning = {
       older:'The exported loader is too old for this checklist. Choose a matching loader in a new profile.',
@@ -1579,15 +1600,31 @@
     return lines;
   }
 
-  function showPlan(notice, result) {
+  function showPlan(notice, resolved) {
+    $('location').hidden = false;
+    const server = host.checked;
+    const result = server ? serverPlan(data, resolved) : resolved;
     const {libraries,mods,optional,autoCore,unified,english} = result;
+    if (server && !mods.length) {
+      node(notice,'h3','No server downloads needed');
+      message(notice,'Praseodymium and its library only go on the player’s computer for this selection. Choose Player above to get the files.');
+      $('file-count').textContent = '0 files';
+      return;
+    }
     const rules = requirements(data, pair(), result);
     setupSummary(rules);
-    message(notice,'Put these JARs in the mods folder of your '+loader.value+' profile. Keep one copy of each file.');
+    if (server) {
+      message(notice,'Put one copy of each JAR in the mods folder of your '+loader.value+' server. Each person joining needs the Player list.');
+      if (result.clientMods.length) message(notice,'Keep '+result.clientMods.map(m => projects[m.key].name).join(', ')+' on the player’s computer.');
+      if (resolved.optional.length) message(notice,'Optional resource packs are on the Player list.');
+    } else {
+      message(notice,'Put these JARs in the mods folder of your '+loader.value+' profile. Keep one copy of each file.');
+    }
     if (autoCore) message(notice,'Core is included for your Workshop add-ons.');
-    if (result.preferredApi) message(notice, hudNote(result.preferredApi));
+    if (result.preferredApi && !server) message(notice, hudNote(result.preferredApi));
     if (english) message(notice,'This list uses the English Core. If you have Core #9858219, it also works with these add-ons. Keep just one.');
-    if (unified) message(notice,'These mods name different Fabric API versions. The single version below meets their declared requirements. Use Fabric Loader 0.19.5.');
+    if (server && (unified || result.preferredApi)) message(notice,'Use the same Fabric API file on the server and each player’s computer.');
+    if (!server && unified) message(notice,'These mods name different Fabric API versions. The single version below meets their declared requirements. Use Fabric Loader 0.19.5.');
     if (loader.value === 'Quilt' && libraries.includes(5955603)) message(notice,'QFAPI and QSL come together in one file.');
     if (loader.value === 'Quilt' && mods.some(m => [9751439,9740320].includes(m.id))) message(notice,'This selection uses a Fabric-format file on Quilt.');
     if (mods.some(m => m.id === 9146023)) message(notice,'Use Java 21 for this profile. Praseodymium needs it even if another mod lists Java 17.');
@@ -1597,8 +1634,9 @@
     adviceLinks.push(...showItemAdvice(notice, selectedIds));
     const notes = Array.from(notice.children, el => el.textContent);
     notes.push(...adviceLinks);
-    const tips = showWorkshopTips(notice, mods.map(m => m.id), 'Workshop tips');
-    tips.push(...showHearth(notice, mods.map(m => m.id)));
+    const tips = server ? [] : showWorkshopTips(notice, selectedIds, 'Workshop tips');
+    if (!server) tips.push(...showHearth(notice, selectedIds));
+    if (server) lines.push('Dedicated server · mods folder');
     lines.push('Minecraft '+game.value+' · '+loader.value, rules.text, ...notes, ...tips, '\nRequired downloads');
     for (const n of libraries) {
       const lib = data.libraries[n];
@@ -1616,9 +1654,9 @@
       const extra = data.extras[n];
       row(n,extra.name,extra.url,'',extra.details,null,true);
     }
-    lines.push(...showCinderStart(notice, mods.map(m => m.id)));
+    if (!server) lines.push(...showCinderStart(notice, selectedIds));
     $('utils').hidden = false;
-    $('plan-status').textContent = total+' required, '+optional.length+' optional. '+rules.text;
+    $('plan-status').textContent = (server ? 'Dedicated server. ' : 'Player. ')+total+' required, '+optional.length+' optional. '+rules.text;
     $('jump').textContent = 'Your downloads ('+total+') ↓';
   }
   function render(rebuild, update = true) {
@@ -1629,6 +1667,9 @@
     if (rebuild) choices();
     expected = [];
     lines = [];
+    $('location').hidden = true;
+    $('file-help').textContent = (host.checked ? 'Choose the JARs for your dedicated server.' : 'Select your JARs and ZIPs together.') +
+      ' Your browser checks each file’s size and SHA-256 against this list. Nothing is uploaded or run.';
     const notice = $('notice');
     setupSummary(null);
     notice.replaceChildren();
@@ -1847,7 +1888,7 @@
       node(li.firstElementChild, 'p', 'You have this file', 'in-hand');
     }
     if (rows.length) {
-      message(host, 'Exact matches in your plan · ' + count + ' of ' + rows.length + ' required files.');
+      message(host, ($('host').checked ? 'Exact matches in your server plan · ' : 'Exact matches in your plan · ') + count + ' of ' + rows.length + ' required files.');
     }
     if ([...found].some(id => !ready.has(id))) {
       warn('Some recognized files need a new name. Check the highlighted filenames before installing.');
@@ -1886,6 +1927,7 @@
       carryHint(label, id);
       bindleNote(label, id);
       if (matched) notes.push(advice ? 'Contents match' : 'Matches plan');
+      else if ($('host').checked && (data.clientOnly.includes(id) || data.extras[id])) notes.push('Player only');
       else if (file.pairs) {
         const pick = file.key && data.rows[pair()]?.[file.key];
         if (id === 9858219) notes.push('Alternate Core · keep only one');
@@ -2068,7 +2110,7 @@
           : 'Use the current releases in a separate profile. Only recognized required mods and their dependencies carry over.');
         const query = new URLSearchParams({game, loader, mods:choices.join(',')});
         if (plan.preferredApi) query.set('api', plan.preferredApi);
-        const a = link(results, 'Open current checklist', '/install/?' + query + '#downloads', 'button');
+        const a = link(results, host.checked ? 'Open current player checklist' : 'Open current checklist', '/install/?' + query + '#downloads', 'button');
         a.dataset.profilePlan = '';
       }
     }
@@ -2146,7 +2188,8 @@
       return;
     }
     const required = [...$('required').children];
-    const sizes = new Set(expected.map(n => data.pins[n][0]));
+    const candidates = host.checked ? [...expected, ...data.clientOnly, ...Object.keys(data.extras).map(Number)] : expected;
+    const sizes = new Set(candidates.map(n => data.pins[n][0]));
     const found = new Set(), ready = new Set();
     for (const [index,file] of files.entries()) {
       progress.textContent = 'Checking file '+(index+1)+' of '+files.length+'…';
@@ -2154,7 +2197,7 @@
       let note = 'No match in this plan', advice = '';
       try {
         if (sizes.has(file.size) || other.sizes.has(file.size)) {
-          const result = await checkFile(file, data.pins, expected, () => current === revision);
+          const result = await checkFile(file, data.pins, candidates, () => current === revision);
           if (current !== revision) return;
           matches = result.matches;
           if (result.extra) {
@@ -2171,6 +2214,11 @@
         note = 'Unable to read or check this file';
       }
       if (current !== revision) return;
+      if (host.checked && matches.some(n => data.clientOnly.includes(n) || data.extras[n])) {
+        const only = data.extras[matches[0]] ? 'resourcepacks' : 'mods';
+        node(results,'li',file.name+' — Player only. Put this in the player’s '+only+' folder. Leave it off the server.','unmatched');
+        continue;
+      }
       if (matches.length) {
         const duplicate = matches.every(n => found.has(n));
         advice = filenameAdvice(file.name, matches[0]);
@@ -2221,6 +2269,7 @@
   $('clear').addEventListener('click',() => {selected.clear();invalid=false;render(true);game.focus({preventScroll:true});});
   game.addEventListener('change',() => render(true));
   loader.addEventListener('change',() => render(true));
+  for (const radio of [$('player'), host]) radio.addEventListener('change',() => render(false));
   setup();
   setupFinder();
   setupProfileCheck();

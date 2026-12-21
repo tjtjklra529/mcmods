@@ -379,6 +379,22 @@ def with_source_platforms(f, file_index):
     return f
 
 
+def workshop_editions(file, file_index):
+    """Keep the same edition rules on the project page and in exact homepage searches."""
+    project, _ = file_index[file["id"]]
+    if project["id"] != 1700306 or file["role"] not in ("Primary", "Source"):
+        return []
+    if file.get("sharedWorkshopEditions"):
+        return file["sharedWorkshopEditions"]
+    edition = file.get("edition")
+    if file["role"] == "Source" and not edition:
+        owner, parent = file_index[file["parentId"]]
+        if owner["id"] != project["id"] or parent["role"] != "Primary":
+            raise ValueError(f'Check Workshop source parent for #{file["id"]}')
+        edition = parent.get("edition")
+    return [edition] if edition else []
+
+
 def home_file_search(projects):
     file_index = {f["id"]: (p, f) for p in projects for f in p["files"]}
     # Most files share their platform sets and use the owning project's download URL.
@@ -397,7 +413,11 @@ def home_file_search(projects):
             if file["downloadUrl"] != f'{project_url}/download/{file["id"]}':
                 url(file["downloadUrl"])
                 override = file["downloadUrl"]
-            files.append([file["id"], file["filename"], role, platform, override, file["name"]])
+            entry = [file["id"], file["filename"], role, platform, override, file["name"]]
+            editions = workshop_editions(file, file_index)
+            if editions:
+                entry.append(editions)
+            files.append(entry)
         url(project_url)
         owners.append(dict(name=project["name"], kind=label(project["kind"]), local=local_route(project),
                            url=project_url, files=files))
@@ -1247,12 +1267,9 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             attributes += ' data-revival="checked"'
     if heart:
         attributes += " " + attrs(heart=use)
-    if file_index[f["id"]][0]["id"] == 1700306:
-        editions = f.get("sharedWorkshopEditions") or f.get("edition")
-        if role == "Source" and not editions:
-            editions = file_index[f["parentId"]][1].get("edition")
-        if editions:
-            attributes += " " + attrs(edition=editions)
+    editions = workshop_editions(f, file_index)
+    if editions:
+        attributes += " " + attrs(edition=editions)
     if "testedPlatforms" in f or f.get("serverPlugins"):
         attributes += " " + attrs(pairs=[f"{g}~{l}" for g, l in filter_pairs])
     pack_link = ""
@@ -1582,6 +1599,8 @@ def main():
     checklists = file_checklists(plan)
     requirements = release_requirements(plan, file_index)
     notes = release_notes(plan, file_index)
+    for number, line in runpy.run_path(str(ROOT / "tools/pieces.py"))["build"](plan, file_index, globals()).items():
+        notes[number] = notes.get(number, "") + line
     for number, line in item_notes(file_index).items():
         notes[number] = notes.get(number, "") + line
     runtimes = file_runtimes(plan)

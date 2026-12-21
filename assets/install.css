@@ -33,6 +33,27 @@
 .receipt { padding: 1.1rem 1.4rem 1.28rem; background: var(--forest); color: var(--card); border-radius: .46rem .46rem 0 0; }
 .receipt p { font-size: .9rem; font-weight: 600; color: var(--lime); margin-bottom: .35rem; }
 .receipt h2 { color: inherit; }
+.install-side {
+  display: flex; flex-wrap: wrap; gap: .22rem; margin: 1.05rem 1.2rem;
+  padding: .23rem; min-width: 0; background: var(--tint);
+  border: 1px solid var(--rule); border-radius: .46rem;
+}
+.install-side[hidden] { display: none; }
+.install-side label {
+  display: flex; align-items: center; justify-content: center; gap: .48rem;
+  flex: 1 1 auto; padding: .55rem .65rem; min-height: 2.8rem; cursor: pointer;
+  font-size: .92rem; font-weight: 700; border-radius: .3rem; color: var(--forest);
+}
+.install-side label:has(:checked) { background: var(--forest); color: var(--card); }
+.install-side label:has(:focus-visible) { outline: 3px solid var(--copper); outline-offset: 2px; }
+.install-side input { margin: 0; width: 1rem; height: 1rem; accent-color: var(--lime); cursor: pointer; }
+@supports selector(label:has(:focus-visible)) {
+  .install-side input:focus-visible { outline: none; }
+}
+@media (max-width: 420px) {
+  .install-side { margin: .8rem; }
+  .install-side label { padding-inline: .4rem; }
+}
 #file-count { font-weight: 700; font-size: .95rem; }
 .checklist-body { padding: 1.25rem 1.4rem; }
 .checklist-body p, .install-about p, .plan-alert { font-size: .95rem; color: var(--muted); }

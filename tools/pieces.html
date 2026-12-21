@@ -1,0 +1,65 @@
+<p class="crumbs"><a href="/#projects">Downloads</a> / <a href="/projects/grand-workshop/?edition=Complete">Grand Workshop Complete</a> / Recipes</p>
+<article class="pieces">
+  <header>
+    <h1>Make a Workshop piece</h1>
+    <p>Pick your file and the piece you want. The recipe changes between releases.</p>
+  </header>
+  <noscript>Turn on JavaScript for the recipe selector, or <a href="https://wiki.mcmods.esmp.app/mods/grand-workshop/#make-your-first-piece">read the worktable guide</a>.</noscript>
+  <div id="recipe-app" hidden>
+    <div class="selectors">
+      <label>Complete file<select id="release" autocomplete="off"></select></label>
+      <label>Material<select id="finish" autocomplete="off"></select></label>
+      <label>Piece<select id="piece" autocomplete="off"></select></label>
+    </div>
+    <p id="bad-choice" role="alert" hidden>We couldn’t match this link to a Complete file and piece. Choose a file, material and piece above.</p>
+    <div id="recipe" hidden>
+      <div class="workshop">
+        <figure>
+          <div class="drawing"><canvas id="model" width="480" height="480" role="img"></canvas></div>
+          <figcaption>
+            <span id="family"></span>
+            <h2 id="piece-name"></h2>
+            <p id="model-note">Model preview</p>
+          </figcaption>
+        </figure>
+        <div class="method">
+          <div id="exact" hidden>
+            <h2>Crafting table</h2>
+            <p>Use a Workshop block in the marked square. Leave the blank squares empty.</p>
+            <div class="formula">
+              <div id="squares" role="img"></div>
+              <ul id="legend"></ul>
+            </div>
+          </div>
+          <div id="shared">
+            <h2 id="station"></h2>
+            <p id="problem"></p>
+          </div>
+          <section id="instructions">
+            <h3 id="how"></h3>
+            <ul id="ingredients"></ul>
+            <ol>
+              <li>Hold paper and use the worktable. Set the batch to <b>1</b>, choose <strong id="shape"></strong> and close the catalog.</li>
+              <li id="craft"></li>
+            </ol>
+            <details id="commands">
+              <summary>Set the shape with commands</summary>
+              <p>With commands enabled, run each line separately. You’ll still need the worktable and ingredients.</p>
+              <code>/workshop batch 1</code><code id="command"></code>
+            </details>
+          </section>
+        </div>
+      </div>
+      <div class="file-line">
+        <div><h3 id="file-name"></h3><span id="file-detail"></span> · <a id="requirements">Install requirements</a>
+        <p id="history" hidden>Earlier release. Back up your world before changing versions. <a id="newer">See the current file for this setup</a></p></div>
+        <div class="recipe-actions"><a class="button" id="download">Download Complete</a><button type="button" id="copy-recipe">Copy recipe link</button></div>
+        <p id="copied" role="status"></p><input type="text" aria-label="Recipe link to copy" id="manual-link" readonly hidden>
+      </div>
+      <section class="alternatives"><h2 id="other-title"></h2><div id="tray"></div></section>
+      <p class="guide-foot">For more materials, furniture and tools, see the <a href="https://wiki.mcmods.esmp.app/mods/grand-workshop/">Grand Workshop guide</a>. These previews use the mod’s block models. Lamps are shown lit.</p>
+      <p class="recipe-sr" id="announcement" role="status"></p>
+    </div>
+  </div>
+</article>
+<script type="application/json" id="piece-data">{{PIECES}}</script>

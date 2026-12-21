@@ -1,0 +1,809 @@
+{
+  "sha256": {
+    "10018879": "d841cff2703d5393dd61030313b045e5dd90d204074cbc27145fd7af62ab4489",
+    "10023312": "b27c09fa3580214d7d3efd3647294dce989a89eef18d877f9bf041ddc5ca24a5",
+    "10024511": "1ce31366d1c3d3eaf814a9f2d4b58c540ccae2a06eae62931bb33d9df22ee74f",
+    "10226494": "6029148c72cd191f6054d7fddc71dbcb371b3ab646cee41eff739e65a4181170",
+    "10253738": "41619b3a5a6758ad2c92194662ea9e95996548faf356c89ec6a4d96632db0395",
+    "10256652": "b88a7e437c24e4450d44d7599e1d0dd4dc9a8dcab5e78734ec54e44d74acb7aa",
+    "10266772": "44ebc3b35f8f79764ee28bcfa9372cb9680ca8a2e697e49f1a7d52146073b428",
+    "10268003": "373b1e1fa03b43e8663658b98544054d94a2be65f05a2883dd99adf1e9612d9a",
+    "10268495": "aae8bb4572b441a58c0174cd88ecc3c18cee05d2d00fbe4b051e0f25847b15c8",
+    "10269135": "6e2bcde5a9c42182c133303af3f5dafe309290addef32a4e9754a282d2eddeb9",
+    "10269615": "93095e704509e5a161a6e82140a7137cbe094c89d007146f7c8a362f65b967ae",
+    "8909908": "0ac86c08158b602b7751a55d42abe34a1180cf5b276087ed943401b0b7f2d7ec",
+    "8910554": "b60f636aedf8825d66cb74c95a7c61901da90024813824c9a0b754f6ff25af24",
+    "9061072": "5a589cd28b9d0eebca85cab9e558d0e1bc2de945e63b9f2b5c9d7c803da85206",
+    "9061324": "e62ea9ea9670049831bbea352ec3b55a72a3d74dc77aee6bede930686cd3253c",
+    "9061352": "13d21f39f82a572004b6108ad20e531c9cd241238b10f204d0226d46f7b1a6bd",
+    "9061379": "8573685706e9128675774cf507d0598360665f6b9caeb766be6e8aad0f406421",
+    "9127142": "df4da034548cbbea07ab05523473354596afa79531d9030983d9b8dba9404483",
+    "9127153": "6ceeb1eefb98e386133b6f21c9d910406451ca4cd511dc73c5b97500f42a5389",
+    "9127287": "efc8b57efbcfd65ae8cb81ffb3138db6c4ddcc2cb8d58a9513202013b973c256",
+    "9127298": "004783bd6c8631da9973c11eddd8afc98f50edea36fa6dc8dae3b4bbd8c4171f",
+    "9127303": "3c62f5b3e1c661f416d94134a5c8a7825da4451ec09edae60758ec5c331116b1",
+    "9127408": "c18659b050bd008177e206b80c7eb65a184908f91d89007608bd4ffb6d01542e",
+    "9127425": "b0a913991f482e905a67b38700cc5142665ae4b147d2561f08f886a915312363",
+    "9127597": "2ddd5496583a5f30292430a13f8044dc0a57e7b0ca43859c9869f7607784a61c",
+    "9127722": "0cd2823b141b02d8210042def95a40cac33aaab0d7b55951cca8d4b1c744cd2f",
+    "9127836": "e6cf4ad6ff62c47ca0639aa98da780f06081a952f4c5ac00b9dd68ce31eff333",
+    "9127897": "17db39fa8aab537511bcc8c2cbb46ff8a070aae669c4c95c6638710048e5c223",
+    "9127979": "0edfc1422a53b36d7a3748fc17eea5a09b490b731f26876275d0cef4c52f5d5e",
+    "9355025": "c591e3ddd7736320ba11dc92698b28eea86f51e6589483a37602b197209b2dc8",
+    "9355291": "02218f7c6d45e7bdaa9dfff1ae9ea29a881d7da4360f655b4bcf0f7fbe0f02f7",
+    "9364749": "0677cb7fcc996fd4bd931bf23ca982ab4689420ab5043b081b3f46faaa262ea4",
+    "9364942": "c65ca508e791ccf87cb09e48c3263025d52cf22d56a21f9efb4ddffd81541e14",
+    "9365490": "42818f54a9eb6fa3cadb33126af90019a43b1f055b5b4d25060a832d7aee9f5f",
+    "9366577": "a4b475aa7a3496589c9b7fa7e5baff6415be20cd78966714ff3366ab028d26c9",
+    "9748130": "60dbf16096c85a101fed9f947ad126e22dd206c3a1e76986e8d225f0ccffdfda",
+    "9854489": "9720db3bd6bc33d29c2852411cf700ae3e06ab3a3e3feef4645573acc483e648",
+    "9854534": "e0b7a86948d26e783535f7f80ccf3fb29c84c7159637923d3810e85eb370efd0",
+    "9854561": "c52371bc8b5aade303bb74d71587d882b9987fc2258cac3b025a293b39bfc5c1",
+    "9854565": "b3e4beb50529d7e12cb92a01091cc911d7f2ac8a5d27ef5eb9597f4b34a3e207",
+    "9854571": "b024031b78a9e92557a3bf1eeff5a4fc09cd5ade124a33b07f49e1672d9f1171",
+    "9854600": "c8647109246546563f96a25ad84689617421401ba69cc36da2bebe7c0c56d9da",
+    "9854603": "ba90664c979a2a70b81a56fe460bd04a9c003dacdc40af69cb591680479fd02b",
+    "9854608": "63ddb43f65f79dbbc8d0bb87b8b66d2be9a60f0ff04097ac12ee09f6edd0d530",
+    "9854610": "88e3df472380f9249e3dc04718702ac6602d63379ed45b5f42f5e34b7aa8d752",
+    "9854616": "6aff805293502cf81704590dd409800a3a3ba99d1b66a0cadb01e97ff0f5ac8e",
+    "9854618": "e7373b276d094a189ad2bd16fad99cd25db2e55f199fde4523b36c85b1c27fb5",
+    "9854621": "4e4ee26145183e0b71588a8a0f2c7bc42e13ae569a2822068421500c30960cef",
+    "9855371": "c4c27228da945ae365b61e2933c3ca9cef0f83154e86858c3b39d6a78f2dcb62",
+    "9855934": "780a080c922c0c01783a3c5325bdce9498b01503135e58aa36e575e125740559",
+    "9857558": "ffb0be9cdffc93cd50d822d8de16375c88e39496d4a0ae4aa7985271478438ad",
+    "9858236": "314dcf6b2c43f7d8c0a1b12671868184a6f457565a70c2370b6a728a5a0d6feb",
+    "9858867": "ddb74006177bf07ff0d9901dc67453aceb5647b0a5b12c488e132a5a32c844ba",
+    "9861462": "73b4e29a9cacd8af98ee00afd96138edce7c2a2a43db617fbc9c8af943d2f502",
+    "9861784": "0248a9a19bf356f1aa200285f795a3942d8a9acab29edbdd964f4e480d1fbe5b",
+    "9861916": "db3d8007f2bc0c5e2e7160b413e9a84986a1cbfc8237380185833bac2547ff16",
+    "9967528": "ca7d669af762471f071b8097a9be26174ca70d9bd7e6bc76700f982d2de59124",
+    "9967530": "0b57efbefbe26619f1dd1b826edeb40b9a180942f1a2544ff0f506c9a815b7aa",
+    "9968235": "42dd8462d65f9b0e300db009e2bc36a8a4b9666edea732031c1fca99fc8709ef",
+    "9968410": "f3d6c77a913291d8638cb690e63211a2b5f90cf8a49b18601e9d25c4d3282ed0",
+    "9968887": "dcc5e4de1e2142170b686a2b2ebbef4a0efde7a54bd014f3117ab15b97c78766",
+    "9968893": "e26db523da237717c9903f17ec343392fdfaa7b6621d0bc8e7b4b9ccd1e86c7c",
+    "9968896": "7819e447ca4873b76d285c0e294eb9a8dd965841e896a03f9da93f80c15db209",
+    "9969015": "c2532143953afa53e2e3f4d5f64298a261f7b77050fa7af1aa0b4d99e421abbf",
+    "9969021": "692313c77d5e90be1ee30c4dcb820b06cc5f04a6ae106ef2e763f96ca50dcedc",
+    "9969126": "1f85851d144a48b08b0b993d96025b32a034be8109ab00ed85f745c2a72b56ff",
+    "9969131": "b6e15418faaf9c625a0d464f1ab59d69e1e404adf9f962c6dea995fc2d1bb194",
+    "9969159": "b64c5f13decd00c3fe49526a1af335399bf3587a800b73d17cee92ea3f180c02",
+    "9969171": "5cca667e7faab4e0716b80f4f90af877e05c204078526e1542f56b9ef22f71dd",
+    "9969179": "06a13c5ca1b58a68f0c8277313f33603d006c03116464884a3357e190f15364a",
+    "9969181": "081dd0ce7b425ab6824a32a2d6bea049954e1f5e981717ad5e62ab4a2c2bf1ef",
+    "9969186": "1f3a152096ccc1c55de7e56c95caa8ba9c719545aadb316f0720997d503b1065",
+    "9969187": "e95772ab502494599b22d9220b9da16ea244a84a72b951c755191b2f2ca4800f",
+    "9969188": "bdedab30251889fbcff611c45323d39ddd48486dd917f09e16a7ca5b50b69e9d",
+    "9969190": "266ef5a6fb13d1139ddeff7154fd4f1e0c168184bc94187e1085da4e698c5adb",
+    "9977827": "3ec80c33505e732bfc3711914abc85e05929105d8570eed72bfad95994691e98"
+  },
+  "grids": [
+    10266772,
+    10268003,
+    10268495,
+    10269135,
+    10269615
+  ],
+  "pieces": [
+    {
+      "id": "gw_signalworks:brass_bulkhead_lamp",
+      "material": "Brass",
+      "design": "Bulkhead Lamp",
+      "table": "Metalsmith’s Worktable",
+      "base": "Gold Ingot",
+      "shape": "gw_signalworks:bulkhead_lamp",
+      "grid": "RG.M....."
+    },
+    {
+      "id": "gw_gallery:brass_exhibit_pedestal",
+      "material": "Brass",
+      "design": "Exhibit Pedestal",
+      "table": "Metalsmith’s Worktable",
+      "base": "Gold Ingot",
+      "shape": "gw_gallery:exhibit_pedestal",
+      "grid": "C.....M.."
+    },
+    {
+      "id": "gw_signalworks:brass_floor_marker",
+      "material": "Brass",
+      "design": "Floor Marker",
+      "table": "Metalsmith’s Worktable",
+      "base": "Gold Ingot",
+      "shape": "gw_signalworks:floor_marker",
+      "grid": "RM.G....."
+    },
+    {
+      "id": "gw_gallery:brass_gallery_niche",
+      "material": "Brass",
+      "design": "Gallery Niche",
+      "table": "Metalsmith’s Worktable",
+      "base": "Gold Ingot",
+      "shape": "gw_gallery:gallery_niche",
+      "grid": "M....C..."
+    },
+    {
+      "id": "gw_signalworks:brass_gatepost_lamp",
+      "material": "Brass",
+      "design": "Gatepost Lamp",
+      "table": "Metalsmith’s Worktable",
+      "base": "Gold Ingot",
+      "shape": "gw_signalworks:gatepost_lamp",
+      "grid": "R..MG...."
+    },
+    {
+      "id": "gw_gallery:brass_low_plinth",
+      "material": "Brass",
+      "design": "Low Plinth",
+      "table": "Metalsmith’s Worktable",
+      "base": "Gold Ingot",
+      "shape": "gw_gallery:low_plinth",
+      "grid": "C....M..."
+    },
+    {
+      "id": "gw_signalworks:brass_pendant_ring",
+      "material": "Brass",
+      "design": "Pendant Ring",
+      "table": "Metalsmith’s Worktable",
+      "base": "Gold Ingot",
+      "shape": "gw_signalworks:pendant_ring",
+      "grid": "GR.M....."
+    },
+    {
+      "id": "gw_signalworks:brass_signal_totem",
+      "material": "Brass",
+      "design": "Signal Totem",
+      "table": "Metalsmith’s Worktable",
+      "base": "Gold Ingot",
+      "shape": "gw_signalworks:signal_totem",
+      "grid": "R..GM...."
+    },
+    {
+      "id": "gw_signalworks:brass_strip_light",
+      "material": "Brass",
+      "design": "Strip Light",
+      "table": "Metalsmith’s Worktable",
+      "base": "Gold Ingot",
+      "shape": "gw_signalworks:strip_light",
+      "grid": "MR.G....."
+    },
+    {
+      "id": "gw_gallery:brass_tabletop_stand",
+      "material": "Brass",
+      "design": "Tabletop Stand",
+      "table": "Metalsmith’s Worktable",
+      "base": "Gold Ingot",
+      "shape": "gw_gallery:tabletop_stand",
+      "grid": "M......C."
+    },
+    {
+      "id": "gw_signalworks:brass_wall_indicator",
+      "material": "Brass",
+      "design": "Wall Indicator",
+      "table": "Metalsmith’s Worktable",
+      "base": "Gold Ingot",
+      "shape": "gw_signalworks:wall_indicator",
+      "grid": "G..MR...."
+    },
+    {
+      "id": "gw_signalworks:brass_worksite_beacon",
+      "material": "Brass",
+      "design": "Worksite Beacon",
+      "table": "Metalsmith’s Worktable",
+      "base": "Gold Ingot",
+      "shape": "gw_signalworks:worksite_beacon",
+      "grid": "G..RM...."
+    },
+    {
+      "id": "gw_signalworks:copper_bulkhead_lamp",
+      "material": "Copper",
+      "design": "Bulkhead Lamp",
+      "table": "Metalsmith’s Worktable",
+      "base": "Copper Ingot",
+      "shape": "gw_signalworks:bulkhead_lamp",
+      "grid": "RG.M....."
+    },
+    {
+      "id": "gw_signalworks:copper_floor_marker",
+      "material": "Copper",
+      "design": "Floor Marker",
+      "table": "Metalsmith’s Worktable",
+      "base": "Copper Ingot",
+      "shape": "gw_signalworks:floor_marker",
+      "grid": "RM.G....."
+    },
+    {
+      "id": "gw_signalworks:copper_gatepost_lamp",
+      "material": "Copper",
+      "design": "Gatepost Lamp",
+      "table": "Metalsmith’s Worktable",
+      "base": "Copper Ingot",
+      "shape": "gw_signalworks:gatepost_lamp",
+      "grid": "R..MG...."
+    },
+    {
+      "id": "gw_signalworks:copper_pendant_ring",
+      "material": "Copper",
+      "design": "Pendant Ring",
+      "table": "Metalsmith’s Worktable",
+      "base": "Copper Ingot",
+      "shape": "gw_signalworks:pendant_ring",
+      "grid": "GR.M....."
+    },
+    {
+      "id": "gw_signalworks:copper_signal_totem",
+      "material": "Copper",
+      "design": "Signal Totem",
+      "table": "Metalsmith’s Worktable",
+      "base": "Copper Ingot",
+      "shape": "gw_signalworks:signal_totem",
+      "grid": "R..GM...."
+    },
+    {
+      "id": "gw_signalworks:copper_strip_light",
+      "material": "Copper",
+      "design": "Strip Light",
+      "table": "Metalsmith’s Worktable",
+      "base": "Copper Ingot",
+      "shape": "gw_signalworks:strip_light",
+      "grid": "MR.G....."
+    },
+    {
+      "id": "gw_signalworks:copper_wall_indicator",
+      "material": "Copper",
+      "design": "Wall Indicator",
+      "table": "Metalsmith’s Worktable",
+      "base": "Copper Ingot",
+      "shape": "gw_signalworks:wall_indicator",
+      "grid": "G..MR...."
+    },
+    {
+      "id": "gw_signalworks:copper_worksite_beacon",
+      "material": "Copper",
+      "design": "Worksite Beacon",
+      "table": "Metalsmith’s Worktable",
+      "base": "Copper Ingot",
+      "shape": "gw_signalworks:worksite_beacon",
+      "grid": "G..RM...."
+    },
+    {
+      "id": "gw_storage:honey_oak_cabinet",
+      "material": "Honey Oak",
+      "design": "Cabinet",
+      "table": "Carpenter’s Worktable",
+      "base": "Oak Planks",
+      "shape": "gw_storage:cabinet",
+      "grid": "M..C....."
+    },
+    {
+      "id": "gw_storage:honey_oak_double_drawer",
+      "material": "Honey Oak",
+      "design": "Double Drawer",
+      "table": "Carpenter’s Worktable",
+      "base": "Oak Planks",
+      "shape": "gw_storage:double_drawer",
+      "grid": "M...C...."
+    },
+    {
+      "id": "gw_storage:honey_oak_locker",
+      "material": "Honey Oak",
+      "design": "Locker",
+      "table": "Carpenter’s Worktable",
+      "base": "Oak Planks",
+      "shape": "gw_storage:locker",
+      "grid": "C..M....."
+    },
+    {
+      "id": "gw_storage:honey_oak_pantry",
+      "material": "Honey Oak",
+      "design": "Pantry",
+      "table": "Carpenter’s Worktable",
+      "base": "Oak Planks",
+      "shape": "gw_storage:pantry",
+      "grid": "M.....C.."
+    },
+    {
+      "id": "gw_storage:honey_oak_sideboard",
+      "material": "Honey Oak",
+      "design": "Sideboard",
+      "table": "Carpenter’s Worktable",
+      "base": "Oak Planks",
+      "shape": "gw_storage:sideboard",
+      "grid": "C......M."
+    },
+    {
+      "id": "gw_storage:honey_oak_storage_bench",
+      "material": "Honey Oak",
+      "design": "Storage Bench",
+      "table": "Carpenter’s Worktable",
+      "base": "Oak Planks",
+      "shape": "gw_storage:storage_bench",
+      "grid": "M.C......"
+    },
+    {
+      "id": "gw_storage:honey_oak_tool_chest",
+      "material": "Honey Oak",
+      "design": "Tool Chest",
+      "table": "Carpenter’s Worktable",
+      "base": "Oak Planks",
+      "shape": "gw_storage:tool_chest",
+      "grid": "MC......."
+    },
+    {
+      "id": "gw_storage:honey_oak_wall_cupboard",
+      "material": "Honey Oak",
+      "design": "Wall Cupboard",
+      "table": "Carpenter’s Worktable",
+      "base": "Oak Planks",
+      "shape": "gw_storage:wall_cupboard",
+      "grid": "C...M...."
+    },
+    {
+      "id": "gw_signalworks:iron_bulkhead_lamp",
+      "material": "Iron",
+      "design": "Bulkhead Lamp",
+      "table": "Metalsmith’s Worktable",
+      "base": "Iron Ingot",
+      "shape": "gw_signalworks:bulkhead_lamp",
+      "grid": "RG.M....."
+    },
+    {
+      "id": "gw_signalworks:iron_floor_marker",
+      "material": "Iron",
+      "design": "Floor Marker",
+      "table": "Metalsmith’s Worktable",
+      "base": "Iron Ingot",
+      "shape": "gw_signalworks:floor_marker",
+      "grid": "RM.G....."
+    },
+    {
+      "id": "gw_signalworks:iron_gatepost_lamp",
+      "material": "Iron",
+      "design": "Gatepost Lamp",
+      "table": "Metalsmith’s Worktable",
+      "base": "Iron Ingot",
+      "shape": "gw_signalworks:gatepost_lamp",
+      "grid": "R..MG...."
+    },
+    {
+      "id": "gw_signalworks:iron_pendant_ring",
+      "material": "Iron",
+      "design": "Pendant Ring",
+      "table": "Metalsmith’s Worktable",
+      "base": "Iron Ingot",
+      "shape": "gw_signalworks:pendant_ring",
+      "grid": "GR.M....."
+    },
+    {
+      "id": "gw_signalworks:iron_signal_totem",
+      "material": "Iron",
+      "design": "Signal Totem",
+      "table": "Metalsmith’s Worktable",
+      "base": "Iron Ingot",
+      "shape": "gw_signalworks:signal_totem",
+      "grid": "R..GM...."
+    },
+    {
+      "id": "gw_signalworks:iron_strip_light",
+      "material": "Iron",
+      "design": "Strip Light",
+      "table": "Metalsmith’s Worktable",
+      "base": "Iron Ingot",
+      "shape": "gw_signalworks:strip_light",
+      "grid": "MR.G....."
+    },
+    {
+      "id": "gw_signalworks:iron_wall_indicator",
+      "material": "Iron",
+      "design": "Wall Indicator",
+      "table": "Metalsmith’s Worktable",
+      "base": "Iron Ingot",
+      "shape": "gw_signalworks:wall_indicator",
+      "grid": "G..MR...."
+    },
+    {
+      "id": "gw_signalworks:iron_worksite_beacon",
+      "material": "Iron",
+      "design": "Worksite Beacon",
+      "table": "Metalsmith’s Worktable",
+      "base": "Iron Ingot",
+      "shape": "gw_signalworks:worksite_beacon",
+      "grid": "G..RM...."
+    },
+    {
+      "id": "gw_storage:ivory_birch_cabinet",
+      "material": "Ivory Birch",
+      "design": "Cabinet",
+      "table": "Carpenter’s Worktable",
+      "base": "Birch Planks",
+      "shape": "gw_storage:cabinet",
+      "grid": "M..C....."
+    },
+    {
+      "id": "gw_storage:ivory_birch_double_drawer",
+      "material": "Ivory Birch",
+      "design": "Double Drawer",
+      "table": "Carpenter’s Worktable",
+      "base": "Birch Planks",
+      "shape": "gw_storage:double_drawer",
+      "grid": "M...C...."
+    },
+    {
+      "id": "gw_storage:ivory_birch_locker",
+      "material": "Ivory Birch",
+      "design": "Locker",
+      "table": "Carpenter’s Worktable",
+      "base": "Birch Planks",
+      "shape": "gw_storage:locker",
+      "grid": "C..M....."
+    },
+    {
+      "id": "gw_storage:ivory_birch_pantry",
+      "material": "Ivory Birch",
+      "design": "Pantry",
+      "table": "Carpenter’s Worktable",
+      "base": "Birch Planks",
+      "shape": "gw_storage:pantry",
+      "grid": "M.....C.."
+    },
+    {
+      "id": "gw_storage:ivory_birch_sideboard",
+      "material": "Ivory Birch",
+      "design": "Sideboard",
+      "table": "Carpenter’s Worktable",
+      "base": "Birch Planks",
+      "shape": "gw_storage:sideboard",
+      "grid": "C......M."
+    },
+    {
+      "id": "gw_storage:ivory_birch_storage_bench",
+      "material": "Ivory Birch",
+      "design": "Storage Bench",
+      "table": "Carpenter’s Worktable",
+      "base": "Birch Planks",
+      "shape": "gw_storage:storage_bench",
+      "grid": "M.C......"
+    },
+    {
+      "id": "gw_storage:ivory_birch_tool_chest",
+      "material": "Ivory Birch",
+      "design": "Tool Chest",
+      "table": "Carpenter’s Worktable",
+      "base": "Birch Planks",
+      "shape": "gw_storage:tool_chest",
+      "grid": "MC......."
+    },
+    {
+      "id": "gw_storage:ivory_birch_wall_cupboard",
+      "material": "Ivory Birch",
+      "design": "Wall Cupboard",
+      "table": "Carpenter’s Worktable",
+      "base": "Birch Planks",
+      "shape": "gw_storage:wall_cupboard",
+      "grid": "C...M...."
+    },
+    {
+      "id": "gw_signalworks:limestone_bulkhead_lamp",
+      "material": "Limestone",
+      "design": "Bulkhead Lamp",
+      "table": "Mason’s Worktable",
+      "base": "Stone",
+      "shape": "gw_signalworks:bulkhead_lamp",
+      "grid": "RG.M....."
+    },
+    {
+      "id": "gw_gallery:limestone_exhibit_pedestal",
+      "material": "Limestone",
+      "design": "Exhibit Pedestal",
+      "table": "Mason’s Worktable",
+      "base": "Stone",
+      "shape": "gw_gallery:exhibit_pedestal",
+      "grid": "C.....M.."
+    },
+    {
+      "id": "gw_signalworks:limestone_floor_marker",
+      "material": "Limestone",
+      "design": "Floor Marker",
+      "table": "Mason’s Worktable",
+      "base": "Stone",
+      "shape": "gw_signalworks:floor_marker",
+      "grid": "RM.G....."
+    },
+    {
+      "id": "gw_gallery:limestone_gallery_niche",
+      "material": "Limestone",
+      "design": "Gallery Niche",
+      "table": "Mason’s Worktable",
+      "base": "Stone",
+      "shape": "gw_gallery:gallery_niche",
+      "grid": "M....C..."
+    },
+    {
+      "id": "gw_signalworks:limestone_gatepost_lamp",
+      "material": "Limestone",
+      "design": "Gatepost Lamp",
+      "table": "Mason’s Worktable",
+      "base": "Stone",
+      "shape": "gw_signalworks:gatepost_lamp",
+      "grid": "R..MG...."
+    },
+    {
+      "id": "gw_gallery:limestone_low_plinth",
+      "material": "Limestone",
+      "design": "Low Plinth",
+      "table": "Mason’s Worktable",
+      "base": "Stone",
+      "shape": "gw_gallery:low_plinth",
+      "grid": "C....M..."
+    },
+    {
+      "id": "gw_signalworks:limestone_pendant_ring",
+      "material": "Limestone",
+      "design": "Pendant Ring",
+      "table": "Mason’s Worktable",
+      "base": "Stone",
+      "shape": "gw_signalworks:pendant_ring",
+      "grid": "GR.M....."
+    },
+    {
+      "id": "gw_signalworks:limestone_signal_totem",
+      "material": "Limestone",
+      "design": "Signal Totem",
+      "table": "Mason’s Worktable",
+      "base": "Stone",
+      "shape": "gw_signalworks:signal_totem",
+      "grid": "R..GM...."
+    },
+    {
+      "id": "gw_signalworks:limestone_strip_light",
+      "material": "Limestone",
+      "design": "Strip Light",
+      "table": "Mason’s Worktable",
+      "base": "Stone",
+      "shape": "gw_signalworks:strip_light",
+      "grid": "MR.G....."
+    },
+    {
+      "id": "gw_gallery:limestone_tabletop_stand",
+      "material": "Limestone",
+      "design": "Tabletop Stand",
+      "table": "Mason’s Worktable",
+      "base": "Stone",
+      "shape": "gw_gallery:tabletop_stand",
+      "grid": "M......C."
+    },
+    {
+      "id": "gw_signalworks:limestone_wall_indicator",
+      "material": "Limestone",
+      "design": "Wall Indicator",
+      "table": "Mason’s Worktable",
+      "base": "Stone",
+      "shape": "gw_signalworks:wall_indicator",
+      "grid": "G..MR...."
+    },
+    {
+      "id": "gw_signalworks:limestone_worksite_beacon",
+      "material": "Limestone",
+      "design": "Worksite Beacon",
+      "table": "Mason’s Worktable",
+      "base": "Stone",
+      "shape": "gw_signalworks:worksite_beacon",
+      "grid": "G..RM...."
+    },
+    {
+      "id": "gw_gallery:marble_exhibit_pedestal",
+      "material": "Marble",
+      "design": "Exhibit Pedestal",
+      "table": "Mason’s Worktable",
+      "base": "Block of Quartz",
+      "shape": "gw_gallery:exhibit_pedestal",
+      "grid": "C.....M.."
+    },
+    {
+      "id": "gw_gallery:marble_gallery_niche",
+      "material": "Marble",
+      "design": "Gallery Niche",
+      "table": "Mason’s Worktable",
+      "base": "Block of Quartz",
+      "shape": "gw_gallery:gallery_niche",
+      "grid": "M....C..."
+    },
+    {
+      "id": "gw_gallery:marble_low_plinth",
+      "material": "Marble",
+      "design": "Low Plinth",
+      "table": "Mason’s Worktable",
+      "base": "Block of Quartz",
+      "shape": "gw_gallery:low_plinth",
+      "grid": "C....M..."
+    },
+    {
+      "id": "gw_gallery:marble_tabletop_stand",
+      "material": "Marble",
+      "design": "Tabletop Stand",
+      "table": "Mason’s Worktable",
+      "base": "Block of Quartz",
+      "shape": "gw_gallery:tabletop_stand",
+      "grid": "M......C."
+    },
+    {
+      "id": "gw_storage:red_cedar_cabinet",
+      "material": "Red Cedar",
+      "design": "Cabinet",
+      "table": "Carpenter’s Worktable",
+      "base": "Acacia Planks",
+      "shape": "gw_storage:cabinet",
+      "grid": "M..C....."
+    },
+    {
+      "id": "gw_storage:red_cedar_double_drawer",
+      "material": "Red Cedar",
+      "design": "Double Drawer",
+      "table": "Carpenter’s Worktable",
+      "base": "Acacia Planks",
+      "shape": "gw_storage:double_drawer",
+      "grid": "M...C...."
+    },
+    {
+      "id": "gw_storage:red_cedar_locker",
+      "material": "Red Cedar",
+      "design": "Locker",
+      "table": "Carpenter’s Worktable",
+      "base": "Acacia Planks",
+      "shape": "gw_storage:locker",
+      "grid": "C..M....."
+    },
+    {
+      "id": "gw_storage:red_cedar_pantry",
+      "material": "Red Cedar",
+      "design": "Pantry",
+      "table": "Carpenter’s Worktable",
+      "base": "Acacia Planks",
+      "shape": "gw_storage:pantry",
+      "grid": "M.....C.."
+    },
+    {
+      "id": "gw_storage:red_cedar_sideboard",
+      "material": "Red Cedar",
+      "design": "Sideboard",
+      "table": "Carpenter’s Worktable",
+      "base": "Acacia Planks",
+      "shape": "gw_storage:sideboard",
+      "grid": "C......M."
+    },
+    {
+      "id": "gw_storage:red_cedar_storage_bench",
+      "material": "Red Cedar",
+      "design": "Storage Bench",
+      "table": "Carpenter’s Worktable",
+      "base": "Acacia Planks",
+      "shape": "gw_storage:storage_bench",
+      "grid": "M.C......"
+    },
+    {
+      "id": "gw_storage:red_cedar_tool_chest",
+      "material": "Red Cedar",
+      "design": "Tool Chest",
+      "table": "Carpenter’s Worktable",
+      "base": "Acacia Planks",
+      "shape": "gw_storage:tool_chest",
+      "grid": "MC......."
+    },
+    {
+      "id": "gw_storage:red_cedar_wall_cupboard",
+      "material": "Red Cedar",
+      "design": "Wall Cupboard",
+      "table": "Carpenter’s Worktable",
+      "base": "Acacia Planks",
+      "shape": "gw_storage:wall_cupboard",
+      "grid": "C...M...."
+    },
+    {
+      "id": "gw_storage:walnut_cabinet",
+      "material": "Walnut",
+      "design": "Cabinet",
+      "table": "Carpenter’s Worktable",
+      "base": "Dark Oak Planks",
+      "shape": "gw_storage:cabinet",
+      "grid": "M..C....."
+    },
+    {
+      "id": "gw_storage:walnut_double_drawer",
+      "material": "Walnut",
+      "design": "Double Drawer",
+      "table": "Carpenter’s Worktable",
+      "base": "Dark Oak Planks",
+      "shape": "gw_storage:double_drawer",
+      "grid": "M...C...."
+    },
+    {
+      "id": "gw_gallery:walnut_exhibit_pedestal",
+      "material": "Walnut",
+      "design": "Exhibit Pedestal",
+      "table": "Carpenter’s Worktable",
+      "base": "Dark Oak Planks",
+      "shape": "gw_gallery:exhibit_pedestal",
+      "grid": "C.....M.."
+    },
+    {
+      "id": "gw_gallery:walnut_gallery_niche",
+      "material": "Walnut",
+      "design": "Gallery Niche",
+      "table": "Carpenter’s Worktable",
+      "base": "Dark Oak Planks",
+      "shape": "gw_gallery:gallery_niche",
+      "grid": "M....C..."
+    },
+    {
+      "id": "gw_storage:walnut_locker",
+      "material": "Walnut",
+      "design": "Locker",
+      "table": "Carpenter’s Worktable",
+      "base": "Dark Oak Planks",
+      "shape": "gw_storage:locker",
+      "grid": "C..M....."
+    },
+    {
+      "id": "gw_gallery:walnut_low_plinth",
+      "material": "Walnut",
+      "design": "Low Plinth",
+      "table": "Carpenter’s Worktable",
+      "base": "Dark Oak Planks",
+      "shape": "gw_gallery:low_plinth",
+      "grid": "C....M..."
+    },
+    {
+      "id": "gw_storage:walnut_pantry",
+      "material": "Walnut",
+      "design": "Pantry",
+      "table": "Carpenter’s Worktable",
+      "base": "Dark Oak Planks",
+      "shape": "gw_storage:pantry",
+      "grid": "M.....C.."
+    },
+    {
+      "id": "gw_storage:walnut_sideboard",
+      "material": "Walnut",
+      "design": "Sideboard",
+      "table": "Carpenter’s Worktable",
+      "base": "Dark Oak Planks",
+      "shape": "gw_storage:sideboard",
+      "grid": "C......M."
+    },
+    {
+      "id": "gw_storage:walnut_storage_bench",
+      "material": "Walnut",
+      "design": "Storage Bench",
+      "table": "Carpenter’s Worktable",
+      "base": "Dark Oak Planks",
+      "shape": "gw_storage:storage_bench",
+      "grid": "M.C......"
+    },
+    {
+      "id": "gw_gallery:walnut_tabletop_stand",
+      "material": "Walnut",
+      "design": "Tabletop Stand",
+      "table": "Carpenter’s Worktable",
+      "base": "Dark Oak Planks",
+      "shape": "gw_gallery:tabletop_stand",
+      "grid": "M......C."
+    },
+    {
+      "id": "gw_storage:walnut_tool_chest",
+      "material": "Walnut",
+      "design": "Tool Chest",
+      "table": "Carpenter’s Worktable",
+      "base": "Dark Oak Planks",
+      "shape": "gw_storage:tool_chest",
+      "grid": "MC......."
+    },
+    {
+      "id": "gw_storage:walnut_wall_cupboard",
+      "material": "Walnut",
+      "design": "Wall Cupboard",
+      "table": "Carpenter’s Worktable",
+      "base": "Dark Oak Planks",
+      "shape": "gw_storage:wall_cupboard",
+      "grid": "C...M...."
+    }
+  ]
+}

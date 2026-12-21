@@ -51,13 +51,13 @@
   }
   for (const project of fileIndex?.projects || []) {
     for (const file of project.files) {
-      const [, filename, role, platforms, , title] = file;
+      const [, filename, role, platforms, , title, editions = []] = file;
       const games = fileIndex.platforms[platforms].map(pair => pair.split('~')[0]);
       const versions = releaseNumbers(title, games);
       for (const version of versions) releases.add(version);
-      const search = [project.name, title, filename, fileIndex.roles[role]].join(' ').toLowerCase() +
+      const search = [project.name, title, filename, fileIndex.roles[role], ...editions].join(' ').toLowerCase() +
         primaryKind(project.kind, fileIndex.roles[role]);
-      const entry = {project, file, versions, search};
+      const entry = {project, file, versions, search, editions};
       filesByNumber.set(String(file[0]), entry);
       indexTitle(title, file[0]);
       const name = file[1].toLowerCase();
@@ -251,12 +251,12 @@
     list.replaceChildren();
     const exact = exactFileMatches(query);
     const lookup = !exact.length && (request.source || request.hud || request.version);
-    for (const {project, file, versions, search} of lookup ? filesByNumber.values() : exact) {
+    for (const {project, file, versions, search, editions} of lookup ? filesByNumber.values() : exact) {
       const [id, filename, roleIndex, platformIndex, alternativeUrl] = file;
       const role = fileIndex.roles[roleIndex];
       if (request.route && request.route !== project.local) continue;
-      if (request.edition && (project.local !== '/projects/grand-workshop/' ||
-          !filename.toLowerCase().startsWith('grand-workshop-' + request.edition + '-'))) continue;
+      // Old Workshop JAR names often omit the edition. Two source archives cover both.
+      if (request.edition && !editions.includes(request.edition)) continue;
       if (lookup) {
         if (request.version && !versions.includes(request.version)) continue;
         if (!request.source && role === 'Source') continue;
@@ -285,7 +285,7 @@
       compatibility.textContent = filePlatformLabel(platforms);
       const details = document.createElement('a');
       details.href = project.local + '#file-' + id;
-      if (lookup || serverProject.test(project.local)) carryPlatform(details, game, loader);
+      if (lookup || request.edition || serverProject.test(project.local)) carryPlatform(details, game, loader, request.edition);
       details.textContent = 'File details';
       const download = document.createElement('a');
       download.className = 'button';
@@ -293,6 +293,12 @@
       download.textContent = lookup && role === 'Source' ? 'Download source' : 'Download';
       download.setAttribute('aria-label', 'Download ' + filename);
       description.append(heading, meta);
+      if (editions.length) {
+        const label = document.createElement('p');
+        label.className = 'meta file-editions';
+        label.textContent = editions.join(' and ');
+        description.append(label);
+      }
       if (lookup) {
         const name = document.createElement('p');
         name.className = 'meta';
@@ -396,6 +402,20 @@
       }
       if (!found) words.push(tokens[i++]);
     }
+    // Keep an exact ID or URL exact when the player supplies the project name.
+    // Other Workshop add-ons must still match their own project names.
+    let workshopFile = false;
+    if ((fileIndex || form.elements.namedItem('edition')) && !explicitRelease) {
+      const prefix = words[0] === 'grand-workshop' ? 1 :
+        words[0] === 'grand' && words[1] === 'workshop' ? 2 : 0;
+      const offset = prefix + Number(['core', 'complete'].includes(words[prefix]));
+      const id = words[offset];
+      if (prefix && words.length === offset + 1 &&
+          (/^#?\d{6,}$/.test(id) || curseFileLink(id) || filesByName.has(id))) {
+        words.splice(0, prefix);
+        workshopFile = true;
+      }
+    }
     const loader = terms.find(term => term.key === 'loader')?.value;
     const namedMod = (words.includes('cinder') || words.includes('boss')) &&
       !['Ornithe Fabric','Legacy Fabric'].includes(loader);
@@ -410,7 +430,7 @@
       if (previous && previous !== value) conflict = true;
       typed[key] = value;
     }
-    return {words, typed, conflict, explicitRelease};
+    return {words, typed, conflict, explicitRelease, workshopFile};
   }
   // A pasted title can itself contain a list of supported games. Parse
   // only the extra platform filters outside that title, longest match first.
@@ -426,6 +446,9 @@
         const end = start + title.length;
         if (end < key.length && key[end] !== ' ') continue;
         const extra = parseSearch(key.slice(0, start) + ' ' + key.slice(end));
+        if (fileIndex && extra.words.length === 1 && ['core', 'complete'].includes(extra.words[0])) {
+          return {title, ...extra};
+        }
         if (!extra.words.length && Object.keys(extra.typed).length) return {title, ...extra};
       }
     }
@@ -459,18 +482,18 @@
     const query = filesByName.has(raw) ? raw : raw.replace(/(^|\s)downloads?(?=\s|$)/g, ' ').trim();
     // Keep an exact title intact. Otherwise remove only recognized platform
     // terms before trying an ID, filename or full CurseForge file URL.
-    const {title, words, typed, conflict, explicitRelease} = releaseQuery(query);
+    const {title, words, typed, conflict, explicitRelease, workshopFile} = releaseQuery(query);
     const pastedTitle = title && filesByTitle.get(title);
     const projectAt = words.findIndex(word => projectRoute(word));
-    const route = projectAt < 0 ? null : projectRoute(words.splice(projectAt, 1)[0]);
+    const route = workshopFile ? '/projects/grand-workshop/' : projectAt < 0 ? null : projectRoute(words.splice(projectAt, 1)[0]);
     // The homepage has no edition menu. Bind an edition next to a file
     // identifier to that exact Workshop file, never to the latest build.
     let fileEdition;
-    if (fileIndex && words.length === 2) {
+    if (fileIndex && words.length === (pastedTitle ? 1 : 2)) {
       const i = words.findIndex(w => w === 'core' || w === 'complete');
       const other = words[1 - i];
-      if (i >= 0 && (/^#?\d{6,}$/.test(other) || curseFileLink(other) || filesByName.has(other))) {
-        fileEdition = words.splice(i, 1)[0];
+      if (i >= 0 && (pastedTitle || /^#?\d{6,}$/.test(other) || curseFileLink(other) || filesByName.has(other))) {
+        fileEdition = words.splice(i, 1)[0] === 'core' ? 'Core' : 'Complete';
       }
     }
     const lookup = title || (words.length === 1 && !explicitRelease ? words[0] : query);
@@ -653,7 +676,7 @@
     let packCount = 0;
     if (packResults) {
       for (const pack of packRows) {
-        const searchPacks = !edition && !request.source && !request.hud && (selectedKind === 'Resource pack' ||
+        const searchPacks = !edition && !fileEdition && !request.source && !request.hud && (selectedKind === 'Resource pack' ||
           ((pastedTitle || words.length) && (!selectedKind || selectedKind === pack.dataset.kind)));
         const match = pastedTitle ? pastedTitle.has(pack.dataset.id) : words.every(word => pack.dataset.search.includes(word));
         pack.hidden = !searchPacks || exactFiles.has(pack.dataset.id) || !match ||

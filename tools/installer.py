@@ -135,6 +135,22 @@ def manifest(projects, site):
                 games=games, platforms=platforms)
 
 
+def client_builds(data, projects):
+    """Keep side decisions tied to the exact 311 mods, 58 libraries and 25 packs reviewed."""
+    snapshot = {k: data[k] for k in ("pins", "rows")}
+    content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
+    if hashlib.sha256(content).hexdigest() != "ee209f13a37940d1def0925ed1b8be2e6e3aeb2fd0cd2b2331d3eca62cd93017":
+        raise ValueError("Check mod and library entrypoints for both install locations")
+    releases = {f["id"]: f for p in projects for f in p["files"]}
+    client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
+    for file_id in data["builds"]:
+        # Companions 26.2 has a Server tag, but its Fabric manifest is universal.
+        tags = ["Server"] if file_id == 9127858 else ["Client"] if file_id in client else ["Client", "Server"]
+        if releases[file_id]["environments"] != tags:
+            raise ValueError(f"Review the install location for {file_id}")
+    return sorted(client)
+
+
 def add_history(data, projects, site):
     """Recognize archived player JARs without making them download recommendations."""
     raw = (ROOT / "tools/previous-files.json").read_text(encoding="utf-8").encode()
@@ -607,6 +623,7 @@ def build(projects, site):
     data["workshopPairs"] = workshop_pairs(data)
     data["cinder"] = cinder_notes(data)
     data["hudLibraries"] = hud_libraries(data, projects)
+    data["clientOnly"] = client_builds(data, projects)
     encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace("&", "\\u0026")
     body = (ROOT / "tools/installer.html").read_text(encoding="utf-8").replace("{{DATA}}", encoded)
     summary = "Choose Minecraft mods for one version and loader. Find their required libraries and download each file from CurseForge."
