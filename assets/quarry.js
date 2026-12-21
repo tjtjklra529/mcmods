@@ -196,6 +196,7 @@
       text('result','Use a whole number from 1 to 4,096.');
       return;
     }
+    $('trip').href='/quarry/trip/?'+new URLSearchParams({file:file.value,make:key+'~'+qty});
     if (update) history.replaceState(null,'',url(key,qty));
     const message = p.chance ? qty+' attempt'+(qty===1?'':'s')+'. You may get none.' :
       'Makes '+p.output+' in '+p.rounds+(p.rounds===1?' batch':' batches')+(p.output>qty?' · '+(p.output-qty)+' extra':'');

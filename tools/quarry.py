@@ -38,4 +38,14 @@ def build(plan, index, site):
     dest=ROOT/ROUTE.strip('/')
     dest.mkdir(exist_ok=True)
     (dest/'index.html').write_text(markup,encoding='utf-8')
+    path=ROUTE+'trip/'
+    trip=(ROOT/'tools/trip.html').read_text(encoding='utf-8')
+    content=trip.replace('{{BOOK}}',data.replace('<','\\u003c').replace('&','\\u0026'))
+    assets=(f'<link rel="stylesheet" href="/assets/trip.css?v={digest("assets/trip.css")[:12]}">'
+            f'<script defer src="/assets/trip-core.js?v={digest("assets/trip-core.js")[:12]}"></script>'
+            f'<script defer src="/assets/trip.js?v={digest("assets/trip.js")[:12]}"></script>')
+    markup=site['page']('Quarry packing list','Combine Carry & Quarry recipes, subtract supplies and share a packing list for your Minecraft file.',path,content,extra_head=assets)
+    dest=dest/'trip'
+    dest.mkdir(exist_ok=True)
+    (dest/'index.html').write_text(markup,encoding='utf-8')
     return notes

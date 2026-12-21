@@ -1,0 +1,77 @@
+<p class="crumbs"><a href="/#projects">Downloads</a> / <a href="/projects/carry-quarry/">Carry &amp; Quarry</a> / Packing list</p>
+<article class="trip">
+  <header class="trip-head">
+    <div>
+      <h1>Quarry packing list</h1>
+      <p>Plan several recipes together. Enter what you have to see what’s left to gather.</p>
+    </div>
+    <div id="release" hidden>
+      <label>Installed file<select id="file" autocomplete="off"></select></label>
+      <p class="trip-links"><a id="details">File details</a><a id="source">CurseForge</a><a id="recipes">All recipes</a></p>
+    </div>
+  </header>
+  <noscript>Turn on JavaScript to calculate materials or <a href="https://wiki.mcmods.esmp.app/mods/carry-quarry/">read the field guide</a>.</noscript>
+  <div id="bad-link" role="alert" hidden>
+    <p>This link has an unknown file, recipe or quantity. No items have been loaded.</p>
+    <a href="/quarry/trip/">Open a fresh list</a> · <a href="/projects/carry-quarry/">Find your file</a>
+  </div>
+  <div id="planner" hidden>
+    <div class="trip-kits">
+      <span>Try a list</span>
+      <div id="kits"></div>
+      <button type="button" class="trip-link" id="undo" hidden>Undo</button>
+      <button type="button" class="trip-link" id="clear">Clear list</button>
+    </div>
+    <p id="change" role="status" hidden></p>
+    <p id="problem" role="alert" hidden></p>
+    <div class="trip-layout">
+      <div class="trip-build">
+        <section class="trip-basket" aria-labelledby="basket-title">
+          <div class="trip-pick">
+            <h2 id="basket-title">What to craft</h2>
+            <form id="add" novalidate>
+              <label>Recipe<select id="item"></select></label>
+              <label><span id="unit">Qty</span><input id="amount" type="number" min="1" max="4096" step="1" value="1" autocomplete="off" inputmode="numeric"></label>
+              <button type="submit" class="button">Add</button>
+            </form>
+            <p id="pick-error" role="alert" hidden></p>
+          </div>
+          <div id="orders"></div>
+          <p id="empty">Add a recipe or pick a list above.</p>
+        </section>
+        <section id="method" aria-labelledby="make-title" hidden>
+          <h2 id="make-title">Craft in this order</h2>
+          <ol id="steps"></ol>
+          <p id="recover" hidden></p>
+          <p id="fuel" hidden></p>
+          <div id="tips"></div>
+        </section>
+      </div>
+      <section id="supplies" aria-labelledby="supply-title">
+        <div class="trip-row"><h2 id="supply-title">What to gather</h2><button id="reset" type="button" class="trip-link">Reset supplies</button></div>
+        <p id="progress" role="status" aria-atomic="true"></p>
+        <div class="trip-rail" aria-hidden="true"><div id="bar"></div></div>
+        <div id="totals">
+          <details id="parts">
+            <summary>Already made some parts?</summary>
+            <p>Use these for ingredients. Quantities in your crafting list are set aside.</p>
+            <div class="trip-supply trip-labels" aria-hidden="true"><span>Part</span><span>Have</span><span>Craft</span></div>
+            <div id="intermediates"></div>
+          </details>
+          <div class="trip-supply trip-labels" aria-hidden="true"><span>Ingredient</span><span>Have</span><span>Need</span></div>
+          <div id="goods"></div>
+          <p id="extra" hidden></p>
+          <div class="trip-buttons">
+            <button type="button" class="button" id="copy">Copy packing list</button>
+            <button type="button" class="button" id="share">Copy link</button>
+          </div>
+          <p id="copied" role="status"></p>
+          <label id="manual" hidden>Copy the text below<textarea id="clip" readonly rows="6"></textarea></label>
+          <p class="trip-info">Shared links include your file, recipes and supply counts.</p>
+        </div>
+      </section>
+    </div>
+    <footer>Count each item once. If a recipe lets you use any wood, keep those planks separate from planks you need for a specific recipe. Servers and data packs can change the recipes.</footer>
+  </div>
+</article>
+<script type="application/json" id="trip-data">{{BOOK}}</script>
