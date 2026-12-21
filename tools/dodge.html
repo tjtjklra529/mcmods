@@ -1,0 +1,103 @@
+<div class="drill" data-drill>
+<p class="crumbs"><a href="/#projects">Downloads</a> / <a id="d-project" href="/projects/cinder-tyrant/">Cinder Tyrant</a> / Practice</p>
+<header class="d-title"><h1>Dodge practice</h1><a id="d-file" href="/projects/cinder-tyrant/">Choose a file</a></header>
+<noscript><p>Turn on JavaScript for the timed controls. The <a href="https://wiki.mcmods.esmp.app/mods/cinder-tyrant/#read-the-warning-then-counterattack">combat guide</a> also explains all three attacks.</p></noscript>
+<section class="d-court" aria-label="Cinder Tyrant practice" hidden>
+<div class="d-board">
+<div class="d-score"><span id="d-status">Ready</span><strong id="d-clock">35 ticks</strong><span id="d-streak">Streak 0</span></div>
+<div class="d-line"><span id="d-time"></span><i id="d-window" title="Jump window"></i></div>
+<svg id="d-map" viewBox="0 0 552 480" role="img" aria-labelledby="d-map-title d-map-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="d-map-title">Cinder Tyrant practice court</title>
+<desc id="d-map-desc">A one-block grid. North is up. Move the green marker with arrow keys or tap the floor. The striped regions are dangerous at impact.</desc>
+<defs>
+ <radialGradient id="d-stone" cy=".4" r=".74"><stop stop-color="#33473f"/><stop offset=".72" stop-color="#1b302c"/><stop offset="1" stop-color="#0e1e1a"/></radialGradient>
+ <radialGradient id="d-heat"><stop stop-color="#ff9138" stop-opacity=".6"/><stop offset="1" stop-color="#f57227" stop-opacity="0"/></radialGradient>
+ <linearGradient id="d-iron" x2="0" y2="1"><stop stop-color="#b3a387"/><stop offset=".42" stop-color="#81725f"/><stop offset="1" stop-color="#544b44"/></linearGradient>
+ <linearGradient id="d-flame" x2="0" y2="1"><stop stop-color="#ff973e"/><stop offset="1" stop-color="#bb421d"/></linearGradient>
+ <pattern id="d-squares" width="24" height="24" patternUnits="userSpaceOnUse" x="12">
+  <path d="M24 0H0V24" fill="none" stroke="#90b49f" stroke-opacity=".23" stroke-width="1.25"/>
+  <path d="M0 1H1V0" fill="none" stroke="#d4e5cf" stroke-opacity=".45" stroke-width="1.5"/>
+ </pattern>
+ <pattern id="d-stripe" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+  <rect width="12" height="12" fill="#db5b29" fill-opacity=".29"/>
+  <rect width="3" height="12" fill="#ffa55c" fill-opacity=".16"/>
+ </pattern>
+ <g id="d-burner">
+  <circle r="54" fill="url(#d-heat)"/>
+  <path d="M-11 0 0-11 11 0 0 11Z" fill="#342822" stroke="#ac8054" stroke-width="2"/>
+  <path d="M-3-7Q-2-2-7 0Q-7 7 0 8Q9 5 6-2L3-6 3-2Q3-10-1-12Z" fill="url(#d-flame)"/>
+  <path d="M-2 0Q-7 5 0 7Q5 4 2 0L1 2 0-4Z" fill="#ffe89c"/>
+ </g>
+ <g id="d-crown" stroke-linejoin="round">
+  <path d="M-4-16 -23-12 -26-21 -31-17 -32-3 -18 9 0 13 18 9 32-3 31-17 26-21 23-12 4-16Z" stroke="#171b19" stroke-width="4" fill="url(#d-iron)"/>
+  <path d="M-16-10 -25-6 -29-9 M16-10 25-6 29-9" stroke="#ffa246" stroke-width="3" fill="none"/>
+  <path d="M-17-12 0-20 17-12 16 6 10 16 0 20 -10 16 -16 6Z" fill="#332b26" stroke="#141915" stroke-width="4"/>
+  <path d="M-15-11 -7-15 0-8 7-15 15-11 13-6 0-1 -13-6Z" fill="url(#d-iron)"/>
+  <path d="M0-19 4-14 0-9 -4-14Z" fill="#ffc360"/>
+  <path d="M-12-4 -3-1 -3 3 -11 0Z M12-4 3-1 3 3 11 0Z" fill="#ffb03d" stroke="#ff782b"/>
+  <path d="M-14 2 -9 5 -7 12 0 15 7 12 9 5 14 2 11 12 0 18 -11 12Z" fill="#9d8567"/>
+  <path d="M-3 7V11 M0 6V12 M3 7V11" stroke="#ff852d" stroke-width="1.8"/>
+ </g>
+</defs>
+<rect width="552" height="480" fill="url(#d-stone)"/>
+<rect id="d-grid" x="12" y="12" width="528" height="456" fill="url(#d-squares)"/>
+<path d="M12 468V12H540V468Z M18 54V18H54 M498 18H534V54 M18 426V462H54 M498 462H534V426" stroke="#a79566" stroke-opacity=".73" fill="none"/>
+<g id="d-ring" fill="none" stroke="#ccba89" stroke-opacity=".28">
+ <circle r="47"/><circle r="53"/><circle r="60" stroke-dasharray="2 13.708" stroke-width="7"/>
+ <path d="M0-39 39 0 0 39 -39 0Z M-28-28H28V28H-28Z"/>
+</g>
+<g id="d-zones" fill="url(#d-stripe)" stroke="#ff9455" stroke-width="2.5"></g>
+<g id="d-trace" fill="none" stroke-width="3" stroke-linecap="round"></g>
+<use id="d-boss" href="#d-crown"/>
+<use href="#d-burner" x="29" y="29"/><use href="#d-burner" x="523" y="29"/>
+<use href="#d-burner" x="29" y="451"/><use href="#d-burner" x="523" y="451"/>
+<path d="M53 54V23 M46 32 53 22 60 32" stroke="#f1e8c9" stroke-width="1.8" fill="none"/>
+<text x="53" y="70" class="d-north">N</text>
+<g id="d-target" visibility="hidden" fill="none" stroke="#def299" stroke-width="2" stroke-dasharray="4 3"><circle r="9"/></g>
+<g id="d-token">
+ <ellipse rx="12" ry="6" fill="#071511" fill-opacity=".8"/>
+ <path id="d-height" stroke="#effbc6" stroke-dasharray="2 2" stroke-width="2"/>
+ <g id="d-top">
+  <circle r="15" fill="#092923" stroke="#0f2722" stroke-width="3"/>
+  <circle r="11.5" fill="#b9e993" stroke="#fffceb" stroke-width="3"/>
+  <path d="M0-7 7 6 0 3 -7 6Z" fill="#174538"/>
+ </g>
+ <g id="d-you"><rect x="-23" y="-49" width="46" height="25" rx="5" fill="#f2f7d8"/><path d="M-5-25 0-20 5-25" fill="#f2f7d8"/><text y="-31">You</text></g>
+</g>
+</svg>
+<div class="d-legend"><span>Danger at impact</span><span id="d-position">3 blocks out</span></div>
+</div>
+<div class="d-lesson">
+<div class="d-choose" role="group" aria-label="Choose an attack">
+<button type="button" data-attack="slam" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 28 24"><ellipse cx="14" cy="12" rx="12" ry="8"/><ellipse cx="14" cy="12" rx="7" ry="4"/><path d="M14 1V6 M14 18V23"/></svg><span>Slam</span></button>
+<button type="button" data-attack="marks" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 28 24"><circle cx="7" cy="12" r="6"/><circle cx="21" cy="12" r="6"/><circle cx="14" cy="12" r="8" fill="var(--d-face)"/></svg><span>Circles</span></button>
+<button type="button" data-attack="lanes" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 28 24"><path d="M13 22 4 3 M14 22V1 M15 22 24 3 M1 8 4 3 10 4 M10 5 14 1 18 5 M18 4 24 3 27 8"/></svg><span>Lanes</span></button>
+</div>
+<div class="d-description">
+<h2 id="d-name">Faultbreaker</h2>
+<p id="d-tip">Jump late or run past the six-block rim.</p>
+</div>
+<div class="d-speed"><label for="d-tempo">Practice speed</label><select id="d-tempo"><option value="1">Normal</option><option value="0.5">Half speed</option><option value="0.25">Quarter speed</option></select>
+<label id="d-ragebox" hidden><input type="checkbox" id="d-rage" checked> Enraged</label></div>
+</div>
+<div class="d-console">
+<div class="d-actions">
+<button id="d-go" type="button">Start drill <span aria-hidden="true">→</span></button>
+<button id="d-jump" type="button" disabled>Jump</button>
+<button id="d-next" type="button" hidden>Next attack</button>
+</div>
+<p class="d-help"><strong>Tap the floor</strong> to move, or use <kbd>WASD</kbd> or the arrow keys. <kbd>Space</kbd> jumps. <kbd>Enter</kbd> starts or retries.</p>
+<div id="d-review" hidden><label for="d-seek">Review your dodge <span id="d-point"></span></label>
+<input id="d-seek" type="range" min="0" max="35" value="35">
+<p id="d-reading"></p></div>
+<div id="d-report" role="status" aria-live="polite"></div>
+</div>
+</section>
+<aside class="d-note">
+<h2>How to read the floor</h2>
+<p>Each square is one block. The stripes stay put once an attack starts. Only your position at impact counts. The pale strip shows when to jump in this drill. In a fight, watch the boss instead.</p>
+<p>The drill uses a flat floor, clear sight and a boss facing north. Movement is simplified to 0.22 blocks per tick with no obstacles or sprinting. The clock shows game time at 20 ticks per second, even in slow motion. Terrain, other effects and network delay can change a real fight.</p>
+<p><a id="d-guide" href="https://wiki.mcmods.esmp.app/mods/cinder-tyrant/#dodge-map">Open the dodge map</a> · <a id="d-switch" href="/dodge/?edition=server">Practice Server Edition</a></p>
+</aside>
+<script id="d-files" type="application/json">{{FILES}}</script>
+</div>

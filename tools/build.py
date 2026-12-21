@@ -1506,6 +1506,10 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
     if p["id"] in (1720494, 1699936):
         upgrade += (f'<p class="intro" data-shulker-advice="pair"><strong>Using Carry &amp; Quarry with IDEAS Workshop?</strong> '
                     f'{h(SHULKER_ADVICE["pair"])} <a href="{h(guide)}#shulker-boxes-and-dyes">Dye guide</a></p>')
+    practice_link = {
+        1762839: '<a class="text-link" href="/dodge/">Practice dodging</a>',
+        1823067: '<a class="text-link" href="/dodge/?edition=server">Practice dodging</a>',
+    }.get(p["id"], "")
     horizon_link = (
         '<a class="text-link" href="https://playhorizon.dev/mods/useful_stuff">Horizon catalog for 26.3</a>'
         '<a class="text-link" href="/horizon/">Horizon setup and file check</a>'
@@ -1514,7 +1518,7 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
     )
     body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / {h(p["name"])}</p><header class="project-head">{cover(p, True)}<div>
 <p class="kind">{h(label(p["kind"]))}</p><h1>{h(p["name"])}</h1><p class="intro">{h(summary)}</p>{upgrade}
-<div class="action-set"><a class="text-link" href="{h(guide)}">Installation and guide</a><a class="text-link" href="{url(p["projectUrl"])}">CurseForge project</a>{planner}{horizon_link}</div></div></header>{panel}
+<div class="action-set"><a class="text-link" href="{h(guide)}">Installation and guide</a><a class="text-link" href="{url(p["projectUrl"])}">CurseForge project</a>{planner}{horizon_link}{practice_link}</div></div></header>{panel}
 <section class="library" id="files"><div class="section-heading"><h2>Downloads</h2><p class="total" role="status" data-count="file">{file_count(len(files))}</p></div>{controls}
 <p class="empty" data-empty hidden>No files match these filters.</p>{native_result() if horizon_link else ""}<ul class="files">{"".join(file_row(f,names,file_index,checklist=checklists.get(f["id"], ""),runtime=runtimes.get(f["id"]),requirements=requirements.get(f["id"]),note=notes.get(f["id"], "")) for f in files)}</ul></section>{collection_section}'''
     return page(p["name"] + " downloads", summary, local_route(p), body, preview=cover_preview(p), extra_head=extra_head)
@@ -1608,7 +1612,7 @@ def main():
     notes = release_notes(plan, file_index)
     for number, line in runpy.run_path(str(ROOT / "tools/pieces.py"))["build"](plan, file_index, globals()).items():
         notes[number] = notes.get(number, "") + line
-    for helper in ("ideas.py", "quarry.py", "upgrade_links.py"):
+    for helper in ("dodge.py", "ideas.py", "quarry.py", "upgrade_links.py"):
         for number, line in runpy.run_path(str(ROOT / "tools" / helper))["build"](plan, file_index, globals()).items():
             notes[number] = notes.get(number, "") + line
     for number, line in item_notes(file_index).items():
