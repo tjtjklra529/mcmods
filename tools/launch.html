@@ -1,0 +1,51 @@
+<div id="launch">
+  <p class="crumbs"><a href="/#projects">Downloads</a> / Launch help</p>
+  <header>
+    <h1>Why won’t it start?</h1>
+    <p>Check a Minecraft log for missing mods, duplicate files and startup errors. Follow the line numbers back to the original and find matching Pixistone downloads.</p>
+  </header>
+  <noscript>Enable JavaScript to read a log, or <a href="/install/#check">check the files in your profile</a>.</noscript>
+  <div class="lg-grid" hidden id="lg-app">
+    <section class="lg-in" aria-label="Choose a log">
+      <div id="lg-drop">
+        <svg aria-hidden="true" width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M7 3h21l10 10v29H7zm21 0v11h10M13 21l5 4-5 4m9 0h9M13 35h18"/></svg>
+        <h2>Drop a log here</h2>
+        <p>One .log or .txt file up to 8 MiB</p>
+        <label id="lg-choose" class="button"><input type="file" id="lg-file" accept=".log,.txt" autocomplete="off" aria-label="Choose a log file"><span>Choose a file</span></label>
+      </div>
+      <details id="lg-details">
+        <summary>Paste an error instead</summary>
+        <label for="lg-paste">Include the game and loader line if you have it.</label>
+        <textarea id="lg-paste" rows="6" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Paste log text"></textarea>
+        <button id="lg-run" type="button" class="button">Read text</button>
+      </details>
+      <p class="lg-private"><strong>Stays on this device.</strong> The reader processes the text in this tab. It never uploads or saves your log. Only the suggested fixes and line numbers appear here.</p>
+    </section>
+    <section class="lg-out" aria-label="Log results">
+      <div class="lg-head"><span class="byline" id="lg-tag">Getting started</span><button type="button" id="lg-reset" hidden>Clear</button></div>
+      <p id="lg-status" role="status" aria-live="polite"></p>
+      <div id="lg-intro">
+        <h2>Where’s my log?</h2>
+        <p>Open the folder for the instance that failed. In the CurseForge app, use <strong>Open Folder</strong> on the profile. For a server, start in its main folder.</p>
+        <dl><dt>logs/latest.log</dt><dd>Choose this right after the failed launch. A new start can replace it.</dd>
+        <dt>crash-reports/</dt><dd>Try the newest text file here if Minecraft produced a crash report.</dd></dl>
+      </div>
+      <div id="lg-results"></div>
+      <div id="lg-share" hidden>
+        <button type="button" id="lg-copy">Copy troubleshooting notes</button>
+        <p role="status" id="lg-copied"></p>
+        <textarea id="lg-notes" aria-label="Troubleshooting notes" readonly hidden rows="5"></textarea>
+      </div>
+      <div class="lg-samples">
+        <h3>Try an example</h3>
+        <button type="button" data-demo="core">Missing Core</button>
+        <button type="button" data-demo="duplicate">Two collections</button>
+        <button type="button" data-demo="java">Java mismatch</button>
+      </div>
+    </section>
+  </div>
+  <section class="lg-bottom">
+    <div><h2>One launch at a time</h2><p>Use an English log from one session. The reader recognizes specific errors in Fabric, Forge, NeoForge, Quilt and server logs. A clean result can still miss a crash. Keep a backup before testing changes.</p></div>
+    <div><h2>Check the actual files</h2><p>A log can name a mod without identifying the exact JAR. <a href="/install/#check">Check your downloads</a>, <a href="/pair/">compare a player and server</a> or <a href="/server-plugins/#setup">plan a plugin setup</a>.</p></div>
+  </section>
+</div>

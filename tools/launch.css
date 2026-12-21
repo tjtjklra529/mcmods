@@ -1,0 +1,52 @@
+#launch { max-width: 68rem; margin: auto; padding-bottom: 3rem; }
+#launch * { min-width: 0; overflow-wrap: anywhere; }
+#launch [hidden] { display: none !important; }
+#launch header { margin: 2rem 0 1.8rem; }
+#launch h1 { font-size: clamp(2.35rem,6.6vw,4.4rem); line-height: 1.12; letter-spacing: -.05em; }
+#launch h2 { font-size: clamp(1.3rem,2.4vw,1.8rem); line-height: 1.18; letter-spacing: -.018em; }
+#launch h3 { font-size: 1rem; line-height: 1.45; }
+#launch header p { margin-top: .9rem; font-size: 1.1rem; max-width: 46rem; color: var(--muted); }
+.lg-grid,.lg-bottom { display: grid; grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr); gap: clamp(1.2rem,4vw,3rem); align-items: start; }
+.lg-in,.lg-out { padding: clamp(1rem,2.6vw,1.65rem); border: 1px solid var(--rule); border-radius: .9rem; }
+.lg-in { background: var(--card); }
+.lg-out { background: var(--tint); }
+#lg-drop { display: flex; flex-direction: column; align-items: center; padding: 1.7rem .75rem; background: var(--paper); text-align: center; border: 2px dashed #94a68c; border-radius: .64rem; }
+#lg-drop[data-over] { border-color: var(--forest); background: var(--lime); }
+#lg-drop svg { color: var(--forest); margin-bottom: .95rem; }
+#lg-drop p { margin-top: .4rem; color: var(--muted); font-size: .94rem; }
+#lg-choose { position: relative; margin-top: 1.2rem; padding-inline: 1.8rem; cursor: pointer; }
+#lg-file { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+#lg-choose:focus-within { outline: 3px solid var(--copper); outline-offset: 3px; }
+#launch details { margin: 1.1rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+#launch summary { cursor: pointer; padding: .8rem 0; font-weight: 700; color: var(--forest); }
+#launch textarea { display: block; width: 100%; margin: .55rem 0 .85rem; resize: vertical; font: .9rem/1.5 ui-monospace,monospace; padding: .65rem; background: var(--card); color: var(--ink); border: 1px solid var(--muted); border-radius: .4rem; }
+#lg-run { margin-bottom: 1rem; }
+.lg-private,#lg-copied,#lg-details label { font-size: .91rem; color: var(--muted); }
+#launch button { cursor: pointer; }
+#launch button:not(.button),.lg-fix a,.lg-alt { display: inline-flex; align-items: center; min-height: 2.45rem; background: var(--card); padding: .35rem .7rem; font: inherit; color: var(--ink); font-size: .92rem; font-weight: 700; text-decoration: none; border: 1px solid #97a695; border-radius: .5rem; }
+#launch button:hover,#lg-choose:hover,.lg-fix a:hover,.lg-alt:hover { background: var(--lime); border-color: var(--forest); color: var(--ink); }
+.lg-head,.lg-samples,.lg-links { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.lg-head { justify-content: space-between; margin-bottom: .8rem; }
+.lg-samples { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid #bcc6ad; }
+.lg-samples h3 { flex: 1 0 100%; }
+#lg-intro p,.lg-bottom p,.lg-fix p,#lg-results>p { margin-top: .7rem; }
+#lg-intro dl { margin: 1rem 0 0; }
+#lg-intro dt { color: var(--forest); font: 700 1rem/1.48 ui-monospace,monospace; }
+#lg-intro dd { margin: .3rem 0 1rem; }
+#lg-status { color: var(--forest); font-weight: 700; }
+.lg-fix { border-top: 1px solid #bcc6ad; margin: 1rem 0; padding-top: 1rem; }
+.lg-fix small { color: var(--copper); font-weight: 700; display: block; margin-bottom: .3rem; }
+.lg-links,.lg-alt { margin-top: .9rem; }
+#launch .lg-fix a { background: var(--forest); color: var(--card); border-color: var(--forest); }
+#launch .lg-fix a:hover { background: var(--lime); color: var(--ink); }
+.lg-bottom { padding-top: 1.7rem; margin-top: 2.3rem; border-top: 1px solid var(--rule); }
+#launch .lg-bottom h2 { font-size: 1.17rem; }
+.lg-bottom p { color: var(--muted); }
+#lg-results:focus { outline: none; }
+@media (max-width: 48rem) {
+  .lg-grid,.lg-bottom { grid-template-columns: minmax(0,1fr); }
+  #launch header { margin: 1.4rem 0; }
+  #lg-drop { padding: 1.1rem .5rem; }
+  #launch h1 { letter-spacing: -.035em; }
+  .lg-head { scroll-margin-block: 1rem; }
+}

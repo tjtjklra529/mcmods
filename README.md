@@ -4,6 +4,12 @@ The download directory for Pixistone (TurtleThePro820) lives at [mcmods.esmp.app
 
 The site serves ordinary HTML through GitHub Pages. Each file has a CurseForge download, changelog, Minecraft versions and loader information. Companion files link to the server or mod release they belong to. Search and filters run in the browser.
 
+## Read a launch log
+
+Open [Launch help](https://mcmods.esmp.app/launch/) for one English log or crash report. The browser worker checks a local file or pasted excerpt. Only known categories, catalog references, line numbers and limited version data leave the worker. The copy button includes the suggested steps and public links. Players can keep the complete log private.
+
+The page uses reviewed project IDs and package names from the published JARs. Recheck tools/launch-mods.json on new approvals. A package reference can appear far from the cause. The helper links a setup only for an exact game and loader selection and keeps the optional Cinder HUD separate from the plugin. Run node tools/check-launch.cjs after rebuilding.
+
 ## Check a download
 
 Open **File details** for the release you downloaded. Choose **Check a download** and select the JAR or ZIP on your device. The page compares the size and SHA-256 with that release. A renamed file can still match. If it differs, check your Minecraft version and loader before downloading another copy. You can also copy the displayed SHA-256 to compare it yourself.
