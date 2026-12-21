@@ -1356,7 +1356,8 @@
     const warning = node(parent, 'p', '', 'warning');
     warning.dataset.carryUpgrade = '';
     node(warning, 'strong', 'Carry & Quarry · ');
-    warning.append(data.carryUpgrade);
+    warning.append(data.carryUpgrade, ' ');
+    link(warning,'Find bindles and boats in a backup','/cargo/');
   }
   // The actual file IDs matter, including when a player checks an older local copy.
   function showItemAdvice(parent, ids) {

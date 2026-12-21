@@ -1,0 +1,128 @@
+(() => {
+  'use strict';
+  const $=n=>document.getElementById(n);
+  const el=(tag,text,cls='')=>{
+    const node=document.createElement(tag); node.textContent=text; node.className=cls; return node;
+  };
+  const quantity=(n,word)=>n.toLocaleString('en')+' '+word+(n===1?'':'s');
+  const trail=rec=>[rec.area,rec.loc].filter(Boolean).join(' · ');
+  function tally() {
+    $('remaining').textContent=records.filter(r=>r.done).length+' of '+records.length+' listed records checked';
+  }
+  function card(rec) {
+    const node=document.createElement('article');
+    const goods=rec.count ? rec.items.join('  ·  ')+(rec.count>rec.items.length?'  ·  +'+(rec.count-rec.items.length)+' more':'')
+      : rec.notes.length ? 'Check contents by hand' : rec.kind==='Boat'?'No hold stacks found':'No stacks found';
+    node.append(el('p',trail(rec),'kind'),el('h3',rec.title),el('p',rec.trail,'c-place'),el('p',goods,'c-goods'));
+    if (rec.notes.length) node.append(el('p',rec.notes.join(' · '),'c-warn'));
+    node.append(el('p',rec.path,'c-origin'));
+    const mark=el('label','','c-mark');
+    const box=document.createElement('input');
+    box.type='checkbox'; box.checked=!!rec.done;
+    box.addEventListener('change',()=>{
+      rec.done=box.checked;
+      tally();
+      if ($('filter').value==='pending') {
+        const i=Array.from($('finds').children).indexOf(node);
+        show();
+        const next=$('finds').querySelectorAll('input');
+        (next[i] || next[next.length-1] || $('filter')).focus();
+      }
+    });
+    mark.append(box,document.createTextNode('Checked in game'));
+    node.append(mark);
+    return node;
+  }
+  let records=[],limit=20,job=null;
+  function show() {
+    const filter=$('filter').value, q=$('query').value.toLowerCase().trim();
+    const matches=records.filter(r=>{
+      if (filter==='pending' && r.done) return false;
+      if (filter==='notes' && !r.notes.length || filter==='Boat' && r.kind!=='Boat') return false;
+      if (filter==='loaded' && (r.kind!=='Bindle' || !r.count)) return false;
+      if (filter==='empty' && (r.kind!=='Bindle' || r.count)) return false;
+      return !q || [r.title,r.trail,r.path,r.loc,r.area,...r.items].join(' ').toLowerCase().includes(q);
+    });
+    $('finds').replaceChildren(...matches.slice(0,limit).map(card));
+    $('more').hidden=matches.length<=limit;
+    $('count').textContent=matches.length ? 'Showing '+Math.min(matches.length,limit)+' of '+quantity(matches.length,'matching record') : filter==='pending' && !q ? 'All listed records checked. Verify the upgraded copy after restarting.' : 'No matches. Change the filter or search.';
+  }
+  function report(r,example) {
+    records=r.hits; tally();
+    const partial = r.issues>0 || r.total>records.length;
+    $('source').textContent=[example?'Example world':'World copy',r.version?'Java '+r.version:'Version unverified',partial?'Partial check':''].filter(Boolean).join(' · ');
+    $('heading').textContent=(r.total ? [r.bags && quantity(r.bags,'bindle'),r.boats && quantity(r.boats,'boat')].filter(Boolean).join(' and ')+' to check' : partial?'No finds in readable records':'No cargo tags found');
+    $('stats').textContent=r.read+' of '+quantity(r.processed,'file')+' with readable data · '+quantity(r.loaded,'loaded bindle')+' · '+quantity(r.stacks,'cargo stack')+' · '+quantity(r.players,'player file');
+    const caution=[];
+    if (r.issues) caution.push('Some data needs a manual check.');
+    if (r.total>records.length) caution.push('Only the first '+records.length+' records are shown.');
+    if (r.total) caution.push('Player records can overlap. Use the locations as a checklist.');
+    caution.push('Always check in game before upgrading.');
+    $('caution').textContent=caution.join(' ');
+    $('issues').hidden=!r.issues; $('issues').open=!!r.issues;
+    $('issue-title').textContent=quantity(r.issues,'warning')+(r.issues>r.problems.length?' · first 40 shown':'');
+    $('errors').replaceChildren(...r.problems.map(s=>el('li',s)));
+    $('browse').hidden=!records.length;
+    show(); $('report').hidden=false;
+    $('heading').focus({preventScroll:true});
+    $('report').scrollIntoView({block:'nearest'});
+  }
+  function busy(running) {
+    $('pick').hidden=$('demo').hidden=running;
+    $('cancel').hidden=!running;
+    if (!running && job) { job.terminate(); job=null; }
+  }
+  function clear(message='') {
+    busy(false);
+    records=[]; limit=20;
+    $('folder').value=$('query').value=''; $('filter').value='all';
+    $('report').hidden=true;
+    for (const id of ['source','heading','stats','caution','issue-title','remaining','count','finds','errors']) $(id).replaceChildren();
+    $('status').textContent=message;
+  }
+  function run(files,example) {
+    clear('Reading the '+(example?'example':'selected copy')+' on this device…');
+    try {
+      const blob=new Blob([$('worker').textContent],{type:'text/javascript'});
+      const url=URL.createObjectURL(blob);
+      try { job=new Worker(url); } finally { URL.revokeObjectURL(url); }
+      const active=job;
+      busy(true);
+      active.onerror=active.onmessageerror=()=>{ if (active===job) clear('Check interrupted. Try a current desktop browser.'); };
+      active.onmessage=({data})=>{
+        if (job!==active) return;
+        if (data.error) return clear(data.error);
+        if (data.progress) {
+          const [i,n,total]=data.progress;
+          $('status').textContent='Read '+i+' of '+quantity(n,'file')+' · '+quantity(total,'record')+' found so far';
+          return;
+        }
+        busy(false); $('status').textContent='';
+        report(data.report,example);
+      };
+      active.postMessage(files);
+    } catch { clear('Your browser could not start a local check. Try a current desktop browser.'); }
+  }
+  $('offline').hidden=location.protocol==='file:';
+  $('pick').disabled= !('webkitdirectory' in $('folder'));
+  $('demo').disabled=false;
+  if ($('pick').disabled) $('status').textContent='Open this page in a desktop browser that supports folder selection.';
+  $('pick').onclick=()=>$('folder').click();
+  $('folder').onchange=()=>{
+    const files=Array.from($('folder').files,file=>({file,path:file.webkitRelativePath}));
+    if (files.length) run(files,false);
+  };
+  $('demo').onclick=()=>{
+    const example=JSON.parse($('example-data').textContent);
+    const files=Object.entries(example).map(([name,data])=>{
+      const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
+      return {path:'Example/'+name,file:new File([bytes],name.split('/').pop())};
+    });
+    run(files,true);
+  };
+  $('cancel').onclick=()=>{clear('Check stopped. No files were changed.');$('pick').focus();};
+  $('clear').onclick=()=>{clear();$('pick').focus();};
+  $('query').oninput=$('filter').onchange=()=>{limit=20;show();};
+  $('more').onclick=()=>{limit+=20;show();};
+  window.addEventListener('pagehide',()=>clear());
+})();

@@ -1,0 +1,62 @@
+<p class="crumbs"><a href="/#projects">Downloads</a> / <a href="/projects/carry-quarry/">Carry &amp; Quarry</a> / World upgrades</p>
+<article id="cargo">
+  <header class="c-head">
+    <div>
+      <p class="kind">Carry &amp; Quarry · Java Edition</p>
+      <h1>Find your cargo</h1>
+      <p class="c-sub">Upgrading to 1.20.5 or later? Locate bindles, boat holds and sails before the new version opens your world. Items left inside can go missing.</p>
+    </div>
+    <div class="c-choice">
+      <h2>Check an old world</h2>
+      <p>Close the game or stop the server. Make a backup, then choose an unzipped copy with <b>level.dat</b> inside.</p>
+      <div class="c-actions">
+        <input id="folder" type="file" webkitdirectory multiple hidden>
+        <button id="pick" type="button" disabled>Choose world folder</button>
+        <button id="demo" type="button" disabled>Try the example</button>
+        <button id="cancel" type="button" hidden>Stop check</button>
+      </div>
+      <p class="c-quiet">For 1.19.2, 1.20.1, 1.20.3 and 1.20.4</p>
+      <noscript>Enable JavaScript in a current desktop browser to read a copy.</noscript>
+    </div>
+  </header>
+  <div class="c-privacy">
+    <p><strong>Read only.</strong> Even if your browser says “Upload,” files stay on this device. The checker works offline and never changes a save.</p>
+    <a id="offline" href="/cargo/index.html" download="Pixistone-Cargo.html">Save offline copy ↓</a>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section id="report" hidden aria-labelledby="heading">
+    <div class="c-row"><p class="kind" id="source"></p><button id="clear" type="button">Clear results</button></div>
+    <h2 id="heading" tabindex="-1"></h2>
+    <p id="stats"></p>
+    <p class="c-note" id="caution"></p>
+    <details id="issues" hidden><summary id="issue-title"></summary><ul id="errors"></ul></details>
+    <div id="browse" hidden>
+      <div class="c-row">
+        <label>Show <select id="filter"><option value="all">All records</option><option value="pending">Still to check</option><option value="loaded">Loaded bindles</option><option value="empty">Other bindles</option><option value="Boat">Boat gear</option><option value="notes">Check by hand</option></select></label>
+        <label>Find <input id="query" type="search" autocomplete="off" placeholder="Item, place or player ID"></label>
+      </div>
+      <div class="c-row c-progress">
+        <p id="count" role="status"></p>
+        <span id="remaining" role="status"></span>
+      </div>
+      <p class="c-hint">Tick off each location as you check it in game. Marks last until you clear results, start another check or leave this page.</p>
+      <div id="finds"></div>
+      <button id="more" type="button" hidden>Show more records</button>
+    </div>
+  </section>
+  <section class="c-tasks" aria-labelledby="after">
+    <h2 id="after">Before you switch versions</h2>
+    <ol>
+      <li><b>Unload in the old version</b>Move stacks into ordinary chests. Check your offhand, Ender chest and boxes stored inside other boxes.</li>
+      <li><b>Bring the boat gear ashore</b>Recover the sail first. Empty the attached hold, then remove the crate. Check a chest boat’s own inventory separately.</li>
+      <li><b>Test a copy</b>Keep your original backup. Upgrade a copy of the unloaded world, restart it and compare chest contents before you keep playing.</li>
+    </ol>
+    <details>
+      <summary>What can the checker miss?</summary>
+      <p>It reads player inventories, block entities and entities in standard Java world folders, including the Nether, End and custom dimensions. It looks for the older Carry &amp; Quarry storage tags. Other mods’ private storage, missing chunks, backups and already converted items can escape the check. It cannot restore lost cargo.</p>
+      <p>A player can appear in both level.dat and playerdata. Coordinates for a player refer to their last saved location, even for an Ender chest. Slots start at 1. A record counts each stack once, regardless of how many items it holds. Check other players’ gear with them before moving a shared world.</p>
+      <p>Large worlds take longer. The checker processes one file at a time and flags unreadable data. It lists up to 2,000 finds, 32 stacks per record and 40 example warnings. Always check in game.</p>
+    </details>
+    <p><a href="/projects/carry-quarry/">Find your Carry &amp; Quarry version</a> · <a href="/quarry/">Look up a recipe</a> · <a href="https://wiki.mcmods.esmp.app/mods/carry-quarry/#bindle-calculator">Plan your storage</a></p>
+  </section>
+</article>
