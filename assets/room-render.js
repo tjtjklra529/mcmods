@@ -1,4 +1,4 @@
-// Pixistone · Grand Workshop. Coordinates and mesh data stay in their original orientation.
+// Pixistone · Grand Workshop. The camera turns the board. A piece turns only its own mesh.
 (() => {
   'use strict';
   const width = 1440, height = 1080, cx = width/2;
@@ -231,7 +231,8 @@
       const model=id && window.workshopRoomModel(id,s);
       if(!model) continue;
       const [x,base]=position(s,i,y);
-      const sprite=bake(s,model);
+      const angle=preview ? 0 : (s.turns?.[i+(y===2?36:0)]||0);
+      const sprite=bake(angle ? {...s,view:(s.view+angle)&3} : s,model);
       objects.push({x,base,sprite,preview});
     }
     objects.sort((a,b)=>a.base-b.base);
@@ -269,7 +270,7 @@
     const layerID=options.activeLayer===1 || options.activeLayer===2 ? options.activeLayer : 0;
     const upper=grid(options.upper);
     const s={...frame(layerID===2 || upper.some(Boolean)),layer:layerID,view:options.view&3,
-      focus:options.focus,hover:options.hover,ghost:options.ghost,
+      turns:options.turns,focus:options.focus,hover:options.hover,ghost:options.ghost,
       file:options.file,open:options.open===true,lit:options.lit!==false};
     const lower=grid(cells);
     scenes.set(canvas,s);

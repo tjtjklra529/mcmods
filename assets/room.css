@@ -106,3 +106,48 @@
   #room-palette { grid-template-columns:repeat(4,minmax(0,1fr)); }
   #room-palette button { padding-inline:.18rem; }
 }
+.build-card{border:1px solid var(--rule);border-radius:.7rem;overflow:hidden;margin-block:1.55rem;background:var(--card);container-type:inline-size}
+.build-heading,.build-row{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.build-heading{background:var(--forest);color:var(--card);justify-content:space-between;padding:1rem 1.25rem;font-weight:700}
+.room .build-heading h2{color:inherit;margin:0;font-size:1.32rem}
+#build-body,#build-empty{padding:1.2rem}
+.build-settings{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:1rem}
+.build-range{display:grid;gap:.5rem;font-size:.94rem}
+.build-card p{color:var(--muted);max-width:85ch;line-height:1.55;font-size:.96rem;margin:.75rem 0}
+#build-origin[aria-invalid=true]{border:2px solid var(--copper)}
+#build-error{color:var(--ink);border-left:3px solid var(--copper);padding-left:.7rem}
+.build-layout{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);align-items:center;gap:1.8rem;border-block:1px solid var(--rule);padding-block:1rem;font-variant-numeric:tabular-nums}
+.build-board{width:100%;max-width:31rem;margin-inline:auto}
+#build-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.36rem;margin-top:.7rem}
+#build-grid button{display:block;padding:.4rem .1rem;min-height:2.9rem;font-weight:700;font-size:.96rem;text-align:center}
+#build-grid button:disabled{background:var(--tint);border-color:transparent;opacity:.65;color:var(--muted)}
+#build-grid button[data-done=true]:not([aria-pressed=true]){background:var(--lime);color:var(--forest)}
+#build-axis{font-size:.92rem;margin-bottom:0}
+#build-head{font-size:.98rem;font-weight:700;color:var(--muted)}
+#build-piece{display:flex;align-items:center;gap:.7rem;margin-block:.6rem;font-size:1.18rem;line-height:1.36}
+#build-piece canvas{width:5.7rem;height:5.7rem;background:var(--tint);border-radius:.55rem;flex-shrink:0}
+#build-where{background:var(--tint);padding:.55rem .7rem;border-radius:.32rem;font-size:1.07rem;font-weight:bold;white-space:pre-wrap}
+#build-facing{color:var(--ink);margin-bottom:1rem}
+.build-guide>.build-row{margin-top:.64rem}
+.room .build-primary{background:var(--forest);color:var(--card);border-color:var(--forest)}
+#build-fallback{display:block;background:var(--card);color:var(--ink);width:100%;min-height:12rem;border-radius:.3rem;box-sizing:border-box;font:inherit}
+#build [hidden]{display:none}
+#build-feedback:empty{margin:0}
+@container(max-width:51rem){
+  .build-settings{grid-template-columns:1fr 1fr}
+  .build-range{display:flex;gap:1rem;flex-wrap:wrap;grid-column:1/-1}
+  .build-layout{grid-template-columns:1fr;gap:1.3rem}
+  .build-board{max-width:none}
+  #build-grid button{min-height:2.55rem}
+}
+@container(max-width:32rem){
+  #build-body,.build-heading{padding:.75rem}
+  .build-settings{grid-template-columns:minmax(0,1fr);gap:.6rem}
+  #build-grid{gap:.22rem}
+  #build-grid button{font-size:.88rem}
+  .build-row{gap:.38rem}
+  .build-card button{padding-inline:.6rem}
+  #build-piece canvas{width:4.15rem;height:4.15rem}
+  #build-where{font-size:.97rem}
+  .build-layout{grid-template-columns:minmax(0,1fr)}
+}

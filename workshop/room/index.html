@@ -2,13 +2,13 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grand Workshop room planner · Pixistone</title><meta name="description" content="Arrange any of 528 designs on a 6 × 6 floor with a second layer overhead. Share your layout and get a materials list for your Complete release.">
 <link rel="canonical" href="https://mcmods.esmp.app/workshop/room/"><meta property="og:title" content="Grand Workshop room planner · Pixistone"><meta property="og:description" content="Arrange any of 528 designs on a 6 × 6 floor with a second layer overhead. Share your layout and get a materials list for your Complete release."><meta property="og:type" content="website"><meta property="og:url" content="https://mcmods.esmp.app/workshop/room/">
-<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/font-override.css"><script src="/assets/font-override.js?v=1e080c3ef8d3"></script><script defer src="/assets/filter.js?v=8288be643f9c"></script><link rel="stylesheet" href="/assets/room.css?v=8b2400ccb6b8"><script defer src="/assets/workshop-art.js?v=8baa5aadf4d1"></script><script defer src="/assets/room-plan.js?v=aa0fc29926ec"></script><script defer src="/assets/room-render.js?v=6b1d7aa3579e"></script><script defer src="/assets/room.js?v=ec64c5b950c4"></script></head>
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/font-override.css"><script src="/assets/font-override.js?v=1e080c3ef8d3"></script><script defer src="/assets/filter.js?v=8288be643f9c"></script><link rel="stylesheet" href="/assets/room.css?v=25591b007361"><script defer src="/assets/workshop-art.js?v=8baa5aadf4d1"></script><script defer src="/assets/room-plan.js?v=6a34a9473d0b"></script><script defer src="/assets/room-render.js?v=0fadefea26c4"></script><script defer src="/assets/room.js?v=eecfb49e16a7"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap"><a class="wordmark" href="/">Pixistone</a><nav aria-label="Primary"><a href="/#projects" aria-current="location">Downloads</a><a href="https://wiki.mcmods.esmp.app/">Mod guides</a></nav></div></header>
 <main class="wrap" id="main"><p class="crumbs"><a href="/#projects">Downloads</a> / <a href="/projects/grand-workshop/?edition=Complete">Grand Workshop Complete</a> / <a href="/workshop/">Recipes</a> / Room planner</p>
 <article class="room">
   <header class="room-top">
     <div><h1>Plan a Workshop room</h1>
-      <p>Choose from 528 designs. Tap a square to place a piece and add it to your materials list.</p>
+      <p>Choose from 528 designs. Place and turn pieces, then <a href="#build">follow the build steps</a> in your world.</p>
     </div>
     <label>Complete file<select id="room-file" autocomplete="off"></select></label>
   </header>
@@ -33,6 +33,7 @@
           <span id="room-pos"></span>
         </div>
         <div class="room-tools">
+          <button type="button" id="room-spin" aria-pressed="false" title="Turn a placed piece clockwise">Turn piece</button>
           <button type="button" id="room-erase" aria-pressed="false">Erase</button>
           <button type="button" id="room-undo" disabled>Undo</button>
           <button type="button" id="room-redo" disabled>Redo</button>
@@ -71,6 +72,68 @@
     </div>
     <p id="room-rule"></p>
     <p id="room-care" hidden>Use plain ingredients on this earlier file. Worktables can consume named or customized items.</p>
+    <section id="build" class="build-card" aria-labelledby="build-title">
+      <div class="build-heading">
+        <h2 id="build-title">Build in your world</h2>
+        <span id="build-progress" role="status"></span>
+      </div>
+      <p id="build-empty" hidden>Place a piece or load a layout to get the first step.</p>
+      <div id="build-body">
+        <div class="build-settings">
+          <label>Floor A1 · X Y Z (optional)
+            <input id="build-origin" autocomplete="off" type="text" maxlength="64" spellcheck="false" placeholder="120 64 -30" aria-describedby="build-privacy">
+          </label>
+          <label>Direction from A1 to A6
+            <select id="build-bearing" autocomplete="off">
+              <option value="0">South · +Z</option><option value="1">West · −X</option>
+              <option value="2">North · −Z</option><option value="3">East · +X</option>
+            </select>
+          </label>
+          <div class="build-range"><strong id="build-size"></strong>
+            <a id="build-fit" target="_blank" rel="noopener noreferrer">Check fit in the wiki ↗</a></div>
+        </div>
+        <p id="build-privacy">Leave A1 blank for offsets. Use the block occupied by the first layer, just above the supporting floor. Your room link leaves out coordinates and checkmarks. The fit check sends only the layout bounds and direction.</p>
+        <p id="build-error" role="alert" hidden></p>
+        <div id="build-route">
+          <div class="build-layout">
+            <div class="build-board">
+              <div class="build-row">
+                <button type="button" id="build-floor" aria-pressed="true">Floor</button>
+                <button type="button" id="build-upper" aria-pressed="false">Overhead</button>
+              </div>
+              <div id="build-grid" role="group" aria-label="Choose a build step by square"></div>
+              <p id="build-axis"></p>
+            </div>
+            <div class="build-guide">
+              <div id="build-current" aria-live="polite">
+                <div id="build-head"></div>
+                <div id="build-piece"></div>
+                <div id="build-where"></div>
+                <p id="build-facing"></p>
+              </div>
+              <div class="build-row">
+                <button type="button" id="build-prev" aria-label="Previous piece">Back</button>
+                <button type="button" id="build-done" class="build-primary">Mark placed</button>
+                <button type="button" id="build-next" aria-label="Next piece">Next</button>
+              </div>
+              <div class="build-row">
+                <button type="button" id="build-left">Turn left</button>
+                <button type="button" id="build-right">Turn right</button>
+                <a id="build-recipe" target="_blank" rel="noopener">Recipe ↗</a>
+              </div>
+            </div>
+          </div>
+          <p>Follow the rows from the floor up. Overhead is two blocks higher. The compass stays fixed when you turn the camera. In game, use the Architect’s Mallet to turn clockwise or sneak to turn back. Check support, clearance and redstone in your world.</p>
+          <div class="build-row">
+            <button type="button" id="build-copy">Copy steps</button>
+            <button type="button" id="build-save">Save text file</button>
+            <button type="button" id="build-reset">Reset progress</button>
+          </div>
+          <p id="build-feedback" role="status"></p>
+          <textarea id="build-fallback" aria-label="Build instructions to copy" rows="8" readonly hidden></textarea>
+        </div>
+      </div>
+    </section>
     <section class="room-pack">
       <h2 id="room-count">Your pieces</h2>
       <p id="room-caption">Choose a name to place more of that piece. The letters and numbers show its squares.</p>
@@ -78,12 +141,12 @@
     </section>
     <details id="room-access">
       <summary>Place by square</summary>
-      <p id="room-key">Choose Floor or Overhead. Use a button below, or focus the preview and move with the arrow keys. Right goes from A to F and Down goes from 1 to 6, even when you turn the view. Enter places a piece. Delete removes it.</p>
+      <p id="room-key">Choose Floor or Overhead. Use a button below, or focus the preview and move with the arrow keys. Right goes from A to F and Down goes from 1 to 6, even when you turn the view. Enter uses your selected tool. R turns an occupied square clockwise. Shift + R turns it back. Delete removes its piece.</p>
       <div id="room-grid" role="group" aria-label="Squares"></div>
     </details>
     <details>
       <summary>How to read the preview</summary>
-      <p>Each square is one block. The upper layer sits two blocks above the floor. Use Full view to see both together. The arrows turn the view and all pieces keep their original orientation.</p>
+      <p>Each square is one block. The upper layer sits two blocks above the floor. Use Full view to see both together. The curved arrows turn the view. Choose Turn piece and tap a placed piece to rotate just that square clockwise.</p>
       <p>These are the mod’s item models. The lights button changes Signalworks and Hearthworks pieces with a lit model. Lamplight pieces keep their original appearance. The gates button also opens and closes shutters. Storage appears empty. Check support, facing, access and redstone in your world. The list includes the pieces you placed. Supply your own room, wiring and supports.</p>
       <p>Open the materials list in a separate tab to change quantities or check off ingredients. Changes there stay separate from the room. Keep a room link to bring back your layout.</p>
     </details>

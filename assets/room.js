@@ -30,8 +30,9 @@
   const levels = ['Floor','Full view','Overhead'];
   const layerButtons = [...document.querySelectorAll('.room-toggle button')];
   let active = 0, erasing = false, focus = -1, hover = -1, generation = 0;
+  let turns = Array(72).fill(0), bearing = 0, spinning = false;
   let cells = blank(), upper = blank(), view = 0, lit = true, gatesOpen = false, file, piece;
-  const state = layout => ({cells:cells.slice(),upper:upper.slice(),active,method:method.value,...(layout ? {view,piece} : {})});
+  const state = layout => ({cells:cells.slice(),upper:upper.slice(),turns:turns.slice(),active,method:method.value,...(layout ? {view,piece} : {})});
   const here = () => active === 2 ? upper : cells;
   const message = text => { news.textContent = text; };
   const make = (tag, text, to) => {
@@ -40,13 +41,197 @@
     if (to) to.append(node);
     return node;
   };
-  function addModel(parent,p) {
+  function addModel(parent,p,yaw=30) {
     const thumb = make('canvas','',parent);
     thumb.setAttribute('aria-hidden','true');
     thumb.width = thumb.height = 144;
     const state = p.variant === 'lit' && lit ? 'lit' : p.variant === 'open' && gatesOpen ? 'open' : 'base';
-    thumb.hidden = !window.drawWorkshopPiece?.(thumb,p.id,{file:file.id,state});
+    thumb.hidden = !window.drawWorkshopPiece?.(thumb,p.id,{file:file.id,state,yaw});
   }
+  // A1 is the placement block, not the support below it. The model camera
+  // looks back along both grid axes, so an unturned piece starts facing south.
+  const directions=['North','East','South','West'];
+  function buildRoute(layers,turns,bearing,origin) {
+    const steps=[];
+    let x0=5,x1=0,z0=5,z1=0,height=1;
+    for(const [level,layer] of layers.entries()){
+      for(let j=0;j<36;j++){
+        const row=Math.floor(j/6),col=row%2 ? 5-j%6 : j%6;
+        const i=row*6+col,key=level*36+i,id=layer[i];
+        if(!id)continue;
+        x0=Math.min(x0,col);x1=Math.max(x1,col);z0=Math.min(z0,row);z1=Math.max(z1,row);
+        const [x,z]=[[col,row],[-row,col],[-col,-row],[row,-col]][bearing];
+        const y=level*2;
+        if(level)height=3;
+        const target=(2+bearing+turns[key])%4;
+        const xyz=[origin[0]+x,origin[1]+y,origin[2]+z];
+        steps.push({key,id,i,xyz,level,face:directions[target],look:directions[(target+2)%4]});
+      }
+    }
+    if(!steps.length)return {steps};
+    const bounds=[x1-x0+1,height,z1-z0+1];
+    if(bearing%2)bounds.reverse();
+    return {steps,bounds,plot:[bearing,x0,x1,z0,z1,height].join('')};
+  }
+  function anchorOf(value) {
+    if(!value.trim())return [0,0,0];
+    const parts=value.trim().split(/\s*,\s*|\s+/);
+    return parts.length===3&&parts.every(n=>/^[+-]?\d+$/.test(n)&&Math.abs(Number(n))<=30000000)?parts.map(Number):null;
+  }
+
+  function buildingGuide(){
+    const get=id=>$('build-'+id);
+    const position=get('origin'),heading=get('bearing'),status=get('feedback'),board=get('grid');
+    const variants={"gw_arcades:arcade_cornice":{"a":2,"b":2,"k":"plain"},"gw_arcades:arcade_pier":{"a":1,"b":1,"k":"plain"},"gw_arcades:arch_crown":{"a":2,"b":2,"k":"plain"},"gw_arcades:arch_left":{"a":4,"b":4,"k":"plain"},"gw_arcades:arch_right":{"a":4,"b":4,"k":"plain"},"gw_arcades:cornice_corner":{"a":4,"b":4,"k":"plain"},"gw_arcades:pier_base":{"a":1,"b":1,"k":"plain"},"gw_arcades:pier_impost":{"a":1,"b":1,"k":"plain"},"gw_climbworks:access_platform":{"a":2,"b":2,"k":"plain"},"gw_climbworks:landing_ladder":{"a":4,"b":4,"k":"ladder"},"gw_climbworks:platform_railing":{"a":4,"b":4,"k":"plain"},"gw_climbworks:platform_support":{"a":2,"b":2,"k":"plain"},"gw_climbworks:railing_corner":{"a":4,"b":4,"k":"plain"},"gw_climbworks:reinforced_ladder":{"a":4,"b":4,"k":"ladder"},"gw_climbworks:wide_ladder":{"a":4,"b":4,"k":"ladder"},"gw_climbworks:workshop_ladder":{"a":4,"b":4,"k":"ladder"},"gw_conservatory:clerestory":{"a":2,"b":2,"k":"plain"},"gw_conservatory:conservatory_wall":{"a":2,"b":2,"k":"plain"},"gw_conservatory:glass_canopy":{"a":4,"b":4,"k":"plain"},"gw_conservatory:glass_roof":{"a":1,"b":1,"k":"plain"},"gw_conservatory:glazed_corner":{"a":4,"b":4,"k":"plain"},"gw_conservatory:glazing_post":{"a":1,"b":1,"k":"plain"},"gw_conservatory:low_glass_wall":{"a":2,"b":2,"k":"plain"},"gw_conservatory:mullioned_window":{"a":2,"b":2,"k":"plain"},"gw_gallery:exhibit_pedestal":{"a":1,"b":1,"k":"gallery"},"gw_gallery:gallery_niche":{"a":4,"b":4,"k":"gallery"},"gw_gallery:low_plinth":{"a":1,"b":1,"k":"gallery"},"gw_gallery:tabletop_stand":{"a":1,"b":1,"k":"gallery"},"gw_gardens:birdbath":{"a":1,"b":1,"k":"plain"},"gw_gardens:garden_border":{"a":4,"b":4,"k":"plain"},"gw_gardens:pergola_canopy":{"a":2,"b":2,"k":"plain"},"gw_gardens:pergola_post":{"a":2,"b":2,"k":"plain"},"gw_gardens:raised_bed":{"a":1,"b":1,"k":"plain"},"gw_gardens:stepping_stones":{"a":4,"b":4,"k":"plain"},"gw_gardens:trellis_panel":{"a":4,"b":4,"k":"plain"},"gw_gardens:window_box":{"a":4,"b":4,"k":"plain"},"gw_hearthworks:chimney_cap":{"a":1,"b":1,"k":"plain"},"gw_hearthworks:chimney_stack":{"a":1,"b":1,"k":"plain"},"gw_hearthworks:compact_furnace":{"a":4,"b":4,"k":"furnace"},"gw_hearthworks:flue_elbow":{"a":4,"b":4,"k":"plain"},"gw_hearthworks:forge_hearth":{"a":4,"b":4,"k":"furnace"},"gw_hearthworks:hearth_oven":{"a":4,"b":4,"k":"furnace"},"gw_hearthworks:hearth_plinth":{"a":1,"b":1,"k":"plain"},"gw_hearthworks:tall_stove":{"a":4,"b":4,"k":"furnace"},"gw_industry:catwalk":{"a":4,"b":4,"k":"plain"},"gw_industry:i_beam":{"a":2,"b":2,"k":"plain"},"gw_industry:pipe_elbow":{"a":4,"b":4,"k":"plain"},"gw_industry:pipe_junction":{"a":2,"b":2,"k":"plain"},"gw_industry:pipe_straight":{"a":1,"b":1,"k":"plain"},"gw_industry:reinforced_footing":{"a":1,"b":1,"k":"plain"},"gw_industry:valve_housing":{"a":4,"b":4,"k":"plain"},"gw_industry:vent_grille":{"a":4,"b":4,"k":"plain"},"gw_interiors:bar_stool":{"a":1,"b":1,"k":"plain"},"gw_interiors:bedside_shelf":{"a":4,"b":4,"k":"plain"},"gw_interiors:coffee_table":{"a":1,"b":1,"k":"plain"},"gw_interiors:display_plinth":{"a":1,"b":1,"k":"plain"},"gw_interiors:kitchen_counter":{"a":1,"b":1,"k":"plain"},"gw_interiors:room_divider":{"a":2,"b":2,"k":"plain"},"gw_interiors:wall_cubby":{"a":4,"b":4,"k":"plain"},"gw_interiors:writing_desk":{"a":4,"b":4,"k":"plain"},"gw_lighting:beacon_cage":{"a":1,"b":1,"k":"lighting"},"gw_lighting:bollard":{"a":1,"b":1,"k":"lighting"},"gw_lighting:ceiling_pendant":{"a":1,"b":1,"k":"lighting"},"gw_lighting:courtyard_lantern":{"a":1,"b":1,"k":"lighting"},"gw_lighting:desk_lamp":{"a":4,"b":4,"k":"lighting"},"gw_lighting:floor_uplight":{"a":1,"b":1,"k":"lighting"},"gw_lighting:gallery_light":{"a":4,"b":4,"k":"lighting"},"gw_lighting:wall_sconce":{"a":4,"b":4,"k":"lighting"},"gw_passageways:arched_gate":{"a":4,"b":4,"k":"gate"},"gw_passageways:entrance_lintel":{"a":2,"b":2,"k":"plain"},"gw_passageways:entrance_post":{"a":1,"b":1,"k":"plain"},"gw_passageways:lattice_gate":{"a":2,"b":4,"k":"gate"},"gw_passageways:picket_gate":{"a":2,"b":4,"k":"gate"},"gw_passageways:post_finial":{"a":1,"b":1,"k":"plain"},"gw_passageways:screen_panel":{"a":2,"b":2,"k":"plain"},"gw_passageways:slatted_gate":{"a":2,"b":4,"k":"gate"},"gw_pergolas:pergola_beam":{"a":2,"b":2,"k":"plain"},"gw_pergolas:pergola_beam_corner":{"a":4,"b":4,"k":"plain"},"gw_pergolas:pergola_capital":{"a":2,"b":2,"k":"plain"},"gw_pergolas:pergola_foot":{"a":1,"b":1,"k":"plain"},"gw_pergolas:pergola_post":{"a":1,"b":1,"k":"plain"},"gw_pergolas:pergola_roof_slats":{"a":2,"b":2,"k":"plain"},"gw_pergolas:trellis_corner":{"a":4,"b":4,"k":"plain"},"gw_pergolas:trellis_panel":{"a":4,"b":4,"k":"plain"},"gw_roofs:chimney":{"a":1,"b":1,"k":"plain"},"gw_roofs:eave":{"a":4,"b":4,"k":"plain"},"gw_roofs:gable_vent":{"a":2,"b":2,"k":"plain"},"gw_roofs:gutter":{"a":4,"b":4,"k":"plain"},"gw_roofs:ridge_finial":{"a":2,"b":2,"k":"plain"},"gw_roofs:roof_corner":{"a":4,"b":4,"k":"plain"},"gw_roofs:roof_valley":{"a":4,"b":4,"k":"plain"},"gw_roofs:shallow_roof":{"a":4,"b":4,"k":"plain"},"gw_shutters:board_shutter":{"a":2,"b":4,"k":"gate"},"gw_shutters:lattice_shutter":{"a":4,"b":4,"k":"gate"},"gw_shutters:louvered_shutter":{"a":2,"b":4,"k":"gate"},"gw_shutters:paneled_shutter":{"a":2,"b":4,"k":"gate"},"gw_shutters:window_box":{"a":4,"b":4,"k":"plain"},"gw_shutters:window_frame":{"a":2,"b":2,"k":"plain"},"gw_shutters:window_pediment":{"a":4,"b":4,"k":"plain"},"gw_shutters:window_sill":{"a":4,"b":4,"k":"plain"},"gw_signalworks:bulkhead_lamp":{"a":4,"b":4,"k":"signal"},"gw_signalworks:floor_marker":{"a":2,"b":2,"k":"signal"},"gw_signalworks:gatepost_lamp":{"a":1,"b":1,"k":"signal"},"gw_signalworks:pendant_ring":{"a":1,"b":1,"k":"signal"},"gw_signalworks:signal_totem":{"a":1,"b":1,"k":"signal"},"gw_signalworks:strip_light":{"a":2,"b":2,"k":"signal"},"gw_signalworks:wall_indicator":{"a":4,"b":4,"k":"signal"},"gw_signalworks:worksite_beacon":{"a":1,"b":1,"k":"signal"},"gw_stonework:baluster":{"a":1,"b":1,"k":"plain"},"gw_stonework:cornice":{"a":4,"b":4,"k":"plain"},"gw_stonework:crenellation":{"a":2,"b":2,"k":"plain"},"gw_stonework:fluted_column":{"a":1,"b":1,"k":"plain"},"gw_stonework:keystone":{"a":1,"b":1,"k":"plain"},"gw_stonework:ornate_capital":{"a":1,"b":1,"k":"plain"},"gw_stonework:pedestal":{"a":1,"b":1,"k":"plain"},"gw_stonework:wall_relief":{"a":4,"b":4,"k":"plain"},"gw_storage:cabinet":{"a":4,"b":4,"k":"storage"},"gw_storage:double_drawer":{"a":4,"b":4,"k":"storage"},"gw_storage:locker":{"a":4,"b":4,"k":"storage"},"gw_storage:pantry":{"a":4,"b":4,"k":"storage"},"gw_storage:sideboard":{"a":4,"b":4,"k":"storage"},"gw_storage:storage_bench":{"a":4,"b":4,"k":"storage"},"gw_storage:tool_chest":{"a":4,"b":4,"k":"storage"},"gw_storage:wall_cupboard":{"a":4,"b":4,"k":"storage"},"gw_terraces:balcony_corbel":{"a":4,"b":4,"k":"plain"},"gw_terraces:balcony_deck":{"a":2,"b":2,"k":"plain"},"gw_terraces:parapet_corner":{"a":4,"b":4,"k":"plain"},"gw_terraces:solid_parapet":{"a":4,"b":4,"k":"plain"},"gw_terraces:terrace_corner":{"a":4,"b":4,"k":"plain"},"gw_terraces:terrace_end_post":{"a":4,"b":4,"k":"plain"},"gw_terraces:terrace_railing":{"a":4,"b":4,"k":"plain"},"gw_terraces:terrace_step":{"a":4,"b":4,"k":"plain"}};
+    const placed=new Map(),buttons=[];
+    const lowLabel=['Floor','Overhead'];
+    const name=s=>lowLabel[s.level]+' '+coord(s.i);
+    const mark=s=>s.id+'|'+s.face+'|'+s.xyz;
+    const row=s=>[...s.xyz].map((n,i)=>'XYZ'[i]+' '+(!position.value.trim()&&n>0?'+':'')+n).join('   ');
+    const action=s=>'Look '+s.look.toLowerCase()+' to place · Faces '+s.face.toLowerCase();
+    const note=s=>{
+      const data=variants[byId.get(s.id).shape];
+      const parts=[];
+      if(data.k==='gate')parts.push(gatesOpen?'Open it after placing.':'Check that it is closed.');
+      if(data.k==='signal')parts.push(lit?'Supply redstone power.':'Keep it unpowered.');
+      if(data.k==='furnace')parts.push(lit?'The lit model needs an active furnace.':'The preview shows the inactive furnace.');
+      if(data.k==='lighting')parts.push('Lamplight stays lit.');
+      const period=(gatesOpen&&data.k==='gate'||lit&&['signal','furnace'].includes(data.k))?data.b:data.a;
+      if(period===1)parts.push('All four turns have the same shape.');
+      if(period===2)parts.push('A half turn has the same shape.');
+      return parts.join(' ');
+    };
+    let steps=[],shown=0,revision=0,fileID,previousOrigin='';
+    const done=s=>placed.get(s.key)===mark(s);
+    function hideCopy(){
+      revision++;
+      status.textContent='';
+      get('fallback').hidden=true;
+      get('fallback').value='';
+    }
+    function show(key){
+      hideCopy();
+      const found=steps.findIndex(s=>s.key===key);
+      shown=found<0?0:found;
+      const step=steps[shown];
+      if(!step)return;
+      const count=steps.filter(done).length;
+      get('progress').textContent=count+' of '+steps.length+' placed';
+      for(const [id,n] of [['floor',0],['upper',1]]){
+        const b=get(id);
+        b.disabled=!steps.some(s=>s.level===n);
+        b.setAttribute('aria-pressed',String(step.level===n));
+      }
+      const names=steps.filter(s=>s.level===step.level);
+      for(const [i,b]of buttons.entries()){
+        const s=names.find(r=>r.i===i);
+        b.disabled=!s;
+        b.textContent=(s&&done(s)?'✓ ':'')+coord(i);
+        b.dataset.done=String(!!s&&done(s));
+        b.setAttribute('aria-pressed',String(step.i===i));
+        b.title=s?[name(s),caption(byId.get(s.id)),row(s),action(s),done(s)?'Placed':'To place'].join(' · '):coord(i)+' · Empty';
+        b.setAttribute('aria-label',b.title);
+      }
+      get('head').textContent='Step '+(shown+1)+' of '+steps.length+' · '+name(step);
+      const p=byId.get(step.id),panel=get('piece');
+      panel.replaceChildren();
+      addModel(panel,p,45+90*((view+turns[step.key])%4));
+      make('strong',caption(p),panel);
+      get('where').textContent=(position.value.trim()?'Block':'Offset')+' · '+row(step);
+      get('facing').textContent=action(step)+'. '+note(step);
+      get('done').textContent=done(step)?'Undo placement':'Mark placed';
+      get('prev').disabled=shown===0;
+      get('next').disabled=shown===steps.length-1;
+      get('reset').disabled=!count;
+      const url=new URL('/workshop/',location.origin);
+      url.searchParams.set('file',file.id);url.searchParams.set('piece',step.id);
+      get('recipe').href=url.href;
+    }
+    function update(key=steps[shown]?.key){
+      hideCopy();
+      const xyz=anchorOf(position.value);
+      const result=buildRoute([cells,upper],turns,bearing,xyz||[0,0,0]);
+      steps=result.steps;
+      heading.value=String(bearing);
+      get('progress').textContent='';
+      get('empty').hidden=!!steps.length;get('body').hidden=!steps.length;
+      if(!steps.length){placed.clear();return;}
+      const valid=!!xyz&&!steps.some(s=>s.xyz.some(n=>Math.abs(n)>30000000));
+      get('route').hidden=valid===false;
+      get('error').hidden=valid;
+      get('error').textContent=valid?'':'Enter three whole numbers separated by spaces or commas. Keep each block within ±30,000,000. Clear the field to see offsets.';
+      position.setAttribute('aria-invalid',String(!valid));
+      get('size').textContent=result.bounds.map((n,i)=>'XYZ'[i]+' '+n).join(' · ');
+      get('fit').href='https://wiki.mcmods.esmp.app/mods/grand-workshop/?plot='+result.plot+'#survey-a-build';
+      if(!valid)return;
+      const origin=position.value.trim()?xyz.join(','):'relative';
+      if(fileID!==file.id||origin!==previousOrigin)placed.clear();
+      fileID=file.id;previousOrigin=origin;
+      for(const [i,v]of placed)if(!steps.some(s=>s.key===i&&mark(s)===v))placed.delete(i);
+      get('axis').textContent='A1 to F1 · '+directions[(bearing+1)%4]+'   /   A1 to A6 · '+directions[(bearing+2)%4];
+      const extra=position.value.trim()?' with coordinates':'';
+      get('copy').textContent='Copy steps'+extra;
+      get('save').textContent='Save text file'+extra;
+      show(key);
+    }
+    function text(){
+      const lines=['Grand Workshop Complete · '+label(file),link().href,
+        position.value.trim()?'Floor A1 · '+anchorOf(position.value).join(' '):'Offsets from Floor A1 · X 0   Y 0   Z 0',
+        get('axis').textContent,'Occupied span · '+get('size').textContent,
+        'Use the placement block above the supporting floor. Check height, support and access.',
+        'Architect’s Mallet turns clockwise. Sneak to turn the other way.',''];
+      for(const s of steps)lines.push((done(s)?'[x] ':'[ ] ')+name(s)+' · '+caption(byId.get(s.id)),
+        row(s)+' · '+action(s),s.id,...(note(s)?[note(s)]:[]),'');
+      lines.push('Materials',bill.href);
+      return lines.join('\n');
+    }
+    for(let i=0;i<36;i++){
+      const button=make('button',coord(i),board);
+      button.type='button';
+      button.onclick=()=>show(steps[shown].level*36+i);
+      buttons.push(button);
+    }
+    for(const [id,n]of [['floor',0],['upper',1]])get(id).onclick=()=>show(steps.find(s=>s.level===n).key);
+    for(const [id,delta]of [['left',-1],['right',1]])get(id).onclick=()=>rotatePiece(steps[shown].key,delta);
+    get('next').onclick=()=>show(steps[shown+1].key);
+    get('prev').onclick=()=>show(steps[shown-1].key);
+    get('reset').onclick=()=>{placed.clear();show(steps[0].key)};
+    get('done').onclick=()=>{
+      const s=steps[shown];
+      if(done(s)){placed.delete(s.key);show(s.key);return;}
+      placed.set(s.key,mark(s));
+      const next=steps.slice(shown+1).concat(steps.slice(0,shown)).find(v=>!done(v));
+      show(next?.key??s.key);
+      if(!next)status.textContent='Every planned piece is checked off.';
+    };
+    get('copy').onclick=async()=>{
+      const value=text(),token=++revision;
+      try{
+        await navigator.clipboard.writeText(value);
+        if(token===revision)status.textContent='Build steps copied.';
+      }catch{
+        if(token!==revision)return;
+        const area=get('fallback');
+        area.value=value;area.hidden=false;area.focus();area.select();
+        status.textContent='Copy the selected steps.';
+      }
+    };
+    get('save').onclick=()=>{
+      const blob=new Blob([text()],{type:'text/plain;charset=utf-8'});
+      const url=URL.createObjectURL(blob),a=make('a');
+      a.href=url;
+      a.download='Workshop-'+file.id+'-build.txt';
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),2000);
+    };
+    position.addEventListener('input',()=>update());
+    heading.onchange=()=>{
+      bearing=Number(heading.value);
+      refresh('Changed the world direction. The camera stays in place.');
+    };
+    return {update};
+  }
+  const guide=buildingGuide();
   function displayFiles() {
     for (const current of [true,false]) {
       const group = make('optgroup','',select);
@@ -113,7 +298,7 @@
     clearSearch();
     piece = p;
     active = high(p) ? 2 : 0;
-    erasing = false;
+    spinning = erasing = false;
     palette(fromShelf);
     refresh('Choose a '+(active ? 'square overhead.' : 'floor square.'));
   }
@@ -200,23 +385,23 @@
   }
   function describe(i) {
     const id = here()[i];
-    return levels[active]+' '+coord(i)+' · '+(id ? caption(byId.get(id)) : 'Empty');
+    return levels[active]+' '+coord(i)+' · '+(id ? 'Faces '+directions[(2+bearing+turns[i+(active===2?36:0)])%4]+' · '+caption(byId.get(id)) : 'Empty');
   }
   let drawn = 0;
   function draw() {
     const request = ++drawn;
     const i = hover < 0 ? focus : hover;
     $('room-pos').textContent = active === 1 || i < 0 ? '' : describe(i);
-    const ghost = erasing || active === 1 || hover < 0 ? null : piece.id;
+    const ghost = spinning || erasing || active === 1 || hover < 0 || here()[hover]===piece.id ? null : piece.id;
     if (!renderer) {
       message('The model preview couldn’t load. Use Place by square below to edit the room.');
       return;
     }
-    renderer.draw(map,cells,{view,focus,hover,ghost,activeLayer:active,upper,lit,file:file.id,open:gatesOpen}).catch(() => false).then(ok => {
+    renderer.draw(map,cells,{view,focus,hover,ghost,activeLayer:active,upper,lit,turns:turns.slice(),file:file.id,open:gatesOpen}).catch(() => false).then(ok => {
       if (!ok && drawn===request) message('The model preview couldn’t load. Use Place by square below to edit the room.');
     });
   }
-  const link = () => plan.encode(file,piece,cells,view,method.value,upper,lit,gatesOpen);
+  const link = () => plan.encode(file,piece,cells,view,method.value,upper,lit,gatesOpen,turns,bearing);
   let retry;
   function showAddress() {
     clearTimeout(retry);
@@ -267,6 +452,7 @@
     $('room-picked').title = ambiguous(piece) ? piece.id : '';
     $('room-prompt').textContent = active === 1
       ? 'Overhead pieces sit two blocks above the floor. Choose a layer to edit.'
+      : spinning ? 'Select an occupied square to turn it clockwise. Use R or Shift + R on the preview to turn either way.'
       : erasing ? 'Select a square to remove its piece. Press Erase again to place pieces.'
       : (active === 2 ? 'Overhead' : 'Floor')+' · '+(active === (high(piece) ? 2 : 0)
           ? 'Tap a square to place or replace a piece.'
@@ -274,6 +460,8 @@
     for (const b of layerButtons) b.setAttribute('aria-pressed',String(+b.dataset.layer === active));
     $('room-erase').setAttribute('aria-pressed',String(erasing));
     $('room-erase').disabled = active === 1;
+    $('room-spin').disabled = active === 1;
+    $('room-spin').setAttribute('aria-pressed',String(spinning));
     $('room-power').setAttribute('aria-pressed',String(lit));
     $('room-power').textContent = lit ? 'Lights on' : 'Lights off';
     $('room-gates').setAttribute('aria-pressed',String(gatesOpen));
@@ -289,13 +477,14 @@
     bill.setAttribute('aria-label','View materials for '+total+(total===1?' piece':' pieces')+' in a new tab');
     map.dataset.readonly = String(active===1);
     map.setAttribute('aria-label',active===1 ? 'Full view of both layers. Select Floor or Overhead to edit.' :
-      levels[active]+' · Six by six room. Move with arrow keys. Press Enter to place, Delete to remove.');
+      levels[active]+' · Six by six room. Move with arrow keys. Enter uses your tool. R turns clockwise, Shift + R turns back. Delete removes.');
     [...$('room-grid').children].forEach((b,i) => {
       b.disabled = active === 1;
       b.dataset.filled = String(active !== 1 && !!here()[i]);
       b.title = active===1 ? 'Choose Floor or Overhead' : describe(i);
       b.setAttribute('aria-label',b.title);
     });
+    guide.update();
     message(text||'');
     draw();
   }
@@ -308,26 +497,38 @@
     if (!from.length) return;
     const previous = from.pop();
     to.push(state(!!previous.piece));
-    ({cells,upper,active} = previous);
+    ({cells,upper,active,turns} = previous);
     method.value = previous.method;
     if (previous.piece) {
       clearSearch();
       ({view,piece} = previous);
       palette();
     }
-    erasing = false;
+    spinning = erasing = false;
     focus = hover = -1;
     listStock();
     refresh(report);
   }
+  function rotatePiece(key,delta) {
+    const idx=key%36,plane=key<36?cells:upper;
+    if(!plane[idx]){message('Place a piece here before turning it.');return;}
+    record();
+    turns[key]=(turns[key]+delta+4)%4;
+    refresh((key>=36?'Overhead ':'Floor ')+coord(idx)+' now faces '+directions[(2+bearing+turns[key])%4].toLowerCase()+'.');
+    guide.update(key);
+  }
   function place(i,remove=erasing) {
     if (active===1 || i<0 || i>=36) return;
+    const key=i+(active===2?36:0);
+    if(spinning&&!remove)return rotatePiece(key,1);
     const target = remove ? null : piece.id;
     if (here()[i] === target) { message(describe(i)); return; }
     record();
     here()[i] = target;
+    turns[key]=0;
     listStock();
     refresh(describe(i));
+    if(target)guide.update(key);
   }
   function turn(delta) {
     view = (view+delta+4)%4;
@@ -338,9 +539,10 @@
     if (!initial) record(true);
     cells = blank();
     upper = blank();
+    turns=Array(72).fill(0);
     view = 0;
     active = 0;
-    erasing = false;
+    spinning = erasing = false;
     focus = hover = -1;
     const put = (n,slots,layer=cells) => { for (const i of slots) layer[i] = pieces[n].id; };
     clearSearch();
@@ -394,7 +596,7 @@
   }
   function setLayer(level) {
     active = level;
-    erasing = false;
+    spinning = erasing = false;
     hover = focus = -1;
     refresh(levels[active]+(active===1 ? '.' : ' selected.'));
   }
@@ -410,6 +612,8 @@
     if (loaded) {
       ({cells,upper,view,file,piece,lit,open:gatesOpen} = loaded);
       method.value = loaded.method;
+      turns=loaded.turns||turns;
+      bearing=loaded.bearing||0;
       active = upper.some(Boolean) ? 1 : high(piece) ? 2 : 0;
     } else if (!invalid) {
       load('studio',true);
@@ -452,7 +656,13 @@
     repaint();
     refresh(gatesOpen ? 'Showing open gates and shutters.' : 'Showing closed gates and shutters.');
   });
+  $('room-spin').addEventListener('click',() => {
+    erasing=false;
+    spinning=!spinning;
+    refresh(spinning ? 'Tap a placed piece to turn it clockwise.' : 'Placing '+caption(piece)+'.');
+  });
   $('room-erase').addEventListener('click',() => {
+    spinning=false;
     erasing = !erasing;
     refresh(erasing ? 'Erase is on.' : 'Placing '+caption(piece)+'.');
   });
@@ -462,8 +672,9 @@
     record();
     cells = blank();
     upper = blank();
+    turns=Array(72).fill(0);
     active = high(piece) ? 2 : 0;
-    erasing = false;
+    spinning = erasing = false;
     focus = hover = -1;
     listStock();
     refresh('Both layers cleared. Undo to bring them back.');
@@ -497,6 +708,12 @@
   map.addEventListener('keydown',ev => {
     if (ev.altKey || ev.metaKey || ev.ctrlKey || active===1) return;
     const key = ev.key;
+    if(ev.key.toLowerCase()==='r'){
+      ev.preventDefault();
+      if(focus<0)focus=hover>=0?hover:0;
+      hover=-1;
+      return rotatePiece(focus+(active===2?36:0),ev.shiftKey?-1:1);
+    }
     if (!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','Enter','Delete','Backspace'].includes(key)) return;
     ev.preventDefault();
     hover = -1;

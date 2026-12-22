@@ -65,11 +65,17 @@ window.workshopRoomPlan = function (data) {
     return layer;
   }
 
-  function encode(file, piece, cells, view, method, upper = empty(), lit = true, open = false) {
+  function encode(file, piece, cells, view, method, upper = empty(), lit = true, open = false, turns = Array(72).fill(0), bearing = 0) {
     const route = profile(file, cells, upper, method);
     if (!route || route.method !== method || !piece || designs.get(piece.id) !== piece ||
         !Number.isInteger(view) || view < 0 || view > 3 ||
         typeof lit !== 'boolean' || typeof open !== 'boolean') return null;
+    if (!Array.isArray(turns) || turns.length!==72 || !Number.isInteger(bearing) || bearing<0 || bearing>3) return null;
+    const stacked=cells.concat(upper);
+    for(let i=0;i<72;i++){
+      const n=turns[i];
+      if(!Number.isInteger(n) || n<0 || n>3 || (n && !stacked[i]))return null;
+    }
     const url = link('/workshop/room/', file, piece);
     url.searchParams.set('layout', pack(cells, route.prefix));
     if (upper.some(occupied)) url.searchParams.set('upper', pack(upper, route.prefix));
@@ -77,6 +83,9 @@ window.workshopRoomPlan = function (data) {
     url.searchParams.set('method', method);
     if (!lit) url.searchParams.set('lit', '0');
     if (open) url.searchParams.set('open', '1');
+    // Keep every original unturned link intact, including its material-list version.
+    if(turns.some(Boolean))url.searchParams.set('turns',turns.join(''));
+    if(bearing)url.searchParams.set('bearing',String(bearing));
     return url;
   }
 
@@ -96,14 +105,27 @@ window.workshopRoomPlan = function (data) {
     const view = q.get('view'), method = q.get('method');
     const hasUpper = q.has('upper'), lit = !q.has('lit'), open = q.has('open');
     if ((!lit && q.get('lit') !== '0') || (open && q.get('open') !== '1')) return null;
-    if (keys.length !== 5 + Number(hasUpper) + Number(!lit) + Number(open) || !/^[0-3]$/.test(view)) return null;
+    const spun=q.has('turns'), rotated=q.has('bearing');
+    if (keys.length !== 5 + Number(spun) + Number(rotated) + Number(hasUpper) + Number(!lit) + Number(open) || !/^[0-3]$/.test(view)) return null;
     const layout = q.get('layout'), overhead = q.get('upper');
     const cells = unpack(layout), upper = hasUpper ? unpack(overhead) : empty();
     if (!cells || !upper || (hasUpper && !upper.some(occupied))) return null;
     const route = profile(file, cells, upper, method);
     if (!route || route.method !== method || !layout.startsWith(route.prefix) ||
         (hasUpper && !overhead.startsWith(route.prefix))) return null;
-    return {file, piece, cells, upper, view: Number(view), method, lit, open};
+    const decoded={file, piece, cells, upper, view:Number(view), method, lit, open};
+    if(spun) {
+      const rawTurns=q.get('turns');
+      if(!/^[0-3]{72}$/.test(rawTurns)||!/[1-3]/.test(rawTurns))return null;
+      const stacked=cells.concat(upper);
+      decoded.turns=Array.from(rawTurns,Number);
+      if(decoded.turns.some((t,i)=>t&&!stacked[i]))return null;
+    }
+    if(rotated) {
+      if(!/^[1-3]$/.test(q.get('bearing')))return null;
+      decoded.bearing=Number(q.get('bearing'));
+    }
+    return decoded;
   }
 
   function materials(file, piece, cells, method, upper = empty()) {
