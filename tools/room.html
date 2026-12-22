@@ -1,4 +1,4 @@
-<p class="crumbs"><a href="/#projects">Downloads</a> / <a href="/projects/grand-workshop/?edition=Complete">Grand Workshop Complete</a> / <a href="/workshop/">Recipes</a> / Room planner</p>
+<p class="crumbs"><a href="/#projects">Downloads</a> / <a href="/projects/grand-workshop/?edition=Complete">Grand Workshop Complete</a> / <a id="room-recipes" href="/workshop/">Recipes</a> / Room planner</p>
 <article class="room">
   <header class="room-top">
     <div><h1>Plan a Workshop room</h1>
@@ -7,8 +7,8 @@
     <label>Complete file<select id="room-file" autocomplete="off"></select></label>
   </header>
   <noscript>Turn on JavaScript for the room planner or <a href="https://wiki.mcmods.esmp.app/mods/grand-workshop/#make-your-first-piece">read the crafting guide</a>.</noscript>
+  <p id="room-alert" role="alert" hidden>We couldn’t read this room link. Check the full address or choose a Complete file above to start a new room.</p>
   <div id="room-editor" hidden>
-    <p id="room-alert" role="alert" hidden>We couldn’t read this room link. Check the full address or <a href="/workshop/room/">start with the example</a>.</p>
     <div class="room-split">
       <section class="room-board" aria-label="Room layout">
         <div class="room-bar">
@@ -63,6 +63,7 @@
       <button type="button" id="room-load">Load layout</button>
       <label>Recipes<select id="room-method" autocomplete="off"><option value="table">Worktables</option><option value="grid">Crafting grids</option><option value="direct" hidden>Direct recipes</option></select></label>
       <a id="room-file-link"></a>
+      <a id="room-install" hidden>Install checklist</a>
     </div>
     <p id="room-rule"></p>
     <p id="room-care" hidden>Use plain ingredients on this earlier file. Worktables can consume named or customized items.</p>

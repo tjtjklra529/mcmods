@@ -69,7 +69,8 @@ def build(plan, index, site):
         files.append(dict(id=number, name=f['filename'], game=game, loader=loader, grid=grid, legacyCost=number in old_costs, channel=f['channel'],
                           download=paths['download'], current=number in selection))
         label = 'See the 80 crafting layouts and worktable recipes' if grid else 'Getting the wrong piece? Choose it at a worktable'
-        notes[number] = f'<p class="requirements piece-guide"><a href="{ROUTE}?file={number}">{label}</a></p>'
+        notes[number] = (f'<p class="requirements piece-guide"><a href="{ROUTE}?file={number}">{label}</a> · '
+                         f'<a data-workshop-room="{number}" href="{ROUTE}room/?file={number}">Plan a room</a></p>')
     planner = json.dumps(complete_catalog(recipes, files), separators=(',', ':'), ensure_ascii=False)
     template = (ROOT / 'tools/pieces.html').read_text(encoding='utf-8')
     content = template.replace('{{PIECES}}', planner.replace('<', '\\u003c').replace('&', '\\u0026'))

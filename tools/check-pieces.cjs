@@ -117,11 +117,15 @@ function sources() {
     assert.equal(new Set(hearth).size,31);
     assert.deepEqual(nums(data.files.map(f=>f.id)),nums(lookup.keys()));
     assert.equal(all(projectPage.d,'a[href^="/workshop/?file="]').length,76);
+    assert.equal(all(projectPage.d,'a[data-workshop-room][href^="/workshop/room/?file="]').length,76);
     assert.equal(all(projectPage.d,'.project-head a[href="/workshop/room/"]').length,1);
     for(const f of project.files) {
       const row = projectPage.get('file-'+f.id);
-      const entry = all(row,'a[href^="/workshop/"]');
-      if(!lookup.has(f.id)) {assert.equal(entry.length,0);continue;}
+      const entry = all(row,'a[href^="/workshop/?file="]');
+      const rooms = all(row,'a[href^="/workshop/room/"]');
+      if(!lookup.has(f.id)) {assert.equal(entry.length+rooms.length,0);continue;}
+      assert.equal(rooms.length,1);
+      assert.equal(rooms[0].getAttribute('href'),'/workshop/room/?file='+f.id);
       assert.equal(entry.length,1);
       assert.equal(entry[0].getAttribute('href'),pathFor(f.id));
       assert.equal(row.querySelector('a.button').href,f.downloadUrl);
@@ -190,6 +194,12 @@ function display(v,f,p) {
   assert.equal(get('requirements').href,base+route+'?edition=Complete#file-'+f.id);
   assert.equal(get('download').href,f.downloadUrl);
   const latest=active(f);
+  assert.equal(get('piece-project').href,get('requirements').href);
+  assert.equal(get('room-entry').hidden,false);
+  assert.equal(get('open-room').href,base+'/workshop/room/?'+new URLSearchParams({file:f.id,piece:p.id}));
+  assert.equal(get('piece-plan').hidden,latest!==f.id);
+  const setup=new URLSearchParams({game:f.gameVersions[0],loader:f.loaders[0],mods:complete});
+  assert.equal(get('piece-install').getAttribute('href'),latest===f.id?'/install/?'+setup+'#downloads':null);
   assert.equal(get('history').hidden,latest===f.id);
   assert.equal(get('newer').hidden,latest===f.id);
   if(latest===f.id) assert.equal(get('newer').getAttribute('href'),null);
@@ -303,6 +313,8 @@ async function deepLinks() {
     try {
       assert(!v.get('bad-choice').hidden && v.get('recipe').hidden,query);
       assert(!v.get('download').hasAttribute('href') && !v.get('requirements').hasAttribute('href'));
+      assert(v.get('room-entry').hidden && v.get('piece-plan').hidden);
+      for(const id of ['open-room','piece-install']) assert(!v.get(id).hasAttribute('href'));
       v.choose('release',9967528);
       v.choose('finish','Walnut');
       v.choose('piece',walnut.id);

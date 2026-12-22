@@ -443,6 +443,13 @@
     selected.searchParams.set('file',file.id);
     selected.searchParams.set('piece',piece.id);
     $('room-recipe').href = selected;
+    $('room-recipes').href = selected;
+    const install = $('room-install');
+    install.hidden = !file.current;
+    if (file.current) {
+      const setup = new URLSearchParams({game:file.game,loader:file.loader,mods:'grand-workshop-complete'});
+      install.href = '/install/?'+setup+'#downloads';
+    } else install.removeAttribute('href');
     $('room-file-link').href = '/projects/grand-workshop/?edition=Complete#file-'+file.id;
     $('room-file-link').textContent = (file.current ? 'Complete' : 'Earlier release')+' #'+file.id+' · Download details';
     $('room-rule').textContent = alternate === 'table'
@@ -610,39 +617,49 @@
     }
     const loaded = plan.decode(location.href.split('#')[0]);
     const invalid = !loaded && !!location.search;
-    file = files.find(f => f.id===9967528) || files.find(f => f.current);
     method.value = 'table';
-    if (loaded) {
-      ({cells,upper,view,file,piece,lit,open:gatesOpen} = loaded);
-      method.value = loaded.method;
-      turns=loaded.turns||turns;
-      bearing=loaded.bearing||0;
-      active = upper.some(Boolean) ? 1 : high(piece) ? 2 : 0;
-    } else if (!invalid) {
-      load('studio',true);
-    } else {
-      piece = pieces[68];
+    if (invalid) {
+      // A damaged link must never offer a different download or a bill for another file.
+      const pick = new Option('Choose a Complete file','');
+      pick.disabled = true;
+      select.prepend(pick);
+      select.value = '';
       $('room-alert').hidden = false;
+      $('room-share').disabled = true;
+      $('room-recipes').removeAttribute('href');
+    } else {
+      file = loaded?.file || files.find(f => f.id===9967528) || files.find(f => f.current);
+      select.value = String(file.id);
+      if (!loaded || loaded.template === 'studio') {
+        load('studio',true);
+      } else {
+        ({cells,upper,view,piece,lit,open:gatesOpen} = loaded);
+        method.value = loaded.method;
+        turns=loaded.turns||turns;
+        bearing=loaded.bearing||0;
+        active = upper.some(Boolean) ? 1 : high(piece) ? 2 : 0;
+      }
     }
-    select.value = String(file.id);
     for (let i=0;i<36;i++) {
       const b = make('button',coord(i),$('room-grid'));
       b.type = 'button';
       b.addEventListener('click',() => place(i));
     }
+    if (invalid) return;
     $('room-editor').hidden = false;
     listStock();
     palette();
-    refresh(invalid ? 'Empty room. Choose a file to begin.' : '',false);
-    if (invalid) {
-      $('room-share').disabled = true;
-      $('room-share').title = 'Choose a file or edit the room first.';
-    }
+    refresh('',false);
   }
   family.addEventListener('change',() => { finishes(); changeCollection(); });
   finish.addEventListener('change',changeCollection);
   select.addEventListener('change',() => {
     file = files.find(f => f.id === +select.value);
+    if (!file) return;
+    if ($('room-editor').hidden) {
+      load('studio',true);
+      $('room-editor').hidden = false;
+    }
     repaint();
     refresh(label(file));
   });

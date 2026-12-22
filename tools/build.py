@@ -1794,6 +1794,11 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
     if label(p["kind"]) == "Mod":
         selection = "?mods=" + guide_slug(p) if p["id"] != 1700306 else ""
         planner = f'<a class="text-link" href="/install/{h(selection)}" data-installer>Plan a mod install</a>'
+    if p["kind"] == "Server plugin":
+        plugin_paths = runpy.run_path(str(ROOT / "tools/plugin_paths.py"))["paths"]
+        planner, plugin_head, plugin_rows = plugin_paths(p, file_index, globals())
+        extra_head += plugin_head
+        checklists = {**checklists, **plugin_rows}
     upgrade = ('<p class="intro" data-carry-upgrade><strong>Before moving a world</strong> · '
                + h(CARRY_UPGRADE) + ' <a href="/cargo/">Find bindles and boats in a backup</a>' + '</p>') if p["id"] == 1720494 else ""
     if p["id"] == 1823067:
@@ -1811,7 +1816,7 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
                     if p["id"] in (1700306, 1700322, 1702292) else "")
     trip_link = ('<a class="text-link" href="/quarry/trip/" data-packing-link>Plan a packing list</a>'
                  if p["id"] == 1720494 else "")
-    room_link = ('<a class="text-link" href="/workshop/room/">Plan a room in Complete</a>'
+    room_link = ('<a class="text-link" href="/workshop/room/" data-room-link>Plan a room in Complete</a>'
                  if p["id"] == 1700306 else "")
     horizon_link = (
         '<a class="text-link" href="https://playhorizon.dev/mods/useful_stuff">Horizon catalog for 26.3</a>'

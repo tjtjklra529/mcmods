@@ -8,6 +8,11 @@ const base='https://mcmods.esmp.app', address=base+'/workshop/room/';
 const html=read('workshop/room/index.html'), recipes=read('workshop/index.html');
 const parse=s=>JSON.parse(s.match(/id="(?:room|piece)-data">(.+?)<\/script>/)[1]);
 const data=parse(html);
+const project = new JSDOM(read('projects/grand-workshop/index.html'),{url:base});
+const plans = new Map(data.files.map(f=>[f.id,project.window.document.getElementById('file-'+f.id)
+  .querySelector('a[data-file-plan]')?.getAttribute('href')||null]));
+project.window.close();
+assert.equal([...plans.values()].filter(Boolean).length,24);
 // Both editors share the complete order. Stored v1 links still use the first 80.
 assert.deepEqual(data,parse(recipes));
 assert.equal(data.files.length,76);
@@ -46,6 +51,10 @@ function open(link){
     assert.equal($('method').selectedOptions[0].disabled,false);
     assert.equal($('care').hidden,!f.legacyCost);
     assert.equal($('file-link').hash,'#file-'+f.id);
+    assert.ok($('file-link').textContent.startsWith((f.current?'Complete':'Earlier release')+' #'+f.id));
+    assert.equal($('install').hidden,!f.current);
+    assert.equal($('install').getAttribute('href'),plans.get(f.id));
+    assert.equal($('recipes').href,$('recipe').href);
     const selected=new URL($('recipe').href).searchParams;
     assert.equal(selected.get('file'),String(f.id));
     if(entries.length){
@@ -240,16 +249,53 @@ try{
   layers(2);square(3);layers(0);choose(stock(chimney),2);
   assert.equal(check().cells.filter(Boolean).length,0);
 }finally{forge.close();}
-for(const bad of ['?file=9967528&piece=x','?file=9967528','?file=9967528&piece=gw_storage:walnut_cabinet&view=1']){
+// A card opens the filled studio. A selected recipe opens a blank board with its own brush.
+let cards=0;
+for(const f of data.files){
+  const test=open(address+'?file='+f.id);
+  try {
+    assert.equal(test.$('editor').hidden,false);
+    assert.equal(test.$('alert').hidden,true);
+    assert.equal(test.$('share').disabled,false);
+    const state=test.check();
+    assert.equal(state.file,f.id);
+    assert.equal(state.cells.filter(Boolean).length,18);
+    assert.equal(state.upper.filter(Boolean).length,0);
+    const plan=test.w.workshopRoomPlan(data);
+    let shared;
+    Object.defineProperty(test.w.navigator,'clipboard',{value:{writeText:href=>{shared=href;}}});
+    test.clicks('share');
+    const decoded=plan.decode(shared);
+    assert.equal(decoded.file.id,f.id);
+    assert.deepEqual([...decoded.cells],state.cells);
+    assert.equal(decoded.method,'table');
+    cards++;
+  } finally {test.close();}
+}
+const empty=open(address+'?file=10269615&piece=gw_storage%3Awalnut_cabinet');
+try{
+  assert.equal(empty.check().cells.filter(Boolean).length,0);
+  assert.equal(empty.$('file').value,'10269615');
+  assert.equal(empty.$('picked').textContent,'Walnut Cabinet');
+} finally {empty.close();}
+const malformed=['?file=9967528&piece=x','?file=99999999','?file=9967528&piece=gw_storage:walnut_cabinet&view=1',
+  '?file=9967528&file=9967528','?file=9967528&file=9366577','?file=9967528&from=x','?file=09967528',
+  '?file=10269619','?file=9983898','?file=','?file=9366577&','?file=9366577&piece='];
+for(const bad of malformed){
   const test=open(address+bad);
   try{
     assert.equal(test.$('alert').hidden,false);
     assert.equal(test.$('share').disabled,true);
-    assert.equal(test.$('bill').hasAttribute('href'),false);
+    assert.equal(test.$('editor').hidden,true);
+    assert.equal(test.$('file').value,'');
+    for(const id of ['bill','install','recipe','recipes','file-link'])assert.equal(test.$(id).hasAttribute('href'),false);
+    test.select('file','9366577');
+    assert.equal(test.$('editor').hidden,false);
+    assert.equal(test.check().file,9366577);
     test.square(5);
     assert.equal(test.$('alert').hidden,true);
     assert.equal(test.$('share').disabled,false);
     test.check();
   }finally{test.close();}
 }
-console.log(JSON.stringify({designs,files,layers:2,malformed:3,maxPieces:72}));
+console.log(JSON.stringify({designs,files,layers:2,cards,malformed:malformed.length,maxPieces:72}));

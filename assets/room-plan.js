@@ -99,6 +99,8 @@ window.workshopRoomPlan = function (data) {
     const keys = [...q.keys()];
     if (url.search.slice(1).split('&').length !== keys.length || new Set(keys).size !== keys.length) return null;
     const file = releases.get(q.get('file'));
+    // A project card requests the sample room. A link from a recipe starts empty.
+    if (file && keys.length === 1) return {file, template:'studio'};
     const piece = designs.get(q.get('piece'));
     if (!file || !piece) return null;
     if (keys.length === 2) return {file, piece, cells: empty(), upper: empty(), view: 0, method: 'table', lit: true, open: false};

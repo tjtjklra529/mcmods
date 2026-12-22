@@ -165,16 +165,22 @@
     const valid = file && p && p.material === finish.value && p.slug===collection.value;
     $('bad-choice').hidden = Boolean(valid);
     $('recipe').hidden = !valid;
-    const room = new URL('/workshop/room/',location.origin);
-    if (valid) {
-      room.searchParams.set('file',file.id);
-      room.searchParams.set('piece',p.id);
-    }
-    $('open-room').href = room;
+    $('room-entry').hidden = !valid;
+    $('piece-project').href = '/projects/grand-workshop/?edition=Complete'+(valid ? '#file-'+file.id : '');
+    $('piece-plan').hidden = !valid || !file.current;
+    $('piece-install').removeAttribute('href');
     if (!valid) {
-      for(const id of ['download','guide','requirements','newer'])$(id).removeAttribute('href');
+      for(const id of ['download','guide','requirements','newer','open-room'])$(id).removeAttribute('href');
       if (list) list(null,null,null,false);
       return;
+    }
+    const room = new URL('/workshop/room/',location.origin);
+    room.searchParams.set('file',file.id);
+    room.searchParams.set('piece',p.id);
+    $('open-room').href = room;
+    if (file.current) {
+      const setup = new URLSearchParams({game:file.game,loader:file.loader,mods:'grand-workshop-complete'});
+      $('piece-install').href = '/install/?'+setup+'#downloads';
     }
     const name=title(p);
     const material=p.base.endsWith(' Planks')?p.base.slice(0,-1):p.base;

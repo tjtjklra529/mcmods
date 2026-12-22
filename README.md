@@ -249,3 +249,11 @@ Run `node tools/check-download-links.cjs` to check project IDs and pasted addres
 Open a file number or its direct file link on a mod page. A current file links to its own install checklist. Earlier files keep their published requirements. For Carry & Quarry, [choose a release](https://mcmods.esmp.app/projects/carry-quarry/) to open its recipes or packing list. Each file has a direct packing link, including older versions. The checklist appears only for an exact match in the installer.
 
 Run `node tools/check-selected-file.cjs` with jsdom to check the file links, install choices and historical loader requirements. The archived Java values come from the corresponding Fabric descriptors. The existing export loader table supplies their loader minimums.
+
+## Choose a Complete file or a server setup
+
+Open [Quilt 1.21 Complete](https://mcmods.esmp.app/projects/grand-workshop/?q=10269615) and select **Plan a room**. The room, materials and download details use the same release. A file-only room link opens the studio. A piece link starts with an empty room and that piece in hand. Shared layouts keep both layers. An earlier file can use different recipes and can need plain ingredients. Only the current file for each game and loader links to the installer.
+
+On each of the three plugin project pages, choose a game version and server platform to narrow the setup links. A setup includes the exact server JAR and compatible optional artwork. The Cinder Tyrant client HUD is optional. Players can join without it.
+
+Run `node tools/check-workshop-links.cjs` and `node tools/check-plugin-paths.cjs` with jsdom after regenerating the site.

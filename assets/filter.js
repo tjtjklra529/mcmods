@@ -569,6 +569,8 @@
   // A file search and a #file- link can select a release without setting either dropdown.
   const projectInstaller = document.querySelector('.project-head [data-installer]');
   const initialInstall = projectInstaller?.getAttribute('href');
+  const pluginPlanner = document.querySelector('[data-plugin-planner]');
+  const room = document.querySelector('[data-room-link]');
   const trip = document.querySelector('[data-packing-link]');
   function fileActions(game, loader, edition, conflict) {
     if (!projectInstaller) return;
@@ -577,6 +579,16 @@
     const pinned = anchor && !anchor.hidden && rows.includes(anchor);
     const chosen = pinned ? anchor : visible.length === 1 ? visible[0] : null;
     const player = chosen?.dataset.role === 'Primary' && !conflict;
+    if (room) {
+      // Only a Complete JAR has a reviewed set of models and recipes.
+      const link = player && chosen.querySelector('[data-workshop-room]');
+      const filtered = controls.some(control => control.value);
+      room.hidden = Boolean(conflict || (chosen ? !link : !visible.some(row => row.querySelector('[data-workshop-room]'))));
+      room.textContent = link ? 'Plan a room · #' + link.dataset.workshopRoom :
+        filtered ? 'Choose a Complete file to plan a room' : 'Plan a room in Complete';
+      if (room.hidden) room.removeAttribute('href');
+      else room.href = link ? link.href : filtered ? '#files' : '/workshop/room/';
+    }
     if (trip) {
       const packing = player && chosen.querySelector('[data-quarry-trip]');
       const filtered = controls.some(control => control.value);
@@ -653,7 +665,7 @@
     const selectedGame = typed.game || form.elements.namedItem('game')?.value;
     const selectedLoader = typed.loader || form.elements.namedItem('loader')?.value;
     // The server picker uses the same typed platform and conflict rules as the release list.
-    if (document.querySelector('[data-server-plan]')) {
+    if (document.querySelector('[data-server-plan], [data-plugin-planner]')) {
       form.dataset.serverFilter = JSON.stringify({game: selectedGame, server: selectedLoader,
         searching: Boolean(requestedRows || words.length), conflict});
     }
@@ -911,11 +923,12 @@
       if (url.href !== location.href) history.replaceState(history.state, '', url);
     }
     fileActions(selectedGame, selectedLoader, typed.edition || form.elements.namedItem('edition')?.value, conflict);
+    if (pluginPlanner) form.dispatchEvent(new Event('pluginfilter'));
   }
   let filteredFile;
   window.addEventListener('hashchange', () => {
     filteredFile = null;
-    if (projectInstaller) filter(false);
+    if (projectInstaller || pluginPlanner) filter(false);
   });
   form.hidden = false;
   filter(false);
