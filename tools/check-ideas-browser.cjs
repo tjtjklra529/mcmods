@@ -16,6 +16,8 @@ const files = project.files.filter(f=>f.role==='Primary');
 const source = '/assets/ideas-book.json?v='+createHash('sha256').update(raw).digest('hex').slice(0,12);
 assert.equal(info.source,source);
 const totals = {files:0, blocked:0, guides:0, plans:0, exports:0, filters:0, invalid:0, copies:0, sessions:0};
+const routes = {checked:0, linked:0, unavailable:0, ladders:0, reopened:0};
+const ladder = 'moreladders:waxed_oxidized_copper_ladder';
 const errors = [];
 const consoleEvents = new VirtualConsole().on('jsdomError',e=>errors.push(String(e)));
 const settle = () => new Promise(resolve=>setImmediate(resolve));
@@ -56,7 +58,7 @@ async function releases() {
   const page = open(read('projects/ideas-workshop/index.html'),'/projects/ideas-workshop/');
   const doc = page.document;
   assert.equal(doc.querySelectorAll('a[data-ideas-recipe]').length,47);
-  const {w,$,set,cards} = await visit('?file=9859202');
+  const {w,$,set,cards,qty} = await visit('?file=9859202&recipe='+ladder+'&crafts=4');
   assert.equal($('first').options.length,47);
   assert.equal($('second').options.length,48);
   for (const f of files) {
@@ -75,6 +77,25 @@ async function releases() {
     assert.ok(!query(w).with && $('swap').disabled);
     assert.equal(cards().length,1);
     assert.equal(cards()[0].dataset.file,id);
+    assert.equal(query(w).recipe,ladder);
+    assert.equal(qty(0,ladder),'1 ×');
+    assert.equal(qty(0,'minecraft:honeycomb'),'4 ×');
+    assert.match(cards()[0].textContent,/No new ladders.*Reuse one ladder for all 4 crafts/);
+    assert.ok(!anchors(cards()[0]).some(url=>url.includes('make=')));
+    routes.ladders++;
+    const destinations=new Set(anchors($('where')));
+    for (const other of info.files) {
+      const url=home+'/ideas/?'+new URLSearchParams({file:id,with:other.id,recipe:ladder,crafts:4});
+      if (other.id===f.id || other.blocked) {
+        assert.ok(!destinations.has(url));
+        routes.unavailable++;
+      } else {
+        assert.ok(destinations.delete(url),url);
+        routes.linked++;
+      }
+      routes.checked++;
+    }
+    assert.equal(destinations.size,0);
     assert.ok(!$('main').hidden && $('error').hidden);
     assert.ok($('notices').textContent.includes(f.filename));
     assert.equal($('count').textContent,book.sets[book.files[id].set].length.toLocaleString('en')+' recipes');
@@ -175,8 +196,13 @@ async function interactive() {
   select('ideas:ashenbell_torch_from_powder');
   assert.equal(qty(0,'minecraft:charcoal|minecraft:coal'),'2 ×');
   assert.match(cards()[0].textContent,/Charcoal or Coal/);
-  select('moreladders:waxed_oxidized_copper_ladder');
-  assert.match(cards()[0].textContent,/You need one to start/);
+  select(ladder);
+  for (const i of [0,1]) {
+    assert.match(cards()[i].textContent,/No new ladders.*one honeycomb.*Reuse one ladder for all 2 crafts/);
+    assert.equal(qty(i,ladder),'1 ×');
+    assert.equal(qty(i,'minecraft:honeycomb'),'2 ×');
+    assert.ok(!anchors(cards()[i]).some(url=>url.includes('make=')));
+  }
   select('moredyes:maroon_shulker_box');
   assert.match(cards()[0].textContent,/vanilla dyes on placed shulker boxes/);
   set('second',9858587);
@@ -194,7 +220,7 @@ async function interactive() {
   const related=$('where').querySelector('a');
   assert.ok(related);
   assert.deepEqual(Object.fromEntries(new URL(related.href).searchParams),
-    {file:'9858754',with:'9858587',recipe:'ideas_farmhand:row_planter'});
+    {file:'9858754',with:'9858587',recipe:'ideas_farmhand:row_planter',crafts:'2'});
   set('find','<img src=x onerror=alert()>nothing');
   assert.ok($('copy').disabled && !$('where').querySelector('img') && !cards().length);
   set('first',9030711);set('second',9858587);
@@ -205,6 +231,58 @@ async function interactive() {
   set('first',9858587);
   assert.equal($('second').value,'');
   assert.ok($('swap').disabled);
+  w.close();
+}
+async function batchNavigation() {
+  const vial='ideas:dye_vial', planter='ideas_farmhand:row_planter';
+  const {w,$,set,select,cards}=await visit('?file=9859202&with=9858754&recipe='+vial+'&crafts=2');
+  const follow=async target=>{
+    const link=anchors($('where')).map(url=>new URL(url)).find(url=>url.searchParams.get('with')===target);
+    assert.ok(link);
+    const next=await visit(link.search);
+    assert.equal(next.w.location.href,link.href);
+    routes.reopened++;
+    return next;
+  };
+  const same=await follow('9858754');
+  assert.equal(same.qty(0,'minecraft:iron_nugget'),'2 ×');
+  assert.equal(same.qty(1,'minecraft:copper_nugget'),'2 ×');
+  for(const card of same.cards()) assert.match(card.querySelector('.i-count').textContent,/^8 ×/);
+  same.w.close();
+  set('crafts',999);
+  const other=await follow('9858587');
+  assert.equal(other.qty(1,'minecraft:glass_pane'),'2,997 ×');
+  other.w.close();
+  for(const bad of [0,1,1.5,1000,'']) {
+    set('crafts',bad);
+    assert.ok(!anchors($('where')).some(url=>url.includes('crafts=')));
+  }
+  set('crafts',5);
+  select('ideas:colored_water');
+  assert.ok(!anchors($('where')).some(url=>url.includes('crafts=')));
+  set('second',9858587);
+  select(planter);
+  set('second','');
+  assert.deepEqual(query(w),{file:'9859202',recipe:planter,crafts:'5'});
+  assert.match(cards()[0].textContent,/Recipe absent/);
+  assert.ok($('where').querySelector('details').open);
+  const absent=await visit(w.location.search);
+  assert.equal(absent.w.location.href,w.location.href);
+  assert.match(absent.$('hint').textContent,/missing/);
+  absent.w.close();
+  const found=await follow('9858587');
+  assert.equal(found.$('key').textContent,planter);
+  assert.match(found.cards()[1].textContent,/Farmhand/);
+  assert.equal(query(found.w).crafts,'5');
+  found.w.close();
+  set('first',9858587);
+  assert.equal($('key').textContent,planter);
+  assert.match(cards()[0].textContent,/Farmhand/);
+  set('first',10010255);
+  set('second',10018497);
+  select('ideas:empty_glowstick_to_plastic_pellets');
+  assert.match($('hint').textContent,/Both files use a furnace/);
+  assert.doesNotMatch($('hint').textContent,/Furnace → Furnace/);
   w.close();
 }
 async function invalid() {
@@ -251,9 +329,12 @@ async function exportsForPlayers() {
 }
 (async()=>{
   await interactive();
+  await batchNavigation();
   await invalid();
   await releases();
   await exportsForPlayers();
+  assert.deepEqual(routes,{checked:2209,linked:2070,unavailable:139,ladders:47,reopened:3});
+  console.log(JSON.stringify(routes));
   assert.deepEqual(errors,[]);
   assert.equal(totals.files,47);assert.equal(totals.guides,14);
   assert.equal(totals.plans,14);assert.equal(totals.blocked,2);

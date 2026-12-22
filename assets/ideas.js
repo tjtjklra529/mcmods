@@ -25,6 +25,12 @@
     return row[0].endsWith('_map_cloning') || row[1].type==='ideas:colored_water'
       || row[1].type==='ideas:carry_quarry_bindle_recoloring';
   }
+  function returnsLadder(row) {
+    const [key,r]=row;
+    return key==='moreladders:waxed_oxidized_copper_ladder' && r.result?.[0]===key &&
+      r.result[1]===1 && r.ingredients?.length===2 && r.ingredients.includes(key) &&
+      r.ingredients.includes('minecraft:honeycomb');
+  }
   function select(book,id) {
     if (!profiles.has(book)) profiles.set(book,new Map());
     const cache=profiles.get(book);
@@ -92,12 +98,15 @@
     p.hidden=false;
     p.replaceChildren(document.createTextNode(message+' '),link('Start over','/ideas/'));
   }
-  function writeURL() {
+  function recipeURL(other,id,fixed) {
     const q=new URLSearchParams({file:A.id});
-    if (B) q.set('with',B.id);
-    if (focus) q.set('recipe',focus);
-    if (crafts.valueAsNumber>1 && crafts.validity.valid && !get('times').hidden) q.set('crafts',crafts.value);
-    const url='/ideas/?'+q;
+    if (other) q.set('with',other.id);
+    if (id) q.set('recipe',id);
+    if (fixed && crafts.valueAsNumber>1 && crafts.validity.valid) q.set('crafts',String(crafts.valueAsNumber));
+    return '/ideas/?'+q;
+  }
+  function writeURL() {
+    const url=recipeURL(B,focus,!get('times').hidden);
     if (location.pathname+location.search!==url) history.replaceState(null,'',url);
     get('feedback').textContent='';get('link').hidden=true;
   }
@@ -172,7 +181,9 @@
   }
   function search(request) {
     const raw=find.value.trim(),term=fold(raw), words=term.split(' ');
-    const rows=list.filter(e=>(filter==='all'||e.s===filter) &&
+    // Keep an exact, known recipe when neither selected file supplies it.
+    const absent=request && !left.has(request) && !right.has(request);
+    const rows=absent?[]:list.filter(e=>(filter==='all'||e.s===filter) &&
       (raw===e.id||words.every(word=>e.terms.includes(word))));
     if (term) {
       const rank=e=>e.id===raw?0:(fold(e.title)===term?1:(fold(e.title).startsWith(term)?2:3));
@@ -180,7 +191,7 @@
     }
     matches=rows;
     const selected=matches.findIndex(e=>e.id===request);
-    focus=matches[Math.max(0,selected)]?.id||'';
+    focus=absent?request:matches[Math.max(0,selected)]?.id||'';
     limit=Math.max(45,selected+25);
     for(const n of get('summary').children) n.setAttribute('aria-pressed',String(n.dataset.kind===filter));
     get('count').textContent=number(matches.length)+(matches.length===1?' recipe':' recipes');
@@ -236,8 +247,9 @@
     const before=describe(a,b,A), after=describe(b,a,B);
     if(before && after) return 'A uses '+before+'. B uses '+after+'.';
     if(before||after) return (before?'A':'B')+' needs an extra '+(before||after)+'.';
-    if(a[1].type!==b[1].type)return station(a[1])+' → '+station(b[1])+'.';
+    if(a[1].type!==b[1].type && station(a[1])!==station(b[1]))return station(a[1])+' → '+station(b[1])+'.';
     if(a[1].result[1]!==b[1].result[1])return 'Output changed from '+number(n*a[1].result[1])+' to '+number(n*b[1].result[1])+'.';
+    if(a[1].type!==b[1].type)return 'Both files use a furnace. Only the recipe type changed.';
     return 'The recipe changed.';
   }
   function recipeDetails(card,row,f,n) {
@@ -270,7 +282,7 @@
         if(n>1) card.append(el('p','Grid for one craft','i-muted'));
       }
       for (const id of ids) {
-        const count=items.filter(v=>v===id).length*n;
+        const count=returnsLadder(row) && id===key ? 1 : items.filter(v=>v===id).length*n;
         const li=el('li');
         const other=f===A?right.get(key):left.get(key);
         if(other && !dynamic(other) && delta(row,other).some(([v])=>v===id)) li.className='i-difference';
@@ -281,7 +293,12 @@
       card.append(list);
       if (r.cookingtime) card.append(el('p',number(r.cookingtime)+' ticks per operation. Fuel is extra.','i-muted'));
       if (items.some(id=>id.includes('#'))) card.append(el('p','Choose a matching item for each # group.','i-muted'));
-      if (items.includes(r.result[0])) card.append(el('p','This recipe already uses '+label(r.result[0],f)+'. You need one to start.','i-risk'));
+      if (returnsLadder(row)) {
+        card.append(el('p','Each craft uses one honeycomb and returns the same type of ladder you put in. '+
+          (n>1?'Reuse one ladder for all '+number(n)+' crafts.':'You need a waxed oxidized copper ladder to start.'),'i-risk'));
+      } else if (items.includes(r.result[0])) {
+        card.append(el('p','This recipe already uses '+label(r.result[0],f)+'. You need one to start.','i-risk'));
+      }
     }
     const ink=['ideas:colored_water','ideas:qol_ink_sac'].includes(key);
     if (ink) card.append(el('p','Black dye and a water bucket also match '+(key==='ideas:colored_water'?'Ink Sac':'Black Water')+'. Check the output first.','i-risk'));
@@ -306,7 +323,7 @@
     if (!f.older) {
       const args=new URLSearchParams({mc:f.mc,recipe:key});
       foot.append(link('Wiki recipe',wiki+'?'+args+'#recipe-finder'));
-      if(!dynamic(row)) {
+      if(!dynamic(row) && !returnsLadder(row)) {
         const qty=n*r.result[1];
         if (qty<=999) foot.append(link('Plan materials',wiki+'?'+new URLSearchParams({mc:f.mc,make:key+'~'+qty})+'#materials-list'));
       }
@@ -326,7 +343,8 @@
     } else {
       const r=row[1];
       card.append(el('p',station(r),'i-station'));
-      card.append(el('p',dynamic(row)?'Variable output':number(n*r.result[1])+' × '+name(row,f),'i-count'));
+      const count=returnsLadder(row)?'No new ladders':dynamic(row)?'Variable output':number(n*r.result[1])+' × '+name(row,f);
+      card.append(el('p',count,'i-count'));
       recipeDetails(card,row,f,n);
     }
     return card;
@@ -349,34 +367,40 @@
       box.append(el('h3','Found in other files'));
       for (const id of [...inOther].slice(0,10)) {
         const f=info.files.find(r=>!r.blocked && select(catalog,r.id).has(id));
-        if (f) box.append(link(name(select(catalog,f.id).get(id),f)+' · '+keyOf(f),'/ideas/?'+
-          new URLSearchParams({file:A.id,with:f.id,recipe:id})));
+        if (f) {
+          const row=select(catalog,f.id).get(id);
+          box.append(link(name(row,f)+' · '+keyOf(f),recipeURL(f,id,!dynamic(row))));
+        }
       }
       return;
     }
     const got=info.files.filter(f=>select(catalog,f.id).has(focus));
     const details=el('details');
+    details.open=!left.has(focus) && !right.has(focus);
     details.append(el('summary','Recipe ID found in '+got.length+' of '+info.files.length+' files'));
     details.append(el('p','Includes previous files. Ingredients and requirements can differ.'));
     for (const f of got) {
-      const url='/ideas/?'+new URLSearchParams({file:A.id,with:f.id,recipe:focus});
+      const url=recipeURL(f,focus,!dynamic(select(catalog,f.id).get(focus)));
       details.append(f.id===A.id || f.blocked ? el('span',display(f)) : link(display(f),url));
     }
     box.append(details);
   }
   function render() {
     const a=left.get(focus), b=right.get(focus), pair=[a,b].filter(Boolean);
-    const fixed=pair.some(row=>!dynamic(row));
+    const absent=focus && !pair.length && catalog.rows.find(row=>row[0]===focus);
+    const fixed=absent?!dynamic(absent):pair.some(row=>!dynamic(row));
     get('times').hidden=!fixed;
     get('cards').replaceChildren();
     const n=fixed?crafts.valueAsNumber:1;
     const valid=Number.isInteger(n) && n>=1 && n<=999;
     get('key').textContent=focus;
-    get('title').textContent=pair.length?name(a||b,a?A:B):'No matches in this list';
+    get('title').textContent=absent?name(absent,A):pair.length?name(a||b,a?A:B):'No matches in this list';
     get('hint').textContent='';
     if(!valid) get('hint').textContent='Enter a whole number from 1 to 999.';
-    else if (pair.length) {
-      if (B) {
+    else if (pair.length || absent) {
+      if (absent) {
+        get('hint').textContent='This recipe is missing from the selected files. See which files include it below.';
+      } else if (B) {
         const s=status(a,b);
         let text=({same:'Same recipe in both files.',left:'Only in file A.',right:'Only in file B.',changed:'The recipe changed.'})[s];
         if (s==='changed') text=changeText(a,b,n);
@@ -410,8 +434,7 @@
     if(args.has('crafts')) crafts.value=args.get('crafts');
     function changeFiles() {
       find.value='';get('error').hidden=true;
-      const id=(select(catalog,first.value).has(focus)||(second.value && select(catalog,second.value).has(focus)))?focus:'ideas:builders_wand';
-      rebuild(id);
+      rebuild(focus || 'ideas:builders_wand');
     }
     get('swap').onclick=()=>{
       if(!B)return;
