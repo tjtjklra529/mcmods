@@ -1563,6 +1563,9 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
     roles = sorted({f['role'] for f in files})
     if len(roles) > 1:
         selects += options("role", "File type", roles, "All files")
+    if p["id"] in (1762839, 1823067):
+        revision = hashlib.sha256((ROOT / "assets/hunt-links.js").read_text(encoding="utf-8").encode()).hexdigest()[:12]
+        extra_head += f'<script defer src="/assets/hunt-links.js?v={revision}"></script>'
     controls = filters("Search files", selects, "Version, file or link")
     guide = WIKI + "/mods/" + guide_slug(p) + "/"
     planner = ""
@@ -1579,8 +1582,8 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
     practice_link = {
         1821831: '<a class="text-link" href="/fletching/">Plan arrows and sling shots</a>',
         1702292: '<a class="text-link" href="/hotbars/">Compare saved hotbars</a>',
-        1762839: '<a class="text-link" href="/dodge/">Practice dodging</a><a class="text-link" href="/hunt/">Plan a hunt</a>',
-        1823067: '<a class="text-link" href="/dodge/?edition=server">Practice dodging</a><a class="text-link" href="/hunt/?edition=server">Plan a hunt</a>',
+        1762839: '<a class="text-link" href="/dodge/">Practice dodging</a><a class="text-link" href="/hunt/" data-server-plan="hunt">Plan a hunt</a>',
+        1823067: '<a class="text-link" href="/dodge/?edition=server">Practice dodging</a><a class="text-link" href="/hunt/?edition=server" data-server-plan="hunt">Plan a hunt</a>',
     }.get(p["id"], "")
     pairing_link = ('<a class="text-link" href="/pair/">Compare player and server mods</a>'
                     if p["id"] in (1700306, 1700322, 1702292) else "")

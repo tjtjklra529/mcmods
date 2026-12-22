@@ -13,18 +13,19 @@
     <div class="h-pick">
       <label>Edition<select id="h-edition"><option value="mod">Mod</option><option value="server">Server plugin</option></select></label>
       <label>Minecraft<select id="h-game"></select></label>
+      <label><span id="h-loader-label">Mod loader</span><select id="h-loader"></select></label>
       <label>Installed file<select id="h-file"></select></label>
-      <div class="h-links"><a id="h-details">File details</a><a id="h-download">CurseForge download</a></div>
+      <div class="h-links" id="h-actions"><a id="h-details">File details</a><a id="h-download">CurseForge download</a></div>
     </div>
     <p id="h-platforms"></p>
     <p id="h-notice" role="status"></p>
-    <div class="h-grid">
+    <div class="h-grid" id="h-body">
       <section class="h-controls" aria-labelledby="h-target">
         <div class="h-line"><h2 id="h-target">Group goals</h2><button class="h-quiet" id="h-reset" type="button">Reset counts</button></div>
         <div class="h-fields" id="h-requests"></div>
         <p id="h-rules"></p>
         <details id="h-stash"><summary>Subtract supplies on hand</summary>
-          <p>Count loose items only. Leave equipped Hearts out.</p>
+          <p>Count loose items only. Leave equipped Hearts out. Use powder first, then convert only the rods you need.</p>
           <div class="h-fields" id="h-owned"></div>
         </details>
         <p id="h-error" role="alert"></p>
@@ -68,7 +69,7 @@
         <p id="h-craft"></p>
       </section>
     </div>
-    <div class="h-end">
+    <div class="h-end" id="h-end">
       <p>Each successful Survival summon spends one Sigil. Fight one Tyrant at a time. This plan assumes normal mob drops, every drop collected and no server overrides. Reserve extra Sigils for retries.</p>
       <div class="h-links"><a id="h-dodge">Practice dodging</a><a id="h-guide">Read the guide</a></div>
     </div>

@@ -206,6 +206,8 @@ Run `node tools/check-trip.cjs` and `node tools/check-quarry.cjs` with jsdom ava
 
 ## Plan a Cinder Tyrant hunt
 
+Carry the chosen game, loader and exact file from the download list to the hunt planner. Try a Paper 1.21.8 file spanning two game versions and check that File details returns to that version. A missing combination must never select a download for another platform. Mod and server rewards stay separate. Subtract stored powder before converting rods. Check the planner and project links with node tools/check-hunt-party.cjs and node tools/check-hunt-links.cjs using jsdom.
+
 Use the [hunt planner](https://mcmods.esmp.app/hunt/) for a mod file or the [Server Edition planner](https://mcmods.esmp.app/hunt/?edition=server) for a plugin. Each file row can open the same tool with the exact release selected. Pick loose Hearts per player, group crafting goals, available Shards where supported and a reserve of Sigils. Subtract items already on hand before sharing a plan.
 
 One successful Survival summon spends a Sigil. A win yields one shared Heart and, on releases with the Kiln Shard, a shared Shard. The planner assumes ordinary loot is collected and gives no credit for future rod drops. A Heart used for crafting is separate from the Hearts reserved for players. Each recipe uses four gold ingots. Server Edition has no Heart recipe.
