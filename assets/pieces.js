@@ -10,6 +10,11 @@
   const families=new Map(pieces.map(p=>[p.slug,p.family]));
   const supports=(f,p)=>p.method==='grid'?f.grid:p.method==='hearth'&&f.hearth;
   const title=p=>p.material+' '+p.design;
+  // Match by the English item name, even if only one variant is on the list.
+  const counts=new Map();
+  for (const p of pieces) counts.set(title(p),(counts.get(title(p)) || 0)+1);
+  const ambiguous=p=>counts.get(title(p))>1;
+  const caption=p=>ambiguous(p)?title(p)+' · '+p.family:title(p);
   const fileLabel = f => f.loader+' '+f.game+' · #'+f.id+(f.channel === 'Release' ? '' : ' · '+f.channel);
   const url = (file,piece) => {
     const link = new URL('/workshop/',location.origin);
@@ -59,7 +64,7 @@
     pick.disabled = !rows.length;
   }
   const list = window.installPieceList?.({
-    pieces, fileLabel, recipeUrl:url, query,
+    pieces, fileLabel, recipeUrl:url, query, caption, ambiguous,
     choose:jump
   });
   const canvas=$('model'), variant=$('variant');
@@ -118,6 +123,7 @@
         canvas.width = canvas.height = 156;
         canvas.setAttribute('aria-hidden','true');
         make(button,'span',option.design);
+        if (ambiguous(option)) button.setAttribute('aria-label',caption(option));
         draw(canvas,option,false,file);
         button.addEventListener('click',() => {
           pick.value = button.value;
@@ -176,7 +182,7 @@
     const shaped=supports(file,p), stone=p.method==='stonecutter';
     $('family').textContent=p.family;
     $('piece-name').textContent=name;
-    canvas.setAttribute('aria-label',name+' model');
+    canvas.setAttribute('aria-label',caption(p)+' model');
     const guide=new URL('https://wiki.mcmods.esmp.app/mods/grand-workshop-'+p.slug+'/');
     guide.searchParams.set('wcPiece',p.id);
     guide.searchParams.set('wcFile',file.id);
@@ -187,7 +193,17 @@
     $('exact').hidden=!shaped;
     $('shared').hidden=shaped||stone;
     $('stone').hidden=!stone;
-    $('stone-instructions').textContent=stone?'Use one '+p.blockLabel+' from Grand Workshop and choose '+name+' from the results.':'';
+    const directions=$('stone-instructions');
+    directions.replaceChildren();
+    if (stone) {
+      directions.append('Use one '+p.blockLabel+' from Grand Workshop. ');
+      if (ambiguous(p)) {
+        directions.append('Two results share this name. To find the '+p.family+' design, check the item ID with advanced tooltips on.');
+        make(directions,'code',p.id);
+      } else {
+        directions.append('Choose '+name+' from the results.');
+      }
+    }
     if(shaped)diagram(p);
     else {
       $('squares').replaceChildren();
@@ -201,7 +217,7 @@
     $('how').textContent=shaped||stone?'Or use the '+p.table:'For one '+name;
     $('ingredients').replaceChildren();
     for(const ingredient of [material,...extra])make($('ingredients'),'li','1 × '+ingredient);
-    $('shape').textContent=p.design.charAt(0)+p.design.slice(1).toLowerCase();
+    $('shape').textContent=p.design.charAt(0)+p.design.slice(1).toLowerCase()+(ambiguous(p)?' ('+p.family+')':'');
     const supplies=extra.map(item=>item==='Chest'?'a plain chest':'one '+item.toLowerCase()).join(' and ');
     $('craft').textContent=(supplies?'Keep '+supplies+' in your inventory. ':'')+
       'Hold one '+material+' in your main hand and use the worktable while standing. Leave space for the result.';
@@ -216,7 +232,7 @@
     if (newer && !file.current) $('newer').href = url(newer,p);
     $('download').href = file.download;
     $('download').textContent = file.current ? 'Download Complete' : 'Download earlier file #'+file.id;
-    $('announcement').textContent = name+'. '+fileLabel(file)+'. '+(shaped?'Crafting table or ':stone?'Stonecutter or ':'')+p.table+'.';
+    $('announcement').textContent = caption(p)+'. '+fileLabel(file)+'. '+(shaped?'Crafting table or ':stone?'Stonecutter or ':'')+p.table+'.';
     if (list) list(file,p,newer,change);
     else if (change) history.replaceState(null,'',url(file,p));
   }

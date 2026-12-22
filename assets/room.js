@@ -20,7 +20,10 @@
   const search = $('room-search'), results = $('room-results'), matches = $('room-matches');
   const index = pieces.map(p => [p, [title(p),p.family,p.id].join(' ').toLowerCase()]);
   const families = new Map(pieces.map(p => [groupOf(p),p.family]));
-  const repeated = new Set(pieces.filter((p,i) => pieces.some((q,k) => i>k && title(q)===title(p))).map(title));
+  const counts = new Map();
+  for (const p of pieces) counts.set(title(p),(counts.get(title(p)) || 0)+1);
+  const ambiguous = p => counts.get(title(p)) > 1;
+  const caption = p => ambiguous(p) ? title(p)+' · '+p.family : title(p);
   const blank = () => Array(36).fill(null);
   const coord = i => 'ABCDEF'[i%6]+(1+Math.floor(i/6));
   const historyBack = [], historyAhead = [];
@@ -124,7 +127,8 @@
         const button = make('button','',shelf);
         button.type = 'button';
         button.dataset.piece = p.id;
-        button.setAttribute('aria-label',title(p));
+        button.setAttribute('aria-label',caption(p));
+        if (ambiguous(p)) button.title = p.id;
         addModel(button,p);
         make('span',p.design,button);
         button.addEventListener('click',() => choose(p,true));
@@ -188,14 +192,15 @@
       }
       stock.append(button);
       const text = button.lastElementChild;
-      text.textContent = (low.length+high.length)+' × '+title(p)+(repeated.has(title(p))?' · '+p.family:'');
+      text.textContent = (low.length+high.length)+' × '+caption(p);
+      if (ambiguous(p)) button.title = p.id;
       if (low.length) make('small','Floor · '+low.join(', '),text);
       if (high.length) make('small','Overhead · '+high.join(', '),text);
     }
   }
   function describe(i) {
     const id = here()[i];
-    return levels[active]+' '+coord(i)+' · '+(id ? title(byId.get(id)) : 'Empty');
+    return levels[active]+' '+coord(i)+' · '+(id ? caption(byId.get(id)) : 'Empty');
   }
   let drawn = 0;
   function draw() {
@@ -258,7 +263,8 @@
       : method.value === 'grid' ? 'Crafting grids use finished Workshop blocks. Open the list to see the layouts.'
       : 'Use the worktables for plain materials. Switch to crafting grids to start with finished Workshop blocks.';
     $('room-care').hidden = !file.legacyCost;
-    $('room-picked').textContent = title(piece);
+    $('room-picked').textContent = caption(piece);
+    $('room-picked').title = ambiguous(piece) ? piece.id : '';
     $('room-prompt').textContent = active === 1
       ? 'Overhead pieces sit two blocks above the floor. Choose a layer to edit.'
       : erasing ? 'Select a square to remove its piece. Press Erase again to place pieces.'
@@ -448,7 +454,7 @@
   });
   $('room-erase').addEventListener('click',() => {
     erasing = !erasing;
-    refresh(erasing ? 'Erase is on.' : 'Placing '+title(piece)+'.');
+    refresh(erasing ? 'Erase is on.' : 'Placing '+caption(piece)+'.');
   });
   $('room-undo').addEventListener('click',() => restore(historyBack,historyAhead,'Edit undone.'));
   $('room-redo').addEventListener('click',() => restore(historyAhead,historyBack,'Edit redone.'));

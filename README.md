@@ -78,6 +78,8 @@ Models and textures belong to Grand Workshop by Pixistone (TurtleThePro820). All
 
 ## Grand Workshop materials
 
+Six pairs share names and stonecutter ingredients. The room editor and materials list label those outputs with the collection name. Copied orders provide the exact item ID for stonecutting or the corresponding /workshop shape command for a worktable. Preserve the 528 original catalog positions and run node tools/check-design-labels.cjs with jsdom after changes.
+
 Choose a [Complete file and design](https://mcmods.esmp.app/workshop/). Search 528 pieces across all 17 collections. Select a worktable or use direct recipes where available. The list picks the right station for each design and uses the layouts in your file. Five releases have distinct crafting layouts for storage, lamps and displays. Thirty-one have distinct furnace layouts.
 
 Use **Copy list link** to share the file, recipe method and quantities. **Copy list** includes the totals and worktables. Saved lists for the original 80 designs still work. Try the courtyard example for a mixed order.

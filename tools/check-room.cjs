@@ -90,7 +90,8 @@ try{
     select('family',p.id.split(':')[0]);
     select('finish',p.material);
     d.querySelector('[data-piece="'+p.id+'"]').click();
-    assert.equal($('picked').textContent,p.material+' '+p.design);
+    const sameName=data.pieces.filter(q=>q.material===p.material&&q.design===p.design);
+    assert.equal($('picked').textContent,p.material+' '+p.design+(sameName.length>1?' · '+p.family:''));
     assert.equal(new URL($('recipe').href).searchParams.get('piece'),p.id);
     layers(0);
     square(designs%36);

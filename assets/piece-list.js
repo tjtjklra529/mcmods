@@ -1,9 +1,8 @@
 /* A list belongs to one Complete file. The v1 and v2 indices are pinned by the site build. */
 window.installPieceList = function (options) {
   'use strict';
-  const {pieces, fileLabel, recipeUrl, query, choose} = options;
+  const {pieces, fileLabel, recipeUrl, query, choose, caption:title, ambiguous} = options;
   const $ = id => document.getElementById(id);
-  const title = p => p.material+' '+p.design;
   const amount = $('list-amount'), method = $('list-method'), status = $('list-status');
   const empty = $('list-empty'), body = $('list-body'), totals = $('list-totals');
   const undo = $('list-undo'), warn = $('list-warn'), manual = $('list-fallback');
@@ -87,7 +86,10 @@ window.installPieceList = function (options) {
   }
   function note(b) {
     const lines = [];
-    if (b.stations.includes('Stonecutter')) lines.push('At the stonecutter, select the named design.');
+    if (b.stations.includes('Stonecutter')) {
+      const shared = [...b.routes].some(([p,station])=>station==='Stonecutter' && ambiguous(p));
+      lines.push(shared ? 'Some stonecutter results share a name. Open the recipe or copy this list for the item ID, then match it with advanced tooltips on.' : 'At the stonecutter, select the named design.');
+    }
     if (b.stations.includes('Crafting table')) lines.push('Use the crafting layouts for this file.');
     if (b.blocks.size) lines.push('Start with finished Grand Workshop blocks for these steps.');
     if (b.worktables.length) lines.push('At each worktable, use paper to select the shape. Set the batch to one and bring plain ingredients.');
@@ -96,11 +98,17 @@ window.installPieceList = function (options) {
   const itemName = (name,blocks) => name+(blocks.has(name) ? ' (Workshop)' : '');
   function lines() {
     const b = bill();
+    const pieceLine = ([p,q]) => {
+      const station = b.routes.get(p);
+      const line = q+' × '+title(p)+' · '+station;
+      if (!ambiguous(p)) return line;
+      return line+'\n  '+(station === p.table ? '/workshop shape '+p.shape : p.id);
+    };
     return ['Grand Workshop Complete · '+fileLabel(file)+(file.current ? '' : ' · Earlier file'),
       b.stations.join(' / '),note(b),
       ...(b.shared ? [$('list-limit').textContent] : []),
       ...(b.worktables.length && file.legacyCost ? [$('list-old').textContent] : []),'',
-      'Pieces',...[...entries].map(([p,q]) => q+' × '+title(p)+' · '+b.routes.get(p)),
+      'Pieces',...[...entries].map(pieceLine),
       '','Gather',...[...b.items].map(([name,n]) => n+' × '+itemName(name,b.blocks)),
       ...(b.worktables.length ? ['','One-time setup if needed','Bring one sheet of paper. For each worktable use one crafting table and four planks, plus the top row shown.',...b.worktables.map(top)] : []),
       '',link().href].join('\n');
