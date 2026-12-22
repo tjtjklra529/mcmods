@@ -3,6 +3,7 @@
 const fs = require('node:fs'), path = require('node:path');
 const assert = require('node:assert/strict');
 const {JSDOM, VirtualConsole} = require('jsdom');
+const {createHash} = require('node:crypto');
 const read = file => fs.readFileSync(path.join(__dirname,'..',file),'utf8');
 const markup = read('workshop/index.html');
 const data = JSON.parse(markup.split('id="piece-data">')[1].split('</script>')[0]);
@@ -12,7 +13,7 @@ const example = '?file=9977827&piece='+first+'&list=v1.68x2.70x1.8x4&method=tabl
 const errors = [];
 const codes = ['piece-list','pieces'].map(k => read('assets/'+k+'.js'));
 const pause = () => new Promise(resolve => setImmediate(resolve));
-function start(url=base) {
+function start(url=base,lazy=false) {
   const virtualConsole = new VirtualConsole().on('jsdomError',e => errors.push(e.message));
   const {window:w} = new JSDOM(markup,{url,runScripts:'outside-only',virtualConsole});
   const $ = id => w.document.getElementById(id);
@@ -20,12 +21,23 @@ function start(url=base) {
     el.value = String(value);
     el.dispatchEvent(new w.Event('change',{bubbles:true}));
   };
-  w.drawWorkshopPiece = async () => true;
+  const previews = [], waiting = new Set();
+  let reveal;
+  if (lazy) w.IntersectionObserver = class {
+    constructor(show) { reveal = target => show([{isIntersecting:true,target}]); }
+    observe(target) { waiting.add(target); }
+    unobserve(target) { waiting.delete(target); }
+    disconnect() { waiting.clear(); }
+  };
+  w.drawWorkshopPiece = (canvas,id,options) => {
+    if (canvas.dataset.index !== undefined) previews.push([id,options.file,options.state]);
+    return true;
+  };
   w.HTMLElement.prototype.scrollIntoView = () => {};
   for (const code of codes) w.eval(code);
   const sums = () => Object.fromEntries([...$('list-totals').children].map(el => [el.dataset.name,+el.dataset.qty]));
   const tools = () => [...$('list-tools').children].map(el => el.textContent);
-  return {w,$,event,sums,tools};
+  return {w,$,event,sums,tools,previews,waiting,reveal};
 }
 const table = {'Dark Oak Planks':3,Chest:3,'Gold Ingot':4,'Glowstone Dust':4,'Redstone Dust':4};
 const grid = {'Walnut Block':3,Chest:3,'Brass Block':4,'Glowstone Dust':4,'Redstone Dust':4};
@@ -33,7 +45,12 @@ async function run() {
   const {w,$,event,sums,tools} = start(base+'?file=9977827&piece='+first);
   try {
     assert.equal(data.files.length,76);
-    assert.equal(data.pieces.length,80);
+    assert.equal(data.pieces.length,528);
+    const orderHash = n => createHash('sha256').update(data.pieces.slice(0,n).map(p=>p.id).join('\n')).digest('hex');
+    assert.equal(orderHash(80),'ff0b9d498433b463243e1e6c885056d5a38ac21189829abc8b5d19f6e683432e');
+    assert.equal(orderHash(528),'40d17e50348531365e5c7c8314c90d3fefa0b825f0397f7d708982b562a22f94');
+    assert.equal(data.files.filter(f => f.grid).length,5);
+    assert.equal(data.files.filter(f => f.hearth).length,31);
     assert.equal(data.files.filter(f => f.legacyCost).length,24);
     assert($('list-plan').hidden && !$('list-empty').hidden);
     $('list-example').click();
@@ -104,7 +121,167 @@ async function run() {
     assert.deepEqual(v.sums(),{});
     v.w.close();
   }
+
+  const link=(file,order,method) => base+'?file='+file+'&piece='+first+'&list='+order+'&method='+method;
+  // A v1 grid list acquires a stonecutter piece. Undo must preserve the quantities
+  // and calculations when the last design that needs v2 has been removed.
+  const gate = 'gw_passageways:honey_oak_arched_gate';
+  const migrate=start(base+'?file=10268495&piece='+encodeURIComponent(gate)+'&list=v1.68x1&method=grid');
+  {
+    const {w,$,event,sums}=migrate;
+    try {
+      assert.equal($('piece').value,gate);
+      assert.equal($('list-method').value,'grid');
+      assert.deepEqual(sums(),{'Walnut Block':1,Chest:1});
+      $('list-add').click();
+      assert.equal($('list-method').value,'direct');
+      assert.equal(new URL(w.location.href).searchParams.get('list'),'v2.68x1.344x1');
+      assert.deepEqual(sums(),{'Walnut Block':1,Chest:1,'Honey Oak Block':1});
+      assert.equal($('list-body').querySelectorAll('small')[1].textContent,'Stonecutter');
+      $('list-body').querySelectorAll('.list-remove')[1].click();
+      assert.equal($('list-method').value,'grid');
+      assert.equal(new URL(w.location.href).searchParams.get('list'),'v1.68x1');
+      $('list-undo').click();
+      assert.equal($('list-method').value,'direct');
+      event($('release'),9977827);
+      assert.deepEqual(sums(),{'Dark Oak Planks':1,Chest:1,'Honey Oak Block':1});
+      assert.equal($('list-method').value,'direct');
+      $('list-body').querySelectorAll('.list-remove')[1].click();
+      assert.equal($('list-method').value,'table');
+      assert.match($('list-status').textContent,/worktables/);
+      assert.deepEqual(sums(),{'Dark Oak Planks':1,Chest:1});
+      $('list-undo').click();
+      assert.equal($('list-method').value,'direct');
+      assert.equal($('list-body').children.length,2);
+    } finally {w.close();}
+  }
+  // Same courtyard, three generations of recipes. Check all public file IDs.
+  const yardTable={'Oak Planks':3,'Gold Ingot':2,'Glowstone Dust':2,Bricks:1,Furnace:1,'Dark Oak Planks':1,Chest:1};
+  const yardOrder='v2.344x1.346x2.307x2.210x1.68x1';
+  const yard=start(base+'?file=9977827&piece='+first);
+  {
+    const {w,$,event,sums,tools}=yard;
+    try {
+      $('list-courtyard').click();
+      assert.equal(w.location.href,link(9977827,yardOrder,'table'));
+      assert.deepEqual(sums(),yardTable);
+      assert(tools().includes('Ceramicist’s Worktable + 3 Terracotta'));
+      assert.equal($('list-count').textContent,'7 pieces');
+      event($('list-method'),'direct');
+      for(const f of data.files){
+        event($('release'),f.id);
+        const exact=f.grid, appliance=f.hearth;
+        const expected={'Honey Oak Block':3,'Gold Ingot':2,'Glowstone Dust':2,Furnace:1,Chest:1,
+          [appliance?'Fired Brick Block':'Bricks']:1,[exact?'Walnut Block':'Dark Oak Planks']:1};
+        assert.deepEqual(sums(),expected);
+        assert.equal($('list-method').value,'direct');
+        assert.equal(w.location.href,link(f.id,yardOrder,'direct'));
+        assert.equal($('list-limit').hidden,appliance&&exact);
+        assert.equal(tools().length,1+Number(!appliance)+Number(!exact));
+        assert.deepEqual([...$('list-body').querySelectorAll('small')].map(e=>e.textContent),
+          ['Stonecutter','Stonecutter','Metalsmith’s Worktable',appliance?'Crafting table':'Ceramicist’s Worktable',
+            exact?'Crafting table':'Carpenter’s Worktable']);
+        if (!$('newer').hidden) {
+          const promoted=new URL($('newer').href);
+          assert.equal(promoted.searchParams.get('method'),'direct');
+          assert.equal(promoted.searchParams.get('list'),yardOrder);
+        }
+      }
+      event($('release'),9977827);
+      $('list-copy').click();await pause();
+      const clip=$('list-fallback').value;
+      assert.match(clip,/3 × Honey Oak Block \(Workshop\)/);
+      assert.match(clip,/Compact Furnace · Crafting table/);
+      assert.match(clip,/Courtyard Lantern · Metalsmith’s Worktable/);
+      assert.doesNotMatch(clip,/Ceramicist’s Worktable/);
+      assert(clip.endsWith(link(9977827,yardOrder,'direct')));
+      $('list-clear').click();$('list-undo').click();
+      assert.equal($('list-method').value,'direct');
+      const opened=start(w.location.href);
+      try {
+        assert(opened.$('list-warn').hidden);
+        assert.deepEqual(opened.sums(),sums());
+        assert.equal(opened.$('list-method').value,'direct');
+      } finally {opened.w.close();}
+    } finally {w.close();}
+  }
+  // Distinct selected appliance recipe becomes shared. No stonecutter rows
+  // remain, so the file switch must show the new worktable cost explicitly.
+  const stove=start(link(9977827,'v2.210x3','direct'));
+  try {
+    assert.deepEqual(stove.sums(),{'Fired Brick Block':3,Furnace:3});
+    assert(stove.$('list-setup').hidden);
+    stove.event(stove.$('release'),9366577);
+    assert.deepEqual(stove.sums(),{Bricks:3,Furnace:3});
+    assert.equal(stove.$('list-method').value,'table');
+    assert.match(stove.$('list-status').textContent,/worktables/);
+    assert(!stove.$('list-setup').hidden);
+    assert.equal(stove.w.location.href,link(9366577,'v2.210x3','table'));
+  } finally {stove.w.close();}
+  const all='v2.'+data.pieces.map((p,i)=>i+'x999').join('.');
+  // 528 designs yield one piece each and need 160 extra ingredients in total.
+  // Multiply all figures by the editable 999-unit cap to catch overflow or loss.
+  const extras={Chest:48,Furnace:16,'Glowstone Dust':64,'Redstone Dust':32};
+  const totals={
+    table:{...extras,'Gold Ingot':52,'Copper Ingot':32,'Oak Planks':72,'Iron Ingot':56,'Birch Planks':32,Stone:60,
+      'Block of Quartz':28,'Acacia Planks':32,'Dark Oak Planks':76,Sandstone:24,'Cobbled Deepslate':40,Terracotta:8,Bricks:16},
+    direct:{...extras,'Brass Block':44,'Copper Block':24,'Honey Oak Block':72,'Iron Block':48,
+      'Ivory Birch Block':32,'Limestone Block':52,'Marble Block':28,'Red Cedar Block':32,'Walnut Block':76,
+      'Sandstone Block':24,'Slate Block':40,'Terracotta Block':8,'Fired Brick Block':16,
+      'Gold Ingot':8,'Copper Ingot':8,'Iron Ingot':8,Stone:8}
+  };
+  for (const how of ['table','direct']) {
+    const source=link(10268495,all,how);
+    const v=start(source,true);
+    try {
+      const expected=Object.fromEntries(Object.entries(totals[how]).map(([k,n])=>[k,n*999]));
+      assert(v.$('list-warn').hidden);
+      assert.equal(v.$('list-count').textContent,'527472 pieces');
+      assert.equal(v.$('list-body').children.length,528);
+      assert.equal(v.waiting.size,528);
+      assert.equal(v.previews.length,0);
+      const show = selector => v.reveal(v.$('list-body').querySelector(selector));
+      show('[data-piece="gw_signalworks:brass_strip_light"]');
+      show('[data-piece="gw_storage:walnut_cabinet"]');
+      await pause();
+      assert.equal(v.waiting.size,526);
+      assert.deepEqual(v.previews,[['gw_signalworks:brass_strip_light',10268495,'lit'],['gw_storage:walnut_cabinet',10268495,'base']]);
+      assert.deepEqual(v.sums(),expected);
+      assert.equal(Object.values(expected).reduce((a,b)=>a+b),688*999);
+      assert.equal(v.tools().length, how==='table'?4:2);
+      v.$('list-add').click();assert.match(v.$('list-feedback').textContent,/already have 999/);
+      v.$('list-share').click();await pause();
+      const share=v.$('list-fallback').value;
+      assert.equal(share,source);
+      const reopened=start(share);
+      try {
+        assert.equal(reopened.$('list-method').value,how);
+        assert.deepEqual(reopened.sums(),expected);
+        assert.equal(reopened.$('list-body').children.length,528);
+      }finally{reopened.w.close();}
+    } finally {v.w.close();}
+  }
+  const rejected=[
+    link(9977827,'v2.528x1','table'),link(9977827,'v2.1x1.1x1.80x1','direct'),
+    link(9977827,'v2.80x1','grid'),link(9977827,'v1.5x1','direct'),
+    link(9977827,'v2.210x0','direct'),link(9977827,'v2.0210x1','table'),
+    link(9366577,'v2.210x1','direct'),link(9977827,'v2.307x2','direct'),
+    link(9977827,'v2.344x2','unknown'),link(9977827,'v2.344x2','direct')+'&method=table',
+    link(9977827,'v2.344x1.344x1','direct'),link(9977827,'v2.344x1.68x1000','table'),
+    link(9977827,'v2.344x1.','direct'),link(9977827,all+'.0x1','direct'),
+    link(9977827,'v1.8x4','grid'),link(1234,'v2.344x1','table'),
+    link(9977827,'v2.344x1','table').replace(first,'gw_storage%3Aobsolete'),
+    link(9977827,'v2.344x1','table')+'&file=9977827',
+    link(9977827,'v2.344x1','table')+'&piece='+first
+  ];
+  for (const url of rejected) {
+    const v=start(url);
+    try {
+      assert(!v.$('list-warn').hidden && v.$('list-plan').hidden, url.slice(0,160));
+      assert.deepEqual(v.sums(),{});
+    }finally{v.w.close();}
+  }
   assert.deepEqual(errors,[]);
-  console.log('Grand Workshop materials verified for 76 Complete files, 5 alternate grids and '+bad.length+' invalid links.');
+  console.log('Grand Workshop materials verified for 76 Complete files, 528 designs, both 999-unit list round trips, v1/v2 migration and '+(bad.length+rejected.length)+' invalid links.');
 }
 run().catch(error => {console.error(error);process.exitCode=1;});

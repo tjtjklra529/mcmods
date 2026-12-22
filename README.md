@@ -70,7 +70,9 @@ Models and textures belong to Grand Workshop by Pixistone (TurtleThePro820). All
 
 ## Grand Workshop materials
 
-Choose a [Complete file and design](https://mcmods.esmp.app/workshop/). Add the quantities you want, then use **Copy list link** to share the file, recipe method and pieces. **Copy list** includes the totals and worktables. The older shared recipes require worktables to choose an exact result. Five releases also have distinct crafting layouts that start with finished Workshop blocks.
+Choose a [Complete file and design](https://mcmods.esmp.app/workshop/). Search 528 pieces across all 17 collections. Select a worktable or use direct recipes where available. The list picks the right station for each design and uses the layouts in your file. Five releases have distinct crafting layouts for storage, lamps and displays. Thirty-one have distinct furnace layouts.
+
+Use **Copy list link** to share the file, recipe method and quantities. **Copy list** includes the totals and worktables. Saved lists for the original 80 designs still work. Try the courtyard example for a mixed order.
 
 The link identifies designs by their original position in tools/pieces.json. Keep the v1 sequence stable when approving more files. Check new worktable costs and grid patterns against the actual JARs. Run node tools/check-pieces.cjs and node tools/check-piece-list.cjs with jsdom after rebuilding the site.
 

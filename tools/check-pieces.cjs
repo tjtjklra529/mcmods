@@ -12,7 +12,7 @@ const html = read('workshop/index.html'), install = read('install/index.html');
 const plan = JSON.parse(install.split('id="plan-data">')[1].split('</script>')[0]);
 const project = json('catalog.json').projects.find(p => p.id === 1700306);
 const source = json('tools/pieces.json'), hashes = json('tools/release-digests.json');
-const scripts = Object.fromEntries(['install','pieces','piece-models','piece-list'].map(key =>
+const scripts = Object.fromEntries(['install','pieces','workshop-art','piece-list'].map(key =>
   [key,new Script(read('assets/'+key+'.js'),{filename:'assets/'+key+'.js'})]));
 const all = (root,selector) => [...root.querySelectorAll(selector)];
 const nums = ids => [...ids].map(Number).sort((a,b)=>a-b);
@@ -68,7 +68,7 @@ function start(url,draw=async()=>true) {
   if (draw) v.w.drawWorkshopPiece = draw;
   else {
     v.w.HTMLCanvasElement.prototype.getContext = ()=>null;
-    v.run('piece-models');
+    v.run('workshop-art');
   }
   v.run('piece-list');
   v.run('pieces');
@@ -108,7 +108,13 @@ function sources() {
     assert.equal(raw.get('recipe-app').hidden,true);
     assert.match(raw.d.querySelector('noscript').innerHTML,/wiki\.mcmods\.esmp\.app\/mods\/grand-workshop\//);
     const data = JSON.parse(raw.get('piece-data').textContent);
-    assert.deepEqual(data.pieces,pieces);
+    assert.equal(data.pieces.length,528);
+    assert.equal(new Set(data.pieces.map(p=>p.id)).size,528);
+    assert.equal(new Set(data.pieces.map(p=>p.slug)).size,17);
+    assert.deepEqual(data.pieces.slice(0,80).map((p,i)=>Object.fromEntries(
+      Object.keys(pieces[i]).map(k=>[k,p[k]]))),pieces);
+    const hearth = json('tools/complete.json').hearth;
+    assert.equal(new Set(hearth).size,31);
     assert.deepEqual(nums(data.files.map(f=>f.id)),nums(lookup.keys()));
     assert.equal(all(projectPage.d,'a[href^="/workshop/?file="]').length,76);
     assert.equal(all(projectPage.d,'.project-head a[href="/workshop/room/"]').length,1);
@@ -131,7 +137,7 @@ function sources() {
       assert.equal(hashes[f.id],source.sha256[f.id]);
       assert.equal(f.downloadUrl,'https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/'+f.id);
       assert.deepEqual(data.files.find(r=>r.id===f.id),{
-        id:f.id,name:f.filename,game:f.gameVersions[0],loader:f.loaders[0],grid:grids.has(f.id),legacyCost:f.id<=9366577,
+        id:f.id,name:f.filename,game:f.gameVersions[0],loader:f.loaders[0],grid:grids.has(f.id),hearth:hearth.includes(f.id),legacyCost:f.id<=9366577,
         channel:f.channel,download:f.downloadUrl,current:latest
       });
       stats.files++;
@@ -227,38 +233,44 @@ async function matrix() {
     assert.equal(groups.length,2);
     assert.deepEqual(nums([...groups[0].children].map(o=>o.value)),nums(current.values()));
     assert.deepEqual(nums([...groups[1].children].map(o=>o.value)),nums(builds.filter(f=>f.id!==active(f)).map(f=>f.id)));
-    assert.deepEqual([...get('finish').options].slice(1).map(o=>o.value).sort(),Object.keys(stations).sort());
-    for (const material of Object.keys(stations)) {
-      choose('finish',material);
-      const rows=choices(material);
-      const tray=all(get('tray'),'button');
-      assert.deepEqual(tray.map(b=>b.value),rows.map(p=>p.id));
-      assert.deepEqual([...get('piece').options].slice(1).map(o=>o.value),rows.map(p=>p.id));
-      for(const button of tray) {
-        const p=byId(button.value);
-        button.click();
-        assert.equal(get('piece').value,p.id);
-        assert.equal(drawn,p.id);
-        assert.deepEqual(tray.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.value),[p.id]);
-        for(const f of builds) {
-          choose('release',f.id);
-          display(v,f,p);
-          assert.equal(w.location.href,link(f.id,p));
+    for (const [ns,[family,materials]] of Object.entries(families)) {
+      choose('collection',family.toLowerCase());
+      assert.deepEqual([...get('finish').options].slice(1).map(o=>o.value).sort(),[...materials].sort());
+      for (const material of materials) {
+        choose('finish',material);
+        const rows=choices(material).filter(p=>p.id.startsWith(ns+':'));
+        const tray=all(get('tray'),'button');
+        assert.deepEqual(tray.map(b=>b.value),rows.map(p=>p.id));
+        assert.deepEqual([...get('piece').options].slice(1).map(o=>o.value),rows.map(p=>p.id));
+        for(const button of tray) {
+          const p=byId(button.value);
+          button.click();
+          assert.equal(get('piece').value,p.id);
           assert.equal(drawn,p.id);
-          stats.combinations++;
-          if(grids.has(f.id)) stats.grids++; else stats.shared++;
+          assert.deepEqual(tray.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.value),[p.id]);
+          for(const f of builds) {
+            choose('release',f.id);
+            display(v,f,p);
+            assert.equal(w.location.href,link(f.id,p));
+            assert.equal(drawn,p.id);
+            stats.combinations++;
+            if(grids.has(f.id)) stats.grids++; else stats.shared++;
+          }
         }
+        await pause();
       }
-      await pause();
     }
+    choose('collection','cabinetry');
     choose('finish','Walnut');
     choose('piece','gw_storage:walnut_cabinet');
     choose('finish','Honey Oak');
     assert.equal(get('piece').value,'gw_storage:honey_oak_cabinet');
+    choose('collection','signalworks');
     choose('finish','Copper');
     assert.equal(get('piece').value,choices('Copper')[0].id);
     choose('finish','');
     assert(get('piece').disabled && get('recipe').hidden && !get('bad-choice').hidden);
+    choose('collection','cabinetry');
     choose('finish','Walnut');
     choose('piece',walnut.id);
     choose('release','');

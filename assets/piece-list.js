@@ -1,4 +1,4 @@
-/* A list belongs to one Complete file. V1 indices are bound to the reviewed pieces.json order in pieces.py. */
+/* A list belongs to one Complete file. The v1 and v2 indices are pinned by the site build. */
 window.installPieceList = function (options) {
   'use strict';
   const {pieces, fileLabel, recipeUrl, query, choose} = options;
@@ -13,68 +13,96 @@ window.installPieceList = function (options) {
   const gathered = new Map();
   const tops = {
     'Carpenter’s Worktable':'3 Oak Planks',
+    'Ceramicist’s Worktable':'3 Terracotta',
     'Mason’s Worktable':'3 Stone',
     'Metalsmith’s Worktable':'3 Iron Ingots'
   };
   const top = name => name+' + '+tops[name];
 
+  // The original 80 indices are permanent. Extended lists use v2 and may mix
+  // grid, stonecutter and worktable steps, each decided by this exact release.
+  const numbers = new Map(pieces.map((p,i) => [p,i]));
+  function hasGrid(p,f) {
+    return p.method === 'grid' ? f.grid : p.method === 'hearth' && f.hearth;
+  }
+  function optionsFor(f,preferred,rows=entries) {
+    let extended = false, available = false;
+    for (const p of rows.keys()) {
+      if (numbers.get(p) >= 80) extended = true;
+      if (p.method === 'stonecutter' || hasGrid(p,f)) available = true;
+    }
+    const alt = extended ? 'direct' : 'grid';
+    const value = preferred === 'table' || !available ? 'table' : alt;
+    return {extended, available, value};
+  }
   function decode() {
     if (!query.has('list') && !query.has('method')) return;
     if (!file || !current || ['file','piece','list','method'].some(k => query.getAll(k).length !== 1)) return false;
     const how = query.get('method'), raw = query.get('list');
-    if (how !== 'table' && !(how === 'grid' && file.grid)) return false;
-    if (raw.length > 562 || !raw.startsWith('v1.')) return false;
+    const v1 = raw.startsWith('v1.');
+    if (!v1 && !raw.startsWith('v2.')) return false;
+    if (raw.length > (v1 ? 562 : 4226)) return false;
     const order = new Map();
     for (const token of raw.slice(3).split('.')) {
-      const match = /^(0|[1-9]\d?)x([1-9]\d{0,2})$/.exec(token);
+      const match = /^(0|[1-9]\d{0,2})x([1-9]\d{0,2})$/.exec(token);
       if (!match) return false;
-      const p = pieces[Number(match[1])];
-      if (!p || order.has(p)) return false;
+      const i = Number(match[1]), p = pieces[i];
+      if (!p || (v1 && i >= 80) || order.has(p)) return false;
       order.set(p,Number(match[2]));
     }
+    const profile = optionsFor(file,how,order);
+    if (profile.extended === v1 || profile.value !== how) return false;
     entries = order;
     method.value = how;
     return true;
   }
-
   function link(f=file, p=current) {
     const url = recipeUrl(f,p);
     if (entries.size) {
-      url.searchParams.set('list','v1.'+[...entries].map(([piece,q]) => pieces.indexOf(piece)+'x'+q).join('.'));
-      url.searchParams.set('method',f.grid ? method.value : 'table');
+      const route = optionsFor(f,method.value);
+      const code = [...entries].map(([piece,q]) => numbers.get(piece)+'x'+q).join('.');
+      url.searchParams.set('list',(route.extended ? 'v2.' : 'v1.')+code);
+      url.searchParams.set('method',route.value);
     }
     return url;
   }
   function bill() {
-    const items = new Map(), stations = new Set();
+    const items = new Map(), stations = new Set(), worktables = new Set(), routes = new Map(), blocks = new Set();
     const add = (name,n) => items.set(name,(items.get(name) || 0)+n);
-    const grid = method.value === 'grid';
-    let count = 0;
+    let count = 0, shared = false;
     for (const [p,q] of entries) {
       count += q;
-      if (!grid) stations.add(p.table);
-      add(grid ? p.material+' Block' : p.base,q);
-      if (p.grid.includes('C')) add('Chest',q);
-      else {
-        add('Redstone Dust',q);
-        add('Glowstone Dust',q);
-      }
+      const saw = p.method === 'stonecutter', shaped = hasGrid(p,file);
+      if ((p.method === 'grid' || p.method === 'hearth') && !shaped) shared = true;
+      const usesBlock = method.value !== 'table' && (saw || shaped);
+      const station = usesBlock ? (saw ? 'Stonecutter' : 'Crafting table') : p.table;
+      routes.set(p,station);
+      stations.add(station);
+      if (usesBlock) blocks.add(p.blockLabel);
+      else worktables.add(p.table);
+      add(usesBlock ? p.blockLabel : p.base,q);
+      for (const extra of p.extras) add(extra,q);
     }
-    return {items,stations:[...stations],count,grid};
+    return {items,stations:[...stations],worktables:[...worktables],count,routes,blocks,shared};
   }
-
-  function note({grid}) {
-    return grid ? 'Use the crafting table layouts for this file. Start with finished Workshop blocks.'
-      : 'Use paper to pick each shape. Set the batch to 1 and repeat for each piece. Bring plain ingredients.';
+  function note(b) {
+    const lines = [];
+    if (b.stations.includes('Stonecutter')) lines.push('At the stonecutter, select the named design.');
+    if (b.stations.includes('Crafting table')) lines.push('Use the crafting layouts for this file.');
+    if (b.blocks.size) lines.push('Start with finished Grand Workshop blocks for these steps.');
+    if (b.worktables.length) lines.push('At each worktable, use paper to select the shape. Set the batch to one and bring plain ingredients.');
+    return lines.join(' ');
   }
+  const itemName = (name,blocks) => name+(blocks.has(name) ? ' (Workshop)' : '');
   function lines() {
     const b = bill();
     return ['Grand Workshop Complete · '+fileLabel(file)+(file.current ? '' : ' · Earlier file'),
-      b.grid ? 'Crafting table' : b.stations.join(' / '),note(b),
-      ...(!b.grid && file.legacyCost ? [$('list-old').textContent] : []),'',
-      'Pieces',...[...entries].map(([p,q]) => q+' × '+title(p)+(b.grid ? '' : ' · '+p.table)),
-      '','Gather',...[...b.items].map(([name,n]) => n+' × '+name),
-      ...(b.grid ? [] : ['','One-time setup if needed','Bring one sheet of paper. For each station use one crafting table and four planks, plus the top row shown.',...b.stations.map(top)]),
+      b.stations.join(' / '),note(b),
+      ...(b.shared ? [$('list-limit').textContent] : []),
+      ...(b.worktables.length && file.legacyCost ? [$('list-old').textContent] : []),'',
+      'Pieces',...[...entries].map(([p,q]) => q+' × '+title(p)+' · '+b.routes.get(p)),
+      '','Gather',...[...b.items].map(([name,n]) => n+' × '+itemName(name,b.blocks)),
+      ...(b.worktables.length ? ['','One-time setup if needed','Bring one sheet of paper. For each worktable use one crafting table and four planks, plus the top row shown.',...b.worktables.map(top)] : []),
       '',link().href].join('\n');
   }
   function create(tag,text,cls) {
@@ -109,23 +137,46 @@ window.installPieceList = function (options) {
     });
     return input;
   }
-  // Reuse the same 3D block preview through edits. Quantity changes keep the focused input.
+  // Large lists should only draw thumbnails as they approach the viewport.
   const icons = new Map();
-  function preview(p) {
+  function paint(canvas) {
+    const p = pieces[Number(canvas.dataset.index)];
+    const fileId = file.id;
+    const state = p.method === 'grid' && p.id.startsWith('gw_signalworks:') ? 'lit' : 'base';
+    Promise.resolve().then(() => window.drawWorkshopPiece(canvas,p.id,{file:fileId,state}))
+      .then(ok => {canvas.hidden = !ok;}).catch(() => {});
+  }
+  const observer = window.IntersectionObserver ? new IntersectionObserver(rows => {
+    for (const row of rows) if (row.isIntersecting) {
+      observer.unobserve(row.target);
+      const canvas = row.target.querySelector('canvas');
+      if (canvas && row.target.isConnected) paint(canvas);
+    }
+  },{rootMargin:'320px'}) : null;
+  let iconFile;
+  function preview(p,li) {
     if (!icons.has(p)) {
       const canvas = create('canvas');
       canvas.width = canvas.height = 104;
+      canvas.dataset.index = String(numbers.get(p));
       canvas.setAttribute('aria-hidden','true');
       canvas.hidden = true;
-      if (window.drawWorkshopPiece) {
-        Promise.resolve().then(() => window.drawWorkshopPiece(canvas,p.id))
-          .then(ok => {canvas.hidden = !ok;}).catch(() => {});
-      }
       icons.set(p,canvas);
     }
-    return icons.get(p);
+    const canvas = icons.get(p);
+    if (window.drawWorkshopPiece && canvas.hidden) {
+      if (observer && entries.size > 24) observer.observe(li);
+      else paint(canvas);
+    }
+    return canvas;
   }
-  function drawRows() {
+  function drawRows(routes) {
+    observer?.disconnect();
+    if (file.id !== iconFile) {
+      icons.clear();
+      iconFile = file.id;
+    }
+    for (const p of icons.keys()) if (!entries.has(p)) icons.delete(p);
     body.replaceChildren();
     for (const [p,q] of entries) {
       const row = create('li');
@@ -133,12 +184,12 @@ window.installPieceList = function (options) {
       const open = action('','list-open',() => choose(p));
       const info = create('span');
       info.append(create('strong',title(p)));
-      info.append(create('small',method.value === 'grid' ? 'Crafting table' : p.table));
-      open.append(preview(p),info);
-      open.setAttribute('aria-label','Show recipe for '+title(p));
+      info.append(create('small',routes.get(p)));
+      open.append(preview(p,row),info);
+      open.setAttribute('aria-label','Show recipe for '+title(p)+' at the '+routes.get(p));
       const remove = action('Remove','list-remove',() => {
         const pos = [...entries.keys()].indexOf(p);
-        previous = new Map(entries);
+        previous = {rows:new Map(entries),method:method.value};
         entries.delete(p);
         update(title(p)+' removed.');
         (body.children[Math.min(pos,entries.size-1)]?.querySelector('.list-remove') || undo).focus({preventScroll:true});
@@ -148,7 +199,7 @@ window.installPieceList = function (options) {
       body.append(row);
     }
   }
-  function drawItems(items) {
+  function drawItems(items,blocks) {
     for (const [name,n] of gathered) if (items.get(name) !== n) gathered.delete(name);
     totals.replaceChildren();
     const progress = () => {
@@ -165,7 +216,7 @@ window.installPieceList = function (options) {
         else gathered.delete(name);
         progress();
       });
-      label.append(box,create('strong',q+' ×'),create('span',name));
+      label.append(box,create('strong',q+' ×'),create('span',itemName(name,blocks)));
       row.append(label);
       totals.append(row);
     }
@@ -184,17 +235,34 @@ window.installPieceList = function (options) {
     empty.hidden = Boolean(entries.size);
     $('list-plan').hidden = !entries.size;
     undo.hidden = !previous;
+    const route = optionsFor(file,method.value);
+    const before = method.value;
+    // Set the value before disabling any option, so selection is consistent
+    // across browsers during a transition between old and extended lists.
+    method.value = route.value;
+    const gridOption = method.querySelector('[value="grid"]'), directOption = method.querySelector('[value="direct"]');
+    gridOption.hidden = route.extended;
+    gridOption.disabled = route.extended || !route.available;
+    directOption.hidden = !route.extended;
+    directOption.disabled = !route.extended || !route.available;
+    method.disabled = !route.available;
+    if (entries.size && before !== route.value) {
+      const tip = route.value === 'direct' ? 'Existing crafting layouts stay in use. Check the station beside each new piece.'
+        : route.value === 'grid' ? 'All pieces now use the crafting table.'
+        : 'These designs need worktables on this file. The list now shows their ingredients.';
+      message = (message ? message+' ' : '')+tip;
+    }
     const b = bill();
     $('list-count').textContent = b.count ? b.count+' piece'+(b.count===1?'':'s') : '';
     $('list-file').textContent = fileLabel(file)+(file.current ? '' : ' · Earlier file');
-    $('list-stations').textContent = b.grid ? 'Crafting table' : b.stations.join(' · ');
+    $('list-stations').textContent = b.stations.join(' · ');
     $('list-note').textContent = note(b);
-    $('list-limit').hidden = file.grid;
+    $('list-limit').hidden = !b.shared;
     $('list-old').hidden = !file.legacyCost;
-    $('list-setup').hidden = b.grid;
-    $('list-tools').replaceChildren(...b.stations.map(name => create('li',top(name))));
-    if (redraw) drawRows();
-    drawItems(b.items);
+    $('list-setup').hidden = !b.worktables.length;
+    $('list-tools').replaceChildren(...b.worktables.map(name => create('li',top(name))));
+    if (redraw) drawRows(b.routes);
+    drawItems(b.items,b.blocks);
     const newer = $('newer');
     if (!newer.hidden && latest) newer.href = link(latest,current);
     if (write) history.replaceState(null,'',link());
@@ -238,21 +306,35 @@ window.installPieceList = function (options) {
     update('Display wall added. Pick any name to see its recipe.');
     body.querySelector('button').focus({preventScroll:true});
   });
+  $('list-courtyard').addEventListener('click',() => {
+    if (entries.size) return;
+    const byId = id => pieces.find(p => p.id===id);
+    entries = new Map([
+      [byId('gw_passageways:honey_oak_arched_gate'),1],
+      [byId('gw_passageways:honey_oak_entrance_post'),2],
+      [byId('gw_lighting:brass_courtyard_lantern'),2],
+      [byId('gw_hearthworks:fired_brick_compact_furnace'),1],
+      [byId('gw_storage:walnut_cabinet'),1]
+    ]);
+    update('Courtyard added. Pick a name to see its recipe or compare methods above the list.');
+    body.querySelector('button').focus({preventScroll:true});
+  });
   $('list-clear').addEventListener('click',() => {
-    previous = new Map(entries);
+    previous = {rows:new Map(entries),method:method.value};
     entries.clear();
     update('List cleared.');
     undo.focus({preventScroll:true});
   });
   undo.addEventListener('click',() => {
     if (!previous) return;
-    entries = previous;
+    entries = previous.rows;
+    method.value = previous.method;
     previous = null;
     update('Previous list restored.');
     body.querySelector('button')?.focus({preventScroll:true});
   });
   method.addEventListener('change',() => {
-    if (!file.grid || method.value !== 'grid') method.value = 'table';
+    if (!['table','grid','direct'].includes(method.value)) method.value = 'table';
     update('Materials updated.');
   });
   $('list-copy').addEventListener('click',() => copy(lines(),'Materials and recipes copied.'));
@@ -264,17 +346,14 @@ window.installPieceList = function (options) {
     resetCopy();
     file = selected;
     current = piece;
-    const fallback = method.value === 'grid' && !file?.grid;
-    method.options[1].disabled = !file?.grid;
-    method.disabled = !file?.grid;
-    if (fallback) method.value = 'table';
+
     if (first) {
       first = false;
       warn.hidden = decode() !== false;
     }
     if (!file || !piece) return;
     latest = newer;
-    update(fallback ? 'This file needs worktables. The list now shows their ingredients.' : '',true,change);
+    update('',true,change);
     $('list-start').hidden = $('materials').hidden = false;
   };
 };

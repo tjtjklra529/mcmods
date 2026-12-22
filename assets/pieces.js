@@ -4,8 +4,12 @@
   const {files,pieces} = JSON.parse($('piece-data').textContent);
   const release = $('release'), finish = $('finish'), pick = $('piece');
   const query = new URLSearchParams(location.search);
-  const families = {gw_storage:'Cabinetry',gw_gallery:'Gallery',gw_signalworks:'Signalworks'};
-  const byId = key => pieces.find(row => row.id === key);
+  const collection=$('collection');
+  const byKey=new Map(pieces.map(p=>[p.id,p]));
+  const byId = key => byKey.get(key);
+  const families=new Map(pieces.map(p=>[p.slug,p.family]));
+  const supports=(f,p)=>p.method==='grid'?f.grid:p.method==='hearth'&&f.hearth;
+  const title=p=>p.material+' '+p.design;
   const fileLabel = f => f.loader+' '+f.game+' · #'+f.id+(f.channel === 'Release' ? '' : ' · '+f.channel);
   const url = (file,piece) => {
     const link = new URL('/workshop/',location.origin);
@@ -27,9 +31,26 @@
   release.add(new Option('Choose a Complete file',''));
   group(true);
   group(false);
-  finish.add(new Option('Choose material',''));
-  for (const name of new Set(pieces.map(p => p.material))) finish.add(new Option(name,name));
-  const options = () => pieces.filter(p => p.material === finish.value);
+  for(const [slug,name] of [...families].sort((a,b)=>a[1].localeCompare(b[1]))) collection.add(new Option(name,slug));
+  const options = () => pieces.filter(p => p.slug===collection.value && p.material === finish.value);
+  const chooseFinish = keep=>{
+    const names=[...new Set(pieces.filter(p=>p.slug===collection.value).map(p=>p.material))];
+    finish.replaceChildren(new Option('Choose finish',''));
+    for(const name of names)finish.add(new Option(name,name));
+    finish.value=names.includes(keep)?keep:names[0]||'';
+  };
+  function chooseItem(p) {
+    collection.value=p?.slug||'cabinetry';
+    chooseFinish(p?.material);
+    if(!p)finish.value='';
+    chooseDesign(p?.design);
+  }
+  function jump(p) {
+    chooseItem(p);
+    render(true);
+    pick.focus({preventScroll:true});
+    $('recipe-app').scrollIntoView?.({block:'start'});
+  }
   function chooseDesign(keep) {
     pick.replaceChildren(new Option('Choose piece',''));
     const rows = options();
@@ -39,28 +60,56 @@
   }
   const list = window.installPieceList?.({
     pieces, fileLabel, recipeUrl:url, query,
-    choose(p) {
-      finish.value = p.material;
-      chooseDesign(p.design);
-      render(true);
-      pick.focus({preventScroll:true});
-      $('recipe-app').scrollIntoView?.({block:'start'});
-    }
+    choose:jump
   });
-  let revision = 0;
-  async function draw(canvas,p,large) {
-    const stamp = revision;
-    let ok = false;
-    try { ok = await window.drawWorkshopPiece(canvas,p.id); } catch {}
-    if (stamp !== revision) return;
-    canvas.hidden = !ok;
-    if (large) $('model-note').textContent = ok ? 'Model preview' : 'Preview unavailable';
+  const canvas=$('model'), variant=$('variant');
+  let revision=0, angle=30, state='base', design=null, drawing='';
+  const jobs=new WeakMap();
+  function normalState(p){return p.id.startsWith('gw_signalworks:')?'lit':'base';}
+  function artFile(p,f) {
+    return p.shape==='gw_climbworks:platform_support' && [10253738,10256652].includes(f.id)?f.id:0;
   }
-  function related(p) {
+  async function draw(node,p,large,file){
+    const stamp={};
+    jobs.set(node,stamp);
+    let ok=false;
+    const mode=large?state:normalState(p);
+    try {ok=await window.drawWorkshopPiece(node,p.id,{file:file.id,yaw:large?angle:30,pitch:21,state:mode});} catch {}
+    if(jobs.get(node)!==stamp)return;
+    node.hidden=!ok;
+    if(large){
+      const suffix=p.variant==='open'?(mode==='open'?'Open':'Closed'):p.variant==='lit'?(mode==='lit'?'Lit':'Unlit'):'';
+      $('model-note').textContent=ok?['Model preview',suffix].filter(Boolean).join(' · '):'Preview unavailable';
+      $('turns').hidden=!ok;
+    }
+  }
+  function preview(p,f){
+    if(design!==p){
+      design=p;
+      state=normalState(p);
+      angle=30;
+    }
+    const key=[p.id,state,angle,artFile(p,f)].join('/');
+    if(key===drawing)return;
+    drawing=key;
+    variant.hidden=!p.variant;
+    variant.textContent=p.variant==='open'?(state==='open'?'Close':'Open'):(state==='lit'?'Show unlit':'Show lit');
+    draw(canvas,p,true,f);
+  }
+  for(const [id,by] of [['turn-left',-45],['turn-right',45],['variant',0]]){
+    $(id).addEventListener('click',()=>{
+      if(!design)return;
+      if(by)angle=(angle+by+360)%360;
+      else state=state==='base'?design.variant:'base';
+      preview(design,files.find(f=>f.id===Number(release.value)));
+    });
+  }
+  function related(p,file) {
     const tray = $('tray');
-    if (tray.dataset.finish !== p.material) {
+    const key=[p.slug,p.material,p.slug==='climbworks'&&[10253738,10256652].includes(file.id)?file.id:0].join('/');
+    if (tray.dataset.finish !== key) {
       tray.replaceChildren();
-      tray.dataset.finish = p.material;
+      tray.dataset.finish = key;
       for (const option of options()) {
         const button = make(tray,'button');
         button.type = 'button';
@@ -69,7 +118,7 @@
         canvas.width = canvas.height = 156;
         canvas.setAttribute('aria-hidden','true');
         make(button,'span',option.design);
-        draw(canvas,option,false);
+        draw(canvas,option,false,file);
         button.addEventListener('click',() => {
           pick.value = button.value;
           render(true);
@@ -77,11 +126,11 @@
         });
       }
     }
-    $('other-title').textContent = p.material+' designs';
+    $('other-title').textContent = p.material+' · '+p.family;
     for (const button of tray.children) button.setAttribute('aria-pressed',String(button.value === p.id));
   }
   function diagram(p) {
-    const symbols = {M:p.material+' Block',C:'Chest',G:'Glowstone Dust',R:'Redstone Dust'};
+    const symbols = {M:p.blockLabel,C:'Chest',G:'Glowstone Dust',R:'Redstone Dust',F:'Furnace'};
     const board = $('squares'), legend = $('legend'), description = [];
     board.replaceChildren();
     legend.replaceChildren();
@@ -107,46 +156,55 @@
     $('manual-link').hidden = true;
     const file = files.find(f => String(f.id) === release.value);
     const p = byId(pick.value);
-    const valid = file && p && p.material === finish.value;
+    const valid = file && p && p.material === finish.value && p.slug===collection.value;
     $('bad-choice').hidden = Boolean(valid);
     $('recipe').hidden = !valid;
     const room = new URL('/workshop/room/',location.origin);
     if (valid) {
       room.searchParams.set('file',file.id);
-      room.searchParams.set('piece',p.id);
+      room.searchParams.set('piece',p.method==='grid'?p.id:'gw_storage:walnut_cabinet');
     }
     $('open-room').href = room;
     if (!valid) {
+      for(const id of ['download','guide','requirements','newer'])$(id).removeAttribute('href');
       if (list) list(null,null,null,false);
       return;
     }
-    const name = p.material+' '+p.design;
-    const wood = p.grid.includes('C');
-    const material = p.base.endsWith(' Planks') ? p.base.slice(0,-1) : p.base;
-    const extra = wood ? ['Chest'] : ['Glowstone Dust','Redstone Dust'];
-    const extras = wood ? 'a plain chest' : 'one glowstone dust and one redstone dust';
-    const similar = options().filter(o => o.grid.includes('C') === wood);
-    $('family').textContent = families[p.id.split(':')[0]];
-    $('piece-name').textContent = name;
-    $('model').setAttribute('aria-label',name+' model');
-    draw($('model'),p,true);
-    related(p);
-    $('exact').hidden = !file.grid;
-    $('shared').hidden = file.grid;
-    if (file.grid) diagram(p);
+    const name=title(p);
+    const material=p.base.endsWith(' Planks')?p.base.slice(0,-1):p.base;
+    const extra=p.extras;
+    const shaped=supports(file,p), stone=p.method==='stonecutter';
+    $('family').textContent=p.family;
+    $('piece-name').textContent=name;
+    canvas.setAttribute('aria-label',name+' model');
+    const guide=new URL('https://wiki.mcmods.esmp.app/mods/grand-workshop-'+p.slug+'/');
+    guide.searchParams.set('wcPiece',p.id);
+    guide.searchParams.set('wcFile',file.id);
+    guide.hash='complete-bench';
+    $('guide').href=guide;
+    preview(p,file);
+    related(p,file);
+    $('exact').hidden=!shaped;
+    $('shared').hidden=shaped||stone;
+    $('stone').hidden=!stone;
+    $('stone-instructions').textContent=stone?'Use one '+p.blockLabel+' from Grand Workshop and choose '+name+' from the results.':'';
+    if(shaped)diagram(p);
     else {
       $('squares').replaceChildren();
       $('legend').replaceChildren();
       $('squares').removeAttribute('aria-label');
     }
-    $('station').textContent = p.table;
-    $('problem').textContent = 'On this file, '+similar.length+' pieces share the same crafting ingredients. Moving the '+p.material+
-      ' Block and '+(wood ? 'chest' : 'dusts')+' around the grid won’t pick the result. Use the worktable to make the '+name+'.';
-    $('how').textContent = file.grid ? 'Or use the '+p.table : 'For one '+name;
+    $('station').textContent=p.table;
+    const duplicate=pieces.filter(o=>o.material===p.material&&o.method===p.method&&o.extras.join()===extra.join()).length;
+    $('problem').textContent=shaped||stone?'':p.method==='table'?'Select this fixture at the worktable. It has no separate crafting or stonecutter recipe.':
+      'On this file, '+duplicate+' pieces share the same crafting ingredients. Changing their positions won’t pick the result. Use the worktable to make the '+name+'.';
+    $('how').textContent=shaped||stone?'Or use the '+p.table:'For one '+name;
     $('ingredients').replaceChildren();
-    for (const ingredient of [material,...extra]) make($('ingredients'),'li','1 × '+ingredient);
-    $('shape').textContent = p.design.charAt(0)+p.design.slice(1).toLowerCase();
-    $('craft').textContent = 'Keep '+extras+' in your inventory. Hold one '+material+' in your main hand and use the worktable while standing. Leave space for the result.';
+    for(const ingredient of [material,...extra])make($('ingredients'),'li','1 × '+ingredient);
+    $('shape').textContent=p.design.charAt(0)+p.design.slice(1).toLowerCase();
+    const supplies=extra.map(item=>item==='Chest'?'a plain chest':'one '+item.toLowerCase()).join(' and ');
+    $('craft').textContent=(supplies?'Keep '+supplies+' in your inventory. ':'')+
+      'Hold one '+material+' in your main hand and use the worktable while standing. Leave space for the result.';
     $('command').textContent = '/workshop shape '+p.shape;
     $('file-name').textContent = fileLabel(file);
     $('file-detail').textContent = file.name;
@@ -158,15 +216,20 @@
     if (newer && !file.current) $('newer').href = url(newer,p);
     $('download').href = file.download;
     $('download').textContent = file.current ? 'Download Complete' : 'Download earlier file #'+file.id;
-    $('announcement').textContent = name+'. '+fileLabel(file)+'. '+(file.grid ? 'Crafting table or ' : '')+p.table+'.';
+    $('announcement').textContent = name+'. '+fileLabel(file)+'. '+(shaped?'Crafting table or ':stone?'Stonecutter or ':'')+p.table+'.';
     if (list) list(file,p,newer,change);
     else if (change) history.replaceState(null,'',url(file,p));
   }
   const exact = query.getAll('file').length <= 1 && query.getAll('piece').length <= 1;
   release.value = exact ? query.get('file') ?? '9967528' : '';
   const initial = byId(exact ? query.get('piece') ?? 'gw_storage:walnut_cabinet' : '');
-  finish.value = initial?.material || '';
-  chooseDesign(initial?.design);
+  chooseItem(initial);
+  collection.addEventListener('change',()=>{
+    const keep=byId(pick.value);
+    chooseFinish(keep?.material);
+    chooseDesign(keep?.design);
+    render(true);
+  });
   finish.addEventListener('change',() => { chooseDesign(byId(pick.value)?.design); render(true); });
   pick.addEventListener('change',() => render(true));
   release.addEventListener('change',() => render(true));
@@ -185,6 +248,29 @@
       $('manual-link').select();
       $('copied').textContent = 'Copy the selected link.';
     }
+  });
+  const search=$('design-search'), hits=$('design-results');
+  function filter(){
+    hits.replaceChildren();
+    const words=search.value.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    const found=words.length?pieces.filter(p=>{
+      const text=(title(p)+' '+p.family+' '+p.id).toLowerCase();
+      return words.every(w=>text.includes(w));
+    }):[];
+    $('design-status').textContent=!words.length?'':found.length===0?'No designs found. Try a material or a shorter name.':
+      (found.length>12?'First 12 of '+found.length:found.length===1?'1 match':found.length+' matches');
+    for(const p of found.slice(0,12)){
+      const btn=make(hits,'button',title(p));
+      btn.type='button';
+      make(btn,'small',p.family);
+      btn.addEventListener('click',()=>{search.value='';filter();jump(p);});
+    }
+    hits.hidden=!found.length;
+  }
+  search.addEventListener('input',filter);
+  search.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){search.value='';filter();}
+    if(e.key==='Enter'&&hits.childElementCount===1){e.preventDefault();hits.firstElementChild.click();}
   });
   render(false);
   $('recipe-app').hidden = false;

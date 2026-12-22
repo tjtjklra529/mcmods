@@ -1,0 +1,1155 @@
+{
+  "hearth": [
+    9967528,
+    9967530,
+    9968235,
+    9968410,
+    9968887,
+    9968893,
+    9968896,
+    9969015,
+    9969021,
+    9969126,
+    9969131,
+    9969159,
+    9969171,
+    9969179,
+    9969181,
+    9969186,
+    9969187,
+    9969188,
+    9969190,
+    9977827,
+    10018879,
+    10023312,
+    10024511,
+    10226494,
+    10253738,
+    10256652,
+    10266772,
+    10268003,
+    10268495,
+    10269135,
+    10269615
+  ],
+  "materials": {
+    "limestone": {
+      "base": "Stone",
+      "table": "Mason’s Worktable",
+      "blockLabel": "Limestone Block"
+    },
+    "sandstone": {
+      "base": "Sandstone",
+      "table": "Mason’s Worktable",
+      "blockLabel": "Sandstone Block"
+    },
+    "slate": {
+      "base": "Cobbled Deepslate",
+      "table": "Mason’s Worktable",
+      "blockLabel": "Slate Block"
+    },
+    "marble": {
+      "base": "Block of Quartz",
+      "table": "Mason’s Worktable",
+      "blockLabel": "Marble Block"
+    },
+    "honey_oak": {
+      "base": "Oak Planks",
+      "table": "Carpenter’s Worktable",
+      "blockLabel": "Honey Oak Block"
+    },
+    "walnut": {
+      "base": "Dark Oak Planks",
+      "table": "Carpenter’s Worktable",
+      "blockLabel": "Walnut Block"
+    },
+    "iron": {
+      "base": "Iron Ingot",
+      "table": "Metalsmith’s Worktable",
+      "blockLabel": "Iron Block"
+    },
+    "brass": {
+      "base": "Gold Ingot",
+      "table": "Metalsmith’s Worktable",
+      "blockLabel": "Brass Block"
+    },
+    "terracotta": {
+      "base": "Terracotta",
+      "table": "Ceramicist’s Worktable",
+      "blockLabel": "Terracotta Block"
+    },
+    "fired_brick": {
+      "base": "Bricks",
+      "table": "Ceramicist’s Worktable",
+      "blockLabel": "Fired Brick Block"
+    },
+    "copper": {
+      "base": "Copper Ingot",
+      "table": "Metalsmith’s Worktable",
+      "blockLabel": "Copper Block"
+    },
+    "ivory_birch": {
+      "base": "Birch Planks",
+      "table": "Carpenter’s Worktable",
+      "blockLabel": "Ivory Birch Block"
+    },
+    "red_cedar": {
+      "base": "Acacia Planks",
+      "table": "Carpenter’s Worktable",
+      "blockLabel": "Red Cedar Block"
+    }
+  },
+  "collections": {
+    "gw_arcades": {
+      "slug": "arcades",
+      "materials": [
+        "limestone",
+        "sandstone",
+        "slate",
+        "marble"
+      ],
+      "shapes": {
+        "arch_left": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "arch_right": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "arch_crown": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "arcade_pier": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "pier_base": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "pier_impost": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "arcade_cornice": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "cornice_corner": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        }
+      }
+    },
+    "gw_climbworks": {
+      "slug": "climbworks",
+      "materials": [
+        "honey_oak",
+        "walnut",
+        "iron",
+        "brass"
+      ],
+      "shapes": {
+        "workshop_ladder": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "wide_ladder": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "reinforced_ladder": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "landing_ladder": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "access_platform": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "platform_support": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "platform_railing": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "railing_corner": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        }
+      }
+    },
+    "gw_conservatory": {
+      "slug": "conservatory",
+      "materials": [
+        "honey_oak",
+        "walnut",
+        "iron",
+        "brass"
+      ],
+      "shapes": {
+        "conservatory_wall": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "mullioned_window": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "low_glass_wall": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "glazed_corner": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "glass_roof": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "glass_canopy": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "glazing_post": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "clerestory": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        }
+      }
+    },
+    "gw_gallery": {
+      "slug": "gallery",
+      "materials": [
+        "marble",
+        "limestone",
+        "walnut",
+        "brass"
+      ],
+      "shapes": {
+        "exhibit_pedestal": {
+          "method": "grid",
+          "grid": "C.....M..",
+          "extras": [
+            "Chest"
+          ],
+          "variant": ""
+        },
+        "low_plinth": {
+          "method": "grid",
+          "grid": "C....M...",
+          "extras": [
+            "Chest"
+          ],
+          "variant": ""
+        },
+        "tabletop_stand": {
+          "method": "grid",
+          "grid": "M......C.",
+          "extras": [
+            "Chest"
+          ],
+          "variant": ""
+        },
+        "gallery_niche": {
+          "method": "grid",
+          "grid": "M....C...",
+          "extras": [
+            "Chest"
+          ],
+          "variant": ""
+        }
+      }
+    },
+    "gw_gardens": {
+      "slug": "garden-courts",
+      "materials": [
+        "honey_oak",
+        "walnut",
+        "terracotta",
+        "limestone"
+      ],
+      "shapes": {
+        "raised_bed": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "pergola_post": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "pergola_canopy": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "trellis_panel": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "birdbath": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "window_box": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "garden_border": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "stepping_stones": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        }
+      }
+    },
+    "gw_hearthworks": {
+      "slug": "hearthworks",
+      "materials": [
+        "limestone",
+        "slate",
+        "fired_brick",
+        "iron"
+      ],
+      "shapes": {
+        "compact_furnace": {
+          "method": "hearth",
+          "grid": "MF.......",
+          "extras": [
+            "Furnace"
+          ],
+          "variant": "lit"
+        },
+        "hearth_oven": {
+          "method": "hearth",
+          "grid": "M..F.....",
+          "extras": [
+            "Furnace"
+          ],
+          "variant": "lit"
+        },
+        "tall_stove": {
+          "method": "hearth",
+          "grid": "F..M.....",
+          "extras": [
+            "Furnace"
+          ],
+          "variant": "lit"
+        },
+        "forge_hearth": {
+          "method": "hearth",
+          "grid": "M...F....",
+          "extras": [
+            "Furnace"
+          ],
+          "variant": "lit"
+        },
+        "chimney_stack": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "chimney_cap": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "flue_elbow": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "hearth_plinth": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        }
+      }
+    },
+    "gw_industry": {
+      "slug": "foundry-details",
+      "materials": [
+        "copper",
+        "iron",
+        "brass",
+        "slate"
+      ],
+      "shapes": {
+        "pipe_straight": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "pipe_elbow": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "pipe_junction": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "vent_grille": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "catwalk": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "i_beam": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "valve_housing": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "reinforced_footing": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        }
+      }
+    },
+    "gw_interiors": {
+      "slug": "crafted-interiors",
+      "materials": [
+        "honey_oak",
+        "walnut",
+        "ivory_birch",
+        "red_cedar"
+      ],
+      "shapes": {
+        "writing_desk": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "coffee_table": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "bar_stool": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "room_divider": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "display_plinth": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "wall_cubby": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "kitchen_counter": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "bedside_shelf": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        }
+      }
+    },
+    "gw_lighting": {
+      "slug": "lamplight",
+      "materials": [
+        "copper",
+        "iron",
+        "brass",
+        "limestone"
+      ],
+      "shapes": {
+        "courtyard_lantern": {
+          "method": "table",
+          "grid": "",
+          "extras": [
+            "Glowstone Dust"
+          ],
+          "variant": ""
+        },
+        "wall_sconce": {
+          "method": "table",
+          "grid": "",
+          "extras": [
+            "Glowstone Dust"
+          ],
+          "variant": ""
+        },
+        "bollard": {
+          "method": "table",
+          "grid": "",
+          "extras": [
+            "Glowstone Dust"
+          ],
+          "variant": ""
+        },
+        "ceiling_pendant": {
+          "method": "table",
+          "grid": "",
+          "extras": [
+            "Glowstone Dust"
+          ],
+          "variant": ""
+        },
+        "floor_uplight": {
+          "method": "table",
+          "grid": "",
+          "extras": [
+            "Glowstone Dust"
+          ],
+          "variant": ""
+        },
+        "desk_lamp": {
+          "method": "table",
+          "grid": "",
+          "extras": [
+            "Glowstone Dust"
+          ],
+          "variant": ""
+        },
+        "beacon_cage": {
+          "method": "table",
+          "grid": "",
+          "extras": [
+            "Glowstone Dust"
+          ],
+          "variant": ""
+        },
+        "gallery_light": {
+          "method": "table",
+          "grid": "",
+          "extras": [
+            "Glowstone Dust"
+          ],
+          "variant": ""
+        }
+      }
+    },
+    "gw_passageways": {
+      "slug": "passageways",
+      "materials": [
+        "honey_oak",
+        "walnut",
+        "iron",
+        "brass"
+      ],
+      "shapes": {
+        "picket_gate": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": "open"
+        },
+        "slatted_gate": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": "open"
+        },
+        "lattice_gate": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": "open"
+        },
+        "arched_gate": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": "open"
+        },
+        "entrance_post": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "post_finial": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "entrance_lintel": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "screen_panel": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        }
+      }
+    },
+    "gw_pergolas": {
+      "slug": "pergolas",
+      "materials": [
+        "honey_oak",
+        "walnut",
+        "ivory_birch",
+        "red_cedar"
+      ],
+      "shapes": {
+        "pergola_post": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "pergola_foot": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "pergola_capital": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "pergola_beam": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "pergola_beam_corner": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "pergola_roof_slats": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "trellis_panel": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "trellis_corner": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        }
+      }
+    },
+    "gw_roofs": {
+      "slug": "rooflines",
+      "materials": [
+        "slate",
+        "fired_brick",
+        "copper",
+        "sandstone"
+      ],
+      "shapes": {
+        "shallow_roof": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "roof_corner": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "roof_valley": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "eave": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "gutter": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "chimney": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "ridge_finial": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "gable_vent": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        }
+      }
+    },
+    "gw_shutters": {
+      "slug": "shutters",
+      "materials": [
+        "honey_oak",
+        "walnut",
+        "ivory_birch",
+        "red_cedar"
+      ],
+      "shapes": {
+        "board_shutter": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": "open"
+        },
+        "louvered_shutter": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": "open"
+        },
+        "lattice_shutter": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": "open"
+        },
+        "paneled_shutter": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": "open"
+        },
+        "window_frame": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "window_sill": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "window_pediment": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "window_box": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        }
+      }
+    },
+    "gw_signalworks": {
+      "slug": "signalworks",
+      "materials": [
+        "copper",
+        "iron",
+        "brass",
+        "limestone"
+      ],
+      "shapes": {
+        "wall_indicator": {
+          "method": "grid",
+          "grid": "G..MR....",
+          "extras": [
+            "Glowstone Dust",
+            "Redstone Dust"
+          ],
+          "variant": "lit"
+        },
+        "strip_light": {
+          "method": "grid",
+          "grid": "MR.G.....",
+          "extras": [
+            "Glowstone Dust",
+            "Redstone Dust"
+          ],
+          "variant": "lit"
+        },
+        "floor_marker": {
+          "method": "grid",
+          "grid": "RM.G.....",
+          "extras": [
+            "Glowstone Dust",
+            "Redstone Dust"
+          ],
+          "variant": "lit"
+        },
+        "pendant_ring": {
+          "method": "grid",
+          "grid": "GR.M.....",
+          "extras": [
+            "Glowstone Dust",
+            "Redstone Dust"
+          ],
+          "variant": "lit"
+        },
+        "worksite_beacon": {
+          "method": "grid",
+          "grid": "G..RM....",
+          "extras": [
+            "Glowstone Dust",
+            "Redstone Dust"
+          ],
+          "variant": "lit"
+        },
+        "gatepost_lamp": {
+          "method": "grid",
+          "grid": "R..MG....",
+          "extras": [
+            "Glowstone Dust",
+            "Redstone Dust"
+          ],
+          "variant": "lit"
+        },
+        "bulkhead_lamp": {
+          "method": "grid",
+          "grid": "RG.M.....",
+          "extras": [
+            "Glowstone Dust",
+            "Redstone Dust"
+          ],
+          "variant": "lit"
+        },
+        "signal_totem": {
+          "method": "grid",
+          "grid": "R..GM....",
+          "extras": [
+            "Glowstone Dust",
+            "Redstone Dust"
+          ],
+          "variant": "lit"
+        }
+      }
+    },
+    "gw_stonework": {
+      "slug": "carved-stone",
+      "materials": [
+        "limestone",
+        "sandstone",
+        "slate",
+        "marble"
+      ],
+      "shapes": {
+        "fluted_column": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "ornate_capital": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "keystone": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "cornice": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "baluster": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "pedestal": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "wall_relief": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "crenellation": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        }
+      }
+    },
+    "gw_storage": {
+      "slug": "cabinetry",
+      "materials": [
+        "honey_oak",
+        "walnut",
+        "ivory_birch",
+        "red_cedar"
+      ],
+      "shapes": {
+        "cabinet": {
+          "method": "grid",
+          "grid": "M..C.....",
+          "extras": [
+            "Chest"
+          ],
+          "variant": ""
+        },
+        "double_drawer": {
+          "method": "grid",
+          "grid": "M...C....",
+          "extras": [
+            "Chest"
+          ],
+          "variant": ""
+        },
+        "tool_chest": {
+          "method": "grid",
+          "grid": "MC.......",
+          "extras": [
+            "Chest"
+          ],
+          "variant": ""
+        },
+        "pantry": {
+          "method": "grid",
+          "grid": "M.....C..",
+          "extras": [
+            "Chest"
+          ],
+          "variant": ""
+        },
+        "locker": {
+          "method": "grid",
+          "grid": "C..M.....",
+          "extras": [
+            "Chest"
+          ],
+          "variant": ""
+        },
+        "sideboard": {
+          "method": "grid",
+          "grid": "C......M.",
+          "extras": [
+            "Chest"
+          ],
+          "variant": ""
+        },
+        "storage_bench": {
+          "method": "grid",
+          "grid": "M.C......",
+          "extras": [
+            "Chest"
+          ],
+          "variant": ""
+        },
+        "wall_cupboard": {
+          "method": "grid",
+          "grid": "C...M....",
+          "extras": [
+            "Chest"
+          ],
+          "variant": ""
+        }
+      }
+    },
+    "gw_terraces": {
+      "slug": "terraces",
+      "materials": [
+        "honey_oak",
+        "walnut",
+        "limestone",
+        "marble"
+      ],
+      "shapes": {
+        "terrace_railing": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "terrace_corner": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "terrace_end_post": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "solid_parapet": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "parapet_corner": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "balcony_deck": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "balcony_corbel": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        },
+        "terrace_step": {
+          "method": "stonecutter",
+          "grid": "",
+          "extras": [],
+          "variant": ""
+        }
+      }
+    }
+  }
+}

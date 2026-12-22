@@ -2,17 +2,24 @@
 <article class="pieces">
   <header>
     <h1>Make a Workshop piece</h1>
-    <p>Choose your Complete file to see the right recipe. Add cabinets, displays and lamps to a materials list you can share.</p>
-    <p><a id="open-room" href="/workshop/room/">Try a 6 × 6 room layout</a> to count pieces as you place them.</p>
+    <p>Choose your Complete file and a design. Mix pieces from 17 collections in one materials list, then share it with your build team.</p>
+    <p><a id="open-room" href="/workshop/room/">Plan a 6 × 6 room</a> with cabinets, displays and signal lamps.</p>
   </header>
   <noscript>Turn on JavaScript for the recipe selector, or <a href="https://wiki.mcmods.esmp.app/mods/grand-workshop/#make-your-first-piece">read the worktable guide</a>.</noscript>
   <div id="recipe-app" hidden>
     <div class="selectors">
       <label>Complete file<select id="release" autocomplete="off"></select></label>
-      <label>Material<select id="finish" autocomplete="off"></select></label>
+      <label>Collection<select id="collection" autocomplete="off"></select></label>
+      <label>Finish<select id="finish" autocomplete="off"></select></label>
       <label>Piece<select id="piece" autocomplete="off"></select></label>
     </div>
-    <p id="bad-choice" role="alert" hidden>We couldn’t match this link to a Complete file and piece. Choose a file, material and piece above.</p>
+    <div class="lookup">
+      <label for="design-search">Find a piece</label>
+      <input id="design-search" type="search" autocomplete="off" placeholder="Search 528 designs by name or material" maxlength="104" aria-controls="design-results">
+      <span id="design-status" role="status"></span>
+      <div id="design-results" hidden></div>
+    </div>
+    <p id="bad-choice" role="alert" hidden>We couldn’t match this link to a Complete file and piece. Choose a file, collection, finish and piece above.</p>
     <p id="list-warn" role="alert" hidden>We couldn’t load this list for the selected file. Check the full link or start a fresh list.</p>
     <div id="recipe" hidden>
       <div class="workshop">
@@ -22,6 +29,12 @@
             <span id="family"></span>
             <h2 id="piece-name"></h2>
             <p id="model-note">Model preview</p>
+            <div class="turns" id="turns" role="group" aria-label="Block preview">
+              <button id="turn-left" type="button">Turn left</button>
+              <button id="turn-right" type="button">Turn right</button>
+              <button id="variant" type="button" hidden>Change state</button>
+            </div>
+            <a id="guide">View in the wiki</a>
           </figcaption>
         </figure>
         <div class="method">
@@ -32,6 +45,10 @@
               <div id="squares" role="img"></div>
               <ul id="legend"></ul>
             </div>
+          </div>
+          <div id="stone" hidden>
+            <h2>Stonecutter</h2>
+            <p id="stone-instructions"></p>
           </div>
           <div id="shared">
             <h2 id="station"></h2>
@@ -55,7 +72,7 @@
             <div class="list-actions">
               <label>Quantity<input type="number" inputmode="numeric" id="list-amount" min="1" max="999" step="1" value="1" autocomplete="off"></label>
               <button type="button" id="list-add">Add to list</button>
-              <a href="#materials">View list ↓</a>
+              <a href="#materials">View list</a>
             </div>
             <p id="list-feedback" role="status"></p>
           </div>
@@ -73,8 +90,11 @@
           <button type="button" class="list-link" id="list-undo" hidden>Undo</button>
         </div>
         <div id="list-empty">
-          <p>Mix cabinets, displays and lamps. Pick a design above, or try a display wall with two cabinets, a pedestal and four strip lights.</p>
-          <button type="button" id="list-example">Try a display wall</button>
+          <p>Add any design above or start with an example. The display wall uses cabinets, a pedestal and lights. The courtyard combines a gate, posts, lamps, a furnace and storage.</p>
+          <div class="list-actions">
+            <button type="button" id="list-example">Try a display wall</button>
+            <button type="button" id="list-courtyard">Try a courtyard</button>
+          </div>
         </div>
         <div id="list-plan" hidden>
           <div class="list-head">
@@ -83,6 +103,7 @@
               <select id="list-method" autocomplete="off">
                 <option value="table">Worktables</option>
                 <option value="grid">Crafting table</option>
+                <option value="direct" hidden>Craft and cut first</option>
               </select>
             </label>
           </div>
@@ -91,7 +112,7 @@
               <h3>Pieces</h3>
               <p>Pick a name to open its recipe.</p>
               <ul id="list-body"></ul>
-              <a href="#release">Choose another piece ↑</a>
+              <a href="#release">Choose another piece</a>
             </div>
             <div class="gather">
               <h3>What to gather</h3>
@@ -99,7 +120,7 @@
               <ul id="list-totals"></ul>
               <h3 id="list-stations"></h3>
               <p id="list-note"></p>
-              <p id="list-limit">Several pieces share a crafting recipe in this file. Use the worktables to choose the exact design.</p>
+              <p id="list-limit">Some of these designs share crafting ingredients. Choose those shapes at the worktable.</p>
               <details id="list-setup">
                 <summary>Making your first worktables?</summary>
                 <p>These are reusable. Bring one sheet of paper for the catalog. For each table below, use one crafting table and four planks of any type, plus the three items shown.</p>
@@ -113,13 +134,13 @@
             <button type="button" id="list-share">Copy list link</button>
             <button type="button" id="list-clear">Clear list</button>
           </div>
-          <p class="list-help">The link keeps your file, method and quantities. Gathered items are checked off on this page only.</p>
+          <p class="list-help">The link keeps your file, method and quantities. Checkmarks stay on this page.</p>
         </div>
         <p id="list-status" role="status"></p>
         <textarea id="list-fallback" aria-label="List text to copy" rows="5" readonly hidden></textarea>
       </section>
       <section class="alternatives"><h2 id="other-title"></h2><div id="tray"></div></section>
-      <p class="guide-foot">For more designs, visit the <a href="https://wiki.mcmods.esmp.app/mods/grand-workshop/#find-a-workshop-piece">896-piece finder</a> in the <a href="https://wiki.mcmods.esmp.app/mods/grand-workshop/">Grand Workshop guide</a>. These previews use the mod’s block models. Lamps are shown lit.</p>
+      <p class="guide-foot">For more designs, visit the <a href="https://wiki.mcmods.esmp.app/mods/grand-workshop/#find-a-workshop-piece">full piece finder</a> in the <a href="https://wiki.mcmods.esmp.app/mods/grand-workshop/">Grand Workshop guide</a>. Previews use the mod’s original models and textures. Lighting is illustrative.</p>
       <p class="recipe-sr" id="announcement" role="status"></p>
     </div>
   </div>

@@ -9,6 +9,34 @@ ROUTE = '/workshop/'
 def revision(path):
     return hashlib.sha256(path.read_text(encoding="utf-8").encode()).hexdigest()
 
+def complete_catalog(recipes, files):
+    # Room v1 uses the 80 original entries. The recipe planner extends that
+    # order with 448 designs. Both formats keep their own stable indices.
+    path = ROOT / 'tools/complete.json'
+    if revision(path) != 'b99b790bfbcbdc8afdc36c833d34cbf7cd048e48faf10869b766381dcccafc07':
+        raise ValueError('Recheck the Complete catalog, materials and furnace layouts')
+    more = json.loads(path.read_bytes())
+    all_rows = {}
+    for namespace, group in more['collections'].items():
+        slug = group['slug']
+        for material in group['materials']:
+            for shape, item in group['shapes'].items():
+                key = namespace + ':' + material + '_' + shape
+                if key in all_rows:
+                    raise ValueError('Duplicate Workshop piece ' + key)
+                all_rows[key] = dict(id=key, slug=slug, family=slug.replace('-', ' ').title(),
+                                     material=material.replace('_', ' ').title(), shape=namespace + ':' + shape,
+                                     design=shape.replace('_', ' ').title(), **more['materials'][material], **item)
+    old = {p['id']: p for p in recipes['pieces']}
+    for key, row in old.items():
+        if not all(all_rows[key][k] == v for k, v in row.items()):
+            raise ValueError('Old material list changed for ' + key)
+    keys = [*old, *sorted(set(all_rows) - set(old))]
+    if hashlib.sha256('\n'.join(keys).encode()).hexdigest() != '40d17e50348531365e5c7c8314c90d3fefa0b825f0397f7d708982b562a22f94':
+        raise ValueError('Migrate saved lists before changing v2 order')
+    return dict(files=[dict(f, hearth=f['id'] in more['hearth']) for f in files], pieces=[all_rows[k] for k in keys])
+
+
 def build(plan, index, site):
     path = ROOT / 'tools/pieces.json'
     if revision(path) != '850394ba51f7265db0eabd8bff4d4b135eec7bc901dac925cbdc5a8bb1d24007':
@@ -44,15 +72,16 @@ def build(plan, index, site):
         label = 'See the 80 crafting layouts and worktable recipes' if grid else 'Getting the wrong piece? Choose it at a worktable'
         notes[number] = f'<p class="requirements piece-guide"><a href="{ROUTE}?file={number}">{label}</a></p>'
     data = json.dumps(dict(files=files, pieces=recipes['pieces']), separators=(',', ':'), ensure_ascii=False)
+    planner = json.dumps(complete_catalog(recipes, files), separators=(',', ':'), ensure_ascii=False)
     template = (ROOT / 'tools/pieces.html').read_text(encoding='utf-8')
-    content = template.replace('{{PIECES}}', data.replace('<', '\\u003c').replace('&', '\\u0026'))
+    content = template.replace('{{PIECES}}', planner.replace('<', '\\u003c').replace('&', '\\u0026'))
     def asset(name):
         return '/assets/' + name + '?v=' + revision(ROOT / 'assets' / name)[:12]
     tags = (f'<link rel="stylesheet" href="{asset("pieces.css")}">'
-            f'<script defer src="{asset("piece-models.js")}"></script>'
+            f'<script defer src="{asset("workshop-art.js")}"></script>'
             f'<script defer src="{asset("piece-list.js")}"></script>'
             f'<script defer src="{asset("pieces.js")}"></script>')
-    html = site['page']('Grand Workshop recipes', 'Choose the exact cabinet, display piece or lamp in Grand Workshop Complete. '
+    html = site['page']('Grand Workshop recipes', 'Choose a block from 528 Grand Workshop Complete designs. '
                         'Share a materials list with the ingredients and recipes for your file.', ROUTE, content, extra_head=tags)
     out = ROOT / ROUTE.strip('/')
     out.mkdir(exist_ok=True)

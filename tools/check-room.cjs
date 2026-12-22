@@ -8,7 +8,15 @@ const base='https://mcmods.esmp.app', address=base+'/workshop/room/';
 const html=read('workshop/room/index.html'), recipes=read('workshop/index.html');
 const parse=s=>JSON.parse(s.match(/id="(?:room|piece)-data">(.+?)<\/script>/)[1]);
 const data=parse(html);
-assert.deepEqual(data,parse(recipes));
+// Room links encode the original 80 indexes in order. Other collections are recipe-only.
+const catalog=parse(recipes);
+assert.equal(catalog.files.length,76);
+assert.equal(catalog.pieces.length,528);
+for (const key of ['files','pieces']) {
+  const shared=catalog[key].slice(0,data[key].length).map((obj,i)=>
+    Object.fromEntries(Object.keys(data[key][i]).map(k=>[k,obj[k]])));
+  assert.deepEqual(shared,data[key]);
+}
 assert.equal(data.files.length,76);
 assert.equal(data.pieces.length,80);
 const ids=data.pieces.map(p=>p.id);
