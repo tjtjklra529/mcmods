@@ -196,6 +196,8 @@ Seven current and thirteen earlier Fabric files can show the untranslated label 
 
 ## Plan a Carry & Quarry trip
 
+For the shapeless rope ladder in the published files, show string down one column and sticks down the next. Both bow layouts also contain three string and three sticks. Verify Slag and Glass Bottle returns in the recipe book and trip planner. Keep the requested total visible when a link to a single batch exceeds the book's 4,096 item limit. Run node tools/check-ladder-guide.cjs with jsdom after changes.
+
 Open the [packing list](https://mcmods.esmp.app/quarry/trip/) or select a recipe on the [recipe page](https://mcmods.esmp.app/quarry/) and start a list with that quantity. Pick the exact installed file. Your list reserves the requested pieces and uses any surplus from full batches toward other recipes. Supplies cover ingredients, including parts already made. A shared link includes the file, the requested quantities and the supply counts.
 
 The list assumes one Slag collected per Steel Ingot crafted. It keeps existing bindles, vanilla products, different furnace inputs and flexible ingredient groups separate. A Glass Shard counts as an attempt. Bring furnace fuel separately. Recheck these rules against new releases before adding them to the five existing recipe sets.

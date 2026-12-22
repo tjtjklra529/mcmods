@@ -95,15 +95,19 @@
     for (const id of r.slots) if (id) costs.set(id,(costs.get(id) || 0)+1);
     return costs;
   }
-  function diagram(r) {
+  function diagram(key,r) {
     const costs = needs(r), keys = [...costs.keys()];
     const grid = $('diagram');
     grid.replaceChildren();
     const matrix = names[r.kind] === 'Crafting table';
     grid.className = matrix ? 'q-grid' : 'q-line';
-    const n = matrix ? 9 : r.slots.length;
+    // The released ladder is shapeless, including two layouts that also match a bow.
+    // Reorder only the displayed example. Keep the archived slots for all counts.
+    const slots = key === 'rope_ladder' && r.kind === 'crafting_shapeless'
+      ? Array.from({length:3},()=>['minecraft:string','minecraft:stick','']).flat() : r.slots;
+    const n = matrix ? 9 : slots.length;
     for (let i=0; i<n; i++) {
-      const id = r.slots[i];
+      const id = slots[i];
       const slot = put(grid,'span');
       if (!id) continue;
       slot.dataset.swatch = keys.indexOf(id);
@@ -142,6 +146,10 @@
       hint = 'One attempt uses one Glass Shard and takes 200 ticks. Each attempt has a 1 in 1,000 chance of producing an impurity. Bring fuel.';
     }
     let note = '';
+    if (key === 'rope_ladder' && kind === 'crafting_shapeless') {
+      hint='Fill one column with three pieces of string and the next with three sticks. Leave the third column empty.';
+      note='This file has a shapeless recipe. Keeping the sticks straight avoids the bow pattern. Check for eight Rope Ladders before taking the result.';
+    }
     if (key === 'ceramic_cream') note = r.slots.includes('#minecraft:leaves') ?
       'Use three blocks of leaves in this file. Leaf litter is a different item.' :
       'Use three pieces of Leaf Litter in this file. Leaf blocks won’t work.';
@@ -155,9 +163,10 @@
     if (key === 'stone_chisel') note='Choose ingredients from the Minecraft stone_tool_materials group.';
     if (key === 'steel_ingot') note='Collect one Slag from the crafting grid for each Steel Ingot you make.';
     text('tip',hint); text('note',note); $('note').hidden = !note;
-    const anchor = key.includes('bindle')||key==='bundle' ? 'craft-your-first-bindle' :
+    const anchor = key==='rope_ladder' ? 'plan-your-descent' :
+      key.includes('bindle')||key==='bundle' ? 'craft-your-first-bindle' :
       key.includes('shulker') ? 'shulker-camouflage' :
-      key.includes('chisel')||key.includes('limestone')||key==='rope_ladder' ? 'quarries-chisels-and-ladders' :
+      key.includes('chisel')||key.includes('limestone') ? 'quarries-chisels-and-ladders' :
       key==='sediment_sieve' ? 'sediment-caves-and-hazards' : 'steel-slag-copper-and-concrete';
     $('guide').href = 'https://wiki.mcmods.esmp.app/mods/carry-quarry/#'+anchor;
   }
@@ -185,7 +194,7 @@
       const image=put($('icon'),'img'); image.src='/assets/covers/carry-quarry.png'; image.alt=''; image.className='q-cover';
     }
     text('portion',r.kind==='chance'?'One attempt':'One recipe makes '+r.yieldCount);
-    diagram(r); notes(key,r);
+    diagram(key,r); notes(key,r);
     text('version',f.loader+' '+f.game+' · #'+f.id+' · '+(f.current?'Current':'Earlier')+' '+f.channel);
     text('filename',f.name);
     $('download').href='/projects/carry-quarry/?q='+f.id+'#file-'+f.id;
@@ -225,9 +234,14 @@
         checklist.push((i+1)+'. '+label);
       });
     }
-    $('waste').hidden=!p.spare.length;
-    if (p.spare.length) {
-      const extra='Unused parts · '+p.spare.map(([id,n])=>n+' × '+name(id)).join(', ');
+    const leftovers=new Map(p.spare);
+    for (const step of p.steps) {
+      if (step.key==='steel_ingot') leftovers.set('carryandquarry:slag',step.runs);
+      if (step.key==='petrified_steel_block') leftovers.set('minecraft:glass_bottle',step.runs);
+    }
+    $('waste').hidden=!leftovers.size;
+    if (leftovers.size) {
+      const extra='Left over after crafting · '+[...leftovers].map(([id,n])=>n+' × '+name(id)).join(', ');
       text('waste',extra); checklist.push(extra);
     }
     checklist.push('',$('tip').textContent);

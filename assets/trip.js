@@ -56,7 +56,13 @@
   function recipe(parent,key,n,label) {
     const a=put(parent,'a',label);
     a.href='/quarry/?'+new URLSearchParams({file:file.id,recipe:key,amount:n<=4096?n:1});
-    if (n>4096) a.title='View one batch in the recipe book';
+    if (n>4096) {
+      // The book accepts up to 4,096 requested pieces. Show the real total
+      // separately so opening one batch can't silently replace that number.
+      a.before(label+' · ');
+      a.textContent='View one batch';
+      a.setAttribute('aria-label','View one batch for '+label);
+    }
     return a;
   }
   const fileLabel=()=>file.loader+' '+file.game+' · #'+file.id;
@@ -262,6 +268,10 @@
     $('tips').replaceChildren();
     const keys=new Set(p.steps.map(s=>s.key));
     function tip(yes,text) { if (yes) put($('tips'),'p',text); }
+    if (keys.has('rope_ladder') && book.rope_ladder.kind==='crafting_shapeless') {
+      const row=put($('tips'),'p','For eight Rope Ladders, fill one column with three pieces of string and the next with three sticks. Leave the third column empty to avoid the bow pattern. ');
+      put(row,'a','Plan your descent').href='https://wiki.mcmods.esmp.app/mods/carry-quarry/#plan-your-descent';
+    }
     tip(keys.has('amorphous_impurity'),'Each Glass Shard has a 1 in 1,000 chance of an impurity. You may get none.');
     tip(keys.has('ceramic_cream'),book.ceramic_cream.slots.includes('#minecraft:leaves')?
       'Use leaf blocks for Ceramic Cream in this file.':'Use Leaf Litter for Ceramic Cream in this file.');
@@ -270,7 +280,10 @@
       'Supply bundles, bindles, armor and copper separately when listed as ingredients. The items you asked to keep are reserved.');
     tip(keys.has('shulker_disguise'),'Choose a plain full block with no stored items or custom data. Check the result before crafting.');
     tip(keys.has('copper_ingot_from_nuggets'),'Use Copper Nuggets from Carry & Quarry.');
-    for (const el of [$('recover'),$('fuel'),...$('tips').children,$('extra')]) if (el.textContent) lines.push(el.textContent);
+    for (const el of [$('recover'),$('fuel'),...$('tips').children,$('extra')]) {
+      const guide=el.querySelector('a');
+      if (el.textContent) lines.push(el.textContent+(guide?' · '+guide.href:''));
+    }
     lines.push('',url);
     clipboard=lines.join('\n');
   }
