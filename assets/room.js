@@ -12,15 +12,23 @@
   const title = p => p.material+' '+p.design;
   const label = f => f.loader+' '+f.game+' · #'+f.id+(f.channel === 'Release' ? '' : ' · '+f.channel);
   const groupOf = p => p.id.split(':')[0];
-  const high = p => ['Wall Cupboard','Bulkhead Lamp','Wall Indicator','Pendant Ring','Strip Light'].includes(p.design);
+  const hanging = new Set(['Wall Cupboard','Bulkhead Lamp','Wall Indicator','Pendant Ring','Strip Light',
+    'Ceiling Pendant','Wall Sconce','Wall Cubby','Pergola Beam','Pergola Beam Corner','Pergola Canopy',
+    'Pergola Roof Slats','Arch Crown','Arch Left','Arch Right','Entrance Lintel','Glass Canopy','Glass Roof',
+    'Shallow Roof','Roof Corner','Roof Valley','Gutter','Eave','Window Pediment','Chimney Cap']);
+  const high = p => hanging.has(p.design);
+  const search = $('room-search'), results = $('room-results'), matches = $('room-matches');
+  const index = pieces.map(p => [p, [title(p),p.family,p.id].join(' ').toLowerCase()]);
+  const families = new Map(pieces.map(p => [groupOf(p),p.family]));
+  const repeated = new Set(pieces.filter((p,i) => pieces.some((q,k) => i>k && title(q)===title(p))).map(title));
   const blank = () => Array(36).fill(null);
   const coord = i => 'ABCDEF'[i%6]+(1+Math.floor(i/6));
   const historyBack = [], historyAhead = [];
   const levels = ['Floor','Full view','Overhead'];
   const layerButtons = [...document.querySelectorAll('.room-toggle button')];
   let active = 0, erasing = false, focus = -1, hover = -1, generation = 0;
-  let cells = blank(), upper = blank(), view = 0, lit = true, file, piece;
-  const state = layout => ({cells:cells.slice(),upper:upper.slice(),active,...(layout ? {view,piece} : {})});
+  let cells = blank(), upper = blank(), view = 0, lit = true, gatesOpen = false, file, piece;
+  const state = layout => ({cells:cells.slice(),upper:upper.slice(),active,method:method.value,...(layout ? {view,piece} : {})});
   const here = () => active === 2 ? upper : cells;
   const message = text => { news.textContent = text; };
   const make = (tag, text, to) => {
@@ -33,7 +41,8 @@
     const thumb = make('canvas','',parent);
     thumb.setAttribute('aria-hidden','true');
     thumb.width = thumb.height = 144;
-    window.drawWorkshopPiece(thumb,p.id).catch(() => { thumb.hidden = true; });
+    const state = p.variant === 'lit' && lit ? 'lit' : p.variant === 'open' && gatesOpen ? 'open' : 'base';
+    thumb.hidden = !window.drawWorkshopPiece?.(thumb,p.id,{file:file.id,state});
   }
   function displayFiles() {
     for (const current of [true,false]) {
@@ -50,7 +59,55 @@
     }
     if ([...finish.options].some(o => o.value === previous)) finish.value = previous;
   }
+  function clearSearch() {
+    search.value = '';
+    results.hidden = true;
+    results.replaceChildren();
+    matches.textContent = '';
+  }
+  function showMatches() {
+    const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    results.replaceChildren();
+    results.hidden = true;
+    matches.textContent = '';
+    if (!words.length) return;
+    const found = index.filter(([,description]) => words.every(word => description.includes(word)));
+    matches.textContent = !found.length ? 'No matches' : found.length>10 ? 'First 10 of '+found.length :
+      found.length+(found.length===1 ? ' match' : ' matches');
+    for (const [p] of found.slice(0,10)) {
+      const b = make('button',title(p),results);
+      b.type = 'button';
+      b.dataset.piece = p.id;
+      make('small',p.family,b);
+      b.addEventListener('click',() => {
+        choose(p);
+        shelf.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      });
+    }
+    results.hidden = !found.length;
+    results.scrollTop = 0;
+  }
+  search.addEventListener('input',showMatches);
+  search.addEventListener('keydown',ev => {
+    if (ev.isComposing) return;
+    if (ev.key==='Escape') clearSearch();
+    if (ev.key==='Enter' && results.childElementCount===1) results.firstElementChild.click();
+    if (ev.key==='ArrowDown' && !results.hidden) {
+      ev.preventDefault();
+      results.firstElementChild.focus();
+    }
+  });
+  results.addEventListener('keydown',ev => {
+    if (ev.key==='Escape') { clearSearch(); search.focus(); }
+    if (ev.key==='ArrowUp' || ev.key==='ArrowDown') {
+      ev.preventDefault();
+      const b = ev.target.closest('button');
+      if (ev.key==='ArrowUp') (b.previousElementSibling || search).focus();
+      else b.nextElementSibling?.focus();
+    }
+  });
   function choose(p,fromShelf=false) {
+    clearSearch();
     piece = p;
     active = high(p) ? 2 : 0;
     erasing = false;
@@ -90,6 +147,13 @@
     const items = pieces.filter(p => groupOf(p) === family.value && p.material === finish.value);
     choose(items.find(p => p.design === piece.design) || items[0]);
   }
+  // Keep only thumbnails that are still on the board.
+  const stockButtons = new Map();
+  function repaint() {
+    stockButtons.clear();
+    palette();
+    listStock();
+  }
   function listStock() {
     const floor = cells.filter(Boolean).length, above = upper.filter(Boolean).length;
     const count = floor + above;
@@ -106,19 +170,27 @@
       if (!groups.has(id)) groups.set(id,[[],[]]);
       groups.get(id)[j].push(coord(i));
     });
+    for (const id of stockButtons.keys()) if (!groups.has(id)) stockButtons.delete(id);
     for (const [id,[low,high]] of groups) {
       const p = byId.get(id);
-      const button = make('button','',stock);
-      button.type = 'button';
-      addModel(button,p);
-      const text = make('span',(low.length+high.length)+' × '+title(p),button);
+      let button = stockButtons.get(id);
+      if (!button) {
+        button = make('button');
+        button.type = 'button';
+        addModel(button,p);
+        make('span','',button);
+        button.addEventListener('click',() => {
+          choose(p);
+          map.focus({preventScroll:true});
+          $('room-editor').scrollIntoView?.({block:'start'});
+        });
+        stockButtons.set(id,button);
+      }
+      stock.append(button);
+      const text = button.lastElementChild;
+      text.textContent = (low.length+high.length)+' × '+title(p)+(repeated.has(title(p))?' · '+p.family:'');
       if (low.length) make('small','Floor · '+low.join(', '),text);
       if (high.length) make('small','Overhead · '+high.join(', '),text);
-      button.addEventListener('click',() => {
-        choose(p);
-        map.focus({preventScroll:true});
-        $('room-editor').scrollIntoView?.({block:'start'});
-      });
     }
   }
   function describe(i) {
@@ -131,11 +203,15 @@
     const i = hover < 0 ? focus : hover;
     $('room-pos').textContent = active === 1 || i < 0 ? '' : describe(i);
     const ghost = erasing || active === 1 || hover < 0 ? null : piece.id;
-    renderer.draw(map,cells,{view,focus,hover,ghost,activeLayer:active,upper,lit}).catch(() => false).then(ok => {
+    if (!renderer) {
+      message('The model preview couldn’t load. Use Place by square below to edit the room.');
+      return;
+    }
+    renderer.draw(map,cells,{view,focus,hover,ghost,activeLayer:active,upper,lit,file:file.id,open:gatesOpen}).catch(() => false).then(ok => {
       if (!ok && drawn===request) message('The model preview couldn’t load. Use Place by square below to edit the room.');
     });
   }
-  const link = () => plan.encode(file,piece,cells,view,method.value,upper,lit);
+  const link = () => plan.encode(file,piece,cells,view,method.value,upper,lit,gatesOpen);
   let retry;
   function showAddress() {
     clearTimeout(retry);
@@ -154,6 +230,14 @@
     }
   }
   function refresh(text, updateURL=true) {
+    const alternate = plan.method(file,cells,upper,'direct');
+    const before = method.value;
+    method.value = plan.method(file,cells,upper,before);
+    const grid = method.querySelector('[value=grid]'), direct = method.querySelector('[value=direct]');
+    grid.disabled = alternate !== 'grid';
+    grid.hidden = alternate === 'direct';
+    direct.hidden = direct.disabled = alternate !== 'direct';
+    if (before !== method.value) text = (text ? text+' ' : '')+'Using '+method.selectedOptions[0].textContent.toLowerCase()+'.';
     generation++;
     manual.hidden = true;
     if (updateURL) {
@@ -168,15 +252,15 @@
     $('room-recipe').href = selected;
     $('room-file-link').href = '/projects/grand-workshop/?edition=Complete#file-'+file.id;
     $('room-file-link').textContent = (file.current ? 'Complete' : 'Earlier release')+' #'+file.id+' · Download details';
-    method.options[1].disabled = !file.grid;
-    $('room-rule').textContent = !file.grid
-      ? 'These designs share some crafting recipes in this file. Use the worktables to choose the exact output.'
+    $('room-rule').textContent = alternate === 'table'
+      ? 'Use worktables to choose these designs in this release.'
+      : alternate === 'direct' ? 'Direct recipes use the stonecutter or crafting grid where available. Other pieces go on a worktable.'
       : method.value === 'grid' ? 'Crafting grids use finished Workshop blocks. Open the list to see the layouts.'
       : 'Use the worktables for plain materials. Switch to crafting grids to start with finished Workshop blocks.';
     $('room-care').hidden = !file.legacyCost;
     $('room-picked').textContent = title(piece);
     $('room-prompt').textContent = active === 1
-      ? 'Both levels are visible. Choose a piece or an editing layer to keep building.'
+      ? 'Overhead pieces sit two blocks above the floor. Choose a layer to edit.'
       : erasing ? 'Select a square to remove its piece. Press Erase again to place pieces.'
       : (active === 2 ? 'Overhead' : 'Floor')+' · '+(active === (high(piece) ? 2 : 0)
           ? 'Tap a square to place or replace a piece.'
@@ -185,7 +269,9 @@
     $('room-erase').setAttribute('aria-pressed',String(erasing));
     $('room-erase').disabled = active === 1;
     $('room-power').setAttribute('aria-pressed',String(lit));
-    $('room-power').textContent = lit ? 'Lamps on' : 'Lamps off';
+    $('room-power').textContent = lit ? 'Lights on' : 'Lights off';
+    $('room-gates').setAttribute('aria-pressed',String(gatesOpen));
+    $('room-gates').textContent = gatesOpen ? 'Gates open' : 'Gates closed';
     $('room-undo').disabled = !historyBack.length;
     $('room-redo').disabled = !historyAhead.length;
     const order = plan.materials(file,piece,cells,method.value,upper);
@@ -217,7 +303,9 @@
     const previous = from.pop();
     to.push(state(!!previous.piece));
     ({cells,upper,active} = previous);
+    method.value = previous.method;
     if (previous.piece) {
+      clearSearch();
       ({view,piece} = previous);
       palette();
     }
@@ -249,7 +337,37 @@
     erasing = false;
     focus = hover = -1;
     const put = (n,slots,layer=cells) => { for (const i of slots) layer[i] = pieces[n].id; };
-    if (name==='tools') {
+    clearSearch();
+    const set = (id,slots,layer=cells) => {
+      if (!byId.has(id)) throw new Error('Unknown example piece '+id);
+      for (const i of slots) layer[i] = id;
+    };
+    if (name==='courtyard') {
+      set('gw_gardens:terracotta_raised_bed',[0,5,12,17]);
+      set('gw_gardens:honey_oak_trellis_panel',[1,4]);
+      set('gw_gardens:limestone_birdbath',[2,3]);
+      set('gw_gardens:limestone_stepping_stones',[8,9,14,15,20,21,26,27]);
+      set('gw_lighting:brass_courtyard_lantern',[6,11,24,29]);
+      set('gw_passageways:honey_oak_screen_panel',[30,35]);
+      set('gw_passageways:honey_oak_entrance_post',[31,34]);
+      set('gw_passageways:brass_lattice_gate',[32,33]);
+      set('gw_passageways:honey_oak_entrance_lintel',[32,33],upper);
+      piece = byId.get('gw_passageways:brass_lattice_gate');
+      active = 1;
+    } else if (name==='forge') {
+      set('gw_industry:copper_reinforced_footing',[0,5]);
+      set('gw_hearthworks:fired_brick_tall_stove',[1,4]);
+      set('gw_hearthworks:fired_brick_forge_hearth',[2,3]);
+      set('gw_hearthworks:fired_brick_chimney_stack',[1,4],upper);
+      set('gw_industry:copper_vent_grille',[2,3],upper);
+      set('gw_industry:copper_valve_housing',[6,11]);
+      set('gw_storage:red_cedar_tool_chest',[12,17,26,27]);
+      set('gw_interiors:walnut_kitchen_counter',[19,20,21,22]);
+      set('gw_signalworks:copper_pendant_ring',[19,22],upper);
+      set('gw_signalworks:copper_floor_marker',[30,35]);
+      piece = byId.get('gw_hearthworks:fired_brick_forge_hearth');
+      active = 1;
+    } else if (name==='tools') {
       put(62,[0,5]); put(61,[1,4]); put(64,[2,3]); put(66,[12,18]);
       put(65,[21,22]); put(14,[24,29]); put(13,[31,34]); put(67,[1,4],upper);
       put(15,[14,16],upper);
@@ -276,12 +394,15 @@
   }
   function start() {
     displayFiles();
+    for (const [id,name] of [...families].sort((a,b) => a[1].localeCompare(b[1],'en'))) {
+      family.add(new Option(name,id));
+    }
     const loaded = plan.decode(location.href.split('#')[0]);
     const invalid = !loaded && !!location.search;
     file = files.find(f => f.id===9967528) || files.find(f => f.current);
     method.value = 'table';
     if (loaded) {
-      ({cells,upper,view,file,piece,lit} = loaded);
+      ({cells,upper,view,file,piece,lit,open:gatesOpen} = loaded);
       method.value = loaded.method;
       active = upper.some(Boolean) ? 1 : high(piece) ? 2 : 0;
     } else if (!invalid) {
@@ -309,16 +430,21 @@
   finish.addEventListener('change',changeCollection);
   select.addEventListener('change',() => {
     file = files.find(f => f.id === +select.value);
-    const switched = !file.grid && method.value==='grid';
-    if (switched) method.value = 'table';
-    refresh(switched ? 'Switched to worktables for this release.' : label(file));
+    repaint();
+    refresh(label(file));
   });
   method.addEventListener('change',() => refresh('Recipe method updated.'));
   layerButtons.forEach(button => button.addEventListener('click',() => setLayer(+button.dataset.layer)));
   $('room-load').addEventListener('click',() => load($('room-example').value));
   $('room-power').addEventListener('click',() => {
     lit = !lit;
-    refresh(lit ? 'Showing powered lamps.' : 'Showing unpowered lamps.');
+    repaint();
+    refresh(lit ? 'Signals and hearths are lit. Lamplight pieces stay the same.' : 'Signals and hearths are off. Lamplight pieces stay the same.');
+  });
+  $('room-gates').addEventListener('click',() => {
+    gatesOpen = !gatesOpen;
+    repaint();
+    refresh(gatesOpen ? 'Showing open gates and shutters.' : 'Showing closed gates and shutters.');
   });
   $('room-erase').addEventListener('click',() => {
     erasing = !erasing;
@@ -340,7 +466,7 @@
   $('turn-right').addEventListener('click',() => turn(1));
   map.addEventListener('pointermove',ev => {
     if (ev.pointerType==='touch') return;
-    const next = renderer.hit(map,ev);
+    const next = renderer?.hit(map,ev) ?? -1;
     if (hover===next) return;
     hover = next;
     focus = -1;
@@ -349,7 +475,7 @@
   map.addEventListener('pointerleave',() => { hover=-1; draw(); });
   map.addEventListener('click',ev => {
     if (active===1) { message('Choose Floor or Overhead to edit.'); return; }
-    const i = renderer.hit(map,ev);
+    const i = renderer?.hit(map,ev) ?? -1;
     if (i<0) return;
     focus = hover = -1;
     if (here()[i] === (erasing ? null : piece.id)) draw();

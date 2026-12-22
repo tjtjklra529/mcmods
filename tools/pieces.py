@@ -10,8 +10,7 @@ def revision(path):
     return hashlib.sha256(path.read_text(encoding="utf-8").encode()).hexdigest()
 
 def complete_catalog(recipes, files):
-    # Room v1 uses the 80 original entries. The recipe planner extends that
-    # order with 448 designs. Both formats keep their own stable indices.
+    # Both planners share stable indices. Keep the 80 original v1 entries first.
     path = ROOT / 'tools/complete.json'
     if revision(path) != 'b99b790bfbcbdc8afdc36c833d34cbf7cd048e48faf10869b766381dcccafc07':
         raise ValueError('Recheck the Complete catalog, materials and furnace layouts')
@@ -71,7 +70,6 @@ def build(plan, index, site):
                           download=paths['download'], current=number in selection))
         label = 'See the 80 crafting layouts and worktable recipes' if grid else 'Getting the wrong piece? Choose it at a worktable'
         notes[number] = f'<p class="requirements piece-guide"><a href="{ROUTE}?file={number}">{label}</a></p>'
-    data = json.dumps(dict(files=files, pieces=recipes['pieces']), separators=(',', ':'), ensure_ascii=False)
     planner = json.dumps(complete_catalog(recipes, files), separators=(',', ':'), ensure_ascii=False)
     template = (ROOT / 'tools/pieces.html').read_text(encoding='utf-8')
     content = template.replace('{{PIECES}}', planner.replace('<', '\\u003c').replace('&', '\\u0026'))
@@ -87,13 +85,13 @@ def build(plan, index, site):
     out.mkdir(exist_ok=True)
     (out / 'index.html').write_text(html, encoding='utf-8')
     room = (ROOT / 'tools/room.html').read_text(encoding='utf-8')
-    content = room.replace('{{PIECES}}', data.replace('<', '\\u003c').replace('&', '\\u0026'))
+    content = room.replace('{{PIECES}}', planner.replace('<', '\\u003c').replace('&', '\\u0026'))
     tags = (f'<link rel="stylesheet" href="{asset("room.css")}">'
-            f'<script defer src="{asset("piece-models.js")}"></script>'
+            f'<script defer src="{asset("workshop-art.js")}"></script>'
             f'<script defer src="{asset("room-plan.js")}"></script>'
             f'<script defer src="{asset("room-render.js")}"></script>'
             f'<script defer src="{asset("room.js")}"></script>')
-    html = site['page']('Grand Workshop room planner', 'Arrange storage, gallery pieces and lamps on a 6 × 6 floor. '
+    html = site['page']('Grand Workshop room planner', 'Arrange any of 528 designs on a 6 × 6 floor with a second layer overhead. '
                         'Share your layout and get a materials list for your Complete release.', ROUTE + 'room/', content, extra_head=tags)
     (out / 'room').mkdir(exist_ok=True)
     (out / 'room/index.html').write_text(html, encoding='utf-8')

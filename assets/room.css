@@ -91,3 +91,18 @@
 @media (max-width:23rem) {
   #room-palette { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
+
+.room-search { display:grid; grid-template-columns:1fr auto; gap:.3rem; align-items:center; margin-bottom:.72rem; }
+.room-search input,#room-results { grid-column:1/-1; }
+#room-matches { font-size:.84rem; color:var(--muted); }
+#room-results { max-height:14rem; overflow:auto; overscroll-behavior:contain; padding:.2rem; }
+#room-results button { display:flex; gap:.4rem; width:100%; align-items:center; justify-content:space-between; text-align:left; border-color:var(--rule); margin-bottom:.25rem; }
+#room-results small { text-align:right; font-size:.8rem; color:var(--muted); font-weight:500; }
+.room-chooser label { grid-template-columns:minmax(0,1fr); }
+.room-chooser label:first-child { flex-basis:10rem; }
+.room-shelf { min-width:0; }
+#room-gates[aria-pressed=true] { color:var(--forest); background:var(--lime); border-color:var(--forest); }
+@media (min-width:72rem) {
+  #room-palette { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  #room-palette button { padding-inline:.18rem; }
+}

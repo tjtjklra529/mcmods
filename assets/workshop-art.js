@@ -46,7 +46,7 @@
       compiled.set(parts,result);
       return result;
     }
-    function draw(canvas,parts,yaw,pitch){
+    function draw(canvas,parts,yaw,pitch,cell){
       const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
       if(!frame||w!==frame.width||h!==frame.height){
         frame=ctx.createImageData(w,h);
@@ -57,21 +57,27 @@
       const a=yaw*Math.PI/180,b=pitch*Math.PI/180;
       const s=Math.sin(a),c=Math.cos(a),u=Math.sin(b),v=Math.cos(b);
       const eye=[-s*v,u,-c*v],right=[-c,0,s],down=[-s*u,-v,-c*u];
-      const {planes,origin,extent}=compile(parts);
+      const {planes,origin:middle,extent}=compile(parts);
+      // The room always centers on the complete cell. A low stool stays on the floor,
+      // and a hanging light stays near its ceiling even when the mesh is very small.
+      const origin=cell ? [8,8,8] : middle;
       const span=vec=>extent.reduce((n,x,i)=>n+x*Math.abs(vec[i]),0);
-      const unit=.87*Math.min(w/Math.max(9,span(right)),h/Math.max(9,span(down)));
+      const unit=cell ? Math.SQRT2*cell.w/16 : .87*Math.min(w/Math.max(9,span(right)),h/Math.max(9,span(down)));
+      // The board rounds its vertical block rise to whole pixels. Retain the exact
+      // projected tile corners, including the half-pixel center on odd-height sprites.
+      const vertical=cell ? Math.hypot(cell.h*Math.SQRT2,cell.rise)/16 : unit;
       for(const {axis,j,k,side,j0,j1,k0,k1,pos,paint,image,full} of planes) {
         if((side<3?-1:1)*eye[axis]<1e-8)continue;
         // Intersect a ray through each pixel center with this cuboid face.
         const ox=.5-w/2,oy=.5-h/2,delta=pos-origin[axis];
-        const base=delta/eye[axis],dx=-right[axis]/(unit*eye[axis]),dy=-down[axis]/(unit*eye[axis]);
-        const jx=right[j]/unit+dx*eye[j],jy=down[j]/unit+dy*eye[j];
-        const kx=right[k]/unit+dx*eye[k],ky=down[k]/unit+dy*eye[k];
-        function bounds(vec,pixels) {
+        const base=delta/eye[axis],dx=-right[axis]/(unit*eye[axis]),dy=-down[axis]/(vertical*eye[axis]);
+        const jx=right[j]/unit+dx*eye[j],jy=down[j]/vertical+dy*eye[j];
+        const kx=right[k]/unit+dx*eye[k],ky=down[k]/vertical+dy*eye[k];
+        function bounds(vec,pixels,unit) {
           const low=pixels*.5+unit*(delta*vec[axis]+((vec[j]>0?j0:j1)-origin[j])*vec[j]+((vec[k]>0?k0:k1)-origin[k])*vec[k]);
           return [Math.max(0,Math.floor(low)),Math.min(pixels,Math.ceil(low+unit*((j1-j0)*Math.abs(vec[j])+(k1-k0)*Math.abs(vec[k]))))];
         }
-        const [l,r]=bounds(right,w),[top,bottom]=bounds(down,h);
+        const [l,r]=bounds(right,w,unit),[top,bottom]=bounds(down,h,vertical);
         for(let y=top;y<bottom;y++){
           const z=base+ox*dx+(oy+y)*dy;
           const p=origin[j]+base*eye[j]+ox*jx+(oy+y)*jy, q=origin[k]+base*eye[k]+ox*kx+(oy+y)*ky;
@@ -132,6 +138,25 @@
     meshes.set(key,boxes);
     return boxes;
   }
+
+  // Share the original renderer and its bounded geometry cache with the room.
+  // The key describes the actual mesh and palette, so unchanged pieces stay cached
+  // when switching files, opening gates or changing the light.
+  window.workshopRoomModel = function workshopRoomModel(id,{file,lit=true,open=false}={}) {
+    const row=designs.get(id);
+    if (!row) return null;
+    const model=(Object.hasOwn(art.overrides,file) && art.overrides[file][id]) || row;
+    const signature=(open && model.open) || (lit && model.lit) || model.base;
+    return {
+      key:signature.join(','),
+      paint(canvas,cell) {
+        const yaw=45+90*(cell.view&3);
+        const pitch=Math.atan2(Math.SQRT2*cell.h,cell.rise)*180/Math.PI;
+        if (!draw) draw=renderer(art);
+        draw(canvas,geometry(signature),yaw,pitch,cell);
+      }
+    };
+  };
 
   window.drawWorkshopPiece = function drawWorkshopPiece(canvas, id, options = {}) {
     let ctx;

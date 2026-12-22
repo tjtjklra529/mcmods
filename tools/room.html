@@ -2,7 +2,7 @@
 <article class="room">
   <header class="room-top">
     <div><h1>Plan a Workshop room</h1>
-      <p>Pick a piece, then tap a square. Take the materials list with you when you build.</p>
+      <p>Choose from 528 designs. Tap a square to place a piece and add it to your materials list.</p>
     </div>
     <label>Complete file<select id="room-file" autocomplete="off"></select></label>
   </header>
@@ -30,13 +30,20 @@
           <button type="button" id="room-erase" aria-pressed="false">Erase</button>
           <button type="button" id="room-undo" disabled>Undo</button>
           <button type="button" id="room-redo" disabled>Redo</button>
-          <button type="button" id="room-power" aria-pressed="true" aria-label="Lamp power">Lamps on</button>
+          <button type="button" id="room-power" aria-pressed="true" aria-label="Lights on for signals and hearths" title="Toggle signals and hearths">Lights on</button>
+          <button type="button" id="room-gates" aria-pressed="false" aria-label="Gates open, including shutters" title="Toggle gates and shutters">Gates closed</button>
           <button type="button" id="room-clear" disabled>Clear room</button>
         </div>
       </section>
       <section class="room-shelf" aria-label="Choose a design">
+        <div class="room-search">
+          <label for="room-search">Find a piece</label>
+          <span id="room-matches" role="status"></span>
+          <input id="room-search" type="search" autocomplete="off" placeholder="Try brass lantern or slate roof" aria-controls="room-results">
+          <div id="room-results" hidden></div>
+        </div>
         <div class="room-chooser">
-          <label>Collection<select id="room-family" autocomplete="off"><option value="gw_storage">Storage</option><option value="gw_gallery">Gallery</option><option value="gw_signalworks">Lamps</option></select></label>
+          <label>Collection<select id="room-family" autocomplete="off"></select></label>
           <label>Finish<select id="room-finish" autocomplete="off"></select></label>
         </div>
         <div id="room-palette" role="group" aria-label="Pieces"></div>
@@ -51,9 +58,9 @@
       </section>
     </div>
     <div class="room-row">
-      <label>Try a layout<select id="room-example" autocomplete="off"><option value="studio">Walnut gallery</option><option value="tools">Cedar workshop</option><option value="path">Lamp walk</option></select></label>
+      <label>Try a layout<select id="room-example" autocomplete="off"><option value="studio">Walnut gallery</option><option value="tools">Cedar workshop</option><option value="path">Lamp walk</option><option value="courtyard">Garden court</option><option value="forge">Copper forge</option></select></label>
       <button type="button" id="room-load">Load layout</button>
-      <label>Recipes<select id="room-method" autocomplete="off"><option value="table">Worktables</option><option value="grid">Crafting grids</option></select></label>
+      <label>Recipes<select id="room-method" autocomplete="off"><option value="table">Worktables</option><option value="grid">Crafting grids</option><option value="direct" hidden>Direct recipes</option></select></label>
       <a id="room-file-link"></a>
     </div>
     <p id="room-rule"></p>
@@ -71,7 +78,7 @@
     <details>
       <summary>How to read the preview</summary>
       <p>Each square is one block. The upper layer sits two blocks above the floor. Use Full view to see both together. The arrows turn the view and all pieces keep their original orientation.</p>
-      <p>These are the mod’s item models. Use the lamp switch to compare lens textures. Storage appears empty. Check support, facing, access and redstone in your world. The list includes the pieces you placed. Supply your own room, wiring and supports.</p>
+      <p>These are the mod’s item models. The lights button changes Signalworks and Hearthworks pieces with a lit model. Lamplight pieces keep their original appearance. The gates button also opens and closes shutters. Storage appears empty. Check support, facing, access and redstone in your world. The list includes the pieces you placed. Supply your own room, wiring and supports.</p>
       <p>Open the materials list in a separate tab to change quantities or check off ingredients. Changes there stay separate from the room. Keep a room link to bring back your layout.</p>
     </details>
   </div>

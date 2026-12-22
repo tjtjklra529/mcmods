@@ -162,7 +162,7 @@
     const room = new URL('/workshop/room/',location.origin);
     if (valid) {
       room.searchParams.set('file',file.id);
-      room.searchParams.set('piece',p.method==='grid'?p.id:'gw_storage:walnut_cabinet');
+      room.searchParams.set('piece',p.id);
     }
     $('open-room').href = room;
     if (!valid) {

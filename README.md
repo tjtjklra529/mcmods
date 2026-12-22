@@ -64,9 +64,9 @@ Keep tools/library-rules.json and tools/hud-rules.json aligned with the reviewed
 
 ## Grand Workshop room planner
 
-[Lay out a room](https://mcmods.esmp.app/workshop/room/) on a six by six grid with a second layer two blocks overhead. Share the file, design, camera angle, lighting, recipe method and both layers in a room link. The materials link opens the recipe page with every occupied square counted once. Edits to those quantities stay separate from the room.
+[Lay out a room](https://mcmods.esmp.app/workshop/room/) on a six by six grid with a second layer two blocks overhead. Search 528 pieces from all 17 collections or start from one of five rooms. Change the view, preview open gates and shutters, and switch the signals and hearths on or off. Copy the room link to keep both layers, the current piece, file, view, switches and recipe method. The materials link counts each occupied square once. Changes to quantities on the recipe page stay separate from the room.
 
-Models and textures belong to Grand Workshop by Pixistone (TurtleThePro820). All rights reserved. The empty and powered item models come from the original mod. The unpowered preview replaces the frosted glass lens with the original slate texture. Check the texture indices, 80 IDs, orientations and recipe paths against each new release. Preserve the v1 ordering in tools/pieces.json for room and list links. Run node tools/check-room.cjs with jsdom after changes.
+Models and textures belong to Grand Workshop by Pixistone (TurtleThePro820). All rights reserved. Both tools share the same ordered catalog and file-specific models. Preserve all 528 positions, including the first 80 used by v1 links. A room uses v2 on both layers when either layer includes a newer design. Check variants and recipe routes against each new release. Run node tools/check-room.cjs with jsdom after changes.
 
 ## Grand Workshop materials
 

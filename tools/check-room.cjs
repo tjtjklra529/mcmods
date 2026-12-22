@@ -8,17 +8,10 @@ const base='https://mcmods.esmp.app', address=base+'/workshop/room/';
 const html=read('workshop/room/index.html'), recipes=read('workshop/index.html');
 const parse=s=>JSON.parse(s.match(/id="(?:room|piece)-data">(.+?)<\/script>/)[1]);
 const data=parse(html);
-// Room links encode the original 80 indexes in order. Other collections are recipe-only.
-const catalog=parse(recipes);
-assert.equal(catalog.files.length,76);
-assert.equal(catalog.pieces.length,528);
-for (const key of ['files','pieces']) {
-  const shared=catalog[key].slice(0,data[key].length).map((obj,i)=>
-    Object.fromEntries(Object.keys(data[key][i]).map(k=>[k,obj[k]])));
-  assert.deepEqual(shared,data[key]);
-}
+// Both editors share the complete order. Stored v1 links still use the first 80.
+assert.deepEqual(data,parse(recipes));
 assert.equal(data.files.length,76);
-assert.equal(data.pieces.length,80);
+assert.equal(data.pieces.length,528);
 const ids=data.pieces.map(p=>p.id);
 function open(link){
   const dom=new JSDOM(html,{url:link,runScripts:'outside-only'});
@@ -29,11 +22,11 @@ function open(link){
   const square=i=>$('grid').children[i].click();
   let scene,draws=0;
   w.WorkshopRoomRenderer={async draw(canvas,cells,opts){
-    scene={cells:[...cells],upper:[...opts.upper],layer:opts.activeLayer,lit:opts.lit,view:opts.view};
+    scene={cells:[...cells],upper:[...opts.upper],layer:opts.activeLayer,lit:opts.lit,open:opts.open,file:opts.file,view:opts.view};
     draws++;
     return true;
   }};
-  w.drawWorkshopPiece=async()=>true;
+  w.drawWorkshopPiece=()=>true;
   for(const name of ['room-plan','room'])w.eval(read('assets/'+name+'.js'));
   const check=()=>{
     assert.ok(draws);
@@ -42,7 +35,15 @@ function open(link){
     assert.equal($('clear').disabled,!entries.length);
     const f=data.files.find(file=>file.id===+$('file').value);
     assert.ok(f);
-    assert.equal($('method').options[1].disabled,!f.grid);
+    assert.equal(scene.file,f.id);
+    const v2=entries.some(id=>ids.indexOf(id)>=80);
+    const direct=entries.length ? entries.some(id=>{
+      const route=data.pieces[ids.indexOf(id)].method;
+      return route==='stonecutter'||(route==='hearth'&&f.hearth)||(route==='grid'&&f.grid);
+    }) : f.grid;
+    assert.equal($('method').options[1].disabled,!(direct&&!v2));
+    assert.equal($('method').options[2].disabled,!(direct&&v2));
+    assert.equal($('method').selectedOptions[0].disabled,false);
     assert.equal($('care').hidden,!f.legacyCost);
     assert.equal($('file-link').hash,'#file-'+f.id);
     assert.equal(new URL($('recipe').href).searchParams.get('file'),String(f.id));
@@ -54,7 +55,7 @@ function open(link){
       assert.equal(bill.searchParams.get('method'),$('method').value);
       const want=new Map();
       for(const id of entries)want.set(ids.indexOf(id),(want.get(ids.indexOf(id))||0)+1);
-      assert.equal(bill.searchParams.get('list'),'v1.'+[...want].map(([n,k])=>n+'x'+k).join('.'));
+      assert.equal(bill.searchParams.get('list'),(v2?'v2.':'v1.')+[...want].map(([n,k])=>n+'x'+k).join('.'));
       assert.equal($('stock').children.length,want.size);
     }
     return scene;
@@ -72,6 +73,19 @@ try{
   clicks('undo');
   assert.equal(check().cells.filter(Boolean).length,18);
   clicks('redo');
+  assert.equal($('family').options.length,17);
+  const search=term=>{$('search').value=term;$('search').dispatchEvent(new w.Event('input'));};
+  search('oak'); assert.equal($('results').childElementCount,10);
+  search('unavailable design');assert.equal($('results').hidden,true);
+  search('brass LATTICE gate');
+  assert.equal($('results').childElementCount,1);
+  $('search').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter'}));
+  assert.equal($('picked').textContent,'Brass Lattice Gate');
+  assert.equal($('results').hidden,true);
+  select('file',String(data.files.find(f=>f.grid).id));
+  select('method','grid');
+  layers(0);square(0);check();
+  clicks('undo'); assert.equal($('method').value,'grid');
   for(const p of data.pieces){
     select('family',p.id.split(':')[0]);
     select('finish',p.material);
@@ -90,8 +104,7 @@ try{
   assert.equal(check().cells.filter(Boolean).length,36);
   for(const file of data.files){
     select('file',String(file.id));
-    if(file.grid)select('method','grid');
-    assert.equal($('method').value,file.grid?'grid':'table');
+    select('method',$('method').options[2].disabled?'table':'direct');
     check();
     files++;
   }
@@ -101,12 +114,12 @@ try{
   layers(1);
   assert.equal($('grid').children[0].disabled,true);
   const prior=$('bill').href;
-  clicks('power');
+  clicks('power');clicks('gates');assert.equal(check().open,true);
   d.getElementById('turn-right').click();
   assert.equal($('bill').href,prior);
   const copy=open(w.location.href);
   try{assert.deepEqual(copy.check(),check());assert.equal(copy.$('bill').href,prior);}finally{copy.close();}
-  for(const sample of ['tools','path','studio']){
+  for(const sample of ['tools','path','studio','courtyard','forge']){
     const original=w.location.href;
     select('example',sample);clicks('load');check();
     const example=w.location.href;
@@ -120,6 +133,13 @@ try{
   }
   clicks('clear'); check();
   assert.equal($('stock').children.length,0);
+  select('example','studio');clicks('load');
+  for(const file of data.files){
+    select('file',String(file.id));
+    if(file.grid)select('method','grid');
+    assert.equal($('method').value,file.grid?'grid':'table');
+    check();
+  }
 }finally{first.close();}
 for(const bad of ['?file=9967528&piece=x','?file=9967528','?file=9967528&piece=gw_storage:walnut_cabinet&view=1']){
   const test=open(address+bad);

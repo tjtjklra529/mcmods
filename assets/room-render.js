@@ -131,10 +131,10 @@
     return sheet;
   }
 
-  // Bake one sprite per distinct mesh, camera and framing. Texels are read directly from the
-  // shared sixteen-pixel atlas. A depth buffer resolves overlapping boxes within each model.
-  function bake(s,id,boxes,textures) {
-    const key=s.view+'-'+s.w+'-'+Number(s.lit)+'-'+id;
+  // The packed Complete atlas handles UV mapping, cutouts, hidden faces and glass.
+  // Keep the sprites on the same integer grid as the board.
+  function bake(s,model) {
+    const key=s.view+'-'+s.w+'-'+model.key;
     const existing=sprites.get(key);
     if (existing) {
       sprites.delete(key);
@@ -143,51 +143,8 @@
     }
     const ox=s.w+2, oy=s.h+s.rise+2;
     const w=2*ox,h=oy+s.h+2;
-    const image=surface(w,h), ctx=image.getContext('2d');
-    const frame=ctx.createImageData(w,h), rgba=frame.data;
-    const depth=new Float32Array(w*h).fill(-Infinity);
-    function project(x,y,z) {
-      const [u,v]=turn((8-x)/16,(8-z)/16,s.view);
-      return [ox+(u-v)*s.w,oy+(u+v)*s.h-y*s.rise/16,u+v+y/16];
-    }
-    function plane(origin,along,down,tile,tx,ty,du,dv,light) {
-      const [x,y,z]=project(...origin);
-      const [ax,ay,az]=project(...along), [bx,by,bz]=project(...down);
-      const ux=ax-x,uy=ay-y, vx=bx-x,vy=by-y, det=ux*vy-uy*vx;
-      const startX=Math.floor(x+Math.min(0,ux)+Math.min(0,vx));
-      const stopX=Math.ceil(x+Math.max(0,ux)+Math.max(0,vx));
-      const startY=Math.floor(y+Math.min(0,uy)+Math.min(0,vy));
-      const stopY=Math.ceil(y+Math.max(0,uy)+Math.max(0,vy));
-      for(let j=startY;j<stopY;j++) {
-        const dy=j+.5-y;
-        for(let i=startX;i<stopX;i++) {
-          const dx=i+.5-x;
-          const u=(dx*vy-dy*vx)/det, v=(dy*ux-dx*uy)/det;
-          if(u<0 || u>1 || v<0 || v>1) continue;
-          const distance=z+(az-z)*u+(bz-z)*v, index=j*w+i;
-          if(distance<depth[index]) continue;
-          const col=Math.min(15,Math.floor(tx+du*u)), row=Math.min(15,Math.floor(ty+dv*v));
-          const p=4*(row*16+col), q=4*index;
-          if(!tile[p+3]) continue;
-          depth[index]=distance;
-          rgba[q]=tile[p]*light;
-          rgba[q+1]=tile[p+1]*light;
-          rgba[q+2]=tile[p+2]*light;
-          rgba[q+3]=tile[p+3];
-        }
-      }
-    }
-    const [east,south]=turn(-1,-1,-s.view);
-    const xLight=s.view%2===0 ? .73 : .96, zLight=s.view%2===0 ? .96 : .73;
-    for(const [x,y,z,X,Y,Z,t] of boxes) {
-      const img=textures[t],a=X-x,b=Y-y,c=Z-z;
-      if(east>0) plane([X,Y,Z],[X,Y,z],[X,y,Z],img,16-Z,16-Y,c,b,xLight);
-      else plane([x,Y,z],[x,Y,Z],[x,y,z],img,z,16-Y,c,b,xLight);
-      if(south>0) plane([x,Y,Z],[X,Y,Z],[x,y,Z],img,x,16-Y,a,b,zLight);
-      else plane([X,Y,z],[x,Y,z],[X,y,z],img,16-X,16-Y,a,b,zLight);
-      plane([x,Y,z],[X,Y,z],[x,Y,Z],img,x,z,a,c,1.05);
-    }
-    ctx.putImageData(frame,0,0);
+    const image=surface(w,h);
+    model.paint(image,s);
     // Keep an entire two-layer scene available without retaining all angles of all designs.
     if (sprites.size>=96) sprites.delete(sprites.keys().next().value);
     const sprite={image,ox,oy};
@@ -265,15 +222,16 @@
     ctx.restore();
   }
 
-  function layer(ctx,s,cells,y,assets) {
+  function layer(ctx,s,cells,y) {
     const active=y===s.layer;
     const objects=[];
     for(let i=0;i<36;i++) {
       const preview=active && i===s.hover && s.ghost;
       const id=preview || cells[i];
-      if(!id || !Object.hasOwn(assets.pieces,id)) continue;
+      const model=id && window.workshopRoomModel(id,s);
+      if(!model) continue;
       const [x,base]=position(s,i,y);
-      const sprite=bake(s,id,assets.pieces[id],assets.textures);
+      const sprite=bake(s,model);
       objects.push({x,base,sprite,preview});
     }
     objects.sort((a,b)=>a.base-b.base);
@@ -311,27 +269,24 @@
     const layerID=options.activeLayer===1 || options.activeLayer===2 ? options.activeLayer : 0;
     const upper=grid(options.upper);
     const s={...frame(layerID===2 || upper.some(Boolean)),layer:layerID,view:options.view&3,
-      focus:options.focus,hover:options.hover,ghost:options.ghost,lit:options.lit!==false};
+      focus:options.focus,hover:options.hover,ghost:options.ghost,
+      file:options.file,open:options.open===true,lit:options.lit!==false};
     const lower=grid(cells);
     scenes.set(canvas,s);
     if(canvas.width!==width) canvas.width=width;
     if(canvas.height!==height) canvas.height=height;
     const ctx=canvas.getContext('2d');
-    if(!ctx) return false;
-    let assets;
-    try {
-      assets=await window.workshopRoomModels(s.lit);
-    } catch {
-      return false;
-    }
+    if(!ctx || typeof window.workshopRoomModel!=='function') return false;
+    // Let a newer synchronous edit supersede a queued frame before baking sprites.
+    await Promise.resolve();
     if(scenes.get(canvas)!==s) return false;
     ctx.save();
     ctx.setTransform(1,0,0,1,0,0);
     ctx.imageSmoothingEnabled=false;
     ctx.drawImage(board(s),0,0);
-    layer(ctx,s,lower,0,assets);
+    layer(ctx,s,lower,0);
     if(s.layer===2) upperGrid(ctx,s);
-    layer(ctx,s,upper,2,assets);
+    layer(ctx,s,upper,2);
     labels(ctx,s);
     if(s.focus!==s.hover) highlight(ctx,s,s.focus,false,true);
     highlight(ctx,s,s.hover,true,true);
