@@ -15,7 +15,26 @@ const mod = 9964750, hud = 9861382, old = 6941910, shared = 8786256;
 const pair = '1.21.1|Fabric', selected = ['cinder-tyrant'];
 const origin = 'https://mcmods.esmp.app';
 const plan = origin+'/install/?game=1.21.1&loader=Fabric&mods=cinder-tyrant';
-const counts = {exports:0, profileLinks:0, local:0};
+const counts = {exports:0, profileLinks:0, local:0, releaseAdvice:0, archives:0, jars:0};
+const earlier = 9306432, firstEquip = 9854895, otherMod = 9859202;
+const inventory = process.argv[4] && JSON.parse(fs.readFileSync(process.argv[4], 'utf8')).files;
+const archive = id => {
+  const item = inventory[id], b = fs.readFileSync(path.resolve(item.local));
+  assert.equal(crypto.createHash('sha256').update(b).digest('hex'), item.sha256);
+  return b;
+};
+if (inventory) {
+  // Published class names are an independent cross-check on the reward table.
+  let equip = 0;
+  for (const [id, file] of Object.entries(inventory)) {
+    if (file.projectId !== 1762839 || file.role !== 'Primary') continue;
+    const containsHearts = archive(id).includes(Buffer.from('/EquippedHearts.class'));
+    assert.equal(data.cinder[id][0] === 'equip', containsHearts, id);
+    if (containsHearts) equip++;
+    counts.archives++;
+  }
+  assert.deepEqual([counts.archives,equip],[139,35]);
+}
 const ids = d => [...d.querySelectorAll('#required li')].map(e=>Number(e.dataset.file));
 function profile(ids, optional=[]) {
   return JSON.stringify({manifestType:'minecraftModpack', manifestVersion:1,
@@ -56,9 +75,10 @@ function page(url,simulate=false) {
   if(simulate) {
     Object.defineProperty(w.crypto,'subtle',{value:crypto.webcrypto.subtle});
     const copy=structuredClone(data);
-    for(const id of [mod,hud,old,shared]) {
+    for(const id of [mod,hud,old,shared,earlier,firstEquip,otherMod]) {
       const b=bytes(id), hash=crypto.createHash('sha256').update(b).digest('hex');
       if(id===hud)Object.assign(copy.serverFiles.items[hud],{bytes:b.length,sha256:hash});
+      else if(copy.history[id]) copy.history[id].pin=[b.length,hash];
       else copy.pins[id]=[b.length,hash];
     }
     d.getElementById('plan-data').textContent=JSON.stringify(copy);
@@ -96,7 +116,46 @@ async function verifyPlan(url) {
   assert(!w.location.search.includes('api='));
   w.close();
 }
+function advice(el, expected, enabled=true) {
+  const text=el.textContent;
+  assert.equal(text.includes('The optional HUD shows equipped Hearts'), enabled);
+  assert(!text.includes('The full mod already shows Hearts'));
+  assert.equal(text.includes('has its own Heart row'), expected===mod || expected===firstEquip);
+  assert.equal(text.includes('Adding the HUD won’t let you equip them'), expected===earlier);
+  if (expected) assert(text.includes('Cinder Tyrant #' + expected +
+    (expected===earlier ? ' uses Hearts for crafting only' : ' has its own Heart row')));
+  counts.releaseAdvice++;
+}
+async function checkAdvice() {
+  for (const [files, expected] of [[[earlier,hud],earlier],[[mod,hud],mod],[[firstEquip,hud],firstEquip],
+      [[otherMod,hud],null],[[hud],null],[[mod,earlier,hud],null],[[earlier,otherMod,hud],earlier]]) {
+    const w=page(plan+'#check',!inventory),d=w.document;
+    if (inventory) Object.defineProperty(w.crypto,'subtle',{value:crypto.webcrypto.subtle});
+    choose(w,'owned-files',files.map(id=>new File([inventory ? archive(id) : bytes(id)],'renamed-'+id+'.jar')));
+    await waitFor(()=>d.querySelectorAll('#owned-results li').length===files.length);
+    assert(!d.getElementById('owned-results').textContent.includes('Unrecognized'));
+    advice(d.getElementById('review'),expected);
+    if (inventory) counts.jars+=files.length;
+    choose(w,'profile-file',[new File([profile(files)],'manifest.json')]);
+    await waitFor(()=>d.querySelector('#profile-review [data-role="hud"]'));
+    advice(d.getElementById('profile-review'),expected);
+    w.close();
+  }
+  for(const [optional,expected] of [[[earlier],null],[[hud],null]]) {
+    const w=page(plan+'#profile'),d=w.document;
+    choose(w,'profile-file',[new File([profile([earlier,hud],optional)],'manifest.json')]);
+    await waitFor(()=>d.querySelector('#profile-review [data-role="hud"]'));
+    advice(d.getElementById('profile-review'),expected,!optional.includes(hud));
+    w.close();
+  }
+  for(const [key,expected] of [['cinder-tyrant',mod],['ideas-workshop',null]]) {
+    const w=page(plan.replace('cinder-tyrant',key)+'&api='+shared+'#downloads');
+    advice(w.document.getElementById('notice'),expected);
+    w.close();
+  }
+}
 async function run(){
+  await checkAdvice();
   for(const files of [[mod,hud],[mod,hud,shared],[mod,hud,old]]){
     const w=page(plan+'#profile'),d=w.document;
     choose(w,'profile-file',[new File([profile(files)],'private.json')]);

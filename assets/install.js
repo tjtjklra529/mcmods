@@ -658,10 +658,24 @@
 
   // The same game and loader can have both crafting-only and equippable Hearts.
   // Never infer the reward from the current plan when inspecting an older file.
-  function cinderStart(data, ids) {
+  function cinderFile(data, ids) {
     const matches = [...new Set(ids)].filter(id => Object.hasOwn(data.cinder, id));
-    if (matches.length !== 1) return null;
-    const id = matches[0];
+    return matches.length === 1 ? matches[0] : null;
+  }
+
+  function hudPurpose(data, ids) {
+    const id = cinderFile(data, ids);
+    const purpose = 'The optional HUD shows equipped Hearts on Cinder Tyrant Server Edition servers.';
+    if (!id) return purpose;
+    const mod = 'Cinder Tyrant #' + id;
+    return purpose + ' ' + (data.cinder[id][0] === 'equip'
+      ? mod + ' has its own Heart row. You can play that mod without the separate HUD.'
+      : mod + ' uses Hearts for crafting only. Adding the HUD won’t let you equip them.');
+  }
+
+  function cinderStart(data, ids) {
+    const id = cinderFile(data, ids);
+    if (!id) return null;
     const [reward, spacing] = data.cinder[id];
     const equip = reward === 'equip';
     const output = {
@@ -1971,14 +1985,14 @@
       message(notice,'Put these JARs in the mods folder of your '+loader.value+' profile. Keep one copy of each file.');
     }
     if (autoCore) message(notice,'Core is included for your Workshop add-ons.');
-    if (result.preferredApi && !server) message(notice, hudNote(result.preferredApi));
+    const selectedIds = mods.map(m => m.id);
+    if (result.preferredApi && !server) message(notice, hudNote(result.preferredApi) + ' ' + hudPurpose(data, selectedIds));
     if (english) message(notice,'This list uses the English Core. If you have Core #9858219, it also works with these add-ons. Keep just one.');
     if (server && (unified || result.preferredApi)) message(notice,'Use the same Fabric API file on the server and each player’s computer.');
     if (!server && unified) message(notice,'These mods name different Fabric API versions. The single version below meets their declared requirements. Use Fabric Loader 0.19.5.');
     if (loader.value === 'Quilt' && libraries.includes(5955603)) message(notice,'QFAPI and QSL come together in one file.');
     if (loader.value === 'Quilt' && mods.some(m => [9751439,9740320].includes(m.id))) message(notice,'This selection uses a Fabric-format file on Quilt.');
     if (mods.some(m => m.id === 9146023)) message(notice,'Use Java 21 for this profile. Praseodymium needs it even if another mod lists Java 17.');
-    const selectedIds = mods.map(m => m.id);
     showCarryUpgrade(notice, selectedIds);
     const adviceLinks = showShulkerAdvice(notice, selectedIds);
     adviceLinks.push(...showItemAdvice(notice, selectedIds, server));
@@ -2132,10 +2146,10 @@
     }
   }
 
-  function extraHelp(host, files, {previous, profile} = {}) {
+  function extraHelp(host, files, {previous, profile, mods} = {}) {
     if (!files.length) return;
     if (files.some(f => f.type === 'hud')) {
-      const p = message(host, 'The Cinder Heart HUD goes in the player’s mods folder. ');
+      const p = message(host, 'The Cinder Heart HUD goes in the player’s mods folder. ' + hudPurpose(data, mods) + ' ');
       link(p, 'Check the HUD and its requirements', 'https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-hud-and-resources/#check-your-pack');
       const clients = new Set(files.filter(f => f.type === 'hud'));
       if (clients.size > 1) {
@@ -2204,7 +2218,7 @@
   }
 
   function hudNote(id) {
-    return 'Use one copy of ' + data.libraries[id].name + ' (#' + id + '). It also meets the Cinder Heart HUD requirement. The full mod already shows Hearts. The separate HUD is for Server Edition players.';
+    return 'Use one copy of ' + data.libraries[id].name + ' (#' + id + '). It also meets the Cinder Heart HUD requirement.';
   }
 
   // Hashes identify the bytes even when a loader would skip the filename.
@@ -2234,7 +2248,7 @@
     const describe = target => target.split('|').reverse().join(' ');
     const warn = text => node(host, 'p', text, 'warning');
     const extras = checked.map(f => f.extra).filter(Boolean);
-    extraHelp(host, extras, {previous});
+    extraHelp(host, extras, {previous, mods:found});
     if (ids.length !== found.size || new Set(extras).size < extras.length) warn('Some files are identical. Keep one copy of each.');
     if (repeats.size) warn('You picked different releases of the same mod or library. Check which one belongs in this profile.');
     if (oldEdition) warn('An early Grand Workshop build has no Core or Complete edition. Review it separately before moving a world.');
@@ -2447,6 +2461,7 @@
           node(results, 'p', notes.join(' · ') + '. Review these JARs separately before starting Minecraft.', 'warning');
         }
       }
+      const required = new Set(found.filter(f => f.required).map(f => f.id));
       if (extra.length) {
         node(results, 'h3', 'Server files and client HUDs');
         const list = node(results, 'ul');
@@ -2462,7 +2477,7 @@
           if (row.bundled && row.file.type === 'art') node(li, 'span', 'Artwork in mods. Restore the .zip extension.', 'warning');
         }
         const active = extra.filter(row => row.required || row.bundled);
-        extraHelp(results, active.map(row => row.file), {profile:{game, loader, loaderVersion}});
+        extraHelp(results, active.map(row => row.file), {profile:{game, loader, loaderVersion}, mods:required});
       }
       if (atelier) {
         const note = message(results, 'These file IDs match ');
@@ -2498,7 +2513,6 @@
       }
       if (outside) message(results, outside + (outside === 1 ? ' entry was' : ' entries were') +
         ' left out. This catalog covers Pixistone mods, selected libraries and packs.');
-      const required = new Set(found.filter(f => f.required).map(f => f.id));
       showAshes(results, new Set(found.map(f => f.id)));
       showCarryUpgrade(results, required);
       showShulkerAdvice(results, required);

@@ -80,6 +80,8 @@ Paste a CurseForge file or download link into the corresponding project, plugin 
 
 The setup check compares API requirements in the selected mods and Cinder Heart HUDs with the actual library files. For example, on Minecraft 1.20.1, Fabric API #5383715 can be used with Cinder Tyrant #9966262, but Grand Workshop Core #9854559 needs #8784061. The check names the incompatible files, shows a matching release when one exists, and keeps suggestions for current versions separate. It ignores optional entries unless the JAR is bundled in the export.
 
+On Fabric 1.21.1, [check the mod and optional HUD together](https://mcmods.esmp.app/install/?game=1.21.1&loader=Fabric#check). Cinder Tyrant #9306432 uses Hearts for crafting. The optional Server Edition HUD cannot add equipping to that release. Files #9854895 and #9964750 include their own Heart row. File checks and exports look up the actual release even if the checklist offers a newer one. Run `node tools/check-hud-api.cjs` to check both paths. To use verified archives, run `node SITE/tools/check-hud-api.cjs SITE SITE/assets/install.js PROOF.json` from the directory that holds the inventory’s relative file paths.
+
 Keep tools/library-rules.json and tools/hud-rules.json aligned with the reviewed files. Each row lists known matching releases and explicit conflicts by file number. Check the original manifest and its bundled providers, then test the exact Minecraft and loader combination before updating a row. A missing row gives no compatibility verdict. Run the file URL, edition link and API rule suites after rebuilding.
 
 ## Grand Workshop room planner
