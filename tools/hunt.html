@@ -15,7 +15,7 @@
       <label>Minecraft<select id="h-game"></select></label>
       <label><span id="h-loader-label">Mod loader</span><select id="h-loader"></select></label>
       <label>Installed file<select id="h-file"></select></label>
-      <div class="h-links" id="h-actions"><a id="h-details">File details</a><a id="h-download">CurseForge download</a></div>
+      <div class="h-links" id="h-actions"><a id="h-details">File details</a><a id="h-download">CurseForge download</a><a href="#h-run" id="h-skip">Log fights</a></div>
     </div>
     <p id="h-platforms"></p>
     <p id="h-notice" role="status"></p>
@@ -69,6 +69,49 @@
         <p id="h-craft"></p>
       </section>
     </div>
+    <section class="h-log" id="h-run" aria-labelledby="h-log-title" hidden>
+      <div class="h-line">
+        <h2 id="h-log-title">After each fight</h2>
+        <a id="h-loot">Check rewards for this file</a>
+      </div>
+      <p>Log what you picked up. Each entry spends one Sigil. Use “No win” if a summon cost you a Sigil and the group came away empty.</p>
+      <div class="h-raid">
+        <div>
+          <div class="h-rally" role="status" aria-atomic="true">
+            <img src="/assets/cinder-heart.png" width="48" height="48" alt="">
+            <div><strong id="h-next"></strong><p id="h-left"></p></div>
+          </div>
+          <div class="h-entries">
+            <button type="button" id="h-won">Won · collected all</button>
+            <button type="button" class="h-outline" id="h-failed">No win</button>
+          </div>
+          <details id="h-missed"><summary>Won but missed a drop?</summary>
+            <div class="h-entries">
+              <button type="button" class="h-outline" id="h-heart-only">Heart only</button>
+              <button type="button" class="h-outline" id="h-shard-only">Shard only</button>
+              <button type="button" class="h-outline" id="h-none">Neither</button>
+            </div>
+          </details>
+          <p id="h-last"></p>
+          <div class="h-entries" id="h-edit" hidden>
+            <button type="button" class="h-quiet" id="h-undo">Undo last</button>
+            <button type="button" class="h-quiet" id="h-clear">Clear fights</button>
+            <button type="button" class="h-quiet" id="h-cancel" hidden>Cancel</button>
+          </div>
+        </div>
+        <div>
+          <div id="h-lot"></div>
+          <p id="h-stock"></p>
+          <p id="h-short"></p>
+          <div class="h-entries">
+            <button type="button" class="h-outline" id="h-report">Copy progress</button>
+            <span id="h-copied" role="status"></span>
+          </div>
+          <textarea hidden id="h-fallback" readonly aria-label="Progress to copy" rows="6"></textarea>
+        </div>
+      </div>
+      <p class="h-save" id="h-save"></p>
+    </section>
     <div class="h-end" id="h-end">
       <p>Each successful Survival summon spends one Sigil. Fight one Tyrant at a time. This plan assumes normal mob drops, every drop collected and no server overrides. Reserve extra Sigils for retries.</p>
       <div class="h-links"><a id="h-dodge">Practice dodging</a><a id="h-guide">Read the guide</a></div>

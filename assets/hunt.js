@@ -87,7 +87,152 @@
   const selected=new Map();
   const choice=()=>selected.get($('edition').value) || {};
   let previous, active, generation=0;
+  // Every entry is one spent Sigil. H and S are victories with a partial pickup.
+  // Pass loose Hearts round the party before setting aside recipe ingredients.
+  function score(rule,c,plan,log) {
+    const shards=core.supports(rule,'shards');
+    if (typeof log!=='string' || (shards?/[^BHSNF]/:/[^HNF]/).test(log)) throw new RangeError('Bad fight log');
+    let hearts=c.hearts,held=c.heldShards,wins=0;
+    for (const result of log) {
+      if (result!=='F') wins++;
+      if (result==='H'||result==='B') hearts++;
+      if (result==='S'||result==='B') held++;
+    }
+    const personal=c.players*c.each,paid=Math.min(personal,hearts);
+    const quotient=Math.floor(paid/c.players),remainder=paid%c.players;
+    const portions=[];
+    if (remainder) portions.push([1,remainder,quotient+1]);
+    portions.push([remainder+1,c.players,quotient]);
+    const crafts=Math.min(c.craft,hearts-paid);
+    const left=Math.max(0,plan.target-hearts,c.shards-held);
+    const after=c.sigils+plan.make-log.length,stock=Math.max(0,after);
+    return {shards,hearts,held,wins,portions,crafts,left,stock,
+      missing:Math.max(0,left-stock),spentExtra:Math.max(0,-after),
+      next:paid<personal?remainder+1:0,extra:Math.max(0,hearts-plan.target)};
+  }
+  function fightLog() {
+    const saved=new Map();
+    let state,version=0,confirm=false,storage=true;
+    const storageKey='pixistone.hunt.v1:';
+    const eventText={B:'Heart and Shard',H:'Heart',S:'Shard',N:'No pickups',F:'No win'};
+    const clearCopy=()=>{
+      version++;
+      $('copied').textContent='';
+      $('fallback').hidden=true;
+      $('fallback').value='';
+      confirm=false;
+      $('clear').textContent='Clear fights';
+      $('cancel').hidden=true;
+    };
+    function hide(){
+      clearCopy();
+      state=null;
+      $('loot').removeAttribute('href');
+      $('run').hidden=true;
+    }
+    function load(rule,c,plan,link,header,id,game,loader) {
+      hide();
+      const key=link.search,shards=core.supports(rule,'shards');
+      let log=saved.get(key);
+      if (log===undefined && storage) {
+        try {log=sessionStorage.getItem(storageKey+key)||'';}
+        catch {storage=false;}
+      }
+      try {score(rule,c,plan,log);}
+      catch {log='';}
+      state={rule,c,plan,key,log,header,shards};
+      const q=new URLSearchParams({reward:id,mc:game});
+      if (loader) q.set('platform',loader);
+      $('loot').href=$('guide').href+'?'+q+'#your-rewards';
+      $('won').textContent=shards?'Won · Heart + Shard':'Won · Heart';
+      $('heart-only').hidden=$('shard-only').hidden=!shards;
+      $('none').textContent=shards?'Neither':'No Heart';
+      $('missed').open=false;
+      $('run').hidden=false;
+      paint();
+    }
+    function change(log) {
+      if (!state) return;
+      state.log=log;
+      if (log) saved.set(state.key,log); else saved.delete(state.key);
+      if (storage) {
+        try {
+          if (log) sessionStorage.setItem(storageKey+state.key,log);
+          else sessionStorage.removeItem(storageKey+state.key);
+        } catch { storage=false; }
+      }
+      paint();
+    }
+    function paint() {
+      clearCopy();
+      const {rule,c,log,plan,header}=state;
+      const t=score(rule,c,plan,log),lines=[header];
+      $('next').textContent=!t.left?'Goals covered':t.next?'Next Heart → Player '+t.next:
+        t.crafts<c.craft?'Next Heart → crafting':'Collect the remaining Shards';
+      $('left').textContent=amount(t.left,'win')+' left · '+amount(t.wins,'win')+' in '+amount(log.length,'summon');
+      lines.push($('next').textContent,$('left').textContent);
+      $('lot').replaceChildren();
+      function row(name,value){
+        const p=element('p','');
+        p.append(element('b',name),element('span',value));
+        $('lot').append(p);
+        lines.push(name+' · '+value);
+      }
+      row('Hearts',t.hearts+' of '+plan.target+(t.extra?' · '+t.extra+' extra':''));
+      if (c.each) for (const [first,last,n] of t.portions) {
+        const group=first===last?'Player '+first:'Players '+first+'–'+last;
+        row(group,n+' of '+c.each+(first===last?'':' each'));
+      }
+      if (c.craft) row('For crafting',t.crafts+' of '+c.craft+' Hearts');
+      if (t.shards) row('Kiln Shards',t.held+' collected'+(c.shards?' · goal '+c.shards:''));
+      const stock=amount(t.stock,'Sigil')+' left from the plan.';
+      $('stock').textContent=stock+(t.spentExtra?' You spent '+t.spentExtra+' more than planned.':'');
+      $('short').textContent=t.missing?'Bring '+amount(t.missing,'more Sigil')+' for the remaining wins. Craft with '+
+        (4*t.missing)+' obsidian, '+(4*t.missing)+' blaze powder and '+amount(t.missing,'diamond')+'.':'';
+      lines.push($('stock').textContent);
+      if (t.missing) lines.push($('short').textContent);
+      $('edit').hidden=!log;
+      $('last').textContent=log?'Last summon · '+eventText[log.at(-1)]+'.':'';
+      $('save').textContent='Give one loose Heart to each player in turn. '+(c.craft?'Set aside recipe Hearts after everyone has their share. ':'')+
+        (storage?'This tab remembers fights for each exact plan.':'This page remembers fights until you reload.')+
+        ' Plan links leave out the log.';
+      state.report=lines.join('\n');
+    }
+    for(const [key,code] of [['won','B'],['heart-only','H'],['shard-only','S'],['none','N'],['failed','F']]) {
+      $(key).onclick=()=>{
+        if (!state || $(key).hidden) return;
+        change(state.log+(code==='B'&&!state.shards?'H':code));
+      };
+    }
+    $('undo').onclick=()=>{if(state)change(state.log.slice(0,-1));};
+    $('clear').onclick=()=>{
+      if (!state || !state.log) return;
+      if (confirm) {change('');return;}
+      confirm=true;
+      $('clear').textContent='Clear all '+state.log.length+(state.log.length===1?' entry':' entries')+'?';
+      $('cancel').hidden=false;
+    };
+    $('cancel').onclick=clearCopy;
+    $('report').onclick=async()=>{
+      if (!state) return;
+      clearCopy();
+      const v=version,text=state.report;
+      try {
+        await navigator.clipboard.writeText(text);
+        if(v===version)$('copied').textContent='Progress copied.';
+      } catch {
+        if(v!==version)return;
+        $('fallback').value=text;
+        $('fallback').hidden=false;
+        $('fallback').focus();
+        $('fallback').select();
+      }
+    };
+    return {load,hide};
+  }
+  const tracker=fightLog();
   function applyFile() {
+    tracker.hide();
     const id=$('file').value, game=$('game').value, loader=$('loader').value;
     const canPlan=Boolean(id);
     for (const key of ['body','end','actions']) $(key).hidden=!canPlan;
@@ -163,6 +308,8 @@
     return text;
   }
   function update() {
+    tracker.hide();
+    $('skip').hidden=true;
     generation++;
     active=null;
     $('text').hidden=true;
@@ -237,6 +384,8 @@
     if (tips.length) lines.push($('rods').textContent);
     if (!$('split').hidden) lines.push(...assignment);
     lines.push($('balance').textContent,link.href);
+    $('skip').hidden=false;
+    tracker.load(rule,c,plan,link,lines.slice(0,loader?2:1).join('\n'),id,game,loader);
     active={link:link.href,copy:lines.join('\n')};
   }
   $('edition').addEventListener('change',()=>{
