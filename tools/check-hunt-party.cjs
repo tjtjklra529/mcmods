@@ -27,7 +27,7 @@ for (const project of book.filter(p=>[1762839,1823067].includes(p.id))) {
     for (const game of f.gameVersions) for (const loader of f.loaders) {
       const file=f.downloadUrl.split('/').pop();
       const query=new URLSearchParams({file,game,loader,rods:4,powder:3});
-      const {w,$}=open('?'+query);
+      const {w,$,set}=open('?'+query);
       assert($('bad').hidden && !$('body').hidden);
       assert.equal($('game').value,game);
       assert.equal($('loader').value,loader);
@@ -43,6 +43,15 @@ for (const project of book.filter(p=>[1762839,1823067].includes(p.id))) {
       assert.match($('rods').textContent,/1 more blaze rod\./);
       assert.match($('rods').textContent,/one extra powder/);
       assert.equal($('list').querySelectorAll('strong')[1].textContent,'1');
+      // Changing edition, even through a missing combination, cannot upgrade or redirect the old file.
+      const current=$('edition').value;
+      set('edition',current==='mod'?'server':'mod');
+      set('edition',current);
+      assert.equal($('game').value,game);
+      assert.equal($('loader').value,loader);
+      assert.equal($('file').value,file);
+      assert.equal($('download').href,f.downloadUrl);
+      assert.equal($('qty-rods').value,'4');
       w.close();
       proofs.links++;
     }
@@ -68,7 +77,7 @@ for(const q of ['file=9984337&loader=Forge','file=10242790&loader=Paper','loader
   assert(!$('bad').hidden && $('tool').hidden,q);w.close();
 }
 {
-  const {w,$,set}=open('?file=10242790&game=1.21.2&loader=Fabric&hearts=1');
+  const {w,$,set}=open('?file=9563646&game=1.21.2&loader=Fabric&hearts=1');
   set('edition','server');
   assert($('body').hidden && $('actions').hidden && $('end').hidden && $('file').disabled);
   assert.equal($('game').value,'1.21.2');
@@ -77,12 +86,16 @@ for(const q of ['file=9984337&loader=Forge','file=10242790&loader=Paper','loader
   assert(w.location.search.includes('incomplete'));
   set('edition','mod');
   assert.equal($('game').value,'1.21.2');
+  assert.equal($('file').value,'9563646');
+  assert.equal($('loader').value,'Fabric');
   assert.equal($('qty-hearts').value,'1');
   assert(!$('actions').hidden && !$('body').hidden);
   w.close();
 }
 for(const loader of ['','Spigot','CraftBukkit']) {
   const {w,$,set}=open('?file=9984337&game=1.21.8'+(loader?'&loader='+loader:''));
+  set('game','1.21.11');
+  assert($('actions').hidden && !$('download').hasAttribute('href'));
   set('game','1.21.6');
   assert.equal($('file').value,'9977317');
   set('game','1.21.11');

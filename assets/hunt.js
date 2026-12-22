@@ -83,6 +83,9 @@
     return true;
   }
   if (!launch()) { $('bad').hidden=false;return; }
+  // Remember file and platform choices for this visit only, even while a filter has no result.
+  const selected=new Map();
+  const choice=()=>selected.get($('edition').value) || {};
   let previous, active, generation=0;
   function applyFile() {
     const id=$('file').value, game=$('game').value, loader=$('loader').value;
@@ -104,6 +107,7 @@
       history.replaceState(null,'','/hunt/?incomplete=1');
       return;
     }
+    selected.set($('edition').value,{id,loader});
     const {rule,download}=files[id];
     const slug=project(id), server=rule==='server', product=core.products[rule];
     const changedEdition=previous && (previous==='server')!==server;
@@ -235,15 +239,19 @@
     lines.push($('balance').textContent,link.href);
     active={link:link.href,copy:lines.join('\n')};
   }
-  $('edition').addEventListener('change',()=>{selectGames($('game').value);applyFile();});
+  $('edition').addEventListener('change',()=>{
+    const {id,loader}=choice();
+    selectGames($('game').value,id,loader);
+    applyFile();
+  });
   $('game').addEventListener('change',()=>{
-    const old=$('file').value;
+    const old=$('file').value || choice().id;
     if (old && !$('loader').value && files[old].loaders.length===1 && !files[old].games.includes($('game').value))
       $('loader').value=files[old].loaders[0];
     selectFiles(old);
     applyFile();
   });
-  $('loader').addEventListener('change',()=>{selectFiles($('file').value);applyFile();});
+  $('loader').addEventListener('change',()=>{selectFiles($('file').value || choice().id);applyFile();});
   $('file').addEventListener('change',applyFile);
   $('reset').addEventListener('click',()=>{
     for (const k of fields) input(k).value=core.defaults[k];
