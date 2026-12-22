@@ -20,7 +20,35 @@ function open(q) {
   };
   return {w,$,set};
 }
-const proofs={files:0,links:0,rodCases:0};
+const proofs={files:0,links:0,rodCases:0,paperChanges:0,olderAvoided:0};
+const paper=book.find(p=>p.id===1823067).files
+  .filter(f=>f.role==='Primary'&&f.loaders.includes('Paper'))
+  .sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+// A single-platform file implicitly keeps its loader when the game changes.
+{
+  const {w,$,set}=open('?edition=server');
+  set('game','1.20.2');
+  assert.equal($('loader').value,'Paper');
+  assert.equal($('file').value,'9983452');
+  w.close();
+}
+{
+  const {w,$,set}=open('?file=9984337&game=1.21.8&loader=Paper');
+  set('game','1.21.7');
+  assert.equal($('file').value,'9984337'); // The installed file still works.
+  set('game','1.21.5');
+  assert.equal($('file').value,'10227132');
+  set('file','9974886'); // Choosing the older file explicitly is always allowed.
+  set('loader','Spigot');set('loader','Paper');
+  assert.equal($('file').value,'9974886');
+  set('loader','');set('game','1.21.8');
+  assert.equal($('loader').value,'');
+  assert.equal($('file').value,'9984337'); // All keeps the full platform group.
+  set('game','1.21.11');
+  assert.equal($('file').value,'');
+  assert(!$('download').hasAttribute('href'));
+  w.close();
+}
 for (const project of book.filter(p=>[1762839,1823067].includes(p.id))) {
   for (const f of project.files.filter(f=>f.role==='Primary')) {
     proofs.files++;
@@ -52,12 +80,38 @@ for (const project of book.filter(p=>[1762839,1823067].includes(p.id))) {
       assert.equal($('file').value,file);
       assert.equal($('download').href,f.downloadUrl);
       assert.equal($('qty-rods').value,'4');
+      if(loader==='Paper'&&game===f.gameVersions[0]){
+        for(const target of [...$('game').options].map(o=>o.value)){
+          if(target===game)continue;
+          const matches=paper.filter(row=>row.gameVersions.includes(target));
+          const wanted=f.gameVersions.includes(target)?f:matches[0];
+          set('game',target);
+          assert.equal($('loader').value,'Paper');
+          if(!wanted){
+            assert($('file').disabled&&!$('download').hasAttribute('href'));
+          }else{
+            assert.equal($('file').value,String(wanted.id),file+' to '+target);
+            assert.equal($('download').href,wanted.downloadUrl);
+            const params=new URL(w.location.href).searchParams;
+            assert.equal(params.get('game'),target);
+            assert.equal(params.get('file'),String(wanted.id));
+            assert.equal(params.get('loader'),'Paper');
+            assert.equal(params.get('rods'),'4');
+            assert.equal(new URL($('details').href).hash,'#file-'+wanted.id);
+            const same=matches.find(row=>row.loaders.join()===f.loaders.join());
+            if(wanted!==f&&same&&same.id!==wanted.id)proofs.olderAvoided++;
+          }
+          proofs.paperChanges++;
+          set('game',game);set('file',file);
+        }
+      }
       w.close();
       proofs.links++;
     }
   }
 }
 assert.deepEqual([proofs.files,proofs.links],[184,243]);
+assert.equal(proofs.olderAvoided,248);
 for (const rule of Object.keys(core.products)) for (const each of [0,1,7,999]) {
   for (const players of [1,3,64]) for (const powder of [0,1,3,4,11,12,999]) for (const rods of [0,1,2,4,6,999]) {
     const plan=core.calculate(rule,{...core.defaults,players,each,powder,rods});

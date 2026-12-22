@@ -26,8 +26,9 @@
     const loader=$('loader').value;
     const valid=ids.filter(k=>edition(k)===$('edition').value && files[k].games.includes($('game').value)
       && (!loader || files[k].loaders.includes(loader)));
-    // Keep an exact release where possible, then prefer the same set of supported platforms.
-    const same=id && valid.find(k=>files[k].loaders.join('|')===files[id].loaders.join('|'));
+    // Keep a compatible installed file. Only All needs the old platform group.
+    // With a specific loader the newest compatible file is already first.
+    const same=!loader && id && valid.find(k=>files[k].loaders.join('|')===files[id].loaders.join('|'));
     const choosePlatform=id && !loader && !same && valid.length && !valid.includes(id);
     const choice=valid.includes(id)?id:same||valid[0];
     setOptions($('file'),valid,k=>'#'+k+' · v'+files[k].version+(loader?'':' · '+(files[k].loaders.length===1?files[k].loaders[0]:files[k].loaders.length+' platforms')),choice);
