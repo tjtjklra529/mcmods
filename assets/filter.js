@@ -181,6 +181,28 @@
   const projectLink = document.querySelector('.project-head a[href^="https://www.curseforge.com/"]');
   if (projectLink) projectPaths.set(projectLink.pathname, location.pathname);
   const cardRoutes = new Map(rows.map(row => [row, row.querySelector('[data-project-files]')?.pathname]));
+  // Match a Forge CDN address only to a known release. The final numeric
+  // segment is the remainder modulo 1000, even when it has just one digit.
+  function cdnFile(value) {
+    const m = value.match(/^https?:\/\/(?:edge|mediafilez)\.forgecdn\.net\/files\/([1-9]\d{0,7})\/(0|[1-9]\d{0,2})\/([^/?#\s]+)$/i);
+    if (!m) return value;
+    const id = m[1]+m[2].padStart(3,'0');
+    const filename = fileIndex ? filesByNumber.get(id)?.file[1] :
+      document.getElementById('file-'+id)?.dataset.filename;
+    if (!filename) return value;
+    try {
+      return decodeURIComponent(m[3]).toLowerCase()===filename.toLowerCase() ? '#'+id : value;
+    } catch { return value; }
+  }
+  const projectIDs = new Set(fileIndex ? fileIndex.projects.map(p=>String(p.id)) :
+    rows.map(row=>row.dataset.owner).filter(Boolean));
+  function projectNumber(word) {
+    const id = word.replace(/^#/,'');
+    if (!projectIDs.has(id)) return '';
+    // A project and file may have the same number. Prefer a bare file number.
+    if (filesByNumber.has(id) || document.getElementById('file-'+id)) return '';
+    return id;
+  }
   function projectRoute(word) {
     const link = word.match(/^https?:\/\/(?:www\.)?curseforge\.com(\/minecraft\/[a-z0-9-]+\/[a-z0-9-]+)(?:\/files(?:\/all)?)?\/?(?:[?#]\S*)?$/);
     return link && projectPaths.get(link[1]);
@@ -545,18 +567,29 @@
     return terms.some(t => ['horizon','xhorizon','hmod','.hmod'].includes(t)) && terms.every(t => allowed.includes(t));
   }
   function filter(updateUrl) {
-    lastQuery = form.elements.namedItem('q')?.value;
+    const input = form.elements.namedItem('q');
+    // Keep temporary CDN parameters out of the search field and shared page URL.
+    const before = input?.value;
+    const clean = before?.replace(/(^|\s)(https?:\/\/(?:edge|mediafilez)\.forgecdn\.net\/[^\s?#]*)[?#]\S*/gi,'$1$2');
+    if (before !== clean) { input.value = clean; updateUrl = true; }
+    lastQuery = input?.value;
     let visible = 0;
     const raw = (lastQuery || '').trim().toLowerCase();
     // Drop the standalone action word before exact file lookup too. Leave
     // filenames, /download/ links and the original shared query intact.
-    const query = filesByName.has(raw) ? raw : raw.replace(/(^|\s)downloads?(?=\s|$)/g, ' ').trim();
+    const query = filesByName.has(raw) ? raw : raw.replace(/(^|\s)downloads?(?=\s|$)/g, ' ')
+      .replace(/(^|\s)https?:\/\/(?:edge|mediafilez)\.forgecdn\.net\/\S+/gi, s=>s.replace(/\S+/,cdnFile))
+      .replace(/(^|\s)project(?:\s+id)?(?:\s*:\s*|\s+)#?(\d{6,})(?=\s|$)/g,'$1project=$2').trim();
     // Keep an exact title intact. Otherwise remove only recognized platform
     // terms before trying an ID, filename or full CurseForge file URL.
     const {title, words, typed, conflict, explicitRelease, workshopFile} = releaseQuery(query);
     const pastedTitle = title && filesByTitle.get(title);
+    const ownerAt = words.findIndex(w=>/^project=\d+$/.test(w) || projectNumber(w));
+    const owner = ownerAt < 0 ? '' : words.splice(ownerAt,1)[0].replace(/^(?:project=|#)/,'');
+    const ownerRoute = owner && fileIndex?.projects.find(p=>String(p.id)===owner)?.local;
     const projectAt = words.findIndex(word => projectRoute(word));
-    const route = workshopFile ? '/projects/grand-workshop/' : projectAt < 0 ? null : projectRoute(words.splice(projectAt, 1)[0]);
+    const namedRoute = workshopFile ? '/projects/grand-workshop/' : projectAt < 0 ? null : projectRoute(words.splice(projectAt, 1)[0]);
+    const route = owner && fileIndex ? (!ownerRoute || (namedRoute && namedRoute !== ownerRoute) ? 'unmatched' : ownerRoute) : namedRoute;
     // The homepage has no edition menu. Bind an edition next to a file
     // identifier to that exact Workshop file, never to the latest build.
     let fileEdition;
@@ -568,7 +601,7 @@
       }
     }
     const lookup = title || (words.length === 1 && !explicitRelease ? words[0] : query);
-    const fileNumber = !fileIndex && requestedFile(lookup);
+    const fileNumber = !fileIndex && (!owner || words.length) && requestedFile(lookup);
     const requestedRows = !fileIndex && (pastedTitle || (fileNumber && new Set([fileNumber])));
     if (requestedRows) words.length = 0;
     const selectedKind = form.elements.namedItem('kind')?.value;
@@ -618,7 +651,8 @@
         row.dataset.role === 'Primary' || request.source || request.hud);
       const searchable = description + primaryKind(projectKind, row.dataset.role) + (bossRelease ? ' boss' : '') +
         (compatibleBundle ? ' ' + compatibleBundle.dataset.collections : '');
-      const matches = (!route || !fileIndex || cardRoutes.get(row) === route) &&
+      const matches = (!owner || fileIndex || row.dataset.owner === owner) &&
+        (!route || !fileIndex || cardRoutes.get(row) === route) &&
         hasEdition && (!requestedRows || requestedRows.has(row.id.slice(5))) &&
         correctPair && (fileIndex || !request.version ||
           releaseNumbers(row.querySelector('h3')?.textContent || '', row.dataset.game.split('|')).includes(request.version)) &&
@@ -703,7 +737,7 @@
       showRequirements(completeLink, selectedGame, selectedLoader);
     }
     for (const promo of promotions) {
-      promo.hidden = Boolean(route || edition) || !matchesFilters(promo.dataset, promo.dataset.search);
+      promo.hidden = Boolean(owner || route || edition) || !matchesFilters(promo.dataset, promo.dataset.search);
       for (const action of promo.querySelectorAll('[data-included-loader]')) {
         action.hidden = Boolean(selectedLoader && !action.dataset.includedLoader.split('|').includes(selectedLoader));
         showRequirements(action.querySelector('a'), selectedGame, selectedLoader);
@@ -713,7 +747,7 @@
     if (collections) {
       // Exact release searches already list the matching rows. The
       // collection shortcut only knows the latest file for each pair.
-      const builds = requestedRows || request.version || route || edition ? [] : collectionBuilds.filter(([game, loader, , channel, name, filename]) =>
+      const builds = owner || requestedRows || request.version || route || edition ? [] : collectionBuilds.filter(([game, loader, , channel, name, filename]) =>
         matchesFilters({ game, loader, kind: 'Mod', role: 'Primary', edition: 'Complete', channel },
           [collections.dataset.search, game, loader, name, filename].join(' ').toLowerCase()));
       matchingBuildCount = builds.length;

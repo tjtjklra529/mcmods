@@ -237,3 +237,9 @@ Use the [hunt planner](https://mcmods.esmp.app/hunt/) for a mod file or the [Ser
 One successful Survival summon spends a Sigil. A win yields one shared Heart and, on releases with the Kiln Shard, a shared Shard. The planner assumes ordinary loot is collected and gives no credit for future rod drops. A Heart used for crafting is separate from the Hearts reserved for players. Each recipe uses four gold ingots. Server Edition has no Heart recipe.
 
 Run `node tools/check-hunt.cjs` with jsdom available. The file pins in `tools/hunt.py` cover IDs, filenames, archive digests, Minecraft versions and loaders. Recheck summon costs, loot and the Heart recipe before changing those pins.
+
+## Look up a project or a direct file address
+
+Paste a project number such as [1762839](https://mcmods.esmp.app/?q=1762839), a file number, or an exact Forge CDN URL into download search. A project number shows the project card. A direct address must match the published file number and filename, including the archive extension. The link offered for a match always comes from the catalog. Search drops temporary query strings and fragments from Forge CDN addresses before updating the page URL.
+
+Run `node tools/check-download-links.cjs` to check project IDs and pasted addresses against the generated pages.
