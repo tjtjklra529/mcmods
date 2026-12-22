@@ -784,6 +784,36 @@ def hearth_guides(plan, index):
         yield number, f'<p class="requirements hearth-plan">{" ".join(hints)}</p>'
 
 
+GARDEN_FILES = json.loads((ROOT / "tools/garden-files.json").read_text(encoding="utf-8"))
+
+
+def garden_guide(project, file):
+    mod = project["id"] == 1821928
+    if not (mod or project["id"] == 1822031) or file["role"] != "Primary":
+        return ""
+    key = str(file["id"])
+    pin = GARDEN_FILES.get(key)
+    if (not pin or pin["project"] != project["id"] or pin["games"] != file["gameVersions"]
+            or pin["loaders"] != file["loaders"] or pin["sha256"] != RELEASE_DIGESTS.get(key)
+            or file["channel"] != "Release" or file.get("parentId")):
+        raise ValueError(f"Check the harvest guide for {key}")
+    slug = "heedless-horticulture" if mod else "heedless-horticulture-server-edition"
+    chapter = "garden-list" if mod else "harvest-planner"
+    title = "Combine recipes and count supplies" if mod else "Plan a harvest on your server"
+    links = []
+    for game in pin["games"]:
+        supported = pin["loaders"] if mod else [k for v,k in file["testedPlatforms"] if v == game]
+        assert supported and set(supported) <= set(pin["loaders"])
+        for loader in (supported if mod or len(supported) == 1 else [""]):
+            query = {"mc": game}
+            if loader:
+                query["loader"] = loader
+            dest = f"{WIKI}/mods/{slug}/?{urlencode(query)}#{chapter}"
+            label = (loader + " " + game).strip()
+            links.append(f'<a href="{h(dest)}" data-harvest="{key}">{h(label)}</a>')
+    return f'<p class="requirements">{title} · {" · ".join(links)}</p>'
+
+
 def porter_guide(project, file):
     key = str(file["id"])
     profile = PORTER_PROFILES.get(key)
@@ -1595,7 +1625,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             assert server["role"] == "Server pack" and server["parentId"] == f["id"]
             links.append(f'<a class="button" href="{url(server["downloadUrl"])}" aria-label="Download server pack {h(server["name"])}">Download server pack</a>')
         actions = '<div class="file-actions">' + "".join(links) + "</div>"
-    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{heart}{requires}{pack_link}{appliance}{checklist}{server_picker(f)}{porter_guide(file_index[f["id"]][0], f)}{lamp_guide(file_index[f["id"]][0], f)}{passageways_guide(file_index[f["id"]][0], f)}</div>
+    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{heart}{requires}{pack_link}{appliance}{checklist}{server_picker(f)}{garden_guide(file_index[f["id"]][0], f)}{porter_guide(file_index[f["id"]][0], f)}{lamp_guide(file_index[f["id"]][0], f)}{passageways_guide(file_index[f["id"]][0], f)}</div>
 {actions}
 <details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{server_heart_details}{hosting}{parent_link}{compatibility}{includes}{release_check(f)}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
 

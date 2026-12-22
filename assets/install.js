@@ -1876,6 +1876,15 @@
     const tips = server ? [] : showWorkshopTips(notice, selectedIds, 'Workshop tips');
     if (!server) tips.push(...showHearth(notice, selectedIds));
     if (!server) tips.push(...showCultivation(notice, selectedIds));
+    const garden = mods.find(m => m.key === 'heedless-horticulture');
+    if (garden) {
+      const row = node(notice, 'p');
+      row.dataset.harvest = garden.id;
+      const params = new URLSearchParams({mc:game.value,loader:loader.value});
+      const url = projects[garden.key].guide + '?' + params + '#garden-list';
+      link(row, 'Combine Heedless recipes and count supplies', url);
+      tips.push('Heedless Horticulture · ' + url);
+    }
     if (!server) tips.push(...showPorter(notice, selectedIds));
     if (!server) tips.push(...showSignalworks(notice, selectedIds));
     if (!server) tips.push(...showPassageways(notice, selectedIds));

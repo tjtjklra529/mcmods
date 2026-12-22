@@ -1,0 +1,140 @@
+{
+  "9751439": {
+    "project": 1821928,
+    "games": [
+      "26.3"
+    ],
+    "loaders": [
+      "Fabric",
+      "Quilt"
+    ],
+    "sha256": "d2c44f959a83eec99484b41fdf5847c7e1803a6a8a90242ec77f89c93803a23c"
+  },
+  "9751498": {
+    "project": 1821928,
+    "games": [
+      "26.3"
+    ],
+    "loaders": [
+      "NeoForge"
+    ],
+    "sha256": "13fe267a5fa53648fba39e7d08c78f71d96a1e760b383e9afee2ac16b4cf8bc4"
+  },
+  "9751606": {
+    "project": 1821928,
+    "games": [
+      "26.3"
+    ],
+    "loaders": [
+      "Forge"
+    ],
+    "sha256": "7cffce78a6a1391758611890727513f71c451f3b2f7e0d79724ab56adbf8d5eb"
+  },
+  "9751654": {
+    "project": 1821928,
+    "games": [
+      "26.4 Snapshot 1"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "6ebaed1eb357fbef054021c63877de1d6ea9f669c1cd137496051e7b34083190"
+  },
+  "9751655": {
+    "project": 1821928,
+    "games": [
+      "26.4 Snapshot 2"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "2fdd2b88d6e3958b827fa67c9d18487473160d72c2d7314bec60e45f56f5f8a8"
+  },
+  "9751664": {
+    "project": 1821928,
+    "games": [
+      "26.4 Snapshot 3"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "4302052fbeb98a601553ff7e22ad4a01811495f62912adf295959bc343d51044"
+  },
+  "9751666": {
+    "project": 1821928,
+    "games": [
+      "26.4 Snapshot 6"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "77b27e7ec26d2848d1754a77faeb6a18937bf17aacf847f177e46bdfc0de7b0a"
+  },
+  "9751669": {
+    "project": 1821928,
+    "games": [
+      "26.4 Snapshot 8"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "ae31ddaea768511d1b0979d214033351432a32890b8d432744d27a20b70a21bc"
+  },
+  "9751674": {
+    "project": 1822031,
+    "games": [
+      "26.3",
+      "1.21.1",
+      "1.20.4",
+      "1.20.2",
+      "1.20.1"
+    ],
+    "loaders": [
+      "Paper",
+      "Spigot",
+      "CraftBukkit"
+    ],
+    "sha256": "54f43359a7ce22056b08ba9e51c2b06cfe864f97fc05606c75e13b1bda6d9586"
+  },
+  "9751679": {
+    "project": 1821928,
+    "games": [
+      "26.4 Snapshot 10"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "e67161443a3d1f873552140fd3992962baa028d2e7b94f7977ea39339d786004"
+  },
+  "9751680": {
+    "project": 1821928,
+    "games": [
+      "26.4 Snapshot 9"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "103a6ecd2a0d8080adcf442acd3386d0881874e5004e10e73b9eeb6c7c933d0f"
+  },
+  "9751682": {
+    "project": 1821928,
+    "games": [
+      "26.4 Snapshot 7"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "46c8d5cb74f0a9636da0fc0aa6e9acd61edcf540a87ddd9d4e68c97a20d74ad6"
+  },
+  "10018331": {
+    "project": 1822031,
+    "games": [
+      "1.20.6",
+      "1.20.5"
+    ],
+    "loaders": [
+      "Paper"
+    ],
+    "sha256": "5c9cdfd4d8e3038475ea6d080785ff79a340cde43a94fe1c7e6936a621fb6f72"
+  }
+}
