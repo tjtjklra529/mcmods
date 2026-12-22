@@ -116,10 +116,14 @@ async function checklists() {
       w.eval(read('assets/install.js'));
       const field = () => [...w.document.querySelectorAll('[data-cultivation-file] a')].map(a=>a.href);
       const $=n=>w.document.getElementById(n);
-      assert.deepEqual(field(),[target(file,base)]);
+      const guide = new URL(target(file,base));
+      guide.searchParams.set('mc',game);
+      guide.searchParams.set('loader',loader);
+      if (!base) guide.searchParams.set('edition','Complete');
+      assert.deepEqual(field(),[guide.href]);
       $('copy-list').click();await settle();
       const lines=$('copy-fallback').value.split('\n').filter(l=>l.includes('?grow='));
-      assert.deepEqual(lines,['Field planner · '+target(file,base)]);
+      assert.deepEqual(lines,['Field planner · '+guide.href]);
       report.players++;
       $('host').click();
       assert.deepEqual(field(),[]);

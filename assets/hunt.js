@@ -144,7 +144,10 @@
       state={rule,c,plan,key,log,header,shards};
       const q=new URLSearchParams({reward:id,mc:game});
       if (loader) q.set('platform',loader);
-      $('loot').href=$('guide').href+'?'+q+'#your-rewards';
+      const loot=new URL($('guide').href);
+      loot.search=q;
+      loot.hash='your-rewards';
+      $('loot').href=loot.href;
       $('won').textContent=shards?'Won · Heart + Shard':'Won · Heart';
       $('heart-only').hidden=$('shard-only').hidden=!shards;
       $('none').textContent=shards?'Neither':'No Heart';
@@ -276,7 +279,11 @@
     $('details').href=$('project').pathname+'?'+filters+'#file-'+id;
     $('download').href=download;
     $('platforms').textContent=files[id].loaders.length>1 ? 'This plugin file lists '+files[id].loaders.join(', ')+'. Check file details for tested builds.' : '';
-    $('guide').href='https://wiki.mcmods.esmp.app/mods/'+slug+'/';
+    const guide=new URLSearchParams({mc:game});
+    const platform=loader || (files[id].loaders.length===1 ? files[id].loaders[0] : '');
+    if (platform) guide.set('loader',platform);
+    guide.set('file',id);
+    $('guide').href='https://wiki.mcmods.esmp.app/mods/'+slug+'/?'+guide;
     $('dodge').href='/dodge/?file='+id;
     if (product) input('craft').previousElementSibling.textContent=product+'s for group';
     $('rules').textContent=server ?

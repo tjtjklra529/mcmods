@@ -133,7 +133,7 @@
       put(row,'b',costs.get(id)+' × '); row.append(name(id));
     });
   }
-  function notes(key,r) {
+  function notes(key,r,f,qty) {
     const kind = r.kind;
     let hint = 'Use one slot per ingredient. Any arrangement works.';
     if (kind === 'crafting_shaped') {
@@ -178,7 +178,9 @@
       key.includes('shulker') ? 'shulker-camouflage' :
       key.includes('chisel')||key.includes('limestone') ? 'quarries-chisels-and-ladders' :
       key==='sediment_sieve' ? 'sediment-caves-and-hazards' : 'steel-slag-copper-and-concrete';
-    $('guide').href = 'https://wiki.mcmods.esmp.app/mods/carry-quarry/#'+anchor;
+    const params=new URLSearchParams({mc:f.game,loader:f.loader,file:f.id});
+    if (key==='bindle' && qty) params.set('bindles',qty);
+    $('guide').href = 'https://wiki.mcmods.esmp.app/mods/carry-quarry/?'+params+'#'+anchor;
   }
   function url(key,n) {
     const params=new URLSearchParams({file:file.value,recipe:key,amount:n});
@@ -192,6 +194,7 @@
     $('recipe').hidden = !r;
     $('copy').disabled=$('share').disabled=true;
     $('trip').removeAttribute('href');
+    $('guide').removeAttribute('href');
     $('install').removeAttribute('href');
     $('setup').hidden = !r || !f?.install;
     if (r && f.install) $('install').href = f.install;
@@ -215,7 +218,7 @@
       const image=put($('icon'),'img'); image.src='/assets/covers/carry-quarry.png'; image.alt=''; image.className='q-cover';
     }
     text('portion',r.kind==='chance'?'One attempt':'One recipe makes '+r.yieldCount);
-    diagram(key,r); notes(key,r);
+    diagram(key,r); notes(key,r,f,p && qty);
     text('version',f.loader+' '+f.game+' · #'+f.id+' · '+(f.current?'Current':'Earlier')+' '+f.channel);
     text('filename',f.name);
     $('download').href='/projects/carry-quarry/?q='+f.id+'#file-'+f.id;
@@ -269,7 +272,7 @@
     }
     checklist.push('',$('tip').textContent);
     if (!$('note').hidden) checklist.push($('note').textContent);
-    checklist.push(new URL(url(key,qty),location.origin).href);
+    checklist.push($('guide').href,new URL(url(key,qty),location.origin).href);
     copyText=checklist.join('\n');
   }
   async function copy(value) {

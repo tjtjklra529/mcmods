@@ -257,3 +257,9 @@ Open [Quilt 1.21 Complete](https://mcmods.esmp.app/projects/grand-workshop/?q=10
 On each of the three plugin project pages, choose a game version and server platform to narrow the setup links. A setup includes the exact server JAR and compatible optional artwork. The Cinder Tyrant client HUD is optional. Players can join without it.
 
 Run `node tools/check-workshop-links.cjs` and `node tools/check-plugin-paths.cjs` with jsdom after regenerating the site.
+
+## Moving between planners and guides
+
+The Carry & Quarry recipe and trip pages open the matching wiki chapter. Choosing a bindle quantity also fills the crafting list. Grand Workshop carries a Complete room’s file and footprint to the survey tool. The Cinder Tyrant hunt planner opens the mod or plugin guide for the selected Minecraft version and platform. File numbers stay with the links, including earlier builds.
+
+The trip planner keeps invalid quantities visible until corrected or explicitly removed. The installer checks the optional Cinder HUD and Fabric API together when verifying local downloads. Matching the required files alone cannot confirm that the optional HUD will work.

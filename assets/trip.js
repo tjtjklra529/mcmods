@@ -94,6 +94,7 @@
       art(button,book[Object.keys(kit)[0]].out);
       put(button,'span',label);
       button.addEventListener('click',()=>{
+        if (!canRebuild()) return;
         remember();
         orders=new Map(Object.entries(kit));
         stock.clear();
@@ -130,6 +131,20 @@
     return !el.validity.badInput && (el.value===''?el.min==='0':/^\d+$/.test(el.value) &&
       Number(el.value)>=Number(el.min) && Number(el.value)<=Number(el.max));
   }
+  const counts=()=>[...document.querySelectorAll('#orders input,#totals input')];
+  function showProblem(el) {
+    say('problem',el?'Check '+el.getAttribute('aria-label')+'. Enter a whole number from '+el.min+' to '+el.max+'.':'');
+  }
+  // The maps only hold valid counts. A rebuild during an invalid edit would
+  // silently restore a prefix such as 500 when the player typed 5000.
+  function canRebuild(discard) {
+    const broken=counts().find(el=>!discard?.contains(el) && !valid(el));
+    if (!broken) return true;
+    if ($('parts').contains(broken)) $('parts').open=true;
+    showProblem(broken);
+    broken.focus();
+    return false;
+  }
   function makeOrders() {
     $('orders').replaceChildren();
     for (const [k,n] of orders) {
@@ -160,6 +175,7 @@
       const remove=put(row,'button','×');
       remove.type='button'; remove.setAttribute('aria-label','Remove '+title(k));
       remove.addEventListener('click',()=>{
+        if (!canRebuild(row)) return;
         const at=[...orders.keys()].indexOf(k);
         remember();
         orders.delete(k);
@@ -230,7 +246,7 @@
     version++;
     if (clear) { say('change'); if ($('item').value) say('pick-error'); }
     say('copied'); $('manual').hidden=true;
-    const fields=[...document.querySelectorAll('#orders input,#totals input')];
+    const fields=counts();
     for (const el of fields) el.setAttribute('aria-invalid',String(!valid(el)));
     const broken=fields.find(el=>!valid(el));
     $('totals').hidden=!orders.size;
@@ -240,7 +256,7 @@
     $('method').hidden=!orders.size||!!broken;
     $('copy').disabled=$('share').disabled=!!broken;
     $('supplies').classList.toggle('trip-invalid',!!broken);
-    say('problem',broken?'Check '+broken.getAttribute('aria-label')+'. Enter a whole number from '+broken.min+' to '+broken.max+'.':'');
+    showProblem(broken);
     if (broken) {
       $('progress').textContent='Fix the highlighted count to update your list.';
       $('bar').style.width='0%';
@@ -289,7 +305,8 @@
     function tip(yes,text) { if (yes) put($('tips'),'p',text); }
     if (keys.has('rope_ladder') && book.rope_ladder.kind==='crafting_shapeless') {
       const row=put($('tips'),'p','For eight Rope Ladders, fill one column with three pieces of string and the next with three sticks. Leave the third column empty to avoid the bow pattern. ');
-      put(row,'a','Plan your descent').href='https://wiki.mcmods.esmp.app/mods/carry-quarry/#plan-your-descent';
+      const params=new URLSearchParams({mc:file.game,loader:file.loader,file:file.id});
+      put(row,'a','Plan your descent').href='https://wiki.mcmods.esmp.app/mods/carry-quarry/?'+params+'#plan-your-descent';
     }
     tip(keys.has('amorphous_impurity'),'Each Glass Shard has a 1 in 1,000 chance of an impurity. You may get none.');
     tip(keys.has('ceramic_cream'),book.ceramic_cream.slots.includes('#minecraft:leaves')?
@@ -314,6 +331,7 @@
     }
   }
   $('file').addEventListener('change',()=>{
+    if (!canRebuild()) { $('file').value=String(file.id); return; }
     const chosen=data.files.find(f=>String(f.id)===$('file').value);
     const target=data.sets[chosen.book];
     const missing=[...orders.keys()].filter(k=>!Object.hasOwn(target,k)).map(k=>title(k));
@@ -336,6 +354,7 @@
   $('amount').addEventListener('input',()=>{ if ($('item').value) say('pick-error'); });
   $('add').addEventListener('submit',event=>{
     event.preventDefault();
+    if (!canRebuild()) return;
     const k=$('item').value,input=$('amount'), n=Number(input.value);
     if (!Object.hasOwn(book,k)) { labelUnit(); return; }
     draft=k;
@@ -349,7 +368,7 @@
     input.value='1';
   });
   $('undo').addEventListener('click',()=>{
-    if (!previous) return;
+    if (!previous || !canRebuild()) return;
     ({file,orders,stock,draft}=previous);
     $('amount').value=previous.amount;
     previous=null;
@@ -360,6 +379,7 @@
     remember(); orders.clear(); stock.clear(); render('List cleared.'); $('item').focus();
   });
   $('reset').addEventListener('click',()=>{
+    if (!canRebuild($('totals'))) return;
     remember(); stock.clear(); render('Supplies reset.'); $('undo').focus();
   });
   async function copy(value) {

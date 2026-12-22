@@ -132,15 +132,17 @@ async function checklists() {
       w.eval(read('assets/install.js'));
       const field = () => [...w.document.querySelectorAll('[data-porter-file] a')].map(a=>a.href);
       const $=n=>w.document.getElementById(n);
-      assert.deepEqual(field(),[target(file,base)]);
+      const guide = new URL(target(file,base));
+      if (!base) guide.searchParams.set('edition','Complete');
+      assert.deepEqual(field(),[guide.href]);
       $('copy-list').click();await settle();
-      const lines=$('copy-fallback').value.split('\n').filter(l=>l.includes('&porter='));
-      assert.deepEqual(lines,['Porter guide · '+target(file,base)]);
+      const lines=$('copy-fallback').value.split('\n').filter(l=>l.endsWith('#porter-cargo'));
+      assert.deepEqual(lines,['Porter guide · '+guide.href]);
       report.players++;
       $('host').click();
       assert.deepEqual(field(),[]);
       $('copy-list').click();await settle();
-      assert.ok(!$('copy-fallback').value.includes('&porter='));
+      assert.ok(!$('copy-fallback').value.includes('#porter-cargo'));
       report.servers++;
       w.close();
     }

@@ -59,14 +59,20 @@ const wanted = ids => rules.filter(r => r.files.some(n => ids.includes(n)));
 const marker = '[data-item-advice]';
 const errors = [];
 const counts = {pages:0, releases:0, plans:0, local:0, historical:0, imports:0, archivedBytes:0};
-function check(container, ids, direct=false) {
+function adviceUrl(href, pair) {
+  if (!pair || href === lootURL) return href;
+  const [mc,loader] = pair.split('|');
+  return href.replace('#','?' + new URLSearchParams({mc,loader}) + '#');
+}
+function check(container, ids, direct=false, pair) {
   const expected = wanted(ids), shown = [...container.querySelectorAll(marker)];
   assert.equal(shown.length, expected.length, 'Advice for ' + ids);
   for (const r of rules) {
-    const matches = shown.filter(el => el.querySelector('a')?.href === r.url);
+    const url = adviceUrl(r.url, pair);
+    const matches = shown.filter(el => el.querySelector('a')?.href === url);
     const n = Number(expected.includes(r));
     assert.equal(matches.length, n, r.title + ' for ' + ids);
-    assert.equal(container.querySelectorAll('a[href="' + r.url + '"]').length, n);
+    assert.equal(container.querySelectorAll('a[href="' + url + '"]').length, n);
     if (!n) continue;
     const el = matches[0];
     assert.equal(Number(el.dataset.itemAdvice), direct ? ids[0] : r.project);
@@ -141,24 +147,24 @@ function plans() {
       const w = open(game, loader, key), el = n => w.document.getElementById(n);
       try {
         assert(el('required').querySelector('[data-file="' + id + '"]'));
-        check(el('notice'), [id]);
+        check(el('notice'), [id], false, pair);
         let copy = '';
         w.navigator.clipboard = {writeText:async text => {copy=text;}};
         el('copy-list').click();
         assert(copy.includes(byId.get(id).downloadUrl));
         for (const r of rules) {
           const n = Number(r.files.includes(id));
-          for (const text of [r.url, r.text]) assert.equal(copy.split(text).length - 1, n, pair + ' ' + r.title);
+          for (const text of [adviceUrl(r.url, pair), r.text]) assert.equal(copy.split(text).length - 1, n, pair + ' ' + r.title);
         }
         if (forgeLoot.includes(id) || protectedTransfer.includes(id)) {
           el('host').click();
-          check(el('notice'), forgeLoot.includes(id) ? [] : [id]);
+          check(el('notice'), forgeLoot.includes(id) ? [] : [id], false, pair);
           copy = '';
           el('copy-list').click();
           assert(copy.includes(byId.get(id).downloadUrl));
           assert(!copy.includes(lootURL) && !copy.includes('Quick Play'));
           el('player').click();
-          check(el('notice'), [id]);
+          check(el('notice'), [id], false, pair);
         }
         el('clear').click();
         check(el('notice'), []);

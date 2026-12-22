@@ -123,12 +123,14 @@ async function exercise() {
   box.querySelector('summary').click();
   assert.equal(box.open,true);
   assert.equal(all('#notice .sigil-grid span').map(e=>e.className.slice(-1)).join(''),'OBOBDBOBO');
-  assert.equal(box.querySelector('a').href,note(9964750).map);
+  const active = note(9964750);
+  for (const k of ['map','timer']) active[k] = active[k].replace('#','?mc=1.21.1&loader=Fabric#');
+  assert.equal(box.querySelector('a').href,active.map);
   const copies = [];
   w.navigator.clipboard={writeText:async t=>copies.push(t)};
   one('#copy-list').click();
   one('#share').click();
-  for (const [k,v] of Object.entries(note(9964750))) {
+  for (const [k,v] of Object.entries(active)) {
     if(typeof v === 'string') assert.equal(copies[0].split(v).length,2,k);
   }
   assert(!/secret|sigil|reward|dodge-map/i.test(copies[1]));

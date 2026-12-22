@@ -5,7 +5,6 @@ const {JSDOM,VirtualConsole}=require('jsdom');
 const read=f=>fs.readFileSync(path.resolve(__dirname,'..',f),'utf8');
 const book=read('quarry/index.html'),list=read('quarry/trip/index.html');
 const base='https://mcmods.esmp.app';
-const guide='https://wiki.mcmods.esmp.app/mods/carry-quarry/#plan-your-descent';
 const files=JSON.parse(book.split('id="q-data">')[1].split('</script>')[0]);
 const faq=read('assets/quarry.js'),engine=read('assets/trip-core.js'),ui=read('assets/trip.js');
 const errors=[];
@@ -24,6 +23,7 @@ function visit(page,url,scripts) {
 assert.equal(files.files.length,40);
 const games=new Set(),books=new Set(),releases=new Set();
 for (const f of files.files) {
+  const guide='https://wiki.mcmods.esmp.app/mods/carry-quarry/?mc='+f.game+'&loader='+f.loader+'&file='+f.id+'#plan-your-descent';
   const {w,$,copy,set}=visit(book,base+'/quarry/?file='+f.id+'&recipe=rope_ladder&amount=17',[faq]);
   games.add(f.game);books.add(f.book);releases.add(f.id);
   const r=files.sets[f.book].rope_ladder;
@@ -37,7 +37,7 @@ for (const f of files.files) {
   assert.equal($('q-result').textContent,'Makes 24 in 3 batches · 7 extra');
   assert.match($('q-note').textContent,/shapeless/);
   const copied=copy($('q-copy'));
-  for(const text of ['9 × String','9 × Stick','one column','three sticks','bow pattern','eight Rope Ladders']) assert(copied.includes(text),text);
+  for(const text of [guide,'9 × String','9 × Stick','one column','three sticks','bow pattern','eight Rope Ladders']) assert(copied.includes(text),text);
   const url=$('q-trip').href;
   set($('q-item'),'steel_block');
   assert.match($('q-waste').textContent,/153 × Slag/);

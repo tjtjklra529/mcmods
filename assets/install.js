@@ -1632,8 +1632,43 @@
     warning.append(data.carryUpgrade, ' ');
     link(warning,'Find bindles and boats in a backup','/cargo/');
   }
+  // Only an active, resolved checklist can supply these settings. An imported
+  // archive or an older local file may belong to a completely different setup.
+  const moduleSelectors = {
+    'grand-workshop-companions':['porter','porterCore'],
+    'grand-workshop-cultivation':['grow','core'],
+    'grand-workshop-hearthworks':['hearth','core'],
+    'grand-workshop-passageways':['gateFile','gateCore'],
+    'grand-workshop-signalworks':['lampFile','lampCore']
+  };
+  function planGuide(href, mods) {
+    if (!mods || !href?.startsWith('https://wiki.mcmods.esmp.app/mods/')) return href;
+    const url = new URL(href);
+    const page = url.origin + url.pathname;
+    const slug = url.pathname.split('/')[2];
+    const selectors = moduleSelectors[slug];
+    const mod = mods.find(m => projects[m.key].guide === page || (selectors && m.key === complete));
+    const files = data.rows[pair()];
+    if (!mod || files?.[mod.key] !== mod.id) return href;
+    const q = url.searchParams;
+    q.set('mc',game.value);
+    q.set('loader',loader.value);
+    if (mod.key === complete || mod.key === core) q.set('edition',mod.key === complete ? 'Complete' : 'Core');
+    if (selectors) {
+      // Some add-on recipe tools also list Complete for the very same pair.
+      // Preserve the exact recipe and the resolved Core, including auto-added Core.
+      const [fileKey,coreKey] = selectors;
+      q.set(fileKey,mod.id);
+      if (mod.key !== complete) {
+        const base = mods.find(m => m.key === core);
+        if (!base || base.id !== files[core]) return href;
+        q.set(coreKey,base.id);
+      }
+    }
+    return url.href;
+  }
   // The actual file IDs matter, including when a player checks an older local copy.
-  function showItemAdvice(parent, ids, server = false) {
+  function showItemAdvice(parent, ids, server = false, mods) {
     const urls = [];
     const selected = new Set(ids);
     for (const info of data.itemAdvice || []) {
@@ -1643,7 +1678,8 @@
       row.dataset.itemAdvice = info.project;
       node(row, 'strong', info.title + ' · ');
       row.append(info.text + ' ');
-      link(row, info.label, info.url);
+      const guide = planGuide(info.url, mods);
+      link(row, info.label, guide);
       if (info.project === 1821831 && info.title === 'Choosing ammunition') {
         row.append(' · ');
         link(row, 'Plan arrows and sling shots', '/fletching/');
@@ -1652,18 +1688,18 @@
         row.append(' · ');
         link(row, 'Compare saved hotbars', '/hotbars/');
       }
-      urls.push(info.url);
+      urls.push(guide);
     }
     return urls;
   }
-  function showShulkerAdvice(parent, ids) {
+  function showShulkerAdvice(parent, ids, mods) {
     const urls = [];
     for (const info of shulkerAdvice(data, ids)) {
       const row = node(parent, 'p', '', 'warning');
       row.dataset.shulkerAdvice = info.kind;
       node(row, 'strong', info.title + ' · ');
       row.append(info.message + ' ');
-      const guide = projects[info.key].guide + '#shulker-boxes-and-dyes';
+      const guide = planGuide(projects[info.key].guide + '#shulker-boxes-and-dyes', mods);
       link(row, 'Dye guide', guide);
       urls.push(guide);
     }
@@ -1718,7 +1754,8 @@
     const a = link(li,'Download',url,'button');
     a.setAttribute('aria-label','Download '+name);
     expected.push(id);
-    lines.push([name+' · #'+id,data.builds[id]?.filename,hint,advice,preview,calculator,url].filter(Boolean).join('\n'));
+    lines.push([name+' · #'+id,data.builds[id]?.filename,hint,advice,preview,calculator,
+      guide && 'Guide · '+guide,url].filter(Boolean).join('\n'));
   }
   function setupSummary(rules) {
     const box = $('runtime');
@@ -1852,7 +1889,7 @@
     message(parent, 'Keep a backup. Test the current files together in a fresh profile before opening a copy of your world.');
   }
 
-  function showPorter(parent, ids, atelier = null) {
+  function showPorter(parent, ids, atelier = null, mods) {
     const match = porterTip(data, ids, atelier);
     if (!match) return [];
     const row = node(parent, 'p');
@@ -1860,8 +1897,9 @@
     const title = 'Porter · #' + match.file + (match.core ? ' with Core #' + match.core : '');
     node(row, 'strong', title);
     row.append(' · ' + match.text + ' ');
-    link(row, 'Try Porter cargo and kit costs', match.url);
-    return [title + ' · ' + match.text, 'Porter guide · ' + match.url];
+    const guide = planGuide(match.url, mods);
+    link(row, 'Try Porter cargo and kit costs', guide);
+    return [title + ' · ' + match.text, 'Porter guide · ' + guide];
   }
 
   function showSignalworks(parent, ids, atelier = null) {
@@ -1888,7 +1926,7 @@
     return [title + ' · ' + match.text, 'Entrance planner · ' + match.url];
   }
 
-  function showCultivation(parent, ids, atelier = null) {
+  function showCultivation(parent, ids, atelier = null, mods) {
     const match = cultivationTip(data, ids, atelier);
     if (!match) return [];
     const row = node(parent, 'p');
@@ -1896,11 +1934,12 @@
     const title = 'Cultivation · #' + match.file + (match.core ? ' with Core #' + match.core : '');
     node(row, 'strong', title);
     row.append(' · ' + match.text + ' ');
-    link(row, 'Plan a field', match.url);
-    return [title + ' · ' + match.text, 'Field planner · ' + match.url];
+    const guide = planGuide(match.url, mods);
+    link(row, 'Plan a field', guide);
+    return [title + ' · ' + match.text, 'Field planner · ' + guide];
   }
 
-  function showHearth(parent, ids, atelier = null) {
+  function showHearth(parent, ids, atelier = null, mods) {
     const match = hearthMatch(data, ids, atelier);
     if (!match) return [];
     if (match.conflict) return []; // The shared collection check reports this mismatch.
@@ -1909,11 +1948,12 @@
     const title = 'Hearthworks · #' + match.file + (match.core ? ' with Core #' + match.core : '');
     node(row, 'strong', title);
     row.append(' · ' + match.text + ' ');
-    link(row, 'Try the recipe grid', match.url);
-    return [title + ' · ' + match.text, 'Recipe grid · ' + match.url];
+    const guide = planGuide(match.url, mods);
+    link(row, 'Try the recipe grid', guide);
+    return [title + ' · ' + match.text, 'Recipe grid · ' + guide];
   }
 
-  function showCinderStart(parent, ids) {
+  function showCinderStart(parent, ids, mods) {
     const info = cinderStart(data, ids);
     if (!info) return [];
     const box = node(parent, 'details', '', 'cinder-start');
@@ -1940,15 +1980,17 @@
     const dodge = step(box, 'Dodge Furnace Volley', info.dodge);
     if (info.map) {
       dodge.append(' ');
-      link(dodge, 'Try the dodge map', info.map);
-      lines.push(info.map);
+      const map = planGuide(info.map, mods);
+      link(dodge, 'Try the dodge map', map);
+      lines.push(map);
     }
     step(box, info.equip ? 'Equip or craft' : 'Craft with the Heart', info.loot);
     if (info.shard) {
       const tip = step(box, 'Time your Shard', info.shard);
       tip.append(' ');
-      link(tip, 'Compare the timers', info.timer);
-      lines.push(info.timer);
+      const timer = planGuide(info.timer, mods);
+      link(tip, 'Compare the timers', timer);
+      lines.push(timer);
     }
     if (info.row) {
       const row = step(box, 'Count your Hearts', info.row);
@@ -1994,13 +2036,13 @@
     if (loader.value === 'Quilt' && mods.some(m => [9751439,9740320].includes(m.id))) message(notice,'This selection uses a Fabric-format file on Quilt.');
     if (mods.some(m => m.id === 9146023)) message(notice,'Use Java 21 for this profile. Praseodymium needs it even if another mod lists Java 17.');
     showCarryUpgrade(notice, selectedIds);
-    const adviceLinks = showShulkerAdvice(notice, selectedIds);
-    adviceLinks.push(...showItemAdvice(notice, selectedIds, server));
+    const adviceLinks = showShulkerAdvice(notice, selectedIds, mods);
+    adviceLinks.push(...showItemAdvice(notice, selectedIds, server, mods));
     const notes = Array.from(notice.children, el => el.textContent);
     notes.push(...adviceLinks);
     const tips = server ? [] : showWorkshopTips(notice, selectedIds, 'Workshop tips');
-    if (!server) tips.push(...showHearth(notice, selectedIds));
-    if (!server) tips.push(...showCultivation(notice, selectedIds));
+    if (!server) tips.push(...showHearth(notice, selectedIds, null, mods));
+    if (!server) tips.push(...showCultivation(notice, selectedIds, null, mods));
     const garden = mods.find(m => m.key === 'heedless-horticulture');
     if (garden) {
       const row = node(notice, 'p');
@@ -2028,7 +2070,7 @@
       link(row, 'Plan Survival Tools gear and supplies', url);
       tips.push('Useful Stuff · Gear and supplies · ' + url);
     }
-    if (!server) tips.push(...showPorter(notice, selectedIds));
+    if (!server) tips.push(...showPorter(notice, selectedIds, null, mods));
     if (!server) tips.push(...showSignalworks(notice, selectedIds));
     if (!server) tips.push(...showPassageways(notice, selectedIds));
     if (server) lines.push('Dedicated server · mods folder');
@@ -2039,7 +2081,7 @@
     }
     for (const {id,key} of mods) {
       const file = data.builds[id], project = projects[key];
-      row(id,project.name,file.url,file.hint,project.path+'#file-'+id,project.guide);
+      row(id,project.name,file.url,file.hint,project.path+'#file-'+id,planGuide(project.guide, mods));
     }
     const total = libraries.length + mods.length;
     $('file-count').textContent = total + (total === 1 ? ' file' : ' files');
@@ -2049,7 +2091,7 @@
       const extra = data.extras[n];
       row(n,extra.name,extra.url,'',extra.details,null,true);
     }
-    if (!server) lines.push(...showCinderStart(notice, selectedIds));
+    if (!server) lines.push(...showCinderStart(notice, selectedIds, mods));
     $('utils').hidden = false;
     $('plan-status').textContent = (server ? 'Dedicated server. ' : 'Player. ')+total+' required, '+optional.length+' optional. '+rules.text;
     $('jump').textContent = 'Your downloads ('+total+') ↓';
@@ -2617,8 +2659,38 @@
     }
   }
   window.addEventListener('hashchange', revealCheck);
+  // The HUD is optional. Its API requirement still matters when the player
+  // includes it in the same folder as the files in this checklist.
+  function verifyHud(huds, libraries, current) {
+    if (!huds.size) return;
+    const suggested = hudApi(data, pair(), huds);
+    const old = suggested && expected.find(id => data.libraries[id]?.project === 306612 && id !== suggested);
+    const active = [...libraries, ...Array.from(huds, file => file.id)];
+    const issues = apiConflicts(data, active, pair(), null, {libraries:expected});
+    if (!old && !issues.length) return;
+    const box = document.createElement('div');
+    box.id = 'verify-hud';
+    $('progress').after(box);
+    showApiIssues(box, issues);
+    if (old) {
+      if (!issues.some(issue => issue.id === old)) {
+        node(box, 'p', 'This checklist uses Fabric API #' + old + ', which is too old for the selected Cinder Heart HUD. ' + hudNote(suggested), 'warning');
+      }
+      message(box, hudPurpose(data, expected) + ' If you keep the HUD, use only one Fabric API file.');
+      const apply = node(box, 'button', 'Use compatible Fabric API', 'plain');
+      apply.type = 'button';
+      apply.addEventListener('click', () => {
+        if (current !== revision) return;
+        preferredApi = suggested;
+        render(true);
+        $('downloads').focus();
+      });
+    }
+    return old;
+  }
   function clearFileCheck() {
     $('files').value = $('progress').textContent = '';
+    $('verify-hud')?.remove();
     $('results').replaceChildren();
     $('missing-files').replaceChildren();
     $('missing').hidden = $('verify-clear').hidden = true;
@@ -2644,7 +2716,16 @@
       return;
     }
     const required = [...$('required').children];
-    const candidates = host.checked ? [...expected, ...data.clientOnly, ...Object.keys(data.extras).map(Number)] : expected;
+    // Recognize an older API left beside the current one without counting it
+    // as a match. Only check the small set relevant to this target's HUD.
+    const huds = new Set(), libraries = new Set(), related = new Set();
+    if (!host.checked) for (const file of Object.values(data.serverFiles.items)) {
+      const rule = data.apiRules[file.id];
+      if (file.type !== 'hud' || !rule || file.loader !== loader.value || !file.games.includes(game.value)) continue;
+      for (const id of [...rule.bad, ...rule.good, ...rule.wrongLoader, ...rule.wrongProvider]) related.add(id);
+    }
+    const candidates = host.checked ? [...expected, ...data.clientOnly, ...Object.keys(data.extras).map(Number)] :
+      [...new Set([...expected, ...related])];
     const sizes = new Set(candidates.map(n => data.pins[n][0]));
     const found = new Set(), ready = new Set();
     for (const [index,file] of files.entries()) {
@@ -2661,6 +2742,9 @@
             node(li, 'bdi', file.name);
             extraLabel(node(li, 'div'), result.extra, {game:game.value, loader:loader.value});
             advice = filenameAdvice(file.name, null, result.extra);
+            const extra = result.extra;
+            if (!host.checked && !advice && extra.type === 'hud' && data.apiRules[extra.id] &&
+                extra.loader === loader.value && extra.games.includes(game.value)) huds.add(extra);
             if (advice) node(li, 'span', advice);
             link(li, 'Check separately', '#check');
             continue;
@@ -2670,6 +2754,10 @@
         note = 'Unable to read or check this file';
       }
       if (current !== revision) return;
+      for (const id of matches) {
+        if (related.has(id) && !filenameAdvice(file.name, id)) libraries.add(id);
+      }
+      if (!host.checked) matches = matches.filter(id => expected.includes(id));
       if (host.checked && matches.some(n => data.clientOnly.includes(n) || data.extras[n])) {
         const only = data.extras[matches[0]] ? 'resourcepacks' : 'mods';
         node(results,'li',file.name+' — Player only. Put this in the player’s '+only+' folder. Leave it off the server.','unmatched');
@@ -2689,11 +2777,16 @@
       node(results,'li',file.name+' — '+note,matches.length && !advice ? '' : 'unmatched');
     }
     // Use the resolved rows so shared libraries and automatic Core picks appear once.
+    const oldApi = verifyHud(huds, libraries, current);
     const missing = required.filter(row => !found.has(Number(row.dataset.file)));
     for (const row of missing) {
       const id = row.dataset.file;
       const item = node($('missing-files'), 'li');
       const name = row.querySelector('h3').textContent;
+      if (+id === oldApi) {
+        item.textContent = name + ' · #' + id + ' is incompatible with the HUD. Choose the compatible API above or leave out the separate HUD.';
+        continue;
+      }
       link(item, 'Download ' + name + ' · #' + id, row.querySelector('a.button').href);
       if (data.builds[id]?.filename) node(item, 'small', data.builds[id].filename);
     }
@@ -2702,7 +2795,8 @@
     const matched = required.filter(row => ready.has(Number(row.dataset.file))).length;
     const rename = found.size - ready.size;
     progress.textContent = matched+' of '+required.length+' required files matched. '+(ready.size-matched)+' optional.' +
-      (rename ? ' Rename '+rename+(rename === 1 ? ' file' : ' files')+' before installing.' : '');
+      (rename ? ' Rename '+rename+(rename === 1 ? ' file' : ' files')+' before installing.' : '') +
+      ($('verify-hud') ? ' Check the Cinder Heart HUD and Fabric API before launching.' : '');
   });
   async function copy(text, label) {
     const current = revision;

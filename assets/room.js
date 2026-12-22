@@ -162,7 +162,8 @@
       get('error').textContent=valid?'':'Enter three whole numbers separated by spaces or commas. Keep each block within ±30,000,000. Clear the field to see offsets.';
       position.setAttribute('aria-invalid',String(!valid));
       get('size').textContent=result.bounds.map((n,i)=>'XYZ'[i]+' '+n).join(' · ');
-      get('fit').href='https://wiki.mcmods.esmp.app/mods/grand-workshop/?plot='+result.plot+'#survey-a-build';
+      const survey=new URLSearchParams({plot:result.plot,mc:file.game,loader:file.loader,edition:'Complete',file:file.id});
+      get('fit').href='https://wiki.mcmods.esmp.app/mods/grand-workshop/?'+survey+'#survey-a-build';
       if(!valid)return;
       const origin=position.value.trim()?xyz.join(','):'relative';
       if(fileID!==file.id||origin!==previousOrigin)placed.clear();

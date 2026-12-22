@@ -1,0 +1,112 @@
+// Node 24 + jsdom. Pass the wiki dist directory to check the destination selectors too.
+'use strict';
+const fs = require('node:fs'), path = require('node:path');
+const assert = require('node:assert/strict');
+const {JSDOM, VirtualConsole} = require('jsdom');
+const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+const html = read('install/index.html'), script = read('assets/install.js');
+const data = JSON.parse(html.split('id="plan-data">')[1].split('</script>')[0]);
+const wiki = process.argv[2], releases = new Map(), errors = [];
+const events = new VirtualConsole().on('jsdomError', e => errors.push(String(e)));
+const core = 'grand-workshop-core', full = 'grand-workshop-complete';
+const selectors = {
+  companions:['porter','porterCore'], cultivation:['grow','core'], hearthworks:['hearth','core'],
+  passageways:['gateFile','gateCore'], signalworks:['lampFile','lampCore']
+};
+const totals = {plans:0, player:0, server:0, copied:0, wiki:0};
+const coverage = new Set();
+function checkWiki(url, game, loader, id) {
+  if (!wiki) return;
+  if (!releases.has(url.pathname)) {
+    const text = fs.readFileSync(path.join(wiki,url.pathname,'index.html'),'utf8');
+    const picker = text.slice(text.indexOf('<div class="release-picker"')).split('</section>')[0];
+    const root = JSDOM.fragment(picker);
+    const files = new Set();
+    for (const group of root.querySelectorAll('[data-game]')) {
+      for (const row of group.querySelectorAll('[data-mod-loader]')) {
+        for (const a of row.querySelectorAll('a[href]')) {
+          const file = a.href.match(/\/(?:files|download)\/(\d+)/)?.[1];
+          if (file) files.add([group.dataset.game,row.dataset.modLoader,file].join('|'));
+        }
+      }
+    }
+    releases.set(url.pathname, {files, anchors:new Set([...text.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]))});
+  }
+  const {files, anchors} = releases.get(url.pathname);
+  const mc = url.pathname === '/mods/cinder-tyrant/' && game === '1.5.0' ? '1.5' : game;
+  assert(files.has([mc,loader,id].join('|')), url.href + ' lacks #' + id);
+  if (url.hash) assert(anchors.has(url.hash.slice(1)), url.href);
+  totals.wiki++;
+}
+function open(game, loader, keys) {
+  const url = 'https://mcmods.esmp.app/install/?' + new URLSearchParams({game,loader,mods:keys.join(',')});
+  const w = new JSDOM(html,{url,runScripts:'outside-only',virtualConsole:events}).window;
+  w.fetch = () => assert.fail('Unexpected request');
+  w.eval(script);
+  return w;
+}
+function examine(w, game, loader, keys, side) {
+  const get = id => w.document.getElementById(id);
+  const row = data.rows[game+'|'+loader];
+  const chosen = keys.filter(k => side === 'player' || !data.clientOnly.includes(row[k]));
+  const refs = [...w.document.querySelectorAll('#required a')].filter(a=>a.textContent==='Guide');
+  assert.equal(refs.length, chosen.length);
+  for (const key of chosen) {
+    const ids = refs.filter(a=>Number(a.closest('li').dataset.file) === row[key]);
+    assert.equal(ids.length,1,game+' '+loader+' '+key);
+    const dest = new URL(ids[0].href);
+    assert.equal(dest.origin+dest.pathname,data.projects[key].guide);
+    assert.equal(dest.hash,'');
+    if (side === 'player') coverage.add([game,loader,key].join('|'));
+    totals[side]++;
+  }
+  if (!chosen.length) return;
+  // Exercise the same copy fallback players see when clipboard access is disabled.
+  w.navigator.clipboard = {writeText:() => {throw new Error('Clipboard disabled');}};
+  get('copy-list').click();
+  assert.equal(get('copy-fallback').hidden,false);
+  const text = get('copy-fallback').value;
+  const copied = text.split(/\s+/).filter(t=>t.startsWith('https://wiki.mcmods.esmp.app/'));
+  const guides = [...w.document.querySelectorAll('#downloads a[href^="https://wiki.mcmods.esmp.app/"]')];
+  assert.deepEqual(copied.sort(),guides.map(a=>a.href).sort(),[game,loader,side].join(' '));
+  for (const link of guides) {
+    const url = new URL(link.href), q = url.searchParams;
+    assert.deepEqual(q.getAll('mc'),[game],url.href);
+    assert.deepEqual(q.getAll('loader'),[loader],url.href);
+    const slug = url.pathname.split('/')[2], module = selectors[slug.replace(/^grand-workshop-/,'')];
+    const workshop = slug === 'grand-workshop' || module;
+    const key = workshop && chosen.includes(full) ? full : slug === 'grand-workshop' ? core : slug;
+    assert(chosen.includes(key),url.href);
+    const edition = key===full ? ['Complete'] : key===core ? ['Core'] : [];
+    assert.deepEqual(q.getAll('edition'),edition,url.href);
+    if (module) {
+      assert.deepEqual(q.getAll(module[0]),[String(row[key])],url.href);
+      assert.deepEqual(q.getAll(module[1]),key===full ? [] : [String(row[core])],url.href);
+    }
+    checkWiki(url,game,loader,row[key]);
+    totals.copied++;
+  }
+}
+for (const [platform,row] of Object.entries(data.rows)) {
+  const [game,loader] = platform.split('|');
+  // Selecting a module must add its matching Core without affecting Complete.
+  const modules = Object.keys(row).filter(k=>k!==full);
+  const automatic = modules.some(k=>k.startsWith('grand-workshop-')&&k!==core);
+  for (const keys of [modules, ...(row[full] ? [[full]] : [])]) {
+    if (!keys.length) continue;
+    const w = open(game,loader,keys.filter(k=>k!==core || !automatic));
+    try {
+      examine(w,game,loader,keys,'player');
+      w.document.getElementById('host').click();
+      examine(w,game,loader,keys,'server');
+      totals.plans++;
+    } finally {w.close();}
+  }
+}
+assert.equal(coverage.size,312);
+assert.equal(coverage.size,Object.values(data.rows).flatMap(Object.keys).length);
+const invalid = open('1.21','NeoForge',['carry-quarry','unknown']);
+assert.equal(invalid.document.querySelectorAll('#required a').length,0);
+invalid.close();
+assert.deepEqual(errors,[]);
+console.log(JSON.stringify(totals));

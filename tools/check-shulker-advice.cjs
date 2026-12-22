@@ -52,7 +52,8 @@ async function run(){
     const notes=get('notice').querySelectorAll(HAS);
     assert.equal(notes.length,1,pair);assert.equal(notes[0].dataset.shulkerAdvice,'pair');
     const guide=notes[0].querySelector('a').href;
-    assert.equal(guide,'https://wiki.mcmods.esmp.app/mods/carry-quarry/#shulker-boxes-and-dyes');
+    const [mc,loader]=pair.split('|');
+    assert.equal(guide,'https://wiki.mcmods.esmp.app/mods/carry-quarry/?'+new URLSearchParams({mc,loader})+'#shulker-boxes-and-dyes');
     let copy='';
     w.navigator.clipboard={writeText:s=>{copy=s;}};
     get('copy-list').click();
