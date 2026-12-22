@@ -62,3 +62,19 @@
   .pair-group article { display: block; }
   .pair-group article > div + div { margin-top: .6rem; }
 }
+#pair-target {margin:0 0 1.15rem; display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:.6rem 1rem}
+#pair-target label {font-weight:700}
+#pair-pack {display:block;max-width:100%; min-width:0; width:100%; padding:.72rem .6rem; color:var(--forest);font:inherit; border:1px solid var(--rule); border-radius:.45rem;background:var(--card)}
+#pair-plan,#pair-error {grid-column:1/-1;background:var(--card);padding:1rem 1.2rem;border-left:4px solid var(--forest);line-height:1.55}
+#pair-build {font-weight:700}
+#pair-guides {display:flex;flex-wrap:wrap;gap:.45rem 1.3rem; margin-top:.4rem;font-weight:650}
+#pair-exact {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+#pair-exact article {padding:.95rem 1rem; border:1px solid var(--rule);border-left:4px solid var(--rule);border-radius:.45rem;background:var(--card)}
+#pair-exact h3 {font-size:1.04rem;line-height:1.45}
+#pair-exact article > * + * {margin-top:.38rem}
+#pair-exact article p {line-height:1.5}
+#pair-exact article[data-state="exact"] {border-left-color:#237047}
+#pair-error,#pair-exact article:is([data-state="different"],[data-state="review"]) {border-left-color:#9b451c}
+#pair-exact article a {display:inline-block;font-weight:700}
+#pair-target[hidden],#pair-exact[hidden] {display:none}
+@media(max-width:53rem){#pair-target,#pair-exact{grid-template-columns:minmax(0,1fr)}}

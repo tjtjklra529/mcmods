@@ -129,5 +129,35 @@
     }
     return { rows, targets };
   }
-  return { index, identify, encode, decode, compare, limit, sides };
+  // Match a specific release independently, even when both sides agree with each other.
+  function packFor(data, params) {
+    if (!params.has("atelier")) return null;
+    const value = params.get("atelier");
+    return params.getAll("atelier").length === 1 && data.atelier.find(p =>
+      String(p.client) === value || (p.server && String(p.server) === value)) || false;
+  }
+  function checkPack(data, p, side, selection) {
+    if (side === "server" && !p.server) return { state: "unpublished" };
+    if (!selection || selection.example) return { state: selection ? "example" : "waiting" };
+    const required = [p.complete, p.api].filter(Boolean);
+    const missing = required.filter(id => !selection.ids.includes(id));
+    const remaining = required.slice(), extra = [];
+    for (const id of selection.ids) {
+      const i = remaining.indexOf(id);
+      if (i !== -1) remaining.splice(i, 1);
+      else extra.push(id);
+    }
+    const duplicates = [...new Set(extra.filter(id => required.includes(id)))];
+    const other = [...new Set(extra.filter(id => !required.includes(id)))];
+    const instead = other.filter(id => data.files[id].project === 1700306 ||
+      data.files[id].project === 306612 || data.files[id].cores);
+    const alternative = data.atelier.find(a => a.client !== p.client && (side === "player" || a.server) &&
+      !selection.unknown && selection.ids.length === (a.api ? 2 : 1) &&
+      selection.ids.includes(a.complete) && (!a.api || selection.ids.includes(a.api)));
+    const state = missing.length || duplicates.length || instead.length ? "different" :
+      extra.length || selection.unknown ? "review" : "exact";
+    return { state, required, missing, duplicates, other, instead, unknown: selection.unknown,
+      alternative: alternative?.client || null };
+  }
+  return { index, identify, encode, decode, compare, limit, sides, packFor, checkPack };
 });

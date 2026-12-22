@@ -36,7 +36,76 @@
       }
     }
   }
+  const packs = el("pack"), guide = "https://wiki.mcmods.esmp.app/mods/grand-workshop-atelier/";
+  const initial = M.packFor(data, new URLSearchParams(location.search));
+  const packLabel = p => p.game + " · " + p.loader + " · " + p.version + " · #" + p.client +
+    (p.server ? "" : " · earlier client" + (p.channel === "Beta" ? " · Beta" : ""));
+  for (const p of data.atelier) packs.add(new Option(packLabel(p), String(p.client)));
+  packs.value = initial ? String(initial.client) : "";
+  el("target").hidden = false;
+  el("error").hidden = initial !== false;
+  packs.addEventListener("change", () => {
+    el("error").hidden = true;
+    const url = new URL(location.href);
+    if (packs.value) url.searchParams.set("atelier", packs.value);
+    else url.searchParams.delete("atelier");
+    history.replaceState(null, "", url);
+    render();
+  });
+  function renderPack() {
+    const p = data.atelier.find(r => String(r.client) === packs.value);
+    const plan = el("plan"), cards = el("exact"), nav = el("guides");
+    cards.replaceChildren(); nav.replaceChildren();
+    cards.hidden = plan.hidden = !p;
+    if (!p) return;
+    el("build").textContent = "Minecraft " + p.game + " · " + p.loader + " " + p.loaderVersion +
+      " · Java " + p.java + (p.server ? " · Server #" + p.server : " · No published server pack");
+    el("required").textContent = "Look for Complete " + p.completeVersion + " (#" + p.complete + ")" +
+      (p.api ? " and Fabric API " + p.apiVersion + " (#" + p.api + ")" : "") + " in mods.";
+    append(nav, "a", "Install this client").href = guide + "?pack=" + p.client + "#atelier-profile-" + p.client;
+    if (p.server) append(nav, "a", "Get the matching server").href = guide + "?pack=" + p.client + "#match-your-pack";
+    append(nav, "a", "Worktable guide").href = guide + "?pack=" + p.client + "#pick-a-piece";
+    append(nav, "a", "Link to this check").href = "?atelier=" + p.client;
+    for (const side of M.sides) {
+      const row = append(cards, "article"), name = side === "player" ? "Player" : "Server";
+      const r = M.checkPack(data, p, side, selections[side]);
+      const state = active[side] ? "busy" : r.state;
+      row.dataset.state = state;
+      const title = { exact: "Selected JARs match", review: "Review the extras", different: "Different from pack",
+        example: "Sample only", busy: "Reading files…", waiting: "Waiting for files", unpublished: "No server pack" };
+      append(row, "h3", name + " · " + title[state]);
+      const explain = text => append(row, "p", text);
+      if (state === "busy") continue;
+      if (state === "example") { explain("Choose your own files for this check."); continue; }
+      if (state === "unpublished") { explain("This earlier client has no server attachment. Choose a paired release before hosting."); continue; }
+      if (state === "waiting") { explain("Choose installed JARs or paste the " + side + " list."); continue; }
+      if (state === "exact") {
+        explain("All expected files are present in this selection. Check the game, loader and Java separately.");
+        continue;
+      }
+      const labels = ids => ids.map(id => (id === p.complete ? "Complete" : "Fabric API") + " #" + id).join(", ");
+      if (r.missing.length) explain("Missing from selection · " + labels(r.missing));
+      if (r.duplicates.length) explain("Repeated · " + labels(r.duplicates));
+      if (r.other.length) explain("Additional files · " + r.other.slice(0, 5).map(id => data.files[id].name + " #" + id).join(", ") +
+        (r.other.length > 5 ? " and " + (r.other.length - 5) + " more." : "."));
+      if (r.unknown) explain("Unchecked files · " + r.unknown + ". Review these separately.");
+      if (r.alternative) {
+        const a = data.atelier.find(x => x.client === r.alternative);
+        const b = append(row, "button", "Compare with " + packLabel(a), "under");
+        b.type = "button";
+        b.addEventListener("click", () => {
+          packs.value = String(a.client); packs.dispatchEvent(new Event("change")); packs.focus();
+        });
+      }
+      if (state === "different") {
+        explain("Check the pack with the host. Back up your world before changing editions.");
+        append(row, "a", "Find " + (side === "player" ? "client" : "server") + " #" + p[side === "player" ? "client" : "server"]).href =
+          data.files[p[side === "player" ? "client" : "server"]].url;
+      }
+    }
+  }
   function render() {
+    renderPack();
     el("results").hidden = true;
     el("rows").replaceChildren();
     const filled = M.sides.filter(s => selections[s]);
@@ -55,6 +124,13 @@
     const count = rows.matched.length;
     status.textContent = intro + (count ? count + " matching mod" + (count === 1 ? "" : "s") : "No shared mod matches") +
       (rows.review.length ? " · " + rows.review.length + " to review" : "") + (rows.local.length ? " · " + rows.local.length + " player only" : "");
+    if (packs.value && !example) {
+      status.textContent += " between player and server";
+      if (el("exact").querySelector('[data-state="different"]'))
+        status.textContent += " · The selection differs from the Atelier pack.";
+      else if (el("exact").querySelector('[data-state="review"]'))
+        status.textContent += " · Review the extra files against the pack.";
+    }
     el("platform").textContent = targets.map(x => x.split("|").join(" · ")).join(" / ");
     section("review", "Review first", rows.review);
     section("matched", "Matching mods", rows.matched);

@@ -17,6 +17,16 @@
   </svg>
 </header>
 <noscript><p>Turn on JavaScript for this local check or <a href="/install/">look up the install instructions</a>.</p></noscript>
+<section id="pair-target" hidden aria-label="Atelier release">
+  <label for="pair-pack">Compare with a published Atelier pack</label>
+  <select id="pair-pack"><option value="">No pack selected</option></select>
+  <div id="pair-plan" hidden>
+    <p id="pair-build"></p>
+    <p id="pair-required"></p>
+    <nav id="pair-guides" aria-label="Selected Atelier guides"></nav>
+  </div>
+  <p id="pair-error" role="status" hidden>This pack link is invalid. Choose an Atelier version or compare the two lists on their own.</p>
+</section>
 <section class="pair-work" aria-label="Compare two selections">
   <div class="pair-bar">
     <p>Choose files on each device. Use <strong>Copy list</strong> to send one side to the other.</p>
@@ -61,6 +71,7 @@
   </div>
   <p class="pair-private"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M4 8V5a4 4 0 0 1 8 0v3M8 11v3"/></svg>Files stay on your device. A copied list contains only the side, public file IDs and the number of unchecked files.</p>
 </section>
+<section id="pair-exact" hidden aria-label="Compared with the pack" aria-live="polite"></section>
 <p id="pair-status" role="status"></p>
 <section id="pair-results" hidden aria-labelledby="pair-title">
   <div class="pair-heading"><h2 id="pair-title">Comparison</h2><span id="pair-platform"></span></div>

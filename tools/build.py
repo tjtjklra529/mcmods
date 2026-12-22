@@ -1091,6 +1091,10 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         requires += (f'<p><a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api/download/{int(api["fileId"])}">Download the matching Fabric API</a> · '
                      f'<a href="{WIKI}/mods/praseodymium/?mc={h(games[0])}#praseodymium-{f["id"]}">'
                      f'Install Praseodymium for {h(games[0])}</a></p>')
+    if file_index[f["id"]][0]["id"] == 1700495 and role in ("Primary", "Server pack"):
+        pack_id = int(f["parentId"] if role == "Server pack" else f["id"])
+        requires += (f'<p class="requirements atelier-match"><a href="/pair/?atelier={pack_id}">Check installed JARs against this pack</a> · '
+                     f'<a href="{WIKI}/mods/grand-workshop-atelier/?pack={pack_id}#pick-a-piece">Choose a worktable recipe</a></p>')
     if f.get("hostingGuide"):
         requires += f'<p><a href="{WIKI}{h(f["hostingGuide"])}">Set up an Atelier server</a></p>'
     if bundled := f.get("bundledMods"):

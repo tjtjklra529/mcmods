@@ -2220,7 +2220,12 @@
         const note = message(results, 'These file IDs match ');
         link(note, 'Grand Workshop Atelier #' + atelier, '/projects/grand-workshop-atelier/#file-' + atelier);
         note.append('. Keep the pack’s versions together for an existing world or server. ');
-        link(note, 'Check the original pack', 'https://wiki.mcmods.esmp.app/mods/grand-workshop-atelier/#match-your-pack');
+        link(note, 'Check installed JARs', '/pair/?atelier=' + atelier);
+        note.append(' · ');
+        link(note, 'Choose a worktable recipe', 'https://wiki.mcmods.esmp.app/mods/grand-workshop-atelier/?pack=' + atelier + '#pick-a-piece');
+        note.append(' · ');
+        link(note, 'Check the original pack', 'https://wiki.mcmods.esmp.app/mods/grand-workshop-atelier/?pack=' + atelier + '#match-your-pack');
+
       }
       showPairWarnings(results, mismatches);
       showLibraryConflicts(results, conflicts);

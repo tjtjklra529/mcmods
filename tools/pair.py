@@ -50,6 +50,21 @@ def records(plan, index, site):
 
 def build(plan, index, site):
     data = records(json.loads(json.dumps(plan)), index, site)
+    packs = json.loads((ROOT / "tools/atelier-pins.json").read_text("utf8"))
+    byid = data["files"]
+    clients = {key for key, f in byid.items() if f["project"] == 1700495 and f["role"] == "Modpack"}
+    servers = {key for key, f in byid.items() if f["project"] == 1700495 and f["role"] == "Server pack"}
+    assert len(packs) == len(clients) and {r["client"] for r in packs} == clients
+    assert {r["server"] for r in packs if r["server"]} == servers
+    assert len({r["complete"] for r in packs}) == len(packs)
+    for p in packs:
+        release = byid[p["complete"]]
+        assert release["edition"] == "Complete" and p["game"] + "|" + p["loader"] in release["targets"]
+        assert bool(p["api"]) == (306612 in release["libraries"])
+        if p["api"]:
+            assert byid[p["api"]]["project"] == 306612 and byid[p["api"]]["role"] == "Library"
+        assert p["loaderVersion"] and p["loader"] in {"Fabric", "Forge", "NeoForge"}
+    data["atelier"] = packs
     encoded = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').replace('&', '\\u0026')
     html = (ROOT / 'tools/pair.html').read_text('utf8').replace('{{DATA}}', encoded)
 
