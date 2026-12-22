@@ -599,6 +599,9 @@ def release_requirements(plan, index):
 
 # Pin these observations to checked release files. A later fix must not inherit them by game version.
 ITEM_ADVICE = [
+    dict(project=1700306, title="Singleplayer on Forge 51.0.33", label="See the loot error in Launch Help",
+         url=SITE + "/launch/#forge-loot", files=[10226483, 10226494], playerOnly=True,
+         text="If you used Quick Play and get a loot error when a mob dies or you break a block, quit and back up your world. Try opening a copy from the title screen."),
     dict(project=1720494, title="Transfers on protected servers", label="Bindle controls",
          url=WIKI + "/mods/carry-quarry/#pack-and-unload-a-bindle",
          files=[10265204,9974261],

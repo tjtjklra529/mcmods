@@ -1619,10 +1619,11 @@
     link(warning,'Find bindles and boats in a backup','/cargo/');
   }
   // The actual file IDs matter, including when a player checks an older local copy.
-  function showItemAdvice(parent, ids) {
+  function showItemAdvice(parent, ids, server = false) {
     const urls = [];
     const selected = new Set(ids);
     for (const info of data.itemAdvice || []) {
+      if (server && info.playerOnly) continue;
       if (!info.files.some(n => selected.has(n))) continue;
       const row = node(parent, 'p', '', 'warning');
       row.dataset.itemAdvice = info.project;
@@ -1980,7 +1981,7 @@
     const selectedIds = mods.map(m => m.id);
     showCarryUpgrade(notice, selectedIds);
     const adviceLinks = showShulkerAdvice(notice, selectedIds);
-    adviceLinks.push(...showItemAdvice(notice, selectedIds));
+    adviceLinks.push(...showItemAdvice(notice, selectedIds, server));
     const notes = Array.from(notice.children, el => el.textContent);
     notes.push(...adviceLinks);
     const tips = server ? [] : showWorkshopTips(notice, selectedIds, 'Workshop tips');

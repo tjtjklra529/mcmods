@@ -100,6 +100,8 @@ The link identifies designs by their original position in tools/pieces.json. Kee
 
 ## Grand Workshop advice
 
+The [Quick Play loot example](https://mcmods.esmp.app/launch/#forge-loot) applies to singleplayer on Minecraft 1.21 with Forge 51.0.33. Both Grand Workshop Core #10226483 and Complete #10226494 require that exact Forge build. The error occurred with Core and with Forge alone. The title screen route is a troubleshooting step. The menu checks covered dungeon loot only. Keep this hint off dedicated server checklists and recheck the file IDs in `tools/check-item-advice.cjs` after rebuilding.
+
 The checklist, copied list, local file review and export review use the exact file IDs in `tools/workshop.json`. Each row contains the edition, Minecraft and loader pair, and flags for display buckets, respawn batches and manual Porter loading. A Core file requires the matching Companions add-on for Porter tips. Complete already includes the collection. Unlabelled builds never infer a Porter.
 
 For new files, inspect the display callbacks and bundled Gallery blocks, the worktable respawn and load order, and the Porter activation, eligibility and path retry logic. Review historical releases separately. Update both the table and file hashes in `tools/installer.py`. Run `node tools/check-workshop-tips.cjs` after rebuilding.

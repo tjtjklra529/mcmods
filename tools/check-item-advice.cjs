@@ -16,23 +16,27 @@ const pr = projects.find(p => p.id === 1702292);
 const startup = [9976106,9156957,9146023,9145738,9145586,9144928,9130501,9129684,9129395,9129177,9129004,9128615,9127014,8918322];
 const carry = projects.find(p => p.id === 1720494);
 const protectedTransfer = [10265204,9974261];
-const builds = [ideas, tools, pr, carry].flatMap(p => p.files);
+const workshop = projects.find(p => p.id === 1700306);
+const forgeLoot = [10226483,10226494], lootURL = 'https://mcmods.esmp.app/launch/#forge-loot';
+const builds = [ideas, tools, pr, carry, workshop].flatMap(p => p.files);
 const byId = new Map(builds.map(f => [f.id, f]));
 const dye = [9859149,9858754,9858587,9425462,9425450,9425261,9425244,9319150,9319128,9319112,
              9319105,9306658,9306605,9306512,9306448,9206160,9130209,9129820,9039426,9030711];
 const ammo = [9740687,9740320,9738575];
 const rules = [
+  [workshop, forgeLoot, 'Singleplayer on Forge 51.0.33', 'See the loot error in Launch Help', lootURL, /If you used Quick Play.*loot error.*mob dies.*break a block.*quit.*back up.*Try opening a copy.*title screen/],
   [carry, protectedTransfer, 'Transfers on protected servers', 'Bindle controls', 'carry-quarry/#pack-and-unload-a-bindle', /spare block.*refused.*inventory.*ground.*in air.*overflow/i],
   [pr, startup, 'Before you launch', 'Graphics guide', 'praseodymium/#adaptive-visuals-and-render-controls', /turns off VSync.*Unlimited.*saves.*each time.*Video Settings/i],
   [ideas, dye, 'Protect your gear', 'Dye guide', 'ideas-workshop/#colored-liquids-and-other-worlds', /loose dye.*inside a bundle/i],
   [tools, ammo, 'Choosing ammunition', 'Slingshot guide', 'useful-stuff-survival-tools/#load-a-slingshot-or-assemble-arrows', /main hand.*offhand.*quiver/i],
   [tools, ammo, 'Moving a quiver', 'Storage guide', 'useful-stuff-survival-tools/#carry-light-and-ammunition', /beyond the ninth.*quiver/i]
 ].map(([project, ids, title, label, fragment, pattern]) => {
-  const url = 'https://wiki.mcmods.esmp.app/mods/' + fragment;
+  const url = fragment.startsWith('https://') ? fragment : 'https://wiki.mcmods.esmp.app/mods/' + fragment;
   const entry = data.itemAdvice.find(row => row.url === url);
   assert.equal(entry?.project, project.id, title);
   assert.equal(entry.title, title);
   assert.equal(entry.label, label);
+  assert.equal(!!entry.playerOnly, project === workshop);
   assert.match(entry.text, pattern);
   assert.deepEqual([...entry.files].sort(), [...ids].sort());
   for (const id of ids) {
@@ -43,7 +47,14 @@ const rules = [
   return {...entry, files:ids};
 });
 assert.equal(data.itemAdvice.length, rules.length);
-assert.equal(new Set([...dye, ...ammo, ...startup, ...protectedTransfer]).size, 39);
+assert.equal(new Set([...dye, ...ammo, ...startup, ...protectedTransfer, ...forgeLoot]).size, 41);
+assert.match(read('launch/index.html'), /location\.hash\s*===\s*['"]#forge-loot['"]\s*\)\s*inspect\(sample\.loot,/);
+for (const id of forgeLoot) {
+  const f = byId.get(id);
+  assert.deepEqual(f.gameVersions, ['1.21']);
+  assert.deepEqual(f.loaders, ['Forge']);
+  assert.match(data.builds[id].hint, /^Forge 51\.0\.33 ·/);
+}
 const wanted = ids => rules.filter(r => r.files.some(n => ids.includes(n)));
 const marker = '[data-item-advice]';
 const errors = [];
@@ -71,7 +82,7 @@ function projectPages() {
   for (const p of projects) {
     const page = read('projects/' + p.slug + '/index.html');
     counts.pages++;
-    if (p !== ideas && p !== tools && p !== pr && p !== carry) {
+    if (![ideas, tools, pr, carry, workshop].includes(p)) {
       assert(!page.includes('data-item-advice'), p.slug);
       continue;
     }
@@ -88,6 +99,14 @@ function projectPages() {
       assert.equal(w.document.querySelectorAll(marker).length, total);
     } finally { w.close(); }
   }
+  const w = new JSDOM(read('collections/index.html')).window;
+  try {
+    const cards = [...w.document.querySelectorAll('.file[data-record]')];
+    assert(cards.some(card => card.id === 'file-10226494'));
+    for (const card of cards) check(card, [Number(card.id.slice(5))], true);
+    assert.equal(w.document.querySelectorAll(marker).length, 1);
+    counts.collections = cards.length;
+  } finally { w.close(); }
 }
 const digest = b => createHash('sha256').update(b).digest('hex');
 const testBytes = id => Buffer.from('local file fixture #' + id);
@@ -114,7 +133,8 @@ function open(game, loader, mods, local=false) {
 function plans() {
   const tested = new Set();
   for (const [pair, available] of Object.entries(data.rows)) {
-    for (const key of ['ideas-workshop', 'useful-stuff-survival-tools', 'praseodymium', 'carry-quarry']) {
+    for (const key of ['ideas-workshop', 'useful-stuff-survival-tools', 'praseodymium', 'carry-quarry',
+                       'grand-workshop-core', 'grand-workshop-complete']) {
       const id = available[key];
       if (!id) continue;
       const [game, loader] = pair.split('|');
@@ -130,6 +150,16 @@ function plans() {
           const n = Number(r.files.includes(id));
           for (const text of [r.url, r.text]) assert.equal(copy.split(text).length - 1, n, pair + ' ' + r.title);
         }
+        if (forgeLoot.includes(id) || protectedTransfer.includes(id)) {
+          el('host').click();
+          check(el('notice'), forgeLoot.includes(id) ? [] : [id]);
+          copy = '';
+          el('copy-list').click();
+          assert(copy.includes(byId.get(id).downloadUrl));
+          assert(!copy.includes(lootURL) && !copy.includes('Quick Play'));
+          el('player').click();
+          check(el('notice'), [id]);
+        }
         el('clear').click();
         check(el('notice'), []);
         tested.add(id);
@@ -138,7 +168,7 @@ function plans() {
     }
   }
   assert.deepEqual([...tested].filter(id => wanted([id]).length).sort(),
-                   [...startup,...ammo,...protectedTransfer,9859149,9858754,9858587,9425261,9425244].sort());
+                   [...startup,...ammo,...protectedTransfer,...forgeLoot,9859149,9858754,9858587,9425261,9425244].sort());
   assert(tested.has(9859202) && tested.has(9425380));
 }
 async function select(w, input, files, busy) {
@@ -176,6 +206,8 @@ async function localFiles() {
       if (inventory) counts.archivedBytes += inventory[id].bytes;
     }
     assert.equal(counts.historical, 15);
+    await review(forgeLoot);
+    await review(forgeLoot,true);
     await review([9039426,9039426,9740687]);
     await review([9129177,9129177,9976106]);
     await review([9976106],true);
@@ -195,7 +227,7 @@ async function imports() {
     const f = byId.get(rows[0].fileID);
     const loader = f.loaders[0].toLowerCase();
     const manifest = {manifestType:'minecraftModpack', manifestVersion:1,
-      minecraft:{version:f.gameVersions[0], modLoaders:[{id:loader+'-0.19.5',primary:true}]}, files:rows};
+      minecraft:{version:f.gameVersions[0], modLoaders:[{id:forgeLoot.includes(f.id) ? 'forge-51.0.33' : loader+'-0.19.5',primary:true}]}, files:rows};
     await select(w, 'profile-file', [new File([JSON.stringify(manifest)],'manifest.json')],
                  () => el('profile-status').textContent.includes('Reading'));
     assert.match(el('profile-status').textContent, /files? recognized/);
@@ -216,6 +248,7 @@ async function imports() {
     await review([entry(9740687),entry(9740687,false)], [9740687]);
     await review([entry(9030711),entry(9858587,false)], [9030711]);
     await review([entry(9039426),entry(9858587)], [9039426,9858587]);
+    await review(forgeLoot.map(id => entry(id)), forgeLoot);
     el('profile-clear').click();
     check(el('profile-review'), []);
   } finally { w.close(); }
