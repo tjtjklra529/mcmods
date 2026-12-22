@@ -629,6 +629,26 @@ def build(projects, site):
     data["recycling"] = recycling_notes(data)
     data["hearth"] = hearth_notes(data)
     data["workshopPairs"] = workshop_pairs(data)
+    # The Companions file provides the kit recipe. The selected Core or Complete handles pickup.
+    porter = site["PORTER_PROFILES"]
+    included = {str(pack["id"]): [n for n in pack["files"] if str(n) in data["workshop"]]
+                for pack in data["atelier"]}
+    expected = {str(f["id"]) for p in projects for f in p["files"]
+                if f["role"] == "Primary" and (p["id"] in (1700322, 1700495)
+                or (p["id"] == 1700306 and f.get("edition") == "Complete"))}
+    if set(porter) != expected:
+        raise ValueError("Check the Porter release list")
+    for key, row in porter.items():
+        providers = data["workshopPairs"].get(key, included.get(key, [key]))
+        if not providers:
+            raise ValueError(f"No Porter provider for #{key}")
+        for provider in providers:
+            kind, pair, _, _, manual = data["workshop"][str(provider)]
+            if (kind != ("core" if row["edition"] == "standalone" else "complete")
+                    or pair != row["game"] + "|" + row["loader"]
+                    or row["pickup"] != ("recipient" if manual else "thrower")):
+                raise ValueError(f"Check Porter pickup on #{key} with #{provider}")
+    data["porterUnlocks"] = [int(n) for n, v in porter.items() if v.get("oldUnlock")]
     # Shapeless versions share one grid across eight lamp shapes per finish.
     lamps = site["LAMP_PROFILES"]
     expected = {str(f["id"]) for p in projects for f in p["files"]

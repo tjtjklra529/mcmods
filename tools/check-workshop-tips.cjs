@@ -53,9 +53,15 @@ for (const [id,[edition,pair,display,respawn]] of rows) {
   if (edition==='core') {
     for (const [addon,[kind,setup]] of rows) {
       if (kind!=='addon') continue;
-      assert.equal(kinds([Number(id),Number(addon)]).some(k=>k==='manual'||k==='porter'),pair===setup);
+      const accepted = data.workshopPairs[addon].includes(Number(id));
+      assert.equal(kinds([Number(id),Number(addon)]).some(k=>k==='manual'||k==='porter'),accepted);
+      if (accepted) assert.equal(pair,setup);
     }
   }
+}
+for (const ids of [[9366591,9127605], [9364773,9127308], [9364773,9061532], [9364497,9127422],
+                   [9355064,9127436], [9969015,9126878], [9126883,9364773,9854559]]) {
+  assert.ok(!kinds(ids).some(k=>k==='manual'||k==='porter'));
 }
 assert.deepEqual(kinds([9969015,8786256]),['bucket','porter']);
 assert.deepEqual(kinds([9969015,10268495]),[]);

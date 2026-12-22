@@ -711,6 +711,7 @@ def heart_reader():
 SERVER_PICKER = json.loads((ROOT / "tools/cinder-server-picker.json").read_text(encoding="utf-8"))
 
 
+PORTER_PROFILES = json.loads((ROOT / "tools/porter-profiles.json").read_text(encoding="utf-8"))
 LAMP_PROFILES = json.loads((ROOT / "tools/lamp-profiles.json").read_text(encoding="utf-8"))
 
 
@@ -781,6 +782,24 @@ def hearth_guides(plan, index):
         target = f"{WIKI}/mods/grand-workshop-hearthworks/?hearth={number}#try-a-hearthworks-recipe"
         hints.append(f'<a href="{h(target)}" aria-label="Try Hearthworks recipes for file #{number}">Try Hearthworks recipes</a>')
         yield number, f'<p class="requirements hearth-plan">{" ".join(hints)}</p>'
+
+
+def porter_guide(project, file):
+    key = str(file["id"])
+    profile = PORTER_PROFILES.get(key)
+    if not profile:
+        return ""
+    edition = {1700322: "standalone", 1700306: "complete", 1700495: "atelier"}.get(project["id"])
+    if (not edition or profile["edition"] != edition or profile["sha256"] != RELEASE_DIGESTS.get(key)
+            or file["role"] != "Primary" or file.get("parentId") is not None or file["channel"] != profile.get("channel", "Release")
+            or file["gameVersions"] != [profile["game"]] or file["loaders"] != [profile["loader"]]
+            or (edition == "complete" and file.get("edition") != "Complete")):
+        raise ValueError(f"Check the Porter guide entry for {key}")
+    params = {"mc": profile["game"], "loader": profile["loader"], "porter": key}
+    target = f"{WIKI}/mods/grand-workshop-companions/?{urlencode(params)}#porter-cargo"
+    note = "Missing the Porter Assembly Kit in your recipe book? Use the grid in this guide. " if profile.get("oldUnlock") else ""
+    return (f'<p class="requirements porter-plan">{note}<a href="{h(target)}" '
+            f'aria-label="Try Porter cargo and kit costs for file #{key}">Try Porter cargo and kit costs</a></p>')
 
 
 def lamp_guide(project, file):
@@ -1576,7 +1595,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             assert server["role"] == "Server pack" and server["parentId"] == f["id"]
             links.append(f'<a class="button" href="{url(server["downloadUrl"])}" aria-label="Download server pack {h(server["name"])}">Download server pack</a>')
         actions = '<div class="file-actions">' + "".join(links) + "</div>"
-    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{heart}{requires}{pack_link}{appliance}{checklist}{server_picker(f)}{lamp_guide(file_index[f["id"]][0], f)}{passageways_guide(file_index[f["id"]][0], f)}</div>
+    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{heart}{requires}{pack_link}{appliance}{checklist}{server_picker(f)}{porter_guide(file_index[f["id"]][0], f)}{lamp_guide(file_index[f["id"]][0], f)}{passageways_guide(file_index[f["id"]][0], f)}</div>
 {actions}
 <details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{server_heart_details}{hosting}{parent_link}{compatibility}{includes}{release_check(f)}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
 
@@ -1732,7 +1751,7 @@ def collection_downloads(project, verified, notes):
         requirement = f' · <a href="{url(library["url"])}">{h(library["label"])}</a>' if library else ''
         title = f'Minecraft {game} · {loader} · Complete {build["version"]}' if build.get("version") else f'Minecraft {game} · {loader}'
         choices.append(f'''<li class="file" id="file-{release["id"]}" data-record {attrs(game=game, loader=loader)}>
-<div><h3>{h(title)}</h3><p class="meta">{h(build["runtime"])}{requirement}</p>{notes.get(release["id"], "")}{lamp_guide(project,release)}{passageways_guide(project,release)}</div>
+<div><h3>{h(title)}</h3><p class="meta">{h(build["runtime"])}{requirement}</p>{notes.get(release["id"], "")}{porter_guide(project,release)}{lamp_guide(project,release)}{passageways_guide(project,release)}</div>
 <a class="button" aria-label="Download Complete for {h(title)}" href="{url(release["downloadUrl"])}">Download Complete</a>
 <details><summary>File details</summary><p>{h(release["filename"])}</p>{release_check(release)}<a href="{url(release["pageUrl"])}">Changelog on CurseForge</a></details></li>''')
     selector = options("game","Minecraft version",sorted({b["game"] for b in builds},key=natural,reverse=True),"All versions")

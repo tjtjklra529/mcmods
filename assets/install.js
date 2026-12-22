@@ -433,12 +433,13 @@
   }
 
   // Match exact files, including older releases in a local export. Companions
-  // enables the Porter on Core only when the game and loader also match.
+  // enables the Porter on Core only when the exact pair is supported.
   function workshopTips(data, ids) {
-    const matched = [...new Set(ids)].map(id => data.workshop[id]).filter(Boolean);
+    const selected = [...new Set(Array.from(ids, String))];
+    const matched = selected.map(id => data.workshop[id]).filter(Boolean);
     const mods = matched.filter(row => row[0] !== 'addon');
     if (mods.length !== 1) return [];
-    const [[edition, pair, bucket, batch, manual]] = mods;
+    const [[, , bucket, batch, manual]] = mods;
     const tips = [];
     if (bucket) tips.push({
       key:'bucket', label:'Buckets near displays',
@@ -448,8 +449,8 @@
       key:'batch', label:'Crafting batches',
       text:'Respawning soon after joining can reset your batch to one. Use paper on a worktable after joining to load your settings. Check the batch before crafting.'
     });
-    const companion = matched.some(row => row[0] === 'addon' && row[1] === pair);
-    if (edition === 'complete' || (edition === 'core' && companion)) {
+    const porter = workshopSelection(data, selected, null, 1700322);
+    if (porter?.complete || porter?.core) {
       if (manual) tips.push({
         key:'manual', label:'Porter cargo',
         text:'On Fabric 1.19.2 a Porter can ignore blocks you drop. Sneak-use it with an empty hand to put blocks directly in its cargo. Nearby drops can merge. Have your Porter wait and use a chest to share blocks.'
@@ -496,6 +497,25 @@
       file = String(pack.id);
     }
     return {file, core, standalone:standalone[0], complete:complete[0]};
+  }
+
+  function porterTip(data, ids, atelier = null) {
+    const pick = workshopSelection(data, ids, atelier, 1700322);
+    if (!pick) return null;
+    const {file, core, complete} = pick;
+    const provider = core || complete;
+    const pair = provider ? data.workshop[provider][1] : catalog(data).index.get(Number(file)).pairs[0];
+    const [mc,loader] = pair.split('|');
+    const params = new URLSearchParams({mc,loader,porter:file});
+    if (core) params.set('porterCore',core);
+    const url = data.projects['grand-workshop-companions'].guide + '?' + params + '#porter-cargo';
+    const oldUnlock = data.porterUnlocks.includes(Number(file));
+    const recipient = provider ? data.workshop[provider][4] : null;
+    const pickup = !provider ? 'Choose a compatible Core before assembling a Porter.' :
+      recipient ? 'Your Porter checks who can pick up the stack, even if a friend dropped it.' :
+      'Your Porter checks who threw the blocks. It can take your drop even if it is reserved for a friend.';
+    const text = pickup + (oldUnlock ? ' Missing the assembly kit in your recipe book? Use the grid in the guide.' : '');
+    return {file,core,url,text,recipient,oldUnlock};
   }
 
   function signalworksTip(data, ids, atelier = null) {
@@ -1157,7 +1177,7 @@
     return {matches:identify(pins,candidates || [],file.size,hex), extra:additional?.get(hex)};
   }
   if (typeof document === 'undefined') {
-    module.exports = {shulkerAdvice, extraCatalog, serverOptions, serverPlan, workshopPairs, resolve, identify, catalog, review, findSetups, includedChoice, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, libraryPlatforms, packWarnings, apiConflicts, workshopTips, recyclingTip, hearthTip, cultivationTip, signalworksTip, passagewaysTip, cinderStart};
+    module.exports = {shulkerAdvice, extraCatalog, serverOptions, serverPlan, workshopPairs, resolve, identify, catalog, review, findSetups, includedChoice, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, libraryPlatforms, packWarnings, apiConflicts, workshopTips, recyclingTip, hearthTip, cultivationTip, porterTip, signalworksTip, passagewaysTip, cinderStart};
     return;
   }
   const $ = id => document.getElementById(id);
@@ -1707,6 +1727,18 @@
     message(parent, 'Keep a backup. Test the current files together in a fresh profile before opening a copy of your world.');
   }
 
+  function showPorter(parent, ids, atelier = null) {
+    const match = porterTip(data, ids, atelier);
+    if (!match) return [];
+    const row = node(parent, 'p');
+    row.dataset.porterFile = match.file;
+    const title = 'Porter · #' + match.file + (match.core ? ' with Core #' + match.core : '');
+    node(row, 'strong', title);
+    row.append(' · ' + match.text + ' ');
+    link(row, 'Try Porter cargo and kit costs', match.url);
+    return [title + ' · ' + match.text, 'Porter guide · ' + match.url];
+  }
+
   function showSignalworks(parent, ids, atelier = null) {
     const match = signalworksTip(data, ids, atelier);
     if (!match) return [];
@@ -1844,6 +1876,7 @@
     const tips = server ? [] : showWorkshopTips(notice, selectedIds, 'Workshop tips');
     if (!server) tips.push(...showHearth(notice, selectedIds));
     if (!server) tips.push(...showCultivation(notice, selectedIds));
+    if (!server) tips.push(...showPorter(notice, selectedIds));
     if (!server) tips.push(...showSignalworks(notice, selectedIds));
     if (!server) tips.push(...showPassageways(notice, selectedIds));
     if (server) lines.push('Dedicated server · mods folder');
@@ -2053,6 +2086,7 @@
     showWorkshopTips(host, found, 'Workshop tips for your files', !(canPlan && targets.length && !invalid));
     showHearth(host, found);
     showCultivation(host, found);
+    showPorter(host, found);
     showSignalworks(host, found);
     showPassageways(host, found);
     // Infer the game from the selected JARs, independent of the planner menus.
@@ -2298,6 +2332,7 @@
       showWorkshopTips(results, required, 'Workshop tips for this export', !plan);
       showHearth(results, required, atelier);
       showCultivation(results, required, atelier);
+      showPorter(results, required, atelier);
       showSignalworks(results, required, atelier);
       showPassageways(results, required, atelier);
       if (plan) showCinderStart(results, required);
