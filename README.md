@@ -24,6 +24,10 @@ The page uses reviewed project IDs and package names from the published JARs. Re
 
 The local matcher uses a static table generated from public fields in the catalog and the verified release digests. It never uses a file name to decide a match. Run `node tools/check-file-recovery.cjs` to check the full index and the destination filters after a rebuild.
 
+Players joining Cinder Tyrant Server Edition can [check the optional HUD and Fabric API together](https://mcmods.esmp.app/install/#check). The checker uses the selected HUD’s patches, even if the current plan targets a different game. For a HUD spanning two patches, install one API for the patch you play. Players who import a CurseForge profile get a HUD recommendation only when its loader version fits. A vanilla player can join without the HUD. Run `node tools/check-raw-hud.cjs` and `node tools/check-hud-target.cjs` after rebuilding.
+
+For older Cinder Tyrant profiles, [Launch Help](https://mcmods.esmp.app/launch/) offers the exact Legacy Fabric or Ornithe Fabric download plan when there is a single matching edition. The Fabric Loader banner alone cannot confirm which edition is installed. Check the original instance and use a separate profile when switching.
+
 Open **File details** for the release you downloaded. Choose **Check a download** and select the JAR or ZIP on your device. The page compares the size and SHA-256 with that release. A renamed file can still match. If it differs, check your Minecraft version and loader before downloading another copy. You can also copy the displayed SHA-256 to compare it yourself.
 
 The browser reads the file locally and does not upload it. A match confirms the file contents for that release. For help choosing dependencies, use the [installation checker](https://mcmods.esmp.app/install/#check).

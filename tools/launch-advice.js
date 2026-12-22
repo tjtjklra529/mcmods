@@ -4,7 +4,7 @@ const launchAdvice=(()=>{
   const home='https://mcmods.esmp.app';
   const workshop=1700306;
   const labels={minecraft:'Minecraft',java:'Java',forge:'Forge',neoforge:'NeoForge',fabric:'Fabric API',
-    'fabric-api':'Fabric API',fabricloader:'Fabric Loader',quilt_loader:'Quilt Loader',
+    'fabric-api':'Fabric API','legacy-fabric-api':'Legacy Fabric API',fabricloader:'Fabric Loader',quilt_loader:'Quilt Loader',
     quilted_fabric_api:'Quilted Fabric API',quilt_base:'Quilt Base',grandworkshop:'Grand Workshop Core'};
   function project(data,name) {return data.keys.ids[name]||data.keys.bundled[name];}
   function label(data,id) {
@@ -36,11 +36,24 @@ const launchAdvice=(()=>{
         url:home+path+(file?'?q='+file+'#file-'+file:'?q=hud#files'),files:file?[file]:[]};
     }
     const key=id===workshop?id+'-'+mode:id;
-    const row=data.picks[pair]?.[key];
+    let row=data.picks[pair]?.[key];
+    // Both old Cinder ports say "Fabric Loader" at startup. Choose only a unique
+    // published build. Never infer that the running instance has those mappings.
+    let edition='';
+    if(!row && mode==='mod' && id===1762839 && loader==='Fabric'){
+      const candidates=['Legacy Fabric','Ornithe Fabric'].filter(name=>data.picks[game+'|'+name]?.[key]);
+      if(candidates.length===1){
+        edition=candidates[0];
+        row=data.picks[game+'|'+edition][key];
+        params.set('loader',edition);
+      }
+    }
     if(dedicated&&row?.client)return null;
     if(!row)return fallback;
     params.set('mods',row.key);
     if(dedicated)params.set('side','server');
+    if(edition)return {label:'Check '+edition+' setup',url:home+'/install/?'+params+'#downloads',
+      files:[row.file],edition,legacyApi:!!row.legacyApi};
     return {label:mode==='complete'?'See Complete by itself':row.core?'Compare the current pair':'Check install plan',
       url:home+'/install/?'+params+'#downloads',files:[row.core,row.file].filter(Boolean)};
   }
@@ -94,11 +107,12 @@ const launchAdvice=(()=>{
         if(issue.found)body+='The log reports '+issue.found+'. ';
         body+='Match the collection and Core together. If you switch to the current pair, update both files in a copy of the profile. Keep Complete separate.';
       } else {
-        const dependency=dep?need:'a required component';
-        title=kind==='missing'?'Missing '+dependency:dependency+' version mismatch';
-        body=name+' '+(kind==='missing'?'requires '+dependency+'. ':'rejected the installed version of '+dependency+'. ');
+        title=kind==='missing'?(dep?'Missing '+need:'Missing dependency'):(dep?need+' version mismatch':'Dependency version mismatch');
+        body=dep?name+' '+(kind==='missing'?'requires '+need+'. ':'rejected the installed version of '+need+'. '):
+             name+' could not load one of its dependencies. ';
         if(dep==='fabricloader')body+='Select the required Fabric Loader version in this instance’s launcher or server configuration.';
         else if(dep==='quilted_fabric_api'||dep==='quilt_base')body+='Check the matching QFAPI and Quilt Standard Libraries release. One combined download can supply both.';
+        else if(dep==='legacy-fabric-api')body+='Legacy Fabric API and Fabric API are separate downloads.';
         else if(dep==='fabric-api'||dep==='fabric')body+='Check the API JAR for this game and loader in the mods folder. Fabric Loader and Fabric API have separate versions.';
         else if(dep==='minecraft')body+='Use a mod build for the Minecraft version you launched. Back up your world before changing game versions.';
         else if(dep==='java')body+='Check which Java installation this profile or server actually uses.';
@@ -115,6 +129,12 @@ const launchAdvice=(()=>{
         suggest(id,mod==='cindertyrant_server_hud'||(!mod&&dep==='cindertyrant_server_hud')?'hud':'mod');
         if(isWorkshop&&kind==='duplicate')suggest(workshop,'complete');
       }
+    }
+    const port=links.find(link=>link.edition);
+    if(port){
+      body+=' The download for Minecraft '+env.game+' uses '+port.edition+'. Both Legacy Fabric and Ornithe report Fabric Loader, so check which one your profile uses.';
+      if(port.legacyApi)body+=' The checklist includes Legacy Fabric API 1.13.5.';
+      else if(dep==='legacy-fabric-api')body+=' This file does not require Legacy Fabric API. Check which JAR is installed first.';
     }
     return {title,body,line,links};
   }

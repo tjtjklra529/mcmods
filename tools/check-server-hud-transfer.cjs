@@ -37,14 +37,14 @@ function route(game, plugin, clients, expected) {
 }
 
 // Exercise the visible export checker too. Optional entries don't count unless bundled.
-async function exportLink(optional, expected) {
+async function exportLink(optional, expected, version) {
   const w = page(install, '/install/#profile');
   try {
     Object.assign(w, {File, Blob, TextDecoder, DecompressionStream});
     w.eval(read('assets/profile-archive.js'));
     w.eval(read(script));
     const text = JSON.stringify({manifestVersion: 1, manifestType: 'minecraftModpack',
-      minecraft: {version: '1.21.1', modLoaders: [{primary: true, id: 'neoforge-21.1.1'}]},
+      minecraft: {version: '1.21.1', modLoaders: [{primary: true, id: 'neoforge-' + version}]},
       files: [10018380, 9967064, 9861382].map(fileID => ({
         fileID, projectID: 1823067, required: fileID !== 9861382 || !optional
       }))});
@@ -57,6 +57,7 @@ async function exportLink(optional, expected) {
     assert.ok(links, 'No server links for recognized profile');
     const select = links.querySelector('select');
     select.value = expected.path;
+    assert.equal(select.value, expected.path, 'Expected a server route for NeoForge ' + version);
     select.dispatchEvent(new w.Event('change', {bubbles: true}));
     assert.deepEqual([...links.querySelectorAll('a')].map(a => a.href), [origin + expected.path, expected.check]);
   } finally { w.close(); }
@@ -111,8 +112,10 @@ async function run() {
   assert.deepEqual(route('1.21.1', 10018380, [9861382, 9967064], 'choose'), mixed);
   const neo = route('1.21.1', 10018380, [9967064], 'NeoForge');
   assert.deepEqual(route('1.21.1', 10018380, [9967064, 9967064], 'NeoForge'), neo);
-  await exportLink(false, mixed);
-  await exportLink(true, neo);
+  await exportLink(false, mixed, '21.1.267');
+  await exportLink(true, neo, '21.1.267');
+  await exportLink(true, mixed, '21.1.1');
+  await exportLink(true, mixed, '21.2.0');
   verify(mixed, 10018380, 'NeoForge', 9967064);
   verify(neo, 10018380, 'NeoForge', 9967064);
   verify(route('1.20.1', 10018358, [9859252], 'Forge'), 10018358, 'Forge', 9859252);

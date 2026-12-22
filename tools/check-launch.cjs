@@ -24,6 +24,59 @@ assert.equal(test('Starting minecraft server version 26.3 Pre-Release 3').game,'
 const check=test(forge+req);
 assert.deepEqual(check.issues,[{kind:'version',mod:'gw_cultivation',dep:'grandworkshop',line:3,needs:'0.0.1',found:'0.0.2'}]);
 const first=res=>explain(data,res,res.issues[0]);
+// Early Cinder projects use a Fabric Loader banner for both mapping families.
+const planner=JSON.parse(read('install/index.html').split('id="plan-data">')[1].split('</script>')[0]);
+const oldRows=Object.entries(planner.rows).filter(([pair,row])=>/\|(Legacy|Ornithe) Fabric$/.test(pair)&&row['cinder-tyrant']);
+assert.equal(oldRows.length,56);
+assert(html.includes('data-demo="legacy"'));
+const oldBanner=g=>'Loading Minecraft '+g+' with Fabric Loader 0.16.14\n';
+const legacyMissing=" - Mod 'Cinder Tyrant' (cindertyrant) 1.1.0 requires any version of mod 'Legacy Fabric API' (legacy-fabric-api), which is missing!";
+const oldIssue=" - Mod 'Cinder Tyrant' (cindertyrant) 1.1.0 requires version 0.16.14 or later of mod 'Fabric Loader' (fabricloader), but only the wrong version is present: 0.16.13!";
+const oldCounts={'Ornithe Fabric':0,'Legacy Fabric':0,library:0};
+for(const [pair,row] of oldRows){
+  const [game,loader]=pair.split('|'), file=row['cinder-tyrant'];
+  const launchName=game==='1.0'?'1.0.0':game==='1.5.0'?'1.5':game;
+  const needs=planner.builds[file].required.includes(8175062);
+  oldCounts[loader]++;
+  if(needs)oldCounts.library++;
+  for(const server of [false,true]){
+    const log=oldBanner(launchName).replace('0.16.14',needs?'0.16.14':'0.16.13')+'Minecraft Version: '+game+'\n'+(needs?legacyMissing:oldIssue)
+      +(server?'\n at net.fabricmc.loader.impl.launch.knot.KnotServer.main(KnotServer.java:40)':'');
+    const env=test(log), result=first(env);
+    assert(!env.mixed && env.loader==='Fabric' && env.game===game && env.dedicated===server);
+    const [link]=result.links;
+    assert.equal(result.links.length,1);
+    assert.deepEqual(link.files,[file]);
+    assert.equal(link.label,'Check '+loader+' setup');
+    const u=new URL(link.url);
+    assert.equal(u.pathname,'/install/');
+    assert.equal(u.searchParams.get('game'),game);
+    assert.equal(u.searchParams.get('loader'),loader);
+    assert.equal(u.searchParams.get('mods'),'cinder-tyrant');
+    assert.equal(u.searchParams.get('side'),server?'server':null);
+    assert.equal(result.body.includes('Legacy Fabric API 1.13.5'),needs);
+    if(needs)assert.equal(result.title,'Missing Legacy Fabric API');
+  }
+}
+assert.deepEqual(oldCounts,{'Ornithe Fabric':8,'Legacy Fabric':48,library:11});
+assert.equal(first(test(oldBanner('1.12.2')+legacyMissing.replace("mod 'Legacy Fabric API' (legacy-fabric-api)",'legacy-fabric-api'))).title,'Missing Legacy Fabric API');
+assert.equal(first(test(oldBanner('1.12.2')+'Cinder Tyrant requires any version of legacy-fabric-api, which is missing!')).title,'Missing Legacy Fabric API');
+assert.match(first(test(oldBanner('1.0.0')+legacyMissing)).body,/does not require Legacy Fabric API/);
+assert.equal(test(oldBanner('1.12.2')+'[CHAT] '+legacyMissing).issues.length,0);
+assert.deepEqual(first(test(oldBanner('1.21.8')+oldIssue)).links[0].files,[10231014]);
+assert.equal(first(test(oldBanner('1.12.2')+oldBanner('1.12.1')+legacyMissing)).links.length,0);
+assert.equal(test(oldBanner('1.5.1')+'Minecraft Version: 1.5').mixed,true);
+const oldEnv=test(oldBanner('1.12.2')+legacyMissing);
+const mixinServer='SpongePowered MIXIN Subsystem Version=0.8.7 Service=Knot/Fabric Env=SERVER';
+assert.equal(test(oldBanner('1.0.0')+mixinServer).dedicated,true);
+assert.equal(test(oldBanner('1.0.0')+mixinServer.replace('SERVER','CLIENT')).dedicated,false);
+assert.equal(test(oldBanner('1.0.0')+'[CHAT] '+mixinServer).dedicated,false);
+for(const loader of ['','Quilt','NeoForge'])assert.deepEqual(route(data,{...oldEnv,loader},1762839).files,[]);
+assert.deepEqual(route(data,oldEnv,1700306,'complete').files,[]);
+const ambiguous={...data,picks:{...data.picks,'1.12.2|Ornithe Fabric':data.picks['1.12.2|Legacy Fabric']}};
+assert.deepEqual(route(ambiguous,oldEnv,1762839).files,[]);
+const exact={...ambiguous,picks:{...ambiguous.picks,'1.12.2|Fabric':{1762839:{key:'cinder-tyrant',file:123}}}};
+assert.deepEqual(route(exact,oldEnv,1762839).files,[123]);
 assert.deepEqual(first(check).links[0].files,[9983898,9983805]);
 assert.deepEqual(first(test(mod+hud)).links[0].files,[9979632]);
 const server=test(mod+hud+'\n at net.fabricmc.loader.impl.launch.knot.KnotServer.main(KnotServer.java:40)');

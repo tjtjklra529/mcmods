@@ -772,6 +772,37 @@
     return matches;
   }
 
+  // A standalone HUD is a complete client choice. A shared HUD identifies two
+  // possible patches, so never borrow the game selected in the planner menus.
+  function rawHud(data, extras, found, apiIssues) {
+    const clients = new Set(extras.filter(f => f.type === 'hud'));
+    if (clients.size !== 1) return;
+    const [hud] = clients;
+    const [min, end] = data.exportLoaders[hud.id] || [];
+    const conflicts = [], choices = [];
+    const title = 'Cinder Heart HUD #' + hud.id;
+    if (hud.loader === 'Fabric') {
+      const covered = new Set(apiIssues.map(w => w.id));
+      for (const id of found) {
+        const games = data.libraryGames[id];
+        if (covered.has(id) || data.libraries[id]?.project !== 306612 || !games?.length ||
+            hud.games.some(game => games.includes(game))) continue;
+        const text = data.libraries[id].name + ' (#' + id + ') does not support ' +
+          title + ' on Minecraft ' + hud.games.join(' or ') + '.';
+        conflicts.push({id, text});
+      }
+      for (const game of hud.games) {
+        const pin = data.hudLibraries[hud.id]?.[game];
+        if (data.libraries[pin]?.project !== 306612 || !data.libraryGames[pin]?.includes(game)) continue;
+        const accepted = data.apiRules[hud.id]?.good || [pin];
+        const present = accepted.find(n => found.has(n) && data.libraryGames[n]?.includes(game));
+        choices.push({game, id:present || pin, present:!!present});
+      }
+    }
+    const platforms = libraryPlatforms(data, found, hud.loader, conflicts, apiIssues);
+    return {hud, title, min, end, conflicts, choices, platforms};
+  }
+
   function review(data, index, ids) {
     const groups = new Map(), repeats = new Set(), mods = [];
     let oldEdition = false;
@@ -802,6 +833,15 @@
     h: ['Heedless Horticulture', 'heedless-horticulture-server-edition'],
     u: ['Useful Stuff', 'useful-stuff-server-tools']
   };
+
+  // Apply the same loader limits to an exported HUD and a suggested one.
+  function profileHud(data, file, profile) {
+    if (file.type !== 'hud' || file.historical || file.loader !== profile.loader ||
+        !file.games.includes(profile.game)) return false;
+    const [min, end] = data.exportLoaders[file.id] || [];
+    return compareExport({name:file.loader, min, end, exact:min === end}, profile.loaderVersion) === 'within';
+  }
+
   function serverOptions(data, files, profile) {
     const active = [...new Set(files)].filter(f => f.type !== 'hud');
     const keys = Object.keys(editions).filter(k => active.some(f => f.keys.includes(k)));
@@ -820,11 +860,7 @@
     if (profile) matches.sort((a, b) => Number(b.game === profile.game) - Number(a.game === profile.game));
     let suggested;
     if (profile && keys.includes('c') && !clients.length) {
-      suggested = Object.values(data.serverFiles.items).find(f => {
-        if (f.type !== 'hud' || f.historical || f.loader !== profile.loader || !f.games.includes(profile.game)) return false;
-        const [min, end] = data.exportLoaders[f.id] || [];
-        return compareExport({name:f.loader, min, end, exact:min === end}, profile.loaderVersion) === 'within';
-      });
+      suggested = Object.values(data.serverFiles.items).find(f => profileHud(data, f, profile));
     }
     return matches.map(r => {
       const loader = r.server === 'Bukkit' ? 'CraftBukkit' : r.server;
@@ -832,7 +868,7 @@
       if (keys.includes('c') && clients.length) {
         const [hud] = clients;
         const supported = clients.length === 1 && !hud.historical && hud.games.includes(r.game) &&
-          (!profile || (r.game === profile.game && hud.loader === profile.loader));
+          (!profile || (r.game === profile.game && profileHud(data, hud, profile)));
         if (!supported) query.set('hud', 'choose');
         else if (hud.loader !== 'Fabric') query.set('hud', hud.loader);
       } else if (keys.includes('c') && profile) {
@@ -1147,7 +1183,9 @@
       issues.add('At least one required release lists a different Minecraft version or loader. Check the file links below.');
     }
     const huds = [...extra.values()].filter(r => r.file.type === 'hud' && (r.required || r.bundled));
-    const api = hudApi(data, pair, huds.map(r => r.file));
+    const target = {game, loader, loaderVersion};
+    const api = huds.length === 1 && profileHud(data, huds[0].file, target)
+      ? hudApi(data, pair, [huds[0].file]) : undefined;
     // Exact copies have already been merged. They block checklist links, but
     // unlike conflicting versions they leave the actual dependencies known.
     const candidate = issues.size ? null : resolve(data, pair, choices, api);
@@ -1236,7 +1274,7 @@
     return {matches:identify(pins,candidates || [],file.size,hex), extra:additional?.get(hex)};
   }
   if (typeof document === 'undefined') {
-    module.exports = {shulkerAdvice, extraCatalog, serverOptions, serverPlan, workshopPairs, resolve, identify, catalog, review, findSetups, includedChoice, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, libraryPlatforms, packWarnings, apiConflicts, workshopTips, recyclingTip, hearthTip, cultivationTip, porterTip, signalworksTip, passagewaysTip, cinderStart};
+    module.exports = {shulkerAdvice, extraCatalog, serverOptions, serverPlan, workshopPairs, resolve, identify, catalog, review, findSetups, includedChoice, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, libraryPlatforms, rawHud, packWarnings, apiConflicts, workshopTips, recyclingTip, hearthTip, cultivationTip, porterTip, signalworksTip, passagewaysTip, cinderStart};
     return;
   }
   const $ = id => document.getElementById(id);
@@ -2098,8 +2136,17 @@
     if (files.some(f => f.type === 'hud')) {
       const p = message(host, 'The Cinder Heart HUD goes in the player’s mods folder. ');
       link(p, 'Check the HUD and its requirements', 'https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-hud-and-resources/#check-your-pack');
-      if (new Set(files.filter(f => f.type === 'hud')).size > 1) {
+      const clients = new Set(files.filter(f => f.type === 'hud'));
+      if (clients.size > 1) {
         node(host, 'p', 'Choose one HUD release for your Minecraft version and loader.', 'warning');
+      } else if (profile) {
+        const [hud] = clients;
+        if (!profileHud(data, hud, profile)) {
+          const reason = hud.historical ? 'This HUD is an earlier release.' :
+            !profile.loaderVersion ? 'The export’s loader version could not be verified.' :
+            'This HUD does not match the exported setup.';
+          node(host, 'p', reason + ' Check the loader requirements before choosing a HUD. You can join the server without a HUD.', 'warning');
+        }
       }
     }
     if (files.every(f => f.type === 'hud')) return;
@@ -2133,6 +2180,27 @@
 
   const ownFiles = $('owned-files'), forget = $('forget');
   let generation = 0, checked = [];
+
+  function showRawHud(host, info, ready, apiIssues) {
+    const {hud, title, min, end, conflicts, choices, platforms} = info;
+    const range = min ? (min === end ? ' ' + min : end ? ' ' + min + ' or later, below ' + end : ' ' + min + ' or later') : '';
+    const loader = hud.loader === 'Fabric' ? 'Fabric Loader' : hud.loader;
+    const summary = message(host, title + ' needs ' + loader + range + ' for Minecraft ' + hud.games.join(' or ') + '.');
+    summary.dataset.hudSetup = hud.id;
+    for (const {id,text} of conflicts) node(host, 'p', text, 'warning').dataset.libraryConflict = id;
+    for (const {id,text} of platforms) node(host, 'p', text, 'warning').dataset.libraryPlatform = id;
+    if (!choices.length) return;
+    if (choices.length > 1) message(host, 'Choose one Fabric API file for the Minecraft version you play. The HUD works on both patches.');
+    for (const {game, id, present} of choices) {
+      // The version or provider warning may already supply this exact repair.
+      if (choices.length === 1 && apiIssues.some(w => w.pick === id)) continue;
+      const lib = data.libraries[id];
+      const action = present ? (ready.has(id) ? 'Already selected' : 'File contents match') : 'Use';
+      const p = message(host, 'Minecraft ' + game + ' · ' + action + ' ');
+      link(p, lib.name + ' · #' + id, lib.details).dataset.hudLibrary = game;
+      if (present && !ready.has(id)) p.append('. Check the filename below.');
+    }
+  }
 
   function hudNote(id) {
     return 'Use one copy of ' + data.libraries[id].name + ' (#' + id + '). It also meets the Cinder Heart HUD requirement. The full mod already shows Hearts. The separate HUD is for Server Edition players.';
@@ -2171,7 +2239,7 @@
     if (oldEdition) warn('An early Grand Workshop build has no Core or Complete edition. Review it separately before moving a world.');
     if (overlap) warn('Complete already includes Workshop Core and the individual collections. Choose one edition.');
     if (modCount && !targets.length) warn('These mod files have no common version and loader. Check one profile at a time.');
-    if (found.size && !modCount) message(host, 'Include a mod JAR to find matching setups. A library or pack alone can belong to several mods.');
+    if (found.size && !modCount && !extras.some(f => f.type === 'hud')) message(host, 'Include a mod JAR to find matching setups. A library or pack alone can belong to several mods.');
     if (found.has(9858219)) message(host, 'Core #9858219 works with the Workshop add-ons for Forge 1.21.1. The plan lists the English Core instead. Keep only one.');
     const mismatches = pairWarnings(data, found, lookup.index);
     if (!mismatches.length && ids.some(id => data.history[id])) {
@@ -2193,6 +2261,8 @@
     const active = ids.concat(extras.filter(f => f.type === 'hud').map(f => f.id));
     const apiIssues = apiConflicts(data, active);
     showApiIssues(host, apiIssues);
+    const standalone = !modCount && rawHud(data, extras, found, apiIssues);
+    if (standalone) showRawHud(host, standalone, ready, apiIssues);
     showPackWarnings(host, packWarnings(data, found, games.size === 1 ? [...games][0] : null, lookup.index));
     const loaders = new Set(targets.map(t => t.split('|')[1]));
     let conflicts = [];
@@ -2296,7 +2366,10 @@
         else notes.push('Current pick');
       } else if (data.libraries[id]) {
         const other = expected.find(n => data.libraries[n]?.project === data.libraries[id].project);
-        notes.push(other ? 'Plan uses #' + other : 'Outside this plan');
+        const choice = standalone && standalone.choices.find(c => c.present && c.id === id);
+        if (choice) notes.push('HUD for ' + choice.game);
+        else if (standalone && standalone.conflicts.some(c => c.id === id)) notes.push('Wrong version for HUD');
+        else notes.push(other ? 'Plan uses #' + other : 'Outside this plan');
       } else notes.push('Outside this plan');
       if (advice) notes.push(advice);
       node(li, 'span', notes.join(' · '), advice || notes.length > 1 ? 'warning' : matched ? 'matched' : '');

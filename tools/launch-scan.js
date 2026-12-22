@@ -12,11 +12,14 @@ function inspectLog(text, data) {
   const forgeBuilds = new Set();
   let quickSingle=false, lootLine=0;
   library.add('quilt_base');
+  library.add('legacy-fabric-api');
   let total=0, long=0, dedicated=false, started=false, pending=null, args=null, omitted=false, boots=0;
   function environment(game,loader) {
     if (game) {
       const match = game.toLowerCase().replace(/-snapshot-/g,' snapshot ');
-      games.add(data.games.find(g=>g.toLowerCase()===match) || 'unlisted');
+      // The launcher and the published file can use different names for these two releases.
+      const alias=match==='1.0.0'?'1.0':match==='1.5'?'1.5.0':'';
+      games.add(data.games.find(g=>g.toLowerCase()===match) || (alias && data.games.includes(alias) ? alias : 'unlisted'));
     }
     if (loader) {
       const match=data.loaders.find(x=>x.toLowerCase()===loader.toLowerCase());
@@ -58,6 +61,7 @@ function inspectLog(text, data) {
     const s=entry[0].replace(/\x1b\[[\d;]*m|§[0-9a-fklmnor]/gi,'').trim();
     if (!s || /\[(?:CHAT|Server)\]|\[Not Secure\]|(?:^|\s|:)<[\w.]{1,32}>\s|\bissued server command:|\bPlayer Chat\b/i.test(s)) continue;
     if (/^at net\.fabricmc\.loader\.impl\.launch\.(?:knot\.KnotServer|server\.FabricServerLauncher)\.main\(/.test(s)) dedicated=true;
+    if (/\bSpongePowered MIXIN Subsystem\b.*\bService=Knot\/Fabric Env=SERVER\b/.test(s)) dedicated=true;
     let m;
     if (/\bLoading Minecraft [\w.-]+(?: Snapshot \d+)? with (Fabric|Quilt) Loader\b|ModLauncher running: args|\[bootstrap\] Loading (?:Paper|Spigot)\b/i.test(s)) boots++;
     if ((m=s.match(/\b(Forge|NeoForge) mod loading, version ([\w.+-]+), for MC ([\w.-]+(?: (?:Snapshot|Pre-Release|Release Candidate) \d+)?)/i))) {
@@ -137,7 +141,11 @@ function inspectLog(text, data) {
       const missing=/missing|not installed|not present/i.test(m[3]);
       if(missing || /wrong version|incompatible version|only .{1,80}present/i.test(m[3])) dependency(m[1],m[2],missing,total);
     }
-    if ((m=s.match(/(?:^|[-:]\s+)(More Ores,? More Fun|Cinder Tyrant|Grand Workshop|Heedless Horticulture|Carry (?:&|and) Quarry|Praseodymium) requires (?:version .{1,160}? of )?([\w.-]+), which is missing!/i))) {
+    // A missing library can appear as just its ID, with no display name.
+    if ((m=s.match(/\bMod\s+'[^']{1,160}'\s*\(([\w.-]+)\)\s+.{1,180}?\brequires\b.{1,200}?\bof (?:mod )?['"]?(legacy-fabric-api)['"]?, which is missing!/i))) {
+      dependency(m[1],m[2].toLowerCase(),true,total);
+    }
+    if ((m=s.match(/(?:^|[-:]\s+)(More Ores,? More Fun|Cinder Tyrant|Grand Workshop|Heedless Horticulture|Carry (?:&|and) Quarry|Praseodymium) requires (?:(?:any version|version .{1,160}?) of )?([\w.-]+), which is missing!/i))) {
       const id=m[1].replace(/&/g,'and').replace(/[^a-z]/gi,'').toLowerCase().replace('moreoresmorefun','moreores');
       dependency(id,m[2],true,total);
     }

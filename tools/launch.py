@@ -36,6 +36,7 @@ def build(plan,index,site):
                     raise ValueError('Review Workshop Core pairing')
                 choice['core']=core
             if value in plan['clientOnly']:choice['client']=True
+            if 8175062 in plan['builds'][n]['required']:choice['legacyApi']=True
             choices[k]=choice
         picks[pair]=choices
     packs={}

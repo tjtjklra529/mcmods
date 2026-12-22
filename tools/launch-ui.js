@@ -10,6 +10,7 @@
   };
   const catalog=JSON.parse(document.getElementById('example-data').textContent);
   const sample={
+    legacy:"Loading Minecraft 1.12.2 with Fabric Loader 0.16.14\n- Mod 'Cinder Tyrant' (cindertyrant) 1.1.0 requires any version of mod 'Legacy Fabric API' (legacy-fabric-api), which is missing!",
     loot:"Description: Ticking entity\njava.lang.IllegalStateException: Can not retrieve LootModifierManager until resources have loaded once.\nMinecraft Version: 1.21\nForge: 51.0.33",
     core:"Minecraft Version: 1.20.1\nForge: 47.4.28\nMod ID: 'grandworkshop', Requested by: 'gw_hearthworks', Expected range: '[0.0.1,0.0.2]', Actual version: '[MISSING]'",
     duplicate:"Minecraft Version: 1.21\nNeoForge: 21.0.167\nERROR: fml.modloadingissue.duplicate_mod [gw_companions; a.jar, b.jar]ERROR: fml.modloadingissue.duplicate_mod [gw_signalworks; a.jar, c.jar]",
