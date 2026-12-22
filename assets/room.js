@@ -294,10 +294,10 @@
       else b.nextElementSibling?.focus();
     }
   });
-  function choose(p,fromShelf=false) {
+  function choose(p,{fromShelf=false,layer=high(p)?2:0}={}) {
     clearSearch();
     piece = p;
-    active = high(p) ? 2 : 0;
+    active = layer;
     spinning = erasing = false;
     palette(fromShelf);
     refresh('Choose a '+(active ? 'square overhead.' : 'floor square.'));
@@ -316,7 +316,7 @@
         if (ambiguous(p)) button.title = p.id;
         addModel(button,p);
         make('span',p.design,button);
-        button.addEventListener('click',() => choose(p,true));
+        button.addEventListener('click',() => choose(p,{fromShelf:true}));
       }
     }
     let selected;
@@ -369,7 +369,10 @@
         addModel(button,p);
         make('span','',button);
         button.addEventListener('click',() => {
-          choose(p);
+          // A reused button can change layers as pieces are added, erased or restored.
+          const floor = cells.includes(id), overhead = upper.includes(id);
+          const layer = floor && overhead ? (active === 1 ? undefined : active) : overhead ? 2 : 0;
+          choose(p,{layer});
           map.focus({preventScroll:true});
           $('room-editor').scrollIntoView?.({block:'start'});
         });

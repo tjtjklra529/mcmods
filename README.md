@@ -88,6 +88,8 @@ Keep tools/library-rules.json and tools/hud-rules.json aligned with the reviewed
 
 [Lay out a room](https://mcmods.esmp.app/workshop/room/) on a six by six grid with a second layer two blocks overhead. Search 528 pieces from all 17 collections or start from one of five rooms. Change the view, preview open gates and shutters, and switch the signals and hearths on or off. Copy the room link to keep both layers, the current piece, file, view, switches and recipe method. The materials link counts each occupied square once. It opens the recipe for your selected design if you placed it. Otherwise it opens the first occupied square’s recipe, checking the floor before the overhead layer. Changes to quantities on the recipe page stay separate from the room.
 
+Choose a name under **Your pieces** to keep building on the layer where you placed it. If the design appears on both layers, the planner keeps your current editing layer. From Full view it uses the usual layer for that design.
+
 Models and textures belong to Grand Workshop by Pixistone (TurtleThePro820). All rights reserved. Both tools share the same ordered catalog and file-specific models. Preserve all 528 positions, including the first 80 used by v1 links. A room uses v2 on both layers when either layer includes a newer design. Check variants and recipe routes against each new release. Run node tools/check-room.cjs with jsdom after changes.
 
 ## Grand Workshop materials

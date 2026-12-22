@@ -193,6 +193,53 @@ try{
   check();
   assert.equal(new URL($('bill').href).searchParams.get('piece'),oven);
 }finally{custom.close();}
+// Stock buttons are reused across edits. Their target must follow current occupancy.
+const forge=open(address);
+try{
+  const {d,$,select,clicks,layers,square,check}=forge;
+  const stock=name=>[...$('stock').children].find(b=>b.textContent.includes(name));
+  const choose=(button,layer)=>{
+    button.click();
+    assert.equal(check().layer,layer,button.textContent);
+    assert.equal(d.querySelector('[data-layer="'+layer+'"]').getAttribute('aria-pressed'),'true');
+    assert.ok($('prompt').textContent.startsWith(layer===2?'Overhead':'Floor'));
+    for(const id of ['erase','spin'])assert.equal($(id).getAttribute('aria-pressed'),'false');
+  };
+  const chimney='Fired Brick Chimney Stack',vent='Copper Vent Grille',ring='Copper Pendant Ring';
+  select('example','forge');clicks('load');
+  const original=check();
+  assert.equal(original.cells[1],'gw_hearthworks:fired_brick_tall_stove');
+  assert.equal(original.cells[2],'gw_hearthworks:fired_brick_forge_hearth');
+  for(const [name,i]of [[chimney,1],[vent,2]]){
+    layers(1);choose(stock(name),2);
+    square(i);assert.deepEqual(check().cells,original.cells);
+    square(i+6);assert.equal(check().upper[i+6],original.upper[i]);
+    assert.deepEqual(check().cells,original.cells);
+  }
+  select('file','9366577');clicks('erase');choose(stock(chimney),2);
+  select('file','10268495');clicks('spin');choose(stock(vent),2);
+  const reused=stock(chimney);
+  choose(reused,2);layers(0);square(18);
+  assert.equal(stock(chimney),reused);
+  for(const layer of [0,2,1]){layers(layer);choose(reused,layer===1?0:layer);}
+  layers(2);clicks('erase');
+  for(const i of [1,4,7])square(i);
+  assert.equal(stock(chimney),reused);choose(reused,0);
+  clicks('undo');choose(reused,2);
+  clicks('redo');choose(reused,0);
+  // A ceiling fitting placed on the floor is the reverse case.
+  const pendant=stock(ring);
+  choose(pendant,2);layers(0);square(6);
+  layers(1);choose(pendant,2);clicks('erase');square(19);square(22);
+  assert.equal(stock(ring),pendant);choose(pendant,0);
+  clicks('clear');check();assert.equal($('stock').childElementCount,0);
+  // Search and palette choices still suggest the design's usual layer.
+  select('family','gw_hearthworks');select('finish','Fired Brick');
+  d.querySelector('[data-piece="gw_hearthworks:fired_brick_chimney_stack"]').click();
+  assert.equal(check().layer,0);
+  layers(2);square(3);layers(0);choose(stock(chimney),2);
+  assert.equal(check().cells.filter(Boolean).length,0);
+}finally{forge.close();}
 for(const bad of ['?file=9967528&piece=x','?file=9967528','?file=9967528&piece=gw_storage:walnut_cabinet&view=1']){
   const test=open(address+bad);
   try{
