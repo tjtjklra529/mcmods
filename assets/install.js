@@ -477,6 +477,31 @@
   }
 
   // Match exact reviewed files. Recipes and worktable behavior change independently.
+  function cultivationTip(data, ids, atelier = null) {
+    const selected = [...new Set(Array.from(ids, String))];
+    const kind = id => data.workshop[id]?.[0];
+    if (selected.some(id => kind(id) === 'unlabelled')) return null;
+    const cores = selected.filter(id => kind(id) === 'core');
+    const complete = selected.filter(id => kind(id) === 'complete');
+    const addons = selected.filter(id => data.workshopPairs[id]);
+    const standalone = addons.filter(id => data.ownerByFile[id] === 1700318);
+    if (complete.length + standalone.length !== 1 || cores.length > 1) return null;
+    if (complete.length && (cores.length || addons.length)) return null;
+    const core = cores[0] || null;
+    if (core && !data.workshopPairs[standalone[0]].includes(Number(core))) return null;
+    let file = complete[0] || standalone[0];
+    if (atelier != null) {
+      const pack = data.atelier.find(p => String(p.id) === String(atelier));
+      if (!pack || !complete.length || !pack.files.includes(Number(file))) return null;
+      file = String(pack.id);
+    }
+    const url = data.projects['grand-workshop-cultivation'].guide + '?grow=' + file +
+      (core ? '&core=' + core : '') + '#field-plan';
+    const text = standalone.length && !core ? 'Choose a compatible Core before planting.' :
+      'Aim at the center of a 3 × 3 patch. Sneak to water or plant one plot.';
+    return {file, core, text, url};
+  }
+
   function hearthMatch(data, ids, atelier) {
     const rows = data.hearth.files;
     const selected = [...new Set(Array.from(ids, String))];
@@ -1083,7 +1108,7 @@
     return {matches:identify(pins,candidates || [],file.size,hex), extra:additional?.get(hex)};
   }
   if (typeof document === 'undefined') {
-    module.exports = {shulkerAdvice, extraCatalog, serverOptions, serverPlan, workshopPairs, resolve, identify, catalog, review, findSetups, includedChoice, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, libraryPlatforms, packWarnings, apiConflicts, workshopTips, recyclingTip, hearthTip, cinderStart};
+    module.exports = {shulkerAdvice, extraCatalog, serverOptions, serverPlan, workshopPairs, resolve, identify, catalog, review, findSetups, includedChoice, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, libraryPlatforms, packWarnings, apiConflicts, workshopTips, recyclingTip, hearthTip, cultivationTip, cinderStart};
     return;
   }
   const $ = id => document.getElementById(id);
@@ -1633,6 +1658,18 @@
     message(parent, 'Keep a backup. Test the current files together in a fresh profile before opening a copy of your world.');
   }
 
+  function showCultivation(parent, ids, atelier = null) {
+    const match = cultivationTip(data, ids, atelier);
+    if (!match) return [];
+    const row = node(parent, 'p');
+    row.dataset.cultivationFile = match.file;
+    const title = 'Cultivation · #' + match.file + (match.core ? ' with Core #' + match.core : '');
+    node(row, 'strong', title);
+    row.append(' · ' + match.text + ' ');
+    link(row, 'Plan a field', match.url);
+    return [title + ' · ' + match.text, 'Field planner · ' + match.url];
+  }
+
   function showHearth(parent, ids, atelier = null) {
     const match = hearthMatch(data, ids, atelier);
     if (!match) return [];
@@ -1733,6 +1770,7 @@
     notes.push(...adviceLinks);
     const tips = server ? [] : showWorkshopTips(notice, selectedIds, 'Workshop tips');
     if (!server) tips.push(...showHearth(notice, selectedIds));
+    if (!server) tips.push(...showCultivation(notice, selectedIds));
     if (server) lines.push('Dedicated server · mods folder');
     lines.push('Minecraft '+game.value+' · '+loader.value, rules.text, ...notes, ...tips, '\nRequired downloads');
     for (const n of libraries) {
@@ -1939,6 +1977,7 @@
     showItemAdvice(host, found);
     showWorkshopTips(host, found, 'Workshop tips for your files', !(canPlan && targets.length && !invalid));
     showHearth(host, found);
+    showCultivation(host, found);
     // Infer the game from the selected JARs, independent of the planner menus.
     const games = new Set(targets.map(t => t.split('|')[0]));
     const active = ids.concat(extras.filter(f => f.type === 'hud').map(f => f.id));
@@ -2176,6 +2215,7 @@
       profileRequirements(results, requirements(data, pair, plan), loaderVersion, displayed.size > 0);
       showWorkshopTips(results, required, 'Workshop tips for this export', !plan);
       showHearth(results, required, atelier);
+      showCultivation(results, required, atelier);
       if (plan) showCinderStart(results, required);
       const picked = new Set(plan ? [...plan.mods.map(m => m.id), ...plan.libraries] : []);
       const items = (heading, list, original) => {

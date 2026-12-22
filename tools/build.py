@@ -714,6 +714,47 @@ SERVER_PICKER = json.loads((ROOT / "tools/cinder-server-picker.json").read_text(
 LAMP_PROFILES = json.loads((ROOT / "tools/lamp-profiles.json").read_text(encoding="utf-8"))
 
 
+def cultivation_guides(plan, index):
+    """Keep earlier add-ons on an accepted Core and packs on their own manifests."""
+    packs = {int(p["id"]): p for p in plan["atelier"]}
+    for number, (project, file) in index.items():
+        if file["role"] != "Primary" or file.get("parentId") is not None:
+            continue
+        key = str(number)
+        params = {"grow": number}
+        title = "Plan a Cultivation field"
+        if project["id"] == 1700318:
+            allowed = plan["workshopPairs"][key]
+            (game,), (loader,) = file["gameVersions"], file["loaders"]
+            pair = game + "|" + loader
+            core = plan["rows"][pair]["grand-workshop-core"]
+            if core not in allowed:
+                # The original Forge 1.20.1 release only accepts Core 0.0.1.
+                core, = allowed
+            if plan["workshop"][str(core)][:2] != ["core", pair]:
+                raise ValueError(f"Check the Cultivation Core for #{number}")
+            params["core"] = core
+            title = f"Plan a field with Core #{core}"
+        elif project["id"] == 1700306 and file.get("edition") == "Complete":
+            kind, pair = plan["workshop"][key][:2]
+            if kind != "complete":
+                raise ValueError(f"Check the Cultivation edition for #{number}")
+        elif project["id"] == 1700495:
+            pack = packs[number]
+            pair = pack["pair"]
+            included, = [n for n in pack["files"] if str(n) in plan["workshop"]]
+            if plan["workshop"][str(included)][:2] != ["complete", pair]:
+                raise ValueError(f"Check the Atelier contents for #{number}")
+        else:
+            continue
+        game, loader = pair.split("|")
+        if key not in RELEASE_DIGESTS or file["gameVersions"] != [game] or file["loaders"] != [loader]:
+            raise ValueError(f"Check the Cultivation file for #{number}")
+        target = f"{WIKI}/mods/grand-workshop-cultivation/?{urlencode(params)}#field-plan"
+        yield number, (f'<p class="requirements cultivation-plan"><a href="{h(target)}" '
+                       f'aria-label="{title} for file #{number}">{title}</a></p>')
+
+
 def hearth_guides(plan, index):
     """Keep archived files and client packs on their own recipes and worktable rules."""
     projects = {"standalone": 1700638, "complete": 1700306, "atelier": 1700495}
@@ -1725,6 +1766,8 @@ def main():
         for number, line in runpy.run_path(str(ROOT / "tools" / helper))["build"](plan, file_index, globals()).items():
             notes[number] = notes.get(number, "") + line
     for number, line in hearth_guides(plan, file_index):
+        notes[number] = notes.get(number, "") + line
+    for number, line in cultivation_guides(plan, file_index):
         notes[number] = notes.get(number, "") + line
     for number, line in item_notes(file_index).items():
         notes[number] = notes.get(number, "") + line
