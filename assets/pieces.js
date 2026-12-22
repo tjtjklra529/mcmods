@@ -220,7 +220,7 @@
     $('shape').textContent=p.design.charAt(0)+p.design.slice(1).toLowerCase()+(ambiguous(p)?' ('+p.family+')':'');
     const supplies=extra.map(item=>item==='Chest'?'a plain chest':'one '+item.toLowerCase()).join(' and ');
     $('craft').textContent=(supplies?'Keep '+supplies+' in your inventory. ':'')+
-      'Hold one '+material+' in your main hand and use the worktable while standing. Leave space for the result.';
+      'Hold one '+(material==='Bricks'?'block of bricks':material)+' in your main hand and use the worktable while standing. Leave space for the result.';
     $('command').textContent = '/workshop shape '+p.shape;
     $('file-name').textContent = fileLabel(file);
     $('file-detail').textContent = file.name;

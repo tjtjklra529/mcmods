@@ -46,13 +46,16 @@ function open(link){
     assert.equal($('method').selectedOptions[0].disabled,false);
     assert.equal($('care').hidden,!f.legacyCost);
     assert.equal($('file-link').hash,'#file-'+f.id);
-    assert.equal(new URL($('recipe').href).searchParams.get('file'),String(f.id));
+    const selected=new URL($('recipe').href).searchParams;
+    assert.equal(selected.get('file'),String(f.id));
     if(entries.length){
       const bill=new URL($('bill').href);
       assert.equal(bill.origin+bill.pathname,base+'/workshop/');
       assert.equal(bill.hash,'#materials');
       assert.equal(bill.searchParams.get('file'),String(f.id));
       assert.equal(bill.searchParams.get('method'),$('method').value);
+      const brush=selected.get('piece');
+      assert.equal(bill.searchParams.get('piece'),entries.includes(brush)?brush:entries[0]);
       const want=new Map();
       for(const id of entries)want.set(ids.indexOf(id),(want.get(ids.indexOf(id))||0)+1);
       assert.equal(bill.searchParams.get('list'),(v2?'v2.':'v1.')+[...want].map(([n,k])=>n+'x'+k).join('.'));
@@ -122,7 +125,11 @@ try{
   try{assert.deepEqual(copy.check(),check());assert.equal(copy.$('bill').href,prior);}finally{copy.close();}
   for(const sample of ['tools','path','studio','courtyard','forge']){
     const original=w.location.href;
-    select('example',sample);clicks('load');check();
+    select('example',sample);clicks('load');
+    const {cells,upper}=check();
+    const brush=new URL($('recipe').href).searchParams.get('piece');
+    assert.ok([...cells,...upper].includes(brush),sample+' should start with a placed design');
+    if(sample==='path')assert.equal(brush,'gw_signalworks:limestone_gatepost_lamp');
     const example=w.location.href;
     clicks('undo');check();
     assert.equal($('bill').href,prior);
@@ -142,6 +149,50 @@ try{
     check();
   }
 }finally{first.close();}
+// A room link remembers the brush. The materials link must open a recipe in the order.
+const custom=open(address);
+try{
+  const {w,d,$,clicks,select,layers,square,check}=custom;
+  const lamp='gw_signalworks:limestone_gatepost_lamp', oven='gw_hearthworks:fired_brick_hearth_oven';
+  const current=data.files.find(f=>f.grid&&f.hearth&&f.current);
+  const earlier=data.files.find(f=>!f.grid&&!f.hearth&&!f.current);
+  const order=(piece,version,method)=>{
+    check();
+    assert.equal(new URL(w.location.href).searchParams.get('piece'),oven);
+    assert.equal(new URL($('recipe').href).searchParams.get('piece'),oven);
+    const url=new URL($('bill').href);
+    assert.equal(url.searchParams.get('piece'),piece);
+    assert.ok(url.searchParams.get('list').startsWith(version+'.'));
+    assert.equal(url.searchParams.get('method'),method);
+    const page=new JSDOM(recipes,{url:url.href,runScripts:'outside-only'});
+    try{
+      page.window.drawWorkshopPiece=()=>true;
+      for(const name of ['piece-list','pieces'])page.window.eval(read('assets/'+name+'.js'));
+      const field=id=>page.window.document.getElementById(id);
+      assert.equal(field('piece').value,piece);
+      assert.equal(field('release').value,$('file').value);
+      assert.equal(field('list-method').value,method);
+      assert.equal(field('list-warn').hidden,true);
+      assert.equal(field('list-plan').hidden,false);
+    }finally{page.window.close();}
+  };
+  select('example','path');clicks('load');
+  select('file',String(current.id));select('method','grid');
+  select('family','gw_hearthworks');select('finish','Fired Brick');
+  d.querySelector('[data-piece="'+oven+'"]').click();
+  order(lamp,'v1','grid');
+  layers(2);square(0);order(oven,'v2','direct');
+  select('file',String(earlier.id));order(oven,'v2','table');
+  clicks('erase');square(0);order(lamp,'v1','table');
+  clicks('undo');order(oven,'v2','table');
+  clicks('redo');order(lamp,'v1','table');
+  clicks('clear');check();
+  layers(2);square(12);
+  select('family','gw_signalworks');select('finish','Limestone');
+  d.querySelector('[data-piece="'+lamp+'"]').click();
+  check();
+  assert.equal(new URL($('bill').href).searchParams.get('piece'),oven);
+}finally{custom.close();}
 for(const bad of ['?file=9967528&piece=x','?file=9967528','?file=9967528&piece=gw_storage:walnut_cabinet&view=1']){
   const test=open(address+bad);
   try{

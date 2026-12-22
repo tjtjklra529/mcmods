@@ -136,7 +136,9 @@ window.workshopRoomPlan = function (data) {
       for (const id of layer) if (occupied(id)) counts.set(id, (counts.get(id) || 0) + 1);
     }
     if (!counts.size) return null;
-    const url = link('/workshop/', file, piece);
+    // Keep an unplaced selection in the room, but open a recipe the builder needs.
+    const recipe = counts.has(piece.id) ? piece : designs.get(counts.keys().next().value);
+    const url = link('/workshop/', file, recipe);
     const entries = [...counts].map(([id, n]) => numbers.get(id) + 'x' + n);
     url.searchParams.set('list', route.prefix + entries.join('.'));
     url.searchParams.set('method', method);
