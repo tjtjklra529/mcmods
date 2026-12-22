@@ -4,6 +4,14 @@ The download directory for Pixistone (TurtleThePro820) lives at [mcmods.esmp.app
 
 The site serves ordinary HTML through GitHub Pages. Each file has a CurseForge download, changelog, Minecraft versions and loader information. Companion files link to the server or mod release they belong to. Search and filters run in the browser.
 
+## Switch editions
+
+Choose the full mod or the server plugin on the Cinder Tyrant, Heedless Horticulture and Useful Stuff project pages. Useful Stuff also has a separate server resource pack. The links use exact published version and platform pairs. A missing version opens an explicitly labeled list of alternatives. Paste a sibling file ID or its CurseForge link to jump to that specific file. Players joining the Cinder Tyrant plugin can use a vanilla client. The optional Heart HUD is a separate client download.
+
+The install planner also offers Grand Workshop Complete for game and loader combinations that lack a requested standalone collection. Preview it in the version finder or choose it on a matching plan. This replaces separate Workshop files only after the player asks. It keeps unrelated mods selected. Recheck the embedded module and file hashes whenever a new edition is added.
+
+Run node tools/check-editions.cjs, node tools/check-hud-options.cjs and node tools/check-included-choice.cjs with jsdom after rebuilding.
+
 ## Read a launch log
 
 Open [Launch help](https://mcmods.esmp.app/launch/) for one English log or crash report. The browser worker checks a local file or pasted excerpt. Only known categories, catalog references, line numbers and limited version data leave the worker. The copy button includes the suggested steps and public links. Players can keep the complete log private.

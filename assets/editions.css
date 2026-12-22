@@ -1,0 +1,57 @@
+/* Sibling projects, before the edition-specific tools and downloads. */
+.edition-paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr));
+  align-items: stretch;
+  gap: 1px;
+  padding: 1px;
+  margin: 0 0 1.65rem;
+  background: var(--rule);
+  border-radius: .65rem;
+}
+.edition-paths a:is([href]) {
+  display: flex;
+  font-weight: 480;
+  gap: .85rem;
+  padding: 1rem 1.25rem;
+  background: var(--card);
+  text-decoration: none;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.edition-paths a:first-child { border-radius: .6rem 0 0 .6rem; }
+.edition-paths a:last-child { border-radius: 0 .6rem .6rem 0; }
+.edition-paths a:not([aria-current]):hover { background: var(--tint); }
+.edition-paths a[aria-current] { background: var(--forest); color: var(--card); text-decoration: none; }
+.edition-paths a:focus-visible { z-index: 1; }
+.edition-paths svg {
+  flex: none;
+  margin-top: .2rem;
+  stroke: currentColor;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 1.7;
+  color: var(--copper);
+}
+.edition-copy { display: flex; flex-direction: column; font-size: .92rem; line-height: 1.46; gap: .3rem; }
+.edition-copy strong { font-size: 1.07rem; font-weight: 780; }
+.edition-action { margin-top: auto; padding-top: .25rem; font-size: .86rem; font-weight: 700; color: var(--copper); }
+.edition-paths [aria-current] :is(svg,.edition-action) { color: var(--lime); }
+.edition-paths a:not([aria-current]) .edition-action::after { content: ' →'; }
+.edition-paths a:not([aria-current]):hover .edition-action { text-decoration: underline; text-underline-offset: .2em; }
+.edition-note { color: var(--muted); font-size: .94rem; margin: -.7rem 0 1.7rem; }
+.edition-help { display: flex; flex-wrap: wrap; gap: .7rem 1.5rem; font-weight: 700; }
+@media (max-width: 62rem) {
+  .edition-paths:has(a:nth-child(3)) { grid-template-columns: 1fr; }
+  .edition-paths:has(a:nth-child(3)) a { border-radius: 0; }
+  .edition-paths:has(a:nth-child(3)) a:first-child { border-radius: .6rem .6rem 0 0; }
+  .edition-paths:has(a:nth-child(3)) a:last-child { border-radius: 0 0 .6rem .6rem; }
+}
+@media (max-width: 41rem) {
+  .edition-paths { grid-template-columns: 1fr; }
+  .edition-paths a[href] { gap: .65rem; padding: .8rem 1rem; }
+  .edition-copy { font-size: .89rem; gap: .18rem; }
+  .edition-paths a:first-child { border-radius: .6rem .6rem 0 0; }
+  .edition-paths a:last-child { border-radius: 0 0 .6rem .6rem; }
+}

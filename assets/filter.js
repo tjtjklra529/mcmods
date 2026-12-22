@@ -210,6 +210,77 @@
     return filesByName.get(query) || [...(filesByTitle.get(titleKey(query)) || [])]
       .filter(id => !packIds.has(id)).map(id => filesByNumber.get(id));
   }
+  // Edition links target other projects. Only carry a game/loader pair that
+  // actually exists on that page, and never turn a mod loader into a server.
+  const editionData = document.getElementById('edition-links');
+  const siblings = editionData ? JSON.parse(editionData.textContent) : [];
+  const editionLinks = [...document.querySelectorAll('[data-edition-target]')];
+  function updateEditions(game, loader, conflict, lookup, requestedRows) {
+    if (!editionLinks.length) return;
+    const hint = document.querySelector('[data-edition-help]');
+    if (hint) hint.remove();
+    const curse = curseFileLink(lookup);
+    const number = /^#?(\d{6,})$/.exec(lookup)?.[1];
+    // An exact release on this page can pin one game. Multi-version files
+    // must not silently choose their first patch.
+    const pinned = requestedRows?.size === 1 ? document.getElementById('file-'+[...requestedRows][0])
+      : !lookup && /^#file-\d+$/.test(location.hash) ? document.getElementById(location.hash.slice(1)) : null;
+    const knownGames = pinned && !pinned.hidden ? pinned.dataset.game?.split('|') : null;
+    if (!game && knownGames?.length === 1) game = knownGames[0];
+    const server = ['Bukkit','CraftBukkit','Paper','Spigot'].includes(loader);
+    for (const link of editionLinks) {
+      const other = siblings[Number(link.dataset.editionTarget)];
+      const url = new URL(other.path, location.origin);
+      url.hash = 'files';
+      let label = 'See files', offer = '';
+      const named = lookup && !curse && !number ? Object.keys(other.files).filter(id => other.files[id][0] === lookup) : [];
+      const id = curse ? (curse[1] === other.source ? curse[2] : null) : number || (named.length === 1 && named[0]);
+      const exact = id && Object.hasOwn(other.files,id);
+      const platform = loader && (other.mod ? !server : server) ? loader : '';
+      const versions = Object.hasOwn(other.versions,game) ? other.versions[game] : null;
+      const title = link.querySelector('strong').textContent;
+      if (!conflict && exact) {
+        url.searchParams.set('q',id);
+        url.hash = 'file-'+id;
+        label = 'File #'+id;
+        offer = title+' · Open file #'+id;
+        if (game && !other.files[id][1].includes(game)) {
+          label += ' · Different version';
+          offer += ' (different version)';
+        }
+      } else if (!conflict && game && !versions) {
+        label = 'No '+game+' file · See all versions';
+      } else if (!conflict) {
+        if (game) url.searchParams.set('game',game);
+        const supported = platform && (versions ? versions.includes(platform)
+          : Object.values(other.versions).some(values => values.includes(platform)));
+        if (supported) url.searchParams.set('loader',platform);
+        if (other.primary) url.searchParams.set('role','Primary');
+        if (platform && !supported) {
+          label = 'No '+platform+' match · '+(game ? 'See '+game+' options' : 'See all platforms');
+        } else if (game || supported) {
+          const suffix = [game, supported && platform].filter(Boolean).join(' · ');
+          label = 'See '+suffix;
+          if (supported && !number && !curse && !/\.(?:jar|zip)$/.test(lookup)) offer = title+' · '+suffix;
+        }
+      }
+      link.href = url.pathname + url.search + url.hash;
+      link.querySelector('.edition-action').textContent = label;
+      if (offer && !empty.hidden) {
+        let line = document.querySelector('[data-edition-help]');
+        if (!line) {
+          line = document.createElement('p');
+          line.dataset.editionHelp = '';
+          line.className = 'edition-help';
+          empty.after(line);
+        }
+        const take = document.createElement('a');
+        take.href = link.href;
+        take.textContent = offer;
+        line.append(take);
+      }
+    }
+  }
   function filePlatformLabel(pairs) {
     const loadersByGame = new Map();
     for (const [game, loader] of pairs) {
@@ -708,6 +779,7 @@
         empty.hidden = true;
       }
     }
+    updateEditions(selectedGame, selectedLoader, conflict, lookup, requestedRows);
     let guide = document.querySelector('[data-runtime-help]');
     if (guide) guide.remove();
     if (!empty.hidden && !conflict && selectedGame && selectedLoader === 'Fabric' &&

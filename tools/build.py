@@ -753,6 +753,73 @@ def passageways_guide(project, file):
     return f'<p class="requirements gate-plan"><a href="{h(target)}">Plan Passageways gates and trim</a></p>'
 
 
+# Reviewed Server Edition client files, in Minecraft version order.
+# Versions 1.21.4 and 1.21.5 use HUD 0.0.2, which clears the hotbar border.
+SERVER_HEART_HUDS = {
+    ("1.20.1",): (9747631, 9859252),
+    ("1.21.1",): (9861382, 9967064),
+    ("1.21.3",): (10226097,),
+    ("1.21.4",): (9979170,),
+    ("1.21.5",): (9979172,),
+    ("1.21.6",): (9977946,),
+    ("1.21.7", "1.21.8"): (9979632,),
+    ("1.21.9", "1.21.10"): (9981268,),
+    ("1.21.11",): (10227275,),
+}
+
+
+def server_hud_options(plugin, file_index):
+    if str(plugin["id"]) not in SERVER_PICKER:
+        return ""
+    games = tuple(sorted(plugin["gameVersions"], key=natural))
+    options = SERVER_HEART_HUDS.get(games, ())
+    previous = plugin.get("optionalHudFileId") or plugin.get("compatibleHudFileId")
+    if previous and previous not in options:
+        raise ValueError(f"Check the Server Edition HUD recommendation for {plugin['id']}")
+    if not options:
+        return ('<p class="requirements ct-hud">No matching Heart HUD for this version. '
+                'You can play without it.</p>')
+    choices = []
+    for fid in options:
+        owner, hud = file_index[fid]
+        key = str(fid)
+        if (owner["id"] != 1823067 or key not in SERVER_PICKER or SERVER_PICKER[key] != RELEASE_DIGESTS.get(key)
+                or hud["role"] != "Optional client HUD" or hud["environments"] != ["Client"]
+                or hud["channel"] != "Release" or tuple(sorted(hud["gameVersions"], key=natural)) != games
+                or not hud["downloadUrl"].endswith("/download/" + key)):
+            raise ValueError(f"Check Server Edition client file {fid}")
+        loader, = hud["loaders"]
+        label = h(loader) + (" HUD 0.0.2" if hud.get("hotbarBorderFixed") else " HUD")
+        choice = f'<a href="{url(hud["downloadUrl"])}">{label}</a>'
+        if loader == "Fabric":
+            dep, = hud["dependencies"]
+            if dep["projectId"] != 306612 or dep["relation"] != "Required dependency":
+                raise ValueError(f"Check Fabric API for HUD {fid}")
+            apis = []
+            for game in games:
+                entry = dep["filesByGame"][game] if len(games) > 1 else dep
+                api = entry["fileUrl"]
+                if api != f'https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/{entry["fileId"]}':
+                    raise ValueError(f"Check Fabric API for HUD {fid} on {game}")
+                scope = ""
+                label = "Fabric API"
+                if len(games) > 1:
+                    pairs = [f"{g}~{l}" for g, l in version_pairs(plugin) if g == game]
+                    scope = " " + attrs(companion=pairs)
+                    label += " for " + h(game)
+                target = url(api.replace("/files/", "/download/"))
+                apis.append(f'<a{scope} href="{target}">{label}</a>')
+            if len(apis) == 1:
+                choice += " with " + apis[0]
+            else:
+                choice += " needs one matching API build. " + " ".join(apis)
+        choices.append(choice)
+    note = " Remove HUD 0.0.1 first." if any(fid in (9979170, 9979172) for fid in options) else ""
+    return ('<p class="requirements ct-hud"><strong>Optional Heart HUD.</strong> '
+            'Install only one HUD in your client’s <code>mods/</code> folder. '
+            + " or ".join(choices) + "." + note + "</p>")
+
+
 def server_picker(file):
     # Only route files recognized by the dedicated artwork and HUD checker.
     key = str(file["id"])
@@ -1178,8 +1245,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             _, hud = file_index[f["compatibleHudFileId"]]
             _, source = file_index[f["serverSourceFileId"]]
             assert source["parentId"] == f["id"] and hud["parentId"] == f.get("clientAssetsParentFileId",f["previousServerFileId"])
-            requires += (f'<p><a href="{url(source["downloadUrl"])}">Editable server source</a> · '
-                         f'<a href="{url(hud["downloadUrl"])}">Optional Fabric Heart HUD</a></p>')
+            requires += f'<p><a href="{url(source["downloadUrl"])}">Editable server source</a></p>'
+        requires += server_hud_options(f, file_index)
     includes = "<p>Included in this download · " + ", ".join(included) + "</p>" if included else ""
     if f.get("standaloneNativeServer") and f.get("serverSourceFileId"):
         _, editable = file_index[f["serverSourceFileId"]]
@@ -1202,8 +1269,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
     if hud_id := f.get("optionalHudFileId"):
         owner, hud = file_index[hud_id]
         assert hud["role"] == "Optional client HUD" and hud["parentId"] == f["id"]
-        requires += (f'<p><a href="{url(hud["downloadUrl"])}">Optional Fabric Heart HUD</a> for players. '
-                     f'<a href="{local_route(owner)}#file-{hud_id}">Client requirements</a> · '
+        requires += (f'<p><a href="{local_route(owner)}#file-{hud_id}">Client requirements</a> · '
                      f'<a href="{WIKI}{h(hud["hudGuide"])}">Install the HUD</a></p>')
     if hud_source_id := f.get("hudSourceFileId"):
         _, editable = file_index[hud_source_id]
@@ -1467,6 +1533,9 @@ CARRY_UPGRADE = (
 )
 
 
+EDITION_PANEL = runpy.run_path(str(ROOT / "tools/editions.py"))["panel"]
+
+
 def project_page(p, names, collection_section, file_index, checklists, runtimes, requirements, notes):
     files = sorted(p["files"], key=lambda f: (f["role"] == "Primary", f["role"] != "Source", f["date"], f["id"]), reverse=True)
     channels = [c for c in ("Release", "Beta", "Alpha") if any(f["channel"] == c for f in files)]
@@ -1478,6 +1547,7 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
     if p["id"] == 1700306:
         selects += options("edition", "Workshop edition", ["Complete", "Core"], "All editions")
     panel = extra_head = ""
+    edition_links, edition_style = EDITION_PANEL(p, names, globals())
     summary = intro(p)
     if p["id"] == 1823067:
         panel, extra_head = SERVER_HEARTS["panel"]()
@@ -1526,10 +1596,10 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
     )
     body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / {h(p["name"])}</p><header class="project-head">{cover(p, True)}<div>
 <p class="kind">{h(label(p["kind"]))}</p><h1>{h(p["name"])}</h1><p class="intro">{h(summary)}</p>{upgrade}
-<div class="action-set"><a class="text-link" href="{h(guide)}">Installation and guide</a><a class="text-link" href="{url(p["projectUrl"])}">CurseForge project</a>{planner}{trip_link}{room_link}{pairing_link}{horizon_link}{practice_link}</div></div></header>{panel}
+<div class="action-set"><a class="text-link" href="{h(guide)}">Installation and guide</a><a class="text-link" href="{url(p["projectUrl"])}">CurseForge project</a>{planner}{trip_link}{room_link}{pairing_link}{horizon_link}{practice_link}</div></div></header>{edition_links}{panel}
 <section class="library" id="files"><div class="section-heading"><h2>Downloads</h2><p class="total" role="status" data-count="file">{file_count(len(files))}</p></div>{controls}
 <p class="empty" data-empty hidden>No files match these filters.</p>{native_result() if horizon_link else ""}<ul class="files">{"".join(file_row(f,names,file_index,checklist=checklists.get(f["id"], ""),runtime=runtimes.get(f["id"]),requirements=requirements.get(f["id"]),note=notes.get(f["id"], "")) for f in files)}</ul></section>{collection_section}'''
-    return page(p["name"] + " downloads", summary, local_route(p), body, preview=cover_preview(p), extra_head=extra_head)
+    return page(p["name"] + " downloads", summary, local_route(p), body, preview=cover_preview(p), extra_head=extra_head+edition_style)
 
 
 def download_library(projects, names, file_index, plugins=False):

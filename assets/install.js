@@ -82,6 +82,23 @@
     return matches;
   }
 
+  // Keep the all-in-one edition separate from exact standalone matches.
+  // The catalog check verifies every included module against this file's hash.
+  function includedChoice(data, target, selection) {
+    const options = data.rows[target];
+    if (!options?.[complete]) return;
+    const id = options[complete], edition = data.workshop?.[id];
+    if (edition?.[0] !== 'complete' || edition[1] !== target || !data.builds[id]) return;
+    const keys = [...new Set(selection)];
+    if (keys.some(key => !Object.hasOwn(data.projects, key))) return;
+    const addons = keys.filter(isAddon);
+    if (!addons.some(key => !options[key])) return;
+    const keep = keys.filter(key => key !== core && key !== complete && !isAddon(key));
+    const next = [...keep, complete];
+    if (!resolve(data, target, next).mods) return;
+    return {target, next, addons};
+  }
+
   // Offer only explicit changes to the draft, never silent replacements or downgrades.
   function alternatives(data, selection) {
     const keep = new Set(selection);
@@ -1066,7 +1083,7 @@
     return {matches:identify(pins,candidates || [],file.size,hex), extra:additional?.get(hex)};
   }
   if (typeof document === 'undefined') {
-    module.exports = {shulkerAdvice, extraCatalog, serverOptions, serverPlan, workshopPairs, resolve, identify, catalog, review, findSetups, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, libraryPlatforms, packWarnings, apiConflicts, workshopTips, recyclingTip, hearthTip, cinderStart};
+    module.exports = {shulkerAdvice, extraCatalog, serverOptions, serverPlan, workshopPairs, resolve, identify, catalog, review, findSetups, includedChoice, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, libraryPlatforms, packWarnings, apiConflicts, workshopTips, recyclingTip, hearthTip, cinderStart};
     return;
   }
   const $ = id => document.getElementById(id);
@@ -1145,7 +1162,53 @@
     $('find').querySelector('summary').focus();
     $('find').scrollIntoView?.({block:'start'});
   }
+  function includedNote(choice) {
+    const names = choice.addons.map(key => projects[key].name.replace(/^Grand Workshop:? /,''));
+    return 'Grand Workshop Complete bundles all 19 collections, including ' +
+      new Intl.ListFormat('en').format(names) + '. One file replaces Core and the separate Workshop add-ons.';
+  }
+  function useComplete(list, choice) {
+    list.clear();
+    for (const key of choice.next) list.add(key);
+  }
+  function includedPreview(preferCurrent) {
+    const section = $('find-included');
+    const previous = preferCurrent ? '' : $('find-included-target')?.value;
+    section.replaceChildren();
+    section.hidden = true;
+    if (invalid || draft.has(complete) || ![...draft].some(isAddon)) return;
+    const choices = plans.filter(([target]) => !findLoader.value || target.split('|')[1] === findLoader.value)
+      .map(([target]) => includedChoice(data, target, draft)).filter(Boolean);
+    if (!choices.length) return;
+    section.hidden = false;
+    node(section,'summary','More versions with Grand Workshop Complete');
+    message(section,includedNote(choices[0]));
+    const label = node(section,'label','Other setups with Complete');
+    const menu = node(label,'select');
+    menu.id = 'find-included-target';
+    menu.autocomplete = 'off';
+    for (const {target} of choices) menu.add(new Option(target.replace('|',' · '),target));
+    for (const want of [previous,pair()]) {
+      if (choices.some(c => c.target === want)) {menu.value = want;break;}
+    }
+    const preview = node(section,'button','Preview Complete','plain');
+    preview.id = 'find-included-preview';
+    preview.type = 'button';
+    preview.addEventListener('click',() => {
+      const choice = choices.find(c => c.target === menu.value);
+      if (!choice || !section.contains(preview)) return;
+      useComplete(draft,choice);
+      editDraft();
+      findTarget.value = choice.target;
+      previewMatch();
+      findTarget.focus();
+    });
+  }
   function setupFinder() {
+    const included = document.createElement('details');
+    included.id = 'find-included';
+    included.className = 'find-limit';
+    $('find-options').after(included);
     const main = keys.filter(k => !k.startsWith('grand-workshop-'));
     const workshop = [complete,core,...keys.filter(isAddon)];
     for (const [title,group] of [['Mods',main],['Grand Workshop',workshop]]) {
@@ -1230,6 +1293,7 @@
     updateTargets(preferCurrent);
   }
   function updateTargets(preferCurrent = false) {
+    includedPreview(preferCurrent);
     const previous = preferCurrent ? pair() : findTarget.value;
     const plans = matches.filter(m => !findLoader.value || m.target.split('|')[1] === findLoader.value);
     findTarget.replaceChildren();
@@ -1264,8 +1328,12 @@
     if (host.checked) notes.unshift('Dedicated server ·');
     files.textContent = total ? notes.join(' ') : 'Player only. No server downloads needed.';
     $('find-runtime').textContent = requirements(data, match.target, preview)?.text || '';
-    const removed = [...selected].filter(k => !draft.has(k) && !(k === core && autoCore));
-    if (removed.length) change.textContent = 'This would remove '+removed.map(k => projects[k].name).join(' + ')+' from your plan.';
+    const replaced = [...selected].filter(k => draft.has(complete) && (k === core || isAddon(k)));
+    const removed = [...selected].filter(k => !draft.has(k) && !(k === core && autoCore) && !replaced.includes(k));
+    if (replaced.length) change.textContent = 'Complete includes '+new Intl.ListFormat('en').format(
+      replaced.map(k => projects[k].name.replace(/^Grand Workshop:? /,'')))+'. You can leave out the separate files.';
+    if (removed.length) change.textContent += (replaced.length ? ' ' : '') +
+      'This would remove '+removed.map(k => projects[k].name).join(' + ')+' from your plan.';
     action.textContent = 'Use '+platform+' '+version;
   }
   function planURL() {
@@ -1719,8 +1787,16 @@
       node(notice,'h3','Choose a supported setup');
       message(notice,'Use the version and loader menus above to find the available files.');
     } else if (result.missing) {
-      node(notice,'h3','No matching file for part of this list');
-      message(notice,'Switch version or loader, or remove the unavailable choices.');
+      const choice = includedChoice(data,pair(),selected);
+      if (choice) {
+        node(notice,'h3','Available in Grand Workshop Complete');
+        message(notice,includedNote(choice));
+        const label = selected.has(complete) ? 'Keep Complete' : 'Use Complete';
+        button(notice,label+' for '+loader.value+' '+game.value,() => useComplete(selected,choice)).id = 'use-included';
+      } else {
+        node(notice,'h3','No matching file for part of this list');
+        message(notice,'Switch version or loader, or remove the unavailable choices.');
+      }
       for (const key of result.missing) button(notice,'Remove '+projects[key].name,() => selected.delete(key));
     } else if (result.overlap) {
       node(notice,'h3','Choose one Workshop edition');
