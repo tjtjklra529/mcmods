@@ -811,7 +811,7 @@ def passageways_guide(project, file):
         return ""
     edition = {1700457: "standalone", 1700306: "complete", 1700495: "atelier"}.get(project["id"])
     if (not edition or profile["edition"] != edition or profile["sha256"] != RELEASE_DIGESTS.get(key)
-            or file["role"] != "Primary" or file.get("parentId") is not None or file["channel"] != "Release"
+            or file["role"] != "Primary" or file.get("parentId") is not None or file["channel"] != profile.get("channel", "Release")
             or file["gameVersions"] != [profile["game"]] or file["loaders"] != [profile["loader"]]
             or (edition == "complete" and file.get("edition") != "Complete")):
         raise ValueError(f"Check the Passageways guide entry for {key}")
@@ -819,7 +819,8 @@ def passageways_guide(project, file):
     if edition == "complete":
         params["edition"] = "Complete"
     target = f"{WIKI}/mods/grand-workshop-passageways/?{urlencode(params)}#gate-list"
-    return f'<p class="requirements gate-plan"><a href="{h(target)}">Plan Passageways gates and trim</a></p>'
+    care = "Store named or customized ingredients first. This worktable can use them up. " if profile.get("unprotected") else ""
+    return f'<p class="requirements gate-plan">{care}<a href="{h(target)}">Plan Passageways gates and trim</a></p>'
 
 
 # Reviewed Server Edition client files, in Minecraft version order.
@@ -1724,7 +1725,7 @@ def collection_downloads(project, verified, notes):
         requirement = f' · <a href="{url(library["url"])}">{h(library["label"])}</a>' if library else ''
         title = f'Minecraft {game} · {loader} · Complete {build["version"]}' if build.get("version") else f'Minecraft {game} · {loader}'
         choices.append(f'''<li class="file" id="file-{release["id"]}" data-record {attrs(game=game, loader=loader)}>
-<div><h3>{h(title)}</h3><p class="meta">{h(build["runtime"])}{requirement}</p>{notes.get(release["id"], "")}</div>
+<div><h3>{h(title)}</h3><p class="meta">{h(build["runtime"])}{requirement}</p>{notes.get(release["id"], "")}{passageways_guide(project,release)}</div>
 <a class="button" aria-label="Download Complete for {h(title)}" href="{url(release["downloadUrl"])}">Download Complete</a>
 <details><summary>File details</summary><p>{h(release["filename"])}</p>{release_check(release)}<a href="{url(release["pageUrl"])}">Changelog on CurseForge</a></details></li>''')
     selector = options("game","Minecraft version",sorted({b["game"] for b in builds},key=natural,reverse=True),"All versions")
