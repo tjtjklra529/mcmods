@@ -134,6 +134,78 @@ for (const n of ['0','1.1','-5','4097','']) {set('amount',n);assert.ok($('plan')
 for (const query of ['file=9999999','file=9025143&recipe=cracked_limestone_bricks_from_smelting_polished_limestone_bricks','recipe=unknown','recipe=__proto__']) {
   const test=visit(query);assert.ok(test.$('recipe').hidden && !test.$('error').hidden);test.w.close();
 }
+// Exercise all ordered recipe-set pairs. A search result is never a substitute
+// for the requested item when switching to a different installed file.
+const releases=Object.keys(book.sets).map(key=>records.files.filter(f=>f.book===key));
+let changedIngredients=0,unavailable=0,checked=0;
+const cracked='cracked_limestone_bricks_from_smelting_';
+for (const from of releases) for (const to of releases) {
+  const first=from[0],last=to[0],source=book.sets[first.book],target=book.sets[last.book];
+  for (const [k,filter] of [['bundle','bundle'],[cracked+'smooth_limestone_bricks','limestone'],
+      [cracked+'polished_limestone_bricks','limestone'],['ceramic_cream',
+        source.ceramic_cream.slots.includes('#minecraft:leaves')?'leaves':'litter']]) {
+    if (!source[k]) continue;
+    const view=visit('file='+first.id+'&recipe='+k+'&amount=17');
+    const {w,$,set}=view;
+    set('search',filter);
+    assert.equal($('item').value,k);
+    const oldName=$('item').selectedOptions[0].textContent;
+    set('file',last.id);
+    assert.equal($('search').value,'');
+    assert.equal($('amount').value,'17');
+    const args=new URLSearchParams(w.location.search);
+    assert.equal(args.get('file'),String(last.id));
+    assert.equal(args.get('recipe'),k);
+    assert.equal(args.get('amount'),'17');
+    if (target[k]) {
+      assert.equal($('item').value,k);
+      assert(!$('recipe').hidden && $('error').hidden);
+      assert.equal($('source').href,last.url);
+      const link=new URL($('trip').href);
+      assert.equal(link.searchParams.get('make'),k+'~17');
+      assert.equal(link.searchParams.get('file'),String(last.id));
+      if (k==='ceramic_cream') {
+        const leaves=target[k].slots.includes('#minecraft:leaves');
+        if (leaves!==(filter==='leaves')) changedIngredients+=from.length*to.length;
+        assert.match($('list').textContent,leaves?/51Any leaves/:/51Leaf Litter/);
+        $('copy').click();
+        assert($('text').value.includes(leaves?'51 × Any leaves':'51 × Leaf Litter'));
+      }
+    } else {
+      unavailable+=from.length*to.length;
+      assert($('recipe').hidden && !$('error').hidden);
+      assert($('error').textContent.includes(oldName) && $('error').textContent.includes('#'+last.id));
+      assert.equal($('item').value,'');
+      assert($('item').selectedOptions[0].disabled);
+      assert($('copy').disabled && $('share').disabled && !$('trip').hasAttribute('href'));
+      const replay=visit(args.toString());
+      assert(replay.$('recipe').hidden && replay.$('error').textContent.includes(oldName));
+      replay.w.close();
+    }
+    set('file',first.id);
+    assert.equal($('item').value,k);
+    assert(!$('recipe').hidden && $('error').hidden);
+    assert.equal($('amount').value,'17');
+    assert.equal($('source').href,first.url);
+    assert(!$('copy').disabled && !$('share').disabled);
+    w.close();
+    checked++;
+  }
+}
+assert.equal(checked,75);
+assert.equal(changedIngredients,800);
+assert.equal(unavailable,474);
+for(const suffix of ['file=9025143','recipe=bindle','amount=7']) {
+  const {w,$,set}=visit('file=9860852&recipe=bundle&amount=17&'+suffix);
+  assert($('recipe').hidden && !$('error').hidden && $('copy').disabled);
+  assert.match($('error').textContent,/repeats/);
+  set('file','9856531');
+  assert($('recipe').hidden);
+  set('item','rope_ladder');
+  assert(!$('recipe').hidden && $('error').hidden && !$('copy').disabled);
+  w.close();
+}
+Object.assign(totals,{switchCases:checked,changedIngredients,unavailable});
 assert.deepEqual(errors,[]);
 w.close();
 console.log(JSON.stringify(totals));

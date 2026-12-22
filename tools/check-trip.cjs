@@ -144,5 +144,67 @@ for (const q of ['?file=0','?make=steel_block~1','?file=9856531&file=9856531','?
   assert.match($('change').textContent,/Remove/);
   w.close();
 }
+// Pending choices must stay independent of orders and supplies on file changes.
+const releases=Object.keys(book.sets).map(key=>data.files.filter(f=>f.book===key));
+const cracked='cracked_limestone_bricks_from_smelting_';
+report.switchCases=report.unavailable=0;
+for (const from of releases) for (const to of releases) {
+  const first=from[0],last=to[0],source=book.sets[first.book],target=book.sets[last.book];
+  for (const key of ['bundle',cracked+'smooth_limestone_bricks',cracked+'polished_limestone_bricks','ceramic_cream']) {
+    if(!source[key])continue;
+    const {w,$,el,set}=open('?file='+first.id+'&make=rope_ladder~5&have=minecraft:stick~2');
+    const original=w.location.href;
+    set($('item'),key,'change');
+    set($('amount'),17);
+    const label=$('item').selectedOptions[0].textContent;
+    set($('file'),last.id,'change');
+    const btn=el('#add button');
+    assert.equal($('amount').value,'17');
+    const shared=api.decode(data,w.location.search);
+    assert.equal(shared.file.id,last.id);
+    assert.deepEqual([...shared.orders],[['rope_ladder',5]]);
+    assert.deepEqual([...shared.stock],[['minecraft:stick',2]]);
+    if (target[key]) {
+      assert.equal($('item').value,key);
+      assert(!btn.disabled && $('pick-error').hidden);
+      btn.click();
+      assert.equal(api.decode(data,w.location.search).orders.get(key),17);
+      assert.equal(el('[data-id="minecraft:stick"] input').value,'2');
+    } else {
+      report.unavailable+=from.length*to.length;
+      const before=w.location.href;
+      assert.equal($('item').value,'');
+      assert($('item').selectedOptions[0].disabled && btn.disabled);
+      assert.match($('item').getAttribute('aria-describedby'),/pick-error/);
+      assert(!$('pick-error').hidden && $('pick-error').textContent.includes(label));
+      assert($('pick-error').textContent.includes('#'+last.id));
+      set($('amount'),18);
+      assert(!$('pick-error').hidden);
+      btn.click();
+      $('add').dispatchEvent(new w.Event('submit',{cancelable:true}));
+      assert.equal(w.location.href,before);
+      assert.equal($('orders').children.length,1);
+      $('undo').click();
+      assert.equal(w.location.href,original);
+      assert.equal($('item').value,key);
+      assert.equal($('amount').value,'17');
+      assert(!btn.disabled && $('pick-error').hidden);
+      set($('file'),last.id,'change');
+      set($('file'),first.id,'change');
+      assert.equal($('item').value,key);
+      set($('file'),last.id,'change');
+      set($('item'),'diamond_chisel','change');
+      assert(!btn.disabled && $('pick-error').hidden);
+      assert(!$('item').hasAttribute('aria-describedby'));
+      btn.click();
+      assert.equal(api.decode(data,w.location.search).orders.get('diamond_chisel'),17);
+      assert.equal(api.decode(data,w.location.search).orders.get('rope_ladder'),5);
+    }
+    report.switchCases++;
+    w.close();
+  }
+}
+assert.equal(report.switchCases,75);
+assert.equal(report.unavailable,474);
 assert.deepEqual(errors,[]);
 console.log(JSON.stringify(report));

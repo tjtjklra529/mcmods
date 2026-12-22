@@ -212,6 +212,10 @@ Seven current and thirteen earlier Fabric files can show the untranslated label 
 
 ## Plan a Carry & Quarry trip
 
+Changing the installed file clears the recipe search and keeps the selected recipe and quantity. For example, [Ceramic Cream](https://mcmods.esmp.app/quarry/?file=9856531&recipe=ceramic_cream&amount=17) needs Leaf Litter in #9856531 and leaves in #9860852. When a file lacks a recipe, the page names it and pauses the calculation. Switch back to restore it or choose another recipe.
+
+The packing list also keeps the recipe and quantity you are about to add. If the file lacks that recipe, Add stays disabled until you choose a supported recipe or switch back. A file change that would drop an existing order is refused. Recheck both the [Minecraft Bundle](https://mcmods.esmp.app/quarry/?file=9860852&recipe=bundle&amount=17) and the two furnace recipes for Cracked Limestone Bricks when updating release data.
+
 For the shapeless rope ladder in the published files, show string down one column and sticks down the next. Both bow layouts also contain three string and three sticks. Verify Slag and Glass Bottle returns in the recipe book and trip planner. Keep the requested total visible when a link to a single batch exceeds the book's 4,096 item limit. Run node tools/check-ladder-guide.cjs with jsdom after changes.
 
 Open the [packing list](https://mcmods.esmp.app/quarry/trip/) or select a recipe on the [recipe page](https://mcmods.esmp.app/quarry/) and start a list with that quantity. Pick the exact installed file. Your list reserves the requested pieces and uses any surplus from full batches toward other recipes. Supplies cover ingredients, including parts already made. A shared link includes the file, the requested quantities and the supply counts.

@@ -41,6 +41,10 @@
   const data = JSON.parse($('data').textContent);
   const file = $('file'), item = $('item'), amount = $('amount'), search = $('search');
   const files = data.files;
+  const params=new URLSearchParams(location.search);
+  const ambiguous=['file','recipe','amount'].some(k=>params.getAll(k).length>1);
+  // Keep the intended key even while the selected release has no such recipe.
+  let wanted=ambiguous ? '' : params.get('recipe') ?? 'steel_ingot';
   const labels = {
     'custom:armor':'Shulker Camouflage armor piece','custom:block':'Eligible full block',
     'custom:disguise':'Disguised Shulker armor','custom:dye':'Dye of your choice','custom:dyed_bindle':'Dyed Bindle',
@@ -84,11 +88,17 @@
       return terms.every(t=>index.includes(t));
     }).sort((a,b)=>title(set[a]).localeCompare(title(set[b]),'en'));
     item.replaceChildren();
+    const unavailable = !search.value && !Object.hasOwn(set,recommended);
+    if (choices.length && unavailable) {
+      const prompt = new Option('Choose a recipe','');
+      prompt.disabled = true;
+      item.add(prompt);
+    }
     for (const key of choices) item.add(new Option(title(set[key]), key));
     if (choices.includes(recommended)) item.value = recommended;
-    else if (recommended && !search.value && !Object.hasOwn(set,recommended)) item.value = '';
+    else if (unavailable) item.value = '';
+    if (item.value) wanted = item.value;
     item.disabled = !choices.length;
-    return choices.length;
   }
   function needs(r) {
     const costs = new Map();
@@ -180,11 +190,19 @@
     text('copied',''); $('manual').hidden=true; revision++;
     $('error').hidden = !!r;
     $('recipe').hidden = !r;
+    $('copy').disabled=$('share').disabled=true;
+    $('trip').removeAttribute('href');
+    copyText='';
     if (!r) {
-      text('error', !f ? 'Choose the exact file you installed.' :
+      const source=Object.values(data.sets).find(set=>Object.hasOwn(set,wanted));
+      text('error', !update && ambiguous ? 'This link repeats a file, recipe or quantity. Choose your installed file and recipe again.' :
+        !f ? 'Choose the exact file you installed.' :
         !item.options.length ? 'No matching recipes in this file. Try another item or ingredient.' :
+        source ? title(source[wanted])+' has no mod recipe in #'+f.id+'. Choose another recipe or switch back to a file that has it.' :
+        !wanted ? 'Choose a recipe for this file.' :
         'This file has no matching mod recipe. Choose a recipe above. Vanilla recipes can still be available.');
-      if (update) history.replaceState(null,'',location.pathname+(f?'?file='+f.id:''));
+      if (update) history.replaceState(null,'',f && source && !search.value ? url(wanted,amount.value) :
+        location.pathname+(f?'?file='+f.id:''));
       return;
     }
     const qty = amount.valueAsNumber, p=plan(book,key,qty);
@@ -203,8 +221,10 @@
     $('plan').hidden=!p;
     if (!p) {
       text('result','Use a whole number from 1 to 4,096.');
+      if (update) history.replaceState(null,'',url(key,amount.value));
       return;
     }
+    $('copy').disabled=$('share').disabled=false;
     $('trip').href='/quarry/trip/?'+new URLSearchParams({file:file.value,make:key+'~'+qty});
     if (update) history.replaceState(null,'',url(key,qty));
     const message = p.chance ? qty+' attempt'+(qty===1?'':'s')+'. You may get none.' :
@@ -259,17 +279,22 @@
       $('manual').hidden=false; $('text').value=value; $('text').focus(); $('text').select();
     }
   }
-  const params=new URLSearchParams(location.search);
   const groups=[true,false].map(current=>{
     const el=put(file,'optgroup'); el.label=current?'Current files':'Earlier files'; return el;
   });
   for (const f of files) groups[f.current?0:1].append(new Option(f.loader+' '+f.game+' · #'+f.id+' · '+f.channel, f.id));
-  file.value=params.get('file') ?? '9856531';
-  amount.value=params.get('amount') ?? '1';
+  file.value=ambiguous ? '' : params.get('file') ?? '9856531';
+  amount.value=ambiguous ? '1' : params.get('amount') ?? '1';
   search.value='';
-  choose(params.get('recipe') ?? 'steel_ingot');
-  file.addEventListener('change',()=>{choose(item.value || 'steel_ingot');show();});
-  search.addEventListener('input',()=>{choose(item.value);show();});
+  choose(wanted);
+  file.addEventListener('change',()=>{
+    // A search for an ingredient in the old file can hide the intended recipe
+    // in the new one. Never take the first search result as a substitute.
+    search.value='';
+    choose(wanted);
+    show();
+  });
+  search.addEventListener('input',()=>{choose(wanted);show();});
   item.addEventListener('change',()=>{search.value='';choose(item.value);show();});
   amount.addEventListener('input',()=>show());
   $('copy').addEventListener('click',()=>copy(copyText));

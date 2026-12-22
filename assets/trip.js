@@ -15,6 +15,8 @@
   let {file,orders,stock} = parsed;
   if (!new URLSearchParams(location.search).has('file')) orders = new Map(Object.entries(kits[0][1]));
   let book = data.sets[file.book], previous=null, version=0, clipboard='', url='';
+  // An unsubmitted recipe is independent of the orders already in the list.
+  let draft='rope_ladder';
   const labels = {
     'custom:armor':'Shulker Camouflage armor piece','custom:block':'Eligible full block',
     'custom:disguise':'Disguised Shulker armor','custom:dye':'Dye of your choice','custom:dyed_bindle':'Dyed Bindle',
@@ -29,8 +31,8 @@
   function name(id) {
     return labels[id] || data.names[id] || id.split(':').pop().replaceAll('_',' ').replace(/\b[a-z]/g,c=>c.toUpperCase());
   }
-  function title(key) {
-    const r=book[key];
+  function title(key,source=book) {
+    const r=source[key];
     return name(r.out)+(r.kind==='smelting'?' from '+name(r.slots[0]):r.kind==='chance'?' attempts':'');
   }
   function put(parent,tag,content,cls) {
@@ -72,10 +74,15 @@
     $('details').href='/projects/carry-quarry/?q='+file.id+'#file-'+file.id;
     $('recipes').href='/quarry/?file='+file.id;
     $('source').href=file.url;
-    const item=$('item'),last=item.value;
+    const item=$('item');
     item.replaceChildren();
+    if (!Object.hasOwn(book,draft)) {
+      const prompt=new Option('Choose a recipe','');
+      prompt.disabled=true;
+      item.add(prompt);
+    }
     for (const k of Object.keys(book).sort((a,b)=>title(a).localeCompare(title(b),'en'))) item.add(new Option(title(k),k));
-    item.value=Object.hasOwn(book,last)?last:'rope_ladder';
+    item.value=Object.hasOwn(book,draft)?draft:'';
     labelUnit();
     $('kits').replaceChildren();
     for (const [label,kit] of kits) {
@@ -92,11 +99,20 @@
     }
   }
   function labelUnit() {
-    $('unit').textContent=book[$('item').value].kind==='chance'?'Attempts':'Qty';
-    say('pick-error');
+    const recipe=book[$('item').value];
+    $('unit').textContent=recipe?.kind==='chance'?'Attempts':'Qty';
+    $('add').querySelector('button').disabled=!recipe;
+    if (recipe) {
+      $('item').removeAttribute('aria-describedby');
+      say('pick-error');
+    } else {
+      const source=Object.values(data.sets).find(set=>Object.hasOwn(set,draft));
+      $('item').setAttribute('aria-describedby','pick-error');
+      say('pick-error',title(draft,source)+' has no mod recipe in #'+file.id+'. Choose another recipe or switch back to add it.');
+    }
   }
   function remember() {
-    previous={file,orders:new Map(orders),stock:new Map(stock)};
+    previous={file,orders:new Map(orders),stock:new Map(stock),draft,amount:$('amount').value};
     $('undo').hidden=false;
   }
   function num(parent,label,n,low,high) {
@@ -155,7 +171,7 @@
     for (const id of stock.keys()) if (!keep.has(id)) stock.delete(id);
     if (stock.size!==before) message+=' Removed supplies that no longer apply.';
     say('change',message.trim());
-    say('pick-error');
+    if ($('item').value) say('pick-error');
     makeOrders();
     $('goods').replaceChildren(); $('intermediates').replaceChildren();
     $('parts').open=false;
@@ -209,7 +225,7 @@
   function describe(map) {return [...map].map(([id,n])=>n+' × '+name(id)).join(', ');}
   function refresh(clear=true) {
     version++;
-    if (clear) { say('change'); say('pick-error'); }
+    if (clear) { say('change'); if ($('item').value) say('pick-error'); }
     say('copied'); $('manual').hidden=true;
     const fields=[...document.querySelectorAll('#orders input,#totals input')];
     for (const el of fields) el.setAttribute('aria-invalid',String(!valid(el)));
@@ -297,7 +313,7 @@
   $('file').addEventListener('change',()=>{
     const chosen=data.files.find(f=>String(f.id)===$('file').value);
     const target=data.sets[chosen.book];
-    const missing=[...orders.keys()].filter(k=>!Object.hasOwn(target,k)).map(title);
+    const missing=[...orders.keys()].filter(k=>!Object.hasOwn(target,k)).map(k=>title(k));
     if (missing.length) {
       $('file').value=file.id;
       say('change','Kept '+fileLabel()+'. Remove '+missing.join(', ')+' first. This file change would lose '+(missing.length===1?'that recipe.':'those recipes.'));
@@ -307,11 +323,19 @@
     file=chosen; setFile();
     render('Recalculated for '+fileLabel()+'. Check the ingredients before crafting.');
   });
-  $('item').addEventListener('change',labelUnit);
-  $('amount').addEventListener('input',()=>say('pick-error'));
+  $('item').addEventListener('change',()=>{
+    if ($('item').value) {
+      draft=$('item').value;
+      $('item').querySelector('option[value=""]')?.remove();
+    }
+    labelUnit();
+  });
+  $('amount').addEventListener('input',()=>{ if ($('item').value) say('pick-error'); });
   $('add').addEventListener('submit',event=>{
     event.preventDefault();
     const k=$('item').value,input=$('amount'), n=Number(input.value);
+    if (!Object.hasOwn(book,k)) { labelUnit(); return; }
+    draft=k;
     const total=(orders.get(k)||0)+n;
     if (!valid(input) || total>4096) {
       say('pick-error','Use a whole number. Each recipe can have 1 to 4,096 in the list.');
@@ -323,7 +347,8 @@
   });
   $('undo').addEventListener('click',()=>{
     if (!previous) return;
-    ({file,orders,stock}=previous);
+    ({file,orders,stock,draft}=previous);
+    $('amount').value=previous.amount;
     previous=null;
     $('undo').hidden=true;
     setFile(); render('Previous list restored.'); $('item').focus();
