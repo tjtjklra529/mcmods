@@ -1819,31 +1819,43 @@ def collection_downloads(project, verified, notes):
     modules = verified["modules"]
     files = {f["id"]: f for f in project["files"]}
     builds = verified["builds"]
+    # The history includes archived Complete JARs outside the curated list.
+    history = [f for f in files.values() if f["role"] == "Primary" and f.get("edition") == "Complete"]
+    counts = {}
+    for entry in history:
+        game, = entry["gameVersions"]
+        loader, = entry["loaders"]
+        counts[game, loader] = counts.get((game, loader), 0) + 1
+    pairs = json.dumps([[g, l, n] for (g, l), n in counts.items()], separators=(",", ":"))
+    revision = hashlib.sha256((ROOT / "assets/collection-history.js").read_text(encoding="utf-8").encode()).hexdigest()[:12]
+    script = f'<script defer src="/assets/collection-history.js?v={revision}"></script>'
     choices = []
     for build in builds:
         release = files[build["id"]]
         game, loader = build["game"], build["loader"]
-        if release.get("edition") != "Complete" or game not in release["gameVersions"] or loader not in release["loaders"]:
+        if release["role"] != "Primary" or release.get("edition") != "Complete" or game not in release["gameVersions"] or loader not in release["loaders"]:
             raise ValueError(f'Complete release metadata mismatch for {build["id"]}')
         if set(build["modules"]) != set(modules):
             raise ValueError(f'Update the shared list for Complete file {build["id"]}')
         library = build.get("library")
         requirement = f' · <a href="{url(library["url"])}">{h(library["label"])}</a>' if library else ''
         title = f'Minecraft {game} · {loader} · Complete {build["version"]}' if build.get("version") else f'Minecraft {game} · {loader}'
+        status = 'Current' if build.get('current', True) else 'Earlier'
         choices.append(f'''<li class="file" id="file-{release["id"]}" data-record {attrs(game=game, loader=loader)}>
-<div><h3>{h(title)}</h3><p class="meta">{h(build["runtime"])}{requirement}</p>{notes.get(release["id"], "")}{porter_guide(project,release)}{lamp_guide(project,release)}{passageways_guide(project,release)}</div>
-<a class="button" aria-label="Download Complete for {h(title)}" href="{url(release["downloadUrl"])}">Download Complete</a>
+<div><p class="kind">{status} · #{release["id"]}</p><h3>{h(title)}</h3><p class="meta">{h(build["runtime"])}{requirement}</p>{notes.get(release["id"], "")}{porter_guide(project,release)}{lamp_guide(project,release)}{passageways_guide(project,release)}</div>
+<a class="button" aria-label="Download Complete for {h(title)}, {status.lower()} file #{release["id"]}" href="{url(release["downloadUrl"])}">Download Complete</a>
 <details><summary>File details</summary><p>{h(release["filename"])}</p>{release_check(release)}<a href="{url(release["pageUrl"])}">Changelog on CurseForge</a></details></li>''')
     selector = options("game","Minecraft version",sorted({b["game"] for b in builds},key=natural,reverse=True),"All versions")
     selector += options("loader","Mod loader",sorted({b["loader"] for b in builds}),"All loaders")
     form = f'<form class="tools" data-filters hidden>{selector}<button type="reset" class="reset">Clear</button></form>'
     body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / <a href="{local_route(project)}">Grand Workshop</a></p>
 <header class="project-head">{cover(project,True)}<div><h1>Grand Workshop Complete</h1>
-<p class="intro">Get all {len(modules)} collections in one file. Choose the build that matches your Minecraft version and mod loader.</p></div></header>
+<p class="intro">Get all {len(modules)} collections in one file. For a new install, choose the current file for your Minecraft version and loader. Joining a server? Match its file number.</p>
+<a class="text-link" data-complete-history="{h(pairs)}" href="{local_route(project)}?edition=Complete&amp;role=Primary#files">Search all {len(history)} Complete JARs by name or file ID, including {len(history) - len(builds)} older files outside this list</a></div></header>
 <section class="library"><div class="section-heading"><h2>Complete downloads</h2><p class="total" data-count="file" role="status">{file_count(len(choices))}</p></div>
 {form}<p class="empty" data-empty hidden>No Complete build matches this version and loader.</p><ul class="files">{"".join(choices)}</ul></section>
 <section class="bundles"><h2>Inside every build</h2><ul>{collection_guides(modules)}</ul></section>'''
-    return page("Grand Workshop Complete downloads","Download all 19 Grand Workshop collections for your Minecraft version and mod loader.","/collections/",body, preview=cover_preview(project))
+    return page("Grand Workshop Complete downloads","Download all 19 Grand Workshop collections for your Minecraft version and mod loader.","/collections/",body, preview=cover_preview(project), extra_head=script)
 
 
 def main():
