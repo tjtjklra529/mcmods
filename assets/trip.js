@@ -74,6 +74,9 @@
     $('details').href='/projects/carry-quarry/?q='+file.id+'#file-'+file.id;
     $('recipes').href='/quarry/?file='+file.id;
     $('source').href=file.url;
+    $('install').hidden=!file.install;
+    if (file.install) $('install').href=file.install;
+    else $('install').removeAttribute('href');
     const item=$('item');
     item.replaceChildren();
     if (!Object.hasOwn(book,draft)) {

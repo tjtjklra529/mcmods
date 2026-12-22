@@ -192,6 +192,9 @@
     $('recipe').hidden = !r;
     $('copy').disabled=$('share').disabled=true;
     $('trip').removeAttribute('href');
+    $('install').removeAttribute('href');
+    $('setup').hidden = !r || !f?.install;
+    if (r && f.install) $('install').href = f.install;
     copyText='';
     if (!r) {
       const source=Object.values(data.sets).find(set=>Object.hasOwn(set,wanted));

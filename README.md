@@ -243,3 +243,9 @@ Run `node tools/check-hunt.cjs` with jsdom available. The file pins in `tools/hu
 Paste a project number such as [1762839](https://mcmods.esmp.app/?q=1762839), a file number, or an exact Forge CDN URL into download search. A project number shows the project card. A direct address must match the published file number and filename, including the archive extension. The link offered for a match always comes from the catalog. Search drops temporary query strings and fragments from Forge CDN addresses before updating the page URL.
 
 Run `node tools/check-download-links.cjs` to check project IDs and pasted addresses against the generated pages.
+
+## Keep a release selected
+
+Open a file number or its direct file link on a mod page. A current file links to its own install checklist. Earlier files keep their published requirements. For Carry & Quarry, [choose a release](https://mcmods.esmp.app/projects/carry-quarry/) to open its recipes or packing list. Each file has a direct packing link, including older versions. The checklist appears only for an exact match in the installer.
+
+Run `node tools/check-selected-file.cjs` with jsdom to check the file links, install choices and historical loader requirements. The archived Java values come from the corresponding Fabric descriptors. The existing export loader table supplies their loader minimums.

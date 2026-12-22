@@ -24,9 +24,16 @@ def build(plan, index, site):
         loader,=f['loaders']
         if f['pageUrl']!='https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/'+str(n):
             raise ValueError('Unexpected listing for '+str(n))
-        files.append(dict(id=n,game=game,loader=loader,channel=f['channel'],current=n in current,name=f['filename'],url=f['pageUrl'],book=book['books'][str(n)]))
+        install=None
+        if n in current:
+            if plan['rows'][game+'|'+loader]['carry-quarry']!=n:
+                raise ValueError('Check Carry & Quarry platform for '+str(n))
+            install='/install/?'+site['urlencode'](dict(game=game,loader=loader,mods='carry-quarry'))+'#downloads'
+        files.append(dict(id=n,game=game,loader=loader,channel=f['channel'],current=n in current,
+                          name=f['filename'],url=f['pageUrl'],install=install,book=book['books'][str(n)]))
         notes[n]=(f'<p class="requirements"><a data-quarry-book="{n}" href="{ROUTE}?file={n}">'
-                  'Find recipes and count materials for this file</a></p>')
+                  'Find recipes and count materials for this file</a> · '
+                  f'<a data-quarry-trip="{n}" href="{ROUTE}trip/?file={n}">Packing list</a></p>')
     document={k:book[k]for k in ('names','sets','icons')}
     document['files']=files
     data=json.dumps(document,separators=(',',':'),ensure_ascii=False)

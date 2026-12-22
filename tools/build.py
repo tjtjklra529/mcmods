@@ -516,7 +516,7 @@ def homepage(projects, collection_section, workshop):
 
 
 def file_runtimes(plan):
-    """Use the planner's audited bounds only for the current single-mod picks."""
+    """Use the planner bounds for current files and the archived descriptor for previous releases."""
     limits = plan["runtime"]
     lines = {}
     for pair, choices in plan["rows"].items():
@@ -539,6 +539,17 @@ def file_runtimes(plan):
                 raise ValueError(f"Check Java for the different platforms of {file_id}")
             if label not in entry["loaders"]:
                 entry["loaders"].append(label)
+    # Keep historical requirements separate from the current install choices.
+    historical = json.loads((ROOT / "tools/historical-java.json").read_bytes())
+    for key, java in historical.items():
+        file_id = int(key)
+        archive = plan["history"][key]
+        pair, = archive["pairs"]
+        floor, ceiling = plan["exportLoaders"][key]
+        if (file_id in lines or not pair.endswith("|Fabric") or not floor or ceiling is not None
+                or java not in (17, 21, 25) or archive["pin"][1] != RELEASE_DIGESTS[key]):
+            raise ValueError(f"Check historical requirements for {key}")
+        lines[file_id] = {"java": java, "loaders": [f"Fabric Loader {floor}+"]}
     return {i: [" or ".join(r["loaders"]), f'Java {r["java"]}'] for i, r in lines.items()}
 
 
@@ -1798,7 +1809,7 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
     }.get(p["id"], "")
     pairing_link = ('<a class="text-link" href="/pair/">Compare player and server mods</a>'
                     if p["id"] in (1700306, 1700322, 1702292) else "")
-    trip_link = ('<a class="text-link" href="/quarry/trip/">Plan a packing list</a>'
+    trip_link = ('<a class="text-link" href="/quarry/trip/" data-packing-link>Plan a packing list</a>'
                  if p["id"] == 1720494 else "")
     room_link = ('<a class="text-link" href="/workshop/room/">Plan a room in Complete</a>'
                  if p["id"] == 1700306 else "")

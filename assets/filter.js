@@ -566,6 +566,51 @@
     const allowed = ['horizon','xhorizon','hmod','.hmod','native','useful','stuff','26.3','minecraft','for','on','0.0.1','revision','2','r2','preview','mod','mods','edition'];
     return terms.some(t => ['horizon','xhorizon','hmod','.hmod'].includes(t)) && terms.every(t => allowed.includes(t));
   }
+  // A file search and a #file- link can select a release without setting either dropdown.
+  const projectInstaller = document.querySelector('.project-head [data-installer]');
+  const initialInstall = projectInstaller?.getAttribute('href');
+  const trip = document.querySelector('[data-packing-link]');
+  function fileActions(game, loader, edition, conflict) {
+    if (!projectInstaller) return;
+    const visible = rows.filter(row => !row.hidden && row.dataset.role === 'Primary');
+    const anchor = /^#file-\d+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+    const pinned = anchor && !anchor.hidden && rows.includes(anchor);
+    const chosen = pinned ? anchor : visible.length === 1 ? visible[0] : null;
+    const player = chosen?.dataset.role === 'Primary' && !conflict;
+    if (trip) {
+      const packing = player && chosen.querySelector('[data-quarry-trip]');
+      const filtered = controls.some(control => control.value);
+      trip.hidden = Boolean(conflict || !visible.length || (chosen && !packing));
+      trip.textContent = packing ? 'Packing list · #' + packing.dataset.quarryTrip :
+        filtered ? 'Choose a file for a packing list' : 'Plan a packing list';
+      if (trip.hidden) trip.removeAttribute('href');
+      else trip.href = packing ? packing.href : filtered ? '#files' : '/quarry/trip/';
+    }
+    if (conflict || !visible.length) projectInstaller.hidden = true;
+    if (projectInstaller.hidden) {
+      projectInstaller.removeAttribute('href');
+      return;
+    }
+    if (!chosen) return;
+    // A previous file can have different requirements from today's pick for the same pair.
+    const options = player ? [...chosen.querySelectorAll('[data-file-plan]')].filter(link => {
+      const query = new URL(link.href).searchParams;
+      return (!game || query.get('game') === game) && (!loader || query.get('loader') === loader) &&
+        (!edition || query.get('mods') === 'grand-workshop-' + edition.toLowerCase());
+    }) : [];
+    projectInstaller.hidden = !options.length;
+    if (!options.length) projectInstaller.removeAttribute('href');
+    if (options.length === 1) {
+      const target = new URL(options[0].href);
+      projectInstaller.href = target.href;
+      const mod = target.searchParams.get('mods');
+      const pick = mod === 'grand-workshop-core' ? 'Core' : mod === 'grand-workshop-complete' ? 'Complete' : edition;
+      updateProjectGuide(target.searchParams.get('game'), target.searchParams.get('loader'), pick, false);
+    } else if (options.length > 1) {
+      projectInstaller.href = '#' + chosen.id;
+      projectInstaller.textContent = 'Choose an install checklist';
+    }
+  }
   function filter(updateUrl) {
     const input = form.elements.namedItem('q');
     // Keep temporary CDN parameters out of the search field and shared page URL.
@@ -712,6 +757,10 @@
       carryPlatform(link, selectedGame, selectedLoader);
     }
     for (const link of document.querySelectorAll('[data-installer]')) {
+      if (link === projectInstaller) {
+        link.setAttribute('href', initialInstall);
+        link.textContent = 'Plan a mod install';
+      }
       const isPlugin = selectedLoader && ['Paper', 'Bukkit', 'CraftBukkit', 'Spigot'].includes(selectedLoader);
       link.hidden = Boolean(conflict || isPlugin || (selectedKind && selectedKind !== 'Mod'));
       carryPlatform(link, selectedGame, selectedLoader);
@@ -861,9 +910,13 @@
       }
       if (url.href !== location.href) history.replaceState(history.state, '', url);
     }
+    fileActions(selectedGame, selectedLoader, typed.edition || form.elements.namedItem('edition')?.value, conflict);
   }
   let filteredFile;
-  window.addEventListener('hashchange', () => { filteredFile = null; });
+  window.addEventListener('hashchange', () => {
+    filteredFile = null;
+    if (projectInstaller) filter(false);
+  });
   form.hidden = false;
   filter(false);
   form.addEventListener('input', () => filter(true));
