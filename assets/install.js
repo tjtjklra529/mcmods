@@ -1885,6 +1885,15 @@
       link(row, 'Combine Heedless recipes and count supplies', url);
       tips.push('Heedless Horticulture · ' + url);
     }
+    const mining = mods.find(m => m.key === 'more-ores-more-fun');
+    if (mining && [8909876, 10003144].includes(Number(mining.id))) {
+      const row = node(notice, 'p');
+      row.dataset.expedition = mining.id;
+      const params = new URLSearchParams({mc:game.value,loader:loader.value,mining:mining.id});
+      const url = projects[mining.key].guide + '?' + params + '#expedition';
+      link(row, 'Plan a More Ores mining trip', url);
+      tips.push('More Ores More Fun · Mining trip · ' + url);
+    }
     if (!server) tips.push(...showPorter(notice, selectedIds));
     if (!server) tips.push(...showSignalworks(notice, selectedIds));
     if (!server) tips.push(...showPassageways(notice, selectedIds));

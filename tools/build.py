@@ -787,6 +787,27 @@ def hearth_guides(plan, index):
 GARDEN_FILES = json.loads((ROOT / "tools/garden-files.json").read_text(encoding="utf-8"))
 
 
+EXPEDITION_FILES = json.loads((ROOT / "tools/expedition-files.json").read_text(encoding="utf-8"))
+
+
+def expedition_guide(project, file):
+    if project["id"] != 1699926 or file["role"] == "Source":
+        return ""
+    key = str(file["id"])
+    pin = {k: file[k] for k in ("role", "loaders", "channel")}
+    pin.update(project=project["id"], games=file["gameVersions"], sha256=RELEASE_DIGESTS.get(key))
+    if pin != EXPEDITION_FILES.get(key):
+        raise ValueError(f"Check the mining planner against file {key}")
+    pack = pin["role"] == "Resource pack"
+    title = "Check Ore Shapes coverage on your route" if pack else "Plan a mining trip and check your pickaxe"
+    query = {"mc": "1.20.1"}
+    if not pack:
+        query["loader"] = pin["loaders"][0]
+    query["mining"] = key
+    url = f"{WIKI}/mods/more-ores-more-fun/?{urlencode(query)}#expedition"
+    return f'<p class="requirements"><a data-expedition="{key}" href="{h(url)}">{title}</a></p>'
+
+
 def garden_guide(project, file):
     mod = project["id"] == 1821928
     if not (mod or project["id"] == 1822031) or file["role"] != "Primary":
@@ -1625,7 +1646,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             assert server["role"] == "Server pack" and server["parentId"] == f["id"]
             links.append(f'<a class="button" href="{url(server["downloadUrl"])}" aria-label="Download server pack {h(server["name"])}">Download server pack</a>')
         actions = '<div class="file-actions">' + "".join(links) + "</div>"
-    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{heart}{requires}{pack_link}{appliance}{checklist}{server_picker(f)}{garden_guide(file_index[f["id"]][0], f)}{porter_guide(file_index[f["id"]][0], f)}{lamp_guide(file_index[f["id"]][0], f)}{passageways_guide(file_index[f["id"]][0], f)}</div>
+    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{heart}{requires}{pack_link}{appliance}{checklist}{server_picker(f)}{expedition_guide(file_index[f["id"]][0], f)}{garden_guide(file_index[f["id"]][0], f)}{porter_guide(file_index[f["id"]][0], f)}{lamp_guide(file_index[f["id"]][0], f)}{passageways_guide(file_index[f["id"]][0], f)}</div>
 {actions}
 <details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{server_heart_details}{hosting}{parent_link}{compatibility}{includes}{release_check(f)}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
 

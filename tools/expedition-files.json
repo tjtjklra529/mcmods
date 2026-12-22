@@ -1,0 +1,51 @@
+{
+  "8904791": {
+    "project": 1699926,
+    "games": [
+      "1.20.1"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "role": "Primary",
+    "channel": "Beta",
+    "sha256": "5e65f495f7d5dc1a64c3caf2cb51521dcbbc9451b54654f2cf31c276c7068883"
+  },
+  "8909876": {
+    "project": 1699926,
+    "games": [
+      "1.20.1"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "role": "Primary",
+    "channel": "Beta",
+    "sha256": "38835b33dc60a309840797c1dc76df90b07a9ddac30a15f7f2bdf1ab1f258a07"
+  },
+  "10003144": {
+    "project": 1699926,
+    "games": [
+      "1.20.1"
+    ],
+    "loaders": [
+      "Quilt"
+    ],
+    "role": "Primary",
+    "channel": "Release",
+    "sha256": "82b3faf3343cc4a8c75b9352e8519168c2066da5fa25ea1049a080cdd323b071"
+  },
+  "10009611": {
+    "project": 1699926,
+    "games": [
+      "1.20.1"
+    ],
+    "loaders": [
+      "Fabric",
+      "Quilt"
+    ],
+    "role": "Resource pack",
+    "channel": "Release",
+    "sha256": "ceb2a03081380a1e6c0de83419d4a6a7a7a1a2fbfb329ff88959cb1922d1209d"
+  }
+}
