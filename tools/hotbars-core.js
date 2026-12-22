@@ -173,6 +173,72 @@ const Hotbars = (() => {
       notices.push('These copies use different stack formats. A changed field can reflect the format alone.');
     return {slots,a:describe(a),b:b?describe(b):null,notices};
   }
-  return {parse,compare,limit};
+  // Only for the validated, bounded trees produced by parse(). Build a single
+  // exact JSON key per occupied slot. Never use previews, hashes or JS numbers.
+  function stackKey(raw) {
+    const parts=[];
+    function write(v) {
+      if(v instanceof Numeric) parts.push(v.raw);
+      else if(Array.isArray(v)) {
+        parts.push('[');
+        for(let i=0;i<v.length;i++) {
+          if(i) parts.push(',');
+          write(v[i]);
+        }
+        parts.push(']');
+      } else if(record(v)) {
+        parts.push('{');
+        let sep='';
+        for(const key of Object.keys(v).sort()) {
+          parts.push(sep,JSON.stringify(key),':');
+          write(v[key]);
+          sep=',';
+        }
+        parts.push('}');
+      } else parts.push(JSON.stringify(v));
+    }
+    write(raw);
+    return parts.join('');
+  }
+
+  // Match identical occupied positions first. Remaining stacks of one shape
+  // are interchangeable. Count possible pairs without choosing among copies.
+  function trace(a,b) {
+    if(!a || !b) return null;
+    const groups=new Map();
+    function group(s) {
+      if(!s || s.empty || !record(s.raw) || !s.count || !s.id) return null;
+      const key=stackKey(s.raw);
+      if(!groups.has(key)) groups.set(key,{fixed:[],a:[],b:[]});
+      return groups.get(key);
+    }
+    const out={a:Array(81).fill(null),b:Array(81).fill(null),same:0,unique:0,ambiguous:0,extraA:0,extraB:0};
+    for(let i=0;i<81;i++) {
+      const left=group(a.slots[i]), right=group(b.slots[i]);
+      if(left && left===right) left.fixed.push(i);
+      else {
+        if(left) left.a.push(i);
+        if(right) right.b.push(i);
+      }
+    }
+    for(const g of groups.values()) {
+      const fixed=g.fixed.length;
+      const pairs=Math.min(g.a.length,g.b.length);
+      const kind=!pairs?'none':g.a.length===1 && g.b.length===1?'unique':'ambiguous';
+      out.same+=fixed;
+      if(pairs) out[kind]+=pairs;
+      out.extraA+=g.a.length-pairs;
+      out.extraB+=g.b.length-pairs;
+      function describe(dest,these,those) {
+        const own=these.length, other=those.length;
+        for(const i of g.fixed) dest[i]={kind:'same',matches:[i],own,other,fixed};
+        for(const i of these) dest[i]={kind,matches:those.slice(),own,other,fixed};
+      }
+      describe(out.a,g.a,g.b);
+      describe(out.b,g.b,g.a);
+    }
+    return out;
+  }
+  return {parse,compare,limit,trace};
 })();
 if(typeof module!=='undefined') module.exports=Hotbars;

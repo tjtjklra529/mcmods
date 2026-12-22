@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; font-src data:; img-src data:; worker-src blob:; style-src 'sha256-r/SpFdpFJC5DXjJgzEKBTXh1+fuK06MXRXqRf0b40xU='; script-src 'sha256-HggMPvjTVZZ/xpb7w6rjvparzGK9ncp0KTNelWbbwVY=' 'sha256-nZtRSB6wdOBWoMc4NuUbGHHKOouKxP8Xg/5A7dbWbMw='"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; font-src data:; img-src data:; worker-src blob:; style-src 'sha256-XzggBCg0hR9cc+PWAP0q4kTEPP9MXZo2Wl0z+s+tXFQ='; script-src 'sha256-HggMPvjTVZZ/xpb7w6rjvparzGK9ncp0KTNelWbbwVY=' 'sha256-qVVL+ywVHIcORj4nW/ypuPJIhS1rONd4Z5rS19GJ+pI='"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compare hotbars · Praseodymium · Pixistone</title><meta name="description" content="Check saved Creative rows on your own device. Compare a Praseodymium palette and its backup, then save a list of changes.">
 <link rel="canonical" href="https://mcmods.esmp.app/hotbars/"><meta property="og:title" content="Compare hotbars · Praseodymium · Pixistone"><meta property="og:description" content="Check saved Creative rows on your own device. Compare a Praseodymium palette and its backup, then save a list of changes."><meta property="og:type" content="website"><meta property="og:url" content="https://mcmods.esmp.app/hotbars/">
 <style>@font-face {
@@ -244,14 +244,14 @@ h2 { font-size: clamp(1.7rem,3.8vw,3rem); letter-spacing: -.035em; line-height: 
 .hb-intro p { max-width: 53ch; }
 .hb-instructions { border-left: .22rem solid var(--copper); padding-left: 1.3rem; }
 .hb-instructions p { margin-top: .45rem; }
-.hb-load { background: var(--forest); color: var(--card); border-radius: .9rem; padding: 1.2rem; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 1.4rem; }
+.hb-load { background: var(--forest); color: var(--card); border-radius: .9rem; padding: 1.2rem; grid-template-columns: minmax(0,1fr) minmax(14rem,21rem); align-items: center; gap: 1.4rem; }
 .hb-actions,.hb-message,.hb-heading,.hb-step { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
 .hb-pickers { grid-template-columns: 1fr auto 1fr; align-items: center; gap: .72rem; }
 .hb-pickers div { min-width: 0; }
 .hb-pickers bdi { display: block; font-size: .92rem; overflow-wrap: anywhere; margin-top: .32rem; }
 #hb .hb-load button { color: var(--ink); background: var(--lime); border-color: var(--lime); }
 #hb .hb-pickers button { width: 100%; }
-#hb .hb-load :is(#reverse,#clear,#example) { color: var(--card); border-color: #9bab97; background: transparent; }
+#hb .hb-load :is(#reverse,#clear,#example,#foundry-demo) { color: var(--card); border-color: #9bab97; background: transparent; }
 #hb .hb-load button:enabled:hover { background: var(--card); color: var(--ink); border-color: var(--card); }
 #hb .hb-load button:focus-visible { outline-color: var(--card); }
 #hb #reverse { font-size: 1.5rem; line-height: 1.1; padding-inline: .62rem; }
@@ -330,6 +330,20 @@ h2 { font-size: clamp(1.7rem,3.8vw,3rem); letter-spacing: -.035em; line-height: 
   #hb #grid button { font-size: 1rem; border-radius: .22rem; }
   .hb-pickers bdi { font-size: .78rem; }
 }
+
+#hb #grid .hb-linked { border: 2px dashed var(--forest); }
+#pairing { border-top: 1px solid var(--rule); padding-top: 1rem; margin-top: 1rem; }
+#pairing h3 { font-size: 1.06rem; }
+#score { display:grid; grid-template-columns: 1fr auto; gap:.2rem .6rem; margin:.6rem 0; font-size:.94rem; }
+#score dd { margin:0; font-weight:800; font-variant-numeric:tabular-nums; }
+#pairing p { color:var(--muted); font-size:.89rem; line-height:1.55; }
+#hb .hb-target { border-color:var(--forest); box-shadow:inset 0 0 0 1px var(--forest); background:#edf0e3; }
+#clue { background:var(--tint); padding:.6rem .8rem; border-radius:.5rem; font-size:.94rem; margin-bottom:1rem; }
+.hb-match { color:var(--forest); border-top:1px solid var(--rule); margin-top:.8rem; padding-top:.7rem; font-weight:700; font-size:.94rem; }
+.hb-jumps { display:flex; flex-wrap:wrap; gap:.32rem; margin-top:.45rem; max-height:10rem; overflow-y:auto; padding:.25rem; }
+#hb .hb-jumps button { background:var(--lime); color:var(--forest); border-color:var(--forest); font-size:.92rem; padding:.45rem .72rem; }
+#hb .hb-jumps button:hover { color:var(--card); background:var(--forest); }
+.hb-guide h2:not(:first-child) { margin-top:1.5rem; }
 
 /*
 Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
@@ -755,7 +769,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div>
       <p class="kind">Praseodymium · Creative</p>
       <h1>Compare hotbars</h1>
-      <p>Find a missing stack, a changed count or a different item in any of your nine saved rows.</p>
+      <p>See what changed across nine saved rows. Select a changed slot to look for the same stack elsewhere.</p>
     </div>
     <div class="hb-instructions">
       <strong>Close Minecraft first.</strong> Copy <code>config/praseodymium-hotbars.json</code> and its <code>.bak</code> file somewhere safe. The next save can replace the backup.
@@ -778,7 +792,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
     </div>
     <div class="hb-actions">
-      <button id="example" disabled>Try example</button>
+      <button id="example" disabled>Garden example</button>
+      <button id="foundry-demo" disabled>Find the lantern</button>
       <button id="clear" disabled>Clear view</button>
       <a id="offline" href="https://mcmods.esmp.app/hotbars/index.html" download="Pixistone-Hotbars.html">Save offline copy ↓</a>
     </div>
@@ -795,6 +810,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <h2 id="board-title">Saved rows</h2>
         <div id="grid" role="group" aria-label="Rows 1 to 9, slots 1 to 9. Use the arrow keys to move."></div>
         <p id="legend"></p>
+        <div id="pairing" hidden>
+          <h3>Stack matches</h3>
+          <dl id="score"></dl>
+          <p>Identical stacks in the same slot pair first. The rest can match anywhere in the other copy. A match can’t prove how a stack got there.</p>
+          <p>These totals count pairs and leftover stacks. The list below shows slots. If two copies could match one stack, both appear under duplicates because either could be left over.</p>
+        </div>
       </div>
       <div class="hb-detail">
         <div class="hb-heading">
@@ -806,6 +827,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
         <p id="totals"></p>
         <p id="notice" hidden></p>
+        <p id="clue" hidden></p>
         <div id="inspect" aria-live="polite" aria-atomic="true"></div>
         <details id="raw">
           <summary>Inspect saved fields</summary>
@@ -819,11 +841,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <h2>Slot list</h2>
         <button id="save">Save list (.txt)</button>
       </div>
-      <p>Save the visible list with item IDs and counts. Personal text and filenames stay out of the list.</p>
+      <p>Save the visible slots with item IDs, counts and matching locations. Personal text and filenames stay out of the list.</p>
       <div class="hb-filters">
         <label>Find an item<input type="search" id="find" placeholder="Item name or mod ID" maxlength="160" autocomplete="off"></label>
         <label>Show<select id="show">
           <option value="changes">All changes</option>
+          <option value="unique">One match elsewhere</option>
+          <option value="ambiguous">Duplicate matches</option>
+          <option value="none-a">No unpaired match for A</option>
+          <option value="none-b">No unpaired match for B</option>
           <option value="lost">Empty in B</option>
           <option value="added">Added in B</option>
           <option value="replaced">Replaced</option>
@@ -839,6 +865,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </section>
   </section>
   <section class="hb-guide">
+    <h2>Where did my stack go?</h2>
+    <p>Choose <strong>Find the lantern</strong> to try a sample. Select the location under the lantern to jump to its match. In row 2, the iron bars in slot 4 already match. Either slot 1 or slot 2 could match row 7, slot 6.</p>
+    <p>If there’s no exact match, choose <strong>Occupied on either side</strong> and search by item. A different count or a change to any saved field breaks a match. Open <strong>Inspect saved fields</strong> to check what changed in a slot.</p>
     <h2>Before switching versions</h2>
     <p>Only saved rows appear here. Base and the live hotbar stay in your session. The game reads the main file. The <code>.bak</code> file may contain an earlier save. Check the names and swap A and B if the order looks wrong.</p>
     <p>With the current Fabric downloads, press Esc and reopen the menu if Clear shows <strong>Sure?</strong> before another edit. Check the active row after Undo. If something is missing, keep both copies and use the slot list to rebuild the row by hand in Creative.</p>
@@ -1026,7 +1055,73 @@ const Hotbars = (() => {
       notices.push('These copies use different stack formats. A changed field can reflect the format alone.');
     return {slots,a:describe(a),b:b?describe(b):null,notices};
   }
-  return {parse,compare,limit};
+  // Only for the validated, bounded trees produced by parse(). Build a single
+  // exact JSON key per occupied slot. Never use previews, hashes or JS numbers.
+  function stackKey(raw) {
+    const parts=[];
+    function write(v) {
+      if(v instanceof Numeric) parts.push(v.raw);
+      else if(Array.isArray(v)) {
+        parts.push('[');
+        for(let i=0;i<v.length;i++) {
+          if(i) parts.push(',');
+          write(v[i]);
+        }
+        parts.push(']');
+      } else if(record(v)) {
+        parts.push('{');
+        let sep='';
+        for(const key of Object.keys(v).sort()) {
+          parts.push(sep,JSON.stringify(key),':');
+          write(v[key]);
+          sep=',';
+        }
+        parts.push('}');
+      } else parts.push(JSON.stringify(v));
+    }
+    write(raw);
+    return parts.join('');
+  }
+
+  // Match identical occupied positions first. Remaining stacks of one shape
+  // are interchangeable. Count possible pairs without choosing among copies.
+  function trace(a,b) {
+    if(!a || !b) return null;
+    const groups=new Map();
+    function group(s) {
+      if(!s || s.empty || !record(s.raw) || !s.count || !s.id) return null;
+      const key=stackKey(s.raw);
+      if(!groups.has(key)) groups.set(key,{fixed:[],a:[],b:[]});
+      return groups.get(key);
+    }
+    const out={a:Array(81).fill(null),b:Array(81).fill(null),same:0,unique:0,ambiguous:0,extraA:0,extraB:0};
+    for(let i=0;i<81;i++) {
+      const left=group(a.slots[i]), right=group(b.slots[i]);
+      if(left && left===right) left.fixed.push(i);
+      else {
+        if(left) left.a.push(i);
+        if(right) right.b.push(i);
+      }
+    }
+    for(const g of groups.values()) {
+      const fixed=g.fixed.length;
+      const pairs=Math.min(g.a.length,g.b.length);
+      const kind=!pairs?'none':g.a.length===1 && g.b.length===1?'unique':'ambiguous';
+      out.same+=fixed;
+      if(pairs) out[kind]+=pairs;
+      out.extraA+=g.a.length-pairs;
+      out.extraB+=g.b.length-pairs;
+      function describe(dest,these,those) {
+        const own=these.length, other=those.length;
+        for(const i of g.fixed) dest[i]={kind:'same',matches:[i],own,other,fixed};
+        for(const i of these) dest[i]={kind,matches:those.slice(),own,other,fixed};
+      }
+      describe(out.a,g.a,g.b);
+      describe(out.b,g.b,g.a);
+    }
+    return out;
+  }
+  return {parse,compare,limit,trace};
 })();
 if(typeof module!=='undefined') module.exports=Hotbars;
 
@@ -1042,7 +1137,7 @@ self.onmessage=async({data})=>{
     side='B';
     const b=data[1]?await read(data[1]):null;
     side='';
-    postMessage({report:Hotbars.compare(a,b)});
+    postMessage({report:{...Hotbars.compare(a,b),trace:Hotbars.trace(a,b)}});
   } catch(e) {
     const reason=e instanceof Error && e.constructor===Error?e.message:'Could not read the file. Try a fresh copy.';
     postMessage({error:(side?'Copy '+side+' · ':'')+reason});
@@ -1074,7 +1169,8 @@ self.onmessage=async({data})=>{
     $('open-b').disabled=!!busy || !a || demo;
     $('reverse').disabled=!!busy || !b;
     $('clear').disabled=!busy && !a;
-    $('example').disabled=!!busy || demo;
+    $('example').disabled=!!busy || demo==='garden';
+    $('foundry-demo').disabled=!!busy || demo==='foundry';
     $('name-a').textContent=a?shortName(cleanName(a)):'Choose a palette or .bak';
     $('name-b').textContent=b?shortName(cleanName(b)):'Optional second copy';
     $('name-a').title=a?cleanName(a):'';
@@ -1084,9 +1180,59 @@ self.onmessage=async({data})=>{
     $('state').textContent=busy?'Reading local copies…':demo?'Example · Open copy A to start with your own files.':
       b?'Comparing A → B':a?'Viewing A · Open B to compare.':'Open copy A or try the example.';
   }
-  function select(n,focus=false){
+  function coordinate(i) {
+    return 'R'+(1+Math.floor(i/9))+' · S'+(1+i%9);
+  }
+  function summarize(){
+    const t=report.trace;
+    $('pairing').hidden=!t;
+    $('score').replaceChildren();
+    $('clue').hidden=demo!=='foundry';
+    $('clue').textContent=demo==='foundry'?'Follow the lantern between rows 1 and 5. Then try the iron bars in row 2.':'';
+    if(!t) return;
+    for(const [label,value] of [
+      ['Same slot',t.same],['One match elsewhere',t.unique],['Pairs among duplicates',t.ambiguous],
+      ['Left over in A',t.extraA],['Left over in B',t.extraB]
+    ]) {
+      el($('score'),'dt',label);
+      el($('score'),'dd',String(value));
+    }
+  }
+  function destination(k){return k==='a'?'B':'A';}
+  function matching(card,k,m) {
+    if(!m) return;
+    const dest=destination(k);
+    const p=el(card,'p','','hb-match');
+    if(m.kind==='same') {p.textContent='Same slot in '+dest;return;}
+    if(m.kind==='none') {
+      p.textContent='No unpaired match in '+dest+'.';
+      if(m.fixed) el(card,'small',plural(m.fixed,'identical stack')+' already paired in place.');
+      return;
+    }
+    const many=m.kind==='ambiguous';
+    p.textContent=many?'Duplicate stacks':'One match in '+dest;
+    if(many) {
+      const first=k==='a'?m.own:m.other, last=k==='b'?m.own:m.other;
+      el(card,'small','After pairing in place, A has '+first+' and B has '+last+'. Any pairing is possible.');
+    }
+    const jumps=el(card,'div','','hb-jumps');
+    for(const j of m.matches) {
+      const button=el(jumps,'button',dest+' · '+coordinate(j));
+      button.setAttribute('aria-label',(many?'Possible match':'Match')+' in '+dest+' · '+locationOf(report.slots[j]));
+      button.onclick=()=>{
+        select(j,false,dest.toLowerCase());
+        const target=$('inspect').querySelector('.hb-target');
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'center'});
+      };
+    }
+  }
+  function select(n,focus=false,side=''){
     index=n;
     cells.forEach((c,j)=>{
+      const linked=n!==j && ['a','b'].some(k=>report.trace?.[k][n]?.matches.includes(j));
+      c.classList.toggle('hb-linked',linked);
+      c.setAttribute('aria-label',c.title+(linked?' · Matching location':''));
       c.tabIndex=n===j?0:-1;
       c.setAttribute('aria-pressed',String(n===j));
     });
@@ -1105,6 +1251,13 @@ self.onmessage=async({data})=>{
       el(card,'span',k.toUpperCase(),'hb-letter');
       el(card,'strong',itemName(t));
       el(card,'small',t.empty?(t.id?'Stored as '+t.id+' × '+t.count:'No saved item'):t.id+' × '+t.count);
+      if(k===side){
+        card.classList.add('hb-target');
+        card.tabIndex=-1;
+        card.setAttribute('role','group');
+        card.setAttribute('aria-label','Copy '+k.toUpperCase()+' · '+locationOf(s)+' · '+describe(t));
+      }
+      matching(card,k,report.trace?.[k][n]);
       el($('fields'),'h4','Copy '+k.toUpperCase());
       el($('fields'),'pre',t.text);
     }
@@ -1131,6 +1284,8 @@ self.onmessage=async({data})=>{
     $('notice').hidden=!notices.length;
     $('prev').parentElement.hidden=!changes.length;
     $('legend').textContent=right?'+ Added   − Empty in B   ↔ Replaced   # Count   ≠ Data   • Occupied':'• Occupied   /   Select a slot to see its contents.';
+    if(report.trace && (report.trace.unique || report.trace.ambiguous)) $('legend').textContent+='   /   Dashed outline · Match elsewhere';
+    summarize();
     const grid=$('grid');
     grid.replaceChildren();
     for(let i=0;i<10;i++) el(grid,'span',i||'');
@@ -1157,8 +1312,12 @@ self.onmessage=async({data})=>{
   function filter(){
     if(!report) return;
     const term=$('find').value.trim().toLowerCase().replace(/\s+/g,'_'),mode=$('show').value,r=+$('row').value;
-    rows=report.slots.filter(s=>{
+    rows=report.slots.filter((s,i)=>{
       if(r && r!==s.row) return false;
+      if(['unique','ambiguous','none-a','none-b'].includes(mode)) {
+        const [kind,side]=mode.split('-');
+        return ['a','b'].some(k=>(!side || side===k) && report.trace?.[k][i]?.kind===kind && s[k].id.includes(term));
+      }
       if(term && ![s.a,s.b].some(t=>t && t.id.includes(term))) return false;
       if(mode==='filled') return !s.a.empty || (s.b && !s.b.empty);
       if(mode==='changes') return changed(s);
@@ -1183,9 +1342,22 @@ self.onmessage=async({data})=>{
       };
     }
   }
+  function note(s) {
+    if(!report.trace) return '';
+    const i=(s.row-1)*9+s.slot-1;
+    let message='';
+    for(const k of ['a','b']) {
+      const m=report.trace[k][i];
+      if(!m || m.kind==='same') continue;
+      message+=' | '+k.toUpperCase();
+      if(m.kind==='none') message+=' has no unpaired match';
+      else message+=(m.kind==='ambiguous'?' possible matches (A '+(k==='a'?m.own:m.other)+', B '+(k==='a'?m.other:m.own)+')':' matches')+' in '+destination(k)+' '+m.matches.map(coordinate).join(', ');
+    }
+    return message;
+  }
   function save(){
     const lines=['Praseodymium | Visible saved slots | '+(b?'A -> B':'A')+(demo?' | Example':''),''];
-    for(const s of rows) lines.push(locationOf(s)+' | '+describe(s.a)+(b?' -> '+describe(s.b)+' | '+labels[s.kind]:''));
+    for(const s of rows) lines.push(locationOf(s)+' | '+describe(s.a)+(b?' -> '+describe(s.b)+' | '+labels[s.kind]+note(s):''));
     const url=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/plain;charset=utf-8'}));
     const link=document.createElement('a');
     link.href=url;
@@ -1201,7 +1373,7 @@ self.onmessage=async({data})=>{
     a=b=report=null;
     demo=false;
     cells=[]; changes=[]; rows=[];
-    for(const id of ['inspect','fields','results','grid','issue','notice','totals','summary','matches']) $(id).replaceChildren();
+    for(const id of ['inspect','fields','results','grid','issue','notice','totals','summary','matches','score','clue','legend']) $(id).replaceChildren();
     $('find').value=$('file-a').value=$('file-b').value='';
     $('issue').hidden=$('report').hidden=true;
     buttons();message();
@@ -1238,7 +1410,7 @@ self.onmessage=async({data})=>{
       error('This browser blocked local processing. Open the offline copy in a current browser.');
     }
   }
-  function example(){
+  function example(foundry=false){
     const make=()=>Array.from({length:9},()=>Array.from({length:9},()=>({})));
     const block=(name,count=64)=>({id:'minecraft:'+name,count});
     const old=make();
@@ -1251,7 +1423,15 @@ self.onmessage=async({data})=>{
     now[5][2].count=12;
     now[8][0].components={'minecraft:custom_data':{garden:1}};
     const file=(values,name)=>new File([JSON.stringify(values)],name);
-    run(file(old,'Before · Garden'),file(now,'After · Garden'),true);
+    if(foundry) {
+      const left=make(),right=make();
+      left[0][2]=right[4][7]=block('lantern',12);
+      left[1][0]=left[1][1]=right[6][5]=block('iron_bars');
+      left[1][3]=right[1][3]=block('iron_bars');
+      left[2][4]=block('iron_ingot',8); right[2][4]=block('iron_ingot',4);
+      left[3][0]=right[3][0]=block('blast_furnace',1);
+      run(file(left,'Before · Foundry'),file(right,'After · Foundry'),'foundry');
+    } else run(file(old,'Before · Garden'),file(now,'After · Garden'),'garden');
   }
   for(const name of ['a','b']) {
     const input=$('file-'+name);
@@ -1267,14 +1447,15 @@ self.onmessage=async({data})=>{
   $('clear').onclick=()=>{clear();$('open-a').focus();};
   $('prev').onclick=()=>step(-1);
   $('next').onclick=()=>step(1);
-  $('example').onclick=example;
+  $('example').onclick=()=>example();
+  $('foundry-demo').onclick=()=>example(true);
   $('save').onclick=save;
   for(let i=1;i<=9;i++) el($('row'),'option','Row '+i).value=i;
   $('find').oninput=$('row').onchange=$('show').onchange=filter;
   if(location.protocol==='file:') $('offline').hidden=true;
   window.addEventListener('pagehide',clear);
   clear();
-  example();
+  example(location.hash==='#foundry');
 })();
 </script></main>
 <footer class="foot"><div class="wrap"><span>Minecraft projects by Pixistone (TurtleThePro820).</span><nav aria-label="Footer"><a href="https://wiki.mcmods.esmp.app/">Mod guides</a><a href="https://esmp.app/">ESMP</a></nav><div class="font-panel" data-font-panel role="group" aria-labelledby="font-override-label" hidden>

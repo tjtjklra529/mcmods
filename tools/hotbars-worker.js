@@ -10,7 +10,7 @@ self.onmessage=async({data})=>{
     side='B';
     const b=data[1]?await read(data[1]):null;
     side='';
-    postMessage({report:Hotbars.compare(a,b)});
+    postMessage({report:{...Hotbars.compare(a,b),trace:Hotbars.trace(a,b)}});
   } catch(e) {
     const reason=e instanceof Error && e.constructor===Error?e.message:'Could not read the file. Try a fresh copy.';
     postMessage({error:(side?'Copy '+side+' · ':'')+reason});

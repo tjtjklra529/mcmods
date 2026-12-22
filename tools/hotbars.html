@@ -4,7 +4,7 @@
     <div>
       <p class="kind">Praseodymium · Creative</p>
       <h1>Compare hotbars</h1>
-      <p>Find a missing stack, a changed count or a different item in any of your nine saved rows.</p>
+      <p>See what changed across nine saved rows. Select a changed slot to look for the same stack elsewhere.</p>
     </div>
     <div class="hb-instructions">
       <strong>Close Minecraft first.</strong> Copy <code>config/praseodymium-hotbars.json</code> and its <code>.bak</code> file somewhere safe. The next save can replace the backup.
@@ -27,7 +27,8 @@
       </div>
     </div>
     <div class="hb-actions">
-      <button id="example" disabled>Try example</button>
+      <button id="example" disabled>Garden example</button>
+      <button id="foundry-demo" disabled>Find the lantern</button>
       <button id="clear" disabled>Clear view</button>
       <a id="offline" href="/hotbars/index.html" download="Pixistone-Hotbars.html">Save offline copy ↓</a>
     </div>
@@ -44,6 +45,12 @@
         <h2 id="board-title">Saved rows</h2>
         <div id="grid" role="group" aria-label="Rows 1 to 9, slots 1 to 9. Use the arrow keys to move."></div>
         <p id="legend"></p>
+        <div id="pairing" hidden>
+          <h3>Stack matches</h3>
+          <dl id="score"></dl>
+          <p>Identical stacks in the same slot pair first. The rest can match anywhere in the other copy. A match can’t prove how a stack got there.</p>
+          <p>These totals count pairs and leftover stacks. The list below shows slots. If two copies could match one stack, both appear under duplicates because either could be left over.</p>
+        </div>
       </div>
       <div class="hb-detail">
         <div class="hb-heading">
@@ -55,6 +62,7 @@
         </div>
         <p id="totals"></p>
         <p id="notice" hidden></p>
+        <p id="clue" hidden></p>
         <div id="inspect" aria-live="polite" aria-atomic="true"></div>
         <details id="raw">
           <summary>Inspect saved fields</summary>
@@ -68,11 +76,15 @@
         <h2>Slot list</h2>
         <button id="save">Save list (.txt)</button>
       </div>
-      <p>Save the visible list with item IDs and counts. Personal text and filenames stay out of the list.</p>
+      <p>Save the visible slots with item IDs, counts and matching locations. Personal text and filenames stay out of the list.</p>
       <div class="hb-filters">
         <label>Find an item<input type="search" id="find" placeholder="Item name or mod ID" maxlength="160" autocomplete="off"></label>
         <label>Show<select id="show">
           <option value="changes">All changes</option>
+          <option value="unique">One match elsewhere</option>
+          <option value="ambiguous">Duplicate matches</option>
+          <option value="none-a">No unpaired match for A</option>
+          <option value="none-b">No unpaired match for B</option>
           <option value="lost">Empty in B</option>
           <option value="added">Added in B</option>
           <option value="replaced">Replaced</option>
@@ -88,6 +100,9 @@
     </section>
   </section>
   <section class="hb-guide">
+    <h2>Where did my stack go?</h2>
+    <p>Choose <strong>Find the lantern</strong> to try a sample. Select the location under the lantern to jump to its match. In row 2, the iron bars in slot 4 already match. Either slot 1 or slot 2 could match row 7, slot 6.</p>
+    <p>If there’s no exact match, choose <strong>Occupied on either side</strong> and search by item. A different count or a change to any saved field breaks a match. Open <strong>Inspect saved fields</strong> to check what changed in a slot.</p>
     <h2>Before switching versions</h2>
     <p>Only saved rows appear here. Base and the live hotbar stay in your session. The game reads the main file. The <code>.bak</code> file may contain an earlier save. Check the names and swap A and B if the order looks wrong.</p>
     <p>With the current Fabric downloads, press Esc and reopen the menu if Clear shows <strong>Sure?</strong> before another edit. Check the active row after Undo. If something is missing, keep both copies and use the slot list to rebuild the row by hand in Creative.</p>

@@ -24,7 +24,8 @@
     $('open-b').disabled=!!busy || !a || demo;
     $('reverse').disabled=!!busy || !b;
     $('clear').disabled=!busy && !a;
-    $('example').disabled=!!busy || demo;
+    $('example').disabled=!!busy || demo==='garden';
+    $('foundry-demo').disabled=!!busy || demo==='foundry';
     $('name-a').textContent=a?shortName(cleanName(a)):'Choose a palette or .bak';
     $('name-b').textContent=b?shortName(cleanName(b)):'Optional second copy';
     $('name-a').title=a?cleanName(a):'';
@@ -34,9 +35,59 @@
     $('state').textContent=busy?'Reading local copies…':demo?'Example · Open copy A to start with your own files.':
       b?'Comparing A → B':a?'Viewing A · Open B to compare.':'Open copy A or try the example.';
   }
-  function select(n,focus=false){
+  function coordinate(i) {
+    return 'R'+(1+Math.floor(i/9))+' · S'+(1+i%9);
+  }
+  function summarize(){
+    const t=report.trace;
+    $('pairing').hidden=!t;
+    $('score').replaceChildren();
+    $('clue').hidden=demo!=='foundry';
+    $('clue').textContent=demo==='foundry'?'Follow the lantern between rows 1 and 5. Then try the iron bars in row 2.':'';
+    if(!t) return;
+    for(const [label,value] of [
+      ['Same slot',t.same],['One match elsewhere',t.unique],['Pairs among duplicates',t.ambiguous],
+      ['Left over in A',t.extraA],['Left over in B',t.extraB]
+    ]) {
+      el($('score'),'dt',label);
+      el($('score'),'dd',String(value));
+    }
+  }
+  function destination(k){return k==='a'?'B':'A';}
+  function matching(card,k,m) {
+    if(!m) return;
+    const dest=destination(k);
+    const p=el(card,'p','','hb-match');
+    if(m.kind==='same') {p.textContent='Same slot in '+dest;return;}
+    if(m.kind==='none') {
+      p.textContent='No unpaired match in '+dest+'.';
+      if(m.fixed) el(card,'small',plural(m.fixed,'identical stack')+' already paired in place.');
+      return;
+    }
+    const many=m.kind==='ambiguous';
+    p.textContent=many?'Duplicate stacks':'One match in '+dest;
+    if(many) {
+      const first=k==='a'?m.own:m.other, last=k==='b'?m.own:m.other;
+      el(card,'small','After pairing in place, A has '+first+' and B has '+last+'. Any pairing is possible.');
+    }
+    const jumps=el(card,'div','','hb-jumps');
+    for(const j of m.matches) {
+      const button=el(jumps,'button',dest+' · '+coordinate(j));
+      button.setAttribute('aria-label',(many?'Possible match':'Match')+' in '+dest+' · '+locationOf(report.slots[j]));
+      button.onclick=()=>{
+        select(j,false,dest.toLowerCase());
+        const target=$('inspect').querySelector('.hb-target');
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'center'});
+      };
+    }
+  }
+  function select(n,focus=false,side=''){
     index=n;
     cells.forEach((c,j)=>{
+      const linked=n!==j && ['a','b'].some(k=>report.trace?.[k][n]?.matches.includes(j));
+      c.classList.toggle('hb-linked',linked);
+      c.setAttribute('aria-label',c.title+(linked?' · Matching location':''));
       c.tabIndex=n===j?0:-1;
       c.setAttribute('aria-pressed',String(n===j));
     });
@@ -55,6 +106,13 @@
       el(card,'span',k.toUpperCase(),'hb-letter');
       el(card,'strong',itemName(t));
       el(card,'small',t.empty?(t.id?'Stored as '+t.id+' × '+t.count:'No saved item'):t.id+' × '+t.count);
+      if(k===side){
+        card.classList.add('hb-target');
+        card.tabIndex=-1;
+        card.setAttribute('role','group');
+        card.setAttribute('aria-label','Copy '+k.toUpperCase()+' · '+locationOf(s)+' · '+describe(t));
+      }
+      matching(card,k,report.trace?.[k][n]);
       el($('fields'),'h4','Copy '+k.toUpperCase());
       el($('fields'),'pre',t.text);
     }
@@ -81,6 +139,8 @@
     $('notice').hidden=!notices.length;
     $('prev').parentElement.hidden=!changes.length;
     $('legend').textContent=right?'+ Added   − Empty in B   ↔ Replaced   # Count   ≠ Data   • Occupied':'• Occupied   /   Select a slot to see its contents.';
+    if(report.trace && (report.trace.unique || report.trace.ambiguous)) $('legend').textContent+='   /   Dashed outline · Match elsewhere';
+    summarize();
     const grid=$('grid');
     grid.replaceChildren();
     for(let i=0;i<10;i++) el(grid,'span',i||'');
@@ -107,8 +167,12 @@
   function filter(){
     if(!report) return;
     const term=$('find').value.trim().toLowerCase().replace(/\s+/g,'_'),mode=$('show').value,r=+$('row').value;
-    rows=report.slots.filter(s=>{
+    rows=report.slots.filter((s,i)=>{
       if(r && r!==s.row) return false;
+      if(['unique','ambiguous','none-a','none-b'].includes(mode)) {
+        const [kind,side]=mode.split('-');
+        return ['a','b'].some(k=>(!side || side===k) && report.trace?.[k][i]?.kind===kind && s[k].id.includes(term));
+      }
       if(term && ![s.a,s.b].some(t=>t && t.id.includes(term))) return false;
       if(mode==='filled') return !s.a.empty || (s.b && !s.b.empty);
       if(mode==='changes') return changed(s);
@@ -133,9 +197,22 @@
       };
     }
   }
+  function note(s) {
+    if(!report.trace) return '';
+    const i=(s.row-1)*9+s.slot-1;
+    let message='';
+    for(const k of ['a','b']) {
+      const m=report.trace[k][i];
+      if(!m || m.kind==='same') continue;
+      message+=' | '+k.toUpperCase();
+      if(m.kind==='none') message+=' has no unpaired match';
+      else message+=(m.kind==='ambiguous'?' possible matches (A '+(k==='a'?m.own:m.other)+', B '+(k==='a'?m.other:m.own)+')':' matches')+' in '+destination(k)+' '+m.matches.map(coordinate).join(', ');
+    }
+    return message;
+  }
   function save(){
     const lines=['Praseodymium | Visible saved slots | '+(b?'A -> B':'A')+(demo?' | Example':''),''];
-    for(const s of rows) lines.push(locationOf(s)+' | '+describe(s.a)+(b?' -> '+describe(s.b)+' | '+labels[s.kind]:''));
+    for(const s of rows) lines.push(locationOf(s)+' | '+describe(s.a)+(b?' -> '+describe(s.b)+' | '+labels[s.kind]+note(s):''));
     const url=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/plain;charset=utf-8'}));
     const link=document.createElement('a');
     link.href=url;
@@ -151,7 +228,7 @@
     a=b=report=null;
     demo=false;
     cells=[]; changes=[]; rows=[];
-    for(const id of ['inspect','fields','results','grid','issue','notice','totals','summary','matches']) $(id).replaceChildren();
+    for(const id of ['inspect','fields','results','grid','issue','notice','totals','summary','matches','score','clue','legend']) $(id).replaceChildren();
     $('find').value=$('file-a').value=$('file-b').value='';
     $('issue').hidden=$('report').hidden=true;
     buttons();message();
@@ -188,7 +265,7 @@
       error('This browser blocked local processing. Open the offline copy in a current browser.');
     }
   }
-  function example(){
+  function example(foundry=false){
     const make=()=>Array.from({length:9},()=>Array.from({length:9},()=>({})));
     const block=(name,count=64)=>({id:'minecraft:'+name,count});
     const old=make();
@@ -201,7 +278,15 @@
     now[5][2].count=12;
     now[8][0].components={'minecraft:custom_data':{garden:1}};
     const file=(values,name)=>new File([JSON.stringify(values)],name);
-    run(file(old,'Before · Garden'),file(now,'After · Garden'),true);
+    if(foundry) {
+      const left=make(),right=make();
+      left[0][2]=right[4][7]=block('lantern',12);
+      left[1][0]=left[1][1]=right[6][5]=block('iron_bars');
+      left[1][3]=right[1][3]=block('iron_bars');
+      left[2][4]=block('iron_ingot',8); right[2][4]=block('iron_ingot',4);
+      left[3][0]=right[3][0]=block('blast_furnace',1);
+      run(file(left,'Before · Foundry'),file(right,'After · Foundry'),'foundry');
+    } else run(file(old,'Before · Garden'),file(now,'After · Garden'),'garden');
   }
   for(const name of ['a','b']) {
     const input=$('file-'+name);
@@ -217,12 +302,13 @@
   $('clear').onclick=()=>{clear();$('open-a').focus();};
   $('prev').onclick=()=>step(-1);
   $('next').onclick=()=>step(1);
-  $('example').onclick=example;
+  $('example').onclick=()=>example();
+  $('foundry-demo').onclick=()=>example(true);
   $('save').onclick=save;
   for(let i=1;i<=9;i++) el($('row'),'option','Row '+i).value=i;
   $('find').oninput=$('row').onchange=$('show').onchange=filter;
   if(location.protocol==='file:') $('offline').hidden=true;
   window.addEventListener('pagehide',clear);
   clear();
-  example();
+  example(location.hash==='#foundry');
 })();
