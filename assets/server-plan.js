@@ -248,6 +248,12 @@
     guide.href = wiki(project, plan, boss ? 'cinder-server-' + plan.game.replaceAll('.', '-') : 'choose-your-files');
     guide.setAttribute('aria-label', 'Setup guide for ' + project.name);
     actions.append(files, art, guide);
+    if (jar.project === 1822067) {
+      const gear = item('a', 'Plan gear and supplies');
+      gear.dataset.outfit = pick.jar;
+      gear.href = wiki(project, plan, 'gear-list');
+      actions.append(gear);
+    }
     if (jar.project === 1822031) {
       const harvest = item('a', 'Plan a harvest');
       harvest.dataset.harvest = pick.jar;
@@ -325,6 +331,7 @@
         '[ ] Optional artwork #' + pick.pack + ' · ' + pack.name, pack.url,
         'Setup guide', rows.querySelector('[data-jar="' + pick.jar + '"] [data-guide]').href);
       if (jar.project === 1822031) lines.push('Plan a harvest', wiki(project, current, 'harvest-planner'));
+      if (jar.project === 1822067) lines.push('Plan gear and supplies', wiki(project, current, 'gear-list'));
       if (pick.note) lines.push(pick.note);
     }
     lines.push('', el('art-note').textContent);

@@ -1894,6 +1894,15 @@
       link(row, 'Plan a More Ores mining trip', url);
       tips.push('More Ores More Fun · Mining trip · ' + url);
     }
+    const tools = mods.find(m => m.key === 'useful-stuff-survival-tools');
+    if (tools && [9740687, 9740320, 9738575].includes(Number(tools.id))) {
+      const row = node(notice, 'p');
+      row.dataset.outfit = tools.id;
+      const params = new URLSearchParams({mc:game.value,loader:loader.value});
+      const url = projects[tools.key].guide + '?' + params + '#gear-list';
+      link(row, 'Plan Survival Tools gear and supplies', url);
+      tips.push('Useful Stuff · Gear and supplies · ' + url);
+    }
     if (!server) tips.push(...showPorter(notice, selectedIds));
     if (!server) tips.push(...showSignalworks(notice, selectedIds));
     if (!server) tips.push(...showPassageways(notice, selectedIds));

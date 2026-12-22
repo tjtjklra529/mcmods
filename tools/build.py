@@ -790,6 +790,35 @@ GARDEN_FILES = json.loads((ROOT / "tools/garden-files.json").read_text(encoding=
 EXPEDITION_FILES = json.loads((ROOT / "tools/expedition-files.json").read_text(encoding="utf-8"))
 
 
+OUTFIT_FILES = json.loads((ROOT / "tools/outfit-files.json").read_text(encoding="utf-8"))
+
+
+def outfit_guide(project, file):
+    slugs = {1821831: "survival-tools", 1822067: "server-tools", 1822077: "server-resources"}
+    if project["id"] not in slugs or file["role"] != "Primary":
+        return ""
+    key = str(file["id"])
+    pin = OUTFIT_FILES.get(key)
+    if (not pin or pin["project"] != project["id"] or pin["games"] != file["gameVersions"]
+            or pin["loaders"] != file["loaders"] or pin["sha256"] != RELEASE_DIGESTS.get(key)
+            or file["channel"] != "Release"):
+        raise ValueError(f"Check Useful Stuff file {key} against the equipment guide")
+    title = "Compare item artwork" if pin["project"] == 1822077 else "Plan gear and supplies"
+    if key == "9740372":
+        title = "Check the format warning and replacement"
+    links = []
+    for game, loader, _ in pin["routes"]:
+        params = {"mc": game}
+        if loader:
+            params["loader"] = loader
+        if key == "9740372":
+            params["oldpack"] = key
+        dest = f'{WIKI}/mods/useful-stuff-{slugs[pin["project"]]}/?{urlencode(params)}#gear-list'
+        label = " ".join(x for x in (game, loader) if x)
+        links.append(f'<a href="{h(dest)}" data-outfit="{key}" aria-label="{h(title)} for {h(label)}">{h(label)}</a>')
+    return f'<p class="requirements">{h(title)} · {" · ".join(links)}</p>'
+
+
 def expedition_guide(project, file):
     if project["id"] != 1699926 or file["role"] == "Source":
         return ""
@@ -1646,7 +1675,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             assert server["role"] == "Server pack" and server["parentId"] == f["id"]
             links.append(f'<a class="button" href="{url(server["downloadUrl"])}" aria-label="Download server pack {h(server["name"])}">Download server pack</a>')
         actions = '<div class="file-actions">' + "".join(links) + "</div>"
-    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{heart}{requires}{pack_link}{appliance}{checklist}{server_picker(f)}{expedition_guide(file_index[f["id"]][0], f)}{garden_guide(file_index[f["id"]][0], f)}{porter_guide(file_index[f["id"]][0], f)}{lamp_guide(file_index[f["id"]][0], f)}{passageways_guide(file_index[f["id"]][0], f)}</div>
+    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{heart}{requires}{pack_link}{appliance}{checklist}{server_picker(f)}{outfit_guide(file_index[f["id"]][0], f)}{expedition_guide(file_index[f["id"]][0], f)}{garden_guide(file_index[f["id"]][0], f)}{porter_guide(file_index[f["id"]][0], f)}{lamp_guide(file_index[f["id"]][0], f)}{passageways_guide(file_index[f["id"]][0], f)}</div>
 {actions}
 <details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{server_heart_details}{hosting}{parent_link}{compatibility}{includes}{release_check(f)}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
 
