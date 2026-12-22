@@ -20,6 +20,10 @@ The page uses reviewed project IDs and package names from the published JARs. Re
 
 ## Check a download
 
+[Identify a download](https://mcmods.esmp.app/#identify) checks a local JAR or ZIP against all indexed releases. It compares size and SHA-256, so a renamed file can still be identified. No file data leaves the device. When checking against a specific release, use **Identify this file** if the size differs and belongs to another known release. The result links to the original project and any related primary file. Source archives and server packs have distinct labels.
+
+The local matcher uses a static table generated from public fields in the catalog and the verified release digests. It never uses a file name to decide a match. Run `node tools/check-file-recovery.cjs` to check the full index and the destination filters after a rebuild.
+
 Open **File details** for the release you downloaded. Choose **Check a download** and select the JAR or ZIP on your device. The page compares the size and SHA-256 with that release. A renamed file can still match. If it differs, check your Minecraft version and loader before downloading another copy. You can also copy the displayed SHA-256 to compare it yourself.
 
 The browser reads the file locally and does not upload it. A match confirms the file contents for that release. For help choosing dependencies, use the [installation checker](https://mcmods.esmp.app/install/#check).
@@ -63,6 +67,10 @@ The file and export checks flag a library when its declared Minecraft range excl
 Keep `tools/library-games.json` in sync with the root Fabric or Quilt dependency declarations in the pinned library JARs. Each list covers the reviewed game versions allowed by that declaration. Five files omit a root constraint. When the game list changes, review the entire table before updating the input and table digests in `tools/installer.py`. Run `node tools/check-library-games.cjs` after rebuilding.
 
 ## File links and API versions
+
+For Minecraft 26.3 on Fabric, Grand Workshop Complete #9127722 and Core #9127724 require Fabric API #9078180 from this catalog. A newer Workshop checklist may instead use #8882089. A wrong-game API warning gives separate links when the existing release needs a different file. For an older optional Core the warning states which choice changes the requirement. Run `node tools/check-original-libraries.cjs` to replay the old and current choices.
+
+The transfer note for Carry & Quarry covers NeoForge #10265204 and #9974261. It recommends a small test transfer on protected servers. Verify later releases separately before extending that note.
 
 Paste a CurseForge file or download link into the corresponding project, plugin or resource pack search. The download must belong to that project and match the active filters. On the homepage, [Grand Workshop Core for Forge 1.21](https://mcmods.esmp.app/?q=Grand+Workshop+Core+Forge+1.21#projects) keeps Core selected when opening the files or the planner. Searching for "boss" also finds Cinder Tyrant.
 

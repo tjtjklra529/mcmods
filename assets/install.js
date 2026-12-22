@@ -224,6 +224,54 @@
     return conflicts;
   }
 
+  // A game mismatch concerns the library in the player's files. Today's
+  // checklist can use a different release from the same API project.
+  function originalLibraries(data, conflicts, pair, ids, selectedCore, optional = new Map()) {
+    if (!conflicts.length || !pair) return;
+    const [game] = pair.split('|');
+    const active = [...new Set(ids)];
+    if (selectedCore) active.push(selectedCore);
+    const rules = active.map(id => data.apiRules[id]).filter(Boolean);
+    for (const warning of conflicts) {
+      if (!warning.pick || warning.hud || warning.present) continue;
+      const project = data.libraries[warning.id].project;
+      const direct = [];
+      for (const id of active) {
+        const earlier = data.history[id];
+        if (!earlier?.pairs.includes(pair)) continue;
+        const pin = data.historicalRequirements[id]?.find(n => data.libraries[n]?.project === project);
+        if (pin && pin !== warning.pick && data.apiRules[id]?.bad.includes(warning.pick)) {
+          direct.push({id, pin});
+        }
+      }
+      if (!direct.length) continue;
+      const pick = direct[0].pin;
+      if (direct.some(row => row.pin !== pick) || !data.libraryGames[pick]?.includes(game)) continue;
+      // Use only audited same-platform alternatives and respect other mods
+      // and the optional HUD. A different project can never fill this slot.
+      if (rules.some(rule => rule.bad.includes(pick) || rule.wrongProvider.includes(pick) ||
+          rule.wrongLoader.includes(pick))) continue;
+      warning.originalPick = pick;
+      warning.originalIds = direct.map(row => row.id);
+      warning.originalCore = selectedCore || undefined;
+      warning.originalCoreOptional = Boolean(selectedCore && optional.has(selectedCore));
+      warning.originalOptional = optional.has(pick);
+      // The library can allow an older loader than the mod which needs it.
+      // Combine all declared minimums. Bounded releases retain the exact
+      // per-file guidance rather than a misleading "or later" instruction.
+      const bounds = [data.runtime.libraries[pick]?.slice(1)];
+      for (const id of active) {
+        const current = data.runtime.overrides[pair]?.[id] || data.runtime.mods[id];
+        const range = current ? current.slice(1) : data.exportLoaders[id];
+        if (range) bounds.push(range);
+      }
+      const floors = bounds.map(range => range?.[0]).filter(Boolean).sort(compareVersions);
+      if (floors.length && !bounds.some(range => range?.[1])) {
+        warning.originalLoader = pair.split('|')[1] + ' Loader ' + floors.at(-1) + ' or later';
+      }
+    }
+  }
+
   // These pinned libraries have Fabric or Quilt metadata only. An absent game
   // range does not imply Forge support. Prefer a more specific existing warning.
   function libraryPlatforms(data, ids, loader, gameIssues, apiIssues) {
@@ -427,7 +475,7 @@
         (files.has(9078180) ? 'Your selection includes ' : 'For the older mod, use ')});
     }
     if (files.has(8527200) && pair === '26.3|Fabric') {
-      notes.push({id:null, text:'Fabric API #8527200 belongs to 26.3 Snapshot 6. For the final 26.3 release, use the API from the matching checklist.'});
+      notes.push({id:null, text:'Fabric API #8527200 belongs to 26.3 Snapshot 6. For the final 26.3 release, check the API requirement of the mod file you plan to keep.'});
     }
     return notes;
   }
@@ -862,7 +910,7 @@
   // Shared HUD files can use different Fabric API releases for each game patch.
   // Compare exact manifest entries after bundled files have been identified.
   // Never apply a replacement release's dependencies to an older mod.
-  function exportDependencies(data, found, pair, index, unresolved, checkedPlan, apiIssues, hud, allowLinks) {
+  function exportDependencies(data, found, pair, index, unresolved, checkedPlan, apiIssues, hud, allowLinks, conflicts) {
     const warnings = [], missing = new Map();
     const recommended = new Map();
     const clients = found.filter(f => f.required && f.kind === 'mod' && index.get(f.id)?.pairs.includes(pair));
@@ -899,6 +947,11 @@
         continue;
       }
       active.add(file.project);
+    }
+    if (allowLinks && checkedPlan && !unresolved.size) {
+      const existing = clients.map(file => file.id);
+      if (hud) existing.push(hud.id);
+      originalLibraries(data, conflicts, pair, existing, selectedCore, optional);
     }
     // A suggested Core can require a newer API than the one in the ZIP.
     // Explain the condition without claiming an optional Core is installed.
@@ -1128,7 +1181,13 @@
         }
       }
     }
-    const dependencyIssues = exportDependencies(data, found, pair, index, unresolved, checkedPlan, apiIssues, hud, !duplicates.size);
+    const dependencyIssues = exportDependencies(data, found, pair, index, unresolved, checkedPlan, apiIssues, hud, !duplicates.size, conflicts);
+    // Declared required files can still state their own API minimum when a
+    // partial scan cannot establish which optional Core was enabled.
+    if (!checkedPlan && plan?.mods && !unresolved.size) {
+      const explicit = new Map(found.filter(f => !f.required).map(f => [f.id, f.project]));
+      originalLibraries(data, conflicts, pair, clientIds, null, explicit);
+    }
     // Pre-edition Workshop has no automatic upgrade path. Its actual API
     // requirement is still known when every entry in this ZIP was inspected.
     if (checkedZip && oldEdition && !unresolved.size && !duplicates.size && !repeats.size &&
@@ -1654,18 +1713,30 @@
   }
 
   function showLibraryConflicts(parent, conflicts) {
-    for (const {id, text, pick, present, hud} of conflicts) {
+    for (const warning of conflicts) {
+      const {id, text, pick, present, hud, originalPick, originalIds, originalCoreOptional,
+        originalCore, originalOptional, originalLoader} = warning;
       const note = node(parent, 'p', text, 'warning');
       note.dataset.libraryConflict = id;
       if (!pick) {
         note.append(' Leave this file out and check the library requirements for your mods.');
         continue;
       }
+      if (originalPick) {
+        const earlier = data.libraries[originalPick];
+        const keep = originalCoreOptional ? 'If you enable optional Core #' + originalCore :
+          'To keep ' + originalIds.map(n => 'file #' + n).join(' and ');
+        note.append(' ' + keep + (originalOptional ? ', enable the optional copy of ' : ', use '));
+        const original = link(note, earlier.name + ' · #' + originalPick, earlier.details);
+        original.dataset.originalLibrary = originalPick;
+        note.append(originalLoader ? ' with ' + originalLoader + '.' : '.');
+      }
       const lib = data.libraries[pick];
       const target = hud ? 'Cinder Heart HUD #' + hud : 'the current checklist';
-      note.append(' For ' + target + (present ? ', remove #' + id + ' and keep ' : ', replace it with '));
+      if (originalPick) note.append(' If you upgrade to the current checklist instead, use ');
+      else note.append(' For ' + target + (present ? ', remove #' + id + ' and keep ' : ', replace it with '));
       link(note, lib.name + ' · #' + pick, lib.details);
-      note.append('.');
+      note.append(originalPick ? '. Keep only one copy of this library.' : '.');
     }
   }
 
@@ -1688,7 +1759,8 @@
 
   function warnAboutLibraries(parent, ids, target) {
     for (const issue of libraryWarnings(ids, target)) {
-      if (issue.id && parent.querySelector('[data-api-conflict][data-api-warning], [data-export-dependency="' + issue.id + '"]')) continue;
+      if (issue.id && (parent.querySelector('[data-library-conflict] a[href="' + data.libraries[issue.id].details + '"]') ||
+          parent.querySelector('[data-api-conflict][data-api-warning], [data-export-dependency="' + issue.id + '"]'))) continue;
       const note = node(parent, 'p', issue.text, 'warning');
       note.dataset.apiWarning = '';
       if (!issue.id) continue;
@@ -2128,6 +2200,9 @@
       const target = targets[0];
       const current = canPlan && targets.length === 1 ? resolve(data, target, choices, hudApi(data, target, extras)) : null;
       conflicts = libraryConflicts(data, found, target.split('|')[0], current);
+      if (current?.mods && !invalid && ids.length === found.size) {
+        originalLibraries(data, conflicts, target, active);
+      }
       showLibraryConflicts(host, conflicts);
       warnAboutLibraries(host, found, target);
     } else warnAboutLibraries(host, found, null);
