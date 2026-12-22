@@ -498,6 +498,30 @@
     return {file, core, standalone:standalone[0], complete:complete[0]};
   }
 
+  function signalworksTip(data, ids, atelier = null) {
+    const pick = workshopSelection(data, ids, atelier, 1700328);
+    if (!pick) return null;
+    const {file, core, complete} = pick;
+    const provider = core || complete;
+    const params = new URLSearchParams({lampFile:file});
+    if (atelier == null) {
+      const pair = provider ? data.workshop[provider][1] : catalog(data).index.get(Number(file)).pairs[0];
+      const [mc,loader] = pair.split('|');
+      params.set('mc',mc);
+      params.set('loader',loader);
+      if (complete) params.set('edition','Complete');
+      if (core) params.set('lampCore',core);
+    }
+    const url = data.projects['grand-workshop-signalworks'].guide + '?' + params + '#lamp-bench';
+    const unprotected = data.recycling[provider] === 'unprotected';
+    const shaped = data.lampPatterns.includes(Number(file));
+    const text = !provider ? 'Choose a compatible Core before building.' :
+      (unprotected ? 'Put named dust and frame materials away before using this older worktable. ' : '') +
+      (shaped ? 'Each lamp has its own crafting pattern.' :
+        'Eight lamps share a crafting recipe. Select the shape at a worktable.');
+    return {file,core,url,text,shaped,unprotected};
+  }
+
   function passagewaysTip(data, ids, atelier = null) {
     const pick = workshopSelection(data, ids, atelier, 1700457);
     if (!pick) return null;
@@ -1133,7 +1157,7 @@
     return {matches:identify(pins,candidates || [],file.size,hex), extra:additional?.get(hex)};
   }
   if (typeof document === 'undefined') {
-    module.exports = {shulkerAdvice, extraCatalog, serverOptions, serverPlan, workshopPairs, resolve, identify, catalog, review, findSetups, includedChoice, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, libraryPlatforms, packWarnings, apiConflicts, workshopTips, recyclingTip, hearthTip, cultivationTip, passagewaysTip, cinderStart};
+    module.exports = {shulkerAdvice, extraCatalog, serverOptions, serverPlan, workshopPairs, resolve, identify, catalog, review, findSetups, includedChoice, alternatives, analyzeProfile, requirements, compareExport, libraryWarnings, libraryConflicts, libraryPlatforms, packWarnings, apiConflicts, workshopTips, recyclingTip, hearthTip, cultivationTip, signalworksTip, passagewaysTip, cinderStart};
     return;
   }
   const $ = id => document.getElementById(id);
@@ -1683,6 +1707,18 @@
     message(parent, 'Keep a backup. Test the current files together in a fresh profile before opening a copy of your world.');
   }
 
+  function showSignalworks(parent, ids, atelier = null) {
+    const match = signalworksTip(data, ids, atelier);
+    if (!match) return [];
+    const row = node(parent, 'p');
+    row.dataset.signalworksFile = match.file;
+    const title = 'Signalworks · #' + match.file + (match.core ? ' with Core #' + match.core : '');
+    node(row, 'strong', title);
+    row.append(' · ' + match.text + ' ');
+    link(row, 'Plan lamps and materials', match.url);
+    return [title + ' · ' + match.text, 'Lamp planner · ' + match.url];
+  }
+
   function showPassageways(parent, ids, atelier = null) {
     const match = passagewaysTip(data, ids, atelier);
     if (!match) return [];
@@ -1808,6 +1844,7 @@
     const tips = server ? [] : showWorkshopTips(notice, selectedIds, 'Workshop tips');
     if (!server) tips.push(...showHearth(notice, selectedIds));
     if (!server) tips.push(...showCultivation(notice, selectedIds));
+    if (!server) tips.push(...showSignalworks(notice, selectedIds));
     if (!server) tips.push(...showPassageways(notice, selectedIds));
     if (server) lines.push('Dedicated server · mods folder');
     lines.push('Minecraft '+game.value+' · '+loader.value, rules.text, ...notes, ...tips, '\nRequired downloads');
@@ -2016,6 +2053,7 @@
     showWorkshopTips(host, found, 'Workshop tips for your files', !(canPlan && targets.length && !invalid));
     showHearth(host, found);
     showCultivation(host, found);
+    showSignalworks(host, found);
     showPassageways(host, found);
     // Infer the game from the selected JARs, independent of the planner menus.
     const games = new Set(targets.map(t => t.split('|')[0]));
@@ -2260,6 +2298,7 @@
       showWorkshopTips(results, required, 'Workshop tips for this export', !plan);
       showHearth(results, required, atelier);
       showCultivation(results, required, atelier);
+      showSignalworks(results, required, atelier);
       showPassageways(results, required, atelier);
       if (plan) showCinderStart(results, required);
       const picked = new Set(plan ? [...plan.mods.map(m => m.id), ...plan.libraries] : []);

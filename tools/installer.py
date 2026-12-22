@@ -629,6 +629,14 @@ def build(projects, site):
     data["recycling"] = recycling_notes(data)
     data["hearth"] = hearth_notes(data)
     data["workshopPairs"] = workshop_pairs(data)
+    # Shapeless versions share one grid across eight lamp shapes per finish.
+    lamps = site["LAMP_PROFILES"]
+    expected = {str(f["id"]) for p in projects for f in p["files"]
+                if f["role"] == "Primary" and (p["id"] in (1700328, 1700495)
+                or (p["id"] == 1700306 and f.get("edition") == "Complete"))}
+    if set(lamps) != expected or any(v["mode"] not in ("shaped", "shapeless") for v in lamps.values()):
+        raise ValueError("Check the crafting patterns for every Signalworks file")
+    data["lampPatterns"] = [int(n) for n, v in lamps.items() if v["mode"] == "shaped"]
     data["cinder"] = cinder_notes(data)
     data["hudLibraries"] = hud_libraries(data, projects)
     data["clientOnly"] = client_builds(data, projects)
