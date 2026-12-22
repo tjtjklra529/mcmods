@@ -714,6 +714,34 @@ SERVER_PICKER = json.loads((ROOT / "tools/cinder-server-picker.json").read_text(
 LAMP_PROFILES = json.loads((ROOT / "tools/lamp-profiles.json").read_text(encoding="utf-8"))
 
 
+def hearth_guides(plan, index):
+    """Keep archived files and client packs on their own recipes and worktable rules."""
+    projects = {"standalone": 1700638, "complete": 1700306, "atelier": 1700495}
+    for key, (edition, pair, mode, risk) in plan["hearth"]["files"].items():
+        if edition == "core":
+            continue
+        number = int(key)
+        project, file = index[number]
+        game, loader = pair.split("|")
+        if (project["id"] != projects[edition] or file["role"] != "Primary"
+                or file.get("parentId") is not None or key not in RELEASE_DIGESTS
+                or file["gameVersions"] != [game] or file["loaders"] != [loader]
+                or (edition == "complete" and file.get("edition") != "Complete")
+                or mode not in {"shaped", "shapeless"}
+                or (risk is None) != (edition == "standalone")):
+            raise ValueError(f"Check the Hearthworks guide entry for {key}")
+        hints = []
+        if risk is None:
+            hints.append("Check your Core version and use a plain furnace at the worktable.")
+        elif risk:
+            hints.append("Store renamed furnaces in a chest first. This worktable can consume them.")
+        if mode == "shapeless":
+            hints.append("All four designs share a recipe. Choose your design at the worktable.")
+        target = f"{WIKI}/mods/grand-workshop-hearthworks/?hearth={number}#try-a-hearthworks-recipe"
+        hints.append(f'<a href="{h(target)}" aria-label="Try Hearthworks recipes for file #{number}">Try Hearthworks recipes</a>')
+        yield number, f'<p class="requirements hearth-plan">{" ".join(hints)}</p>'
+
+
 def lamp_guide(file):
     key = str(file["id"])
     profile = LAMP_PROFILES.get(key)
@@ -1696,6 +1724,8 @@ def main():
     for helper in ("pair.py", "dodge.py", "hunt.py", "ideas.py", "quarry.py", "cargo.py", "hotbars.py", "fletching.py", "launch.py", "upgrade_links.py"):
         for number, line in runpy.run_path(str(ROOT / "tools" / helper))["build"](plan, file_index, globals()).items():
             notes[number] = notes.get(number, "") + line
+    for number, line in hearth_guides(plan, file_index):
+        notes[number] = notes.get(number, "") + line
     for number, line in item_notes(file_index).items():
         notes[number] = notes.get(number, "") + line
     runtimes = file_runtimes(plan)
