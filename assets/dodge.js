@@ -8,7 +8,7 @@
     const map=el('map'),board=root.querySelector('.d-board');
     const ns=map.namespaceURI;
     const query=new URLSearchParams(location.search);
-    const file=query.get('file');
+    const file=query.getAll('file').length===1?query.get('file'):null;
     const index=JSON.parse(el('files').textContent);
     const record=Object.hasOwn(index,file)?index[file]:null;
     const server=record?record[0]===1:query.get('edition')==='server';
@@ -18,13 +18,87 @@
     const label=a=>labels[M.attacks.indexOf(a)];
     el('project').textContent='Cinder Tyrant'+(server?' · Server Edition':'');
     el('project').href=project;
-    el('file').href=project+(record?'#file-'+file:'');
-    if(record)el('file').textContent=record[1]+' · #'+file;
+    el('file').href=project;
+    if(record)bindRelease();
     else if(query.has('file'))el('file').textContent='File unavailable · Choose another';
     else el('file').textContent=server?'Get Server Edition':'Get the mod';
     el('switch').href='/dodge/'+(server?'':'?edition=server');
     el('switch').textContent=server?'Practice the full mod':'Practice Server Edition';
-    el('guide').href='https://wiki.mcmods.esmp.app/mods/'+slug+'/#dodge-map';
+    if(!record)el('guide').href='https://wiki.mcmods.esmp.app/mods/'+slug+'/#dodge-map';
+
+    function bindRelease(){
+        const [,games,loaders,rule]=record;
+        const core=window.PixistoneHunt;
+        const game=el('game'),loader=el('loader');
+        const valid=(key,values)=>query.getAll(key).length===1&&values.includes(query.get(key));
+        const badGame=query.has('game')&&!valid('game',games);
+        const badLoader=query.has('loader')&&!valid('loader',loaders);
+        function choices(box,values,prompt,bad){
+            box.parentElement.hidden=values.length===1&&!bad;
+            if(prompt)box.add(new Option(prompt,''));
+            for(const value of values)box.add(new Option(value,value));
+        }
+        choices(game,games,games.length>1||badGame?'Choose version':'',badGame);
+        choices(loader,loaders,badLoader?'Choose platform':loaders.length>1?'All':'',badLoader);
+        if(!server)el('platform').textContent='Mod loader';
+        if(valid('game',games))game.value=query.get('game');
+        if(valid('loader',loaders))loader.value=query.get('loader');
+        // Keep "All" distinct from an explicitly selected platform. The tracker
+        // uses the canonical hunt URL to recover the party's results in this tab.
+        const original=query.get('from')==='hunt';
+        const supplies=new URLSearchParams();
+        let validPlan=true;
+        for(const key of Object.keys(core.defaults)){
+            if(!query.has(key))continue;
+            const value=query.get(key);
+            if(query.getAll(key).length!==1||!core.supports(rule,key)||
+                !/^(0|[1-9]\d{0,2})$/.test(value)||!core.valid(key,Number(value))){
+                validPlan=false;
+                break;
+            }
+            if(Number(value)!==core.defaults[key])supplies.set(key,value);
+        }
+        function update(changed){
+            const mc=game.value;
+            const platform=loader.parentElement.hidden?(query.get('loader')||''):loader.value;
+            const ready=mc&&(!badLoader||platform);
+            const release=new URLSearchParams({q:file});
+            if(mc)release.set('game',mc);
+            if(platform)release.set('loader',platform);
+            el('file').href=project+'?'+release+'#file-'+file;
+            el('file').textContent=(platform||loaders.join(' / '))+' · '+(mc||games.join(' / '))+' · #'+file;
+            const guide=el('guide'),hunt=el('hunt');
+            guide.hidden=hunt.hidden=!ready;
+            const status=el('match');
+            status.textContent=!ready?(!mc&&badLoader&&!platform?'Choose a version and platform to open the guide and hunt.':
+                !mc?'Choose your Minecraft version to open the guide and hunt.':'Choose your platform to open the guide and hunt.'):
+                !validPlan?'The hunt quantities are invalid. Start a fresh plan for this file.':'';
+            el('choices').hidden=game.parentElement.hidden&&loader.parentElement.hidden&&!status.textContent;
+            if(ready){
+                guide.href=core.guide(slug,file,mc,platform,loaders)+'#dodge-map';
+                const plan=new URLSearchParams({file,game:mc});
+                if(platform)plan.set('loader',platform);
+                if(validPlan)for(const [k,v]of supplies)plan.set(k,v);
+                hunt.href='/hunt/?'+plan;
+                hunt.textContent=original&&validPlan&&mc===query.get('game')&&platform===(query.get('loader')||'')?
+                    'Back to hunt':'Plan a hunt';
+            }else{
+                guide.removeAttribute('href');
+                hunt.removeAttribute('href');
+            }
+            if(changed){
+                const url=new URL(location.href);
+                for(const [k,v]of [['game',mc],['loader',platform]]){
+                    if(v)url.searchParams.set(k,v);
+                    else if(k==='loader'?badLoader:badGame)url.searchParams.set(k,'');
+                    else url.searchParams.delete(k);
+                }
+                try{history.replaceState(null,'',url.href);}catch{}
+            }
+        }
+        for(const menu of [game,loader])menu.addEventListener('change',()=>update(true));
+        update(false);
+    }
     const svg=(parent,name,attrs)=>{
         const node=document.createElementNS(ns,name);
         for(const [key,val]of Object.entries(attrs))node.setAttribute(key,val);

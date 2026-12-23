@@ -42,7 +42,17 @@
       extraShards:supports(rule,'shards') ? c.heldShards + wins - c.shards : 0,
       extraSigils:Math.max(c.spare, c.sigils - wins)};
   }
-  const api = Object.freeze({products,defaults,supports,valid,calculate});
+  // The installation card reads file and the reward picker reads reward.
+  // An unspecified platform only identifies a loader on a single-loader file.
+  function guide(slug, id, game, loader, loaders) {
+    const q = new URLSearchParams({mc:game});
+    const platform = loader || (loaders.length === 1 ? loaders[0] : '');
+    if (platform) q.set('loader',platform);
+    q.set('file',id);
+    q.set('reward',id);
+    return 'https://wiki.mcmods.esmp.app/mods/'+slug+'/?'+q;
+  }
+  const api = Object.freeze({products,defaults,supports,valid,calculate,guide});
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else host.PixistoneHunt = api;
 })(globalThis);

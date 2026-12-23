@@ -98,10 +98,9 @@ function page(route,scripts) {
           if (platform) query.set('loader',platform);
           else report.omittedLoaders++;
           query.set('file',f.id);
+          query.set('reward',f.id);
           assert.equal($('h-guide').href,wiki+slug+'/?'+query,game+' '+(choice||'All')+' #'+f.id);
-          const reward=new URLSearchParams({reward:f.id,mc:game});
-          if (choice) reward.set('platform',choice);
-          assert.equal($('h-loot').href,wiki+slug+'/?'+reward+'#your-rewards');
+          assert.equal($('h-loot').href,wiki+slug+'/?'+query+'#your-rewards');
           report[choice?'explicitPlatforms':'allPlatforms']++;
         }
       }

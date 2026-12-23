@@ -45,7 +45,7 @@ for(const p of catalog.filter(p=>[1762839,1823067].includes(p.id))){
     assert.equal($('details').pathname,'/projects/'+p.slug+'/');
     assert.equal($('details').hash,'#file-'+id);
     assert.equal($('download').href,f.downloadUrl);
-    assert.equal($('dodge').search,'?file='+id);
+    assert.equal($('dodge').search,'?file='+id+'&game='+$('game').value+'&from=hunt');
     assert.equal($('qty-shards').disabled,!shard);
     assert.equal($('qty-heldShards').disabled,!shard);
     assert.equal($('qty-craft').disabled,server);

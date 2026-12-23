@@ -86,7 +86,7 @@ async function check(p) {
   const picked = (id,game,loader) => {
     assert(!top.hidden && !practice.hidden);
     assert.equal(href(top),expected(id,game,loader));
-    assert.equal(href(practice),'/dodge/?file='+id);
+    assert.equal(href(practice),expected(id,game,loader).replace('/hunt/','/dodge/'));
     assert.equal(drills[id][0],Number(server));
   };
   const unavailable = () => {
@@ -160,6 +160,8 @@ async function check(p) {
     for (const f of files) {
       const link = byID.get(f.id);
       const match = matches.includes(f);
+      const drill = link.closest('[data-record]').querySelector('[data-dodge]');
+      assert.equal(href(drill),expected(f.id,match?game:'',match?loader:'').replace('/hunt/','/dodge/'));
       assert.equal(link.closest('[data-record]').hidden,!match,pair+' file '+f.id);
       if (!match) {
         assert.equal(href(link),expected(f.id));
@@ -204,6 +206,19 @@ async function check(p) {
   picked(server ? 9980405 : 9564570);
   anchor(null);
   original();
+  if(server) {
+    for (const [event,game,loader,id] of [
+      ['popstate','1.21.7','Paper',10227148],
+      ['popstate','1.20.3','Spigot',10020052],
+      ['pageshow','1.21.8','Spigot',9984337],
+      ['restorefilters','1.21.7','CraftBukkit',9984337],
+    ]) {
+      w.history.replaceState(null,'','?'+new URLSearchParams({game,loader,q:id}));
+      if(event==='pageshow') w.dispatchEvent(new w.PageTransitionEvent(event,{persisted:true}));
+      else (event==='restorefilters'?form:w).dispatchEvent(new w.Event(event));
+      picked(id,game,loader);
+    }
+  }
   w.close();
 }
 

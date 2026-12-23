@@ -12,7 +12,7 @@
     const row = link.closest('[data-record]');
     const dodge = row.querySelector('a[data-dodge]');
     return {row, link, original:link.getAttribute('href'),
-      drill:dodge?.dataset.dodge === link.dataset.hunt ? dodge.getAttribute('href') : null};
+      drill:dodge?.dataset.dodge === link.dataset.hunt ? dodge : null};
   });
 
   function header(link, href) {
@@ -30,7 +30,7 @@
     const anchor = /^#file-\d+$/.test(location.hash) ? location.hash.slice(1) : '';
     let first, stable, pinned, matches = 0;
     for (const plan of plans) {
-      const {row, link, original} = plan;
+      const {row, link, original, drill} = plan;
       const data = row.dataset;
       const match = !conflict && !row.hidden && data.role === 'Primary' &&
         row.id === 'file-' + link.dataset.hunt &&
@@ -45,6 +45,10 @@
         href = '/hunt/?'+params;
       }
       if (link.getAttribute('href') !== href) link.setAttribute('href',href);
+      if (drill) {
+        const practiceURL = href.replace('/hunt/','/dodge/');
+        if (drill.getAttribute('href') !== practiceURL) drill.setAttribute('href',practiceURL);
+      }
       if (!match) continue;
       matches++;
       if (row.id === anchor) pinned = plan;
@@ -57,12 +61,10 @@
     const generic = !anchor && !filtered && matches === plans.length && matches > 1;
     const chosen = anchor ? pinned : stable || first;
     header(action, generic ? initial : chosen?.link.getAttribute('href'));
-    header(practice, generic ? initialPractice : chosen?.drill);
+    header(practice, generic ? initialPractice : chosen?.drill?.getAttribute('href'));
   }
 
   update();
-  window.addEventListener('hashchange', update);
-  for (const event of ['input','change','submit']) form.addEventListener(event, update);
-  // Follow the filter's own queued reset after the browser restores the menu defaults.
-  form.addEventListener('reset', () => setTimeout(update,0));
+  // Includes edits, reset, fragment changes, history and the back/forward cache.
+  form.addEventListener('releasefilter',update);
 })();

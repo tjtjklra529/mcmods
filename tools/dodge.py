@@ -18,12 +18,14 @@ def build(plan,index,site):
         if hashlib.sha256(json.dumps(rows,separators=(',',':')).encode()).hexdigest()!=pin:
             raise ValueError('Recheck Cinder Tyrant attack rules for project '+str(project))
         for n,_,_,games,loaders in rows:
-            records[str(n)]=[int(project==1823067),' / '.join(loaders)+' · '+' / '.join(games)]
+            rule='server' if project==1823067 else plan['cinder'][str(n)][0]
+            records[str(n)]=[int(project==1823067),games,loaders,rule]
             notes[n]=(f'<p class="requirements"><a data-dodge="{n}" href="/dodge/?file={n}">'
                       'Practice dodging all three attacks</a></p>')
     data=json.dumps(records,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('&','\\u0026')
     html=(ROOT/'tools/dodge.html').read_text('utf8').replace('{{FILES}}',data)
     head=(f'<link rel="stylesheet" href="/assets/dodge.css?v={digest("assets/dodge.css")}">'
+          f'<script defer src="/assets/hunt-core.js?v={digest("assets/hunt-core.js")}"></script>'
           f'<script defer src="/assets/dodge-math.js?v={digest("assets/dodge-math.js")}"></script>'
           f'<script defer src="/assets/dodge.js?v={digest("assets/dodge.js")}"></script>')
     markup=site['page']('Cinder Tyrant dodge practice',

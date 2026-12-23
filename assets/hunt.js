@@ -142,12 +142,7 @@
       try {score(rule,c,plan,log);}
       catch {log='';}
       state={rule,c,plan,key,log,header,shards};
-      const q=new URLSearchParams({reward:id,mc:game});
-      if (loader) q.set('platform',loader);
-      const loot=new URL($('guide').href);
-      loot.search=q;
-      loot.hash='your-rewards';
-      $('loot').href=loot.href;
+      $('loot').href=$('guide').href+'#your-rewards';
       $('won').textContent=shards?'Won · Heart + Shard':'Won · Heart';
       $('heart-only').hidden=$('shard-only').hidden=!shards;
       $('none').textContent=shards?'Neither':'No Heart';
@@ -279,12 +274,7 @@
     $('details').href=$('project').pathname+'?'+filters+'#file-'+id;
     $('download').href=download;
     $('platforms').textContent=files[id].loaders.length>1 ? 'This plugin file lists '+files[id].loaders.join(', ')+'. Check file details for tested builds.' : '';
-    const guide=new URLSearchParams({mc:game});
-    const platform=loader || (files[id].loaders.length===1 ? files[id].loaders[0] : '');
-    if (platform) guide.set('loader',platform);
-    guide.set('file',id);
-    $('guide').href='https://wiki.mcmods.esmp.app/mods/'+slug+'/?'+guide;
-    $('dodge').href='/dodge/?file='+id;
+    $('guide').href=core.guide(slug,id,game,loader,files[id].loaders);
     if (product) input('craft').previousElementSibling.textContent=product+'s for group';
     $('rules').textContent=server ?
       'Each win drops a Heart and a Kiln Shard. You can equip Hearts. The plugin has no Heart crafting recipe.' :
@@ -347,6 +337,7 @@
     $('result').hidden=errors.length>0;
     $('invalid').hidden=!errors.length;
     if (errors.length) {
+      $('dodge').removeAttribute('href');
       // A manually copied address must never look like the last valid shopping list.
       const bad=new URLSearchParams({file:id,game,incomplete:'1'});
       history.replaceState(null,'','/hunt/?'+bad);
@@ -355,6 +346,8 @@
     const plan=core.calculate(rule,c);
     const {wins,make,need,shares,extraHearts,extraShards,extraSigils}=plan;
     const link=new URL('/hunt/?'+params,location.href);
+    // Only the shareable plan goes into the drill. Fight results stay in this tab.
+    $('dodge').href='/dodge/?'+params+'&from=hunt';
     if (link.href!==location.href) history.replaceState(null,'',link);
     $('wins').textContent=wins;
     $('wins-label').textContent=wins===1?'win needed':'wins needed';

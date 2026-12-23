@@ -25,8 +25,8 @@ function visit(query='') {
   $('map').setPointerCapture = id=>captures.push(id);
   // Half-size court, offset from the viewport origin, so raw screen coordinates won't pass.
   $('map').getBoundingClientRect = ()=>({left:17,top:29,width:276,height:240});
-  const scripts = [...doc.scripts].map(s=>new URL(s.src || base).pathname).filter(p=>p.startsWith('/assets/dodge'));
-  assert.deepEqual(scripts,['/assets/dodge-math.js','/assets/dodge.js']);
+  const scripts = [...doc.scripts].map(s=>new URL(s.src || base).pathname).filter(p=>p.startsWith('/assets/dodge')||p==='/assets/hunt-core.js');
+  assert.deepEqual(scripts,['/assets/hunt-core.js','/assets/dodge-math.js','/assets/dodge.js']);
   for (const src of scripts) w.eval(read(src.slice(1)));
   assert.equal(doc.querySelector('.d-court').hidden,false);
   function mode(name) {
@@ -102,10 +102,17 @@ function circuit(server) {
   const {w,$,text,params,mode,ticks,key,up,at,seek,result,done}=visit('?file='+file+'&edition='+edition);
   const project=base+'/projects/'+slug+'/';
   assert.equal($('project').href,project);
-  assert.equal($('file').href,project+'#file-'+file);
+  const returnTo=project+'?q='+file+(server?'':'&game=1.21.1')+'#file-'+file;
+  assert.equal($('file').href,returnTo);
   assert.equal(text('file'),(server?'Paper · 1.21.9 / 1.21.10':'Quilt · 1.21.1')+' · #'+file);
   assert.equal($('switch').href,base+'/dodge/'+(server?'':'?edition=server'));
-  assert.equal($('guide').href,'https://wiki.mcmods.esmp.app/mods/'+slug+'/#dodge-map');
+  if(server) {
+    assert.equal($('game').value,'');
+    assert($('guide').hidden&&!$('guide').hasAttribute('href'));
+    assert($('hunt').hidden&&!$('hunt').hasAttribute('href'));
+  } else {
+    assert.equal($('guide').href,'https://wiki.mcmods.esmp.app/mods/'+slug+'/?mc=1.21.1&loader=Quilt&file='+file+'&reward='+file+'#dodge-map');
+  }
   assert.equal(text('name'),labels[0]);
   assert.equal($('window').hidden,false);
   at(276,168);
@@ -131,7 +138,7 @@ function circuit(server) {
   assert.equal(w.document.activeElement,$('go'));
   assert.equal(w.history.length,1);
   assert.deepEqual(params(),{file,edition,attack:'slam'});
-  assert.equal($('file').href,project+'#file-'+file);
+  assert.equal($('file').href,returnTo);
   done();
 }
 
@@ -240,6 +247,53 @@ function invalid() {
   done();
 }
 
+function releases(){
+  const file='9984337',game='1.21.7',loader='Spigot';
+  const shared=new URLSearchParams({file,game,loader,players:'6',shards:'4',spare:'1',hearts:'2',powder:'8'});
+  {
+    const {w,$,text,button,params,done}=visit('?'+shared+'&from=hunt&log=private&utm_source=test');
+    assert.equal(text('hunt'),'Back to hunt');
+    const plan=base+'/hunt/?'+shared;
+    assert.equal($('hunt').href,plan);
+    button('lanes').click();
+    assert.equal($('hunt').href,plan);
+    const choose=(key,value)=>{
+      $(key).value=value;
+      $(key).dispatchEvent(new w.Event('change'));
+    };
+    choose('game','1.21.8');
+    choose('loader','CraftBukkit');
+    assert.equal(params().attack,'lanes');
+    assert.equal(text('hunt'),'Plan a hunt');
+    assert.equal($('hunt').href,plan.replace(game,'1.21.8').replace(loader,'CraftBukkit'));
+    const guide=$('guide').href;
+    assert(guide.endsWith('?mc=1.21.8&loader=CraftBukkit&file='+file+'&reward='+file+'#dodge-map'));
+    choose('loader','');
+    assert.equal($('guide').href,guide.replace('&loader=CraftBukkit',''));
+    choose('game',game);choose('loader',loader);
+    assert.equal($('hunt').href,plan);
+    assert.equal(text('hunt'),'Back to hunt');
+    done();
+  }
+  for(const query of ['game=1.21.8&game=1.21.7','game=1.0','game=1.21.7&loader=Fabric',
+    'game=1.21.7&loader=Paper&loader=Spigot','game=1.21.7&loader=']){
+    const {$,done}=visit('?file='+file+'&'+query);
+    for (const id of ['guide','hunt']) assert($(id).hidden&&!$(id).hasAttribute('href'));
+    done();
+  }
+  for(const invalid of ['players=0','players=65','players=02','players=2&players=3','gold=1','craft=2','spare=1000','powder=-1']){
+    const {$,text,done}=visit('?file='+file+'&game='+game+'&from=hunt&shards=3&'+invalid);
+    assert.equal($('hunt').search,'?file='+file+'&game='+game);
+    assert.match(text('match'),/fresh plan/);
+    done();
+  }
+  const {$,text,done}=visit('?file=9984337&file=10227148&game=1.21.7');
+  assert($('hunt').hidden&&!$('hunt').hasAttribute('href'));
+  assert.match(text('file'),/unavailable/);
+  done();
+}
+
+releases();
 circuit(false);
 circuit(true);
 jumping();

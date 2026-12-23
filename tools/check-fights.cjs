@@ -61,7 +61,8 @@ for(const [id,f] of Object.entries(book)){
     assert.equal(link.hostname,'wiki.mcmods.esmp.app');
     assert.equal(link.hash,'#your-rewards');
     assert.equal(link.searchParams.get('reward'),id);assert.equal(link.searchParams.get('mc'),game);
-    assert.equal(link.searchParams.get('platform'),loader);
+    assert.equal(link.searchParams.get('loader'),loader);
+    assert.equal(link.searchParams.get('file'),id);
     assert.equal(link.pathname,'/mods/cinder-tyrant'+(f.rule==='server'?'-server-edition':'')+'/');
     assert.equal(el('run').hidden,false);assert.equal(el('heart-only').hidden,!full);
     assert.match(text('next'),/Player 2$/);

@@ -278,6 +278,12 @@ Run `node tools/check-trip.cjs` and `node tools/check-quarry.cjs` with jsdom ava
 
 ## Plan a Cinder Tyrant hunt
 
+Open [a four-player hunt on Spigot 1.21.7](https://mcmods.esmp.app/hunt/?file=9984337&game=1.21.7&loader=Spigot&players=4&each=2&shards=3). Choose **Practice dodging**, switch attacks, then use **Back to hunt**. The player count, goals and supplies come back with you. The fight log stays in the same tab when session storage is available. The drill link shares the plan quantities and leaves out fight results.
+
+Some plugin files cover two Minecraft versions. On [file #9984337](https://mcmods.esmp.app/dodge/?file=9984337), pick your Minecraft version to open the matching hunt and wiki. You can leave server software on **All**. The guide and rewards panel both use the same release number, even for an older download.
+
+The project page listens for the filter’s releasefilter event so both header and row links follow the visible files after history navigation. Keep the dodge and hunt file tables aligned with the reviewed primary downloads. Run tools/check-hunt-links.cjs, tools/check-dodge-browser.cjs, tools/check-field-guides.cjs and tools/check-fights.cjs with Node and jsdom after rebuilding.
+
 Changing Minecraft versions keeps the installed file when it still works. If it no longer fits, a selected platform gets its newest matching file. For example, [Paper 1.21.8 on file #9984337](https://mcmods.esmp.app/hunt/?file=9984337&game=1.21.8&loader=Paper) keeps that file on 1.21.7 and selects #10227132 on 1.21.5. With **All** selected, a file supporting multiple server platforms keeps its platform group or asks you to choose.
 
 Carry the chosen game, loader and exact file from the download list to the hunt planner. Try a Paper 1.21.8 file spanning two game versions and check that File details returns to that version. A missing combination must never select a download for another platform. Mod and server rewards stay separate. Subtract stored powder before converting rods. Check the planner and project links with node tools/check-hunt-party.cjs and node tools/check-hunt-links.cjs using jsdom.

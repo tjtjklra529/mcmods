@@ -1,6 +1,14 @@
 <div class="drill" data-drill>
 <p class="crumbs"><a href="/#projects">Downloads</a> / <a id="d-project" href="/projects/cinder-tyrant/">Cinder Tyrant</a> / Practice</p>
-<header class="d-title"><h1>Dodge practice</h1><a id="d-file" href="/projects/cinder-tyrant/">Choose a file</a></header>
+<header class="d-title">
+  <h1>Dodge practice</h1>
+  <nav aria-label="Practice links"><a id="d-file" href="/projects/cinder-tyrant/">Choose a file</a><a id="d-hunt" hidden>Plan a hunt</a></nav>
+</header>
+<div class="d-choices" id="d-choices" hidden>
+  <label hidden>Minecraft<select id="d-game" autocomplete="off"></select></label>
+  <label hidden><span id="d-platform">Server software</span><select id="d-loader" autocomplete="off"></select></label>
+  <p id="d-match" role="status"></p>
+</div>
 <noscript><p>Turn on JavaScript for the timed controls. The <a href="https://wiki.mcmods.esmp.app/mods/cinder-tyrant/#read-the-warning-then-counterattack">combat guide</a> also explains all three attacks.</p></noscript>
 <section class="d-court" aria-label="Cinder Tyrant practice" hidden>
 <div class="d-board">
@@ -97,7 +105,7 @@
 <h2>How to read the floor</h2>
 <p>Each square is one block. The stripes stay put once an attack starts. Only your position at impact counts. The pale strip shows when to jump in this drill. In a fight, watch the boss instead.</p>
 <p>The drill uses a flat floor, clear sight and a boss facing north. Movement is simplified to 0.22 blocks per tick with no obstacles or sprinting. The clock shows game time at 20 ticks per second, even in slow motion. Terrain, other effects and network delay can change a real fight.</p>
-<p><a id="d-guide" href="https://wiki.mcmods.esmp.app/mods/cinder-tyrant/#dodge-map">Open the dodge map</a> · <a id="d-switch" href="/dodge/?edition=server">Practice Server Edition</a></p>
+<p class="d-guides"><a id="d-guide" href="https://wiki.mcmods.esmp.app/mods/cinder-tyrant/#dodge-map">Open the dodge map</a> <a id="d-switch" href="/dodge/?edition=server">Practice Server Edition</a></p>
 </aside>
 <script id="d-files" type="application/json">{{FILES}}</script>
 </div>
