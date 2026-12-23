@@ -10,6 +10,7 @@
   };
   const catalog=JSON.parse(document.getElementById('example-data').textContent);
   const sample={
+    api:"Loading Minecraft 1.21.1 with Fabric Loader 0.19.5\n- Mod 'Carry & Quarry' (carryandquarry) 0.3.63-port.1.21.1 requires version 0.116.17+1.21.1 or later of fabric-api, which is missing!",
     legacy:"Loading Minecraft 1.12.2 with Fabric Loader 0.16.14\n- Mod 'Cinder Tyrant' (cindertyrant) 1.1.0 requires any version of mod 'Legacy Fabric API' (legacy-fabric-api), which is missing!",
     loot:"Description: Ticking entity\njava.lang.IllegalStateException: Can not retrieve LootModifierManager until resources have loaded once.\nMinecraft Version: 1.21\nForge: 51.0.33",
     core:"Minecraft Version: 1.20.1\nForge: 47.4.28\nMod ID: 'grandworkshop', Requested by: 'gw_hearthworks', Expected range: '[0.0.1,0.0.2]', Actual version: '[MISSING]'",
@@ -59,21 +60,51 @@
         say(r.started?'No recognized failure in this excerpt.':'No specific match. Check the first error and the lines beginning with “Caused by”. Try the crash report if you have one.');
         el(out,'a','Check the JARs instead','lg-alt').href='https://mcmods.esmp.app/install/#check';
       }
-      for(const issue of r.issues){
+      const guide=launchAdvice.libraryGuide(catalog,r);
+      function addLinks(box,links){
+        const row=el(box,'div','','lg-links');
+        for(const link of links){
+          const a=el(row,'a',link.label);
+          a.href=link.url;
+          report.push(link.label+' — '+link.url);
+        }
+      }
+      if(!guide)for(const issue of r.issues){
         const {title,body,line,links}=launchAdvice.explain(catalog,r,issue);
         const box=el(out,'section','','lg-fix');
         el(box,'small','Line '+line);
         el(box,'h2',title);el(box,'p',body);
         report.push('Line '+line+' · '+title,body);
         if(links.length){
-          const row=el(box,'div','','lg-links');
-          for(const link of links){
-            const a=el(row,'a',link.label);
-            a.href=link.url;
-            report.push(link.label+' — '+link.url);
-          }
+          addLinks(box,links);
           if(links.every(link=>!link.files.length)) el(box,'p','No specific setup selected. Check the game, loader and edition before downloading.');
         }
+      }
+      if(guide){
+        for(const finding of guide.findings){
+          const box=el(out,'section','','lg-fix');
+          el(box,'h2',finding.title);
+          report.push(finding.title);
+          const list=el(box,'ul','','lg-affected');
+          for(const {name,line} of finding.entries){
+            const row=el(list,'li');
+            el(row,'small','Line '+line);
+            el(row,'span',name);
+            report.push('Line '+line+' · '+name);
+          }
+        }
+        const box=el(out,'section','','lg-fix lg-guide');
+        el(box,'h2',guide.title);
+        el(box,'p',guide.body);
+        report.push(guide.title,guide.body);
+        for(const item of guide.items){
+          const link=el(box,'a','','lg-library');
+          link.href=item.url;
+          el(link,'strong',item.name);
+          el(link,'span','CurseForge · File #'+item.file+' ↗');
+          report.push(item.name+' — '+item.url);
+        }
+        addLinks(box,guide.links);
       }
       if(r.traces.length) {
         const labels=r.traces.map(n=>n==='hud'?'Cinder Heart HUD':catalog.projects[n]?.name).filter(Boolean);

@@ -12,6 +12,7 @@ function inspectLog(text, data) {
   const forgeBuilds = new Set();
   let quickSingle=false, lootLine=0;
   library.add('quilt_base');
+  library.add('mo_glass');
   library.add('legacy-fabric-api');
   let total=0, long=0, dedicated=false, started=false, pending=null, args=null, omitted=false, boots=0;
   function environment(game,loader) {
@@ -137,13 +138,18 @@ function inspectLog(text, data) {
     if ((m=s.match(/Mod ID:\s*'([\w.-]+)'\s+from mod files:/i))) duplicate(m[1]);
     for (const dupe of s.matchAll(/fml\.modloadingissue\.duplicate_mod\s*\[([\w.-]+);/gi)) duplicate(dupe[1]);
     if ((m=s.match(/\bDuplicate mods? (?:found|present)[!: ]+['"]?([\w.-]+)/i))) duplicate(m[1]);
-    if ((m=s.match(/\bMod\s+'[^']{1,160}'\s*\(([\w.-]+)\)\s+.{1,180}?\brequires\b.{1,200}?\b(?:mod|library)\s+'[^']{1,130}'\s*\(([\w.-]+)\)(.*)$/i))) {
-      const missing=/missing|not installed|not present/i.test(m[3]);
-      if(missing || /wrong version|incompatible version|only .{1,80}present/i.test(m[3])) dependency(m[1],m[2],missing,total);
-    }
-    // A missing library can appear as just its ID, with no display name.
-    if ((m=s.match(/\bMod\s+'[^']{1,160}'\s*\(([\w.-]+)\)\s+.{1,180}?\brequires\b.{1,200}?\bof (?:mod )?['"]?(legacy-fabric-api)['"]?, which is missing!/i))) {
-      dependency(m[1],m[2].toLowerCase(),true,total);
+    // Fabric Loader prints just the ID when no candidate exists. Installed mods
+    // get a name and ID, while built-ins like Minecraft omit the "mod" prefix.
+    if ((m=s.match(/\bMod\s+'[^']{1,160}'\s*\(([\w.-]+)\)\s+\S{1,180}\s+requires\s+(.+)$/i))) {
+      const named=m[2].match(/^.{0,220}?\b(?:mod|library|of)\s+'[^']{1,130}'\s*\(([\w.-]+)\)(.*)$/i);
+      const bare=!named && m[2].match(/^.{1,220}?\bof\s+(?:(?:mod|library)\s+)?['"]?([\w.-]+)['"]?,(.*)$/i);
+      const dep=named||bare;
+      if(dep) {
+        const id=dep[1].toLowerCase();
+        const missing=/^,?\s*(?:which\s+)?(?:is\s+)?(?:missing|not installed|not present)\b/i.test(dep[2]);
+        const wrong=/^,?\s*(?:but\s+)?(?:only .{1,80}present|.{0,50}?\b(?:wrong|incompatible) versions?)\b/i.test(dep[2]);
+        if((named||library.has(id)||known(id)) && (missing||wrong)) dependency(m[1],id,missing,total);
+      }
     }
     if ((m=s.match(/(?:^|[-:]\s+)(More Ores,? More Fun|Cinder Tyrant|Grand Workshop|Heedless Horticulture|Carry (?:&|and) Quarry|Praseodymium) requires (?:(?:any version|version .{1,160}?) of )?([\w.-]+), which is missing!/i))) {
       const id=m[1].replace(/&/g,'and').replace(/[^a-z]/gi,'').toLowerCase().replace('moreoresmorefun','moreores');

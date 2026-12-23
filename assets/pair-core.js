@@ -129,11 +129,26 @@
         flagged.add(id);
       }
     }
-    // An extra library can also exclude the selected game.
+    // Match the install planner's platform checks, even for an extra library
+    // with no published game range. Keep more specific dependency warnings.
+    const loaders = new Set(pairs.map(t => t.split("|")[1]));
+    const loader = loaders.size === 1 ? [...loaders][0] : null;
     for (const id of libraries) {
-      if (used.has(id) || !pairs.length || pairs.some(t => fits(id, t))) continue;
-      issue("game", data.families[get(id).project] + " for a different game",
-        "Check the Minecraft version supported by this extra library.", [id]);
+      if (used.has(id) || !pairs.length) continue;
+      const lib = get(id), name = data.families[lib.project];
+      if (!pairs.some(t => fits(id, t))) {
+        issue("game", name + " for a different game",
+          "Check the Minecraft version supported by this extra library.", [id]);
+      } else {
+        const quilt = lib.project === 634179;
+        const fabric = [306612, 400281, 353426].includes(lib.project);
+        const forge = loader === "Forge" || loader === "NeoForge";
+        if (!(forge && (fabric || quilt)) && !(quilt && loader?.endsWith("Fabric"))) continue;
+        const target = quilt ? "Quilt" : lib.project === 400281 ? "Legacy Fabric" : "Fabric";
+        issue("loader", name + " for a different loader",
+          lib.name + " (#" + id + ") targets " + target + ". The selected mods use " + loader +
+          ". Check which libraries this setup needs before launching.", [id]);
+      }
       flagged.add(id);
     }
     return {used, flagged};

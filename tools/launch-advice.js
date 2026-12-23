@@ -3,11 +3,12 @@
 const launchAdvice=(()=>{
   const home='https://mcmods.esmp.app';
   const workshop=1700306;
-  const labels={minecraft:'Minecraft',java:'Java',forge:'Forge',neoforge:'NeoForge',fabric:'Fabric API',
+  const labels={mo_glass:'Mo Glass',minecraft:'Minecraft',java:'Java',forge:'Forge',neoforge:'NeoForge',fabric:'Fabric API',
     'fabric-api':'Fabric API','legacy-fabric-api':'Legacy Fabric API',fabricloader:'Fabric Loader',quilt_loader:'Quilt Loader',
     quilted_fabric_api:'Quilted Fabric API',quilt_base:'Quilt Base',grandworkshop:'Grand Workshop Core'};
   function project(data,name) {return data.keys.ids[name]||data.keys.bundled[name];}
   function label(data,id) {
+    if(id==='grandworkshop')return 'Grand Workshop';
     if(id==='cindertyrant_server_hud')return 'Cinder Heart HUD';
     return labels[id]||data.projects[project(data,id)]?.name||'Another mod';
   }
@@ -57,6 +58,87 @@ const launchAdvice=(()=>{
     return {label:mode==='complete'?'See Complete by itself':row.core?'Compare the current pair':'Check install plan',
       url:home+'/install/?'+params+'#downloads',files:[row.core,row.file].filter(Boolean)};
   }
+  // Resolve the current published setup, never an arbitrary version from a log.
+  // A single card prevents separate errors suggesting two different Fabric APIs.
+  function libraryGuide(data,env) {
+    const {game,loader,mixed,omitted,dedicated,issues}=env;
+    if(mixed||omitted||!game||!loader||!issues?.length)return null;
+    const plans=new Map(), required=new Map(), findings=new Map(), sources=new Set();
+    let target='',hud=null;
+    for(const issue of issues){
+      const {kind,mod,dep}=issue;
+      if(!['missing','version'].includes(kind))return null;
+      const isHud=mod==='cindertyrant_server_hud';
+      const id=data.keys.ids[mod];
+      if(mod==='moreores_quilt')return null;
+      const child=Object.hasOwn(data.keys.bundled,mod)&&!id && mod.startsWith('moreores_');
+      if(!id&&!child)return null;
+      const modes=isHud?['hud']:id===workshop?['core','complete']:['mod'];
+      const options=modes.map(mode=>route(data,env,id||data.keys.bundled[mod],mode))
+        .filter(link=>link?.files.length);
+      if(!options.length)return null;
+      for(const link of options){
+        const number=link.files.at(-1), pair=game+'|'+(link.edition||loader);
+        if(target&&pair!==target)return null;
+        target=pair;
+        const deps=data.pins[pair]?.[number];
+        // The six nested More Ores modules use the Fabric API provided by QFAPI.
+        const pin=child&&number===10003144&&dep==='fabric-api'
+          ?deps?.quilted_fabric_api:!child&&deps?.[dep];
+        const lib=data.libraries[pin];
+        if(!lib)return null;
+        const previous=required.get(lib.project);
+        if(previous&&previous!==pin){
+          const shared=data.shared[pair];
+          if(lib.project!==306612||![previous,pin].includes(shared))return null;
+          required.set(lib.project,shared);
+        }else required.set(lib.project,pin);
+        if(isHud)hud=link;
+        else {
+          const key=new URL(link.url).searchParams.get('mods');
+          if(!key)return null;
+          plans.set(key,number);
+        }
+      }
+      sources.add(mod);
+      const key=kind+'|'+dep;
+      if(!findings.has(key))findings.set(key,{
+        title:(kind==='missing'?'Missing ':'Version mismatch for ')+label(data,dep), entries:[]
+      });
+      findings.get(key).entries.push({name:label(data,mod),line:issue.line});
+    }
+    const links=[];
+    const core='grand-workshop-core',complete='grand-workshop-complete';
+    const collection=[...plans.keys()].some(k=>k.startsWith('grand-workshop-')&&k!==core&&k!==complete);
+    if(collection)plans.delete(complete);
+    const alternatives=plans.has(core)&&plans.has(complete);
+    const platform=target.split('|')[1];
+    if(plans.size){
+      for(const edition of alternatives?[core,complete]:[null]){
+        const keys=[...plans.keys()].filter(k=>!edition||k===edition||k!==core&&k!==complete);
+        const params=new URLSearchParams({game,loader:platform,mods:keys.join(',')});
+        if(dedicated)params.set('side','server');
+        const api=required.get(306612);
+        if(hud&&api&&api===data.shared[target])params.set('api',api);
+        const label=edition?'Plan with '+(edition===core?'Core':'Complete'):
+          sources.size>1?'Check combined setup':'Check install plan';
+        links.push({label,url:home+'/install/?'+params+'#downloads',files:keys.map(k=>plans.get(k))});
+      }
+    }
+    if(hud)links.push(hud);
+    const items=[...required.values()].map(n=>({file:n,...data.libraries[n]}));
+    let body=items.length>1?'These files match':'This file matches';
+    body+=' the current releases for Minecraft '+game+' on '+platform+'. ';
+    if(alternatives)body+='Choose Core or Complete. ';
+    if(hud)body+='Keep the HUD on the player’s computer. ';
+    if(items.some(lib=>lib.project===634179))body+='This Quilt bundle includes Fabric API support and Quilt Standard Libraries. ';
+    if(items.some(lib=>lib.project===400281))body+='Confirm that your profile uses Legacy Fabric first. ';
+    if(items.length===1&&sources.size>1&&issues.every(i=>i.kind==='missing'))body+='Use one copy for these mods. ';
+    if(issues.some(i=>i.kind==='version'))body+='Compare versions before replacing a library. Keep just one copy.';
+    else if(items.every(lib=>lib.project===306612)&&sources.size===1)body+='Put the API JAR in the mods folder of that instance.';
+    return {title:items.length>1?'Libraries for this setup':'Library for this setup',
+      body:body.trim(),items,links,findings:[...findings.values()]};
+  }
   const fixes={
     disk:['Check free space first','Minecraft ran out of space while writing files. Check the drive or server quota for this instance. Leave room for extraction and saves, then relaunch before changing mods.'],
     display:['Check the graphics session','GLFW could not start the display. Start the game from a desktop session with working graphics drivers. For a headless server, use the dedicated server launch.'],
@@ -72,7 +154,7 @@ const launchAdvice=(()=>{
       const link=route(data,env,id,mode);
       if(link&&!links.some(x=>x.url===link.url)) links.push(link);
     }
-    const name=label(data,mod), need=label(data,dep);
+    const name=label(data,mod), need=dep==='grandworkshop'?'Grand Workshop Core':label(data,dep);
     let title,body;
     if(kind==='forgeLoot') {
       title='Open the world from Singleplayer';
@@ -112,6 +194,7 @@ const launchAdvice=(()=>{
              name+' could not load one of its dependencies. ';
         if(dep==='fabricloader')body+='Select the required Fabric Loader version in this instance’s launcher or server configuration.';
         else if(dep==='quilted_fabric_api'||dep==='quilt_base')body+='Check the matching QFAPI and Quilt Standard Libraries release. One combined download can supply both.';
+        else if(dep==='mo_glass')body+='Check the full setup. Some IDEAS Workshop releases bundle Mo Glass.';
         else if(dep==='legacy-fabric-api')body+='Legacy Fabric API and Fabric API are separate downloads.';
         else if(dep==='fabric-api'||dep==='fabric')body+='Check the API JAR for this game and loader in the mods folder. Fabric Loader and Fabric API have separate versions.';
         else if(dep==='minecraft')body+='Use a mod build for the Minecraft version you launched. Back up your world before changing game versions.';
@@ -138,6 +221,6 @@ const launchAdvice=(()=>{
     }
     return {title,body,line,links};
   }
-  return {route,explain};
+  return {route,explain,libraryGuide};
 })();
 if(typeof module!=='undefined')module.exports=launchAdvice;

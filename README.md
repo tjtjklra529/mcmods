@@ -16,7 +16,7 @@ Run node tools/check-editions.cjs, node tools/check-hud-options.cjs and node too
 
 Open [Launch help](https://mcmods.esmp.app/launch/) for one English log or crash report. The browser worker checks a local file or pasted excerpt. Only known categories, catalog references, line numbers and limited version data leave the worker. The copy button includes the suggested steps and public links. Players can keep the complete log private.
 
-The page uses reviewed project IDs and package names from the published JARs. Recheck tools/launch-mods.json on new approvals. A package reference can appear far from the cause. The helper links a setup only for an exact game and loader selection and keeps the optional Cinder HUD separate from the plugin. Run node tools/check-launch.cjs after rebuilding.
+The page uses reviewed project IDs and package names from the published JARs. Recheck tools/launch-mods.json on new approvals. A package reference can appear far from the cause. The helper links a setup only for an exact game and loader selection and keeps the optional Cinder HUD separate from the plugin. Recheck tools/launch-libraries.json against direct, external dependencies on each current release. Leave bundled modules out. Launch help reads bare dependency IDs and named version mismatches. It shows the library for the current plan and resolves shared APIs across the affected mods. A library match does not establish which mod version is already installed. Run node tools/check-launch.cjs, node tools/check-launch-scan.cjs and node tools/check-launch-libraries.cjs after rebuilding.
 
 ## Check a download
 
@@ -271,6 +271,8 @@ Use a project’s file search or a direct file link to open installation instruc
 Run `node tools/check-project-choice.cjs` to check the handoff. Pass the downloads root and the wiki dist folder as arguments to include the guide’s return links.
 
 ## Compare player and server libraries
+
+Check for libraries that belong to a different loader even when they appear in both lists. A player and server can have the same accidental copy. Run node tools/check-pair-platforms.cjs to compare the platform warnings against the install planner.
 
 The [multiplayer checker](https://mcmods.esmp.app/pair/) reads selected files locally. Include each side’s libraries. It checks dependency versions as soon as the first list arrives. A known conflict can still matter when the player and server have identical JARs. Open the suggested CurseForge file to check the replacement, then compare the updated lists. The optional Cinder HUD belongs on the player and must match the game and loader.
 
