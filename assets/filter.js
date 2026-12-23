@@ -384,7 +384,7 @@
     }).join('  |  ');
   }
   // Type words are whole tokens. "Source" must never select "resource" ZIPs.
-  function fileRequest(words, explicitRelease) {
+  function fileRequest(words, explicitRelease, extras) {
     const source = words.some(w => w === 'source' || w === 'sources');
     const hud = words.includes('hud');
     const boss = words.includes('boss') && !hud;
@@ -392,13 +392,14 @@
       (fileIndex || words.includes('cinder') || words.includes('boss') || w.includes('-port.')));
     const remaining = words.filter(w => !(source && ['source','sources','code'].includes(w)) && w !== version);
     const matches = (role, search) => {
+      if (extras && role !== 'Optional client HUD' && role !== 'Resource pack') return false;
       if (source && role !== 'Source') return false;
       if (!source && hud && role !== 'Optional client HUD') return false;
       // The HUD can share a release number with the boss, but cannot spawn it.
       if (boss && (role === 'Optional client HUD' || (role === 'Source' && search.includes('hud')))) return false;
       return remaining.every(w => search.includes(w));
     };
-    return {source, hud, version, matches};
+    return {source, hud, version, matches, extras};
   }
   function showFiles(query, kind, game, loader, matchesPlatform, request) {
     const shown = new Set();
@@ -410,7 +411,7 @@
       return shown;
     }
     const exact = exactFileMatches(query);
-    const lookup = !exact.length && (request.source || request.hud || request.version);
+    const lookup = !exact.length && (request.source || request.hud || request.version || request.extras);
     for (const {project, file, versions, search, editions} of lookup ? filesByNumber.values() : exact) {
       const [id, filename, roleIndex, platformIndex, alternativeUrl] = file;
       const role = fileIndex.roles[roleIndex];
@@ -421,7 +422,7 @@
         if (request.version && !versions.includes(request.version)) continue;
         if (!request.source && role === 'Source') continue;
         // The pack section already shows the versioned artwork with its public title.
-        if (role === 'Resource pack' || project.kind === 'Resource pack') continue;
+        if (!request.extras && (role === 'Resource pack' || project.kind === 'Resource pack')) continue;
         const cinder = project.local === '/projects/cinder-tyrant/' || project.local === '/projects/cinder-tyrant-server-edition/';
         if (!request.matches(role, cinder ? search + ' boss' : search)) continue;
       }
@@ -596,12 +597,112 @@
     }
     return {words, typed, conflict, explicitRelease, namedOwner, sharedProjects};
   }
+  // Match a guide's file selectors against the public catalog. A saved build
+  // can point into a collection guide while its download belongs to Complete
+  // or Atelier. Never substitute the newest file on the guide's own project.
+  const wikiBase = 'https://wiki.mcmods.esmp.app/mods/';
+  const projectBase = 'https://mcmods.esmp.app/projects/';
+  const toolOptions = {
+    wcfile:'wcpiece wcview', grow:'field plots sow plant', hearth:'design look slots smelt',
+    porter:'porterlist porterload', pack:'make units table step build',
+    lampfile:'fixture frame facing power arrow lamplist lamproom makemason makesmith',
+    gatefile:'finish piece facing open levers cut pass support swing gateplan gatecount tables',
+    mining:'haul pick fortune look make crafts dim find level method page show use',
+    oldpack:'entry gear item party stock view', file:'bindles'
+  };
+  const coreKeys = {grow:'core', hearth:'core', porter:'portercore', lampfile:'lampcore', gatefile:'gatecore'};
+  function wikiSearch(word) {
+    const guides = window.PixistoneGuides;
+    const match = word.match(/^https:\/\/wiki\.mcmods\.esmp\.app\/mods\/([a-z0-9-]+)\/?(?:\?([^#]*))?(?:#([a-z0-9._-]*))?$/);
+    if (!match || !guides) return null;
+    const [, page, search, heading = ''] = match;
+    if (!Object.hasOwn(guides.routes, page)) return null;
+    const ids = new Set(), params = new Map(), filters = new URLSearchParams();
+    const keys = guides.keys[page] || {};
+    const bench = guides.benches.includes(page);
+    if (guides.fixed[page]) ids.add(String(guides.fixed[page]));
+    const allowed = new Set(['mc', 'game', 'loader', 'edition']);
+    let coreKey, invalid = false;
+    const chapter = guides.anchors[page]?.[heading];
+    if (typeof chapter === 'number') ids.add(String(chapter));
+    else if (/-\d{6,}$/.test(heading)) invalid = true;
+    for (const [raw, value] of new URLSearchParams(search)) {
+      const key = raw.toLowerCase();
+      if (!value || params.has(key)) invalid = true;
+      params.set(key, value);
+      const choices = key === 'wcfile' && bench ? guides.keys['grand-workshop'].file : keys[key];
+      if (!Array.isArray(choices)) continue;
+      if (key === 'porter' && value === 'complete') {
+        allowed.add('porter');
+        allowed.add('porterlist');
+        continue;
+      }
+      if (!/^[1-9]\d*$/.test(value) || !choices.includes(Number(value))) invalid = true;
+      else ids.add(value);
+      allowed.add(key);
+      if (key === 'reward') allowed.add('platform');
+      if (coreKeys[key]) {
+        coreKey = coreKeys[key];
+        allowed.add(coreKey);
+      }
+      for (const option of toolOptions[key]?.split(' ') || []) allowed.add(option);
+    }
+    const result = {ids:[...ids]};
+    if (invalid || ids.size > 1 || [...params.keys()].some(k => !allowed.has(k))) return result;
+    const id = result.ids[0];
+    const record = id && directory.get(id);
+    if (id && !record) return result;
+    if (coreKey && params.has(coreKey)) {
+      const core = params.get(coreKey);
+      if (!/^[1-9]\d*$/.test(core) || !guides.pairs[id]?.includes(Number(core))) return result;
+    }
+    if (params.has('mc') && params.has('game')) return result;
+    const game = params.get('mc') || params.get('game');
+    if (game) filters.set('game', game === '1.5' ? '1.5.0' : game);
+    if (params.has('platform') && params.has('loader') && params.get('platform') !== params.get('loader')) return result;
+    let loader = params.get('loader') || params.get('platform');
+    if (loader === 'bukkit' || loader === 'craftbukkit') {
+      const legacy = game === '26.1.2' && ['useful-stuff-server-resources','useful-stuff-server-tools'].includes(page);
+      loader = legacy ? 'bukkit' : 'craftbukkit';
+    }
+    if (loader) filters.set('loader', loader);
+    let slug = record ? record.slug : guides.routes[page];
+    let edition = params.get('edition');
+    const collection = page !== 'grand-workshop' && guides.routes[page] === 'grand-workshop';
+    const standalone = Object.keys(coreKeys).find(key => Object.hasOwn(keys, key));
+    if (collection || params.get('porter') === 'complete') {
+      if (edition && edition !== 'complete') return result;
+      edition = 'complete';
+    }
+    if (!id && standalone) {
+      // When a guide only offers its bundled build for this setup, a
+      // standalone collection search would leave the player with no files.
+      const offered = owner => keys[standalone].some(number => {
+        const f = directory.get(String(number));
+        return f?.slug === owner && (!game || f.gameVersions.some(g => g.toLowerCase() === game)) &&
+          (!loader || f.loaders.some(l => l.toLowerCase() === loader));
+      });
+      if (edition === 'complete' || (!edition && !offered(slug) && offered('grand-workshop'))) {
+        slug = 'grand-workshop';
+        edition = 'complete';
+      }
+    }
+    if (edition) filters.set('edition', edition);
+    if (id) filters.set('q', id);
+    result.search = projectBase + slug + '/?' + filters;
+    return result;
+  }
   // Resolve a shared project or release through this page's catalog. The URL
   // is only a search term. Download links always come from the original rows.
   function sharedSearch(query) {
     const words = query.split(/\s+/);
-    const index = words.findIndex(word => word.startsWith('https://mcmods.esmp.app/'));
+    const index = words.findIndex(word => word.startsWith('https://mcmods.esmp.app/') || word.startsWith(wikiBase));
     if (index < 0) return query;
+    if (words[index].startsWith(wikiBase)) {
+      const guide = wikiSearch(words[index]);
+      if (!guide?.search) return null;
+      words[index] = guide.search;
+    }
     const match = words[index].match(/^https:\/\/mcmods\.esmp\.app\/projects\/([a-z0-9-]+)\/?(?:\?([^#]*))?(?:#(?:files|file-(\d+)))?$/);
     if (!match) return null;
     const [, slug, search, anchor] = match;
@@ -612,7 +713,17 @@
       if (!value || values.has(key) || !['q','game','loader','edition'].includes(key)) return null;
       values.set(key, value.toLowerCase());
     }
-    const id = values.has('q') ? values.get('q').replace(/^#/, '') : anchor;
+    let id = values.has('q') ? values.get('q').replace(/^#/, '') : anchor;
+    // The resource project itself has no loader label. Its individual
+    // packs have reviewed game/server pairs, sometimes just one per patch.
+    if (id === undefined && fileIndex && slug === 'useful-stuff-server-resources' &&
+        values.has('game') && values.has('loader')) {
+      const pair = values.get('game') + '~' + values.get('loader');
+      const matches = fileIndex.projects.find(p => String(p.id) === owner).files.filter(f =>
+        fileIndex.platforms[f[3]].some(key => key.toLowerCase() === pair));
+      if (matches.length !== 1) return null;
+      id = String(matches[0][0]);
+    }
     if (id !== undefined) {
       if (!/^\d+$/.test(id) || (anchor && anchor !== id)) return null;
       const actual = fileIndex ? filesByNumber.get(id)?.project.id :
@@ -689,6 +800,10 @@
     for (const word of key.split(/\s+/)) {
       const filename = addressNames.get(word) || localNames.get(word);
       if (filename?.size === 1) ids.push(...filename);
+      if (word.startsWith(wikiBase)) {
+        ids.push(...(wikiSearch(word)?.ids || []));
+        continue;
+      }
       const link = word.match(/^https:\/\/mcmods\.esmp\.app\/projects\/[a-z0-9-]+\/?(?:\?([^#]*))?(#.*)?$/i);
       if (link) {
         ids.push(...new URLSearchParams(link[1]).getAll('q').map(numericId), anchorId(link[2] || ''));
@@ -1090,8 +1205,9 @@
       if (index >= 0) words.splice(index, 1);
     }
     const boss = words.includes('boss');
-    const request = {...fileRequest(words, explicitRelease), route, edition:fileEdition, blocked:conflict};
-    const filesOnly = fileIndex && (pastedTitle || fileEdition || request.version || request.source || request.hud);
+    const extras = query.split(/\s+/).some(word => /^https:\/\/wiki\.mcmods\.esmp\.app\/mods\/cinder-tyrant-server-hud-and-resources(?:[/?#]|$)/.test(word));
+    const request = {...fileRequest(words, explicitRelease, extras), route, edition:fileEdition, blocked:conflict};
+    const filesOnly = fileIndex && (pastedTitle || fileEdition || request.version || request.source || request.hud || extras);
     const exactFiles = showFiles(lookup, selectedKind, selectedGame, selectedLoader, matchesPlatform, request);
     const matchesFilters = (facets, searchable) => !conflict && !filesOnly && request.matches(facets.role, searchable) && controls.every(control => {
       const value = typed[control.name] || control.value;

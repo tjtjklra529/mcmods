@@ -4,6 +4,12 @@ The download directory for Pixistone (TurtleThePro820) lives at [mcmods.esmp.app
 
 The site serves ordinary HTML through GitHub Pages. Each file has a CurseForge download, changelog, Minecraft versions and loader information. Companion files link to the server or mod release they belong to. Search and filters run in the browser.
 
+## Find the download from a wiki link
+
+Paste a link from the [wiki](https://wiki.mcmods.esmp.app/) into **Search projects and files**. A [Cinder Tyrant dodge guide](https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?mc=1.21.7&loader=Spigot&file=9984337&reward=9984337#dodge-map) opens the Spigot release for Minecraft 1.21.7. A [Workshop lamp design](https://wiki.mcmods.esmp.app/mods/grand-workshop-signalworks/?lampFile=10269615&mc=1.21&loader=Quilt&edition=Complete#lamp-bench) uses the Complete file it came from. A guide with just a game and platform filters the project list.
+
+The catalog supplies the download URLs. The lookup checks file identifiers, game, loader, edition and paired Core. A conflict leaves the results empty so the player can review the choice. When updating guides, check tools/guide_links.py against the public wiki chapters and run `node tools/check-wiki-search.cjs` after rebuilding.
+
 ## Follow an older download
 
 Open [Companions for Fabric 1.20.1](https://mcmods.esmp.app/projects/grand-workshop-companions/?q=9126883#file-9126883). The **Version guide** opens the same game and loader. Its installation table can show a newer compatible release. Use the original project page for the archived download and check its required Core there.
