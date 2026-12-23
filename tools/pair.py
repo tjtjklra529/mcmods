@@ -21,6 +21,10 @@ def provider_sets():
 
 def records(plan, index, site):
     early, direct = provider_sets()
+    historical = json.loads((ROOT / 'tools/historical-java.json').read_bytes())
+    compiled = site['ARCHIVE_TARGETS']
+    ideas = json.loads((ROOT / 'tools/ideas-meta.json').read_bytes())['files']
+    limits = plan['runtime']
     targets = defaultdict(list)
     for pair, row in plan['rows'].items():
         for number in row.values():
@@ -56,6 +60,27 @@ def records(plan, index, site):
             info['targets'] = [game + '|' + hud['loader'] for game in hud['games']]
             requirements = pins.values()
         if role in ('Mod', 'Player mod', 'Optional client HUD'):
+            key = str(number)
+            if key not in limits['mods']:
+                # The export table describes the exact older release or HUD.
+                # Do not silently substitute the newest file's Java or loader.
+                java = historical.get(key) or compiled.get(key, {}).get('java')
+                if java is None:
+                    tag, = release['java']
+                    java = int(re.fullmatch(r'Java (\d+)', tag)[1])
+                floor, end = plan['exportLoaders'][key]
+                if key in compiled:
+                    entry = compiled[key]
+                    if (entry['sha256'] != info['sha'] or entry['loader'] != floor
+                            or entry.get('below') != end):
+                        raise ValueError(f'Check archive bounds for {number}')
+                limits['mods'][key] = [java, floor, end]
+            if ideas.get(key, {}).get('blocked'):
+                fix = ideas[key]['latest']
+                if (fix != 9858587 or index[fix][0]['id'] != project['id']
+                        or index[fix][1]['gameVersions'] != release['gameVersions']):
+                    raise ValueError(f'Recheck Snapshot 6 fix for {number}')
+                info['startupFix'] = fix
             info['pins'] = sorted({n for n in requirements if str(n) in plan['libraries']})
             info['libraries'] = sorted({plan['libraries'][str(n)]['project'] for n in info['pins']})
             if str(number) in plan['apiRules']:
@@ -78,7 +103,9 @@ def records(plan, index, site):
         if int(value) in early:
             files[int(value)]['early'] = True
     assert len({f['sha'] for f in files.values()}) == len(files)
-    return dict(files=files, families={'306612': 'Fabric API', '634179': 'Quilted Fabric API',
+    if set(limits['mods']) != {str(n) for n, f in files.items() if 'targets' in f}:
+        raise ValueError('Missing or unexpected runtime targets')
+    return dict(files=files, runtime=limits, families={'306612': 'Fabric API', '634179': 'Quilted Fabric API',
                 '400281': 'Legacy Fabric API', '353426': 'Mo Glass'})
 
 

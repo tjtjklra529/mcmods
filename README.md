@@ -294,6 +294,14 @@ Run `node tools/check-project-choice.cjs` to check the handoff. Pass the downloa
 
 ## Compare player and server libraries
 
+[Compare mods](https://mcmods.esmp.app/pair/) shows Java and loader requirements for the actual files selected on each side. A player running Cinder Tyrant with Praseodymium can need Java 21 while the same boss on the server uses Java 17. Check the launcher and server settings separately. The comparison cannot see the running Java version.
+
+Try pasting `Pixistone/1 player 0 9966262,9146023,8784061` on the player side and `Pixistone/1 server 0 9966262,5383715` on the server side. The player list requires Fabric Loader 0.19.5 or later. The server list requires 0.16.14 or later. The planner link keeps the Minecraft version and loader.
+
+For files spanning several platforms, the two lists must agree on one supported game and loader. A Fabric-only library check leaves Quilt unverified. An unrelated library cannot hide a conflict between two Cinder Heart HUD patches. Run `node tools/check-pair-alternatives.cjs` and `node tools/check-pair-runtime.cjs` after updating releases.
+
+Older files use their own archived metadata. The extra entries in `tools/archive-targets.json` record Java class targets and loader bounds for files missing those labels. Verify the SHA-256 and class headers of the original JAR before editing that table. The server software may require a newer Java version. Run `node tools/check-archive-targets.cjs` after rebuilding.
+
 Check for libraries that belong to a different loader even when they appear in both lists. A player and server can have the same accidental copy. Run node tools/check-pair-platforms.cjs to compare the platform warnings against the install planner.
 
 The [multiplayer checker](https://mcmods.esmp.app/pair/) reads selected files locally. Include each side’s libraries. It checks dependency versions as soon as the first list arrives. A known conflict can still matter when the player and server have identical JARs. Open the suggested CurseForge file to check the replacement, then compare the updated lists. The optional Cinder HUD belongs on the player and must match the game and loader.

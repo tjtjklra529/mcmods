@@ -44,6 +44,46 @@ def label(kind):
 
 
 RELEASE_DIGESTS = json.loads((ROOT / "tools/release-digests.json").read_text(encoding="utf-8"))
+ARCHIVE_TARGETS = json.loads((ROOT / "tools/archive-targets.json").read_bytes())
+SERVER_PLAN = runpy.run_path(str(ROOT / "tools/server_plan.py"))
+
+
+def archive_target(project, file):
+    """Keep class-file targets separate from declared requirements and install recommendations."""
+    number = file["id"]
+    key = str(number)
+    target = ARCHIVE_TARGETS.get(key)
+    if not target:
+        return ""
+    java = target["java"]
+    if (target["sha256"] != RELEASE_DIGESTS.get(key) or file["role"] != "Primary"
+            or not file["filename"].endswith(".jar") or file["java"] or file.get("runtimeVersion")
+            or java not in (17, 21, 25)):
+        raise ValueError(f"Check the archived Java target for {number}")
+    parts = [f"Compiled for Java {java}"]
+    if project["kind"] == "Server plugin":
+        # A plugin built on Java 17 can still require a newer JVM for the server itself.
+        versions = SERVER_PLAN["RUNTIMES"].get(number)
+        if versions:
+            if set(versions) != set(file["gameVersions"]) or min(versions.values()) != java:
+                raise ValueError(f"Check server runtime guidance for {number}")
+            parts = [f'Server Java {v} for ' + ", ".join(g for g in versions if versions[g] == v)
+                     for v in sorted(set(versions.values()))]
+        else:
+            parts.append("Check your server’s Java requirements too.")
+    elif file["loaders"] == ["NeoForge"] and file["gameVersions"] == ["26.3"]:
+        parts.append(f'NeoForge {target["loader"]}+ (below {target["below"]})')
+    elif file["loaders"] == ["Fabric"]:
+        if "snapshot" in target:
+            if file["gameVersions"] != ["26.3 Snapshot 6"] or target["snapshot"] != "26.3-alpha.6":
+                raise ValueError(f"Check the snapshot label for {number}")
+            parts = [f'File declares Minecraft {target["snapshot"]} (Snapshot 6)', f"Java {java}+"]
+        parts.append(f'Fabric Loader {target["loader"]}+')
+    else:
+        raise ValueError(f"Check the release platform for {number}")
+    return f'<p class="requirements" data-archive-target="{number}">{h(words(parts))}</p>'
+
+
 def release_assets():
     tags = [
         ("release-check.css", '<link rel="stylesheet" href="/assets/release-check.css?v={rev}">'),
@@ -1108,6 +1148,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
     if title != f["name"]:
         search += " " + f["name"].lower()
     file_owner = file_index[f["id"]][0]
+    checklist += archive_target(file_owner, f)
     search += " " + file_owner["name"].lower()
     if is_resource_pack(file_owner, f):
         search += " resource pack"
@@ -1876,8 +1917,7 @@ def download_library(projects, names, file_index, plugins=False):
         selector += options("loader","Mod loader or server",download_platforms(files),"All platforms")
     extra_head = setup = anchor = ""
     if plugins:
-        import runpy
-        plan = runpy.run_path(str(ROOT / "tools/server_plan.py"))
+        plan = SERVER_PLAN
         setup = '<p class="intro">Plugin failed to start? <a href="/launch/">Check the server log</a>.</p>' + plan["panel"](files, file_index, globals())
         anchor = ' id="setup"'
         css, js = plan["asset"]("css"), plan["asset"]("js")
@@ -1913,6 +1953,11 @@ def collection_downloads(project, verified, notes):
             raise ValueError(f'Update the shared list for Complete file {build["id"]}')
         library = build.get("library")
         requirement = f' · <a href="{url(library["url"])}">{h(library["label"])}</a>' if library else ''
+        # Each Complete card already selects its own file, including superseded releases.
+        java, = release["java"]
+        if java not in ("Java 17", "Java 21", "Java 25"):
+            raise ValueError(f'Check the Java tag for Complete file {release["id"]}')
+        requirement = f' · {h(java)}' + requirement
         title = f'Minecraft {game} · {loader} · Complete {build["version"]}' if build.get("version") else f'Minecraft {game} · {loader}'
         status = 'Current' if build.get('current', True) else 'Earlier'
         choices.append(f'''<li class="file" id="file-{release["id"]}" data-record {attrs(game=game, loader=loader, owner=project["id"], filename=release["filename"])}>

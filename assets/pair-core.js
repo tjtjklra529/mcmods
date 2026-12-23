@@ -52,12 +52,12 @@
   };
   // A project's identity alone cannot establish that the installed JAR supplies
   // the module version each release needs. Evaluate the original files per side.
-  function checkLibraries(data, context, targets, one) {
+  function checkLibraries(data, context, targets, one, fallback = [], restrict = null) {
     const {side, jars, libraries, unknown} = context;
     const get = id => data.files[id];
     const used = new Set(), flagged = new Set();
     const local = jars.length ? jars.map(id => get(id).targets).reduce((a,b) => a.filter(t => b.includes(t))) : [];
-    const pairs = targets.length ? targets : local;
+    const pairs = targets.length ? targets : fallback.length ? fallback : local;
     const fits = (id, t) => !get(id).games || get(id).games.includes(t.split("|")[0]);
     const groups = new Map();
     for (const id of jars) {
@@ -125,7 +125,11 @@
         } else if (pairs.length && !pairs.some(t => mods.every(m => accepts(m, id, t)))) {
           issue("unknown", "Unverified " + name, "This file is recognized. Its compatibility with the selected releases is unverified.",
             [id, ...mods.filter(m => !pairs.some(t => accepts(m, id, t)))], pick);
-        } else continue;
+        } else {
+          // A shared API can be verified for just one of several loaders.
+          if (restrict) restrict(side, id, t => mods.every(m => accepts(m, id, t)));
+          continue;
+        }
         flagged.add(id);
       }
     }
@@ -142,12 +146,15 @@
         const quilt = lib.project === 634179;
         const legacy = lib.project === 400281;
         const fabric = lib.project === 306612 || lib.project === 353426;
-        const wrong = loaders.every(loader => {
+        const wrong = loader => {
           if (legacy) return ["Fabric", "Quilt", "Ornithe Fabric", "Forge", "NeoForge"].includes(loader);
           if (loader === "Forge" || loader === "NeoForge") return fabric || quilt;
           return quilt && loader.endsWith("Fabric");
-        });
-        if (!wrong) continue;
+        };
+        if (!loaders.every(wrong)) {
+          if (restrict) restrict(side, id, t => !wrong(t.split("|")[1]));
+          continue;
+        }
         const target = quilt ? "Quilt" : legacy ? "Legacy Fabric" : "Fabric";
         issue("loader", name + " for a different loader",
           lib.name + " (#" + id + ") targets " + target + ". The selected mods use " + loaders.join(" or ") +
@@ -156,6 +163,37 @@
       flagged.add(id);
     }
     return {used, flagged};
+  }
+  // Use only the selected side's JARs. A player-only mod may raise Java or
+  // the loader floor without changing what the dedicated server needs.
+  function runtimeFor(data, target, ids) {
+    const loader = target.split("|")[1];
+    const {overrides, mods, libraries} = data.runtime;
+    const parts = value => value.replace(/-beta$/, "").split(".").map(Number);
+    function order(a, b) {
+      const x = parts(a), y = parts(b);
+      for (let i = 0; i < Math.max(x.length, y.length); i++) {
+        const diff = (x[i] || 0) - (y[i] || 0);
+        if (diff) return diff;
+      }
+      return Number(b.endsWith("-beta")) - Number(a.endsWith("-beta"));
+    }
+    let java = 0, min = null, end = null, exact = null;
+    for (const id of ids) {
+      const [level, low, high] = overrides[target]?.[id] || mods[id] || libraries[id];
+      java = Math.max(java, level || 0);
+      // Fabric modules on Quilt do not impose a native Quilt Loader floor.
+      if (!low || (loader === "Quilt" && libraries[id] && data.files[id].project !== 634179)) continue;
+      if (!min || order(low, min) > 0) min = low;
+      if (low === high) {
+        if (exact && order(exact, low)) return null;
+        exact = low;
+      } else if (high && (!end || order(high, end) < 0)) end = high;
+    }
+    if (!java || (exact && order(min, exact) > 0) || (end && order(min, end) >= 0)) return null;
+    const name = loader === "Quilt" ? "Quilt Loader" : loader.endsWith("Fabric") ? "Fabric Loader" : loader;
+    const range = exact ? exact + " only" : min ? min + "+" + (end ? " (below " + end + ")" : "") : "version unspecified";
+    return {java, min, end, exact, label:name + " " + range};
   }
   function compare(data, selections) {
     const rows = { review: [], matched: [], local: [], libraries: [] };
@@ -202,20 +240,38 @@
       contexts.push({side, jars:[...new Set(jars)], libraries:[...new Set(libraries)], unknown:current.unknown});
     }
     const common = platforms.length ? platforms.reduce((a,b) => a.filter(value => b.includes(value))) : [];
-    // A HUD covering two patches can be narrowed by a recognized library.
-    // Keep the mod target for repairs if the library excludes every patch.
-    const narrowed = common.filter(t => contexts.every(c => c.libraries.every(id =>
-      !get(id).games || get(id).games.includes(t.split("|")[0]))));
-    // Two libraries can each support one of the HUD's patches without sharing any.
-    const split = !narrowed.length && common.length > 1 && contexts.every(c =>
-      c.libraries.every(id => !get(id).games || common.some(t => get(id).games.includes(t.split("|")[0]))));
-    const targets = split ? [] : narrowed.length ? narrowed : common;
-    if (split) add("review", "Libraries for different Minecraft versions",
-      "The selected libraries do not share a Minecraft version. Choose the server’s patch before installing a client HUD.",
-      contexts[0].libraries, contexts[1].libraries).reason = "game";
+    // Keep independently useful evidence. An unrelated JAR with no viable patch gets
+    // its own warning below and cannot undo a narrower match or hide a split.
+    let targets = common;
+    const limited = {player:new Set(), server:new Set()};
+    function restrict(side, id, fits) {
+      if (!common.some(fits) || common.every(fits)) return;
+      limited[side].add(id);
+      targets = targets.filter(fits);
+    }
+    if (common.length > 1) {
+      for (const c of contexts) for (const id of c.libraries) {
+        const games = get(id).games;
+        if (games) restrict(c.side, id, t => games.includes(t.split("|")[0]));
+      }
+    }
+    const gameMatches = targets;
+    // Intersect approvals across both sides before emitting any repair links.
+    // Missing or wholly incompatible files still receive the original diagnostics.
+    if (gameMatches.length > 1) for (const c of contexts)
+      checkLibraries(data, c, gameMatches, () => ({}), [], restrict);
+    const unconfirmed = targets.length ? gameMatches.filter(t => !targets.includes(t)) : [];
+    const split = !targets.length && common.length > 1;
+    if (split) {
+      const byGame = !gameMatches.length;
+      add("review", byGame ? "Libraries for different Minecraft versions" : "Check the library loaders",
+        byGame ? "The selected libraries do not share a Minecraft version. Choose the server’s patch before installing a client HUD." :
+          "No single loader is verified for both sets of libraries. Check the loader on the server first.",
+        [...limited.player], [...limited.server]).reason = byGame ? "game" : "loader";
+    }
     else if (platforms.length && !targets.length) add("review", "Different Minecraft versions or loaders",
       "The selected mods and client files have no common version and loader listed. Pick one target for both sides in the planner.").reason = "game";
-    const checks = contexts.map(c => checkLibraries(data, c, targets, one));
+    const checks = contexts.map(c => checkLibraries(data, c, targets, one, split ? common : []));
     for (const { player: p, server: s } of seen.values()) {
       const f = get(p[0] || s[0]);
       const name = f.role === "Library" ? data.families[f.project] : f.name;
@@ -246,14 +302,29 @@
           editions ? "Ask the host which edition the world uses. Back up the world before changing editions. Never install Core and Complete together." :
           "Confirm the server’s version and loader, then choose the corresponding release. Replace the old JAR instead of keeping both.", p, s);
       } else {
-        const bundled = f.cores && selections[p.length ? "server" : "player"].ids.some(id => get(id).edition === "Complete");
+        const bundled = f.cores && selections[p.length ? "server" : "player"]?.ids.some(id => get(id).edition === "Complete");
         add("review", name + (p.length ? " · only on player" : " · only on server"),
           bundled ? "The other side has Complete, which includes this collection. Agree on the same Workshop setup before changing files." :
           p.length ? "Ask the host whether this mod belongs in the shared setup." :
           "Check the server file below against your Minecraft version and loader before adding it.", p, s);
       }
     }
-    return { rows, targets };
+    const startup = [...new Set(contexts.flatMap(c => c.jars.filter(id => get(id).startupFix)))];
+    const setup = [];
+    const single = contexts.filter(c => c.jars.length || c.libraries.length || c.unknown).length === 1;
+    if (!startup.length && !contexts.some(c => c.unknown) &&
+        !rows.review.some(r => !single || r.reason || r.localIssue)) {
+      for (const target of targets) for (const {side, jars, libraries} of contexts) {
+        if (!jars.length) continue;
+        const ids = [...jars, ...libraries];
+        const rule = runtimeFor(data, target, ids);
+        if (!rule) {
+          one("review", side, "Check the loader versions",
+            "The selected files do not have a shared loader version. Compare the requirements before launching.", ids).reason = "loader";
+        } else setup.push({side, target, ...rule});
+      }
+    }
+    return { rows, targets, unconfirmed, startup, setup:rows.review.some(r => r.reason) ? [] : setup };
   }
   // Match a specific release independently, even when both sides agree with each other.
   function packFor(data, params) {
@@ -285,5 +356,5 @@
     return { state, required, missing, duplicates, other, instead, unknown: selection.unknown,
       alternative: alternative?.client || null };
   }
-  return { index, identify, encode, decode, compare, limit, sides, packFor, checkPack };
+  return { index, identify, encode, decode, compare, runtimeFor, limit, sides, packFor, checkPack };
 });

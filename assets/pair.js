@@ -111,8 +111,44 @@
       }
     }
   }
+  function showRequirements({setup, startup, unconfirmed, targets}) {
+    const host = el("requirements");
+    if (startup.length) {
+      const notice = append(host, "p", "", "pair-caution");
+      append(notice, "strong", "Startup failure · ");
+      notice.append("IDEAS Workshop " + startup.map(id => "#" + id).join(" and ") +
+        " can’t start on the client or server. ");
+      const fixed = data.files[startup[0]].startupFix;
+      append(notice, "a", "Use Snapshot 6 Beta 4 (#" + fixed + ")").href = data.files[fixed].url;
+    }
+    if (unconfirmed.length) {
+      const names = unconfirmed.map(t => t.split("|").reverse().join(" ")).join(" or ");
+      append(host, "p", "These libraries haven’t been verified together for " + names + ".", "pair-caution");
+    }
+    if (!setup.length) return;
+    const region = append(host, "section", "", "pair-runtime");
+    append(region, "h2", "Java and loader versions");
+    for (const target of targets) {
+      const selected = setup.filter(r => r.target === target);
+      if (!selected.length) continue;
+      const same = selected.length === 2 && selected[0].java === selected[1].java &&
+        selected[0].label === selected[1].label;
+      for (const row of same ? selected.slice(0, 1) : selected) {
+        const line = append(region, "div", "", "pair-rule");
+        const side = same ? "Player and server" : row.side === "player" ? "Player" : "Server";
+        const [game, loader] = target.split("|");
+        append(line, "strong", side + (targets.length > 1 ? " · " + loader : ""));
+        append(line, "span", "Java " + row.java);
+        append(line, "span", row.label);
+        append(line, "a", "Plan " + game + (targets.length > 1 ? " on " + loader : "")).href =
+          "/install/?" + new URLSearchParams({game, loader}) + "#check";
+      }
+    }
+    append(region, "p", "Based on the selected files. Check the actual versions in your launcher and server settings.");
+  }
   function render() {
     renderPack();
+    el("requirements").replaceChildren();
     el("results").hidden = true;
     el("rows").replaceChildren();
     const preview = el("preview");
@@ -128,6 +164,7 @@
       // Check the available files right away. Missing peers are expected here.
       const empty = {ids: [], unknown: 0};
       const partial = M.compare(data, {player: selections.player || empty, server: selections.server || empty});
+      showRequirements(partial);
       const issues = partial.rows.review.filter(row => row.reason || row.localIssue);
       const notice = issues.length ? issues.length + " to review · " : "";
       status.textContent = notice + "Add the " + (selections.player ? "server" : "player") + " files or paste a list to compare.";
@@ -137,7 +174,9 @@
       }
       return;
     }
-    const { rows, targets } = M.compare(data, selections);
+    const result = M.compare(data, selections);
+    showRequirements(result);
+    const { rows, targets } = result;
     const example = selections.player.example || selections.server.example;
     const intro = example ? "Example · " : "";
     const count = rows.matched.length;
@@ -149,6 +188,7 @@
     }
     if (rows.local.length) parts.push(rows.local.length + " player only");
     status.textContent = intro + parts.join(" · ");
+    if (result.startup.length) status.textContent = "Startup failure · " + status.textContent;
     if (packs.value && !example) {
       status.textContent += " between player and server";
       if (el("exact").querySelector('[data-state="different"]'))
