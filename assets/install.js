@@ -272,20 +272,27 @@
     }
   }
 
-  // These pinned libraries have Fabric or Quilt metadata only. An absent game
-  // range does not imply Forge support. Prefer a more specific existing warning.
-  function libraryPlatforms(data, ids, loader, gameIssues, apiIssues) {
+  // The Legacy API has no top-level game range. Keep it separate from
+  // ordinary Fabric even when the mod can also run on Quilt.
+  function libraryPlatforms(data, ids, platform, gameIssues, apiIssues) {
+    const loaders = Array.isArray(platform) ? platform : platform ? [platform] : [];
+    if (!loaders.length) return [];
     const covered = new Set([...gameIssues, ...apiIssues].map(w => w.id));
     const warnings = [];
     for (const id of new Set(ids)) {
       const file = data.libraries[id];
       if (!file || covered.has(id)) continue;
       const quilt = file.project === 634179;
-      const fabric = [306612, 400281, 353426].includes(file.project);
-      const forge = loader === 'Forge' || loader === 'NeoForge';
-      if (!(forge && (fabric || quilt)) && !(quilt && loader?.endsWith('Fabric'))) continue;
-      const target = quilt ? 'Quilt' : file.project === 400281 ? 'Legacy Fabric' : 'Fabric';
-      const text = file.name + ' (#' + id + ') targets ' + target + '. Your setup uses ' + loader +
+      const legacy = file.project === 400281;
+      const fabric = file.project === 306612 || file.project === 353426;
+      const wrong = loaders.every(loader => {
+        if (legacy) return ['Fabric', 'Quilt', 'Ornithe Fabric', 'Forge', 'NeoForge'].includes(loader);
+        if (loader === 'Forge' || loader === 'NeoForge') return fabric || quilt;
+        return quilt && loader.endsWith('Fabric');
+      });
+      if (!wrong) continue;
+      const target = quilt ? 'Quilt' : legacy ? 'Legacy Fabric' : 'Fabric';
+      const text = file.name + ' (#' + id + ') targets ' + target + '. Your setup uses ' + loaders.join(' or ') +
         '. Check the library requirements before launching.';
       warnings.push({id, text});
     }
@@ -2333,10 +2340,8 @@
       showLibraryConflicts(host, conflicts);
       warnAboutLibraries(host, found, target);
     } else warnAboutLibraries(host, found, null);
-    if (loaders.size === 1) {
-      for (const {id, text} of libraryPlatforms(data, found, [...loaders][0], conflicts, apiIssues)) {
-        warn(text).dataset.libraryPlatform = id;
-      }
+    for (const {id, text} of libraryPlatforms(data, found, [...loaders], conflicts, apiIssues)) {
+      warn(text).dataset.libraryPlatform = id;
     }
     // File checks are local. Changing a live checklist requires an explicit action.
     const suggested = hudApi(data, pair(), extras);

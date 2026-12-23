@@ -4,6 +4,14 @@ The download directory for Pixistone (TurtleThePro820) lives at [mcmods.esmp.app
 
 The site serves ordinary HTML through GitHub Pages. Each file has a CurseForge download, changelog, Minecraft versions and loader information. Companion files link to the server or mod release they belong to. Search and filters run in the browser.
 
+## Look up a project and a file together
+
+Paste a line such as **Cinder Tyrant #9964750** into Search projects and files. A file name or a CurseForge file link also works. The project name, file, edition, game and loader must agree. On a project page, a file listed under **Also tested with** still belongs to the project that published it.
+
+You can also search by mod ID. Try **gw_hearthworks**, **carryandquarry** or **cindertyrant**. Add **Paper** or **Fabric** when a plugin and mod share a name. Use **cindertyrant_server_hud** to find the optional client HUD.
+
+After rebuilding, run `node tools/check-labeled-files.cjs` to check every catalog entry from the homepage and its project page. The labels come from the public catalog and the identifiers in `tools/launch-mods.json`.
+
 ## Switch editions
 
 Choose the full mod or the server plugin on the Cinder Tyrant, Heedless Horticulture and Useful Stuff project pages. Useful Stuff also has a separate server resource pack. The links use exact published version and platform pairs. A missing version opens an explicitly labeled list of alternatives. Paste a sibling file ID or its CurseForge link to jump to that specific file. Players joining the Cinder Tyrant plugin can use a vanilla client. The optional Heart HUD is a separate client download.

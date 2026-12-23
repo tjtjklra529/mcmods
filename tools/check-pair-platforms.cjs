@@ -46,6 +46,40 @@ for (const [k, mod] of Object.entries(pair.files)) {
 }
 assert(stats.byLoader.Forge && stats.byLoader.NeoForge && stats.byLoader.Fabric && stats.untagged);
 assert(stats.formerlyClean >= 261);
+// Independent check against every release's own targets, including the
+// Fabric/Quilt release, HUDs, historical versions and player-only projects.
+const legacy = 8175062;
+const legacyStats = {protected:0, warned:0, dual:0, newlyCovered:0};
+for (const [k, mod] of Object.entries(pair.files)) {
+  if (!mod.targets) continue;
+  const platforms = new Set(mod.targets.map(t => t.split("|")[1]));
+  const ids = [...new Set([+k, ...mod.pins.slice(0,1), legacy])];
+  const server = mod.role === "Mod";
+  const outcome = rows(ids, server ? ids : []);
+  const flags = outcome.review.filter(r => r.reason && [...r.player,...r.server].includes(legacy));
+  if (platforms.has("Legacy Fabric")) {
+    assert.deepEqual(flags, [], k);
+    if (mod.pins.includes(legacy)) {
+      assert.deepEqual(outcome.review, [], k);
+      legacyStats.protected++;
+    }
+    continue;
+  }
+  assert.equal(flags.length, server ? 2 : 1, k);
+  for (const [i, flag] of flags.entries()) {
+    assert.equal(flag.reason, "loader", k);
+    assert.deepEqual(flag.player, i === 0 ? [legacy] : [], k);
+    assert.deepEqual(flag.server, i === 1 ? [legacy] : [], k);
+    assert(!flag.repair);
+  }
+  assert(!outcome.libraries.some(row => [...row.player,...row.server].includes(legacy)));
+  if (platforms.size > 1) legacyStats.dual++;
+  if (!platforms.has("Forge") && !platforms.has("NeoForge")) legacyStats.newlyCovered++;
+  legacyStats.warned++;
+}
+assert.deepEqual(legacyStats,{protected:11,warned:486,dual:1,newlyCovered:433});
+stats.legacy = legacyStats;
+assert.deepEqual(rows([legacy],[legacy]).review, []);
 for (const [p,s] of [[[9854907,5955603],[9854907,5955603]],[[9977827],[9977827]],[[5383715],[5383715]],
                       [[9751439,8882089],[9751439,8882089]]]) assert.deepEqual(rows(p,s).review, []);
 // An established HUD conflict keeps its specific repair. Do not suggest a library
@@ -94,6 +128,24 @@ for (const [mod,lib,source,target] of [[9977827,5383715,"Fabric","Forge"],[99732
     assert(!$(".review"));
     $("#pair-reset").click();
   }
+}
+for (const [clean, platform] of [
+  [[10268495,8786256],"Fabric"], [[10268003,8786256],"Quilt"], [[9751439,8882089],"Fabric or Quilt"]
+]) {
+  const files = [...clean,legacy];
+  paste("player",files);
+  assert($("#pair-preview").textContent.includes("targets Legacy Fabric. The selected mods use " + platform + "."));
+  paste("server",files);
+  assert.equal($("#pair-status").textContent,"2 to review · 1 matching mod");
+  assert(!$(".pair-fix"));
+  assert($(".libraries").textContent.includes("Fabric API"));
+  assert(!$(".libraries").textContent.includes("Legacy Fabric API"));
+  paste("server",clean);
+  assert.equal($("#pair-status").textContent,"1 to review · 1 matching mod");
+  assert($(".review .column-player") && !$(".review .column-server"));
+  paste("player",clean);
+  assert.equal($("#pair-status").textContent,"1 matching mod");
+  $("#pair-reset").click();
 }
 assert.deepEqual(errors,[]);
 assert.deepEqual(requests,[]);

@@ -116,8 +116,15 @@ def options(name, title, values, all_label):
     return f'<label>{title}<select name="{name}"><option value="">{all_label}</option>{choices}</select></label>'
 
 
-def filters(title, selects, hint):
-    return f'''<form class="tools" data-filters hidden><label class="search-field">{h(title)}
+def filters(title, selects, hint, projects):
+    # Match the exact public names, slugs and loader IDs on the pages where
+    # those files appear. A loader ID may also be the name of a server plugin.
+    aliases = json.loads((ROOT / "tools/launch-mods.json").read_text(encoding="utf-8"))
+    labels = [[p["id"], p["name"], p["slug"],
+               [key for group in ("ids", "plugins") for key, owner in aliases[group].items() if owner == p["id"]]]
+              for p in projects]
+    encoded = h(json.dumps(labels, ensure_ascii=False, separators=(",", ":")))
+    return f'''<form class="tools" data-filters data-project-labels="{encoded}" hidden><label class="search-field">{h(title)}
 <input type="search" name="q" placeholder="{h(hint)}" autocomplete="off"></label>{selects}<button type="reset" class="reset">Clear</button></form>'''
 
 
@@ -485,7 +492,7 @@ def homepage(projects, collection_section, workshop):
     kinds = sorted({label(p["kind"]) for p in projects})
     controls = filters("Search projects and files", options("kind", "Project type", kinds, "All types") +
                        options("game", "Minecraft version", facet(files, "gameVersions"), "All versions") +
-                       options("loader", "Loader or server", download_platforms(files), "All platforms"), "Name, project ID, file # or link")
+                       options("loader", "Loader or server", download_platforms(files), "All platforms"), "Name, project ID, file # or link", projects)
     feature = next(p for p in projects if p["id"] == 1762839)
     latest = max((f for f in feature["files"] if f["channel"] == "Release" and f["role"] == "Primary"
                   and "26.3" in f["gameVersions"] and "Fabric" in f["loaders"]), key=lambda f:f["date"])
@@ -1084,9 +1091,9 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
     search = " ".join([title, f["filename"], *meta]).lower()
     if title != f["name"]:
         search += " " + f["name"].lower()
-    owner = file_index[f["id"]][0]
-    search += " " + owner["name"].lower()
-    if is_resource_pack(owner, f):
+    file_owner = file_index[f["id"]][0]
+    search += " " + file_owner["name"].lower()
+    if is_resource_pack(file_owner, f):
         search += " resource pack"
     platform = runtime or [f.get("runtimeVersion"), *(f.get("java") or [])]
     if runtime and not f.get("runtimeVersion"):
@@ -1520,8 +1527,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         parent_link = f'<p>Parent release · <a href="{local_route(owner)}#file-{parent["id"]}">{h(parent["name"])}</a></p>'
     peer_links = []
     for fid in f.get("compatibleModFileIds", []):
-        owner, mod = file_index[fid]
-        peer_links.append(f'<a href="{local_route(owner)}#file-{fid}">{h(mod["name"])}</a>')
+        peer, mod = file_index[fid]
+        peer_links.append(f'<a href="{local_route(peer)}#file-{fid}">{h(mod["name"])}</a>')
     compatibility = "<p>Also tested with " + ", ".join(peer_links) + "</p>" if peer_links else ""
     filter_pairs = download_filter_pairs(f)
     if f.get("serverPlugins"):
@@ -1552,7 +1559,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
     if file_index[f["id"]][0]["id"] == 1823067 and role == "Primary":
         search += " kiln shard fire resistance"
     attributes = attrs(game=games, loader=loaders, channel=channel, role=role, search=search,
-                       owner=owner["id"], filename=f["filename"])
+                       owner=file_owner["id"], filename=f["filename"])
     server_heart_details = ""
     if file_index[f["id"]][0]["id"] == 1823067 and role == "Primary":
         server_heart_details, revival = SERVER_HEARTS["details"](f, RELEASE_DIGESTS.get(str(f["id"])))
@@ -1788,7 +1795,7 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
     if p["id"] in (1762839, 1823067):
         revision = hashlib.sha256((ROOT / "assets/hunt-links.js").read_text(encoding="utf-8").encode()).hexdigest()[:12]
         extra_head += f'<script defer src="/assets/hunt-links.js?v={revision}"></script>'
-    controls = filters("Search files", selects, "Version, project ID, file or link")
+    controls = filters("Search files", selects, "Version, project ID, file or link", [p])
     guide = WIKI + "/mods/" + guide_slug(p) + "/"
     planner = ""
     if label(p["kind"]) == "Mod":
@@ -1862,7 +1869,7 @@ def download_library(projects, names, file_index, plugins=False):
     body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / {title}</p>
 <header class="project-head"><div><h1>{title}</h1><p class="intro">{h(summary)}</p></div></header>
 <section class="library"{anchor}><div class="section-heading"><h2>{noun.title()} downloads</h2><p class="total" role="status" data-count="file">{file_count(len(rows))}</p></div>
-{filters(f"Search {noun}s",selector,"Name, project ID, file # or link")}{setup}<p class="empty" hidden data-empty>No {noun}s match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index) for f in files)}</ul></section>'''
+{filters(f"Search {noun}s",selector,"Name, project ID, file # or link", projects)}{setup}<p class="empty" hidden data-empty>No {noun}s match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index) for f in files)}</ul></section>'''
     return page(title,summary,route,body,extra_head=extra_head)
 
 

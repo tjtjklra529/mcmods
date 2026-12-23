@@ -197,6 +197,54 @@
   }
   const projectIDs = new Set(fileIndex ? fileIndex.projects.map(p=>String(p.id)) :
     rows.map(row=>row.dataset.owner).filter(Boolean));
+  // A project label beside a file is a restriction on its owner. Keep the
+  // same rule on the directory, project pages and the plugin and pack lists.
+  const labelKey = label => label.toLowerCase().replace(/&/g, ' and ')
+    .replace(/[\s:_–—-]+/g, ' ').trim();
+  const labels = new Map(), modules = new Map(), localNames = new Map();
+  for (const [id, name, slug, aliases] of JSON.parse(form.dataset.projectLabels || '[]')) {
+    if (!projectIDs.has(String(id))) continue;
+    for (const key of [name, slug, ...aliases]) {
+      const label = labelKey(key);
+      if (!labels.has(label)) labels.set(label, new Set());
+      labels.get(label).add(String(id));
+    }
+    for (const key of aliases) modules.set(key, labelKey(key));
+  }
+  if (!fileIndex) for (const row of rows) {
+    const name = row.dataset.filename?.toLowerCase();
+    if (!name || !row.id.startsWith('file-')) continue;
+    if (!localNames.has(name)) localNames.set(name, new Set());
+    localNames.get(name).add(row.id.slice(5));
+  }
+  function isIdentifier(word) {
+    return /^#?\d{6,}$/.test(word) || curseFileLink(word) || filesByName.has(word) || localNames.has(word);
+  }
+  function labeledFile(words, terms) {
+    const i = words.findIndex(isIdentifier);
+    if (i < 0 || words.length < 2) return '';
+    const id = words[i];
+    const rest = words.filter((_, n) => n !== i);
+    // Keep an explicit Workshop edition as a separate filter.
+    const editions = rest.filter(w => w === 'complete' || w === 'core');
+    if (editions.length > 1) return '';
+    const [edition] = editions;
+    const name = rest.filter(w => w !== edition).join(' ').replace(/(?:^|\s)file(?:\s+id)?:?$/, '');
+    const owners = labels.get(labelKey(name));
+    if (!owners || (edition && !owners.has('1700306'))) return '';
+    // Resolve shared plugin and mod IDs against the exact entry. Use only
+    // the local file index for destinations, never a pasted URL.
+    const entry = fileIndex && exactFileMatches(id)[0];
+    const row = fileIndex ? null : document.getElementById('file-' +
+      (requestedFile(id) || localNames.get(id)?.values().next().value));
+    const owner = entry ? String(entry.project.id) : row?.dataset.owner;
+    if (!owners.has(owner)) return 'unmatched';
+    if (name === 'cindertyrant_server_hud' &&
+        (entry ? fileIndex.roles[entry.file[2]] : row.dataset.role) !== 'Optional client HUD') return 'unmatched';
+    if (name === 'moreores_quilt') terms.push({key:'loader', value:'Quilt'});
+    words.splice(0, words.length, ...(edition ? [edition] : []), id);
+    return owner;
+  }
   function projectNumber(word) {
     const id = word.replace(/^#/,'');
     if (!projectIDs.has(id)) return '';
@@ -496,25 +544,28 @@
       }
       if (!found) words.push(tokens[i++]);
     }
-    // Keep an exact ID or URL exact when the player supplies the project name.
-    // Other Workshop add-ons must still match their own project names.
-    let workshopFile = false;
-    if ((fileIndex || form.elements.namedItem('edition')) && !explicitRelease) {
-      const prefix = words[0] === 'grand-workshop' ? 1 :
-        words[0] === 'grand' && words[1] === 'workshop' ? 2 : 0;
-      const offset = prefix + Number(['core', 'complete'].includes(words[prefix]));
-      const id = words[offset];
-      if (prefix && words.length === offset + 1 &&
-          (/^#?\d{6,}$/.test(id) || curseFileLink(id) || filesByName.has(id))) {
-        words.splice(0, prefix);
-        workshopFile = true;
+    let namedOwner = !explicitRelease && labeledFile(words, terms);
+    // Plugin names can double as mod IDs. With no platform, show both
+    // projects. With a platform, use only projects on that loader.
+    let sharedProjects;
+    if (!namedOwner && words.length === 1 && modules.has(words[0])) {
+      const key = words[0];
+      const owners = labels.get(modules.get(key));
+      if (owners.size > 1 && fileIndex) {
+        sharedProjects = new Set(fileIndex.projects.filter(p => owners.has(String(p.id))).map(p => p.local));
+        words.length = 0;
+      } else if (owners.size === 1 && !['ideas','praseodymium'].includes(key)) {
+        namedOwner = [...owners][0];
+        words.length = 0;
+        if (key === 'cindertyrant_server_hud') words.push('hud');
+        if (key === 'moreores_quilt') terms.push({key:'loader', value:'Quilt'});
       }
     }
     const loader = terms.find(term => term.key === 'loader')?.value;
     const namedMod = (words.includes('cinder') || words.includes('boss')) &&
       !['Ornithe Fabric','Legacy Fabric'].includes(loader);
     const exactGame = terms.some(term => term.key === 'game' && (term.explicit || !releases.has(term.value)));
-    const identifier = words.length === 1 && (/^#?\d{6,}$/.test(words[0]) || curseFileLink(words[0]) || filesByName.has(words[0]));
+    const identifier = words.length === 1 && isIdentifier(words[0]);
     for (const {key, value, explicit} of terms) {
       if (key === 'game' && !explicit && !identifier && releases.has(value) && (!loader || exactGame || namedMod)) {
         words.push(value);
@@ -524,7 +575,7 @@
       if (previous && previous !== value) conflict = true;
       typed[key] = value;
     }
-    return {words, typed, conflict, explicitRelease, workshopFile};
+    return {words, typed, conflict, explicitRelease, namedOwner, sharedProjects};
   }
   // A pasted title can itself contain a list of supported games. Parse
   // only the extra platform filters outside that title, longest match first.
@@ -726,13 +777,13 @@
       .replace(/(^|\s)project(?:\s+id)?(?:\s*:\s*|\s+)#?(\d{6,})(?=\s|$)/g,'$1project=$2').trim();
     // Keep an exact title intact. Otherwise remove only recognized platform
     // terms before trying an ID, filename or full CurseForge file URL.
-    const {title, words, typed, conflict, explicitRelease, workshopFile} = releaseQuery(query);
+    const {title, words, typed, conflict, explicitRelease, namedOwner, sharedProjects} = releaseQuery(query);
     const pastedTitle = title && filesByTitle.get(title);
     const ownerAt = words.findIndex(w=>/^project=\d+$/.test(w) || projectNumber(w));
-    const owner = ownerAt < 0 ? '' : words.splice(ownerAt,1)[0].replace(/^(?:project=|#)/,'');
+    const owner = namedOwner || (ownerAt < 0 ? '' : words.splice(ownerAt,1)[0].replace(/^(?:project=|#)/,''));
     const ownerRoute = owner && fileIndex?.projects.find(p=>String(p.id)===owner)?.local;
     const projectAt = words.findIndex(word => projectRoute(word));
-    const namedRoute = workshopFile ? '/projects/grand-workshop/' : projectAt < 0 ? null : projectRoute(words.splice(projectAt, 1)[0]);
+    const namedRoute = projectAt < 0 ? null : projectRoute(words.splice(projectAt, 1)[0]);
     const route = owner && fileIndex ? (!ownerRoute || (namedRoute && namedRoute !== ownerRoute) ? 'unmatched' : ownerRoute) : namedRoute;
     // The homepage has no edition menu. Bind an edition next to a file
     // identifier to that exact Workshop file, never to the latest build.
@@ -740,13 +791,13 @@
     if (fileIndex && words.length === (pastedTitle ? 1 : 2)) {
       const i = words.findIndex(w => w === 'core' || w === 'complete');
       const other = words[1 - i];
-      if (i >= 0 && (pastedTitle || /^#?\d{6,}$/.test(other) || curseFileLink(other) || filesByName.has(other))) {
+      if (i >= 0 && (pastedTitle || isIdentifier(other))) {
         fileEdition = words.splice(i, 1)[0] === 'core' ? 'Core' : 'Complete';
       }
     }
     const lookup = title || (words.length === 1 && !explicitRelease ? words[0] : query);
     const fileNumber = !fileIndex && (!owner || words.length) && requestedFile(lookup);
-    const requestedRows = !fileIndex && (pastedTitle || (fileNumber && new Set([fileNumber])));
+    const requestedRows = !fileIndex && (pastedTitle || (namedOwner && localNames.get(lookup)) || (fileNumber && new Set([fileNumber])));
     if (requestedRows) words.length = 0;
     const selectedKind = form.elements.namedItem('kind')?.value;
     const selectedGame = typed.game || form.elements.namedItem('game')?.value;
@@ -796,6 +847,7 @@
       const searchable = description + primaryKind(projectKind, row.dataset.role) + (bossRelease ? ' boss' : '') +
         (compatibleBundle ? ' ' + compatibleBundle.dataset.collections : '');
       const matches = (!owner || fileIndex || row.dataset.owner === owner) &&
+        (!sharedProjects || sharedProjects.has(cardRoutes.get(row))) &&
         (!route || !fileIndex || cardRoutes.get(row) === route) &&
         hasEdition && (!requestedRows || requestedRows.has(row.id.slice(5))) &&
         correctPair && (fileIndex || !request.version ||
@@ -885,7 +937,7 @@
       showRequirements(completeLink, selectedGame, selectedLoader);
     }
     for (const promo of promotions) {
-      promo.hidden = Boolean(owner || route || edition) || !matchesFilters(promo.dataset, promo.dataset.search);
+      promo.hidden = Boolean(owner || sharedProjects || route || edition) || !matchesFilters(promo.dataset, promo.dataset.search);
       for (const action of promo.querySelectorAll('[data-included-loader]')) {
         action.hidden = Boolean(selectedLoader && !action.dataset.includedLoader.split('|').includes(selectedLoader));
         showRequirements(action.querySelector('a'), selectedGame, selectedLoader);
@@ -895,7 +947,7 @@
     if (collections) {
       // Exact release searches already list the matching rows. The
       // collection shortcut only knows the latest file for each pair.
-      const builds = owner || requestedRows || request.version || route || edition ? [] : collectionBuilds.filter(([game, loader, , channel, name, filename]) =>
+      const builds = owner || sharedProjects || requestedRows || request.version || route || edition ? [] : collectionBuilds.filter(([game, loader, , channel, name, filename]) =>
         matchesFilters({ game, loader, kind: 'Mod', role: 'Primary', edition: 'Complete', channel },
           [collections.dataset.search, game, loader, name, filename].join(' ').toLowerCase()));
       matchingBuildCount = builds.length;
@@ -932,7 +984,7 @@
         const searchPacks = !edition && !fileEdition && !request.source && !request.hud && (selectedKind === 'Resource pack' ||
           ((pastedTitle || words.length) && (!selectedKind || selectedKind === pack.dataset.kind)));
         const match = pastedTitle ? pastedTitle.has(pack.dataset.id) : words.every(word => pack.dataset.search.includes(word));
-        pack.hidden = !searchPacks || exactFiles.has(pack.dataset.id) || !match ||
+        pack.hidden = Boolean(sharedProjects) || !searchPacks || exactFiles.has(pack.dataset.id) || !match ||
           Boolean(route && filesByNumber.get(pack.dataset.id)?.project.local !== route) ||
           !pack.dataset.pairs.split('|').some(pair => matchesPlatform(...pair.split('~')));
         if (!pack.hidden) {

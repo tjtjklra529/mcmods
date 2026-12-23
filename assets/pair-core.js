@@ -131,8 +131,7 @@
     }
     // Match the install planner's platform checks, even for an extra library
     // with no published game range. Keep more specific dependency warnings.
-    const loaders = new Set(pairs.map(t => t.split("|")[1]));
-    const loader = loaders.size === 1 ? [...loaders][0] : null;
+    const loaders = [...new Set(pairs.map(t => t.split("|")[1]))];
     for (const id of libraries) {
       if (used.has(id) || !pairs.length) continue;
       const lib = get(id), name = data.families[lib.project];
@@ -141,12 +140,17 @@
           "Check the Minecraft version supported by this extra library.", [id]);
       } else {
         const quilt = lib.project === 634179;
-        const fabric = [306612, 400281, 353426].includes(lib.project);
-        const forge = loader === "Forge" || loader === "NeoForge";
-        if (!(forge && (fabric || quilt)) && !(quilt && loader?.endsWith("Fabric"))) continue;
-        const target = quilt ? "Quilt" : lib.project === 400281 ? "Legacy Fabric" : "Fabric";
+        const legacy = lib.project === 400281;
+        const fabric = lib.project === 306612 || lib.project === 353426;
+        const wrong = loaders.every(loader => {
+          if (legacy) return ["Fabric", "Quilt", "Ornithe Fabric", "Forge", "NeoForge"].includes(loader);
+          if (loader === "Forge" || loader === "NeoForge") return fabric || quilt;
+          return quilt && loader.endsWith("Fabric");
+        });
+        if (!wrong) continue;
+        const target = quilt ? "Quilt" : legacy ? "Legacy Fabric" : "Fabric";
         issue("loader", name + " for a different loader",
-          lib.name + " (#" + id + ") targets " + target + ". The selected mods use " + loader +
+          lib.name + " (#" + id + ") targets " + target + ". The selected mods use " + loaders.join(" or ") +
           ". Check which libraries this setup needs before launching.", [id]);
       }
       flagged.add(id);

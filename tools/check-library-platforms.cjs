@@ -27,7 +27,7 @@ function check([game, platform, version, mod], id, use, extra = []) {
   const files = [entry(mod, true), ...extra.map(n => entry(n,true))];
   if (use !== 'bundled') files.push(entry(id, use !== 'optional'));
   const pack = JSON.stringify({manifestVersion:1, manifestType:'minecraftModpack', overrides:'overrides', files,
-    minecraft:{version:game, modLoaders:[{primary:true,id:platform.toLowerCase() + '-' + version}]}});
+    minecraft:{version:game, modLoaders:[{primary:true,id:platform.toLowerCase().replaceAll(' ', '-') + '-' + version}]}});
   const scan = use === 'manifest' ? null :
     {zip:true, inspected:true, skipped:0, included:use === 'bundled' ? [{id}] : []};
   return analyzeProfile(pack, data, scan);
@@ -70,9 +70,47 @@ assert.deepEqual(incomplete.dependencyIssues.map(item => item.id).sort(),[100189
 assert.deepEqual(incomplete.plan.mods.map(m => m.id),[10018941,9971993]);
 assert.deepEqual(libraryWarnings([8527200],'26.3|Forge'),[]);
 assert.deepEqual(libraryPlatforms(data, libraries, undefined, [], []), []);
-assert.deepEqual(libraryPlatforms(data, libraries,'Quilt',[],[]),[]);
+assert.deepEqual(libraryPlatforms(data, libraries,'Quilt',[],[]).map(r=>r.id),[8175062]);
 assert.deepEqual(libraryPlatforms(data, [5955603],'Fabric',[],[{id:5955603}]),[]);
-assert.deepEqual(libraryPlatforms(data, libraries,'Fabric',[],[]).map(r=>r.id),[5955603]);
+assert.deepEqual(libraryPlatforms(data, libraries,'Fabric',[],[]).map(r=>r.id),[5955603,8175062]);
+// A legacy API has its own project ID, so a valid modern API cannot detect
+// this extra file as a duplicate. Cover direct, manifest and bundled inputs.
+const legacy = 8175062;
+assert.deepEqual(libraryPlatforms(data, [legacy], [], [], []), []);
+assert.deepEqual(libraryPlatforms(data, [legacy], ['Legacy Fabric','Fabric'], [], []), []);
+assert.deepEqual(libraryPlatforms(data, [legacy], 'Fabric', [{id:legacy}], []), []);
+assert.deepEqual(libraryPlatforms(data, [5955603], ['Fabric','Quilt'], [], []), []);
+assert.match(libraryPlatforms(data, [legacy], ['Fabric','Quilt'], [], [])[0].text, /uses Fabric or Quilt/);
+for (const [fixture, needed] of [
+  [['1.21.1','Fabric','0.19.5',10268495],[8786256]],
+  [['1.21.1','Quilt','0.30.2',10268003],[8786256]],
+  [['1.0','Ornithe Fabric','0.19.5',9578516],[]]
+]) {
+  const direct = libraryPlatforms(data, [...needed,legacy,legacy], fixture[1], [], []);
+  assert.deepEqual(direct.map(w => w.id), [legacy]);
+  assert.ok(direct[0].text.includes('targets Legacy Fabric. Your setup uses ' + fixture[1] + '.'));
+  assert.deepEqual(check(fixture,legacy,'optional',needed).issues, []);
+  for (const use of ['manifest','required','bundled']) {
+    const r = check(fixture,legacy,use,needed);
+    assert.deepEqual(r.issues, [direct[0].text]);
+    assert.deepEqual(r.plan.libraries, needed);
+  }
+}
+let legacyPins = 0;
+for (const [pair, choices] of Object.entries(data.rows)) {
+  const [game, loader] = pair.split('|');
+  if (loader !== 'Legacy Fabric') continue;
+  const mod = choices['cinder-tyrant'];
+  assert.deepEqual(libraryPlatforms(data, [legacy], loader, [], []), []);
+  if (!data.builds[mod].required.includes(legacy)) continue;
+  for (const use of ['manifest','required','bundled']) {
+    const r = check([game,loader,'0.19.5',mod],legacy,use);
+    assert.deepEqual(r.issues, [], pair);
+    assert.deepEqual(r.plan.libraries, [legacy]);
+  }
+  legacyPins++;
+}
+assert.equal(legacyPins, 11);
 let clean = 0;
 for (const [pair, choices] of Object.entries(data.rows)) {
   for (const key of Object.keys(choices)) {
@@ -82,4 +120,4 @@ for (const [pair, choices] of Object.entries(data.rows)) {
   }
 }
 assert.equal(native + gameOnly, fixtures.length * libraries.length * 3);
-console.log(JSON.stringify({native,gameOnly,ignored,clean}));
+console.log(JSON.stringify({native,gameOnly,ignored,clean,legacyPins}));
