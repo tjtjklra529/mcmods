@@ -202,8 +202,10 @@
   const labelKey = label => label.toLowerCase().replace(/&/g, ' and ')
     .replace(/[\s:_–—-]+/g, ' ').trim();
   const labels = new Map(), modules = new Map(), localNames = new Map();
+  const projectSlugs = new Map();
   for (const [id, name, slug, aliases] of JSON.parse(form.dataset.projectLabels || '[]')) {
     if (!projectIDs.has(String(id))) continue;
+    projectSlugs.set(slug, String(id));
     for (const key of [name, slug, ...aliases]) {
       const label = labelKey(key);
       if (!labels.has(label)) labels.set(label, new Set());
@@ -416,6 +418,7 @@
       const row = document.createElement('li');
       row.className = 'file';
       row.dataset.fileMatch = id;
+      row.dataset.owner = project.id;
       const description = document.createElement('div');
       const heading = document.createElement('h4');
       heading.textContent = lookup ? file[5] : filename;
@@ -427,7 +430,7 @@
       compatibility.textContent = filePlatformLabel(platforms);
       const details = document.createElement('a');
       details.href = project.local + '#file-' + id;
-      if (lookup || request.edition || serverProject.test(project.local)) carryPlatform(details, game, loader, request.edition);
+      carryPlatform(details, game, loader, request.edition);
       details.textContent = 'File details';
       const download = document.createElement('a');
       download.className = 'button';
@@ -577,10 +580,52 @@
     }
     return {words, typed, conflict, explicitRelease, namedOwner, sharedProjects};
   }
+  // Resolve a shared project or release through this page's catalog. The URL
+  // is only a search term. Download links always come from the original rows.
+  function sharedSearch(query) {
+    const words = query.split(/\s+/);
+    const index = words.findIndex(word => word.startsWith('https://mcmods.esmp.app/'));
+    if (index < 0) return query;
+    const match = words[index].match(/^https:\/\/mcmods\.esmp\.app\/projects\/([a-z0-9-]+)\/?(?:\?([^#]*))?(?:#(?:files|file-(\d+)))?$/);
+    if (!match) return null;
+    const [, slug, search, anchor] = match;
+    const owner = projectSlugs.get(slug);
+    if (!owner) return null;
+    const values = new Map();
+    for (const [key, value] of new URLSearchParams(search)) {
+      if (!value || values.has(key) || !['q','game','loader','edition'].includes(key)) return null;
+      values.set(key, value.toLowerCase());
+    }
+    const id = values.has('q') ? values.get('q').replace(/^#/, '') : anchor;
+    if (id !== undefined) {
+      if (!/^\d+$/.test(id) || (anchor && anchor !== id)) return null;
+      const actual = fileIndex ? filesByNumber.get(id)?.project.id :
+        document.getElementById('file-' + id)?.dataset.owner;
+      if (String(actual) !== owner) return null;
+    }
+    const terms = [id ? '#' + id : 'project=' + owner];
+    for (const key of ['game','loader']) {
+      if (!values.has(key)) continue;
+      const term = platformNames.get(values.get(key));
+      if (term?.key !== key) return null;
+      // An old game number like 1.2.1 can also be the mod version.
+      if (key === 'game') terms.push('minecraft');
+      terms.push(values.get(key));
+    }
+    if (values.has('edition')) {
+      const edition = values.get('edition');
+      if (slug !== 'grand-workshop' || !['core','complete'].includes(edition)) return null;
+      terms.push(edition);
+    }
+    words.splice(index, 1, ...terms);
+    return words.join(' ');
+  }
   // A pasted title can itself contain a list of supported games. Parse
   // only the extra platform filters outside that title, longest match first.
   const publishedTitles = [...filesByTitle.keys()].sort((a, b) => b.length - a.length);
   function releaseQuery(query) {
+    query = sharedSearch(query);
+    if (query === null) return {...parseSearch(''), conflict:true};
     const key = titleKey(query);
     if (!filesByName.has(query)) {
       if (filesByTitle.has(key)) return {title:key, ...parseSearch('')};
@@ -1061,7 +1106,11 @@
       }
       if (url.href !== location.href) history.replaceState(history.state, '', url);
     }
-    fileActions(selectedGame, selectedLoader, typed.edition || form.elements.namedItem('edition')?.value, conflict,
+    const selectedEdition = typed.edition || form.elements.namedItem('edition')?.value;
+    form.dispatchEvent(new CustomEvent('releasefilter', {detail: {
+      game: selectedGame, loader: selectedLoader, edition: selectedEdition || request.edition, conflict
+    }}));
+    fileActions(selectedGame, selectedLoader, selectedEdition, conflict,
       Boolean(requestedRows || words.length));
     if (pluginPlanner) form.dispatchEvent(new Event('pluginfilter'));
   }

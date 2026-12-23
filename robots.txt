@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /tools/
+
+Sitemap: https://mcmods.esmp.app/sitemap.xml

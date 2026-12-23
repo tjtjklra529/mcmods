@@ -15,6 +15,7 @@ FONT_PANEL = (ROOT / "tools/font-panel.html").read_text(encoding="utf-8").strip(
 FILTER_REVISION = hashlib.sha256((ROOT / "assets/filter.js").read_text(encoding="utf-8").encode()).hexdigest()[:12]
 FONT_REVISION = hashlib.sha256((ROOT / "assets/font-override.js").read_text(encoding="utf-8").encode()).hexdigest()[:12]
 SITE = "https://mcmods.esmp.app"
+DISCOVERY = runpy.run_path(str(ROOT / "tools/discovery.py"))["PREVIEWS"]
 GUIDES = json.loads((ROOT / "tools/guide-map.json").read_text(encoding="utf-8"))
 ORDER = [1762839, 1700306, 1720494, 1699936, 1823067, 1702292, 1822077, 1699972]
 
@@ -95,6 +96,15 @@ def release_check(record):
 
 
 def page(title, summary, route, body, home=False, preview=None, extra_head=""):
+    if not preview:
+        preview = DISCOVERY.get(route)
+    share = ""
+    if home or '<li class="file" id="file-' in body:
+        share = ('<link rel="stylesheet" href="/assets/share-file.css?v='
+                 + hashlib.sha256((ROOT / "assets/share-file.css").read_bytes()).hexdigest()[:12]
+                 + '"><script defer src="/assets/share-file.js?v='
+                 + hashlib.sha256((ROOT / "assets/share-file.js").read_bytes()).hexdigest()[:12]
+                 + '"></script>')
     if home or 'class="release-check"' in body:
         extra_head += release_assets()
     preview_tags = ""
@@ -105,7 +115,7 @@ def page(title, summary, route, body, home=False, preview=None, extra_head=""):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{h(title)} · Pixistone</title><meta name="description" content="{h(summary)}">
 <link rel="canonical" href="{SITE}{h(route)}"><meta property="og:title" content="{h(title)} · Pixistone"><meta property="og:description" content="{h(summary)}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{h(route)}">{preview_tags}
-<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/font-override.css"><script src="/assets/font-override.js?v={FONT_REVISION}"></script><script defer src="/assets/filter.js?v={FILTER_REVISION}"></script>{extra_head}</head>
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/font-override.css"><script src="/assets/font-override.js?v={FONT_REVISION}"></script>{share}<script defer src="/assets/filter.js?v={FILTER_REVISION}"></script>{extra_head}</head>
 <body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap"><a class="wordmark" href="/">Pixistone</a><nav aria-label="Primary"><a href="/#projects" aria-current="{'page' if home else 'location'}">Downloads</a><a href="{WIKI}/">Mod guides</a></nav></div></header>
 <main class="wrap" id="main">{body}</main>
 <footer class="foot"><div class="wrap"><span>Minecraft projects by Pixistone (TurtleThePro820).</span><nav aria-label="Footer"><a href="{WIKI}/">Mod guides</a><a href="https://esmp.app/">ESMP</a></nav>{FONT_PANEL}</div></footer></body></html>'''
@@ -116,14 +126,18 @@ def options(name, title, values, all_label):
     return f'<label>{title}<select name="{name}"><option value="">{all_label}</option>{choices}</select></label>'
 
 
-def filters(title, selects, hint, projects):
+def project_labels(projects):
     # Match the exact public names, slugs and loader IDs on the pages where
     # those files appear. A loader ID may also be the name of a server plugin.
     aliases = json.loads((ROOT / "tools/launch-mods.json").read_text(encoding="utf-8"))
     labels = [[p["id"], p["name"], p["slug"],
                [key for group in ("ids", "plugins") for key, owner in aliases[group].items() if owner == p["id"]]]
               for p in projects]
-    encoded = h(json.dumps(labels, ensure_ascii=False, separators=(",", ":")))
+    return h(json.dumps(labels, ensure_ascii=False, separators=(",", ":")))
+
+
+def filters(title, selects, hint, projects):
+    encoded = project_labels(projects)
     return f'''<form class="tools" data-filters data-project-labels="{encoded}" hidden><label class="search-field">{h(title)}
 <input type="search" name="q" placeholder="{h(hint)}" autocomplete="off"></label>{selects}<button type="reset" class="reset">Clear</button></form>'''
 
@@ -1905,7 +1919,7 @@ def collection_downloads(project, verified, notes):
 <details><summary>File details</summary><p>{h(release["filename"])}</p>{release_check(release)}<a href="{url(release["pageUrl"])}">Changelog on CurseForge</a></details></li>''')
     selector = options("game","Minecraft version",sorted({b["game"] for b in builds},key=natural,reverse=True),"All versions")
     selector += options("loader","Mod loader",sorted({b["loader"] for b in builds}),"All loaders")
-    form = f'<form class="tools" data-filters hidden>{selector}<button type="reset" class="reset">Clear</button></form>'
+    form = f'<form class="tools" data-filters data-project-labels="{project_labels([project])}" hidden>{selector}<button type="reset" class="reset">Clear</button></form>'
     body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / <a href="{local_route(project)}">Grand Workshop</a></p>
 <header class="project-head">{cover(project,True)}<div><h1>Grand Workshop Complete</h1>
 <p class="intro">Get all {len(modules)} collections in one file. For a new install, choose the current file for your Minecraft version and loader. Joining a server? Match its file number.</p>
@@ -1970,6 +1984,7 @@ def main():
     (ROOT / "collections").mkdir(exist_ok=True)
     (ROOT / "collections/index.html").write_text(collection_downloads(names[1700306],workshop,notes), encoding="utf-8")
     (ROOT / "index.html").write_text(homepage(projects,collection_section,workshop), encoding="utf-8")
+    runpy.run_path(str(ROOT / "tools/discovery.py"))["build"](projects, globals())
     print(f"Built {len(projects)} project pages and {sum(len(p['files']) for p in projects)} file entries.")
 
 

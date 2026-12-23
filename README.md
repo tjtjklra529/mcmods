@@ -4,6 +4,16 @@ The download directory for Pixistone (TurtleThePro820) lives at [mcmods.esmp.app
 
 The site serves ordinary HTML through GitHub Pages. Each file has a CurseForge download, changelog, Minecraft versions and loader information. Companion files link to the server or mod release they belong to. Search and filters run in the browser.
 
+## Share a specific file
+
+Choose **Copy file link** next to the file’s version. Send the link to a friend or paste it into Search projects and files. [Cinder Tyrant for Fabric 1.21.8](https://mcmods.esmp.app/projects/cinder-tyrant/?q=10231014&game=1.21.8&loader=Fabric#file-10231014) opens the exact release with its requirements. Your friend can read the notes before choosing Download. If the browser blocks clipboard access, use the text field under the button.
+
+The link keeps the selected game, loader or server and Grand Workshop edition. It omits free text and other URL parameters. The server, resource pack and Complete lists link back to the file’s own project. A file number that disagrees with the project, fragment or filters produces no search results.
+
+Run `node tools/check-copy-file.cjs` and `node tools/check-shared-search.cjs` after rebuilding to verify copying, pasting, platform choices and blocked clipboard access. The tests use jsdom and a simulated clipboard.
+
+The [public sitemap](https://mcmods.esmp.app/sitemap.xml) lists canonical project and tool pages. The link previews use the approved covers. Run `node tools/check-discovery.cjs` to validate these pages, their preview images and the crawler rules.
+
 ## Look up a project and a file together
 
 Paste a line such as **Cinder Tyrant #9964750** into Search projects and files. A file name or a CurseForge file link also works. The project name, file, edition, game and loader must agree. On a project page, a file listed under **Also tested with** still belongs to the project that published it.
