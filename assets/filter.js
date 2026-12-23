@@ -7,7 +7,6 @@
   const count = document.querySelector('[data-count]');
   const noun = count.dataset.count;
   const empty = document.querySelector('[data-empty]');
-  const params = new URLSearchParams(location.search);
   const promotions = [...document.querySelectorAll('[data-promo]:not([data-complete-builds])')];
   const collections = document.querySelector('[data-complete-builds]');
   const collectionBuilds = collections ? JSON.parse(collections.dataset.completeBuilds) : [];
@@ -393,6 +392,10 @@
     if (!fileResults) return shown;
     const list = fileResults.querySelector('ul');
     list.replaceChildren();
+    if (request.blocked) {
+      fileResults.hidden = true;
+      return shown;
+    }
     const exact = exactFileMatches(query);
     const lookup = !exact.length && (request.source || request.hud || request.version);
     for (const {project, file, versions, search, editions} of lookup ? filesByNumber.values() : exact) {
@@ -644,12 +647,109 @@
     }
     return parseSearch(query);
   }
-  for (const control of controls) {
-    const saved = params.get(control.name) || '';
-    if (saved && control.tagName === 'SELECT' && ![...control.options].some(option => option.value === saved)) {
-      control.add(new Option(saved, saved));
+  // Only public catalog entries can produce a recovery link. A URL may
+  // identify a file, but cannot supply the destination, label or download.
+  const directory = new Map((window.PixistoneReleases || []).map(file => [String(file.id), file]));
+  const emptyLabel = empty.firstChild;
+  const originalEmpty = emptyLabel.textContent;
+  const savedFields = new Set(controls.map(control => control.name));
+  const facets = ['edition','role','channel','heart','revival'];
+  const linkFields = ['q', 'game', 'loader', 'kind', ...facets];
+  const numericId = value => value?.trim().match(/^#?(\d{6,})$/)?.[1];
+  const anchorId = hash => hash.match(/^#file-(\d+)$/)?.[1];
+  function mentionedFiles(text) {
+    const key = titleKey(text);
+    const named = localNames.get(key) || filesByTitle.get(key);
+    if (named?.size === 1) return [...named];
+    if (named?.size > 1) return []; // An intentionally shared title can have several matches.
+    const ids = [];
+    for (const word of text.split(/\s+/)) {
+      const link = word.match(/^https:\/\/mcmods\.esmp\.app\/projects\/[a-z0-9-]+\/?(?:\?([^#]*))?(#.*)?$/i);
+      if (link) {
+        ids.push(...new URLSearchParams(link[1]).getAll('q').map(numericId), anchorId(link[2] || ''));
+      } else {
+        const id = numericId(word) || numericId(cdnFile(word)) || curseFileLink(word)?.[2];
+        if (id && !projectNumber(id)) ids.push(id);
+      }
     }
-    control.value = saved;
+    return [...new Set(ids.filter(Boolean))];
+  }
+  function readAddress() {
+    const params = new URLSearchParams(location.search);
+    for (const control of controls) {
+      const saved = params.get(control.name) || '';
+      if (saved && control.tagName === 'SELECT' && ![...control.options].some(option => option.value === saved)) {
+        control.add(new Option(saved, saved));
+      }
+      control.value = saved;
+    }
+    const anchor = anchorId(location.hash);
+    const ids = [...new Set([...params.getAll('q').flatMap(mentionedFiles), anchor].filter(Boolean))];
+    if (!ids.length) return null;
+    const problem = reason => ({ids, reason, anchor});
+    if (ids.length > 1) return problem('This link names more than one file.');
+    if (linkFields.some(key => params.getAll(key).length > 1)) return problem('This link repeats a search or filter.');
+    // A project with just one file type or channel can omit that menu.
+    // Check the actual record below even when the menu isn't present.
+    if (linkFields.some(key => params.has(key) && !savedFields.has(key) && (fileIndex || !facets.includes(key)))) {
+      return problem('This link uses a filter unavailable here.');
+    }
+    if (fileIndex) return null;
+    const row = document.getElementById('file-' + ids[0]);
+    if (!row || !rows.includes(row)) return problem('This file belongs to a different project or list.');
+    const game = params.get('game'), loader = params.get('loader');
+    if ((game || loader) && !fileSetups(row).some(([g,l]) => (!game || game === g) && (!loader || loader === l))) {
+      return problem('This file doesn’t match the selected game or platform.');
+    }
+    for (const key of facets) {
+      if (params.get(key) && !(row.dataset[key] || '').split('|').includes(params.get(key))) {
+        return problem('This file doesn’t match the selected filters.');
+      }
+    }
+    return null;
+  }
+  let linkProblem = readAddress();
+  function reviewFiles(query) {
+    // Keep the Heart and revival retry buttons attached across changes.
+    const previous = empty.querySelector('[data-release-help]');
+    if (previous) {
+      previous.remove();
+      emptyLabel.textContent = originalEmpty;
+    }
+    if (empty.hidden) return;
+    const ids = linkProblem?.ids || mentionedFiles(query);
+    const known = ids.filter(id => directory.has(id)).slice(0, 4);
+    if (!known.length && !linkProblem) return;
+    const heading = document.createElement('strong');
+    heading.textContent = !known.length ? 'This file number isn’t in the published list.' :
+      ids.length > 1 ? 'This link names more than one file.' :
+      linkProblem?.reason || (fileIndex || document.getElementById('file-' + known[0])
+        ? 'This file doesn’t match your search and filters.' : 'This file belongs to another project.');
+    const hint = document.createElement('span');
+    hint.textContent = known.length ? 'Review the release details without the filters, or clear the search.' :
+      'Check the number or clear the search to browse published files.';
+    const panel = document.createElement('span');
+    panel.dataset.releaseHelp = '';
+    panel.append(heading, hint);
+    emptyLabel.textContent = '';
+    emptyLabel.after(panel);
+    for (const id of known) {
+      const {slug, name, role} = directory.get(id);
+      const a = document.createElement('a');
+      a.dataset.reviewFile = id;
+      a.href = '/projects/' + slug + '/?q=' + id + '#file-' + id;
+      a.textContent = 'Review #' + id + ' · ' + name + (role === 'Primary' ? '' : ' · ' + role);
+      panel.append(a);
+    }
+    const clear = document.createElement('button');
+    clear.type = 'button';
+    clear.className = 'reset';
+    clear.textContent = 'Clear search and filters';
+    clear.addEventListener('click', () => {
+      form.reset();
+      controls[0]?.focus({preventScroll:true});
+    });
+    panel.append(clear);
   }
   let lastQuery;
   // Horizon packages use a separate catalog. Never count them as Java projects or files.
@@ -822,7 +922,8 @@
       .replace(/(^|\s)project(?:\s+id)?(?:\s*:\s*|\s+)#?(\d{6,})(?=\s|$)/g,'$1project=$2').trim();
     // Keep an exact title intact. Otherwise remove only recognized platform
     // terms before trying an ID, filename or full CurseForge file URL.
-    const {title, words, typed, conflict, explicitRelease, namedOwner, sharedProjects} = releaseQuery(query);
+    const {title, words, typed, conflict:disagree, explicitRelease, namedOwner, sharedProjects} = releaseQuery(query);
+    const conflict = disagree || Boolean(linkProblem);
     const pastedTitle = title && filesByTitle.get(title);
     const ownerAt = words.findIndex(w=>/^project=\d+$/.test(w) || projectNumber(w));
     const owner = namedOwner || (ownerAt < 0 ? '' : words.splice(ownerAt,1)[0].replace(/^(?:project=|#)/,''));
@@ -865,7 +966,7 @@
       if (index >= 0) words.splice(index, 1);
     }
     const boss = words.includes('boss');
-    const request = {...fileRequest(words, explicitRelease), route, edition:fileEdition};
+    const request = {...fileRequest(words, explicitRelease), route, edition:fileEdition, blocked:conflict};
     const filesOnly = fileIndex && (pastedTitle || fileEdition || request.version || request.source || request.hud);
     const exactFiles = showFiles(lookup, selectedKind, selectedGame, selectedLoader, matchesPlatform, request);
     const matchesFilters = (facets, searchable) => !conflict && !filesOnly && request.matches(facets.role, searchable) && controls.every(control => {
@@ -1058,6 +1159,7 @@
         empty.hidden = true;
       }
     }
+    reviewFiles(query);
     updateEditions(selectedGame, selectedLoader, conflict, lookup, requestedRows);
     let guide = document.querySelector('[data-runtime-help]');
     if (guide) guide.remove();
@@ -1091,7 +1193,14 @@
       const url = new URL(location.href);
       const section = form.closest('.library')?.id || '';
       if (stale) {
-        filteredFile = file;
+        // Keep both numbers across refresh when the hidden fragment becomes
+        // #files. A deliberate edit below replaces the conflicting search.
+        if (linkProblem) {
+          if (linkProblem.anchor && savedFields.has('q') &&
+              !url.searchParams.getAll('q').flatMap(mentionedFiles).includes(linkProblem.anchor)) {
+            url.searchParams.append('q',linkProblem.anchor);
+          }
+        } else filteredFile = file;
         url.hash = section;
       } else if (filteredFile && !filteredFile.hidden && location.hash.slice(1) === section) {
         // Clearing a filter brings back the original link along with its file.
@@ -1099,6 +1208,8 @@
         filteredFile = null;
       }
       if (updateUrl) {
+        if (!file && anchorId(location.hash) && !fileIndex) url.hash = section;
+        for (const field of linkFields) if (!savedFields.has(field)) url.searchParams.delete(field);
         for (const {name, value} of controls) {
           if (value) url.searchParams.set(name, value);
           else url.searchParams.delete(name);
@@ -1115,22 +1226,38 @@
     if (pluginPlanner) form.dispatchEvent(new Event('pluginfilter'));
   }
   let filteredFile;
-  window.addEventListener('hashchange', () => {
+  function restoreAddress() {
     filteredFile = null;
-    if (projectInstaller || pluginPlanner || serverGuide) filter(false);
-  });
+    linkProblem = readAddress();
+    filter(false);
+  }
+  window.addEventListener('popstate', restoreAddress);
+  window.addEventListener('hashchange', restoreAddress);
+  function editFilters(event) {
+    // The server planner replays its saved menus with a form-level input.
+    // Keep an invalid link blocked until a person edits a field or resets it.
+    if (linkProblem && event?.target === form && document.querySelector('[data-server-plan]')) return;
+    linkProblem = null;
+    filter(true);
+  }
   form.hidden = false;
   filter(false);
-  form.addEventListener('input', () => filter(true));
+  if (linkProblem && (!location.hash || location.hash.startsWith('#file-') || location.hash === '#files')) {
+    // The target may be hidden or belong to a different project.
+    window.addEventListener('load', () => {
+      if (linkProblem) empty.querySelector('[data-release-help]')?.scrollIntoView?.({block:'center'});
+    }, {once:true});
+  }
+  form.addEventListener('input', editFilters);
   form.addEventListener('change', event => {
     // Blurring a search after typing can fire change between pointerdown and
     // click. Keep the actual link under the pointer if input already ran.
     if (event.target.name === 'q' && event.target.value === lastQuery) return;
-    filter(true);
+    editFilters();
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
-    filter(true);
+    filter(!linkProblem);
     // Leave typing and menu changes alone. On Enter, take the player to
     // the match without starting a download or skipping a list of choices.
     const results = [...document.querySelectorAll('[data-file-match], [data-record], [data-pack-match], [data-included], [data-complete-builds]')]
@@ -1150,5 +1277,5 @@
     block.scrollIntoView?.({block: 'center', inline: 'nearest'});
   });
   // Firefox can flush microtasks before the form's reset action updates its fields.
-  form.addEventListener('reset', () => setTimeout(() => filter(true), 0));
+  form.addEventListener('reset', () => setTimeout(editFilters, 0));
 })();

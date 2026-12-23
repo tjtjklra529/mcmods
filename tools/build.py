@@ -106,7 +106,9 @@ def page(title, summary, route, body, home=False, preview=None, extra_head=""):
                  + hashlib.sha256((ROOT / "assets/share-file.js").read_bytes()).hexdigest()[:12]
                  + '"></script>')
     if home or 'class="release-check"' in body:
-        extra_head += release_assets()
+        # A file ID can arrive on the wrong project page. Load the public
+        # release directory before the filters offer a route to its owner.
+        share = release_assets() + share
     preview_tags = ""
     if preview:
         image, alt = preview

@@ -6,6 +6,10 @@ The site serves ordinary HTML through GitHub Pages. Each file has a CurseForge d
 
 ## Share a specific file
 
+If a shared address names two files, the downloads page lists both releases for review. Choose the file for your setup to open its details. A number from another project links to its own page. Repeated filters and incompatible game, loader or edition choices also pause the download list. **Clear search and filters** starts over.
+
+Try [two conflicting Cinder Tyrant releases](https://mcmods.esmp.app/projects/cinder-tyrant/?q=9862301&game=26.3&loader=Fabric#file-10231014). The choices should show Minecraft 26.3 and 1.21.8. Each opens a single release and its requirements. Only the original catalog supplies these destinations. Run `node tools/check-open-release.cjs` with jsdom after catalog changes.
+
 Choose **Copy file link** next to the file’s version. Send the link to a friend or paste it into Search projects and files. [Cinder Tyrant for Fabric 1.21.8](https://mcmods.esmp.app/projects/cinder-tyrant/?q=10231014&game=1.21.8&loader=Fabric#file-10231014) opens the exact release with its requirements. Your friend can read the notes before choosing Download. If the browser blocks clipboard access, use the text field under the button.
 
 The link keeps the selected game, loader or server and Grand Workshop edition. It omits free text and other URL parameters. The server, resource pack and Complete lists link back to the file’s own project. A file number that disagrees with the project, fragment or filters produces no search results.

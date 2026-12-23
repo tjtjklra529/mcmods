@@ -1,3 +1,36 @@
+.empty [data-release-help] {
+  display: grid;
+  justify-items: start;
+  gap: .55rem;
+  padding: 1.15rem clamp(.8rem, 3vw, 1.45rem);
+  margin: 1.15rem 0;
+  border: 1px solid var(--rule);
+  border-left: .25rem solid var(--copper);
+  background: var(--card);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.empty [data-release-help] strong {
+  font-size: 1.12rem;
+  color: var(--ink);
+}
+.empty [data-release-help] a {
+  display: block;
+  padding: .5rem 0;
+  color: var(--forest);
+  text-underline-offset: .22em;
+  font-weight: 650;
+}
+.empty [data-release-help] button {
+  margin-top: .15rem;
+  padding: .5rem .85rem;
+  border: 1px solid var(--forest);
+  border-radius: .3rem;
+  background: var(--tint);
+  color: var(--forest);
+  font-weight: 650;
+}
+.empty [data-release-help] button:hover { background: var(--lime); }
 .share-line {
   display: flex;
   flex-wrap: wrap;
