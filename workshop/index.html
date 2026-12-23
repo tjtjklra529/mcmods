@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grand Workshop recipes · Pixistone</title><meta name="description" content="Choose a block from 528 Grand Workshop Complete designs. Share a materials list with the ingredients and recipes for your file.">
 <link rel="canonical" href="https://mcmods.esmp.app/workshop/"><meta property="og:title" content="Grand Workshop recipes · Pixistone"><meta property="og:description" content="Choose a block from 528 Grand Workshop Complete designs. Share a materials list with the ingredients and recipes for your file."><meta property="og:type" content="website"><meta property="og:url" content="https://mcmods.esmp.app/workshop/"><meta property="og:image" content="https://mcmods.esmp.app/assets/covers/grand-workshop.png"><meta property="og:image:alt" content="A mallet and square on a workbench with rolled blueprints underneath.">
-<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/font-override.css"><script src="/assets/font-override.js?v=1e080c3ef8d3"></script><script defer src="/assets/filter.js?v=1d36e3861258"></script><link rel="stylesheet" href="/assets/pieces.css?v=66faa7f30cd6"><script defer src="/assets/workshop-art.js?v=8baa5aadf4d1"></script><script defer src="/assets/piece-list.js?v=728dd0de7c2b"></script><script defer src="/assets/pieces.js?v=efecce140814"></script></head>
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/font-override.css"><script src="/assets/font-override.js?v=1e080c3ef8d3"></script><script defer src="/assets/filter.js?v=1d36e3861258"></script><link rel="stylesheet" href="/assets/pieces.css?v=46858c82897c"><script defer src="/assets/workshop-art.js?v=8baa5aadf4d1"></script><script defer src="/assets/piece-list.js?v=ee69fc6d5a0d"></script><script defer src="/assets/pieces.js?v=efecce140814"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap"><a class="wordmark" href="/">Pixistone</a><nav aria-label="Primary"><a href="/#projects" aria-current="location">Downloads</a><a href="https://wiki.mcmods.esmp.app/">Mod guides</a></nav></div></header>
 <main class="wrap" id="main"><p class="crumbs"><a href="/#projects">Downloads</a> / <a id="piece-project" href="/projects/grand-workshop/?edition=Complete">Grand Workshop Complete</a> / Recipes</p>
 <article class="pieces">
@@ -122,8 +122,11 @@
             </div>
             <div class="gather">
               <h3>What to gather</h3>
+              <p class="list-help">Enter how many you have, or tick a material when you have enough.</p>
               <p id="list-progress" role="status"></p>
               <ul id="list-totals"></ul>
+              <button type="button" id="list-missing">Copy missing items</button>
+              <span class="list-help" id="list-missing-status" role="status"></span>
               <h3 id="list-stations"></h3>
               <p id="list-note"></p>
               <p id="list-limit">Some of these designs share crafting ingredients. Choose those shapes at the worktable.</p>
@@ -140,7 +143,7 @@
             <button type="button" id="list-share">Copy list link</button>
             <button type="button" id="list-clear">Clear list</button>
           </div>
-          <p class="list-help">The link keeps your file, method and quantities. Checkmarks stay on this page.</p>
+          <p class="list-help">Copy list and Copy list link keep the full recipe. Your supplies stay on this page until you clear the list or reload.</p>
         </div>
         <p id="list-status" role="status"></p>
         <textarea id="list-fallback" aria-label="List text to copy" rows="5" readonly hidden></textarea>

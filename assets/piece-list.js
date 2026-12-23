@@ -207,31 +207,89 @@ window.installPieceList = function (options) {
       body.append(row);
     }
   }
+  // Track actual amounts even when a design changes or the player tries another
+  // method. Raw materials and completed Workshop blocks are different supplies.
+  const missingButton = $('list-missing');
+  const missingStatus = $('list-missing-status');
+  function shortages(b) {
+    const rows = [];
+    for (const [name,n] of b.items) {
+      const left = n - (gathered.get(name) || 0);
+      if (left > 0) rows.push(left+' × '+itemName(name,b.blocks));
+    }
+    return rows;
+  }
+  missingButton.addEventListener('click',() => {
+    const rows = shortages(bill());
+    if (!missingButton.disabled && rows.length) {
+      copy(['Still needed · Grand Workshop Complete · '+fileLabel(file),...rows].join('\n'),'Missing items copied.',missingStatus);
+    }
+  });
   function drawItems(items,blocks) {
-    for (const [name,n] of gathered) if (items.get(name) !== n) gathered.delete(name);
     totals.replaceChildren();
     const progress = () => {
-      $('list-progress').textContent = gathered.size === items.size ? 'All gathered' : gathered.size+' of '+items.size+' gathered';
+      const invalid = totals.querySelector('[aria-invalid="true"]');
+      const done = [...items].filter(([name,n]) => gathered.get(name) >= n).length;
+      missingButton.disabled = !!invalid || done === items.size;
+      $('list-progress').textContent = invalid ? 'Check the highlighted counts.' :
+        done === items.size ? 'All gathered' : done+' of '+items.size+' gathered';
     };
     for (const [name,q] of items) {
       const row = create('li'), label = create('label'), box = create('input');
+      const text = itemName(name,blocks);
       row.dataset.name = name;
       row.dataset.qty = String(q);
       box.type = 'checkbox';
-      box.checked = gathered.has(name);
-      box.addEventListener('change',() => {
-        if (box.checked) gathered.set(name,q);
-        else gathered.delete(name);
-        progress();
-      });
-      label.append(box,create('strong',q+' ×'),create('span',itemName(name,blocks)));
-      row.append(label);
+      label.append(box,create('strong',q+' ×'),create('span',text));
+      const have = create('input','','list-have');
+      have.type = 'text';
+      have.inputMode = 'numeric';
+      have.autocomplete = 'off';
+      have.placeholder = '0';
+      have.value = String(gathered.get(name) || '');
+      have.setAttribute('aria-label','Have '+text+' out of '+q);
+      const field = create('label','Have','list-counted');
+      field.append(have);
+      const result = create('span','','list-left');
+      result.id = 'list-left-'+totals.children.length;
+      have.setAttribute('aria-describedby',result.id);
+      row.append(label,field,result);
       totals.append(row);
+      const refresh = () => {
+        if (!/^[0-9]{0,6}$/.test(have.value)) {
+          have.setAttribute('aria-invalid','true');
+          delete row.dataset.missing;
+          result.textContent = 'Use 0 to 999999';
+          box.checked = false;
+          return;
+        }
+        have.removeAttribute('aria-invalid');
+        const count = Number(have.value);
+        if (count) gathered.set(name,count);
+        else gathered.delete(name);
+        const left = Math.max(0,q-count);
+        row.dataset.missing = String(left);
+        box.checked = left === 0;
+        result.textContent = left ? left+' left' : 'Ready';
+      };
+      const edit = () => {
+        resetCopy();
+        refresh();
+        progress();
+      };
+      box.addEventListener('change',() => {
+        have.value = box.checked ? String(q) : '';
+        edit();
+      });
+      have.addEventListener('input',edit);
+      have.addEventListener('change',edit);
+      refresh();
     }
     progress();
   }
   function resetCopy() {
     version++;
+    missingStatus.textContent = '';
     manual.hidden = true;
     manual.value = '';
     status.textContent = '';
@@ -276,12 +334,12 @@ window.installPieceList = function (options) {
     if (write) history.replaceState(null,'',link());
     status.textContent = message;
   }
-  async function copy(text,ok) {
+  async function copy(text,ok,feedback=status) {
     resetCopy();
     const stamp = version;
     try {
       await navigator.clipboard.writeText(text);
-      if (version === stamp) status.textContent = ok;
+      if (version === stamp) feedback.textContent = ok;
     } catch {
       if (version !== stamp) return;
       manual.value = text;
@@ -310,12 +368,16 @@ window.installPieceList = function (options) {
   });
   $('list-example').addEventListener('click',() => {
     if (entries.size) return;
+    previous = null;
+    gathered.clear();
     entries = new Map([[pieces[68],2],[pieces[70],1],[pieces[8],4]]);
     update('Display wall added. Pick any name to see its recipe.');
     body.querySelector('button').focus({preventScroll:true});
   });
   $('list-courtyard').addEventListener('click',() => {
     if (entries.size) return;
+    previous = null;
+    gathered.clear();
     const byId = id => pieces.find(p => p.id===id);
     entries = new Map([
       [byId('gw_passageways:honey_oak_arched_gate'),1],
@@ -328,7 +390,8 @@ window.installPieceList = function (options) {
     body.querySelector('button').focus({preventScroll:true});
   });
   $('list-clear').addEventListener('click',() => {
-    previous = {rows:new Map(entries),method:method.value};
+    previous = {rows:new Map(entries),method:method.value,supplies:new Map(gathered)};
+    gathered.clear();
     entries.clear();
     update('List cleared.');
     undo.focus({preventScroll:true});
@@ -337,6 +400,9 @@ window.installPieceList = function (options) {
     if (!previous) return;
     entries = previous.rows;
     method.value = previous.method;
+    if (previous.supplies) {
+      for (const [name,n] of previous.supplies) gathered.set(name,n);
+    }
     previous = null;
     update('Previous list restored.');
     body.querySelector('button')?.focus({preventScroll:true});

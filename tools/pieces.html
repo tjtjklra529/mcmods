@@ -116,8 +116,11 @@
             </div>
             <div class="gather">
               <h3>What to gather</h3>
+              <p class="list-help">Enter how many you have, or tick a material when you have enough.</p>
               <p id="list-progress" role="status"></p>
               <ul id="list-totals"></ul>
+              <button type="button" id="list-missing">Copy missing items</button>
+              <span class="list-help" id="list-missing-status" role="status"></span>
               <h3 id="list-stations"></h3>
               <p id="list-note"></p>
               <p id="list-limit">Some of these designs share crafting ingredients. Choose those shapes at the worktable.</p>
@@ -134,7 +137,7 @@
             <button type="button" id="list-share">Copy list link</button>
             <button type="button" id="list-clear">Clear list</button>
           </div>
-          <p class="list-help">The link keeps your file, method and quantities. Checkmarks stay on this page.</p>
+          <p class="list-help">Copy list and Copy list link keep the full recipe. Your supplies stay on this page until you clear the list or reload.</p>
         </div>
         <p id="list-status" role="status"></p>
         <textarea id="list-fallback" aria-label="List text to copy" rows="5" readonly hidden></textarea>

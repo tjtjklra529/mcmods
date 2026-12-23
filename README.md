@@ -130,6 +130,10 @@ Models and textures belong to Grand Workshop by Pixistone (TurtleThePro820). All
 
 ## Grand Workshop materials
 
+Open the [display wall](https://mcmods.esmp.app/workshop/?file=10266772&piece=gw_storage%3Awalnut_cabinet&list=v1.68x2.70x1.8x4&method=table#materials). Enter 3 gold ingots in **Have** and tick the other ingredients. **Copy missing items** gives you the one gold ingot still needed. Switching to the crafting table changes the four ingots to four finished Brass Blocks. The planner tracks those separately.
+
+Counts follow a material when quantities, files or methods change on the page. A checked box sets the amount to the current requirement. Uncheck it to reset that count. Clear list also clears supplies, and Undo brings them back. Copy list and Copy list link always describe the full plan. Reloading starts with no supplies entered.
+
 Six pairs share names and stonecutter ingredients. The room editor and materials list label those outputs with the collection name. Copied orders provide the exact item ID for stonecutting or the corresponding /workshop shape command for a worktable. Preserve the 528 original catalog positions and run node tools/check-design-labels.cjs with jsdom after changes.
 
 Choose a [Complete file and design](https://mcmods.esmp.app/workshop/). Search 528 pieces across all 17 collections. Select a worktable or use direct recipes where available. The list picks the right station for each design and uses the layouts in your file. Five releases have distinct crafting layouts for storage, lamps and displays. Thirty-one have distinct furnace layouts.

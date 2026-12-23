@@ -61,12 +61,17 @@ async function run() {
     await pause();
     assert.equal($('list-fallback').value,base+example);
     const check = () => [...$('list-totals').querySelectorAll('input')].filter(el=>el.checked).length;
+    const row = name => [...$('list-totals').children].find(r=>r.dataset.name===name);
+    const have = name => row(name).querySelector('.list-have');
+    const missing = name => Number(row(name).dataset.missing);
     $('list-totals').querySelector('input').click();
     assert.equal(check(),1);
     $('list-amount').value='2';
     $('list-add').click();
     assert.equal(check(),0);
     assert.equal(sums()['Dark Oak Planks'],5);
+    assert.equal(missing('Dark Oak Planks'),2);
+    assert.equal(have('Dark Oak Planks').value,'3');
     event($('list-body').querySelector('input'),2);
     assert.deepEqual(sums(),table);
     $('list-clear').click();
@@ -74,8 +79,25 @@ async function run() {
     assert.equal(w.location.href,base+example.split('&list')[0]);
     $('list-undo').click();
     assert.deepEqual(sums(),table);
+    assert.equal(check(),1);
+    event(have('Gold Ingot'),'2.5');
+    assert($('list-missing').disabled);
+    event(have('Gold Ingot'),3);
+    $('list-missing').click();
+    await pause();
+    assert.deepEqual($('list-fallback').value.split('\n').slice(1),[
+      '3 × Chest','1 × Gold Ingot','4 × Glowstone Dust','4 × Redstone Dust'
+    ]);
+    $('list-share').click();
+    await pause();
+    assert.equal($('list-fallback').value,base+example);
+    $('list-body').querySelector('.list-remove').click();
+    $('list-undo').click();
+    assert.equal(missing('Dark Oak Planks'),0);
     for (const f of data.files) {
       event($('release'),f.id);
+      assert.equal(missing('Gold Ingot'),1);
+      assert.equal(missing('Dark Oak Planks'),0);
       assert.equal($('list-method').disabled,!f.grid);
       assert.equal($('list-old').hidden,!f.legacyCost);
       assert.equal($('list-limit').hidden,f.grid);
@@ -84,6 +106,8 @@ async function run() {
       if (f.grid) {
         event($('list-method'),'grid');
         assert.deepEqual(sums(),grid);
+        assert.equal(missing('Brass Block'),4);
+        assert.equal(missing('Walnut Block'),3);
         assert($('list-setup').hidden);
         assert.deepEqual(tools(),[]);
         event($('list-method'),'table');
