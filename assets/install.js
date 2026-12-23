@@ -3,6 +3,7 @@
   'use strict';
   const core = 'grand-workshop-core';
   const complete = 'grand-workshop-complete';
+  const normalizeGame = value => value === '1.5' ? '1.5.0' : value;
   const isAddon = key => key.startsWith('grand-workshop-') && key !== complete && key !== core;
 
   // A separate server HUD can raise the API floor even when the mod accepts either file.
@@ -952,7 +953,7 @@
     for (const f of pack.files) {
       if (!valid(f?.fileID) || !valid(f.projectID) || typeof f.required !== 'boolean') bad();
     }
-    return {game:mc.version, loaderId:primary[0].id, files:pack.files};
+    return {game:normalizeGame(mc.version), loaderId:primary[0].id, files:pack.files};
   }
 
   // Historical dependencies come from the matching JAR and its nested
@@ -1123,6 +1124,11 @@
     const unresolved = new Set();
     // Preserve the difference between an exported file ID and a verified local JAR.
     const extra = new Map(), separate = data.serverFiles.items;
+    // Unknown files from a known project can change the dependency choice.
+    // An unrelated project must not hide a known mod's original API requirement.
+    const related = new Set(projects);
+    for (const library of Object.values(data.libraries)) related.add(library.project);
+    for (const file of Object.values(separate)) related.add(file.project);
     function remember(file) {
       if (!extra.has(file.id)) extra.set(file.id, {file, bundled:0});
       return extra.get(file.id);
@@ -1136,7 +1142,7 @@
       if (owner !== project) {
         if (owner !== undefined) issues.add('A file ID belongs to another project. Check the original export.');
         else if (required && projects.has(project)) issues.add('A required project has an unrecognized file. Review its release before choosing a replacement.');
-        if (required) unresolved.add(project);
+        if (required && (owner !== undefined || related.has(project))) unresolved.add(project);
         outside++;
         continue;
       }
@@ -1325,7 +1331,6 @@
   // A repeated field can describe a different setup. Keep it unresolved until
   // the recipient chooses. Only catalog values can appear in the repair buttons.
   const pending = new Set();
-  const normalizeGame = value => value === '1.5' ? '1.5.0' : value;
   for (const [field, values] of [['game', data.games], ['loader', data.platforms], ['side', ['player','server']]]) {
     const all = query.getAll(field);
     if (all.length && (all.length !== 1 || !values.includes(field === 'game' ? normalizeGame(all[0]) : all[0]))) pending.add(field);
@@ -2653,7 +2658,7 @@
         if (!displayed.has(issue)) node(results, 'p', issue, 'warning');
       }
       if (outside) message(results, outside + (outside === 1 ? ' entry was' : ' entries were') +
-        ' left out. This catalog covers Pixistone mods, selected libraries and packs.');
+        ' left out. This catalog covers Pixistone mods, selected libraries and packs. Check the other files and their requirements separately.');
       showAshes(results, new Set(found.map(f => f.id)));
       showCarryUpgrade(results, required);
       showShulkerAdvice(results, required);

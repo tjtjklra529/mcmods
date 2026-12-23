@@ -4,6 +4,16 @@ The download directory for Pixistone (TurtleThePro820) lives at [mcmods.esmp.app
 
 The site serves ordinary HTML through GitHub Pages. Each file has a CurseForge download, changelog, Minecraft versions and loader information. Companion files link to the server or mod release they belong to. Search and filters run in the browser.
 
+## Follow an older download
+
+Open [Companions for Fabric 1.20.1](https://mcmods.esmp.app/projects/grand-workshop-companions/?q=9126883#file-9126883). The **Version guide** opens the same game and loader. Its installation table can show a newer compatible release. Use the original project page for the archived download and check its required Core there.
+
+If a [shared setup lists two versions](https://mcmods.esmp.app/server-plugins/?game=1.20.1&game=1.21.8&loader=Paper#setup), choose the one you play. The site keeps the other filters. A project ID, project URL or older file can narrow plugin history. Choose **Show latest setup** to return to the current checklist for that server.
+
+When checking a CurseForge export, the original Workshop and optional HUD releases can need a different Fabric API from the current checklist. The review still checks those requirements if your pack includes unrelated projects. Check third-party requirements separately.
+
+Run `node tools/check-filter-choices.cjs`, `node tools/check-guide-handoff.cjs PATH_TO_WIKI_DIST` and `node tools/check-export-versions.cjs` with jsdom after catalog changes.
+
 ## Share a specific file
 
 If a shared address names two files, the downloads page lists both releases for review. Choose the file for your setup to open its details. A number from another project links to its own page. Repeated filters and incompatible game, loader or edition choices also pause the download list. **Clear search and filters** starts over.

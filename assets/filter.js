@@ -98,9 +98,11 @@
     return pairs.map(pair => [...pair.split('~'), (dataset.edition || '').split('|')]);
   }
   const published = projectGuide ? rows.filter(row => row.dataset.role === 'Primary').flatMap(fileSetups) : [];
+  const projectGuideLabel = guideHeader?.textContent;
   function updateProjectGuide(game, loader, edition, conflict) {
     if (!projectGuide) return;
     guideHeader.href = projectGuide;
+    guideHeader.textContent = projectGuideLabel;
     if (conflict || (!game && !loader)) return;
     const matches = published.filter(([g, l, editions]) =>
       (!game || g === game) && (!loader || l === loader) && (!edition || editions.includes(edition)));
@@ -202,6 +204,17 @@
     .replace(/[\s:_–—-]+/g, ' ').trim();
   const labels = new Map(), modules = new Map(), localNames = new Map();
   const projectSlugs = new Map();
+  // The combined plugin and artwork lists have no single project header.
+  // Resolve a pasted project URL only through the catalog behind these rows.
+  const projectOwners = new Map();
+  if (!fileIndex && !projectLink) {
+    for (const row of rows) {
+      const link = row.querySelector('a.button[href*="/download/"]');
+      if (!link || link.hostname !== 'www.curseforge.com' || !row.dataset.owner) continue;
+      const project = link.pathname.match(/^(\/minecraft\/[a-z0-9-]+\/[a-z0-9-]+)\/download\/\d+\/?$/);
+      if (project) projectOwners.set(project[1], row.dataset.owner);
+    }
+  }
   for (const [id, name, slug, aliases] of JSON.parse(form.dataset.projectLabels || '[]')) {
     if (!projectIDs.has(String(id))) continue;
     projectSlugs.set(slug, String(id));
@@ -255,7 +268,7 @@
   }
   function projectRoute(word) {
     const link = word.match(/^https?:\/\/(?:www\.)?curseforge\.com(\/minecraft\/[a-z0-9-]+\/[a-z0-9-]+)(?:\/files(?:\/all)?)?\/?(?:[?#]\S*)?$/);
-    return link && projectPaths.get(link[1]);
+    return link && (projectPaths.get(link[1]) || projectOwners.get(link[1]));
   }
   function requestedFile(query) {
     const number = query.match(/^#?(\d{6,})$/);
@@ -702,7 +715,9 @@
     for (const control of controls) {
       const saved = params.get(control.name) || '';
       if (saved && control.tagName === 'SELECT' && ![...control.options].some(option => option.value === saved)) {
-        control.add(new Option(saved, saved));
+        const option = new Option(saved, saved);
+        option.dataset.temporary = '';
+        control.add(option);
       }
       control.value = saved;
     }
@@ -714,7 +729,14 @@
       const named = key.includes(' ') && filesByTitle.get(releaseQuery(key).title);
       return named?.size === 1 ? [...named] : mentionedFiles(key);
     }), anchor].filter(Boolean))];
-    if (!ids.length) return null;
+    if (!ids.length) {
+      const repeated = linkFields.filter(key => params.getAll(key).length > 1);
+      if (!repeated.length) return null;
+      // Neither a browser history replay nor an unrelated edit should choose
+      // the first game, server or search term on the recipient's behalf.
+      for (const control of controls) if (repeated.includes(control.name)) control.value = '';
+      return {ids, repeated};
+    }
     const problem = reason => ({ids, reason, anchor});
     if (ids.length > 1) return problem('This link names more than one file.');
     if (linkFields.some(key => params.getAll(key).length > 1)) return problem('This link repeats a search or filter.');
@@ -738,12 +760,67 @@
     return null;
   }
   let linkProblem = readAddress();
+  let choices;
+  function chooseFilter() {
+    choices?.remove();
+    choices = null;
+    const key = linkProblem?.repeated?.[0];
+    if (!key) return;
+    const labels = {q:'search', game:'Minecraft version', loader:document.querySelector('[data-server-data]') ?
+      'server' : 'platform', kind:'project type', edition:'edition', role:'file type', channel:'release channel',
+      heart:'Heart setting', revival:'revival setting'};
+    const label = labels[key];
+    const menu = form.elements.namedItem(key);
+    const params = new URLSearchParams(location.search);
+    const values = [...new Set(params.getAll(key))];
+    const panel = document.createElement('section');
+    panel.className = 'empty';
+    panel.dataset.chooseFilter = key;
+    const body = document.createElement('div');
+    body.dataset.releaseHelp = '';
+    const heading = document.createElement('strong');
+    heading.textContent = 'Which ' + label + ' should this link use?';
+    panel.setAttribute('aria-label', heading.textContent);
+    const hint = document.createElement('span');
+    hint.textContent = 'The link lists this filter more than once. Choose one value or remove the filter.';
+    body.append(heading, hint);
+    const actions = document.createElement('div');
+    actions.className = 'action-set';
+    const section = form.closest('.library')?.id;
+    function offer(value, text) {
+      const target = new URL(location.href);
+      if (value) target.searchParams.set(key, value);
+      else target.searchParams.delete(key);
+      if (section) target.hash = section;
+      const link = document.createElement('a');
+      link.textContent = text;
+      link.href = target.href;
+      actions.append(link);
+    }
+    // Unknown menu entries can be present as temporary options after replay.
+    // Offer only the original choices and display free text as text.
+    for (const value of values.slice(0, 8)) {
+      if (!value.trim() || !menu) continue;
+      const option = menu.options && [...menu.options].find(o => o.value === value && !o.hasAttribute('data-temporary'));
+      if (menu.options && !option) continue;
+      offer(value, option ? option.textContent : 'Search for “' + value + '”');
+    }
+    offer('', key === 'q' ? 'Clear search' : 'Any ' + label);
+    body.append(actions);
+    panel.append(body);
+    form.after(panel);
+    choices = panel;
+  }
   function reviewFiles(query) {
     // Keep the Heart and revival retry buttons attached across changes.
     const previous = empty.querySelector('[data-release-help]');
     if (previous) {
       previous.remove();
       emptyLabel.textContent = originalEmpty;
+    }
+    if (linkProblem?.repeated) {
+      empty.hidden = true;
+      return;
     }
     if (empty.hidden) return;
     const ids = linkProblem?.ids || mentionedFiles(query);
@@ -856,23 +933,41 @@
       serverGuide.after(...guideChoices);
     }
   }
-  // These guides have a file picker for earlier releases as well as today's builds.
+  // An archived mod can have a valid guide even when it has no install checklist.
   // Leave ordinary game/loader searches on the general setup guide.
   function pinFileGuide(row, game, loader) {
-    const slug = guideHeader?.pathname.match(/^\/mods\/(carry-quarry|cinder-tyrant(?:-server-edition)?|grand-workshop(?:-hearthworks)?)\/$/)?.[1];
-    if (!slug || location.pathname !== '/projects/' + slug + '/' || !/^file-\d+$/.test(row.id)) return false;
-    const workshop = slug === 'grand-workshop';
-    if (workshop && row.dataset.edition !== 'Complete') return false;
+    const slug = location.pathname.match(/^\/projects\/([a-z0-9-]+)\/$/)?.[1];
+    if (!slug || !/^file-\d+$/.test(row.id)) return false;
+    const server = slug === 'cinder-tyrant-server-edition' && serverGuide;
+    if (!server && !(projectGuide && projectInstaller)) return false;
     const setups = fileSetups(row).filter(([g,l]) => (!game || g === game) && (!loader || l === loader));
     if (new Set(setups.map(([g]) => g)).size !== 1) return false;
     const target = new URL(guideHeader.href);
     const query = new URLSearchParams({mc: setups[0][0]});
-    // A plugin can name several platforms. Keep "All server platforms" until one is selected.
-    if (setups.length === 1) query.set('loader', setups[0][1]);
-    if (workshop) query.set('edition', 'Complete');
-    const hearth = slug === 'grand-workshop-hearthworks';
-    query.set(hearth ? 'hearth' : 'file', row.id.slice(5));
-    if (hearth) target.hash = 'installation-and-edition';
+    // A shared file can work on multiple loaders. Wait for a choice.
+    if (new Set(setups.map(([,l]) => l)).size === 1) query.set('loader', setups[0][1]);
+    const edition = slug === 'grand-workshop' && row.dataset.edition;
+    if (edition === 'Complete' || edition === 'Core') query.set('edition', edition);
+    const id = row.id.slice(5);
+    if (server || slug === 'cinder-tyrant' || slug === 'carry-quarry' || edition === 'Complete') {
+      query.set('file', id);
+    } else if (slug === 'grand-workshop-hearthworks') {
+      query.set('hearth', id);
+      target.hash = 'installation-and-edition';
+    } else {
+      // These wiki tools accept an exact file, while their installation tables
+      // show the current downloads for that game. Keep any paired Core choice.
+      for (const link of row.querySelectorAll('a[href]')) {
+        if (link.origin !== target.origin || link.pathname !== target.pathname) continue;
+        const params = new URL(link.href).searchParams;
+        const key = ['porter', 'grow', 'lampFile', 'gateFile', 'mining'].find(k => params.get(k) === id);
+        if (!key) continue;
+        query.set(key, id);
+        if (key === 'grow' && params.has('core')) query.set('core', params.get('core'));
+        break;
+      }
+      if (!row.querySelector('[data-file-plan]')) guideHeader.textContent = 'Version guide · ' + setups[0][0];
+    }
     target.search = query;
     guideHeader.href = target.href;
     return true;
@@ -980,7 +1075,7 @@
     // The server picker uses the same typed platform and conflict rules as the release list.
     if (document.querySelector('[data-server-plan], [data-plugin-planner]')) {
       form.dataset.serverFilter = JSON.stringify({game: selectedGame, server: selectedLoader,
-        searching: Boolean(requestedRows || words.length), conflict});
+        searching: Boolean(requestedRows || words.length || owner || namedRoute || explicitRelease), conflict});
     }
     const matchesPlatform = (game, loader) => !conflict && (!selectedGame || selectedGame === game) && (!selectedLoader || selectedLoader === loader);
     const coreOnly = words.includes('core') && !words.includes('complete');
@@ -1022,6 +1117,7 @@
       const searchable = description + primaryKind(projectKind, row.dataset.role) + (bossRelease ? ' boss' : '') +
         (compatibleBundle ? ' ' + compatibleBundle.dataset.collections : '');
       const matches = (!owner || fileIndex || row.dataset.owner === owner) &&
+        (!namedRoute || !projectOwners.size || row.dataset.owner === namedRoute) &&
         (!sharedProjects || sharedProjects.has(cardRoutes.get(row))) &&
         (!route || !fileIndex || cardRoutes.get(row) === route) &&
         hasEdition && (!requestedRows || requestedRows.has(row.id.slice(5))) &&
@@ -1187,7 +1283,8 @@
       (included ? countLabel(included, 'included download') :
         matchingBuildCount ? countLabel(matchingBuildCount, 'Complete build') : countLabel(0, noun));
     const inferred = [typed.edition, typed.loader, typed.game].filter(Boolean).join(' ');
-    if (conflict) count.textContent = 'Search and filters disagree';
+    if (linkProblem?.repeated) count.textContent = 'Choose a filter below';
+    else if (conflict) count.textContent = 'Search and filters disagree';
     else if (inferred) count.textContent += ' · ' + inferred;
     empty.hidden = visible !== 0 || included !== 0 || matchingBuildCount !== 0 || packCount !== 0 || exactFiles.size !== 0;
     if (nativeResult) {
@@ -1247,14 +1344,16 @@
       }
       if (updateUrl) {
         if (!file && anchorId(location.hash) && !fileIndex) url.hash = section;
-        for (const field of linkFields) if (!savedFields.has(field)) url.searchParams.delete(field);
+        for (const field of linkFields) if (!savedFields.has(field) && !linkProblem?.repeated?.includes(field)) url.searchParams.delete(field);
         for (const {name, value} of controls) {
+          if (linkProblem?.repeated?.includes(name)) continue;
           if (value) url.searchParams.set(name, value);
           else url.searchParams.delete(name);
         }
       }
       if (url.href !== location.href) history.replaceState(history.state, '', url);
     }
+    chooseFilter();
     const selectedEdition = typed.edition || form.elements.namedItem('edition')?.value;
     form.dispatchEvent(new CustomEvent('releasefilter', {detail: {
       game: selectedGame, loader: selectedLoader, edition: selectedEdition || request.edition, conflict
@@ -1271,11 +1370,16 @@
   }
   window.addEventListener('popstate', restoreAddress);
   window.addEventListener('hashchange', restoreAddress);
+  form.addEventListener('restorefilters', restoreAddress);
+  window.addEventListener('pageshow', event => { if (event.persisted) restoreAddress(); });
   function editFilters(event) {
     // The server planner replays its saved menus with a form-level input.
     // Keep an invalid link blocked until a person edits a field or resets it.
     if (linkProblem && event?.target === form && document.querySelector('[data-server-plan]')) return;
-    linkProblem = null;
+    if (linkProblem?.repeated && event?.target?.name) {
+      linkProblem.repeated = linkProblem.repeated.filter(key => key !== event.target.name);
+      if (!linkProblem.repeated.length) linkProblem = null;
+    } else linkProblem = null;
     filter(true);
   }
   form.hidden = false;
@@ -1283,7 +1387,7 @@
   if (linkProblem && (!location.hash || location.hash.startsWith('#file-') || location.hash === '#files')) {
     // The target may be hidden or belong to a different project.
     window.addEventListener('load', () => {
-      if (linkProblem) empty.querySelector('[data-release-help]')?.scrollIntoView?.({block:'center'});
+      if (linkProblem) (choices || empty.querySelector('[data-release-help]'))?.scrollIntoView?.({block:'center'});
     }, {once:true});
   }
   form.addEventListener('input', editFilters);
@@ -1303,8 +1407,8 @@
     const first = results[0];
     const single = results.length === 1 && first.classList.contains('file');
     const download = single && first.querySelector('a.button[href]:not([hidden])');
-    const target = !empty.hidden ? empty : download || first?.querySelector('h3 a[href], h4 a[href]') ||
-      first?.querySelector('h2, h3, h4') || count;
+    const target = choices?.querySelector('a') || (!empty.hidden ? empty : download || first?.querySelector('h3 a[href], h4 a[href]') ||
+      first?.querySelector('h2, h3, h4') || count);
     if (single && /^file-\d+$/.test(first.id) && /^(?:#files|#file-\d+)?$/.test(location.hash)) {
       filteredFile = null;
       history.replaceState(history.state, '', '#' + first.id);

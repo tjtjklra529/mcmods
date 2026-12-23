@@ -56,16 +56,17 @@
   function suggest(game, server, searching) {
     const sameGame = plans.filter(p => p.game === game);
     if (searching) {
-      status.textContent = 'Browsing file history. Clear the search to pick the latest plugins.';
+      status.textContent = 'Browsing file history. The setup checklist uses the latest releases for this server.';
       const exact = sameGame.find(p => p.server === server);
       if (exact) {
-        const clear = item('button', 'Show latest', 'button');
+        const clear = item('button', 'Show latest setup', 'button');
         clear.type = 'button';
         clear.addEventListener('click', () => {
           // Preserve a platform typed alongside a name when returning to the picker.
           controls.namedItem('game').value = game;
           controls.namedItem('loader').value = server;
           controls.namedItem('q').value = '';
+          if (/^#file-\d+$/.test(location.hash)) history.replaceState(history.state, '', '#setup');
           controls.namedItem('q').dispatchEvent(new Event('input', {bubbles: true}));
           rows.querySelector('input')?.focus();
         });
@@ -410,7 +411,9 @@
       ? JSON.parse(form.dataset.serverFilter)
       : {game: controls.namedItem('game').value, server: controls.namedItem('loader').value,
          searching: Boolean(controls.namedItem('q').value.trim()), conflict: false};
-    const state = JSON.stringify([game, server, searching, conflict]);
+    const target = location.hash.match(/^#file-(\d+)$/)?.[1];
+    const previous = Boolean(target && document.getElementById('file-' + target) && !searching);
+    const state = JSON.stringify([game, server, searching, conflict, previous, target]);
     if (state === lastState) return;
     lastState = state;
     revision++;
@@ -432,11 +435,13 @@
     result.textContent = '';
     panel.hidden = false;
     if (conflict) {
-      status.textContent = 'Match the Minecraft version and server in the search and menus to pick plugins.';
+      status.textContent = document.querySelector('[data-choose-filter]')
+        ? 'Choose a filter above to see the matching plugins.'
+        : 'Match the Minecraft version and server in the search and menus to pick plugins.';
       return;
     }
-    if (!current || searching) {
-      suggest(game, server, searching);
+    if (!current || searching || previous) {
+      suggest(game, server, searching || previous);
       return;
     }
     const available = current.picks.map(p => projects[jars[p.jar].project].slug);
@@ -469,20 +474,15 @@
     const href = location.href;
     setTimeout(() => {
       if (location.href !== href) return;
-      const params = new URLSearchParams(location.search);
-      for (const name of ['q', 'game', 'loader']) {
-        const input = controls.namedItem(name);
-        const value = params.get(name) || '';
-        if (input.options && ![...input.options].some(o => o.value === value)) {
-          input.add(new Option(value, value));
-        }
-        input.value = value;
-      }
+      // The library owns parsing. Replaying only the first value would revive
+      // a checklist that the recipient still needs to disambiguate.
       lastState = lastPair = undefined;
-      form.dispatchEvent(new Event('input', {bubbles: true}));
+      form.dispatchEvent(new Event('restorefilters'));
+      refresh();
     }, 0);
   }
   window.addEventListener('popstate', restore);
+  window.addEventListener('hashchange', restore);
   window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
   field.addEventListener('click', () => field.select());
   list.addEventListener('click', () => list.select());
