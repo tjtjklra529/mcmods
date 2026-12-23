@@ -977,13 +977,21 @@
     // require a different API. A required library or Core takes priority.
     const plannedCore = checkedPlan?.mods.find(m => m.key === core);
     const coreFits = n => fitsCore(n) && index.get(n)?.pairs.includes(pair);
-    const earlierAddon = clients.some(f => data.history[f.id] && data.workshopPairs[f.id]);
-    const opted = earlierAddon && found.find(f => !f.required && f.kind === 'mod' &&
-      index.get(f.id)?.key === core && coreFits(f.id));
+    const optionalCores = new Set(found.filter(f => !f.required && f.kind === 'mod' &&
+      index.get(f.id)?.key === core && coreFits(f.id)).map(f => f.id));
     const haveCore = plannedCore && (unresolved.has(data.ownerByFile[plannedCore.id]) ||
       clients.some(f => index.get(f.id)?.key === core));
-    const selectedCore = plannedCore && !haveCore && modules.length ?
-      [opted?.id, plannedCore.id, ...modules[0]].find(n => n && coreFits(n)) : null;
+    // Both current and older add-ons can use an optional earlier Core.
+    // Prefer the checklist version when offered, independent of manifest order.
+    const candidates = plannedCore && !haveCore && modules.length ?
+      [plannedCore.id, ...modules[0]].filter(coreFits) : [];
+    const offered = candidates.find(id => optionalCores.has(id));
+    const earlierAddon = clients.some(f => data.history[f.id] && data.workshopPairs[f.id]);
+    // Current collections don't force an API change just because the export
+    // lists an older Core as optional. Explain that separate choice below.
+    const otherApi = offered && !earlierAddon &&
+      checkedPlan.libraries.find(id => data.apiRules[offered]?.bad.includes(id));
+    const selectedCore = (otherApi ? null : offered) || candidates[0];
     if (checkedPlan) {
       const rules = clients.map(f => data.apiRules[f.id]).filter(Boolean);
       if (data.apiRules[selectedCore]) rules.push(data.apiRules[selectedCore]);
@@ -1009,16 +1017,25 @@
       const existing = clients.map(file => file.id);
       if (hud) existing.push(hud.id);
       originalLibraries(data, conflicts, pair, existing, selectedCore, optional);
+      if (otherApi) {
+        const replacement = data.historicalRequirements[offered]?.find(id =>
+          data.libraries[id]?.project === data.libraries[otherApi].project && data.apiRules[offered].good.includes(id));
+        if (replacement) warnings.push({id:offered, text:'If you enable Core #' + offered +
+          ' instead of Core #' + selectedCore + ', use Fabric API #' + replacement +
+          ' in place of #' + otherApi + '. Keep only one Core and one Fabric API.'});
+      }
     }
     // A suggested Core can require a newer API than the one in the ZIP.
     // Explain the condition without claiming an optional Core is installed.
-    if (selectedCore && earlierAddon && active.has(306612)) {
+    if (selectedCore && data.apiRules[selectedCore] && active.has(306612)) {
       const ids = found.filter(f => f.required).map(f => f.id);
       if (hud) ids.push(hud.id);
       for (const warning of apiConflicts(data, [...ids,selectedCore], pair, null, checkedPlan)) {
         if (!warning.mods?.includes(selectedCore) || apiIssues.some(w => w.id === warning.id && w.pick === warning.pick)) continue;
         const pick = warning.pick;
-        const candidate = allowLinks && !warning.present && !optional.has(pick) ? pick : undefined;
+        // A missing provider from a different project already gets its own link below.
+        const candidate = allowLinks && !warning.present && !optional.has(pick) &&
+          data.libraries[pick]?.project === data.libraries[warning.id]?.project ? pick : undefined;
         const start = optional.has(selectedCore) ? 'If you enable Core #' : 'If you install Core #';
         warnings.push({id:warning.id, pick:candidate, text:start + selectedCore + ', check the library. ' +
           warning.text + (optional.has(pick) ? ' File #' + pick + ' is optional.' : '')});
@@ -1051,12 +1068,12 @@
         // Another required version may satisfy it, even if its ID is unknown.
         const project = data.libraries[dep]?.project ?? data.ownerByFile[dep];
         if (active.has(project)) continue;
-        const via = earlier && data.workshopPairs[id] && data.libraries[dep] ? ' via Core #' + selectedCore : '';
+        const via = earlier && selectedCore && data.workshopPairs[id] && data.libraries[dep] ? ' via Core #' + selectedCore : '';
         const label = index.get(id).title + ' #' + id + via;
         // For a fully inspected ZIP a second mod or HUD can raise the API floor.
         // Keep a declared optional Core only when all these collections accept it.
         const pick = recommended.get(project);
-        const expected = pick && (data.libraries[dep] || !fitsCore(dep) || !optional.has(dep)) ? pick : dep;
+        const expected = pick || dep;
         note(id, label, pick, optional.has(expected) ? expected : null);
       }
     }
@@ -1305,13 +1322,24 @@
   const query = new URLSearchParams(location.search);
   const game = $('game'), loader = $('loader');
   const host = $('host');
-  host.checked = query.getAll('side').length === 1 && query.get('side') === 'server';
-  $('player').checked = !host.checked;
-  const raw = (query.get('mods') || '').split(',').filter(Boolean);
-  let invalid = raw.some(key => !Object.hasOwn(projects,key));
-  const requestedApi = query.getAll('api');
-  let preferredApi = requestedApi.length === 1 && /^[1-9]\d{0,9}$/.test(requestedApi[0]) ? Number(requestedApi[0]) : undefined;
-  const selected = new Set(raw.filter(key => Object.hasOwn(projects,key)));
+  // A repeated field can describe a different setup. Keep it unresolved until
+  // the recipient chooses. Only catalog values can appear in the repair buttons.
+  const pending = new Set();
+  const normalizeGame = value => value === '1.5' ? '1.5.0' : value;
+  for (const [field, values] of [['game', data.games], ['loader', data.platforms], ['side', ['player','server']]]) {
+    const all = query.getAll(field);
+    if (all.length && (all.length !== 1 || !values.includes(field === 'game' ? normalizeGame(all[0]) : all[0]))) pending.add(field);
+  }
+  host.checked = !pending.has('side') && query.get('side') === 'server';
+  $('player').checked = !pending.has('side') && !host.checked;
+  const lists = query.getAll('mods');
+  const known = key => Object.hasOwn(projects,key);
+  const raw = lists.length === 1 ? lists[0].split(',') : [];
+  if (lists.length > 1) pending.add('mods');
+  if (raw.some(key => !known(key))) pending.add('unknown');
+  const selected = new Set(raw.filter(known));
+  let invalid = pending.size > 0;
+  let preferredApi;
   const plans = Object.entries(data.rows);
   const pair = () => game.value + '|' + loader.value;
   const message = (parent, text) => node(parent, 'p', text);
@@ -1335,11 +1363,8 @@
     return b;
   }
   function setup() {
-    let v = query.get('game') || '', l = query.get('loader') || '';
-    if (v === '1.5') v = '1.5.0';
-    // Unrecognized links stay unresolved. Never replace a specified target with a different one.
-    if (v && !data.games.includes(v)) v = '?';
-    if (l && !data.platforms.includes(l)) l = '?';
+    const v = pending.has('game') ? '?' : normalizeGame(query.get('game') || '');
+    const l = pending.has('loader') ? '?' : query.get('loader') || '';
     const eligible = ([name, options]) => {
       const [version, platform] = name.split('|');
       return (!v || v === version) && (!l || l === platform) && [...selected].every(k => options[k]);
@@ -1350,6 +1375,71 @@
       control.add(new Option('Choose ' + (control === game ? 'version' : 'loader'), ''));
       for (const name of names) control.add(new Option(name,name));
       control.value = current === '?' ? '' : current || other || '';
+    }
+    if (query.has('api')) {
+      const values = query.getAll('api');
+      const id = values.length === 1 && /^[1-9]\d{0,9}$/.test(values[0]) ? Number(values[0]) : 0;
+      const plan = resolve(data, pair(), selected, id);
+      if (!invalid && data.libraries[id]?.project === 306612 && plan.libraries?.includes(id)) {
+        preferredApi = plan.preferredApi;
+      } else pending.add('api');
+    }
+    invalid = pending.size > 0;
+  }
+
+  function reviewLink(notice, result) {
+    const field = pending.values().next().value;
+    notice.dataset.reviewField = field;
+    const offer = (label, apply) => button(notice, label, () => {
+      if (!pending.has(field)) return;
+      apply();
+      pending.delete(field);
+    });
+    if (field === 'game' || field === 'loader') {
+      const version = field === 'game';
+      const control = version ? game : loader;
+      const values = new Set(query.getAll(field).map(v => version ? normalizeGame(v) : v));
+      node(notice, 'h3', version ? 'Which Minecraft version?' : 'Which mod loader?');
+      message(notice, 'This link needs a single ' + (version ? 'game version' : 'loader') + '. Choose one before downloading.');
+      for (const value of (version ? data.games : data.platforms)) {
+        if (values.has(value)) offer('Use ' + value, () => {control.value = value;});
+      }
+      link(notice, version ? 'Choose from all versions' : 'Choose from all loaders', '#' + field);
+    } else if (field === 'side') {
+      node(notice, 'h3', 'Where will you install these files?');
+      message(notice, 'The link has no clear install location. A dedicated server can need fewer files than a player.');
+      offer('Player', () => {$('player').checked = true;});
+      offer('Dedicated server', () => {host.checked = true;});
+    } else if (field === 'mods') {
+      node(notice, 'h3', 'Which mod list should open?');
+      message(notice, 'This link contains several lists. Choose one complete list or keep your own selection.');
+      const shown = new Set();
+      for (const list of lists) {
+        const parts = list.split(',');
+        if (!parts.every(known)) continue;
+        const group = keys.filter(k => parts.includes(k));
+        if (shown.has(group.join(','))) continue;
+        shown.add(group.join(','));
+        offer('Use ' + group.map(k => projects[k].name).join(' + '), () => {
+          selected.clear();
+          for (const key of group) selected.add(key);
+        });
+        if (shown.size === 6) break;
+      }
+      offer('Keep my selection', () => {});
+    } else if (field === 'api') {
+      node(notice, 'h3', 'Check the Fabric API file');
+      message(notice, 'This link does not identify one verified API for the selected setup. Check any Cinder Heart HUD separately.');
+      const standard = result.libraries?.find(id => data.libraries[id].project === 306612);
+      const shared = data.shared[pair()];
+      if (standard && shared !== standard && resolve(data, pair(), selected, shared).preferredApi) {
+        offer('Use Fabric API #' + shared + ' for the HUD', () => {preferredApi = shared;});
+      }
+      offer(standard ? 'Use the mod checklist’s API #' + standard : 'Continue without the API request', () => {preferredApi = undefined;});
+    } else {
+      node(notice,'h3','An item in this link is unavailable');
+      message(notice,'Check the remaining choices before downloading.');
+      offer('Keep recognized choices', () => {});
     }
   }
   const draft = new Set();
@@ -1480,7 +1570,7 @@
     }
     if (previous && [...findLoader.options].some(o => o.value === previous)) findLoader.value = previous;
     if (invalid) {
-      status.textContent = 'This link includes an unknown item.';
+      status.textContent = pending.has('unknown') ? 'This link includes an unknown item.' : 'Review the shared link before finding a version.';
       link(fixes,'Review your download choices','#downloads');
     } else if (!draft.size) {
       status.textContent = 'Pick a mod to see matching versions and loaders.';
@@ -2105,6 +2195,9 @@
   }
   function render(rebuild, update = true) {
     revision++;
+    if (game.value) pending.delete('game');
+    if (loader.value) pending.delete('loader');
+    invalid = pending.size > 0;
     clearFileCheck();
     $('verify').open = false;
     $('setup').textContent = game.value && loader.value ? loader.value+' · '+game.value : '';
@@ -2115,6 +2208,9 @@
     $('file-help').textContent = (host.checked ? 'Choose the JARs for your dedicated server.' : 'Select your JARs and ZIPs together.') +
       ' Your browser checks each file’s size and SHA-256 against this list. Nothing is uploaded or run.';
     const notice = $('notice');
+    delete notice.dataset.reviewField;
+    $('share').disabled = $('copy-list').disabled = invalid;
+    $('link-alert').hidden = !invalid;
     setupSummary(null);
     notice.replaceChildren();
     $('required').replaceChildren();
@@ -2127,9 +2223,7 @@
     const result = resolve(data, pair(), keys.filter(k => selected.has(k)), preferredApi);
     preferredApi = result.preferredApi;
     if (invalid) {
-      node(notice,'h3','An item in this link is unavailable');
-      message(notice,'Check the remaining choices before downloading.');
-      button(notice,'Keep recognized choices',() => {invalid = false;});
+      reviewLink(notice, result);
     } else if (!data.rows[pair()]) {
       node(notice,'h3','Choose a supported setup');
       message(notice,'Use the version and loader menus above to find the available files.');
@@ -2821,7 +2915,14 @@
   }
   $('share').addEventListener('click',() => copy(planURL().href,'Link copied. It opens these choices with the current files.'));
   $('copy-list').addEventListener('click',() => copy(lines.join('\n'),'File names, IDs and download links copied.'));
-  $('clear').addEventListener('click',() => {selected.clear();invalid=false;render(true);game.focus({preventScroll:true});});
+  $('clear').addEventListener('click',() => {
+    selected.clear();
+    pending.clear();
+    if (!host.checked) $('player').checked = true;
+    preferredApi = undefined;
+    render(true);
+    game.focus({preventScroll:true});
+  });
   game.addEventListener('change',() => render(true));
   loader.addEventListener('change',() => render(true));
   for (const radio of [$('player'), host]) radio.addEventListener('change',() => render(false));

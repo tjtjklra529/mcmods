@@ -185,11 +185,19 @@ async function run(){
   }
   for (const payload of ['987654321','8786256&api=8786256','08786256','6941910','8786256.0','%3Cimg%3E']) {
     const w=page(plan+'&api='+payload);
+    if(payload!==String(old)){
+      assert.deepEqual(ids(w.document),[]);
+      const notice=w.document.getElementById('notice');
+      assert.equal(notice.dataset.reviewField,'api');
+      const choose=[...notice.querySelectorAll('button')].find(b=>b.textContent.includes('#'+old));
+      choose.click();
+    }
     assert.deepEqual(ids(w.document),[old,mod]);
     w.close();
   }
   const w=page(plan.replace('1.21.1','1.20.1')+'&api=8786256');
-  assert(!ids(w.document).includes(shared));
+  assert.deepEqual(ids(w.document),[]);
+  assert.equal(w.document.getElementById('notice').dataset.reviewField,'api');
   w.close();
   assert.deepEqual(errors,[]);
   assert.deepEqual(network,[]);

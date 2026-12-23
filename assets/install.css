@@ -62,6 +62,9 @@
 #notice ul { padding-left: 1.2rem; margin-bottom: 0; }
 #notice li { margin-block: .4rem; }
 #notice .plain { display: block; }
+#link-alert { background: var(--tint); padding: .8rem 1rem; border-left: .25rem solid var(--copper); margin: .25rem 0 1rem; }
+#notice[data-review-field] .plain { min-height: 2.75rem; max-width: 100%; text-align: left; overflow-wrap: anywhere; }
+#notice[data-review-field] > a { display: inline-block; margin: .45rem 0; }
 .plan-alert { margin-top: .85rem; }
 #required, #extra-list { list-style: none; margin: 0; padding: 0; }
 .planned-file { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .5rem 1rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }

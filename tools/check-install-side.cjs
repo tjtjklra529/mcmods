@@ -210,6 +210,10 @@ async function run() {
   only.close();
   for (const bad of ['unknown','server&side=server','server&side=player','SERVER','']) {
     const p = page(target+'&side='+bad);
+    assert.deepEqual(p.rows(),[]);
+    assert.equal(p.get('notice').dataset.reviewField,'side');
+    assert.ok(!p.get('player').checked && !p.get('host').checked);
+    p.get('notice').querySelector('button').click();
     assert.ok(p.get('player').checked);
     assert.deepEqual(p.rows(),required);
     p.close();

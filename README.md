@@ -76,6 +76,10 @@ After updating the public file records in `catalog.json`, run `python tools/buil
 
 ## Mod install planner
 
+A shared checklist can contain two Minecraft versions, loaders, mod lists, install locations or Fabric API files. The planner waits for you to choose before it offers downloads. For example, [choose a player or server list](https://mcmods.esmp.app/install/?game=1.20.1&loader=Fabric&mods=cinder-tyrant,praseodymium&side=server&side=player#downloads). Praseodymium belongs on the player’s computer. Use **Copy plan link** after choosing to send the corrected setup.
+
+Run `node tools/check-planner-link.cjs` to test recovery and reopening. Run `node tools/check-filter-anchor.cjs` to check searches where the requested file, project, version or edition disagrees with the link.
+
 [Choose mods](https://mcmods.esmp.app/install/) and share the selected version and loader. The planner uses primary CurseForge files, exact dependency links and optional resource packs. Install checks happen locally in the browser. Review each new dependency combination against the relevant manifests before adding an exception. Keep Legacy Fabric and Ornithe Fabric distinct from regular Fabric. Run `node tools/check-installer.cjs` with jsdom after rebuilding the site.
 
 The checklist, copied list and version finder show the loader and Java versions for the selected files. The export review checks the primary loader against recognized required and bundled mod files and Cinder Heart HUDs. It checks the suggested current selection separately. For instance, More Ores #8904791 accepts Fabric Loader 0.15.0. Its replacement #8909876 needs at least 0.16.9. The review cannot inspect the Java version in a launcher.
@@ -215,6 +219,8 @@ Use [Check your setup](https://mcmods.esmp.app/install/#check) for local JARs an
 The client checklist keeps these files separate. Manifest entries need matching project and file IDs. Only a separate hash check identifies the bytes in the export. For the verified sizes and SHA-256 values see `tools/extra-files.json`. When updating them, check the archived release files, the combined ZIPs and the current server picker together. Run `node tools/check-server-files.cjs` and `node tools/check-companions.cjs` with jsdom after generating the pages.
 
 ## Check a CurseForge export
+
+When a Workshop add-on needs a missing Core, the review checks the proposed Core against the export’s Fabric API. For instance, adding Core #9854559 to a Fabric 1.20.1 profile with Companions #9364773 and Cinder Tyrant #9966262 also requires changing Fabric API #5383715. Check the suggested #8784061 in a separate profile. Keep one API file. Run `node tools/check-core-repair.cjs` after refreshing Core or add-on versions.
 
 Open [Check a CurseForge export](https://mcmods.esmp.app/install/#profile) and choose a client ZIP or a manifest.json. The reader compares the listed project and file IDs with the local catalog. For a ZIP it also checks JARs directly in the override folder’s `mods` directory against known sizes and SHA-256 hashes. The browser never uploads or runs selected files. Select **Open current checklist** to see a fresh setup using the recognized required mods. Checking an export leaves your current choices untouched.
 

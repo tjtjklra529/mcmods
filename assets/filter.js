@@ -657,13 +657,25 @@
   const linkFields = ['q', 'game', 'loader', 'kind', ...facets];
   const numericId = value => value?.trim().match(/^#?(\d{6,})$/)?.[1];
   const anchorId = hash => hash.match(/^#file-(\d+)$/)?.[1];
+  const cleanSearch = value => value?.replace(/(^|\s)(https?:\/\/(?:edge|mediafilez)\.forgecdn\.net\/[^\s?#]*)[?#]\S*/gi,'$1$2');
+  // A filename can be surrounded by a mod name or platform. Keep this
+  // separate from localNames so a sibling's file never becomes a local hit.
+  const addressNames = new Map();
+  for (const [id, file] of directory) {
+    const name = file.filename?.toLowerCase();
+    if (!name) continue;
+    if (!addressNames.has(name)) addressNames.set(name, new Set());
+    addressNames.get(name).add(id);
+  }
   function mentionedFiles(text) {
     const key = titleKey(text);
-    const named = localNames.get(key) || filesByTitle.get(key);
+    const named = addressNames.get(key) || localNames.get(key) || filesByTitle.get(key);
     if (named?.size === 1) return [...named];
     if (named?.size > 1) return []; // An intentionally shared title can have several matches.
     const ids = [];
-    for (const word of text.split(/\s+/)) {
+    for (const word of key.split(/\s+/)) {
+      const filename = addressNames.get(word) || localNames.get(word);
+      if (filename?.size === 1) ids.push(...filename);
       const link = word.match(/^https:\/\/mcmods\.esmp\.app\/projects\/[a-z0-9-]+\/?(?:\?([^#]*))?(#.*)?$/i);
       if (link) {
         ids.push(...new URLSearchParams(link[1]).getAll('q').map(numericId), anchorId(link[2] || ''));
@@ -676,6 +688,17 @@
   }
   function readAddress() {
     const params = new URLSearchParams(location.search);
+    // Strip temporary CDN parameters before inspecting the requested files.
+    // Keep repeated searches intact so a refresh cannot erase a conflict.
+    const queries = params.getAll('q');
+    const cleaned = queries.map(cleanSearch);
+    if (cleaned.some((text, i) => queries[i] !== text)) {
+      params.delete('q');
+      for (const text of cleaned) params.append('q', text);
+      const url = new URL(location.href);
+      url.search = params;
+      history.replaceState(history.state, '', url);
+    }
     for (const control of controls) {
       const saved = params.get(control.name) || '';
       if (saved && control.tagName === 'SELECT' && ![...control.options].some(option => option.value === saved)) {
@@ -684,7 +707,13 @@
       control.value = saved;
     }
     const anchor = anchorId(location.hash);
-    const ids = [...new Set([...params.getAll('q').flatMap(mentionedFiles), anchor].filter(Boolean))];
+    const ids = [...new Set([...cleaned.flatMap(text => {
+      // Include a published title with an extra typed platform on either
+      // side, including on a refresh after #file-N became #files.
+      const key = titleKey(text);
+      const named = key.includes(' ') && filesByTitle.get(releaseQuery(key).title);
+      return named?.size === 1 ? [...named] : mentionedFiles(key);
+    }), anchor].filter(Boolean))];
     if (!ids.length) return null;
     const problem = reason => ({ids, reason, anchor});
     if (ids.length > 1) return problem('This link names more than one file.');
@@ -906,11 +935,11 @@
       projectInstaller.textContent = 'Choose an install checklist';
     }
   }
-  function filter(updateUrl) {
+  function filter(updateUrl, opening = false) {
     const input = form.elements.namedItem('q');
     // Keep temporary CDN parameters out of the search field and shared page URL.
     const before = input?.value;
-    const clean = before?.replace(/(^|\s)(https?:\/\/(?:edge|mediafilez)\.forgecdn\.net\/[^\s?#]*)[?#]\S*/gi,'$1$2');
+    const clean = cleanSearch(before);
     if (before !== clean) { input.value = clean; updateUrl = true; }
     lastQuery = input?.value;
     let visible = 0;
@@ -1143,6 +1172,15 @@
       }
       packResults.hidden = packCount === 0;
     }
+    // On navigation, the search and #file target describe the same request.
+    // Reuse the actual row match so typed games, editions, titles and roles
+    // obey the same rules as the menus. A subsequent edit can move on freely.
+    const anchor = opening && !linkProblem && anchorId(location.hash);
+    if (anchor && (fileIndex ? !exactFiles.has(anchor) && !packRows.some(row => row.dataset.id === anchor && !row.hidden)
+                              : document.getElementById('file-' + anchor)?.hidden)) {
+      linkProblem = {ids:[anchor], anchor, reason:'This file doesn’t match the search in the link.'};
+      return filter(updateUrl);
+    }
     const countLabel = (n, label) => n + ' ' + label + (n === 1 ? '' : 's');
     const totals = [[exactFiles.size, 'file'], [visible, noun], [packCount, 'pack']];
     count.textContent = totals.filter(([n]) => n).map(([n, label]) => countLabel(n, label)).join(' · ') ||
@@ -1229,7 +1267,7 @@
   function restoreAddress() {
     filteredFile = null;
     linkProblem = readAddress();
-    filter(false);
+    filter(false, true);
   }
   window.addEventListener('popstate', restoreAddress);
   window.addEventListener('hashchange', restoreAddress);
@@ -1241,7 +1279,7 @@
     filter(true);
   }
   form.hidden = false;
-  filter(false);
+  filter(false, true);
   if (linkProblem && (!location.hash || location.hash.startsWith('#file-') || location.hash === '#files')) {
     // The target may be hidden or belong to a different project.
     window.addEventListener('load', () => {
