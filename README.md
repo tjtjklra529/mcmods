@@ -263,3 +263,9 @@ Run `node tools/check-workshop-links.cjs` and `node tools/check-plugin-paths.cjs
 The Carry & Quarry recipe and trip pages open the matching wiki chapter. Choosing a bindle quantity also fills the crafting list. Grand Workshop carries a Complete room’s file and footprint to the survey tool. The Cinder Tyrant hunt planner opens the mod or plugin guide for the selected Minecraft version and platform. File numbers stay with the links, including earlier builds.
 
 The trip planner keeps invalid quantities visible until corrected or explicitly removed. The installer checks the optional Cinder HUD and Fabric API together when verifying local downloads. Matching the required files alone cannot confirm that the optional HUD will work.
+
+## Opening the guide for a specific file
+
+Use a project’s file search or a direct file link to open installation instructions for that release. Earlier Carry & Quarry, Cinder Tyrant, Cinder Tyrant Server Edition, Grand Workshop Complete and Hearthworks downloads keep their file number. For a server file that covers several Minecraft versions, select the game before opening the guide.
+
+Run `node tools/check-project-choice.cjs` to check the handoff. Pass the downloads root and the wiki dist folder as arguments to include the guide’s return links.

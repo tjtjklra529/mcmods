@@ -93,11 +93,12 @@
   const guideHeader = document.querySelector('.project-head .action-set a[href^="https://wiki.mcmods.esmp.app/mods/"]');
   const projectGuide = guideHeader && !serverProject.test(guideHeader.pathname) &&
     !guideHeader.hash && !guideHeader.search ? guideHeader.href : '';
-  const published = projectGuide ? rows.filter(row => row.dataset.role === 'Primary').flatMap(({dataset}) => {
+  function fileSetups({dataset}) {
     const pairs = dataset.pairs ? dataset.pairs.split('|') :
       dataset.game.split('|').flatMap(g => dataset.loader.split('|').map(l => g + '~' + l));
     return pairs.map(pair => [...pair.split('~'), (dataset.edition || '').split('|')]);
-  }) : [];
+  }
+  const published = projectGuide ? rows.filter(row => row.dataset.role === 'Primary').flatMap(fileSetups) : [];
   function updateProjectGuide(game, loader, edition, conflict) {
     if (!projectGuide) return;
     guideHeader.href = projectGuide;
@@ -572,13 +573,36 @@
   const pluginPlanner = document.querySelector('[data-plugin-planner]');
   const room = document.querySelector('[data-room-link]');
   const trip = document.querySelector('[data-packing-link]');
-  function fileActions(game, loader, edition, conflict) {
-    if (!projectInstaller) return;
+  // These guides have a file picker for earlier releases as well as today's builds.
+  // Leave ordinary game/loader searches on the general setup guide.
+  function pinFileGuide(row, game, loader) {
+    const slug = guideHeader?.pathname.match(/^\/mods\/(carry-quarry|cinder-tyrant(?:-server-edition)?|grand-workshop(?:-hearthworks)?)\/$/)?.[1];
+    if (!slug || location.pathname !== '/projects/' + slug + '/' || !/^file-\d+$/.test(row.id)) return false;
+    const workshop = slug === 'grand-workshop';
+    if (workshop && row.dataset.edition !== 'Complete') return false;
+    const setups = fileSetups(row).filter(([g,l]) => (!game || g === game) && (!loader || l === loader));
+    if (new Set(setups.map(([g]) => g)).size !== 1) return false;
+    const target = new URL(guideHeader.href);
+    const query = new URLSearchParams({mc: setups[0][0]});
+    // A plugin can name several platforms. Keep "All server platforms" until one is selected.
+    if (setups.length === 1) query.set('loader', setups[0][1]);
+    if (workshop) query.set('edition', 'Complete');
+    const hearth = slug === 'grand-workshop-hearthworks';
+    query.set(hearth ? 'hearth' : 'file', row.id.slice(5));
+    if (hearth) target.hash = 'installation-and-edition';
+    target.search = query;
+    guideHeader.href = target.href;
+    return true;
+  }
+  function fileActions(game, loader, edition, conflict, fileSearch) {
+    if (!projectInstaller && !pluginPlanner) return;
     const visible = rows.filter(row => !row.hidden && row.dataset.role === 'Primary');
     const anchor = /^#file-\d+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
     const pinned = anchor && !anchor.hidden && rows.includes(anchor);
     const chosen = pinned ? anchor : visible.length === 1 ? visible[0] : null;
     const player = chosen?.dataset.role === 'Primary' && !conflict;
+    const exactGuide = player && (pinned || fileSearch) && pinFileGuide(chosen, game, loader);
+    if (!projectInstaller) return;
     if (room) {
       // Only a Complete JAR has a reviewed set of models and recipes.
       const link = player && chosen.querySelector('[data-workshop-room]');
@@ -617,7 +641,7 @@
       projectInstaller.href = target.href;
       const mod = target.searchParams.get('mods');
       const pick = mod === 'grand-workshop-core' ? 'Core' : mod === 'grand-workshop-complete' ? 'Complete' : edition;
-      updateProjectGuide(target.searchParams.get('game'), target.searchParams.get('loader'), pick, false);
+      if (!exactGuide) updateProjectGuide(target.searchParams.get('game'), target.searchParams.get('loader'), pick, false);
     } else if (options.length > 1) {
       projectInstaller.href = '#' + chosen.id;
       projectInstaller.textContent = 'Choose an install checklist';
@@ -922,7 +946,8 @@
       }
       if (url.href !== location.href) history.replaceState(history.state, '', url);
     }
-    fileActions(selectedGame, selectedLoader, typed.edition || form.elements.namedItem('edition')?.value, conflict);
+    fileActions(selectedGame, selectedLoader, typed.edition || form.elements.namedItem('edition')?.value, conflict,
+      Boolean(requestedRows || words.length));
     if (pluginPlanner) form.dispatchEvent(new Event('pluginfilter'));
   }
   let filteredFile;
