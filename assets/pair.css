@@ -41,6 +41,8 @@
 .pair-group h4 { font-size: 1.05rem; }
 .pair-group p, .pair-group a { display: block; color: var(--muted); font-size: .95rem; }
 .pair-group a { margin: .2rem 0; color: var(--forest); }
+.pair-group .pair-fix { display: inline-block; font-weight: 700; margin: .55rem 0 0; text-decoration: underline; text-underline-offset: .18em; }
+#pair-preview .pair-group h3 { margin-top: .75rem; }
 .pair-group strong { font-size: .8rem; color: var(--muted); }
 .pair summary { font-weight: 700; cursor: pointer; }
 .pair-info { border-top: 1px solid var(--rule); padding: 1rem 0; margin-top: 1.4rem; }

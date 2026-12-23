@@ -269,3 +269,11 @@ The trip planner keeps invalid quantities visible until corrected or explicitly 
 Use a project’s file search or a direct file link to open installation instructions for that release. Earlier Carry & Quarry, Cinder Tyrant, Cinder Tyrant Server Edition, Grand Workshop Complete and Hearthworks downloads keep their file number. For a server file that covers several Minecraft versions, select the game before opening the guide.
 
 Run `node tools/check-project-choice.cjs` to check the handoff. Pass the downloads root and the wiki dist folder as arguments to include the guide’s return links.
+
+## Compare player and server libraries
+
+The [multiplayer checker](https://mcmods.esmp.app/pair/) reads selected files locally. Include each side’s libraries. It checks dependency versions as soon as the first list arrives. A known conflict can still matter when the player and server have identical JARs. Open the suggested CurseForge file to check the replacement, then compare the updated lists. The optional Cinder HUD belongs on the player and must match the game and loader.
+
+A matching Minecraft version and loader carry into the install planner. Earlier Cinder releases also keep their own hunt and dodge practice links. A file with several server versions can require a second choice before opening its guide.
+
+After rebuilding, run `node tools/check-pair-libraries.cjs`, `node tools/check-pair-guidance.cjs`, `node tools/check-hunt-links.cjs` and `node tools/check-server-guide-file.cjs` with jsdom.

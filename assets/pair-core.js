@@ -50,54 +50,153 @@
     "Modpack": "Import the profile in a compatible launcher. Compare the installed mods inside it.",
     "Server pack": "Follow the server pack setup first, then compare the JARs in its mods folder."
   };
+  // A project's identity alone cannot establish that the installed JAR supplies
+  // the module version each release needs. Evaluate the original files per side.
+  function checkLibraries(data, context, targets, one) {
+    const {side, jars, libraries, unknown} = context;
+    const get = id => data.files[id];
+    const used = new Set(), flagged = new Set();
+    const local = jars.length ? jars.map(id => get(id).targets).reduce((a,b) => a.filter(t => b.includes(t))) : [];
+    const pairs = targets.length ? targets : local;
+    const fits = (id, t) => !get(id).games || get(id).games.includes(t.split("|")[0]);
+    const groups = new Map();
+    for (const id of jars) {
+      const file = get(id);
+      // Some add-ons inherit their API from the selected compatible Core.
+      if (file.cores && !file.rule && jars.some(n => file.cores.includes(n))) continue;
+      for (const project of file.libraries) {
+        if (!groups.has(project)) groups.set(project, []);
+        groups.get(project).push(id);
+      }
+    }
+    function issue(reason, title, advice, ids, repair) {
+      const row = one("review", side, title, advice, ids);
+      row.reason = reason;
+      if (repair) row.repair = repair;
+    }
+    function problem(mod, id, family = get(id).project) {
+      const f = get(mod);
+      if (family === 306612 && f.fabricApi && get(id).early) return "provider";
+      if (f.rule?.name !== data.families[family]) return;
+      if (f.rule.bad.includes(id)) return "version";
+      if (f.rule.wrongLoader.includes(id)) return "loader";
+      if (f.rule.wrongProvider.includes(id)) return "provider";
+    }
+    function accepts(mod, id, pair) {
+      const f = get(mod);
+      return fits(id, pair) && !problem(mod, id) &&
+        (f.pins.includes(id) || f.rule?.good.includes(id) || f.shared?.[pair] === id);
+    }
+    for (const [family, mods] of groups) {
+      const name = data.families[family];
+      const own = libraries.filter(id => get(id).project === family);
+      const checked = libraries.filter(id => own.includes(id) || mods.some(m => problem(m, id, family)));
+      const candidates = [...new Set(mods.flatMap(m => {
+        const f = get(m);
+        return [...f.pins, ...(f.rule?.good || []), ...Object.values(f.shared || {})];
+      }))].filter(id => get(id).project === family);
+      // Do not guess which patch the user meant when a shared HUD spans two.
+      const replacement = !unknown && targets.length && own.length <= 1 &&
+        candidates.find(id => !libraries.includes(id) &&
+          targets.every(t => mods.every(m => accepts(m, id, t))));
+      if (!checked.length) {
+        issue("missing", "Check required libraries", "No recognized copy of " + name +
+          " in this selection. Check your mods folder for a compatible file.", mods, replacement);
+      }
+      for (const id of checked) {
+        used.add(id);
+        const lib = get(id);
+        const offender = mods.find(m => problem(m, id, family));
+        const reason = offender && problem(offender, id, family);
+        const label = lib.name + " (#" + id + ")";
+        const pick = own.length && !own.includes(id) ? null : replacement;
+        if (reason) {
+          const mod = get(offender);
+          const subject = (mod.role === "Optional client HUD" ? "Cinder Heart HUD" : mod.name) + " #" + offender;
+          const range = mod.rule?.requires;
+          const needs = range?.startsWith(">=") ? range.slice(2) + " or later" : range?.slice(1) + " exactly";
+          const advice = reason === "version" ? subject + " requires " + name + " " + needs + ". The selected file is " + label + "." :
+            reason === "loader" ? label + " is for Quilt. " + subject + " needs " + name + " on Fabric." :
+            subject + " needs the " + (lib.early ? "fabric-api" : name) + " module. " + label + " does not provide it.";
+          issue(reason, name + (reason === "version" ? " version" : " module"), advice, [offender, id], pick);
+        } else if (pairs.length && !pairs.some(t => fits(id, t))) {
+          issue("game", name + " for a different game", label + " excludes Minecraft " +
+            [...new Set(pairs.map(t => t.split("|")[0]))].join(" and ") + ".", [id], pick);
+        } else if (pairs.length && !pairs.some(t => mods.every(m => accepts(m, id, t)))) {
+          issue("unknown", "Unverified " + name, "This file is recognized. Its compatibility with the selected releases is unverified.",
+            [id, ...mods.filter(m => !pairs.some(t => accepts(m, id, t)))], pick);
+        } else continue;
+        flagged.add(id);
+      }
+    }
+    // An extra library can also exclude the selected game.
+    for (const id of libraries) {
+      if (used.has(id) || !pairs.length || pairs.some(t => fits(id, t))) continue;
+      issue("game", data.families[get(id).project] + " for a different game",
+        "Check the Minecraft version supported by this extra library.", [id]);
+      flagged.add(id);
+    }
+    return {used, flagged};
+  }
   function compare(data, selections) {
     const rows = { review: [], matched: [], local: [], libraries: [] };
     const get = id => data.files[id];
     const label = side => side === "player" ? "Player" : "Server";
-    const seen = new Map(), platforms = [];
+    const seen = new Map(), platforms = [], contexts = [];
     function add(group, title, advice, player = [], server = []) {
-      rows[group].push({ title, advice, player, server });
+      const row = { title, advice, player, server };
+      rows[group].push(row);
+      return row;
     }
     function one(group, side, title, advice, ids) {
-      add(group, label(side) + " · " + title, advice, side === "player" ? ids : [], side === "server" ? ids : []);
+      return add(group, label(side) + " · " + title, advice, side === "player" ? ids : [], side === "server" ? ids : []);
     }
     for (const side of sides) {
       const current = selections[side];
       if (!current) continue;
       if (current.unknown) one("review", side, "Unchecked files (" + current.unknown + ")",
         "These could be third-party mods, changes or unreadable files. Compare them separately.", []);
-      const jars = [], wanted = new Set(), libraries = new Set();
+      const jars = [], libraries = [];
       for (const id of current.ids) {
         const f = get(id);
         if (placement[f.role]) {
-          one("review", side, f.role, placement[f.role], [id]);
+          one("review", side, f.role, placement[f.role], [id]).localIssue = true;
           continue;
         }
         const key = f.project + (f.role === "Optional client HUD" ? "-hud" : "");
         if (!seen.has(key)) seen.set(key, { player: [], server: [] });
         seen.get(key)[side].push(id);
-        if (f.role === "Library") libraries.add(f.project);
-        if (f.role === "Mod" || (side === "player" && f.role === "Player mod")) {
+        if (f.role === "Library") libraries.push(id);
+        if (f.role === "Mod" || (side === "player" && (f.role === "Player mod" || f.role === "Optional client HUD"))) {
           jars.push(id);
           platforms.push(f.targets);
-          for (const required of f.libraries) wanted.add(required);
         }
       }
       const workshop = jars.filter(id => get(id).edition);
       const extras = jars.filter(id => get(id).cores);
       if (extras.length && workshop.some(id => get(id).edition === "Complete"))
         one("review", side, "Collections already included",
-          "Complete contains all nineteen collections. Use Complete alone or Core with separate collections. Back up the world before switching.", workshop.concat(extras));
+          "Complete contains all nineteen collections. Use Complete alone or Core with separate collections. Back up the world before switching.", workshop.concat(extras)).localIssue = true;
       else if (extras.length && !workshop.some(id => extras.every(extra => get(extra).cores.includes(id))))
         one("review", side, "Check Grand Workshop Core",
-          "These collections need a matching Core. Pick a common Core in the install planner before using them together.", workshop.concat(extras));
-      const absent = Array.from(wanted).filter(project => !libraries.has(project));
-      if (absent.length) one("review", side, "Check required libraries",
-        "No recognized copy of " + absent.map(id => data.families[id]).join(" or ") + " in this selection. Check your installed versions in the planner.", []);
+          "These collections need a matching Core. Pick a common Core in the install planner before using them together.", workshop.concat(extras)).localIssue = true;
+      contexts.push({side, jars:[...new Set(jars)], libraries:[...new Set(libraries)], unknown:current.unknown});
     }
-    const targets = platforms.length ? platforms.reduce((a,b) => a.filter(value => b.includes(value))) : [];
-    if (platforms.length && !targets.length) add("review", "Different Minecraft versions or loaders",
-      "The selected mod releases have no common version and loader listed. Pick one target for both sides in the planner.");
+    const common = platforms.length ? platforms.reduce((a,b) => a.filter(value => b.includes(value))) : [];
+    // A HUD covering two patches can be narrowed by a recognized library.
+    // Keep the mod target for repairs if the library excludes every patch.
+    const narrowed = common.filter(t => contexts.every(c => c.libraries.every(id =>
+      !get(id).games || get(id).games.includes(t.split("|")[0]))));
+    // Two libraries can each support one of the HUD's patches without sharing any.
+    const split = !narrowed.length && common.length > 1 && contexts.every(c =>
+      c.libraries.every(id => !get(id).games || common.some(t => get(id).games.includes(t.split("|")[0]))));
+    const targets = split ? [] : narrowed.length ? narrowed : common;
+    if (split) add("review", "Libraries for different Minecraft versions",
+      "The selected libraries do not share a Minecraft version. Choose the server’s patch before installing a client HUD.",
+      contexts[0].libraries, contexts[1].libraries).reason = "game";
+    else if (platforms.length && !targets.length) add("review", "Different Minecraft versions or loaders",
+      "The selected mods and client files have no common version and loader listed. Pick one target for both sides in the planner.").reason = "game";
+    const checks = contexts.map(c => checkLibraries(data, c, targets, one));
     for (const { player: p, server: s } of seen.values()) {
       const f = get(p[0] || s[0]);
       const name = f.role === "Library" ? data.families[f.project] : f.name;
@@ -105,14 +204,22 @@
       const guidance = local ? " Keep this on the player only." : "";
       if (p.length > 1 || s.length > 1)
         add("review", name + " · duplicate", "More than one copy on " + (p.length > 1 && s.length > 1 ? "both sides" : p.length > 1 ? "the player" : "the server") +
-          ". Keep one compatible build per side." + guidance, p, s);
-      else if (local)
-        add(s.length ? "review" : "local", name + (s.length ? " · remove from server" : " · player only"),
-            (f.role === "Player mod" ? "This mod runs on the client." : "This optional HUD belongs with the server plugin.") + guidance, p, s);
-      else if (f.role === "Library")
-        add("libraries", name + (p[0] === s[0] ? " · same file" : " · check versions"),
-          p[0] === s[0] ? "Check that this build meets the mods’ requirements." :
+          ". Keep one compatible build per side." + guidance, p, s).localIssue = true;
+      else if (local) {
+        const row = add(s.length ? "review" : "local", name + (s.length ? " · remove from server" : " · player only"),
+          (f.role === "Player mod" ? "This mod runs on the client." : "This optional HUD belongs with the server plugin.") + guidance, p, s);
+        if (s.length) row.localIssue = true;
+      } else if (f.role === "Library") {
+        const ids = [...p, ...s];
+        if (checks.some(c => ids.some(id => c.flagged.has(id)))) continue;
+        const verified = targets.length && contexts.every((c, i) =>
+          c.libraries.filter(id => ids.includes(id)).every(id => checks[i].used.has(id)));
+        const status = !p.length ? "server only" : !s.length ? "player only" :
+          p[0] === s[0] ? "same file" : verified ? "separate files" : "check versions";
+        add("libraries", name + " · " + status,
+          verified ? "The selected library files meet the checked requirements on their respective sides." :
           "Library needs can differ by side. Check each mod’s requirements before copying anything.", p, s);
+      }
       else if (p[0] === s[0]) add("matched", name, "Same release on both sides.", p, s);
       else if (p.length && s.length) {
         const editions = f.edition && f.edition !== get(s[0]).edition;

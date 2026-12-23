@@ -2,7 +2,7 @@
 <p class="crumbs"><a href="/#projects">Downloads</a> / <a href="/install/">Install planner</a> / Multiplayer</p>
 <header class="pair-head">
   <div><h1>Compare mods</h1>
-  <p>Joining a server? Compare your <strong>mods</strong> folder with the host’s to spot missing files, duplicate JARs and different releases.</p></div>
+  <p>Joining a server? Compare your <strong>mods</strong> folder with the host’s to spot missing mods, duplicate JARs and incompatible libraries.</p></div>
   <svg class="pair-art" viewBox="0 0 360 112" fill="none" stroke="#183f32" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <g fill="#e1e9cf" stroke="none"><path d="M24 92Q72 44 117 74T210 65T340 93Z"/><circle cx="216" cy="33" r="18" fill="#efc499"/></g>
     <path d="M13 95h333M63 101h42m172 0h31m-177-6v-8l-5-4m5 7 6-7m99 12v-8l6-6m-6 10-5-7"/>
@@ -73,13 +73,15 @@
 </section>
 <section id="pair-exact" hidden aria-label="Compared with the pack" aria-live="polite"></section>
 <p id="pair-status" role="status"></p>
+<div id="pair-preview" hidden></div>
 <section id="pair-results" hidden aria-labelledby="pair-title">
   <div class="pair-heading"><h2 id="pair-title">Comparison</h2><span id="pair-platform"></span></div>
-  <p id="pair-scope">This compares selected files. Matching files alone can’t confirm that you can join. Check dependencies, loader versions and settings in the <a href="/install/#check">install planner</a>.</p>
+  <p id="pair-scope">Even identical mods can need a different library. Check the game, loader and remaining dependencies in the <a href="/install/#check">install planner</a>.</p>
   <div id="pair-rows"></div>
 </section>
 <details class="pair-info"><summary>Which files should I choose?</summary>
   <p>Select the JARs in your instance’s <strong>mods</strong> folder, including libraries. The host can do the same for the server’s mods folder, then share the server list in a message. Paste that list on the server side here. Compare up to 512 files per side.</p>
+  <p>Include Fabric API or other required libraries in each list. The checker uses known file versions to flag conflicts and links to a replacement when it can identify a suitable file. Review unchecked files separately. Matching files alone can’t confirm that you can join.</p>
   <p>This page checks size and SHA-256 against Pixistone’s public releases and the libraries in the planner. Files are never opened as programs. Other mods and unreadable files count as unchecked. A pasted list reports what someone shared and can’t verify their device.</p>
   <p>Use the <a href="/server-plugins/">server plugin guide</a> for Bukkit, Spigot or Paper. If you have a modpack, import the profile before comparing files. Back up your world before changing a server’s mods.</p>
 </details>

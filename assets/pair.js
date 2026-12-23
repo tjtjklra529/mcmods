@@ -13,15 +13,22 @@
     parent.append(node);
     return node;
   }
-  function section(group, title, rows) {
+  function section(group, title, rows, host = el("rows")) {
     if (!rows.length) return;
-    const block = append(el("rows"), "section", "", "pair-group " + group);
+    const block = append(host, "section", "", "pair-group " + group);
     append(block, "h3", title + " (" + rows.length + ")");
     for (const row of rows) {
       const item = append(block, "article");
       const summary = append(item, "div");
       append(summary, "h4", row.title);
       append(summary, "p", row.advice);
+      const fix = data.files[row.repair];
+      if (fix?.role === "Library") {
+        const a = append(summary, "a", "View " + fix.name + " on CurseForge", "pair-fix");
+        a.href = fix.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
       for (const side of M.sides) {
         if (!row[side].length) continue;
         const column = append(item, "div", "", "column-" + side);
@@ -108,6 +115,9 @@
     renderPack();
     el("results").hidden = true;
     el("rows").replaceChildren();
+    const preview = el("preview");
+    preview.hidden = true;
+    preview.replaceChildren();
     const filled = M.sides.filter(s => selections[s]);
     const busy = M.sides.some(s => active[s]);
     demo.hidden = reset.hidden = true;
@@ -115,15 +125,30 @@
     else demo.hidden = false;
     if (busy || !filled.length) { status.textContent = ""; return; }
     if (filled.length === 1) {
-      status.textContent = "Add the " + (selections.player ? "server" : "player") + " files or paste a list to compare.";
+      // Check the available files right away. Missing peers are expected here.
+      const empty = {ids: [], unknown: 0};
+      const partial = M.compare(data, {player: selections.player || empty, server: selections.server || empty});
+      const issues = partial.rows.review.filter(row => row.reason || row.localIssue);
+      const notice = issues.length ? issues.length + " to review · " : "";
+      status.textContent = notice + "Add the " + (selections.player ? "server" : "player") + " files or paste a list to compare.";
+      if (issues.length) {
+        section("review", "Check this selection", issues, preview);
+        preview.hidden = false;
+      }
       return;
     }
     const { rows, targets } = M.compare(data, selections);
     const example = selections.player.example || selections.server.example;
     const intro = example ? "Example · " : "";
     const count = rows.matched.length;
-    status.textContent = intro + (count ? count + " matching mod" + (count === 1 ? "" : "s") : "No shared mod matches") +
-      (rows.review.length ? " · " + rows.review.length + " to review" : "") + (rows.local.length ? " · " + rows.local.length + " player only" : "");
+    const parts = [count ? count + " matching mod" + (count === 1 ? "" : "s") : "No shared mod matches"];
+    if (rows.review.length) {
+      const review = rows.review.length + " to review";
+      if (rows.review.some(row => row.reason)) parts.unshift(review);
+      else parts.push(review);
+    }
+    if (rows.local.length) parts.push(rows.local.length + " player only");
+    status.textContent = intro + parts.join(" · ");
     if (packs.value && !example) {
       status.textContent += " between player and server";
       if (el("exact").querySelector('[data-state="different"]'))
@@ -132,6 +157,10 @@
         status.textContent += " · Review the extra files against the pack.";
     }
     el("platform").textContent = targets.map(x => x.split("|").join(" · ")).join(" / ");
+    const planner = el("scope").querySelector("a");
+    const [game, loader] = targets.length === 1 ? targets[0].split("|") : [];
+    planner.href = game && loader ?
+      "/install/?" + new URLSearchParams({game, loader}) + "#check" : "/install/#check";
     section("review", "Review first", rows.review);
     section("matched", "Matching mods", rows.matched);
     section("local", "Player only", rows.local);

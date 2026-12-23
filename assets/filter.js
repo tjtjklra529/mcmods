@@ -573,6 +573,64 @@
   const pluginPlanner = document.querySelector('[data-plugin-planner]');
   const room = document.querySelector('[data-room-link]');
   const trip = document.querySelector('[data-packing-link]');
+  const serverGuide = guideHeader && serverProject.test(guideHeader.pathname) &&
+    guideHeader.pathname.replace('/mods/', '/projects/') === location.pathname ? guideHeader : null;
+  let guideChoices = [];
+  function serverFileGuide(row, game, loader) {
+    for (const link of guideChoices) link.remove();
+    guideChoices = [];
+    serverGuide.hidden = false;
+    if (!row || !/^file-\d+$/.test(row.id)) return;
+    const id = row.id.slice(5);
+    const slug = serverGuide.pathname.split('/')[2];
+    const role = row.dataset.role;
+    const hud = role === 'Optional client HUD';
+    const cinder = slug === 'cinder-tyrant-server-edition';
+    if (cinder ? !hud && role !== 'Resource pack' :
+        role !== 'Primary' && !(slug === 'heedless-horticulture-server-edition' && role === 'Resource pack')) return;
+
+    // An obsolete artwork ZIP has its own format warning. Never describe it as the current pair.
+    const warning = row.querySelector('a[data-outfit][href*="oldpack="]');
+    if (warning && new URL(warning.href).searchParams.get('oldpack') === id) {
+      serverGuide.href = warning.href;
+      return;
+    }
+    const check = cinder && row.querySelector('a[href*="ctFile=' + id + '"][href$="#check-your-pack"]');
+    if (cinder && !check) return;
+    const versions = new Map();
+    for (const [mc,engine] of fileSetups(row)) {
+      if ((game && mc !== game) || (loader && engine !== loader)) continue;
+      if (!hud && !serverPairs.includes(mc + '~' + engine)) continue;
+      if (!versions.has(mc)) versions.set(mc, new Set());
+      versions.get(mc).add(engine);
+    }
+    for (const [mc,engines] of versions) {
+      const target = new URL(serverGuide.pathname, serverGuide.origin);
+      target.searchParams.set('mc', mc);
+      // The client HUD loader is independent of the server platform.
+      const platform = loader || (role === 'Primary' && pluginPlanner && engines.size === 1 ? [...engines][0] : '');
+      if (!hud && platform) target.searchParams.set('loader', platform === 'Bukkit' ? 'CraftBukkit' : platform);
+      if (check) {
+        target.searchParams.set('ctFile', id);
+        target.hash = 'check-your-pack';
+      }
+      if (versions.size === 1) {
+        serverGuide.href = target.href;
+        return;
+      }
+      // A shared file can need different artwork or libraries on each game.
+      const link = document.createElement('a');
+      link.className = serverGuide.className;
+      link.textContent = 'Guide · ' + mc;
+      link.href = target.href;
+      link.dataset.serverGuideFile = id;
+      guideChoices.push(link);
+    }
+    if (guideChoices.length) {
+      serverGuide.hidden = true;
+      serverGuide.after(...guideChoices);
+    }
+  }
   // These guides have a file picker for earlier releases as well as today's builds.
   // Leave ordinary game/loader searches on the general setup guide.
   function pinFileGuide(row, game, loader) {
@@ -595,10 +653,15 @@
     return true;
   }
   function fileActions(game, loader, edition, conflict, fileSearch) {
-    if (!projectInstaller && !pluginPlanner) return;
-    const visible = rows.filter(row => !row.hidden && row.dataset.role === 'Primary');
+    if (!projectInstaller && !pluginPlanner && !serverGuide) return;
+    const matches = rows.filter(row => !row.hidden);
+    const visible = matches.filter(row => row.dataset.role === 'Primary');
     const anchor = /^#file-\d+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
     const pinned = anchor && !anchor.hidden && rows.includes(anchor);
+    if (serverGuide) {
+      const exact = pinned ? anchor : fileSearch && matches.length === 1 ? matches[0] : null;
+      serverFileGuide(conflict ? null : exact, game, loader);
+    }
     const chosen = pinned ? anchor : visible.length === 1 ? visible[0] : null;
     const player = chosen?.dataset.role === 'Primary' && !conflict;
     const exactGuide = player && (pinned || fileSearch) && pinFileGuide(chosen, game, loader);
@@ -953,7 +1016,7 @@
   let filteredFile;
   window.addEventListener('hashchange', () => {
     filteredFile = null;
-    if (projectInstaller || pluginPlanner) filter(false);
+    if (projectInstaller || pluginPlanner || serverGuide) filter(false);
   });
   form.hidden = false;
   filter(false);

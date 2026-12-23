@@ -6,19 +6,34 @@
   const action = document.querySelector('a[data-server-plan="hunt"]');
   if (!form || !action) return;
   const initial = action.getAttribute('href');
-  const plans = [...document.querySelectorAll('a[data-hunt]')].map(link => ({
-    row: link.closest('[data-record]'), link, original: link.getAttribute('href')
-  }));
+  const practice = document.querySelector('.project-head .action-set a[href^="/dodge/"]');
+  const initialPractice = practice?.getAttribute('href');
+  const plans = [...document.querySelectorAll('a[data-hunt]')].map(link => {
+    const row = link.closest('[data-record]');
+    const dodge = row.querySelector('a[data-dodge]');
+    return {row, link, original:link.getAttribute('href'),
+      drill:dodge?.dataset.dodge === link.dataset.hunt ? dodge.getAttribute('href') : null};
+  });
+
+  function header(link, href) {
+    if (!link) return;
+    link.hidden = !href;
+    if (!href) link.removeAttribute('href');
+    else if (link.getAttribute('href') !== href) link.setAttribute('href',href);
+  }
 
   function update() {
     // filter.js publishes the currently resolved selection on the form.
     if (!form.dataset.serverFilter) return;
     const {game, server: loader, conflict} = JSON.parse(form.dataset.serverFilter);
     const filtered = Boolean(game || loader);
-    let first, stable, matches = 0;
-    for (const {row, link, original} of plans) {
+    const anchor = /^#file-\d+$/.test(location.hash) ? location.hash.slice(1) : '';
+    let first, stable, pinned, matches = 0;
+    for (const plan of plans) {
+      const {row, link, original} = plan;
       const data = row.dataset;
       const match = !conflict && !row.hidden && data.role === 'Primary' &&
+        row.id === 'file-' + link.dataset.hunt &&
         (!game || data.game.split('|').includes(game)) &&
         (!loader || data.loader.split('|').includes(loader)) &&
         (!data.pairs || !game || !loader || data.pairs.split('|').includes(game+'~'+loader));
@@ -32,16 +47,21 @@
       if (link.getAttribute('href') !== href) link.setAttribute('href',href);
       if (!match) continue;
       matches++;
+      if (row.id === anchor) pinned = plan;
       // The project builder orders primary files by date, newest first.
-      first ||= href;
-      if (data.channel === 'Release') stable ||= href;
+      first ||= plan;
+      if (data.channel === 'Release') stable ||= plan;
     }
-    action.hidden = !matches;
-    const href = matches && (filtered || matches === 1) ? stable || first : initial;
-    if (action.getAttribute('href') !== href) action.setAttribute('href',href);
+    // A file link can arrive without any filters. Never substitute a newer
+    // release for a selected file, source archive or optional client HUD.
+    const generic = !anchor && !filtered && matches === plans.length && matches > 1;
+    const chosen = anchor ? pinned : stable || first;
+    header(action, generic ? initial : chosen?.link.getAttribute('href'));
+    header(practice, generic ? initialPractice : chosen?.drill);
   }
 
   update();
+  window.addEventListener('hashchange', update);
   for (const event of ['input','change','submit']) form.addEventListener(event, update);
   // Follow the filter's own queued reset after the browser restores the menu defaults.
   form.addEventListener('reset', () => setTimeout(update,0));

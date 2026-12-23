@@ -3,11 +3,24 @@ from collections import defaultdict
 from pathlib import Path
 import hashlib
 import json
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def provider_sets():
+    """Keep the original installer's audited module declarations as a single source."""
+    source = (ROOT / 'assets/install.js').read_text('utf8')
+    def ids(name):
+        match = re.search(r'const ' + name + r' = new Set\(\[([\d,\s]+)\]\)', source)
+        if not match:
+            raise ValueError(f'Recheck installer module declarations for {name}')
+        return {int(n) for n in re.findall(r'\d+', match[1])}
+    return ids('earlyApis'), ids('needsFabricApi')
+
+
 def records(plan, index, site):
+    early, direct = provider_sets()
     targets = defaultdict(list)
     for pair, row in plan['rows'].items():
         for number in row.values():
@@ -29,20 +42,41 @@ def records(plan, index, site):
             info['targets'] = sorted(set(targets[number]))
             requirements = (plan['builds'][str(number)]['required'] if str(number) in plan['builds']
                             else plan['historicalRequirements'][str(number)])
-            info['libraries'] = sorted({plan['libraries'][str(n)]['project'] for n in requirements
-                                        if str(n) in plan['libraries']})
             if number in client:
                 role = 'Player mod'
             if project['id'] == 1700306:
                 info['edition'] = release.get('edition') or 'Original'
             if str(number) in plan['workshopPairs']:
                 info['cores'] = plan['workshopPairs'][str(number)]
+        if role == 'Optional client HUD':
+            hud = plan['serverFiles']['items'][str(number)]
+            pins = plan['hudLibraries'].get(str(number), {})
+            if hud['type'] != 'hud' or (hud['loader'] == 'Fabric' and set(pins) != set(hud['games'])):
+                raise ValueError(f'Recheck HUD targets and libraries for {number}')
+            info['targets'] = [game + '|' + hud['loader'] for game in hud['games']]
+            requirements = pins.values()
+        if role in ('Mod', 'Player mod', 'Optional client HUD'):
+            info['pins'] = sorted({n for n in requirements if str(n) in plan['libraries']})
+            info['libraries'] = sorted({plan['libraries'][str(n)]['project'] for n in info['pins']})
+            if str(number) in plan['apiRules']:
+                info['rule'] = plan['apiRules'][str(number)]
+            if number in direct:
+                info['fabricApi'] = True
+            # Only current mod combinations have been checked with a shared API.
+            if str(number) in plan['builds'] and 306612 in info['libraries']:
+                shared = {t: plan['shared'][t] for t in info['targets'] if t in plan['shared']}
+                if shared:
+                    info['shared'] = shared
         files[number] = dict(info, role=role)
     for value, lib in plan['libraries'].items():
         size, digest = plan['pins'][value]
         assert int(value) not in files
         files[int(value)] = dict(size=size, sha=digest, project=lib['project'], name=lib['name'],
                                  url=lib['details'], role='Library')
+        if value in plan['libraryGames']:
+            files[int(value)]['games'] = plan['libraryGames'][value]
+        if int(value) in early:
+            files[int(value)]['early'] = True
     assert len({f['sha'] for f in files.values()}) == len(files)
     return dict(files=files, families={'306612': 'Fabric API', '634179': 'Quilted Fabric API',
                 '400281': 'Legacy Fabric API', '353426': 'Mo Glass'})

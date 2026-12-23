@@ -8,18 +8,44 @@ const {JSDOM, VirtualConsole} = require('jsdom');
 const read = name => fs.readFileSync(path.resolve(__dirname,'..',name),'utf8');
 const catalog = JSON.parse(read('catalog.json')).projects;
 const data = JSON.parse(read('hunt/index.html').split('id="h-files">')[1].split('</script>')[0]);
+const drills = JSON.parse(read('dodge/index.html').split('id="d-files" type="application/json">')[1].split('</script>')[0]);
 const filter = read('assets/filter.js');
 const script = read('assets/hunt-links.js');
 const revision = crypto.createHash('sha256').update(script).digest('hex').slice(0,12);
 const origin = 'https://mcmods.esmp.app';
 const errors = [];
-const counts = {files:0, platforms:0, links:0, dualGame:0};
+const counts = {files:0, platforms:0, links:0, dualGame:0, anchors:0, secondary:0, visits:0};
 const expected = (id, game, loader) => {
   const params = new URLSearchParams({file:String(id)});
   if (game) params.set('game',game);
   if (loader) params.set('loader',loader);
   return '/hunt/?'+params;
 };
+
+function visit(html,url) {
+  return new JSDOM(html,{url,runScripts:'outside-only',
+    virtualConsole:new VirtualConsole().on('jsdomError',e => errors.push(String(e)))}).window;
+}
+
+// Use the actual File details action. It carries a fragment without a game or loader.
+function fromSearch(slug,page,id) {
+  const home=visit(read('index.html'),origin+'/?q='+id);
+  home.eval(filter);
+  const details=home.document.querySelector('[data-file-match="'+id+'"] a');
+  assert.equal(details.href,origin+slug+'#file-'+id);
+  const project=visit(page,details.href);
+  project.eval(filter);
+  project.eval(script);
+  const head=project.document.querySelector('.project-head .action-set');
+  const hunt=visit(read('hunt/index.html'),head.querySelector('[data-server-plan="hunt"]').href);
+  hunt.eval(read('assets/hunt-core.js'));
+  hunt.eval(read('assets/hunt.js'));
+  assert.equal(hunt.document.getElementById('h-file').value,String(id));
+  assert.equal(hunt.document.getElementById('h-download').href,data[id].download);
+  assert.equal(head.querySelector('a[href^="/dodge/"]').href,origin+'/dodge/?file='+id);
+  for (const w of [hunt,project,home]) w.close();
+  counts.visits++;
+}
 
 async function check(p) {
   const server = p.id === 1823067;
@@ -29,6 +55,7 @@ async function check(p) {
   const src = '<script defer src="/assets/hunt-links.js?v='+revision+'"></script>';
   assert.equal(page.split(src).length,2);
   assert(page.indexOf('/assets/filter.js?') < page.indexOf(src));
+  fromSearch(slug,page,server?10020052:9578516);
   const initial = server ? 'game=1.21.8&loader=Paper' : 'game=1.0&loader=Ornithe+Fabric';
   const w = new JSDOM(page, {
     url:origin+slug+'?'+initial, runScripts:'outside-only',
@@ -37,6 +64,7 @@ async function check(p) {
   const d = w.document;
   const form = d.querySelector('[data-filters]');
   const top = d.querySelector('a[data-server-plan="hunt"]');
+  const practice = d.querySelector('.project-head .action-set a[href^="/dodge/"]');
   const entries = [...d.querySelectorAll('a[data-hunt]')];
   const href = el => el.getAttribute('href');
   const byID = new Map(entries.map(el=>[+el.dataset.hunt,el]));
@@ -46,9 +74,26 @@ async function check(p) {
   counts.files += files.length;
   assert.equal(href(top),generic);
   const original = () => {
-    assert(!top.hidden);
+    assert(!top.hidden && !practice.hidden);
     assert.equal(href(top),generic);
+    assert.equal(href(practice),server ? '/dodge/?edition=server' : '/dodge/');
     for(const f of files) assert.equal(href(byID.get(f.id)),expected(f.id));
+  };
+  const anchor = id => {
+    w.history.replaceState(null,'',id ? '#file-'+id : '#files');
+    w.dispatchEvent(new w.Event('hashchange'));
+  };
+  const picked = (id,game,loader) => {
+    assert(!top.hidden && !practice.hidden);
+    assert.equal(href(top),expected(id,game,loader));
+    assert.equal(href(practice),'/dodge/?file='+id);
+    assert.equal(drills[id][0],Number(server));
+  };
+  const unavailable = () => {
+    for (const action of [top,practice]) {
+      assert(action.hidden);
+      assert.equal(href(action),null);
+    }
   };
   original();
   w.eval(filter);
@@ -69,14 +114,48 @@ async function check(p) {
     original();
   };
   await reset();
+  for (const f of p.files) {
+    anchor(f.id);
+    if (f.role==='Primary') {
+      picked(f.id);
+      counts.anchors++;
+    } else {
+      unavailable();
+      counts.secondary++;
+    }
+  }
+  anchor('999999999');
+  unavailable();
+  anchor(null);
+  original();
+  // Keep the earlier build within the same pair. A conflicting filter hides
+  // it and clears the fragment. Lifting that filter restores the selection.
+  const earlier=server ? 9979357 : 9564570;
+  const olderLoader=server ? 'Paper' : 'Fabric';
+  anchor(earlier);
+  select('1.21.8',olderLoader);
+  picked(earlier,'1.21.8',olderLoader);
+  select('1.21.8',olderLoader,server ? '10227148' : '10231014','input');
+  assert.equal(w.location.hash,'#files');
+  picked(server ? 10227148 : 10231014,'1.21.8',olderLoader);
+  select();
+  picked(earlier);
+  anchor(null);
+  original();
+  const detail = form.elements.namedItem(server?'revival':'heart');
+  detail.value=server?'checked':'craft';
+  detail.dispatchEvent(new w.Event('input',{bubbles:true}));
+  const allowed=files.filter(f=>!byID.get(f.id).closest('[data-record]').hidden);
+  assert(allowed.length>1 && allowed.length<files.length);
+  picked((allowed.find(f=>f.channel==='Release')||allowed[0]).id);
+  await reset();
   const pairs = new Set(files.flatMap(f=>f.gameVersions.flatMap(g=>f.loaders.map(l=>g+'~'+l))));
   for (const pair of pairs) {
     const [game,loader] = pair.split('~');
     select(game,loader);
     const matches = files.filter(f=>f.gameVersions.includes(game)&&f.loaders.includes(loader));
     const choice = matches.find(f=>f.channel==='Release') || matches[0];
-    assert(!top.hidden,pair);
-    assert.equal(href(top),expected(choice.id,game,loader));
+    picked(choice.id,game,loader);
     counts.platforms++;
     for (const f of files) {
       const link = byID.get(f.id);
@@ -101,9 +180,9 @@ async function check(p) {
     select('','','1.21.8 CraftBukkit','input');
     assert.equal(href(top),expected(9984337,'1.21.8','CraftBukkit'));
     select('1.21.8','Spigot','1.21.7','input');
-    assert(top.hidden);
+    unavailable();
     select('1.20.3','Paper');
-    assert(top.hidden);
+    unavailable();
     select('1.21.6','Spigot');
     assert.equal(href(top),expected(9977317,'1.21.6','Spigot'));
     select('1.21.10','Spigot','9980405','submit');
@@ -114,11 +193,17 @@ async function check(p) {
     select('','','9564570','submit');
     assert.equal(href(top),expected(9564570));
     select('1.0','Fabric');
-    assert(top.hidden);
+    unavailable();
     select('','Legacy Fabric');
     assert.equal(href(byID.get(9578489)),expected(9578489,'','Legacy Fabric'));
   }
-  await reset();
+  // Submitting one file pins its fragment. Resetting the search restores
+  // that file, even if a later filter temporarily hid its row.
+  form.reset();
+  await new Promise(resolve=>w.setTimeout(resolve,10));
+  picked(server ? 9980405 : 9564570);
+  anchor(null);
+  original();
   w.close();
 }
 
@@ -128,6 +213,6 @@ async function check(p) {
     else assert(!read('projects/'+p.slug+'/index.html').includes('/assets/hunt-links.js?'));
   }
   assert.deepEqual(errors,[]);
-  assert.deepEqual(counts,{files:184,platforms:152,links:243,dualGame:28});
+  assert.deepEqual(counts,{files:184,platforms:152,links:243,dualGame:28,anchors:184,secondary:85,visits:2});
   console.log(JSON.stringify(counts));
 })().catch(err=>{console.error(err);process.exitCode=1;});
