@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carry &amp; Quarry recipes · Pixistone</title><meta name="description" content="Check the recipe in your Carry &amp; Quarry file. Choose a quantity to see each step, the materials to gather and any leftovers.">
 <link rel="canonical" href="https://mcmods.esmp.app/quarry/"><meta property="og:title" content="Carry &amp; Quarry recipes · Pixistone"><meta property="og:description" content="Check the recipe in your Carry &amp; Quarry file. Choose a quantity to see each step, the materials to gather and any leftovers."><meta property="og:type" content="website"><meta property="og:url" content="https://mcmods.esmp.app/quarry/"><meta property="og:image" content="https://mcmods.esmp.app/assets/covers/carry-quarry.png"><meta property="og:image:alt" content="A red bindle on a stone-laden boat in a flooded quarry.">
-<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/font-override.css"><script src="/assets/font-override.js?v=1e080c3ef8d3"></script><script defer src="/assets/filter.js?v=1d36e3861258"></script><link rel="stylesheet" href="/assets/quarry.css?v=d883e978799b"><script defer src="/assets/quarry.js?v=9f5438e0c70a"></script></head>
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/font-override.css"><script src="/assets/font-override.js?v=1e080c3ef8d3"></script><script defer src="/assets/filter.js?v=1d36e3861258"></script><link rel="stylesheet" href="/assets/quarry.css?v=d883e978799b"><link rel="stylesheet" href="/assets/shard-plan.css?v=dd0bebcf40ab"><script defer src="/assets/shard-odds.js?v=7ed28b14b9f4"></script><script defer src="/assets/shard-plan.js?v=475226f42668"></script><script defer src="/assets/quarry.js?v=0a65dbfd60f4"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap"><a class="wordmark" href="/">Pixistone</a><nav aria-label="Primary"><a href="/#projects" aria-current="location">Downloads</a><a href="https://wiki.mcmods.esmp.app/">Mod guides</a></nav></div></header>
 <main class="wrap" id="main"><p class="crumbs"><a href="/#projects">Downloads</a> / <a href="/projects/carry-quarry/">Carry &amp; Quarry</a> / Recipes</p>
 <article class="quarry">
@@ -34,6 +34,7 @@
           </div>
           <p id="q-tip"></p>
           <p id="q-note" hidden></p>
+          <p id="q-shards" hidden><a id="q-odds-link">Smelting spare Glass Shards? Check the odds</a></p>
           <p><a id="q-guide">Read the field guide</a></p>
         </section>
         <section class="q-right" aria-labelledby="q-title">
@@ -42,6 +43,22 @@
             <p id="q-result" role="status" aria-atomic="true"></p>
           </div>
           <div id="q-plan">
+            <section class="shard-plan" id="shard-plan" aria-labelledby="shard-title" hidden>
+  <div class="shard-heading">
+    <h2 id="shard-title">Glass Shard odds</h2>
+    <label>Target impurities<select id="shard-goal" autocomplete="off"></select></label>
+  </div>
+  <div class="shard-summary" role="status" aria-atomic="true">
+    <strong id="shard-rate"></strong>
+    <span id="shard-caption"></span>
+  </div>
+  <div class="shard-meter" aria-hidden="true"><div id="shard-fill"></div></div>
+  <p id="shard-time"></p>
+  <p class="shard-prompt">Choose a batch size in shards</p>
+  <div class="shard-choices" id="shard-choices"></div>
+  <p class="shard-note">Each shard gets a fresh 1 in 1,000 roll. Times assume one fueled furnace at 20 ticks per second, normal speed and room for the output.</p>
+</section>
+
             <h2 id="q-title">Gather these materials</h2>
             <p id="q-detail"></p>
             <p><a id="q-trip">Start a packing list with this recipe</a></p>

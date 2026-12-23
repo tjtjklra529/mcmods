@@ -254,6 +254,14 @@ Each current Carry & Quarry file links to the [bindle calculator](https://wiki.m
 
 Seven current and thirteen earlier Fabric files can show the untranslated label `item.container.more_items` on older bindles with more than nine stacks. The tip explains how to read the count. It applies only to the inspected files pinned in `tools/installer.py`. Check the packaged tooltip and translations again before adding any new release to that list.
 
+## Glass Shard smelting
+
+Try [1,000 Glass Shards](https://mcmods.esmp.app/quarry/?file=9856531&recipe=amorphous_impurity&amount=1000). Each completed furnace operation consumes one shard. A batch that size has a 63.23% chance of producing at least one Amorphous Impurity. Change the target to two and choose 90% to set the batch to 3,889 shards. Open the packing list to subtract shards you already have.
+
+The recipe and packing list use the same independent 1 in 1,000 roll for all 40 reviewed files. Each roll takes 200 cook ticks at normal speed. Cooking times assume continuous fuel, free output space and 20 ticks per second. The target stays in the shared link. Recipe quantities still stop at 4,096 except for Glass Shard attempts, which allow 100,000. Review the furnace handler and recipe in any new file before extending the list.
+
+Run node tools/check-shard-odds.cjs with jsdom after rebuilding the pages.
+
 ## Plan a Carry & Quarry trip
 
 Changing the installed file clears the recipe search and keeps the selected recipe and quantity. For example, [Ceramic Cream](https://mcmods.esmp.app/quarry/?file=9856531&recipe=ceramic_cream&amount=17) needs Leaf Litter in #9856531 and leaves in #9860852. When a file lacks a recipe, the page names it and pauses the calculation. Switch back to restore it or choose another recipe.

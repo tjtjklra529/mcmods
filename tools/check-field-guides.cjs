@@ -37,7 +37,7 @@ function page(route,scripts) {
 }
 
 {
-  const open=page('quarry/',['quarry']);
+  const open=page('quarry/',['shard-odds','shard-plan','quarry']);
   const {w,$,set}=open();
   const chapters={
     rope_ladder:'plan-your-descent',bindle:'craft-your-first-bindle',

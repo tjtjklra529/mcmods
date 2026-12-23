@@ -21,6 +21,8 @@ const errors=[];
 function visit(query) {
   const virtualConsole=new VirtualConsole().on('jsdomError',e=>errors.push(String(e)));
   const w=new JSDOM(Html,{url:base+'/quarry/?'+query,runScripts:'outside-only',virtualConsole}).window;
+  w.eval(read('assets/shard-odds.js'));
+  w.eval(read('assets/shard-plan.js'));
   w.eval(read('assets/quarry.js'));
   const $=n=>w.document.getElementById('q-'+n);
   function set(n,value) {

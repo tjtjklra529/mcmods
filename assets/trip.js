@@ -12,7 +12,20 @@
   ];
   const parsed = api.decode(data,location.search);
   if (!parsed) { $('bad-link').hidden=false; return; }
-  let {file,orders,stock} = parsed;
+  let {file,orders,stock,goal} = parsed;
+  const batch=window.installShardPlan(n=>{
+    if (!canRebuild() || n===goal) return;
+    remember();
+    goal=n;
+    refresh();
+  },n=>{
+    if (!canRebuild() || n===orders.get(api.impurity)) return;
+    remember();
+    orders.set(api.impurity,n);
+    const box=$('orders').querySelector('[data-key="'+api.impurity+'"]');
+    box.value=n;
+    refresh();
+  });
   if (!new URLSearchParams(location.search).has('file')) orders = new Map(Object.entries(kits[0][1]));
   let book = data.sets[file.book], previous=null, version=0, clipboard='', url='';
   // An unsubmitted recipe is independent of the orders already in the list.
@@ -55,10 +68,16 @@
       el.alt=''; el.src=img.src;
     }
   }
+  function recipeLink(key,n) {
+    const params=new URLSearchParams({file:file.id,recipe:key,amount:n});
+    if (key===api.impurity && goal>1) params.set('goal',goal);
+    return '/quarry/?'+params;
+  }
   function recipe(parent,key,n,label) {
     const a=put(parent,'a',label);
-    a.href='/quarry/?'+new URLSearchParams({file:file.id,recipe:key,amount:n<=4096?n:1});
-    if (n>4096) {
+    const tooMany=n>api.limit(key);
+    a.href=recipeLink(key,tooMany?1:n);
+    if (tooMany) {
       // The book accepts up to 4,096 requested pieces. Show the real total
       // separately so opening one batch can't silently replace that number.
       a.before(label+' · ');
@@ -104,6 +123,7 @@
   }
   function labelUnit() {
     const recipe=book[$('item').value];
+    $('amount').max=api.limit($('item').value);
     $('unit').textContent=recipe?.kind==='chance'?'Attempts':'Qty';
     $('add').querySelector('button').disabled=!recipe;
     if (recipe) {
@@ -116,7 +136,7 @@
     }
   }
   function remember() {
-    previous={file,orders:new Map(orders),stock:new Map(stock),draft,amount:$('amount').value};
+    previous={file,orders:new Map(orders),stock:new Map(stock),draft,amount:$('amount').value,goal};
     $('undo').hidden=false;
   }
   function num(parent,label,n,low,high) {
@@ -155,14 +175,14 @@
       const text=put(row,'div');
       const a=recipe(text,k,n,title(k));
       const note=put(text,'small');
-      const input=num(row,'Quantity for '+title(k),n,1,4096);
+      const input=num(row,'Quantity for '+title(k),n,1,api.limit(k));
       input.dataset.key=k;
       function update() {
         const r=book[k], want=orders.get(k);
         const size=r.yieldCount;
         note.textContent=r.kind==='chance'?'One roll per shard. No guaranteed drop.':
           size>1?'Makes '+size+' per batch':names[r.kind];
-        a.href='/quarry/?'+new URLSearchParams({file:file.id,recipe:k,amount:want});
+        a.href=recipeLink(k,want);
       }
       input.addEventListener('input',()=>{
         if (valid(input)) {
@@ -186,6 +206,7 @@
     }
   }
   function render(message='') {
+    if (!orders.has(api.impurity)) goal=1;
     const before=stock.size, keep=api.plan(book,orders).eligible;
     for (const id of stock.keys()) if (!keep.has(id)) stock.delete(id);
     if (stock.size!==before) message+=' Removed supplies that no longer apply.';
@@ -258,13 +279,20 @@
     $('supplies').classList.toggle('trip-invalid',!!broken);
     showProblem(broken);
     if (broken) {
+      batch(0);
       $('progress').textContent='Fix the highlighted count to update your list.';
       $('bar').style.width='0%';
       say('extra');
       return;
     }
     const p=api.plan(book,orders,stock);
-    const path=api.encode(file.id,orders,stock);
+    const attempts=orders.get(api.impurity);
+    const estimate=batch(attempts,goal);
+    if (attempts) {
+      const box=$('orders').querySelector('[data-key="'+api.impurity+'"]');
+      box.closest('.trip-order').querySelector('a').href=recipeLink(api.impurity,attempts);
+    }
+    const path=api.encode(file.id,orders,stock,goal);
     history.replaceState(null,'',path);
     url=new URL(path,location.origin).href;
     syncRows(p);
@@ -308,7 +336,7 @@
       const params=new URLSearchParams({mc:file.game,loader:file.loader,file:file.id});
       put(row,'a','Plan your descent').href='https://wiki.mcmods.esmp.app/mods/carry-quarry/?'+params+'#plan-your-descent';
     }
-    tip(keys.has('amorphous_impurity'),'Each Glass Shard has a 1 in 1,000 chance of an impurity. You may get none.');
+    if (estimate) lines.push(estimate,'One independent 1 in 1,000 roll per shard. You may get none.');
     tip(keys.has('ceramic_cream'),book.ceramic_cream.slots.includes('#minecraft:leaves')?
       'Use leaf blocks for Ceramic Cream in this file.':'Use Leaf Litter for Ceramic Cream in this file.');
     tip(keys.has('petrified_steel_block'),'Place Petrified Steel carefully. It is unbreakable in ordinary Survival play.');
@@ -359,8 +387,8 @@
     if (!Object.hasOwn(book,k)) { labelUnit(); return; }
     draft=k;
     const total=(orders.get(k)||0)+n;
-    if (!valid(input) || total>4096) {
-      say('pick-error','Use a whole number. Each recipe can have 1 to 4,096 in the list.');
+    if (!valid(input) || total>api.limit(k)) {
+      say('pick-error','Use a whole number. The total for this recipe must be between 1 and '+api.limit(k).toLocaleString('en-US')+'.');
       return;
     }
     remember(); orders.set(k,total);
@@ -369,7 +397,7 @@
   });
   $('undo').addEventListener('click',()=>{
     if (!previous || !canRebuild()) return;
-    ({file,orders,stock,draft}=previous);
+    ({file,orders,stock,draft,goal}=previous);
     $('amount').value=previous.amount;
     previous=null;
     $('undo').hidden=true;

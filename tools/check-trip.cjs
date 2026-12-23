@@ -20,6 +20,8 @@ const js=read('assets/trip-core.js'),ui=read('assets/trip.js'),recipeJS=read('as
 function open(query,single=false) {
   const virtualConsole=new VirtualConsole().on('jsdomError',e=>errors.push(String(e)));
   const w=new JSDOM(single?read('quarry/index.html'):html,{url:base+(single?'/quarry/':root)+query,runScripts:'outside-only',virtualConsole}).window;
+  w.eval(read('assets/shard-odds.js'));
+  w.eval(read('assets/shard-plan.js'));
   if (single) w.eval(recipeJS);
   else { w.eval(js); w.eval(ui); }
   const $=id=>w.document.getElementById(id);
@@ -33,7 +35,7 @@ function open(query,single=false) {
 function round(file,orders,stock) {
   const text=api.encode(file.id,orders,stock);
   const parsed=api.decode(data,new URL(text,base).search);
-  assert.deepEqual(parsed,{file,orders,stock});
+  assert.deepEqual(parsed,{file,orders,stock,goal:1});
   report.maxLink=Math.max(report.maxLink,text.length);
   report.roundTrips++;
 }

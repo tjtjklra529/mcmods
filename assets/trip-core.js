@@ -7,6 +7,8 @@
 })(globalThis, () => {
   'use strict';
   const slag = 'carryandquarry:slag';
+  const impurity = 'amorphous_impurity';
+  const limit = key => key===impurity ? 100000 : 4096;
   const add = (map, key, n) => { if (n) map.set(key, (map.get(key) || 0) + n); };
   function producers(book) {
     const via = new Map();
@@ -36,7 +38,7 @@
       sorted.push(k);
     }
     for (const [k,n] of orders) {
-      if (!Object.hasOwn(book,k) || !Number.isInteger(n) || n < 1 || n > 4096) return null;
+      if (!Object.hasOwn(book,k) || !Number.isInteger(n) || n < 1 || n > limit(k)) return null;
     }
     for (const [id,n] of stock) {
       if (typeof id !== 'string' || !Number.isInteger(n) || n < 0 || n > 999999) return null;
@@ -97,17 +99,18 @@
 
   // Names in shared links are recipe keys and ingredient IDs from the selected
   // release. Never infer a different game version from a partial list.
-  function encode(file,orders,stock) {
+  function encode(file,orders,stock,goal=1) {
     const params = new URLSearchParams({file:String(file)});
     const pairs = map => [...map].filter(([,n])=>n>0).map(([k,n])=>k+'~'+n).join(',');
     if (orders.size) params.set('make',pairs(orders));
     const have = pairs(stock);
     if (have) params.set('have',have);
+    if (orders.has(impurity) && goal>1) params.set('goal',goal);
     return '/quarry/trip/?'+params;
   }
   function decode(data,query) {
     const params = new URLSearchParams(query);
-    const exact = ['make','have','file'];
+    const exact = ['make','have','file','goal'];
     if (query.length > 10000 || exact.some(k=>params.getAll(k).length>1)) return null;
     const id = params.get('file');
     if (!id && (params.has('make') || params.has('have') || params.has('file'))) return null;
@@ -123,11 +126,13 @@
       }
       return values;
     }
-    const orders = parse('make',4096), stock = parse('have',999999);
+    const orders = parse('make',limit(impurity)), stock = parse('have',999999);
     if (!orders || !stock) return null;
+    const goal=Number(params.get('goal') ?? 1);
+    if (params.has('goal') && (!orders.has(impurity) || !/^[1-9]\d?$/.test(params.get('goal')) || goal>64)) return null;
     const result = plan(data.sets[file.book],orders,stock);
     if (!result || [...stock.keys()].some(id=>!result.eligible.has(id))) return null;
-    return {file,orders,stock};
+    return {file,orders,stock,goal};
   }
-  return {plan,encode,decode};
+  return {plan,encode,decode,limit,impurity};
 });

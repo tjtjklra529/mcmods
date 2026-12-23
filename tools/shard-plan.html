@@ -1,0 +1,15 @@
+<section class="shard-plan" id="shard-plan" aria-labelledby="shard-title" hidden>
+  <div class="shard-heading">
+    <h2 id="shard-title">Glass Shard odds</h2>
+    <label>Target impurities<select id="shard-goal" autocomplete="off"></select></label>
+  </div>
+  <div class="shard-summary" role="status" aria-atomic="true">
+    <strong id="shard-rate"></strong>
+    <span id="shard-caption"></span>
+  </div>
+  <div class="shard-meter" aria-hidden="true"><div id="shard-fill"></div></div>
+  <p id="shard-time"></p>
+  <p class="shard-prompt">Choose a batch size in shards</p>
+  <div class="shard-choices" id="shard-choices"></div>
+  <p class="shard-note">Each shard gets a fresh 1 in 1,000 roll. Times assume one fueled furnace at 20 ticks per second, normal speed and room for the output.</p>
+</section>

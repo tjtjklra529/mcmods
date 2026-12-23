@@ -1,8 +1,10 @@
 // Menu keys are recipe paths. A single block can have two different furnace recipes.
 (() => {
   'use strict';
+  const impurity='amorphous_impurity';
+  const limit=key=>key===impurity?100000:4096;
   function plan(book, key, amount) {
-    if (!Object.hasOwn(book, key) || !Number.isInteger(amount) || amount < 1 || amount > 4096) return null;
+    if (!Object.hasOwn(book, key) || !Number.isInteger(amount) || amount < 1 || amount > limit(key)) return null;
     const root = book[key];
     const chance = root.kind === 'chance';
     const rounds = chance ? amount : Math.ceil(amount / root.yieldCount);
@@ -42,7 +44,11 @@
   const file = $('file'), item = $('item'), amount = $('amount'), search = $('search');
   const files = data.files;
   const params=new URLSearchParams(location.search);
-  const ambiguous=['file','recipe','amount'].some(k=>params.getAll(k).length>1);
+  const badGoal=params.has('goal') && (params.get('recipe')!==impurity ||
+    !/^[1-9]\d?$/.test(params.get('goal')) || Number(params.get('goal'))>64);
+  const ambiguous=badGoal || ['file','recipe','amount','goal'].some(k=>params.getAll(k).length>1);
+  let goal=ambiguous ? 1 : Number(params.get('goal') ?? 1);
+  const batch=window.installShardPlan(n=>{goal=n;show();},n=>{amount.value=n;show();});
   // Keep the intended key even while the selected release has no such recipe.
   let wanted=ambiguous ? '' : params.get('recipe') ?? 'steel_ingot';
   const labels = {
@@ -120,6 +126,10 @@
       const id = slots[i];
       const slot = put(grid,'span');
       if (!id) continue;
+      if (key===impurity && picture(slot,id)) {
+        slot.title=name(id);
+        continue;
+      }
       slot.dataset.swatch = keys.indexOf(id);
       slot.textContent = String.fromCharCode(65+keys.indexOf(id));
       slot.title = name(id);
@@ -129,6 +139,7 @@
       const row = put($('cost'),'li');
       const badge=put(row,'span',String.fromCharCode(65+i));
       badge.dataset.swatch = i;
+      if (key===impurity && grid.querySelector('img')) badge.hidden=true;
       badge.setAttribute('aria-hidden','true');
       put(row,'b',costs.get(id)+' × '); row.append(name(id));
     });
@@ -153,7 +164,7 @@
     } else if (kind === 'smelting') {
       hint = 'Smelt one block per operation. Allow 200 ticks per block and bring fuel.';
     } else if (kind === 'chance') {
-      hint = 'One attempt uses one Glass Shard and takes 200 ticks. Each attempt has a 1 in 1,000 chance of producing an impurity. Bring fuel.';
+      hint = 'Smelt one Glass Shard per attempt. It takes 200 ticks at normal speed. The shard is consumed even if the furnace produces nothing.';
     }
     let note = '';
     if (key === 'rope_ladder' && kind === 'crafting_shapeless') {
@@ -182,13 +193,18 @@
     if (key==='bindle' && qty) params.set('bindles',qty);
     $('guide').href = 'https://wiki.mcmods.esmp.app/mods/carry-quarry/?'+params+'#'+anchor;
   }
-  function url(key,n) {
+  function url(key,n,target=goal) {
     const params=new URLSearchParams({file:file.value,recipe:key,amount:n});
+    if (key===impurity && target>1) params.set('goal',target);
     return location.pathname+'?'+params;
   }
   let copyText = '', revision = 0;
   function show(update=true) {
     const f=selected(), key=item.value, book=data.sets[f?.book], r=book?.[key];
+    if (key!==impurity) batch(0);
+    $('shards').hidden=key!=='steel_ingot';
+    $('odds-link').removeAttribute('href');
+    if (key==='steel_ingot') $('odds-link').href=url(impurity,1000,1);
     text('copied',''); $('manual').hidden=true; revision++;
     $('error').hidden = !!r;
     $('recipe').hidden = !r;
@@ -201,7 +217,8 @@
     copyText='';
     if (!r) {
       const source=Object.values(data.sets).find(set=>Object.hasOwn(set,wanted));
-      text('error', !update && ambiguous ? 'This link repeats a file, recipe or quantity. Choose your installed file and recipe again.' :
+      text('error', !update && (badGoal || params.getAll('goal').length>1) ? 'Choose a single impurity target between 1 and 64 for Glass Shard smelting.' :
+        !update && ambiguous ? 'This link repeats a file, recipe or quantity. Choose your installed file and recipe again.' :
         !f ? 'Choose the exact file you installed.' :
         !item.options.length ? 'No matching recipes in this file. Try another item or ingredient.' :
         source ? title(source[wanted])+' has no mod recipe in #'+f.id+'. Choose another recipe or switch back to a file that has it.' :
@@ -211,6 +228,7 @@
         location.pathname+(f?'?file='+f.id:''));
       return;
     }
+    amount.max=limit(key);
     const qty = amount.valueAsNumber, p=plan(book,key,qty);
     text('station',names[r.kind]); text('name',name(r.out));
     $('icon').replaceChildren();
@@ -226,12 +244,15 @@
     text('label',r.kind==='chance'?'How many attempts?':'How many do you need?');
     $('plan').hidden=!p;
     if (!p) {
-      text('result','Use a whole number from 1 to 4,096.');
+      batch(0);
+      text('result','Use a whole number from 1 to '+limit(key).toLocaleString('en-US')+'.');
       if (update) history.replaceState(null,'',url(key,amount.value));
       return;
     }
     $('copy').disabled=$('share').disabled=false;
-    $('trip').href='/quarry/trip/?'+new URLSearchParams({file:file.value,make:key+'~'+qty});
+    const trip=new URLSearchParams({file:file.value,make:key+'~'+qty});
+    if (key===impurity && goal>1) trip.set('goal',goal);
+    $('trip').href='/quarry/trip/?'+trip;
     if (update) history.replaceState(null,'',url(key,qty));
     const message = p.chance ? qty+' attempt'+(qty===1?'':'s')+'. You may get none.' :
       'Makes '+p.output+' in '+p.rounds+(p.rounds===1?' batch':' batches')+(p.output>qty?' · '+(p.output-qty)+' extra':'');
@@ -240,6 +261,7 @@
       (p.chance||r.kind==='smelting'?'Furnace fuel is separate.':'Totals for the quantity above.'));
     $('list').replaceChildren();
     const checklist = [name(r.out)+' · '+f.loader+' '+f.game+' #'+f.id,message,$('detail').textContent];
+    if (key===impurity) checklist.push(batch(qty,goal));
     for (const [id,n] of p.goods) {
       const row=put($('list'),'li');
       row.dataset.id = id;

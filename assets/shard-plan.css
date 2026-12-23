@@ -1,0 +1,42 @@
+#q-diagram.q-line img { width: 2.85rem; image-rendering: pixelated; }
+#q-cost li:has(> span[hidden]) { padding-left: 0; }
+.shard-plan {
+  margin: 0 0 1.65rem; padding: 1.12rem clamp(.9rem,2vw,1.35rem);
+  background: var(--tint); border-radius: .45rem;
+  font-variant-numeric: tabular-nums; container-type: inline-size;
+}
+.trip .shard-plan { margin: 1.3rem 0 0; }
+.shard-heading, .shard-summary {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1rem;
+}
+.shard-heading { justify-content: space-between; }
+.shard-heading h2 { font-size: 1.35rem; letter-spacing: -.02em; }
+#shard-plan label { display: flex; align-items: center; gap: .55rem; }
+#shard-goal { margin: 0; height: 2.6rem; width: 4.65rem; padding: .3rem .5rem; }
+.shard-summary { margin-top: .9rem; font-weight: 650; }
+#shard-caption { flex: 1 1 10rem; line-height: 1.35; }
+#shard-rate { font-size: 2.12rem; line-height: 1.15; letter-spacing: -.045em; color: var(--forest); }
+.shard-meter { margin: .85rem 0 .45rem; height: .55rem; border-radius: .3rem; background: #c4cfb8; overflow: hidden; }
+#shard-fill { height: 100%; background: var(--forest); }
+#shard-time { font-size: .94rem; }
+.shard-prompt { margin: 1rem 0 .5rem; font-weight: 700; }
+.shard-choices { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .4rem; }
+.shard-choices button {
+  font: inherit; background: var(--card); color: var(--forest); text-align: center;
+  line-height: 1.35; border: 1px solid #87977d; padding: .46rem .15rem; border-radius: .3rem;
+}
+.shard-choices b, .shard-choices span { display: block; }
+.shard-choices button:hover { background: var(--lime); border-color: var(--forest); }
+.shard-choices button.shard-selected { background: var(--forest); color: var(--card); }
+.shard-choices .shard-selected b { color: var(--lime); }
+.shard-note { margin-top: .86rem; font-size: .9rem; color: var(--muted); line-height: 1.45; }
+@container (max-width: 22rem) {
+  .shard-choices { grid-template-columns: 1fr 1fr; }
+  .shard-choices button { display: flex; flex-wrap: wrap; justify-content: space-around; gap: .22rem; padding: .65rem .16rem; }
+  .shard-summary { gap: .35rem; }
+}
+@media (max-width: 51rem) { .trip .shard-plan { margin-top: 0; } }
+.trip-order:has([data-key="amorphous_impurity"]) input { appearance: textfield; padding-inline: .18rem; }
+@media (max-width: 44rem) {
+  .trip-order:has([data-key="amorphous_impurity"]) { grid-template-columns: 2rem minmax(0,1fr) 5rem 1.85rem; }
+}

@@ -37,19 +37,28 @@ def build(plan, index, site):
     document={k:book[k]for k in ('names','sets','icons')}
     document['files']=files
     data=json.dumps(document,separators=(',',':'),ensure_ascii=False)
-    template=(ROOT/'tools/quarry.html').read_text(encoding='utf-8')
+    # Restrict the smelting estimates to the reviewed recipe and release set.
+    for recipes in book['sets'].values():
+        if recipes.get('amorphous_impurity')!=dict(kind='chance',out='carryandquarry:amorphous_impurity',
+                                                 slots=['carryandquarry:glass_shard'],yieldCount=0):
+            raise ValueError('Recheck the Glass Shard recipe before enabling estimates.')
+    odds=(ROOT/'tools/shard-plan.html').read_text(encoding='utf-8')
+    extras=(f'<link rel="stylesheet" href="/assets/shard-plan.css?v={digest("assets/shard-plan.css")[:12]}">'
+            f'<script defer src="/assets/shard-odds.js?v={digest("assets/shard-odds.js")[:12]}"></script>'
+            f'<script defer src="/assets/shard-plan.js?v={digest("assets/shard-plan.js")[:12]}"></script>')
+    template=(ROOT/'tools/quarry.html').read_text(encoding='utf-8').replace('{{SHARDS}}',odds)
     content=template.replace('{{BOOK}}',data.replace('<','\\u003c').replace('&','\\u0026'))
     assets=(f'<link rel="stylesheet" href="/assets/quarry.css?v={digest("assets/quarry.css")[:12]}">'
-            f'<script defer src="/assets/quarry.js?v={digest("assets/quarry.js")[:12]}"></script>')
+            f'{extras}<script defer src="/assets/quarry.js?v={digest("assets/quarry.js")[:12]}"></script>')
     markup=site['page']('Carry & Quarry recipes','Check the recipe in your Carry & Quarry file. Choose a quantity to see each step, the materials to gather and any leftovers.', ROUTE,content,extra_head=assets)
     dest=ROOT/ROUTE.strip('/')
     dest.mkdir(exist_ok=True)
     (dest/'index.html').write_text(markup,encoding='utf-8')
     path=ROUTE+'trip/'
-    trip=(ROOT/'tools/trip.html').read_text(encoding='utf-8')
+    trip=(ROOT/'tools/trip.html').read_text(encoding='utf-8').replace('{{SHARDS}}',odds)
     content=trip.replace('{{BOOK}}',data.replace('<','\\u003c').replace('&','\\u0026'))
     assets=(f'<link rel="stylesheet" href="/assets/trip.css?v={digest("assets/trip.css")[:12]}">'
-            f'<script defer src="/assets/trip-core.js?v={digest("assets/trip-core.js")[:12]}"></script>'
+            f'{extras}<script defer src="/assets/trip-core.js?v={digest("assets/trip-core.js")[:12]}"></script>'
             f'<script defer src="/assets/trip.js?v={digest("assets/trip.js")[:12]}"></script>')
     markup=site['page']('Quarry packing list','Combine Carry & Quarry recipes, subtract supplies and share a packing list for your Minecraft file.',path,content,extra_head=assets)
     dest=dest/'trip'

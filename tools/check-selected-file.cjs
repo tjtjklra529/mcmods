@@ -38,8 +38,8 @@ function verify(link,file) {
   assert.equal(target.hash,'#downloads');
   assert.equal(plan.rows[q.get('game')+'|'+q.get('loader')][q.get('mods')],file);
 }
-const recipe=page('/quarry/?file=9860852&recipe=ceramic_cream',['quarry']);
-const trip=page('/quarry/trip/?file=9860852',['trip-core','trip']);
+const recipe=page('/quarry/?file=9860852&recipe=ceramic_cream',['shard-odds','shard-plan','quarry']);
+const trip=page('/quarry/trip/?file=9860852',['shard-odds','shard-plan','trip-core','trip']);
 for (const project of catalog.projects.filter(p=>p.kind==='Mod')) {
   const p=page('/projects/'+project.slug+'/', ['filter']);
   const header=p.$('.project-head [data-installer]');

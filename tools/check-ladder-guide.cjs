@@ -13,6 +13,8 @@ function visit(page,url,scripts) {
   const {window:w}=new JSDOM(page,{url,runScripts:'outside-only',virtualConsole});
   let text;
   w.navigator.clipboard={async writeText(value){text=value;}};
+  w.eval(read('assets/shard-odds.js'));
+  w.eval(read('assets/shard-plan.js'));
   for(const s of scripts) w.eval(s);
   function set(el,v,event='change'){
     el.value=String(v);

@@ -10,6 +10,8 @@ const w=new JSDOM(read('quarry/trip/index.html'),{
 }).window;
 const d=w.document,$=id=>d.getElementById(id),el=sel=>d.querySelector(sel);
 const data=JSON.parse($('trip-data').textContent);
+w.eval(read('assets/shard-odds.js'));
+w.eval(read('assets/shard-plan.js'));
 w.eval(read('assets/trip-core.js'));
 w.eval(read('assets/trip.js'));
 const snapshot=()=>w.QuarryTrip.decode(data,w.location.search);
