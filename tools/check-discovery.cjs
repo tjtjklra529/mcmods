@@ -8,7 +8,7 @@ const root = process.env.MCMODS_HOME_SNAPSHOT || path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const site = 'https://mcmods.esmp.app';
 const { projects } = JSON.parse(read('catalog.json'));
-const pages = new Map([['/', '/assets/cinder-arena.png']]);
+const pages = new Map([['/', '/assets/downloads-preview.png']]);
 
 function expectCover(route, slug) {
   assert(!pages.has(route), route);

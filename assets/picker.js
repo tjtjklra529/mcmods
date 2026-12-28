@@ -1,0 +1,203 @@
+(() => {
+  'use strict';
+  const dialog = document.getElementById('download-picker');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  const projects = JSON.parse(document.getElementById('download-options').textContent);
+  const el = key => dialog.querySelector('#pick-' + key);
+  const slider = el('game'), platform = el('loader'), edition = el('edition'), snapshots = el('snap');
+  const files = dialog.querySelector('.pick-files'), tip = dialog.querySelector('.pick-tip');
+  const one = el('one'), both = el('both');
+  const unique = values => [...new Set(values)];
+  const stable = game => /^\d+(\.\d+)+$/.test(game);
+  function compare(a, b) {
+    const [x, sx] = a.split(' Snapshot '), [y, sy] = b.split(' Snapshot ');
+    return x.localeCompare(y, 'en', {numeric:true}) || Number(sx || 1e6) - Number(sy || 1e6);
+  }
+  let project, versions, choices, filters = {}, pack, preferred = '';
+  const row = () => choices.find(([g, l]) => g === versions[slider.value] && l === platform.value);
+  const plugin = () => project.kind === 'Server plugin';
+  const opt = (value, label = value) => new Option(label, value);
+  function note(text, className) {
+    const p = document.createElement('p');
+    p.className = className;
+    p.textContent = text;
+    files.append(p);
+    return p;
+  }
+  function fileLink(label, file) {
+    const p = note('', 'pick-link');
+    const link = document.createElement('a');
+    link.href = file.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = label;
+    p.append(link, document.createTextNode(file.name));
+  }
+  function renderFile() {
+    const match = row();
+    files.replaceChildren();
+    pack = null;
+    both.hidden = true;
+    one.hidden = true;
+    one.removeAttribute('href');
+    el('details').hidden = true;
+    el('details').removeAttribute('href');
+    tip.textContent = '';
+    if (!match) {
+      note(plugin() ? 'Choose your server software to see the plugin and resource pack.' :
+        'Choose a loader to see the matching file.', 'pick-hint');
+      return;
+    }
+    const [game, loader, kind, id, pair] = match;
+    const file = project.files[id];
+    pack = pair && project.files[pair];
+    const query = new URLSearchParams({game});
+    if (loader) query.set('loader', loader);
+    if (kind) query.set('edition', kind);
+    const details = el('details');
+    details.hidden = false;
+    details.href = project.route + '?' + query + '#file-' + id;
+    details.textContent = file.needs ? 'Install requirements' : 'File details';
+    if (file.channel !== 'Release') note(file.channel + ' build', 'pick-warning');
+    if (!stable(game)) note('Minecraft snapshot', 'pick-warning');
+    if (pack) {
+      fileLink('Plugin', file);
+      fileLink('Resource pack', pack);
+      both.hidden = false;
+      tip.textContent = 'Opens two CurseForge downloads. The JAR goes on the server. Players can use the optional ZIP.';
+    } else {
+      note(file.name, 'pick-name');
+      one.href = file.url;
+      one.hidden = false;
+      if (file.needs) tip.textContent = 'Check install requirements for dependencies.';
+    }
+  }
+  function updateGame() {
+    const game = versions[slider.valueAsNumber];
+    el('version').textContent = game;
+    slider.setAttribute('aria-valuetext', game);
+    const hasRange = versions.length > 1;
+    slider.disabled = !hasRange;
+    el('back').disabled = +slider.value === 0;
+    el('next').disabled = +slider.value === versions.length - 1;
+    slider.style.setProperty('--pos', (hasRange ? 100 * slider.valueAsNumber / (versions.length - 1) : 100) + '%');
+    const labels = dialog.querySelector('.pick-ends');
+    labels.firstElementChild.textContent = hasRange ? versions[0] : 'Only supported version';
+    labels.lastElementChild.textContent = hasRange ? versions.at(-1) : '';
+    const options = choices.filter(([v]) => v === game).map(([,l]) => l).sort();
+    const optional = options.length === 1 && options[0] === '';
+    platform.replaceChildren(...options.map(v => opt(v, v || 'No loader required')));
+    if (options.length > 1) platform.prepend(opt('', plugin() ? 'Choose server software' : 'Choose a loader'));
+    platform.disabled = optional;
+    platform.value = options.includes(preferred) ? preferred : options.length === 1 ? options[0] : '';
+    renderFile();
+  }
+  function updateList(wanted) {
+    choices = project.choices.filter(([, ,e]) => e === edition.value);
+    const all = unique(choices.map(([g]) => g)).sort(compare);
+    snapshots.closest('label').hidden = all.every(stable) || !all.some(stable);
+    if (!all.some(stable)) snapshots.checked = true;
+    versions = all.filter(v => snapshots.checked || stable(v));
+    const game = versions.includes(wanted) ? wanted :
+      versions.filter(v => choices.some(([g,l]) => v === g && l === preferred)).at(-1) || versions.at(-1);
+    slider.max = String(versions.length - 1);
+    slider.value = String(versions.indexOf(game));
+    updateGame();
+  }
+  function open(slug, preset = '') {
+    project = projects[slug];
+    const {game, loader, edition: selected} = filters.conflict ? {} : filters;
+    preferred = loader || '';
+    const editions = unique(project.choices.map(([, ,e]) => e));
+    edition.replaceChildren(...editions.map(v => opt(v)));
+    edition.closest('label').hidden = editions.length === 1;
+    const compatible = project.choices.find(([g,l]) => (!game || g === game) && (!loader || l === loader));
+    edition.value = preset || (editions.includes(selected) && selected) || compatible?.[2] || editions[0];
+    snapshots.checked = Boolean(game && !stable(game));
+    el('all').href = project.route + '#files';
+    el('title').textContent = project.name;
+    dialog.querySelector('.kind').textContent = project.kind;
+    dialog.querySelector('img').src = project.image;
+    el('platform').textContent = plugin() ? 'Server software' : 'Loader';
+    updateList(game);
+    if (filters.conflict || (game && game !== versions[slider.value]) ||
+        (loader && loader !== platform.value && !platform.disabled)) {
+      // Never send an explicit but unsupported filter to an unrelated build.
+      files.replaceChildren();
+      note('Those filters have no matching download. Pick a supported version or loader.', 'pick-warning');
+      one.hidden = both.hidden = el('details').hidden = true;
+      one.removeAttribute('href');
+      pack = null;
+      tip.textContent = '';
+      const accept = document.createElement('button');
+      accept.type = 'button';
+      accept.className = 'pick-use';
+      accept.textContent = 'Use the selection shown';
+      accept.onclick = renderFile;
+      files.append(accept);
+    }
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    (slider.disabled ? platform.disabled ? dialog.querySelector('.pick-close') : platform : slider).focus({preventScroll:true});
+  }
+  slider.oninput = updateGame;
+  el('back').onclick = () => { slider.stepDown(); updateGame(); };
+  el('next').onclick = () => { slider.stepUp(); updateGame(); };
+  snapshots.onchange = edition.onchange = () => updateList(versions[slider.value]);
+  platform.onchange = () => { preferred = platform.value; renderFile(); };
+  dialog.querySelector('.pick-close').onclick = () => dialog.close();
+  for (const link of dialog.querySelectorAll('.pick-foot a')) {
+    link.addEventListener('click', () => dialog.close());
+  }
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+  both.onclick = () => {
+    if (!pack || !row() || both.hidden) return;
+    // One explicit gesture, one new tab and the current tab. Leave both individual
+    // links in view if the browser blocks opening another tab.
+    const extra = window.open('about:blank', '_blank');
+    if (!extra) {
+      tip.textContent = 'The second tab was blocked. Use the Plugin and Resource pack links above.';
+      return;
+    }
+    extra.opener = null;
+    extra.location.replace(pack.url);
+    window.location.assign(project.files[row()[3]].url);
+  };
+  document.querySelector('[data-filters]')?.addEventListener('releasefilter', e => { filters = e.detail; });
+  const quick = document.querySelector('.quick-pick');
+  if (quick) {
+    const projectList = quick.querySelector('select'), trigger = quick.querySelector('button');
+    trigger.disabled = !projectList.value;
+    projectList.onchange = () => { trigger.disabled = !projectList.value; };
+    trigger.onclick = () => { if (projectList.value) open(projectList.value); };
+    quick.hidden = false;
+  }
+  function trigger(slug, variant = '') {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'button pick-open';
+    button.textContent = variant ? 'Download ' + variant : 'Download';
+    button.setAttribute('aria-label', button.textContent + ' · ' + projects[slug].name);
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.onclick = () => open(slug, variant);
+    return button;
+  }
+  for (const card of document.querySelectorAll('.project[data-record]')) {
+    const route = card.querySelector('h3 a').pathname;
+    const slug = Object.keys(projects).find(key => projects[key].route === route);
+    if (!slug) continue;
+    const links = card.querySelectorAll('[data-card-download],[data-core-download]');
+    for (const link of links) {
+      const tag = link.hasAttribute('data-core-download') ? 'Core' : links.length > 1 ? 'Complete' : '';
+      link.before(trigger(slug, tag));
+    }
+  }
+  if (Object.keys(projects).length === 1) {
+    const actions = document.querySelector('.project-head .action-set');
+    actions?.prepend(trigger(Object.keys(projects)[0]));
+  }
+})();

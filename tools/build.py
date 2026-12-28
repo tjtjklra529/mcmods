@@ -46,6 +46,8 @@ def label(kind):
 RELEASE_DIGESTS = json.loads((ROOT / "tools/release-digests.json").read_text(encoding="utf-8"))
 ARCHIVE_TARGETS = json.loads((ROOT / "tools/archive-targets.json").read_bytes())
 SERVER_PLAN = runpy.run_path(str(ROOT / "tools/server_plan.py"))
+PICKER = runpy.run_path(str(ROOT / "tools/picker.py"))
+PICKER_PROJECTS = {}
 
 
 def archive_target(project, file):
@@ -137,6 +139,12 @@ def release_check(record):
 
 
 def page(title, summary, route, body, home=False, preview=None, extra_head=""):
+    choices = {slug: p for slug, p in PICKER_PROJECTS.items() if home or route == p["route"]
+               or (route == "/server-plugins/" and p["kind"] == "Server plugin")}
+    if choices:
+        body += PICKER["markup"](choices)
+        extra_head += f'<link rel="stylesheet" href="{PICKER["asset"]("css")}">'
+    picker_script = f'<script defer src="{PICKER["asset"]("js")}"></script>' if choices else ""
     if not preview:
         preview = DISCOVERY.get(route)
     share = ""
@@ -158,7 +166,7 @@ def page(title, summary, route, body, home=False, preview=None, extra_head=""):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{h(title)} · Pixistone</title><meta name="description" content="{h(summary)}">
 <link rel="canonical" href="{SITE}{h(route)}"><meta property="og:title" content="{h(title)} · Pixistone"><meta property="og:description" content="{h(summary)}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{h(route)}">{preview_tags}
-<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/font-override.css"><script src="/assets/font-override.js?v={FONT_REVISION}"></script>{share}<script defer src="/assets/filter.js?v={FILTER_REVISION}"></script>{extra_head}</head>
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/font-override.css"><script src="/assets/font-override.js?v={FONT_REVISION}"></script>{share}{picker_script}<script defer src="/assets/filter.js?v={FILTER_REVISION}"></script>{extra_head}</head>
 <body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap"><a class="wordmark" href="/">Pixistone</a><nav aria-label="Primary"><a href="/#projects" aria-current="{'page' if home else 'location'}">Downloads</a><a href="{WIKI}/">Mod guides</a></nav></div></header>
 <main class="wrap" id="main">{body}</main>
 <footer class="foot"><div class="wrap"><span>Minecraft projects by Pixistone (TurtleThePro820).</span><nav aria-label="Footer"><a href="{WIKI}/">Mod guides</a><a href="https://esmp.app/">ESMP</a></nav>{FONT_PANEL}</div></footer></body></html>'''
@@ -550,9 +558,6 @@ def homepage(projects, collection_section, workshop):
     controls = filters("Search projects and files", options("kind", "Project type", kinds, "All types") +
                        options("game", "Minecraft version", facet(files, "gameVersions"), "All versions") +
                        options("loader", "Loader or server", download_platforms(files), "All platforms"), "Name, ID, file # or wiki link", projects)
-    feature = next(p for p in projects if p["id"] == 1762839)
-    latest = max((f for f in feature["files"] if f["channel"] == "Release" and f["role"] == "Primary"
-                  and "26.3" in f["gameVersions"] and "Fabric" in f["loaders"]), key=lambda f:f["date"])
     integrations = []
     for slug, title, parent, fid, summary in INTEGRATED:
         project = next(p for p in projects if p["id"] == parent)
@@ -568,15 +573,15 @@ def homepage(projects, collection_section, workshop):
 <h3><a href="{WIKI}/mods/{slug}/">{h(title)}</a></h3></div><p>{h(summary)}</p>
 {"".join(actions)}</article>''')
     body = f'''<section class="hero"><div><p class="byline">Pixistone / TurtleThePro820</p>
-<h1>Minecraft<br><span>downloads</span></h1><p class="hero-copy">Choose your Minecraft version and loader to find my mods, modpacks, server plugins and resource packs on CurseForge.</p>
+<h1>Minecraft<br><span>downloads</span></h1><p class="hero-copy">Pick a project, your Minecraft version and your loader. For server plugins, you can get the matching resource pack too.</p>
 <div class="hero-links"><a class="button" href="#projects">Browse downloads</a><a class="text-link" href="{WIKI}/">Read the mod guides</a></div></div>
-<figure {promo(feature, latest, intro(feature))}><a href="{local_route(feature)}" aria-label="View Cinder Tyrant downloads"><img src="/assets/cinder-arena.png" width="1440" height="900" fetchpriority="high" alt="The Cinder Tyrant in its stone arena, between two blazing braziers."></a><figcaption><a href="{local_route(feature)}">Cinder Tyrant</a><span class="capture-actions"><a class="capture-download" href="{url(latest["downloadUrl"])}">Download for Fabric 26.3</a>{install_requirements(feature, [latest], latest)}</span></figcaption></figure></section>
+{PICKER["quick"](projects,h)}</section>
 <section class="library" id="projects"><div class="section-heading"><h2>Projects</h2><p class="total" data-count="project" role="status">{len(projects)} projects</p></div>
 <nav class="collection-links" aria-label="Download libraries"><a href="/install/" data-installer>Plan a mod install</a><a href="/pair/">Compare player and server mods</a><a href="/launch/">Read a launch log</a><a href="/server-plugins/" data-library>Server plugins</a><a href="/resource-packs/" data-library>Resource packs</a><a href="/horizon/">Horizon</a></nav><div id="identify"><a href="/install/#check">Check installed files</a></div>{controls}<p class="empty" data-empty hidden>No downloads match these filters.</p>{native_result()}{home_file_search(projects)}
 <div class="projects">{"".join(card(p, workshop) for p in projects)}</div></section>{home_pack_search(projects)}{collection_section}
 <section class="library" data-promo-group><h2>Included in other downloads</h2><div class="projects">{"".join(integrations)}</div></section>'''
     return page("Minecraft downloads", "Minecraft mods, modpacks, resource packs and server plugins by Pixistone (TurtleThePro820). Choose your Minecraft version and download from CurseForge.", "/", body, home=True,
-                preview=("/assets/cinder-arena.png", "The Cinder Tyrant between two blazing braziers in its stone arena."))
+                preview=("/assets/downloads-preview.png", "Pixistone Minecraft downloads on CurseForge"))
 
 
 def file_runtimes(plan):
@@ -1924,7 +1929,7 @@ def download_library(projects, names, file_index, plugins=False):
         css, js = plan["asset"]("css"), plan["asset"]("js")
         extra_head = f'<link rel="stylesheet" href="{css}"><script defer src="{js}"></script>'
     body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / {title}</p>
-<header class="project-head"><div><h1>{title}</h1><p class="intro">{h(summary)}</p></div></header>
+<header class="project-head"><div><h1>{title}</h1><p class="intro">{h(summary)}</p></div></header>{PICKER["quick"](projects,h,True) if plugins else ""}
 <section class="library"{anchor}><div class="section-heading"><h2>{noun.title()} downloads</h2><p class="total" role="status" data-count="file">{file_count(len(rows))}</p></div>
 {filters(f"Search {noun}s",selector,"Name, project ID, file # or link", projects)}{setup}<p class="empty" hidden data-empty>No {noun}s match these filters.</p><ul class="files">{"".join(file_row(f,names,file_index) for f in files)}</ul></section>'''
     return page(title,summary,route,body,extra_head=extra_head)
@@ -2022,6 +2027,7 @@ def main():
         raise ValueError("Duplicate project")
     workshop = json.loads((ROOT / "tools/collection-builds.json").read_bytes())
     collection_section = collection_list(bundles[0], workshop, file_index) if bundles else ""
+    PICKER_PROJECTS.update(PICKER["choices"](projects, file_index, globals()))
     for p in projects:
         out = ROOT / local_route(p).strip("/")
         out.mkdir(parents=True, exist_ok=True)
@@ -2032,7 +2038,7 @@ def main():
         (ROOT / folder / "index.html").write_text(download_library(projects,names,file_index,plugins), encoding="utf-8")
     (ROOT / "collections").mkdir(exist_ok=True)
     (ROOT / "collections/index.html").write_text(collection_downloads(names[1700306],workshop,notes), encoding="utf-8")
-    (ROOT / "index.html").write_text(homepage(projects,collection_section,workshop), encoding="utf-8")
+    (ROOT / "index.html").write_text(homepage(sorted(projects,key=lambda p:p["name"].casefold()),collection_section,workshop), encoding="utf-8")
     runpy.run_path(str(ROOT / "tools/discovery.py"))["build"](projects, globals())
     print(f"Built {len(projects)} project pages and {sum(len(p['files']) for p in projects)} file entries.")
 

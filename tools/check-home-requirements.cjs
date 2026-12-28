@@ -88,11 +88,16 @@ async function main() {
       assert(download.matches('a[href]') && !download.hidden && files.has(download.href));
     }
   }
-  const hero = doc.querySelector('.capture-download');
-  const heroFile = files.get(hero.href);
-  assert(heroFile && required(heroFile.f).length);
-  assert.equal(hero.nextElementSibling.hash, '#file-' + heroFile.f.id);
-  if (heroFile.f.id === 9862301) assert.deepEqual(required(heroFile.f).map(d => d.fileId), [8882089]);
+  const chooser = doc.querySelector('.hero #pick-project');
+  assert(chooser && !chooser.value && !doc.querySelector('.hero [data-promo]'));
+  assert.deepEqual(Array.from(chooser.options).slice(1).map(o => o.value).sort(),
+    catalog.projects.map(p => p.slug).sort());
+  const picker = JSON.parse(doc.querySelector('#download-options').textContent);
+  for (const project of Object.values(picker)) for (const [id, file] of Object.entries(project.files)) {
+    const source = files.get(file.url);
+    assert(source && source.f.id === Number(id));
+    assert.equal(file.needs, required(source.f).length > 0);
+  }
   verify(false);
   page.window.eval(js.toString());
   const form = doc.querySelector('[data-filters]');
@@ -116,8 +121,7 @@ async function main() {
     projects: catalog.projects.length, catalogFiles: catalog.counts.files, physicalQuickChoices: expectedFiles.size,
     platformCombinations: platforms.size, directDownloadChecks: directCount, withRequirements: dependencyChecks,
     withoutRequirements: withoutDependencies, distinctCheckedFiles: touched.size, distinctFilesWithRequirements: linked.size,
-    noScriptRequiredFiles: [...linkedWithoutJs], hero: {file: heroFile.f.id, requirements: hero.nextElementSibling.href,
-      libraries: required(heroFile.f).map(d => ({name: d.name, file: d.fileId, url: d.fileUrl || d.pageUrl}))},
+    noScriptRequiredFiles: [...linkedWithoutJs], chooserProjects: chooser.options.length - 1,
     cssSha256: digest(css), jsSha256: digest(js), htmlSha256: digest(html), catalogSha256: digest(rawCatalog)};
   const dest = option('--receipt');
   if (dest) fs.writeFileSync(dest, JSON.stringify(result, null, 2) + '\n');

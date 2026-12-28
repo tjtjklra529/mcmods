@@ -1,0 +1,116 @@
+'use strict';
+// Exercise every quick download without requesting a single CurseForge page.
+const assert = require('node:assert/strict');
+const fs = require('node:fs'), path = require('node:path');
+const {JSDOM} = require(process.env.MCMODS_JSDOM || 'jsdom');
+const root = process.env.MCMODS_HOME_SNAPSHOT || path.resolve(__dirname, '..');
+const read = f => fs.readFileSync(path.join(root,f),'utf8');
+const catalog = JSON.parse(read('catalog.json')).projects;
+const dom = new JSDOM(read('index.html'),{runScripts:'outside-only',url:'https://mcmods.esmp.app/'});
+const w = dom.window, d = w.document;
+const id = key => d.getElementById('pick-'+key);
+const dialog = d.getElementById('download-picker');
+dialog.showModal = () => {dialog.open=true;};
+dialog.close = () => {dialog.open=false;};
+const data = JSON.parse(d.getElementById('download-options').textContent);
+const plans = JSON.parse(read('server-plugins/index.html').split('data-server-data>')[1].split('</script>')[0]);
+const jars = new Map(plans.plans.flatMap(plan => plan.picks.map(p =>
+  [[plans.jars[p.jar].project,plan.game,plan.server].join('/'),p])));
+w.eval(read('assets/picker.js'));
+const choose = (key,value,action='change') => {
+  const field = id(key);
+  if (typeof value === 'boolean') field.checked = value;
+  else field.value = value;
+  field.dispatchEvent(new w.Event(action,{bubbles:true}));
+};
+const show = slug => {
+  choose('project',slug);
+  d.querySelector('.quick-pick button').click();
+  assert(dialog.open);
+};
+let checked=0, pairs=0, singles=0;
+assert.equal(id('project').value,'');
+assert.equal(Object.keys(data).length,catalog.length);
+assert.equal(d.querySelectorAll('.project[data-record] .pick-open').length,19);
+for (const project of catalog) {
+  const {slug} = project, options = data[slug], found = new Set();
+  const page = read(options.route.slice(1)+'index.html');
+  assert.deepEqual(JSON.parse(page.split('id="download-options" type="application/json">')[1].split('</script>')[0]),{[slug]:options});
+  const expected = new Set();
+  for (const file of project.files) if (file.role==='Primary' && !file.supersededByServerFileId) {
+    // Historical pre-edition builds belong to All files. Every such setup has
+    // an explicit Complete or Core release in the picker.
+    if (slug === 'grand-workshop' && !file.edition) {
+      for (const game of file.gameVersions) for (const loader of file.loaders)
+        assert(options.choices.some(([g,l,e]) => g===game && l===loader && e));
+      continue;
+    }
+    for (const [g,l] of file.testedPlatforms || file.gameVersions.flatMap(g=>(file.loaders.length?file.loaders:['']).map(l=>[g,l])))
+      expected.add([g,l,file.edition||''].join('/'));
+  }
+  show(slug);
+  assert(!id('version').textContent.includes('Snapshot'));
+  assert.equal(id('title').textContent,project.name);
+  for (const edition of new Set(options.choices.map(row=>row[2]))) {
+    choose('edition',edition);
+    if (!id('snap').closest('label').hidden) choose('snap',true);
+    for(let n=0;n<=Number(id('game').max);n++) {
+      choose('game',String(n),'input');
+      const game = id('version').textContent;
+      assert.equal(id('game').getAttribute('aria-valuetext'),game);
+      const loaders=options.choices.filter(([g,l,e])=>g===game&&e===edition).map(x=>x[1]).sort();
+      assert.deepEqual([...id('loader').options].filter(o=>o.value||id('loader').disabled).map(o=>o.value),loaders);
+      if(loaders.length>1) {
+        choose('loader','');
+        assert(id('one').hidden&&id('both').hidden&&!id('one').hasAttribute('href'));
+      }
+      for (const loader of loaders) {
+        choose('loader',loader);
+        const key = [game,loader,edition].join('/');
+        assert(!found.has(key));found.add(key);
+        const [, , ,fileId,pack] = options.choices.find(([g,l,e])=>g===game&&l===loader&&e===edition);
+        const file=project.files.find(f=>f.id===fileId);
+        assert.equal(file.role,'Primary');
+        assert.equal(id('details').hash,'#file-'+fileId);
+        assert.equal(id('details').pathname,options.route);
+        assert.equal(new URL(id('details').href).searchParams.get('game'),game);
+        assert.equal(!!file.dependencies?.some(d=>/^(3|required|required dependency|requireddependency)$/i.test(d.relation)),options.files[fileId].needs);
+        if(project.kind==='Server plugin') {
+          const picked=jars.get([project.id,game,loader].join('/'));
+          assert.equal(picked.jar,fileId);
+          assert.equal(picked.pack,pack);
+          const links=[...dialog.querySelectorAll('.pick-link a')];
+          assert.deepEqual(links.map(a=>a.href),[file.downloadUrl,plans.packs[pack].url]);
+          assert(!id('both').hidden && id('one').hidden);
+          w.open=()=>null;
+          id('both').click();
+          assert(dialog.querySelector('.pick-tip').textContent.includes('blocked'));
+          pairs++;
+        } else {
+          assert(!pack && id('both').hidden && !id('one').hidden);
+          assert.equal(id('one').href,file.downloadUrl);
+          assert.equal(dialog.querySelectorAll('.pick-link').length,0);
+          singles++;
+        }
+        checked++;
+      }
+    }
+  }
+  assert.deepEqual(found,expected,slug);
+  dialog.close();
+}
+assert.equal(pairs,jars.size);
+const setFilters = detail => d.querySelector('[data-filters]').dispatchEvent(new w.CustomEvent('releasefilter',{detail}));
+setFilters({game:'1.21.1',loader:'Fabric'});
+show('cinder-tyrant');
+assert.equal(id('version').textContent,'1.21.1');
+assert.equal(id('loader').value,'Fabric');
+assert(id('one').href.includes('/download/'));
+dialog.close();
+setFilters({game:'1.0',loader:'Spigot'});
+show('ideas-workshop');
+assert(id('one').hidden&&id('both').hidden);
+assert(dialog.querySelector('.pick-warning'));
+dialog.close();
+w.close();
+console.log(JSON.stringify({projects:catalog.length,checked,pairs,singles}));

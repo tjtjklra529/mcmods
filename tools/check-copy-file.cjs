@@ -3,13 +3,13 @@
 const fs = require('node:fs'), path = require('node:path');
 const assert = require('node:assert/strict');
 const {JSDOM, VirtualConsole} = require(process.env.MCMODS_JSDOM || 'jsdom');
-const root = path.resolve(__dirname, '..');
+const root = process.env.MCMODS_HOME_SNAPSHOT || path.resolve(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root,f),'utf8');
 const {projects} = JSON.parse(read('catalog.json'));
 const releases = new Map(projects.flatMap(p => p.files.map(f => [f.id,[p,f]])));
 const origin = 'https://mcmods.esmp.app';
 const counts = {projects:0, releases:0, otherRows:0, home:0, selections:0, editions:0, manual:0};
-const scripts = ['share-file','filter'].map(k=>read('assets/'+k+'.js'));
+const scripts = new Map(['share-file','picker','filter'].map(k=>[k,read('assets/'+k+'.js')]));
 const errors = [];
 const fileParam = 'q';
 const tick = () => new Promise(resolve=>setImmediate(resolve));
@@ -22,10 +22,20 @@ function open(route) {
   const doc = w.document, form = doc.querySelector('[data-filters]');
   const names = [...doc.scripts].map(script=>script.src.split('?')[0]);
   const start = names.indexOf(origin+'/assets/share-file.js');
-  assert(start>=0 && names[start+1]===origin+'/assets/filter.js',route);
+  const picker = !route || route.startsWith('projects/') || route === 'server-plugins/';
+  const order = picker ? ['share-file','picker','filter'] : ['share-file','filter'];
+  assert(start>=0,route);
+  assert.deepEqual(names.slice(start,start+order.length),order.map(k=>origin+'/assets/'+k+'.js'),route);
+  const dialog = doc.getElementById('download-picker');
+  assert.equal(!!dialog,picker,route);
+  if (dialog) {
+    dialog.showModal = () => {dialog.open=true;};
+    dialog.close = () => {dialog.open=false;};
+  }
   const copies = [];
   Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async t=>copies.push(t)}});
-  scripts.forEach(code=>w.eval(code));
+  order.forEach(k=>w.eval(scripts.get(k)));
+  if (picker) assert(doc.querySelector('.pick-open, .quick-pick:not([hidden])'),route);
   assert.deepEqual(errors,[]);
   function set(fields) {
     for (const control of form.querySelectorAll('[name]')) {
