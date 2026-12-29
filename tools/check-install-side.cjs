@@ -77,7 +77,14 @@ for (const [pair, available] of Object.entries(data.rows)) {
 }
 assert.deepEqual([totals.resolved,totals.overlap,totals.clientOnly],[16638,16009,14]);
 assert.deepEqual(sorted(seen),sorted(Object.keys(builds).map(Number).filter(n => !clients.has(n))));
-assert.deepEqual(sorted(seenPacks),sorted(Object.keys(data.extras).map(Number)));
+// Two packs accompany the superseded Fabric 1.19.2 Complete release only.
+const packIds = Object.keys(data.extras).map(Number);
+const pastPacks = packIds.filter(n => !data.extras[n].companions.some(i => data.builds[i]));
+assert.deepEqual(pastPacks,[9969375,9978051]);
+for (const n of pastPacks) assert.deepEqual(data.extras[n].companions,[9969179]);
+assert.deepEqual(data.history[9969179].pairs,['1.19.2|Fabric']);
+assert.equal(data.rows['1.19.2|Fabric']['grand-workshop-complete'],10707256);
+assert.deepEqual(sorted(seenPacks),sorted(packIds.filter(n => !pastPacks.includes(n))));
 assert.ok(seen.has(9127858));
 assert.ok(!seenLibs.has(8351962)); // Only required by Praseodymium on 26.2.
 assert.deepEqual(sorted(seenLibs),sorted(Object.keys(libs).map(Number).filter(n => n!==8351962)));

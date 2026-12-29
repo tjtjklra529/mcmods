@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import urlencode, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
+WORKSHOP_CHOICE = runpy.run_path(str(ROOT / "tools/workshop_choice.py"))
 WIKI = "https://wiki.mcmods.esmp.app"
 FONT_PANEL = (ROOT / "tools/font-panel.html").read_text(encoding="utf-8").strip()
 FILTER_REVISION = hashlib.sha256((ROOT / "assets/filter.js").read_text(encoding="utf-8").encode()).hexdigest()[:12]
@@ -1711,6 +1712,24 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         pack_link += (f'<p>New patterns for 43 minerals on {editions} 1.20.1. Put the ZIP in your client’s <code>resourcepacks</code> folder. '
                       f'In Options → Resource Packs, enable Ore Shapes above the mod resources. '
                       f'<a href="{WIKI}/mods/more-ores-more-fun/#ore-shapes">Setup and in-game screenshots</a></p>')
+    if items_id := f.get("optionalVanillaItemsPackId"):
+        _, art = file_index[items_id]
+        assert art["staticItemProfiles"][games[0]]["fileId"] == f["id"]
+        pack_link += (f'<p><a href="{url(art["downloadUrl"])}">Vanilla bottles and dyes</a> · '
+                      f'<a href="/resource-packs/#file-{items_id}">Client setup and version notes</a></p>')
+    if profiles := f.get("staticItemProfiles"):
+        assert not f.get("testedPlatforms") and f["environments"] == ["Client"]
+        compatibility = ""
+        links = [f'<a href="{local_route(file_index[row["fileId"]][0])}#file-{row["fileId"]}">{h(game)}</a>'
+                 for game, row in profiles.items()]
+        pack_link += ('<p>Uses Minecraft’s glass and potion shapes for 23 bottles and vials. '
+                      'The eight extra dyes use the vanilla white dye shape in their own colors.</p>'
+                      '<p>Keep IDEAS Workshop installed. Put the unopened ZIP in your client’s '
+                      '<code>resourcepacks/</code> folder. In Options → Resource Packs, enable it above other '
+                      'IDEAS artwork. Colored Water Names can stay enabled.</p>'
+                      '<p>CurseForge lists this pack under Fabric 26.2. '
+                      'We checked the item files for these Fabric builds offline. '
+                      'In-game appearance is untested.</p><p>' + ' · '.join(links) + '</p>')
     if water_id := f.get("optionalWaterNamesPackId"):
         _, language = file_index[water_id]
         tested = language["waterNames"]["profiles"]
@@ -1876,6 +1895,9 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
                + h(CARRY_UPGRADE) + ' <a href="/cargo/">Find bindles and boats in a backup</a>' + '</p>') if p["id"] == 1720494 else ""
     if p["id"] == 1823067:
         upgrade = '<p class="intro"><strong>Equipping Hearts</strong> · ' + h(SERVER_HEARTS["RECOVERY"]) + '</p>'
+    if p["id"] == 1700306:
+        summary = WORKSHOP_CHOICE["INTRO"]
+        upgrade = WORKSHOP_CHOICE["SAVE"]
     if p["id"] in (1720494, 1699936):
         upgrade += (f'<p class="intro" data-shulker-advice="pair"><strong>Using Carry &amp; Quarry with IDEAS Workshop?</strong> '
                     f'{h(SHULKER_ADVICE["pair"])} <a href="{h(guide)}#shulker-boxes-and-dyes">Dye guide</a></p>')
@@ -1978,7 +2000,7 @@ def collection_downloads(project, verified, notes):
     form = f'<form class="tools" data-filters data-project-labels="{project_labels([project])}" hidden>{selector}<button type="reset" class="reset">Clear</button></form>'
     body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / <a href="{local_route(project)}">Grand Workshop</a></p>
 <header class="project-head">{cover(project,True)}<div><h1>Grand Workshop Complete</h1>
-<p class="intro">Get all {len(modules)} collections in one file. For a new install, choose the current file for your Minecraft version and loader. Joining a server? Match its file number.</p>
+<p class="intro">Complete includes Core and all {len(modules)} collections. Leave out separate Core and collection JARs. Joining a server? Match its file number.</p>{WORKSHOP_CHOICE["SAVE"]}
 <a class="text-link" data-complete-history="{h(pairs)}" href="{local_route(project)}?edition=Complete&amp;role=Primary#files">Search all {len(history)} Complete JARs by name or file ID, including {len(history) - len(builds)} older files outside this list</a></div></header>
 <section class="library"><div class="section-heading"><h2>Complete downloads</h2><p class="total" data-count="file" role="status">{file_count(len(choices))}</p></div>
 {form}<p class="empty" data-empty hidden>No Complete build matches this version and loader.</p><ul class="files">{"".join(choices)}</ul></section>
@@ -2009,6 +2031,8 @@ def main():
     checklists = file_checklists(plan)
     requirements = release_requirements(plan, file_index)
     notes = release_notes(plan, file_index)
+    for number, line in WORKSHOP_CHOICE["notes"](plan, file_index).items():
+        notes[number] = notes.get(number, "") + line
     for number, line in runpy.run_path(str(ROOT / "tools/pieces.py"))["build"](plan, file_index, globals()).items():
         notes[number] = notes.get(number, "") + line
     for helper in ("pair.py", "dodge.py", "hunt.py", "ideas.py", "quarry.py", "cargo.py", "hotbars.py", "fletching.py", "launch.py", "upgrade_links.py"):

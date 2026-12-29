@@ -153,10 +153,10 @@ def manifest(projects, site):
 
 
 def client_builds(data, projects):
-    """Keep side decisions tied to the exact 311 mods, 58 libraries and 25 packs reviewed."""
+    """Keep side decisions tied to the exact 311 mods, 58 libraries and 26 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "31dd0ea6560a6216743aff0af963c7c8cbdf79accefb2b959aea4ae5c831e3f7":
+    if hashlib.sha256(content).hexdigest() != "c2c627c85d5e161f3fb19dee0f28e01623aabaf4f9c7888935c33d182f264244":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -238,6 +238,13 @@ def add_pack_context(data, projects):
                        or not set(games).intersection(files[mod]["gameVersions"]) for mod in linked[n])):
             raise ValueError(f"Check companion mod links and Minecraft versions for resource pack {n}")
         extra.update(games=games, companions=sorted(linked[n]), slot=slots[0])
+        if profiles := pack.get("staticItemProfiles"):
+            if ("testedPlatforms" in pack or pack["curseForgeGameVersions"] != ["26.2"]
+                    or set(profiles) != set(games) or {r["fileId"] for r in profiles.values()} != linked[n]
+                    or any(files[row["fileId"]]["gameVersions"] != [game] for game, row in profiles.items())):
+                raise ValueError(f"Check item artwork for {n}")
+            extra["hint"] = ("CurseForge lists 26.2. We checked the item files for these versions offline. "
+                             "In-game appearance is untested. Enable the ZIP above other IDEAS artwork in Resource Packs.")
 
 
 def add_export_ids(data, projects):
@@ -363,7 +370,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != 'c004a499ceb9bff87a4e67cf08637a195f9714dda1e2737c3df51d5250b18df4':
+    if hashlib.sha256(version).hexdigest() != '6e4027789a2ba5e256217ad04c7605a237a8a12a4c412de115dfd80a2f426cb5':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
@@ -607,7 +614,7 @@ def hud_libraries(data, projects):
 def build(projects, site):
     data = manifest(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "a74eb3a82f8ac2e250fb25f946e3e9a3b9fd045d374dba61a7fc74074ae039aa":
+    if hashlib.sha256(pins).hexdigest() != "99102917c63639ced758e7233316d4de62c3c1b84debf4686751893a423994dc":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):

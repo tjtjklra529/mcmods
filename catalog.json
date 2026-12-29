@@ -3,9 +3,9 @@
   "checkedAt": "2026-12-29T13:17:20.849917+00:00",
   "counts": {
     "projects": 18,
-    "files": 790,
+    "files": 791,
     "primaryFiles": 588,
-    "additionalFiles": 202
+    "additionalFiles": 203
   },
   "projects": [
     {
@@ -29403,6 +29403,116 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/",
       "files": [
         {
+          "id": 10715774,
+          "name": "IDEAS Vanilla Bottles and Dyes 0.0.1 · Client resource pack",
+          "filename": "ideas-vanilla-bottles-and-dyes-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-29T19:00:21Z",
+          "bytes": 10766,
+          "gameVersions": [
+            "1.21.4",
+            "1.21.6",
+            "1.21.11",
+            "26.1",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.3 Snapshot 6"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9859149,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10715774",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10715774",
+          "cdnUrl": "https://edge.forgecdn.net/files/10715/774/ideas-vanilla-bottles-and-dyes-0.0.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 25",
+            "26.2"
+          ],
+          "curseForgeGameVersions": [
+            "26.2"
+          ],
+          "compatibleModFileIds": [
+            9424560,
+            9424882,
+            9425380,
+            9425244,
+            9425261,
+            9858754,
+            9858587
+          ],
+          "staticItemProfiles": {
+            "1.21.4": {
+              "fileId": 9424560,
+              "packFormat": [
+                46,
+                0
+              ]
+            },
+            "1.21.6": {
+              "fileId": 9424882,
+              "packFormat": [
+                63,
+                0
+              ]
+            },
+            "1.21.11": {
+              "fileId": 9425380,
+              "packFormat": [
+                75,
+                0
+              ]
+            },
+            "26.1": {
+              "fileId": 9425244,
+              "packFormat": [
+                84,
+                0
+              ]
+            },
+            "26.1.2": {
+              "fileId": 9425261,
+              "packFormat": [
+                84,
+                0
+              ]
+            },
+            "26.2": {
+              "fileId": 9859149,
+              "packFormat": [
+                88,
+                0
+              ]
+            },
+            "26.3": {
+              "fileId": 9858754,
+              "packFormat": [
+                97,
+                1
+              ]
+            },
+            "26.3 Snapshot 6": {
+              "fileId": 9858587,
+              "packFormat": [
+                94,
+                0
+              ]
+            }
+          },
+          "sha256": "f356e8238c47017511aeaf288570c78e309904bb458c3b0d1ae5c8796d62eb82",
+          "checkedAt": "2026-12-29T19:06:54.298705+00:00"
+        },
+        {
           "id": 10018638,
           "name": "IDEAS Workshop editable source 0.0.1.4.8-port.1.21.5 | Fabric 1.21",
           "filename": "ideas-0.0.1.4.8-port.1.21.5-sources.zip",
@@ -29955,7 +30065,8 @@
             "Fabric",
             "Server",
             "26.2"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9859106,
@@ -30030,7 +30141,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9858587,
@@ -30080,7 +30192,8 @@
             "Fabric",
             "Server",
             "26.3-snapshot"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9425462,
@@ -30198,7 +30311,8 @@
             "Server",
             "1.21.11"
           ],
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9425261,
@@ -30240,7 +30354,8 @@
             "Server",
             "26.1.2"
           ],
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9425244,
@@ -30282,7 +30397,8 @@
             "Server",
             "26.1"
           ],
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9424882,
@@ -30324,7 +30440,8 @@
             "1.21.6",
             "Server"
           ],
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9424560,
@@ -30366,7 +30483,8 @@
             "1.21.4",
             "Server"
           ],
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9424218,

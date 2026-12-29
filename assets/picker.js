@@ -167,8 +167,9 @@
     slider.value = String(versions.indexOf(game));
     updateGame();
   }
-  function open(slug, preset = '') {
+  function open(slug, preset = '', selection) {
     project = projects[slug];
+    if (selection) project = {...project, choices:selection};
     const {game, loader, edition: selected} = filters.conflict ? {} : filters;
     preferred = loader || '';
     const editions = unique(project.choices.map(([, ,e]) => e));
@@ -230,7 +231,8 @@
     extra.location.replace(pack.url);
     window.location.assign(project.files[row()[3]].url);
   };
-  document.querySelector('[data-filters]')?.addEventListener('releasefilter', e => { filters = e.detail; });
+  const form = document.querySelector('[data-filters]');
+  form?.addEventListener('releasefilter', e => { filters = e.detail; });
   const quick = document.querySelector('.quick-pick');
   if (quick) {
     const projectList = quick.querySelector('select'), trigger = quick.querySelector('button');
@@ -259,8 +261,52 @@
       link.before(trigger(slug, tag));
     }
   }
-  if (Object.keys(projects).length === 1) {
-    const actions = document.querySelector('.project-head .action-set');
-    actions?.prepend(trigger(Object.keys(projects)[0]));
+  // The file list resolves pasted names, URLs, historical IDs and conflicts.
+  // Use its actual matches so the header cannot substitute a newer release.
+  function projectHeader(actions, slug) {
+    const button = trigger(slug);
+    actions.prepend(button);
+    if (!form) return;
+    const rows = [...document.querySelectorAll('li.file[data-record]')];
+    const jump = document.createElement('a');
+    jump.className = 'button pick-result';
+    jump.hidden = true;
+    button.before(jump);
+    const label = button.getAttribute('aria-label');
+    let selection;
+    button.onclick = () => open(slug, '', selection);
+    form.addEventListener('releasefilter', ({detail}) => {
+      // History and restored tabs can change the file while the dialog is open.
+      if (dialog.open) dialog.close();
+      clearFile();
+      const {game, loader, edition, conflict} = detail;
+      const matches = rows.filter(row => !row.hidden);
+      const pinned = matches.find(row => '#' + row.id === location.hash);
+      const search = ['q','channel','role'].some(key => form.elements.namedItem(key)?.value.trim());
+      const target = pinned || (matches.length === 1 && matches[0]);
+      const ids = new Set((target ? [target] : matches).map(row => Number(row.id.slice(5))));
+      const allowed = projects[slug].choices.filter(([g,l,e,id]) =>
+        ids.has(id) && (!game || game === g) && (!loader || loader === l) && (!edition || edition === e));
+      const blocked = conflict || !matches.length;
+      const exact = !!target && !blocked && (pinned || search || !allowed.length);
+      // Keep ordinary version browsing unrestricted. File searches and file
+      // type or channel filters must never lead outside their matching rows.
+      selection = exact || search ? allowed : undefined;
+      jump.hidden = blocked || !!allowed.length;
+      button.hidden = !jump.hidden;
+      button.disabled = blocked || button.hidden;
+      button.textContent = blocked ? 'No matching files' : exact && jump.hidden ? 'Download #' + target.id.slice(5) : 'Download';
+      button.setAttribute('aria-label', blocked || exact ? button.textContent + ' · ' + projects[slug].name : label);
+      jump.removeAttribute('href');
+      if (jump.hidden) return;
+      // Archived releases, sources, server ZIPs, HUDs and extra packs have
+      // their own warnings and download links. Never offer their parent JAR.
+      jump.href = exact ? '#' + target.id : '#files';
+      const role = target?.dataset?.role;
+      const name = role === 'Primary' ? 'file' : role === 'Optional client HUD' ? 'client HUD' : role?.toLowerCase();
+      jump.textContent = exact ? 'View ' + name + ' #' + target.id.slice(5) : 'View matching files';
+    });
   }
+  const actions = document.querySelector('.project-head .action-set');
+  if (actions && Object.keys(projects).length === 1) projectHeader(actions, Object.keys(projects)[0]);
 })();

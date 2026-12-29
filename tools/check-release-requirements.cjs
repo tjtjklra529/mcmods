@@ -86,5 +86,5 @@ for (const [key, [edition,pair]] of Object.entries(plan.workshop)) {
   }
 }
 const totals = {files:rows.size, archived:Object.keys(plan.history).length,dependencies,editions,unlabelled,manual,conditional};
-assert.deepEqual(totals, {files:784,archived:210,dependencies:236,editions:131,unlabelled:9,manual:8,conditional:12});
+assert.deepEqual(totals, {files:791,archived:213,dependencies:239,editions:131,unlabelled:9,manual:10,conditional:12});
 console.log('Download requirements passed', totals);

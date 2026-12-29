@@ -2192,7 +2192,7 @@
     if (optional.length) lines.push('\nOptional resource packs');
     for (const n of optional) {
       const extra = data.extras[n];
-      row(n,extra.name,extra.url,'',extra.details,null,true);
+      row(n,extra.name,extra.url,extra.hint || '',extra.details,null,true);
     }
     if (!server) lines.push(...showCinderStart(notice, selectedIds, mods));
     $('utils').hidden = false;
