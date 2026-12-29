@@ -1994,6 +1994,21 @@
     }
   }
 
+  function showWorktableNames(parent, ids, mods) {
+    const info = data.worktableNames, urls = [];
+    if (!info) return urls;
+    for (const id of new Set(ids)) {
+      if (!info.files.includes(id)) continue;
+      const row = node(parent, 'p');
+      row.dataset.worktable = id;
+      row.append('Grand Workshop #' + id + ' · ' + info.title + ' ');
+      const guide = planGuide(info.guide.replace('{id}', id), mods);
+      link(row, info.label, guide);
+      urls.push(guide);
+    }
+    return urls;
+  }
+
   function showWorkshopTips(parent, ids, heading, recycleOnly = false) {
     const tips = recycleOnly ? [] : workshopTips(data, ids);
     const recycling = recyclingTip(data, ids);
@@ -2211,6 +2226,7 @@
     showCarryUpgrade(notice, selectedIds);
     const adviceLinks = showShulkerAdvice(notice, selectedIds, mods);
     adviceLinks.push(...showItemAdvice(notice, selectedIds, server, mods));
+    if (!server) adviceLinks.push(...showWorktableNames(notice, selectedIds, mods));
     const notes = Array.from(notice.children, el => el.textContent);
     notes.push(...adviceLinks);
     const tips = server ? [] : showWorkshopTips(notice, selectedIds, 'Workshop tips');
@@ -2539,6 +2555,7 @@
     showCarryUpgrade(host, found);
     showShulkerAdvice(host, ready);
     showItemAdvice(host, found);
+    showWorktableNames(host, found);
     showWorkshopTips(host, found, 'Workshop tips for your files', !(canPlan && targets.length && !invalid));
     showHearth(host, found);
     showCultivation(host, found);
@@ -2794,6 +2811,7 @@
       showCarryUpgrade(results, required);
       showShulkerAdvice(results, required);
       showItemAdvice(results, required);
+      showWorktableNames(results, required);
       warnAboutLibraries(results, required, pair);
       profileRequirements(results, requirements(data, pair, plan), loaderVersion, displayed.size > 0);
       showWorkshopTips(results, required, 'Workshop tips for this export', !plan);

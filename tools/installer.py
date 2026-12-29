@@ -696,6 +696,7 @@ def build(projects, site):
     data["carryUpgrade"] = site["CARRY_UPGRADE"]
     data["shulkerAdvice"] = site["SHULKER_ADVICE"]
     data["itemAdvice"] = site["ITEM_ADVICE"]
+    data["worktableNames"] = site["WORKTABLE_NAMES"]
     for game, groups in data["shulkerAdvice"]["versions"].items():
         for key, ids in zip(("carry-quarry", "ideas-workshop"), groups, strict=True):
             for file_id in ids:

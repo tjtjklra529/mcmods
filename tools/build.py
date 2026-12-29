@@ -688,6 +688,39 @@ def release_requirements(plan, index):
 
 
 
+# Only JARs with the same five corrupted en_us keys. This observation is
+# independent of the smaller set of tested resource pack combinations.
+WORKTABLE_NAMES = dict(
+    files=[
+        8907285,8907872,8908049,8908188,8908415,8908701,8909158,8909286,8909449,8909908,
+        8910554,9061072,9061324,9061352,9061379,9061406,9061425,9061464,9061532,9127142,
+        9127147,9127153,9127156,9127287,9127296,9127298,9127300,9127303,9127308,9127408,
+        9127422,9127425,9127436,9127597,9127605,9127722,9127724,9127836,9127843,9127897,
+        9127930,9127979,9127987,9355025,9355054,9355291,9355300,9364749,9364761,9364942,
+        9364943,9365490,9365497,9366577,9366584,9748126,9748130,9854467,9854489,9854533,
+        9854534,9854559,9854561,9854564,9854565,9854569,9854571,9854599,9854600,9854602,
+        9854603,9854605,9854608,9854609,9854610,9854613,9854616,9854617,9854618,9854620,
+        9854621,9855369,9855371,9855933,9855934,9857558,9857577,9858219,9858236,9858853,
+        9858867,9861459,9861462,9861782,9861784,9861916,9861917,9967528,9967530,9968235,
+        9968410,9968887,9968893,9968896,9969015,9969021,9969126,9969131,9969159,9969171,
+        9969179,9969181,9969186,9969187,9969188,9969190,10023252,10023312,10268003,10268495,
+    ],
+    title="Five English worktable names contain extra characters.",
+    label="Check names and fixes",
+    guide=WIKI + "/mods/grand-workshop/?worktable={id}#fix-worktable-names-in-an-older-world")
+_worktable_pins = "".join(f"{n}:{RELEASE_DIGESTS[str(n)]}\n" for n in WORKTABLE_NAMES["files"])
+if hashlib.sha256(_worktable_pins.encode()).hexdigest() != "80f261be893f1d546ac6f23177fc6c96cf677ac30f989ac9aaa5f13ee914e09d":
+    raise ValueError("Check the English worktable names in these exact JARs")
+
+
+def worktable_note(number):
+    if number not in WORKTABLE_NAMES["files"]:
+        return ""
+    anchor = WORKTABLE_NAMES["guide"].format(id=number)
+    return (f'<p data-worktable="{number}">{h(WORKTABLE_NAMES["title"])} '
+            f'<a href="{h(anchor)}">{h(WORKTABLE_NAMES["label"])}</a></p>')
+
+
 # Pin these observations to checked release files. A later fix must not inherit them by game version.
 ITEM_ADVICE = [
     dict(project=1700306, title="Singleplayer on Forge 51.0.33", label="See the loot error in Launch Help",
@@ -1340,6 +1373,10 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         mods = [f'<a href="{url(mod["downloadUrl"])}">{h(mod["label"])}</a>' for mod in bundled]
         requires += '<p>Already in this server ZIP’s <code>mods/</code> folder · ' + ' · '.join(mods) + '</p>'
     if file_index[f["id"]][0]["id"] == 1700495 and role == "Primary":
+        # The client manifest pins an actual Complete JAR. Never infer it from today's default.
+        for dependency in f["dependencies"]:
+            if dependency["projectId"] == 1700306 and dependency["relation"] == "Includes":
+                requires += worktable_note(dependency["fileId"])
         requires += (f'<p>In CurseForge, open Minecraft, select Import and choose the downloaded client ZIP. '
                      f'<a href="{WIKI}/mods/grand-workshop-atelier/#atelier-profile-{f["id"]}">Installation and matching files</a></p>')
     if f.get("moreOresQuilt"):
@@ -1785,8 +1822,10 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         _, language = file_index[f["worktableNamesPackId"]]
         assert f["id"] == language["parentId"] or f["id"] in language["compatibleModFileIds"]
         pack_link += (f'<p><a href="{url(language["downloadUrl"])}">Download the optional English worktable names pack</a>'
-                      ' · <a href="https://wiki.mcmods.esmp.app/mods/grand-workshop/#fix-worktable-names-in-an-older-world">'
+                      f' · <a href="{h(WORKTABLE_NAMES["guide"].format(id=f["id"]))}">'
                       'How to enable the pack</a></p>')
+    elif file_owner["id"] == 1700306 and role == "Primary":
+        pack_link += worktable_note(f["id"])
     if ore_pack_id := f.get("optionalOreShapesPackId"):
         _, artwork = file_index[ore_pack_id]
         assert f["id"] in [artwork["parentId"], *artwork.get("compatibleModFileIds", [])]
