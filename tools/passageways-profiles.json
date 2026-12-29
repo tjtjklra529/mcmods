@@ -702,5 +702,11 @@
     "game": "26.3",
     "loader": "NeoForge",
     "sha256": "17d011216affb1f15336e4cbad15496b8e798d02bb5b3690158a0175ba04a0bb"
+  },
+  "10722646": {
+    "edition": "complete",
+    "game": "1.21.11",
+    "loader": "Fabric",
+    "sha256": "90ba564fc8aec2fdbb2edd8e9b39a7b964de86aca984649d37919825dcd23078"
   }
 }

@@ -12,7 +12,7 @@ def revision(path):
 def complete_catalog(recipes, files):
     # Both planners share stable indices. Keep the 80 original v1 entries first.
     path = ROOT / 'tools/complete.json'
-    if revision(path) != 'd4271e6544160e88cdd5cc3ef26ee41a98f5db54f2ae45677e188d8549e9ac06':
+    if revision(path) != '0e51aa04eecac8d215243ba0a4c499800cf20bfde6d502bf48617dcc03f81fca':
         raise ValueError('Recheck the Complete catalog, materials and furnace layouts')
     more = json.loads(path.read_bytes())
     all_rows = {}
@@ -38,7 +38,7 @@ def complete_catalog(recipes, files):
 
 def build(plan, index, site):
     path = ROOT / 'tools/pieces.json'
-    if revision(path) != 'e672ab24118a4833985ad152286341bb42216e41ac0383aa3c3f8fc23f518f34':
+    if revision(path) != 'bddfb20801cd93fa43e5d8ebe0282a583825d4090fd3e185784a35919c823bab':
         raise ValueError('Check the Workshop recipes and shape commands against their archives')
     # Shared list links use the original zero-based recipe order. Preserve this
     # mapping when changing hashes or adding editions to the release catalog.

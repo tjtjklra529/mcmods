@@ -30,7 +30,7 @@ for (const [id,f] of Object.entries(data.history)) {
 for (const f of Object.values(data.serverFiles.items)) if (f.type==='hud') {
   for (const game of f.games) routes.push([game+'|'+f.loader,f.id,...data.exportLoaders[f.id]]);
 }
-assert.equal(new Set(routes.map(r=>r[1])).size,539);
+assert.equal(new Set(routes.map(r=>r[1])).size,540);
 let checked=0, below=0, upper=0, unspecified=0;
 for (const [pair,id,min,end] of routes) {
   const test = (version,state,files=[id],bundled=[]) => {
@@ -116,6 +116,6 @@ async function browser() {
   assert.equal(review.textContent,'');
   assert.deepEqual(errors,[]);
   w.close();
-  console.log(JSON.stringify({files:539,pairs:routes.length,checked,below,upper,unspecified,browser:6}));
+  console.log(JSON.stringify({files:540,pairs:routes.length,checked,below,upper,unspecified,browser:6}));
 }
 browser().catch(e=>{console.error(e);process.exitCode=1;});

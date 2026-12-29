@@ -181,7 +181,7 @@ for (const project of catalog) {
 }
 assert.equal(pairs,jars.size);
 assert.equal(serverChoices,pins.filter(p=>p.server).length);
-assert.deepEqual([optionalChoices,optionalLinks,packs.size],[89,106,26]);
+assert.deepEqual([optionalChoices,optionalLinks,packs.size],[88,103,26]);
 const setFilters = detail => d.querySelector('[data-filters]').dispatchEvent(new w.CustomEvent('releasefilter',{detail}));
 setFilters({game:'1.21.1',loader:'Fabric'});
 show('cinder-tyrant');

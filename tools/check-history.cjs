@@ -66,7 +66,7 @@ for (const [file, direct] of Object.entries(verified)) {
   assert.deepEqual(links(review(pair,[id,...expected.map(optional)])),[],label);
   assert.deepEqual(links(review(pair,[id,id])),[],label);
 }
-assert.equal(tally.profiles,215);
+assert.equal(tally.profiles,216);
 assert.equal(tally.earlier,9);
 assert.equal(tally.addons,38);
 assert.equal(tally.snapshot,2);

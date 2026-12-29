@@ -18,7 +18,7 @@ const pages = {
   'carry-quarry': [9306071,9860852],
   'cinder-tyrant': [9564570,10231014,9578476],
   'cinder-tyrant-server-edition': [9747605,9854535,10227676,9982465],
-  'grand-workshop': [8909908,10269615]
+  'grand-workshop': [8909908,10269615,9969187,10722646]
 };
 
 function open(route, dir, url) {

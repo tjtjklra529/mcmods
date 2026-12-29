@@ -77,7 +77,7 @@ verify(9366577);
 set('q','');
 assert.equal(room.href,base+'/workshop/room/');
 assert(!room.hidden);
-assert.deepEqual([complete, earlier, excluded],[81,57,86]);
+assert.deepEqual([complete, earlier, excluded],[82,58,87]);
 assert.deepEqual(errors,[]);
 win.close();
 console.log(JSON.stringify({complete,earlier,excluded,anchors:project.files.length}));

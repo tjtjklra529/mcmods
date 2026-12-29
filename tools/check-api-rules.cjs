@@ -60,7 +60,7 @@ for (const [key,rule] of Object.entries(rules)) {
     }
   }
 }
-assert.equal(counts.rules,133);
+assert.equal(counts.rules,135);
 for (const [mc,file,api] of [['1.19.2',10707256,4902659],['1.19.2',9969179,4902659],
                             ['1.20.4',10705756,6674317],['1.20.3',10705772,4905493]]) {
   const mk=lib=>exported(mc+'|Fabric',[file,lib]).apiIssues;

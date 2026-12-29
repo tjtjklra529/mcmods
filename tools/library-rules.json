@@ -1683,5 +1683,25 @@
     ],
     "wrongLoader": [],
     "wrongProvider": []
+  },
+  "9969187": {
+    "name": "Fabric API",
+    "requires": ">=0.141.6+1.21.11",
+    "good": [
+      8525513
+    ],
+    "bad": [],
+    "wrongLoader": [],
+    "wrongProvider": []
+  },
+  "10722646": {
+    "name": "Fabric API",
+    "requires": ">=0.141.6+1.21.11",
+    "good": [
+      8525513
+    ],
+    "bad": [],
+    "wrongLoader": [],
+    "wrongProvider": []
   }
 }

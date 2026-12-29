@@ -23,7 +23,7 @@ function exportFor(ids, pair = '1.21.1|Fabric', loader) {
 const crypto = require('node:crypto');
 const kinds = ids => workshopTips(data, ids).map(t => t.key);
 const rows = Object.entries(data.workshop);
-assert.equal(rows.length,159);
+assert.equal(rows.length,160);
 const n = match => rows.filter(([,a]) => match(a)).length;
 assert.deepEqual([n(a => a[2]), n(a => a[3]), n(a => a[4])],[25,36,8]);
 let applicable = 0, pairs = 0;

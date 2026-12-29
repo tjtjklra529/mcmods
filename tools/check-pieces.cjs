@@ -24,7 +24,7 @@ const current = new Map(Object.entries(plan.rows).filter(([,row])=>row[complete]
 const builds = project.files.filter(f=>f.role==='Primary' && f.edition==='Complete');
 const lookup = new Map(builds.map(f=>[f.id,f]));
 const active = f => current.get(f.gameVersions[0]+'|'+f.loaders[0]);
-const grids = new Set([10266772,10268003,10268495,10269135,10269615,10705756,10705772,10707256,10717761,10717763]);
+const grids = new Set([10266772,10268003,10268495,10269135,10269615,10705756,10705772,10707256,10717761,10717763,10722646]);
 const {pieces} = source;
 const stats = {pieces:0,files:0,older:0,plans:0,combinations:0,grids:0,shared:0,links:0,invalid:0};
 const board = {
@@ -80,7 +80,7 @@ const pause = () => new Promise(resolve=>setImmediate(resolve));
 function sources() {
   assert.equal(current.size,24);
   assert.equal(new Set(current.values()).size,24);
-  assert.equal(builds.length,81);
+  assert.equal(builds.length,82);
   assert.equal(pieces.length,80);
   assert.equal(new Set(pieces.map(p=>p.id)).size,80);
   assert.deepEqual(nums(source.grids),nums(grids));
@@ -114,10 +114,10 @@ function sources() {
     assert.deepEqual(data.pieces.slice(0,80).map((p,i)=>Object.fromEntries(
       Object.keys(pieces[i]).map(k=>[k,p[k]]))),pieces);
     const hearth = json('tools/complete.json').hearth;
-    assert.equal(new Set(hearth).size,36);
+    assert.equal(new Set(hearth).size,37);
     assert.deepEqual(nums(data.files.map(f=>f.id)),nums(lookup.keys()));
-    assert.equal(all(projectPage.d,'a[href^="/workshop/?file="]').length,81);
-    assert.equal(all(projectPage.d,'a[data-workshop-room][href^="/workshop/room/?file="]').length,81);
+    assert.equal(all(projectPage.d,'a[href^="/workshop/?file="]').length,82);
+    assert.equal(all(projectPage.d,'a[data-workshop-room][href^="/workshop/room/?file="]').length,82);
     assert.equal(all(projectPage.d,'.project-head a[href="/workshop/room/"]').length,1);
     for(const f of project.files) {
       const row = projectPage.get('file-'+f.id);
@@ -363,6 +363,6 @@ async function fallback() {
   await deepLinks();
   await checkPlans(plans);
   await fallback();
-  assert.deepEqual(stats,{pieces:80,files:81,older:57,plans:24,combinations:6480,grids:800,shared:5680,links:162,invalid:20});
+  assert.deepEqual(stats,{pieces:80,files:82,older:58,plans:24,combinations:6560,grids:880,shared:5680,links:164,invalid:20});
   console.log('Workshop recipes', JSON.stringify(stats));
 })().catch(err=>{console.error(err);process.exitCode=1;});
