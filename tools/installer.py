@@ -48,6 +48,11 @@ def data_packs(projects, site):
     records = {f["id"]:(p, f) for p in projects for f in p["files"]}
     packs = {n:set() for n,(_,f) in records.items() if f["role"]=="Data pack"}
     for i,(p,f) in records.items():
+        if pigment := f.get("optionalQuarryPigmentsId"):
+            if (p["id"] != 1720494 or f["role"] != "Primary" or not records[pigment][1].get("quarryPigments")
+                    or pigment == f.get("optionalDataPackId")):
+                raise ValueError(f"Check the pigment pack for #{i}")
+            packs[pigment].add(i)
         if target := f.get("optionalDataPackId"):
             if (p["id"] not in (1720494,WORKSHOP,1700328) or f["role"] != "Primary" or i in (9025143,10265931,10249208)
                     or p["id"] == WORKSHOP and f.get("edition") != "Complete"):
@@ -60,7 +65,18 @@ def data_packs(projects, site):
         parent = pack["parentId"]
         blueprints = owner["id"] == WORKSHOP
         lamps = owner["id"] == 1700328
-        key = "signalworksLampPlans" if lamps else "workshopBlueprints" if blueprints else "limestoneRestoration"
+        pigments = owner["id"] == 1720494 and bool(pack.get("quarryPigments"))
+        key = ("signalworksLampPlans" if lamps else "workshopBlueprints" if blueprints
+               else "quarryPigments" if pigments else "limestoneRestoration")
+        slot = "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
+        title, section = {
+            "signalworksLampPlans": ("Signalworks Lamp Plans", "LAMP_PACK_GUIDE"),
+            "workshopBlueprints": ("Workshop Blueprints", "BLUEPRINT_GUIDE"),
+            "quarryPigments": ("Quarry Pigments", "PIGMENTS_GUIDE"),
+            "limestoneRestoration": ("Limestone Restoration", "LIMESTONE_GUIDE"),
+        }[key]
+        if any(records[i][1].get(slot) != n for i in ids):
+            raise ValueError(f"Check the exact {title} file IDs")
         if (owner["id"] not in (1720494,WORKSHOP,1700328) or pack["channel"] != "Release" or not pack.get(key)
                 or any(records[i][0]["id"] != owner["id"] for i in ids)
                 or (blueprints and pack.get("edition") != "Complete")
@@ -74,8 +90,11 @@ def data_packs(projects, site):
             path=site["local_route"](owner), filename=pack["filename"], games=pack["gameVersions"],
             platforms=pack["staticPlatforms"], companions=sorted(ids), group=pack[key],
             url=checked(pack["downloadUrl"],n,"download"), details=checked(pack["pageUrl"],n,"files"),
-            guide=site["LAMP_PACK_GUIDE" if lamps else "BLUEPRINT_GUIDE" if blueprints else "LIMESTONE_GUIDE"], bytes=pack["bytes"], sha256=pack["sha256"],
-            hint=("Standalone Signalworks and matching Core only. This pack gives 32 lamps distinct crafting layouts. "
+            title=title, guide=site[section], bytes=pack["bytes"], sha256=pack["sha256"],
+            hint=(site["PIGMENTS_RECIPES"] + " The world host puts one matching Quarry Pigments ZIP, still closed, "
+                  "in the world’s datapacks/ folder. Joining players skip this ZIP. Limestone Restoration is separate. "
+                  "File checks only. In-game recipes are untested.") if pigments else
+                 ("Standalone Signalworks and matching Core only. This pack gives 32 lamps distinct crafting layouts. "
                   "Skip it with Complete or Workshop Blueprints. The world host puts one matching ZIP, still closed, in the "
                   "world’s datapacks/ folder. Joining players skip this ZIP. File checks only. In-game recipes are untested.") if lamps else
                  ("Grand Workshop Complete only. This pack includes 32 lamp recipes and adds unlocks for 384 existing stonecutter recipes. "

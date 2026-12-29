@@ -387,6 +387,7 @@
   function fileRequest(words, explicitRelease, extras) {
     const source = words.some(w => w === 'source' || w === 'sources');
     const world = (words.includes('data') && words.includes('pack')) || words.includes('datapack') ||
+      (words.includes('quarry') && words.includes('pigments')) ||
       (words.includes('limestone') && words.includes('restoration')) || words.includes('blueprints') ||
       (words.includes('lamp') && words.includes('plans'));
     const hud = words.includes('hud');
@@ -480,7 +481,7 @@
         note.textContent = 'Only the world host puts one matching ZIP in the world’s datapacks/ folder. Joining players skip it.';
         if (project.id === 1700306) note.textContent += ' Requires Grand Workshop Complete.';
         if (project.id === 1700328) note.textContent += ' Requires standalone Signalworks and Core. Skip with Complete.';
-        if (project.id === 1720494 && platforms.some(([game]) => game === '26.3')) note.textContent += ' Skip mod file #9025143.';
+        if (project.id === 1720494 && filename.startsWith('carry-quarry-limestone-restoration-') && platforms.some(([game]) => game === '26.3')) note.textContent += ' Skip mod file #9025143.';
         description.append(note);
       }
       description.append(details);

@@ -460,6 +460,10 @@ PACK_TITLES = {
 LAMP_PACK_GUIDE = WIKI + "/mods/grand-workshop-signalworks/#lamp-bench"
 BLUEPRINT_GUIDE = WIKI + "/mods/grand-workshop/#workshop-blueprints"
 LIMESTONE_GUIDE = WIKI + "/mods/carry-quarry/#limestone-restoration"
+PIGMENTS_GUIDE = WIKI + "/mods/carry-quarry/#quarry-pigments"
+PIGMENTS_RECIPES = ("Verdigris Powder makes cyan dye, Rusty Powder makes brown dye and an Agate Piece makes light blue dye. "
+                    "Craft one pigment on its own for dye, or surround the raw pigment with eight Hardened Concrete blocks "
+                    "to recolor all eight. Plain blocks and mixed colors work together.")
 APPLIANCE_ICONS_GUIDE = WIKI + "/mods/grand-workshop-hearthworks/#appliance-inventory-icons"
 APPLIANCE_ICONS_PRIORITY = "Move Appliance Icons above Fabric Mods in Resource Packs, then select Done."
 
@@ -1737,6 +1741,15 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             pack_link += (f'<p>Put the ZIP in your client’s <code>resourcepacks/</code> folder. In Resource Packs, '
                           f'move Appliance Icons above Mod Resources and choose Done. '
                           f'<a href="{APPLIANCE_ICONS_GUIDE}">Appliance Icons guide</a></p>')
+    if pigment_id := f.get("optionalQuarryPigmentsId"):
+        owner, world_pack = file_index[pigment_id]
+        assert owner["id"] == file_owner["id"] == 1720494 and world_pack["quarryPigments"]
+        assert role == "Primary" and world_pack["role"] == "Data pack"
+        assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
+        setup = "?" + urlencode(dict(mc=games[0],loader=loaders[0],file=f["id"]))
+        recipe_link = PIGMENTS_GUIDE.replace("#", setup + "#")
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Quarry Pigments</a> · '
+                      f'Optional data pack for the world host. <a href="{h(recipe_link)}">Dyes and concrete recipes</a></p>')
     if file_owner["id"] == 1700306 and (data_id := f.get("optionalDataPackId")):
         owner, world_pack = file_index[data_id]
         assert owner["id"] == 1700306 and world_pack["role"] == "Data pack" and world_pack["workshopBlueprints"]
@@ -1787,6 +1800,17 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                       '<code>datapacks/</code> folder. Joining players skip this ZIP. '
                       f'CurseForge lists {h(listed)}. We checked the files offline. In-game recipes are untested. '
                       f'<a href="{LAMP_PACK_GUIDE}">Choose a Signalworks file and view layouts</a></p>')
+    elif role == "Data pack" and f.get("quarryPigments"):
+        assert file_owner["id"] == 1720494
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        listed = " / ".join(f["curseForgeLoaders"]) + " " + ", ".join(f["curseForgeGameVersions"])
+        pack_link += (f'<p>{h(PIGMENTS_RECIPES)} Keep Carry &amp; Quarry installed.</p>'
+                      '<p>The world host backs up the save and puts one matching Quarry Pigments ZIP, still closed, '
+                      'in the world’s <code>datapacks/</code> folder. Joining players skip this ZIP. '
+                      'Limestone Restoration is separate. You can use either pack or both on compatible files. '
+                      f'CurseForge lists {h(listed)}. We checked the files offline. In-game recipes are untested. '
+                      f'<a href="{PIGMENTS_GUIDE}">Choose a file and view recipes</a></p>')
     elif role == "Data pack":
         assert f["limestoneRestoration"] and file_owner["id"] == 1720494
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")

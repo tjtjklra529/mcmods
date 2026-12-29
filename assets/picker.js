@@ -70,12 +70,11 @@
       one.after(server);
       tip.textContent = 'Choose the client ZIP to import in CurseForge or the server ZIP to host a game.';
     }
-    if (file.dataPack) {
+    for (const info of file.dataPacks || []) {
       const details = document.createElement('details'), summary = document.createElement('summary');
-      const info = file.dataPack, help = document.createElement('p');
+      const help = document.createElement('p');
       details.className = 'pick-world';
-      summary.textContent = 'Optional world data pack · ' + (project.route === '/projects/grand-workshop-signalworks/'
-        ? 'Signalworks Lamp Plans' : project.route === '/projects/grand-workshop/' ? 'Workshop Blueprints' : 'Limestone Restoration');
+      summary.textContent = 'Optional world data pack · ' + info.title;
       help.textContent = info.hint;
       details.append(summary, help, linkList([[info.name, info.url]], 'pick-world-links'));
       files.append(details);

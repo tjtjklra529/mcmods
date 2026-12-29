@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-29T22:07:10.133604+00:00",
+  "checkedAt": "2026-12-29T22:57:57.528067+00:00",
   "counts": {
     "projects": 18,
-    "files": 809,
+    "files": 813,
     "primaryFiles": 590,
-    "additionalFiles": 219
+    "additionalFiles": 223
   },
   "projects": [
     {
@@ -19,6 +19,308 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2293/587/639326596508138231.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/carry-quarry/",
       "files": [
+        {
+          "id": 10721967,
+          "name": "Quarry Pigments 0.0.1 · World data pack · 1.21.4 to 26.3",
+          "filename": "carry-quarry-pigments-0.0.1-mc1.21.4-26.3.zip",
+          "channel": "Release",
+          "date": "2026-12-29T22:47:38+00:00",
+          "bytes": 4588,
+          "sha256": "b86c1b883137870327a04d057a92ae0f800772d7e6ac0ccf4e3553df69643171",
+          "gameVersions": [
+            "1.21.4",
+            "1.21.6",
+            "1.21.11",
+            "26.1",
+            "26.1.1",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9856531,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/10721967",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/10721967",
+          "cdnUrl": "https://edge.forgecdn.net/files/10721/967/carry-quarry-pigments-0.0.1-mc1.21.4-26.3.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 25",
+            "26.3"
+          ],
+          "curseForgeGameVersions": [
+            "26.3"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21.4",
+              "Fabric"
+            ],
+            [
+              "1.21.6",
+              "Fabric"
+            ],
+            [
+              "1.21.11",
+              "Fabric"
+            ],
+            [
+              "26.1",
+              "Fabric"
+            ],
+            [
+              "26.1.1",
+              "Fabric"
+            ],
+            [
+              "26.1.2",
+              "Fabric"
+            ],
+            [
+              "26.2",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Fabric"
+            ]
+          ],
+          "quarryPigments": "1.21.4-26.3",
+          "compatibleModFileIds": [
+            9025143,
+            9128694,
+            9129328,
+            9129933,
+            9130056,
+            9130117,
+            9130274,
+            9156169,
+            9156177,
+            9156186,
+            9156195,
+            9156206,
+            9156518,
+            9170782,
+            9857299,
+            9979281,
+            9980008,
+            9980010,
+            9980052,
+            9987264,
+            9987370
+          ],
+          "checkedAt": "2026-12-29T22:57:57.528067+00:00"
+        },
+        {
+          "id": 10721966,
+          "name": "Quarry Pigments 0.0.1 · World data pack · 1.21 to 1.21.1",
+          "filename": "carry-quarry-pigments-0.0.1-mc1.21-1.21.1.zip",
+          "channel": "Release",
+          "date": "2026-12-29T22:47:37+00:00",
+          "bytes": 4613,
+          "sha256": "6a820e9270def6f5227e229aa98beadc8dd46e3fc54b21918a2633a99fd6bfea",
+          "gameVersions": [
+            "1.21",
+            "1.21.1"
+          ],
+          "loaders": [
+            "Fabric",
+            "NeoForge",
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9982079,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/10721966",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/10721966",
+          "cdnUrl": "https://edge.forgecdn.net/files/10721/966/carry-quarry-pigments-0.0.1-mc1.21-1.21.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 21",
+            "1.21.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.21.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21",
+              "Fabric"
+            ],
+            [
+              "1.21",
+              "NeoForge"
+            ],
+            [
+              "1.21.1",
+              "Fabric"
+            ],
+            [
+              "1.21.1",
+              "NeoForge"
+            ],
+            [
+              "1.21.1",
+              "Quilt"
+            ]
+          ],
+          "quarryPigments": "1.21-1.21.1",
+          "compatibleModFileIds": [
+            9205151,
+            9205319,
+            9856757,
+            9974261,
+            9982076,
+            10023626,
+            10265204
+          ],
+          "checkedAt": "2026-12-29T22:57:57.528067+00:00"
+        },
+        {
+          "id": 10721964,
+          "name": "Quarry Pigments 0.0.1 · World data pack · 1.20.1 to 1.20.4",
+          "filename": "carry-quarry-pigments-0.0.1-mc1.20.1-1.20.4.zip",
+          "channel": "Release",
+          "date": "2026-12-29T22:47:35+00:00",
+          "bytes": 4693,
+          "sha256": "70c084174863b3e2673a67a89a7fee2bf30287189d67082bb99b6fce0e8a722e",
+          "gameVersions": [
+            "1.20.1",
+            "1.20.3",
+            "1.20.4"
+          ],
+          "loaders": [
+            "Fabric",
+            "Forge",
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9860923,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/10721964",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/10721964",
+          "cdnUrl": "https://edge.forgecdn.net/files/10721/964/carry-quarry-pigments-0.0.1-mc1.20.1-1.20.4.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.20.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.20.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "staticPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.1",
+              "Forge"
+            ],
+            [
+              "1.20.1",
+              "Quilt"
+            ],
+            [
+              "1.20.3",
+              "Fabric"
+            ],
+            [
+              "1.20.4",
+              "Fabric"
+            ]
+          ],
+          "quarryPigments": "1.20.1-1.20.4",
+          "compatibleModFileIds": [
+            9237428,
+            9237500,
+            9237631,
+            9966492,
+            9973248,
+            9981839,
+            9981852
+          ],
+          "checkedAt": "2026-12-29T22:57:57.528067+00:00"
+        },
+        {
+          "id": 10721956,
+          "name": "Quarry Pigments 0.0.1 · World data pack · 1.19.2",
+          "filename": "carry-quarry-pigments-0.0.1-mc1.19.2.zip",
+          "channel": "Release",
+          "date": "2026-12-29T22:47:23+00:00",
+          "bytes": 4668,
+          "sha256": "ee37d5d164588b172e3aad088ac61c92b491c704b71a6cb086d665ec2a6f3e4b",
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9860852,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/10721956",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/10721956",
+          "cdnUrl": "https://edge.forgecdn.net/files/10721/956/carry-quarry-pigments-0.0.1-mc1.19.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.19.2"
+          ],
+          "curseForgeGameVersions": [
+            "1.19.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "staticPlatforms": [
+            [
+              "1.19.2",
+              "Fabric"
+            ]
+          ],
+          "quarryPigments": "1.19.2",
+          "compatibleModFileIds": [
+            9306071
+          ],
+          "checkedAt": "2026-12-29T22:57:57.528067+00:00"
+        },
         {
           "id": 10718915,
           "name": "Limestone Restoration 0.0.1 · World data pack · 1.21, 1.21.1",
@@ -357,7 +659,8 @@
           "runtimeProfile": "NeoForge",
           "carryNeo121": true,
           "installGuide": "/mods/carry-quarry/#install-on-neoforge-for-minecraft-1-21",
-          "optionalDataPackId": 10718915
+          "optionalDataPackId": 10718915,
+          "optionalQuarryPigmentsId": 10721966
         },
         {
           "id": 10023649,
@@ -470,7 +773,8 @@
           "installGuide": "/mods/carry-quarry/#install-on-quilt-for-minecraft-1-21-1",
           "sourceFileId": 10023649,
           "signedEditableSourceId": 10023649,
-          "optionalDataPackId": 10718915
+          "optionalDataPackId": 10718915,
+          "optionalQuarryPigmentsId": 10721966
         },
         {
           "id": 9987413,
@@ -546,7 +850,8 @@
           "verifiedStackedBindles": true,
           "optionalPackId": 9965598,
           "sourceFileId": 9987413,
-          "optionalDataPackId": 10718914
+          "optionalDataPackId": 10718914,
+          "optionalQuarryPigmentsId": 10721967
         },
         {
           "id": 9987293,
@@ -622,7 +927,8 @@
           "verifiedStackedBindles": true,
           "optionalPackId": 9965596,
           "sourceFileId": 9987293,
-          "optionalDataPackId": 10718914
+          "optionalDataPackId": 10718914,
+          "optionalQuarryPigmentsId": 10721967
         },
         {
           "id": 9982102,
@@ -727,7 +1033,8 @@
           "legacyBindleTooltipFixed": true,
           "optionalPackId": 9965246,
           "sourceFileId": 9982085,
-          "optionalDataPackId": 10718915
+          "optionalDataPackId": 10718915,
+          "optionalQuarryPigmentsId": 10721966
         },
         {
           "id": 9982076,
@@ -776,7 +1083,8 @@
           "legacyBindleTooltipFixed": true,
           "optionalPackId": 9965246,
           "sourceFileId": 9982102,
-          "optionalDataPackId": 10718915
+          "optionalDataPackId": 10718915,
+          "optionalQuarryPigmentsId": 10721966
         },
         {
           "id": 9981873,
@@ -881,7 +1189,8 @@
           "legacyBindleTooltipFixed": true,
           "optionalPackId": 9965546,
           "sourceFileId": 9981873,
-          "optionalDataPackId": 10718911
+          "optionalDataPackId": 10718911,
+          "optionalQuarryPigmentsId": 10721964
         },
         {
           "id": 9981839,
@@ -930,7 +1239,8 @@
           "legacyBindleTooltipFixed": true,
           "optionalPackId": 9965546,
           "sourceFileId": 9981863,
-          "optionalDataPackId": 10718911
+          "optionalDataPackId": 10718911,
+          "optionalQuarryPigmentsId": 10721964
         },
         {
           "id": 9980067,
@@ -1006,7 +1316,8 @@
           "verifiedStackedBindles": true,
           "optionalPackId": 9965647,
           "sourceFileId": 9980067,
-          "optionalDataPackId": 10718914
+          "optionalDataPackId": 10718914,
+          "optionalQuarryPigmentsId": 10721967
         },
         {
           "id": 9980026,
@@ -1110,7 +1421,8 @@
           "verifiedStackedBindles": true,
           "optionalPackId": 9965647,
           "sourceFileId": 9980025,
-          "optionalDataPackId": 10718914
+          "optionalDataPackId": 10718914,
+          "optionalQuarryPigmentsId": 10721967
         },
         {
           "id": 9980008,
@@ -1158,7 +1470,8 @@
           "verifiedStackedBindles": true,
           "optionalPackId": 9965647,
           "sourceFileId": 9980026,
-          "optionalDataPackId": 10718914
+          "optionalDataPackId": 10718914,
+          "optionalQuarryPigmentsId": 10721967
         },
         {
           "id": 9979317,
@@ -1234,7 +1547,8 @@
           "verifiedStackedBindles": true,
           "optionalPackId": 9965600,
           "sourceFileId": 9979317,
-          "optionalDataPackId": 10718914
+          "optionalDataPackId": 10718914,
+          "optionalQuarryPigmentsId": 10721967
         },
         {
           "id": 9974275,
@@ -1299,7 +1613,8 @@
           "runtimeVersion": "NeoForge 21.1.267",
           "carryNeoForgeVerified": true,
           "optionalPackId": 9965246,
-          "optionalDataPackId": 10718915
+          "optionalDataPackId": 10718915,
+          "optionalQuarryPigmentsId": 10721966
         },
         {
           "id": 9973412,
@@ -1364,7 +1679,8 @@
           "runtimeVersion": "Forge 47.4.28",
           "carryForgeVerified": true,
           "optionalPackId": 9965245,
-          "optionalDataPackId": 10718911
+          "optionalDataPackId": 10718911,
+          "optionalQuarryPigmentsId": 10721964
         },
         {
           "id": 9966500,
@@ -1438,7 +1754,8 @@
           ],
           "optionalPackId": 9965245,
           "runtimeVersion": "Quilt 0.30.2",
-          "optionalDataPackId": 10718911
+          "optionalDataPackId": 10718911,
+          "optionalQuarryPigmentsId": 10721964
         },
         {
           "id": 9965649,
@@ -1854,7 +2171,8 @@
             "Server"
           ],
           "optionalPackId": 9965245,
-          "optionalDataPackId": 10718911
+          "optionalDataPackId": 10718911,
+          "optionalQuarryPigmentsId": 10721964
         },
         {
           "id": 9860852,
@@ -1899,7 +2217,8 @@
             "Server"
           ],
           "optionalPackId": 9965545,
-          "optionalDataPackId": 10718909
+          "optionalDataPackId": 10718909,
+          "optionalQuarryPigmentsId": 10721956
         },
         {
           "id": 9857299,
@@ -1944,7 +2263,8 @@
             "26.2"
           ],
           "optionalPackId": 9965649,
-          "optionalDataPackId": 10718914
+          "optionalDataPackId": 10718914,
+          "optionalQuarryPigmentsId": 10721967
         },
         {
           "id": 9856757,
@@ -1984,7 +2304,8 @@
             "Server"
           ],
           "optionalPackId": 9965246,
-          "optionalDataPackId": 10718915
+          "optionalDataPackId": 10718915,
+          "optionalQuarryPigmentsId": 10721966
         },
         {
           "id": 9856531,
@@ -2029,7 +2350,8 @@
             "26.3"
           ],
           "optionalPackId": 9965247,
-          "optionalDataPackId": 10718914
+          "optionalDataPackId": 10718914,
+          "optionalQuarryPigmentsId": 10721967
         },
         {
           "id": 9306071,
@@ -2068,7 +2390,8 @@
             "1.19.2",
             "Server"
           ],
-          "optionalDataPackId": 10718909
+          "optionalDataPackId": 10718909,
+          "optionalQuarryPigmentsId": 10721956
         },
         {
           "id": 9237631,
@@ -2107,7 +2430,8 @@
             "1.20.1",
             "Server"
           ],
-          "optionalDataPackId": 10718911
+          "optionalDataPackId": 10718911,
+          "optionalQuarryPigmentsId": 10721964
         },
         {
           "id": 9237500,
@@ -2153,7 +2477,8 @@
           ],
           "optionalPackId": 9965546,
           "runtimeVersion": "Fabric Loader 0.19.5",
-          "optionalDataPackId": 10718911
+          "optionalDataPackId": 10718911,
+          "optionalQuarryPigmentsId": 10721964
         },
         {
           "id": 9237428,
@@ -2199,7 +2524,8 @@
           ],
           "optionalPackId": 9965546,
           "runtimeVersion": "Fabric Loader 0.19.5",
-          "optionalDataPackId": 10718911
+          "optionalDataPackId": 10718911,
+          "optionalQuarryPigmentsId": 10721964
         },
         {
           "id": 9205319,
@@ -2239,7 +2565,8 @@
             "Server"
           ],
           "optionalPackId": 9965246,
-          "optionalDataPackId": 10718915
+          "optionalDataPackId": 10718915,
+          "optionalQuarryPigmentsId": 10721966
         },
         {
           "id": 9205151,
@@ -2278,7 +2605,8 @@
             "1.21.1",
             "Server"
           ],
-          "optionalDataPackId": 10718915
+          "optionalDataPackId": 10718915,
+          "optionalQuarryPigmentsId": 10721966
         },
         {
           "id": 9170782,
@@ -2318,7 +2646,8 @@
             "Server"
           ],
           "optionalPackId": 9965596,
-          "optionalDataPackId": 10718914
+          "optionalDataPackId": 10718914,
+          "optionalQuarryPigmentsId": 10721967
         },
         {
           "id": 9156518,
@@ -2358,7 +2687,8 @@
             "Server"
           ],
           "optionalPackId": 9965598,
-          "optionalDataPackId": 10718914
+          "optionalDataPackId": 10718914,
+          "optionalQuarryPigmentsId": 10721967
         },
         {
           "id": 9156206,
@@ -2398,7 +2728,8 @@
             "1.21.11"
           ],
           "optionalPackId": 9965600,
-          "optionalDataPackId": 10718914
+          "optionalDataPackId": 10718914,
+          "optionalQuarryPigmentsId": 10721967
         },
         {
           "id": 9156195,
@@ -2438,7 +2769,8 @@
             "26.1"
           ],
           "optionalPackId": 9965647,
-          "optionalDataPackId": 10718914
+          "optionalDataPackId": 10718914,
+          "optionalQuarryPigmentsId": 10721967
         },
         {
           "id": 9156186,
@@ -2478,7 +2810,8 @@
             "26.1.2"
           ],
           "optionalPackId": 9965647,
-          "optionalDataPackId": 10718914
+          "optionalDataPackId": 10718914,
+          "optionalQuarryPigmentsId": 10721967
         },
         {
           "id": 9156177,
@@ -2517,7 +2850,8 @@
             "Server",
             "26.2"
           ],
-          "optionalDataPackId": 10718914
+          "optionalDataPackId": 10718914,
+          "optionalQuarryPigmentsId": 10721967
         },
         {
           "id": 9156169,
@@ -2556,7 +2890,8 @@
             "Server",
             "26.3"
           ],
-          "optionalDataPackId": 10718914
+          "optionalDataPackId": 10718914,
+          "optionalQuarryPigmentsId": 10721967
         },
         {
           "id": 9130274,
@@ -2595,7 +2930,8 @@
             "Server",
             "26.3"
           ],
-          "optionalDataPackId": 10718914
+          "optionalDataPackId": 10718914,
+          "optionalQuarryPigmentsId": 10721967
         },
         {
           "id": 9130117,
@@ -2634,7 +2970,8 @@
             "Server",
             "26.1"
           ],
-          "optionalDataPackId": 10718914
+          "optionalDataPackId": 10718914,
+          "optionalQuarryPigmentsId": 10721967
         },
         {
           "id": 9130056,
@@ -2673,7 +3010,8 @@
             "Server",
             "26.1.2"
           ],
-          "optionalDataPackId": 10718914
+          "optionalDataPackId": 10718914,
+          "optionalQuarryPigmentsId": 10721967
         },
         {
           "id": 9129933,
@@ -2712,7 +3050,8 @@
             "Server",
             "1.21.11"
           ],
-          "optionalDataPackId": 10718914
+          "optionalDataPackId": 10718914,
+          "optionalQuarryPigmentsId": 10721967
         },
         {
           "id": 9129328,
@@ -2751,7 +3090,8 @@
             "Server",
             "26.2"
           ],
-          "optionalDataPackId": 10718914
+          "optionalDataPackId": 10718914,
+          "optionalQuarryPigmentsId": 10721967
         },
         {
           "id": 9128694,
@@ -2790,7 +3130,8 @@
             "Server",
             "26.3"
           ],
-          "optionalDataPackId": 10718914
+          "optionalDataPackId": 10718914,
+          "optionalQuarryPigmentsId": 10721967
         },
         {
           "id": 9025143,
@@ -2828,7 +3169,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "optionalQuarryPigmentsId": 10721967
         }
       ]
     },

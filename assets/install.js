@@ -1117,8 +1117,7 @@
     return pack.project === 1700306 ? 'Grand Workshop Complete' : 'Carry & Quarry';
   }
   function worldName(pack) {
-    if (pack.project === 1700328) return 'Signalworks Lamp Plans';
-    return pack.project === 1700306 ? 'Workshop Blueprints' : 'Limestone Restoration';
+    return pack.title;
   }
   const worldsConflict = 'Use Lamp Plans with standalone Signalworks and Core, or Workshop Blueprints with Complete. Do not mix the two ZIPs.';
   const needsLampCore = 'Lamp Plans requires standalone Signalworks and one compatible Core. Check both file IDs.';
@@ -1237,9 +1236,10 @@
     const ids = found.filter(f => f.required).map(f => f.id);
     const {index} = catalog(data);
     const worlds = [...extra.values()].filter(r => r.file.type === 'world' && (r.required || r.bundled));
-    const worldProjects = new Set();
+    const worldProjects = new Set(), families = new Set();
     for (const {file, bundled} of worlds) {
-      if (worldProjects.has(file.project)) issues.add('Keep only one ' + worldName(file) + ' data pack for this world.');
+      if (families.has(worldName(file))) issues.add('Keep only one ' + worldName(file) + ' data pack for this world.');
+      families.add(worldName(file));
       worldProjects.add(file.project);
       if (worldProjects.has(1700306) && worldProjects.has(1700328)) issues.add(worldsConflict);
       if (file.project === 1700328 && !lampPair(data,file,new Set(ids))) issues.add(needsLampCore);
@@ -2158,17 +2158,18 @@
   function showWorldPacks(mods, server) {
     let count = 0;
     for (const mod of mods) {
-      const world = Object.values(data.dataPacks).find(pack => pack.companions.includes(mod.id));
-      if (!world) continue;
-      const guide = new URL(planGuide(world.guide,mods));
-      if (world.project === 1700328) {
-        const pair = lampPair(data,world,new Set(mods.map(m => m.id)));
-        if (!pair) continue;
-        guide.search = new URLSearchParams({mc:game.value,loader:loader.value,edition:'standalone',
-          lampFile:pair.mod,lampCore:pair.core,lampPlans:1});
-      } else guide.searchParams.set('file',mod.id);
-      showWorldPack(world, guide, server);
-      count++;
+      const packs = Object.values(data.dataPacks).filter(pack => pack.companions.includes(mod.id));
+      for (const world of packs) {
+        const guide = new URL(planGuide(world.guide,mods));
+        if (world.project === 1700328) {
+          const pair = lampPair(data,world,new Set(mods.map(m => m.id)));
+          if (!pair) continue;
+          guide.search = new URLSearchParams({mc:game.value,loader:loader.value,edition:'standalone',
+            lampFile:pair.mod,lampCore:pair.core,lampPlans:1});
+        } else guide.searchParams.set('file',mod.id);
+        showWorldPack(world, guide, server);
+        count++;
+      }
     }
     return count;
   }
@@ -2178,6 +2179,7 @@
         'Joining players skip this ZIP. ' + (world.project === 1700328 ?
           'Use only with standalone Signalworks and matching Core. Skip with Complete or Workshop Blueprints. ' :
           world.project === 1700306 ? 'Grand Workshop Complete only. ' :
+          world.title === 'Quarry Pigments' ? 'Adds six dye and concrete recipes. Limestone Restoration is separate. ' :
           'Skip it if the cuts are already available. ') + 'File checks only. In-game recipes are untested.'
       : world.hint;
     $('world-extras').hidden = false;
@@ -2402,15 +2404,17 @@
   }
 
   function extraHelp(host, files, {previous, profile, mods} = {}) {
-    const byProject = new Map();
+    const byFamily = new Map(), worldProjects = new Set();
     for (const file of files) {
       if (file.type !== 'world') continue;
-      if (!byProject.has(file.project)) byProject.set(file.project, []);
-      byProject.get(file.project).push(file);
+      const family = worldName(file);
+      if (!byFamily.has(family)) byFamily.set(family, []);
+      byFamily.get(family).push(file);
+      worldProjects.add(file.project);
     }
-    const mixedWorlds = byProject.has(1700306) && byProject.has(1700328);
+    const mixedWorlds = worldProjects.has(1700306) && worldProjects.has(1700328);
     if (mixedWorlds) node(host,'p',worldsConflict,'warning');
-    for (const worlds of byProject.values()) {
+    for (const worlds of byFamily.values()) {
       const first = worlds[0];
       if (worlds.length > 1) node(host,'p','Keep only one ' + worldName(first) + ' ZIP in the world’s datapacks/ folder.','warning');
       const matches = worlds.flatMap(pack => pack.companions.filter(id => mods?.has(id)));

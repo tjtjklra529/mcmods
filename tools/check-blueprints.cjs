@@ -29,9 +29,9 @@ const packs=groups.map(([ids])=>files.find(f=>ids.includes(f.parentId)&&f.role==
 const packIDs=packs.map(f=>f.id), worlds=Object.values(plan.dataPacks);
 assert.equal(new Set(packIDs).size,4);
 assert.deepEqual(sorted(worlds.filter(f=>f.project===owner).map(f=>f.id)),sorted(packIDs));
-assert.equal(worlds.length,12);
+assert.equal(worlds.length,16);
 assert.equal([...all.values()].filter(({f})=>f.optionalDataPackId).length,140);
-assert.equal([...all.values()].filter(({f})=>f.role==='Data pack').length,12);
+assert.equal([...all.values()].filter(({f})=>f.role==='Data pack').length,16);
 for(const {f,projectID} of all.values()){
   if(projectID!==owner||!jars.includes(f))assert(!packIDs.includes(f.optionalDataPackId));
 }
@@ -146,26 +146,28 @@ async function checkList(n,pack,query){
   w.close();
 }
 async function dual(n,pack,query,carry){
-  const companion=worlds.find(p=>p.companions.includes(carry)), limestoneId=companion.id;
+  const companion=worlds.find(p=>p.title==='Limestone Restoration' && p.companions.includes(carry)), limestoneId=companion.id;
   assert.equal(companion.project,1720494);
   const {w,get}=open('install/',query+'&mods='+key+',carry-quarry',['install']);
   const rows=id=>[...get(id).children].map(r=>Number(r.dataset.file));
-  const two=sorted([pack.id,limestoneId]);
-  const active=profile(n,[carry,n,...two]);
+  const pigmentsId=all.get(carry).f.optionalQuarryPigmentsId;
+  assert.equal(plan.dataPacks[pigmentsId].title,'Quarry Pigments');
+  const triple=sorted([pack.id,limestoneId,pigmentsId]);
+  const active=profile(n,[carry,n,...triple]);
   assert.deepEqual(active.plan,profile(n,[carry,n]).plan);
   assert(!active.issues.some(v=>/Data pack|Keep only one/.test(v)));
-  assert.deepEqual(sorted(active.extra.map(v=>v.file.id)),two);
+  assert.deepEqual(sorted(active.extra.map(v=>v.file.id)),triple);
   assert(profile(n,[n,limestoneId]).issues.some(v=>v.includes('matching Carry & Quarry')));
   assert(profile(n,[carry,pack.id]).issues.some(v=>v.includes('matching Grand Workshop Complete')));
   for(const server of [false,true]){
     if(server)get('host').click();
-    assert.deepEqual(sorted(rows('world-list')),two);
+    assert.deepEqual(sorted(rows('world-list')),triple);
     assert([n,carry].every(i=>rows('required').includes(i)));
-    assert(!two.some(i=>rows('required').includes(i)));
-    assert(get('plan-status').textContent.includes((2+rows('extra-list').length)+' optional.'));
+    assert(!triple.some(i=>rows('required').includes(i)));
+    assert(get('plan-status').textContent.includes((3+rows('extra-list').length)+' optional.'));
     get('copy-list').click();await tick();
     const text=get('copy-fallback').value;
-    for(const id of two){
+    for(const id of triple){
       const world=plan.dataPacks[id];
       assert.equal(text.split(world.url).length,2);
       const li=get('world-list').querySelector('[data-file="'+id+'"]');
@@ -180,8 +182,8 @@ async function dual(n,pack,query,carry){
   async function scan(which,ids){
     const value=ids.map(i=>{
       const f=all.get(i).f;
-      const folder=packIDs.includes(i)?archives:limestone;
-      assert.equal(!!folder,!!archives);
+      const folder=i===pigmentsId?process.env.MCMODS_PIGMENTS_ARCHIVES:packIDs.includes(i)?archives:limestone;
+      if(i!==pigmentsId)assert.equal(!!folder,!!archives);
       const body=folder?fs.readFileSync(path.join(folder,f.filename)):f.sha256;
       if(folder)assert.equal(body.length,f.bytes);
       return {name:f.filename,size:f.bytes,arrayBuffer:async()=>body};
@@ -189,15 +191,15 @@ async function dual(n,pack,query,carry){
     Object.defineProperty(get(which),'files',{value,configurable:true});
     get(which).dispatchEvent(new w.Event('change'));await tick();
   }
-  await scan('owned-files',two);
-  assert.equal(get('world-list').querySelectorAll('.in-hand').length,2);
+  await scan('owned-files',triple);
+  assert.equal(get('world-list').querySelectorAll('.in-hand').length,3);
   assert(!get('review').textContent.includes('Keep only one'));
-  for(const id of two)assert(get('review').querySelector('a[href="'+plan.dataPacks[id].guide+'"]'));
-  await scan('files',two);
-  assert.match(get('progress').textContent,/ 2 optional\./);
+  for(const id of triple)assert(get('review').querySelector('a[href="'+plan.dataPacks[id].guide+'"]'));
+  await scan('files',triple);
+  assert.match(get('progress').textContent,/ 3 optional\./);
   assert(!get('results').querySelector('.unmatched'));
-  await scan('files',[...two,limestoneId,pack.id]);
-  assert.match(get('progress').textContent,/ 2 optional\./);
+  await scan('files',[...triple,limestoneId,pack.id]);
+  assert.match(get('progress').textContent,/ 3 optional\./);
   assert.match(get('results').textContent,/Duplicate/);
   counts.dualScans++;
   w.close();

@@ -18,12 +18,12 @@ const groups=[
   [[9856531,9857299,9979281,9980008,9980010,9980052,9987264,9987370],
     [9170782,9156518,9156206,9156195,9156186,9156177,9156169,9130274,9130117,9130056,9129933,9129328,9128694]]
 ];
-const packs=groups.map(([ids])=>files.find(f=>f.parentId===ids[0] && f.role==='Data pack'));
+const packs=groups.map(([ids])=>files.find(f=>f.parentId===ids[0] && f.role==='Data pack' && f.limestoneRestoration));
 const packIDs=packs.map(f=>f.id), sorted=values=>[...values].sort((a,b)=>a-b);
 assert.equal(new Set(packIDs).size,4);
-assert.deepEqual(sorted(Object.values(plan.dataPacks).filter(f=>f.project===owner).map(f=>f.id)),sorted(packIDs));
+assert.deepEqual(sorted(Object.values(plan.dataPacks).filter(f=>f.project===owner && f.guide===guide).map(f=>f.id)),sorted(packIDs));
 assert.equal(files.filter(f=>f.optionalDataPackId).length,39);
-assert.equal(files.filter(f=>f.role==='Data pack').length,4);
+assert.equal(files.filter(f=>f.role==='Data pack').length,8);
 const errors=[], tick=()=>new Promise(resolve=>setImmediate(resolve));
 const counts={ids:packIDs,current:0,archived:0,playerLists:0,serverLists:0,exact:0,conflicts:0,profiles:0,recognized:0,realArchives:!!archives};
 function open(page, query, scripts){
@@ -62,11 +62,11 @@ async function checkList(n,pack,query){
   for (const server of [false,true]){
     if(server)get('host').click();
     assert(!get('world-extras').hidden && !get('world-extras').open);
-    assert.deepEqual(rows('world-list'),[pack.id]);
+    assert.deepEqual(sorted(rows('world-list')),sorted([pack.id,file(n).optionalQuarryPigmentsId]));
     assert(rows('required').includes(n));
     assert(!rows('required').some(id=>packIDs.includes(id)));
     assert.deepEqual(rows('extra-list'),server?[]:plan.builds[n].optional);
-    const list=get('world-list');
+    const list=get('world-list').querySelector('[data-file="'+pack.id+'"]');
     for(const url of [pack.pageUrl,pack.downloadUrl]) assert(list.querySelector('a[href="'+url+'"]'));
     const setup=new URL(list.querySelector('a[href^="https://wiki.mcmods.esmp.app/"]').href);
     assert.equal(setup.origin+setup.pathname+setup.hash,guide);
@@ -189,7 +189,7 @@ async function run(){
       }
       assert(dialog.open && get('pick-both').hidden);
       assert.equal(get('pick-one').href,mod.downloadUrl);
-      const details=dialog.querySelector('details.pick-world');
+      const details=dialog.querySelector('.pick-world a[href="'+pack.downloadUrl+'"]').closest('details');
       assert(!details.open && details.textContent.includes('world host') && details.textContent.includes('datapacks/'));
       assert.deepEqual([...details.querySelectorAll('a')].map(a=>a.href),[pack.downloadUrl]);
       assert.deepEqual(sorted([...dialog.querySelectorAll('.pick-extras a')].map(a=>Number(a.href.split('/').pop()))),sorted(plan.builds[n].optional));
