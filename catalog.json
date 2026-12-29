@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-29T20:29:03.831916+00:00",
+  "checkedAt": "2026-12-29T20:47:44.273002+00:00",
   "counts": {
     "projects": 18,
-    "files": 796,
+    "files": 797,
     "primaryFiles": 590,
-    "additionalFiles": 206
+    "additionalFiles": 207
   },
   "projects": [
     {
@@ -2504,6 +2504,115 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/",
       "files": [
         {
+          "id": 10718205,
+          "name": "Cinder Tyrant · Cracked Ember Egg 0.0.1 · Client resource pack",
+          "filename": "cinder-tyrant-cracked-ember-egg-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-29T20:42:11+00:00",
+          "bytes": 2597,
+          "sha256": "7060deb23cb86c3fc0803226d9ecb85686925921a1eea8775ccd7429d63e9ed6",
+          "gameVersions": [
+            "26.1",
+            "26.1.1",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9862301,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10718205",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10718205",
+          "cdnUrl": "https://edge.forgecdn.net/files/10718/205/cinder-tyrant-cracked-ember-egg-0.0.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "26.3",
+            "Java 25",
+            "Client",
+            "Server",
+            "Fabric"
+          ],
+          "curseForgeGameVersions": [
+            "26.3"
+          ],
+          "compatibleModFileIds": [
+            9306442,
+            9563234,
+            9563255,
+            9563258,
+            9563281,
+            9630291,
+            9854649,
+            9856997,
+            9857328,
+            9857370,
+            9857763,
+            9857766
+          ],
+          "emberEggProfiles": {
+            "26.1": {
+              "fileIds": [
+                9857763,
+                9563281
+              ],
+              "packFormat": [
+                84,
+                0
+              ]
+            },
+            "26.1.1": {
+              "fileIds": [
+                9857766,
+                9563255
+              ],
+              "packFormat": [
+                84,
+                0
+              ]
+            },
+            "26.1.2": {
+              "fileIds": [
+                9857370,
+                9563258
+              ],
+              "packFormat": [
+                84,
+                0
+              ]
+            },
+            "26.2": {
+              "fileIds": [
+                9857328,
+                9563234,
+                9856997
+              ],
+              "packFormat": [
+                88,
+                0
+              ]
+            },
+            "26.3": {
+              "fileIds": [
+                9862301,
+                9306442,
+                9630291,
+                9854649
+              ],
+              "packFormat": [
+                97,
+                1
+              ]
+            }
+          },
+          "checkedAt": "2026-12-29T20:47:44.273002+00:00"
+        },
+        {
           "id": 10267488,
           "name": "Editable source for Cinder Tyrant 0.0.1 on Quilt 1.21.1",
           "filename": "cinder-tyrant-quilt-0.0.1-mc1.21.1-editable-sources.zip",
@@ -3878,7 +3987,8 @@
           ],
           "optionalPackId": 9972876,
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "emberEggPackId": 10718205
         },
         {
           "id": 9861689,
@@ -4015,7 +4125,8 @@
             "26.1.1"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "emberEggPackId": 10718205
         },
         {
           "id": 9857763,
@@ -4060,7 +4171,8 @@
             "26.1"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "emberEggPackId": 10718205
         },
         {
           "id": 9857751,
@@ -4152,7 +4264,8 @@
             "26.1.2"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "emberEggPackId": 10718205
         },
         {
           "id": 9857328,
@@ -4197,7 +4310,8 @@
             "26.2"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "emberEggPackId": 10718205
         },
         {
           "id": 9856997,
@@ -4235,7 +4349,8 @@
             "Fabric",
             "Server",
             "26.2"
-          ]
+          ],
+          "emberEggPackId": 10718205
         },
         {
           "id": 9855957,
@@ -4522,7 +4637,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "emberEggPackId": 10718205
         },
         {
           "id": 9854596,
@@ -4596,7 +4712,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "emberEggPackId": 10718205
         },
         {
           "id": 9578516,
@@ -8442,7 +8559,8 @@
             "Fabric",
             "Server",
             "26.1"
-          ]
+          ],
+          "emberEggPackId": 10718205
         },
         {
           "id": 9563258,
@@ -8480,7 +8598,8 @@
             "Fabric",
             "Server",
             "26.1.2"
-          ]
+          ],
+          "emberEggPackId": 10718205
         },
         {
           "id": 9563255,
@@ -8518,7 +8637,8 @@
             "Fabric",
             "Server",
             "26.1.1"
-          ]
+          ],
+          "emberEggPackId": 10718205
         },
         {
           "id": 9563248,
@@ -8639,7 +8759,8 @@
             "Fabric",
             "Server",
             "26.2"
-          ]
+          ],
+          "emberEggPackId": 10718205
         },
         {
           "id": 9306442,
@@ -8677,7 +8798,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "emberEggPackId": 10718205
         },
         {
           "id": 9306432,

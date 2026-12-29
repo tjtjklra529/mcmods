@@ -1693,6 +1693,23 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             pack_link += (f'<p>Put the ZIP in your client’s <code>resourcepacks/</code> folder. In Resource Packs, '
                           f'move Appliance Icons above Mod Resources and choose Done. '
                           f'<a href="{APPLIANCE_ICONS_GUIDE}">Appliance Icons guide</a></p>')
+    if egg_id := f.get("emberEggPackId"):
+        owner, egg = file_index[egg_id]
+        assert owner["id"] == 1762839 and egg["role"] == "Resource pack"
+        assert loaders == ["Fabric"] and f["id"] in egg["emberEggProfiles"][games[0]]["fileIds"]
+        pack_link += (f'<p><a href="{url(egg["downloadUrl"])}">Cracked Ember Egg</a> · Optional spawn egg icon for clients. '
+                      f'<a href="{WIKI}/mods/cinder-tyrant/#cracked-ember-egg">How to enable it</a></p>')
+    if f.get("emberEggProfiles"):
+        listed = ", ".join(f["curseForgeGameVersions"])
+        choices = [f'<a href="{local_route(file_index[group["fileIds"][0]][0])}#file-{group["fileIds"][0]}">{h(version)}</a>'
+                   for version, group in f["emberEggProfiles"].items()]
+        compatibility = "<p>Matching Fabric releases for " + ", ".join(choices) + "</p>"
+        pack_link += ('<p>Give the Cinder Tyrant Spawn Egg its own dark shell and glowing orange crack. '
+                      'Keep the mod installed. Put the closed ZIP in your client’s <code>resourcepacks/</code> folder. '
+                      'Enable it above Fabric Mods and any other egg artwork. Cinder Relic Outlines works in either order.</p>'
+                      f'<p>CurseForge lists {h(listed)}. We checked the files for all five Fabric versions offline. '
+                      'In-game appearance is untested. This is separate from Server Edition and the HUD. '
+                      f'<a href="{WIKI}/mods/cinder-tyrant/#cracked-ember-egg">See the matching files</a></p>')
     if f.get("worktableNamesPackId"):
         _, language = file_index[f["worktableNamesPackId"]]
         assert f["id"] == language["parentId"] or f["id"] in language["compatibleModFileIds"]

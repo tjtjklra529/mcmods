@@ -153,10 +153,10 @@ def manifest(projects, site):
 
 
 def client_builds(data, projects):
-    """Keep side decisions tied to the exact 311 mods, 58 libraries and 27 packs reviewed."""
+    """Keep side decisions tied to the exact 311 mods, 58 libraries and 28 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "b2d5d7127ed48840b00d119e787782125e47c6defbff58f06451c3638bcd64f0":
+    if hashlib.sha256(content).hexdigest() != "37baceab1bcc6091d98c70731a7f46cf069d9c31c233494684e0099b64f99b77":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -238,6 +238,18 @@ def add_pack_context(data, projects):
                        or not set(games).intersection(files[mod]["gameVersions"]) for mod in linked[n])):
             raise ValueError(f"Check companion mod links and Minecraft versions for resource pack {n}")
         extra.update(games=games, companions=sorted(linked[n]), slot=slots[0])
+        if groups := pack.get("emberEggProfiles"):
+            ids = {i for group in groups.values() for i in group["fileIds"]}
+            listed = pack["curseForgeGameVersions"]
+            if (parent != 9862301 or slots != ["emberEggPackId"] or "testedPlatforms" in pack
+                    or not set(listed) <= set(games) or "26.3" not in listed
+                    or set(groups) != set(games) or ids != linked[n] or pack["environments"] != ["Client"]
+                    or any(files[i]["gameVersions"] != [game] or files[i]["loaders"] != ["Fabric"]
+                           or owners[i] != 1762839 for game, group in groups.items() for i in group["fileIds"])):
+                raise ValueError(f"Check the Cracked Ember Egg files for {n}")
+            extra["hint"] = ("Cracked Ember Egg gives the spawn egg its own icon. Enable it above Fabric Mods "
+                             "and other egg artwork in Resource Packs. CurseForge lists " + ", ".join(listed)
+                             + ". File checks only. In-game appearance is untested.")
         if profiles := pack.get("staticItemProfiles"):
             listed, = files[parent]["gameVersions"]
             if ("testedPlatforms" in pack or pack["curseForgeGameVersions"] != [listed]
@@ -374,7 +386,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != 'fa1cc3e2dd8951c791d499a9506606a7ec9caf0fd631cd04c6cfb2e57b931082':
+    if hashlib.sha256(version).hexdigest() != '6ad9f073d98c25265a0adfaeae52f09772c97f27b8cad96098930cae4fe85fed':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
@@ -618,7 +630,7 @@ def hud_libraries(data, projects):
 def build(projects, site):
     data = manifest(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "fc67837bf683642f5274e77201e3c52c998e1d4566bcc10379713d9cc9692610":
+    if hashlib.sha256(pins).hexdigest() != "0538c9c02221b3e3b69645c91298842f2de042b3216c7ea07ee1db844e5cfc43":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):

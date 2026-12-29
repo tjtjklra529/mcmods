@@ -78,6 +78,7 @@
         'Optional resource packs (' + file.optional.length + ')';
       const help = document.createElement('p');
       help.textContent = 'Put the ZIP in your client’s resourcepacks folder and enable it in Options.';
+      if (file.optionalHint) help.textContent += ' ' + file.optionalHint;
       details.append(summary, linkList(file.optional, 'pick-extras'), help);
       files.append(details);
     }

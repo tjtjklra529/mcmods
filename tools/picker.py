@@ -113,6 +113,12 @@ def choices(projects, index, env, install):
                     item["server"] = server_id
                 elif extras := optional_packs(file, game, platform, index, install):
                     item["optional"] = extras
+                    if egg := file.get("emberEggPackId"):
+                        info = install["extras"][egg]
+                        assert [info["name"], info["url"]] in extras
+                        item["optionalHint"] = info["hint"]
+                        if file.get("optionalPackId") == 9972876:
+                            item["optionalHint"] += " Cinder Relic Outlines can go above or below it."
                 project["choices"].append([game, platform, edition, file["id"], pack])
         result[p["slug"]] = project
     assert not pairs
