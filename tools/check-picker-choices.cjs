@@ -84,7 +84,7 @@ function prompt() {
     assert(!id(key).hasAttribute('href'), key + ' retained a stale URL');
   }
   assert.deepEqual(links(), []);
-  assert(!dialog.querySelector('.pick-files a[href]'));
+  assert(!dialog.querySelector('.pick-files a[href], #pick-server, .pick-optional'));
   id('both').click();
   assert.equal(opened, 0, 'Unmatched selection attempted a download');
   prompts++;
@@ -95,6 +95,19 @@ run('Automatic choices are temporary', 'grand-workshop-atelier', () => {
   slide('1.20.1'); ready('Forge');
   slide('26.3'); ready('Fabric');
   slide('1.21.1'); prompt();
+});
+run('Atelier alternatives follow the selected loader', 'grand-workshop-atelier', () => {
+  slide('1.21.1'); select('NeoForge');
+  assert(id('server').href.endsWith('/download/9974950'));
+  id('both').click();
+  slide('26.3'); prompt();
+  slide('1.21.1'); ready('NeoForge');
+  assert(id('server').href.endsWith('/download/9974950'));
+  select('Fabric');
+  assert(id('server').href.endsWith('/download/9974942'));
+  slide('26.3'); ready('Fabric');
+  assert(id('server').href.endsWith('/download/9972083'));
+  slide('1.20.1'); prompt();
 });
 run('Original releases and alternate loaders', 'cinder-tyrant', () => {
   slide('1.21'); select('NeoForge');

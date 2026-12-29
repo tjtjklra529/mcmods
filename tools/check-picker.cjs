@@ -13,6 +13,67 @@ const dialog = d.getElementById('download-picker');
 dialog.showModal = () => {dialog.open=true;};
 dialog.close = () => {dialog.open=false;};
 const data = JSON.parse(d.getElementById('download-options').textContent);
+const install = JSON.parse(read('install/index.html').split('id="plan-data">')[1].split('</script>')[0]);
+const pins = JSON.parse(read('tools/atelier-pins.json'));
+const files = new Map(catalog.flatMap(p => p.files.map(f => [f.id,f])));
+let optionalLinks=0, optionalChoices=0, serverChoices=0;
+const packs = new Set();
+function checkExtras(file, game, loader) {
+  const server = id('server');
+  const pin = pins.find(p=>p.client===file.id);
+  if (pin?.server) {
+    const zip = files.get(pin.server);
+    assert.equal(zip.role,'Server pack');
+    assert.deepEqual(file.serverPackIds,[pin.server]);
+    assert.equal(zip.parentId,file.id);
+    assert.deepEqual(zip.gameVersions,[game]);
+    assert.deepEqual(zip.loaders,[loader]);
+    assert.equal(zip.runtimeVersion,file.runtimeVersion);
+    assert.equal(server.href,zip.downloadUrl);
+    assert.equal(server.target,'_blank');
+    assert(!server.hidden && id('both').hidden);
+    assert.match(server.textContent,/dedicated server ZIP/);
+    assert.match(id('one').textContent,/client ZIP/);
+    assert.equal(dialog.querySelectorAll('#pick-server').length,1);
+    serverChoices++;
+  } else {
+    assert(!server);
+    assert.equal(id('one').textContent,'Download on CurseForge');
+  }
+  // Start with exact catalog associations, separately validate the install plan.
+  const expected = [];
+  if (install.builds[file.id]) {
+    for (const [slot,key] of Object.entries(file)) {
+      if (!slot.endsWith('PackId')) continue;
+      const pack = files.get(key), extra = install.extras[key];
+      assert.equal(pack.role,'Resource pack');
+      assert.equal(pack.channel,'Release');
+      assert(pack.gameVersions.includes(game) && pack.loaders.includes(loader));
+      assert(!pack.testedPlatforms || pack.testedPlatforms.some(([g,l])=>g===game && l===loader));
+      assert(extra.companions.includes(file.id) && install.builds[file.id].optional.includes(key));
+      assert.equal(extra.url,pack.downloadUrl);
+      assert(pack.parentId===file.id || pack.compatibleModFileIds?.includes(file.id) ||
+             (file.id===9983805 && key===9975969 && pack.parentId===9975842 &&
+              file.previousCultivationFileId===pack.parentId && file.optionalPackId===key) ||
+             pack.waterNames?.profiles[game]?.fileId===file.id);
+      expected.push([pack.name,pack.downloadUrl]);
+      packs.add(key);
+    }
+  }
+  const details = dialog.querySelector('details.pick-optional');
+  assert.equal(!!details,expected.length>0);
+  if (details) {
+    assert(!details.open);
+    assert.match(details.querySelector('summary').textContent,/Optional resource pack/);
+    details.querySelector('summary').click();
+    assert(details.open);
+    const shown = [...details.querySelectorAll('a')];
+    assert.deepEqual(shown.map(a=>[a.textContent,a.href]).sort(),expected.sort());
+    assert(shown.every(a=>a.target==='_blank' && a.relList.contains('noopener') && a.relList.contains('noreferrer')));
+    optionalChoices++;
+    optionalLinks+=shown.length;
+  }
+}
 const plans = JSON.parse(read('server-plugins/index.html').split('data-server-data>')[1].split('</script>')[0]);
 const jars = new Map(plans.plans.flatMap(plan => plan.picks.map(p =>
   [[plans.jars[p.jar].project,plan.game,plan.server].join('/'),p])));
@@ -72,6 +133,7 @@ for (const project of catalog) {
         const [, , ,fileId,pack] = options.choices.find(([g,l,e])=>g===game&&l===loader&&e===edition);
         const file=project.files.find(f=>f.id===fileId);
         assert.equal(file.role,'Primary');
+        checkExtras(file,game,loader);
         assert.equal(id('details').hash,'#file-'+fileId);
         assert.equal(id('details').pathname,options.route);
         assert.equal(new URL(id('details').href).searchParams.get('game'),game);
@@ -118,6 +180,8 @@ for (const project of catalog) {
   dialog.close();
 }
 assert.equal(pairs,jars.size);
+assert.equal(serverChoices,pins.filter(p=>p.server).length);
+assert.deepEqual([optionalChoices,optionalLinks,packs.size],[80,92,23]);
 const setFilters = detail => d.querySelector('[data-filters]').dispatchEvent(new w.CustomEvent('releasefilter',{detail}));
 setFilters({game:'1.21.1',loader:'Fabric'});
 show('cinder-tyrant');
@@ -139,4 +203,5 @@ assert(!id('one').hidden && id('one').href.includes('/download/'));
 assert(dialog.querySelector('.pick-required a[href]'));
 dialog.close();
 w.close();
-console.log(JSON.stringify({projects:catalog.length,checked,pairs,singles,withRequirements,requiredLinks}));
+console.log(JSON.stringify({projects:catalog.length,checked,pairs,singles,withRequirements,requiredLinks,
+  serverChoices,optionalChoices,optionalLinks,uniquePacks:packs.size}));

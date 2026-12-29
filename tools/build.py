@@ -2030,7 +2030,7 @@ def main():
         raise ValueError("Duplicate project")
     workshop = json.loads((ROOT / "tools/collection-builds.json").read_bytes())
     collection_section = collection_list(bundles[0], workshop, file_index) if bundles else ""
-    PICKER_PROJECTS.update(PICKER["choices"](projects, file_index, globals()))
+    PICKER_PROJECTS.update(PICKER["choices"](projects, file_index, globals(), plan))
     for p in projects:
         out = ROOT / local_route(p).strip("/")
         out.mkdir(parents=True, exist_ok=True)

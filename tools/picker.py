@@ -39,7 +39,30 @@ def required_files(file, index, relations):
     return list(links.values()), core
 
 
-def choices(projects, index, env):
+def optional_packs(file, game, loader, index, install):
+    """Require a planner match and a verified connection to this player release."""
+    number = file["id"]
+    result = []
+    for key in install["builds"].get(number, {}).get("optional", []):
+        extra, pack = install["extras"][key], index[key][1]
+        water = pack.get("waterNames", {}).get("profiles", {}).get(game, {})
+        # This Forge update only changed mods.toml. All item models match the pack's parent.
+        same_art = (number == 9983805 and key == 9975969
+                    and file.get("previousCultivationFileId") == pack["parentId"] == 9975842)
+        if (number != pack["parentId"] and number not in pack.get("compatibleModFileIds", [])
+                and number != water.get("fileId") and not same_art):
+            continue
+        # Standalone Companions and Complete use different field names for Porter Toolbox.
+        if (number not in extra["companions"] or extra["url"] != pack["downloadUrl"]
+                or pack["role"] != "Resource pack" or pack["channel"] != "Release"
+                or game not in pack["gameVersions"] or loader not in pack["loaders"]
+                or ("testedPlatforms" in pack and [game, loader] not in pack["testedPlatforms"])):
+            raise ValueError(f'Check optional pack {key} for {number}')
+        result.append([extra["name"], extra["url"]])
+    return result
+
+
+def choices(projects, index, env, install):
     plan = env['SERVER_PLAN']['selections']([f for _, f in index.values()], index, env)
     pairs = {}
     for setup in plan["plans"]:
@@ -64,16 +87,32 @@ def choices(projects, index, env):
             if core:
                 item["addon"] = True
             project["files"][file["id"]] = item
+            return item
         by_url = {f["downloadUrl"]: f for f in p["files"]}
         editions = ("Complete", "Core") if p["id"] == 1700306 else ("",)
         for edition in editions:
             for game, platform, address, _, _ in env['card_downloads'](p, edition):
                 file = by_url[address]
-                include(file)
+                item = include(file)
                 pack = None
                 if p["kind"] == "Server plugin":
                     pack = pairs.pop((file["id"], game, platform))
                     include(index[pack][1])
+                elif p["id"] == 1700495 and file.get("serverPackIds"):
+                    # The hosting ZIP is an alternative, never a two-tab plugin download.
+                    server_id, = file["serverPackIds"]
+                    owner, server = index[server_id]
+                    client = next(a for a in install["atelier"] if a["id"] == file["id"])
+                    if (owner["id"] != p["id"] or server["parentId"] != file["id"]
+                            or server["role"] != "Server pack" or server["channel"] != "Release"
+                            or server["gameVersions"] != [game] or server["loaders"] != [platform]
+                            or server["runtimeVersion"] != file["runtimeVersion"]
+                            or sorted(m["fileId"] for m in server["bundledMods"]) != sorted(client["files"])):
+                        raise ValueError(f'Check Atelier server pack {server_id}')
+                    include(server)
+                    item["server"] = server_id
+                elif extras := optional_packs(file, game, platform, index, install):
+                    item["optional"] = extras
                 project["choices"].append([game, platform, edition, file["id"], pack])
         result[p["slug"]] = project
     assert not pairs

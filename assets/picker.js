@@ -7,6 +7,7 @@
   const slider = el('game'), platform = el('loader'), edition = el('edition'), snapshots = el('snap');
   const files = dialog.querySelector('.pick-files'), tip = dialog.querySelector('.pick-tip');
   const one = el('one'), both = el('both');
+  const defaultLabel = one.textContent;
   const unique = values => [...new Set(values)];
   const stable = game => /^\d+(\.\d+)+$/.test(game);
   function compare(a, b) {
@@ -33,15 +34,10 @@
     link.textContent = label;
     p.append(link, document.createTextNode(file.name));
   }
-  function showRequirements(file) {
-    if (!file.requires?.length) {
-      if (file.needs) tip.textContent = 'Check install requirements for dependencies.';
-      return;
-    }
-    note('Also required', 'pick-required-title');
+  function linkList(rows, className) {
     const list = document.createElement('ul');
-    list.className = 'pick-required';
-    for (const [label, url] of file.requires) {
+    list.className = className;
+    for (const [label, url] of rows) {
       const item = document.createElement('li');
       const link = document.createElement('a');
       link.href = url;
@@ -51,15 +47,47 @@
       item.append(link);
       list.append(item);
     }
-    files.append(list);
+    return list;
+  }
+  function showRequirements(file) {
+    if (!file.requires?.length) {
+      if (file.needs) tip.textContent = 'Check install requirements for dependencies.';
+      return;
+    }
+    note('Also required', 'pick-required-title');
+    files.append(linkList(file.requires, 'pick-required'));
     tip.textContent = file.addon
       ? 'Install one copy of Core with this add-on. If you have Grand Workshop Complete, skip both.'
       : 'Open the links above for any required files you still need.';
+  }
+  function showExtras(file) {
+    if (file.server) {
+      one.textContent = 'Download client ZIP';
+      const server = one.cloneNode(false);
+      server.id = 'pick-server';
+      server.textContent = 'Download dedicated server ZIP';
+      server.href = project.files[file.server].url;
+      one.after(server);
+      tip.textContent = 'Choose the client ZIP to import in CurseForge or the server ZIP to host a game.';
+    }
+    if (file.optional?.length) {
+      const details = document.createElement('details');
+      details.className = 'pick-optional';
+      const summary = document.createElement('summary');
+      summary.textContent = file.optional.length === 1 ? 'Optional resource pack' :
+        'Optional resource packs (' + file.optional.length + ')';
+      const help = document.createElement('p');
+      help.textContent = 'Put the ZIP in your client’s resourcepacks folder and enable it in Options.';
+      details.append(summary, linkList(file.optional, 'pick-extras'), help);
+      files.append(details);
+    }
   }
   function clearFile() {
     files.replaceChildren();
     pack = null;
     both.hidden = true;
+    el('server')?.remove();
+    one.textContent = defaultLabel;
     one.hidden = true;
     one.removeAttribute('href');
     el('details').hidden = true;
@@ -102,6 +130,7 @@
       one.href = file.url;
       one.hidden = false;
       showRequirements(file);
+      showExtras(file);
     }
   }
   function updateGame() {
