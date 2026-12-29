@@ -76,7 +76,9 @@
       details.className = 'pick-world';
       summary.textContent = 'Optional world data pack · ' + info.title;
       help.textContent = info.hint;
-      details.append(summary, help, linkList([[info.name, info.url]], 'pick-world-links'));
+      const links = [[info.name, info.url]];
+      if (info.setup) links.push(['Host setup for this file', info.setup]);
+      details.append(summary, help, linkList(links, 'pick-world-links'));
       files.append(details);
     }
     if (file.optional?.length) {

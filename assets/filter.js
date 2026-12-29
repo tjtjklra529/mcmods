@@ -55,7 +55,7 @@
       const versions = releaseNumbers(title, games);
       for (const version of versions) releases.add(version);
       const search = [project.name, title, filename, fileIndex.roles[role], ...editions].join(' ').toLowerCase() +
-        primaryKind(project.kind, fileIndex.roles[role]);
+        primaryKind(project.kind, fileIndex.roles[role]) + (fileIndex.ashesFiles?.[file[0]] ? ' obsidian background' : '');
       const entry = {project, file, versions, search, editions};
       filesByNumber.set(String(file[0]), entry);
       indexTitle(title, file[0]);
@@ -387,6 +387,7 @@
   function fileRequest(words, explicitRelease, extras) {
     const source = words.some(w => w === 'source' || w === 'sources');
     const world = (words.includes('data') && words.includes('pack')) || words.includes('datapack') ||
+      (fileIndex && (words.includes('ashes') || words.includes('obsidian'))) ||
       (words.includes('quarry') && words.includes('pigments')) ||
       (words.includes('limestone') && words.includes('restoration')) || words.includes('blueprints') ||
       (words.includes('lamp') && words.includes('plans'));
@@ -479,6 +480,11 @@
       if (role === 'Data pack') {
         const note = document.createElement('p');
         note.textContent = 'Only the world host puts one matching ZIP in the world’s datapacks/ folder. Joining players skip it.';
+        if (fileIndex.ashesFiles?.[id]) {
+          const jars = fileIndex.ashesFiles[id].filter(([g]) => platforms.some(([mc]) => mc === g));
+          note.textContent += ' Obsidian background only. Use with Cinder Tyrant ' +
+            jars.map(([g, jar]) => g + ' #' + jar).join(', ') + '.';
+        }
         if (project.id === 1700306) note.textContent += ' Requires Grand Workshop Complete.';
         if (project.id === 1700328) note.textContent += ' Requires standalone Signalworks and Core. Skip with Complete.';
         if (project.id === 1720494 && filename.startsWith('carry-quarry-limestone-restoration-') && platforms.some(([game]) => game === '26.3')) note.textContent += ' Skip mod file #9025143.';

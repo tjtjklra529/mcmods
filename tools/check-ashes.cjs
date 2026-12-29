@@ -84,7 +84,8 @@ function checkCards() {
     for (const q of ['Ashes to Ashes','200 XP','challenge']) {
       search.value = q;
       search.dispatchEvent(new w.Event('input',{bubbles:true}));
-      assert.deepEqual(new Set(visible()),new Set(affected),q);
+      const packs = q === 'Ashes to Ashes' ? project.files.filter(f => f.ashesBackground).map(f => f.id) : [];
+      assert.deepEqual(new Set(visible()),new Set([...affected,...packs]),q);
     }
   } finally {w.close();}
   for (const id of affected) {

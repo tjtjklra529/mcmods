@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-29T23:22:24.029178+00:00",
+  "checkedAt": "2026-12-29T23:47:03.197959+00:00",
   "counts": {
     "projects": 18,
-    "files": 815,
+    "files": 819,
     "primaryFiles": 591,
-    "additionalFiles": 224
+    "additionalFiles": 228
   },
   "projects": [
     {
@@ -3186,6 +3186,251 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/",
       "files": [
         {
+          "id": 10723143,
+          "name": "Ashes to Ashes 0.0.1 · World data pack · 26.3",
+          "filename": "cinder-tyrant-ashes-0.0.1-mc26.3.zip",
+          "channel": "Release",
+          "date": "2026-12-29T23:39:09+00:00",
+          "bytes": 2311,
+          "sha256": "d0e0558cb49ffb0cff6d80494c38370339fe98dff759d9a8b5fb00aad34c4170",
+          "gameVersions": [
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9862301,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10723143",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10723143",
+          "cdnUrl": "https://edge.forgecdn.net/files/10723/143/cinder-tyrant-ashes-0.0.1-mc26.3.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 25",
+            "26.3"
+          ],
+          "curseForgeGameVersions": [
+            "26.3"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "staticPlatforms": [
+            [
+              "26.3",
+              "Fabric"
+            ]
+          ],
+          "ashesBackground": "26.3",
+          "compatibleModFileIds": [
+            9306442,
+            9630291,
+            9854649
+          ],
+          "checkedAt": "2026-12-29T23:47:03.197959+00:00"
+        },
+        {
+          "id": 10723141,
+          "name": "Ashes to Ashes 0.0.1 · World data pack · 26.2",
+          "filename": "cinder-tyrant-ashes-0.0.1-mc26.2.zip",
+          "channel": "Release",
+          "date": "2026-12-29T23:39:08+00:00",
+          "bytes": 2350,
+          "sha256": "9685fc3a43b1157d210692d077c161a7f76f4a05b7b913e368495664b84da915",
+          "gameVersions": [
+            "26.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9857328,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10723141",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10723141",
+          "cdnUrl": "https://edge.forgecdn.net/files/10723/141/cinder-tyrant-ashes-0.0.1-mc26.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 25",
+            "26.2"
+          ],
+          "curseForgeGameVersions": [
+            "26.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "staticPlatforms": [
+            [
+              "26.2",
+              "Fabric"
+            ]
+          ],
+          "ashesBackground": "26.2",
+          "compatibleModFileIds": [
+            9856997
+          ],
+          "checkedAt": "2026-12-29T23:47:03.197959+00:00"
+        },
+        {
+          "id": 10723139,
+          "name": "Ashes to Ashes 0.0.1 · World data pack · 1.21.9 to 26.1.2",
+          "filename": "cinder-tyrant-ashes-0.0.1-mc1.21.9-26.1.2.zip",
+          "channel": "Release",
+          "date": "2026-12-29T23:39:06+00:00",
+          "bytes": 2344,
+          "sha256": "e88730b820d42e73dedfb628eefea97d131b17c691ea300e8a8692c8c3fb6099",
+          "gameVersions": [
+            "1.21.9",
+            "1.21.10",
+            "1.21.11",
+            "26.1",
+            "26.1.1",
+            "26.1.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9857370,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10723139",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10723139",
+          "cdnUrl": "https://edge.forgecdn.net/files/10723/139/cinder-tyrant-ashes-0.0.1-mc1.21.9-26.1.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 25",
+            "26.1.2"
+          ],
+          "curseForgeGameVersions": [
+            "26.1.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21.9",
+              "Fabric"
+            ],
+            [
+              "1.21.10",
+              "Fabric"
+            ],
+            [
+              "1.21.11",
+              "Fabric"
+            ],
+            [
+              "26.1",
+              "Fabric"
+            ],
+            [
+              "26.1.1",
+              "Fabric"
+            ],
+            [
+              "26.1.2",
+              "Fabric"
+            ]
+          ],
+          "ashesBackground": "1.21.9-26.1.2",
+          "compatibleModFileIds": [
+            9857751,
+            9857763,
+            9857766,
+            10241370,
+            10242073,
+            10255074
+          ],
+          "checkedAt": "2026-12-29T23:47:03.197959+00:00"
+        },
+        {
+          "id": 10723131,
+          "name": "Ashes to Ashes 0.0.1 · World data pack · 1.21.5 to 1.21.8",
+          "filename": "cinder-tyrant-ashes-0.0.1-mc1.21.5-1.21.8.zip",
+          "channel": "Release",
+          "date": "2026-12-29T23:38:53+00:00",
+          "bytes": 2329,
+          "sha256": "3c10abc9b8f2b655df4ea844d20add5c5e15cf607dd0f0ed2b753a3c35f459b7",
+          "gameVersions": [
+            "1.21.5",
+            "1.21.6",
+            "1.21.7",
+            "1.21.8"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 10231014,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10723131",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10723131",
+          "cdnUrl": "https://edge.forgecdn.net/files/10723/131/cinder-tyrant-ashes-0.0.1-mc1.21.5-1.21.8.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 21",
+            "1.21.8"
+          ],
+          "curseForgeGameVersions": [
+            "1.21.8"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21.5",
+              "Fabric"
+            ],
+            [
+              "1.21.6",
+              "Fabric"
+            ],
+            [
+              "1.21.7",
+              "Fabric"
+            ],
+            [
+              "1.21.8",
+              "Fabric"
+            ]
+          ],
+          "ashesBackground": "1.21.5-1.21.8",
+          "compatibleModFileIds": [
+            9861689,
+            10230723,
+            10231250
+          ],
+          "checkedAt": "2026-12-29T23:47:03.197959+00:00"
+        },
+        {
           "id": 10718205,
           "name": "Cinder Tyrant · Cracked Ember Egg 0.0.1 · Client resource pack",
           "filename": "cinder-tyrant-cracked-ember-egg-0.0.1.zip",
@@ -3455,7 +3700,8 @@
           "runtimeVersion": "Fabric Loader 0.17.3+",
           "installGuide": "/mods/cinder-tyrant/#fabric-on-minecraft-1-21-11",
           "optionalPackId": 9972876,
-          "previousSigilFileId": 9857751
+          "previousSigilFileId": 9857751,
+          "optionalDataPackId": 10723139
         },
         {
           "id": 10244776,
@@ -3845,7 +4091,8 @@
           "runtimeVersion": "Fabric Loader 0.17.3",
           "sha256": "8c5fd12b7947197779436a7c9f1f5dd4b502c9ee5e2504155808163e1737fa4e",
           "sourceFileId": 10242094,
-          "optionalPackId": 9972876
+          "optionalPackId": 9972876,
+          "optionalDataPackId": 10723139
         },
         {
           "id": 10241401,
@@ -3923,7 +4170,8 @@
           "runtimeVersion": "Fabric Loader 0.17.3",
           "sha256": "7dd2e82dcc1b18c74b5feb73a5e32dd85adc29217f7291b6dbe4628afc8712a3",
           "sourceFileId": 10241401,
-          "optionalPackId": 9972876
+          "optionalPackId": 9972876,
+          "optionalDataPackId": 10723139
         },
         {
           "id": 10239924,
@@ -4059,7 +4307,8 @@
           "runtimeVersion": "Fabric Loader 0.16.14",
           "sha256": "d04629afba9ab762db2085941ac910b28664feb4b18bcaff29485656474af067",
           "optionalPackId": 9972876,
-          "sourceFileId": 10239921
+          "sourceFileId": 10239921,
+          "optionalDataPackId": 10723131
         },
         {
           "id": 10231014,
@@ -4108,7 +4357,8 @@
           "runtimeVersion": "Fabric Loader 0.16.14",
           "sha256": "9e6939e95170953f7b5358ae84637b5bce67607e5513064ede6c26e1094f3de4",
           "optionalPackId": 9972876,
-          "sourceFileId": 10239924
+          "sourceFileId": 10239924,
+          "optionalDataPackId": 10723131
         },
         {
           "id": 10230723,
@@ -4157,7 +4407,8 @@
           "runtimeVersion": "Fabric Loader 0.16.14",
           "sha256": "9c386387fb130ba8b8e7c534fb0f23266d241c5df88f0e3e745a8c2490e9f487",
           "optionalPackId": 9972876,
-          "sourceFileId": 10239918
+          "sourceFileId": 10239918,
+          "optionalDataPackId": 10723131
         },
         {
           "id": 10018799,
@@ -4670,7 +4921,8 @@
           "optionalPackId": 9972876,
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "emberEggPackId": 10718205
+          "emberEggPackId": 10718205,
+          "optionalDataPackId": 10723143
         },
         {
           "id": 9861689,
@@ -4716,7 +4968,8 @@
           ],
           "optionalPackId": 9972876,
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalDataPackId": 10723131
         },
         {
           "id": 9858145,
@@ -4808,7 +5061,8 @@
           ],
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "emberEggPackId": 10718205
+          "emberEggPackId": 10718205,
+          "optionalDataPackId": 10723139
         },
         {
           "id": 9857763,
@@ -4854,7 +5108,8 @@
           ],
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "emberEggPackId": 10718205
+          "emberEggPackId": 10718205,
+          "optionalDataPackId": 10723139
         },
         {
           "id": 9857751,
@@ -4901,7 +5156,8 @@
           "installGuide": "/mods/cinder-tyrant/#fabric-on-minecraft-1-21-11",
           "optionalPackId": 9972876,
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.17.3+"
+          "runtimeVersion": "Fabric Loader 0.17.3+",
+          "optionalDataPackId": 10723139
         },
         {
           "id": 9857370,
@@ -4947,7 +5203,8 @@
           ],
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "emberEggPackId": 10718205
+          "emberEggPackId": 10718205,
+          "optionalDataPackId": 10723139
         },
         {
           "id": 9857328,
@@ -4993,7 +5250,8 @@
           ],
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "emberEggPackId": 10718205
+          "emberEggPackId": 10718205,
+          "optionalDataPackId": 10723141
         },
         {
           "id": 9856997,
@@ -5032,7 +5290,8 @@
             "Server",
             "26.2"
           ],
-          "emberEggPackId": 10718205
+          "emberEggPackId": 10718205,
+          "optionalDataPackId": 10723141
         },
         {
           "id": 9855957,
@@ -5320,7 +5579,8 @@
             "Server",
             "26.3"
           ],
-          "emberEggPackId": 10718205
+          "emberEggPackId": 10718205,
+          "optionalDataPackId": 10723143
         },
         {
           "id": 9854596,
@@ -5395,7 +5655,8 @@
             "Server",
             "26.3"
           ],
-          "emberEggPackId": 10718205
+          "emberEggPackId": 10718205,
+          "optionalDataPackId": 10723143
         },
         {
           "id": 9578516,
@@ -9481,7 +9742,8 @@
             "Server",
             "26.3"
           ],
-          "emberEggPackId": 10718205
+          "emberEggPackId": 10718205,
+          "optionalDataPackId": 10723143
         },
         {
           "id": 9306432,

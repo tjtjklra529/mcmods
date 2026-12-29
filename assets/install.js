@@ -1112,7 +1112,11 @@
     return warnings;
   }
 
+  function worldGuideLabel(pack) {
+    return pack.project === 1762839 ? 'Advancement and setup' : 'Setup and recipes';
+  }
   function worldMod(pack) {
+    if (pack.project === 1762839) return 'Cinder Tyrant';
     if (pack.project === 1700328) return 'standalone Signalworks';
     return pack.project === 1700306 ? 'Grand Workshop Complete' : 'Carry & Quarry';
   }
@@ -2174,7 +2178,9 @@
     return count;
   }
   function showWorldPack(world, guide, server) {
-    const hint = server
+    const hint = server && world.project === 1762839
+      ? world.hint.replace('The world host', 'The server administrator')
+      : server
       ? 'The administrator puts one matching ZIP, still closed, in the server world’s datapacks/ folder. ' +
         'Joining players skip this ZIP. ' + (world.project === 1700328 ?
           'Use only with standalone Signalworks and matching Core. Skip with Complete or Workshop Blueprints. ' :
@@ -2190,7 +2196,7 @@
     message(description,hint);
     const links = node(description,'div','','links');
     link(links,'File #'+world.id,world.details);
-    link(links,'Setup and recipes',guide.href);
+    link(links,worldGuideLabel(world),guide.href);
     const button = link(li,'Download',world.url,'button');
     button.setAttribute('aria-label','Download '+world.name);
     lines.push('\nOptional world data pack · World host only',world.name+' · #'+world.id,hint,guide.href,world.url);
@@ -2422,7 +2428,9 @@
       const note = message(host,first.hint + ' ');
       const guide = new URL(first.guide);
       const pairs = matches.length === 1 && lookup.index.get(matches[0])?.pairs;
-      if (pairs?.length === 1) {
+      const ambiguous = first.project === 1762839 && (worlds.length > 1 ||
+        [...(mods || [])].filter(id => data.cinder[id]).length > 1);
+      if (pairs?.length === 1 && !ambiguous) {
         const [game,loader] = pairs[0].split('|');
         guide.searchParams.set('mc',game);
         guide.searchParams.set('loader',loader);
@@ -2438,7 +2446,7 @@
           }
         } else guide.searchParams.set('file',matches[0]);
       }
-      link(note,'Setup and recipes',guide.href);
+      link(note,worldGuideLabel(first),guide.href);
     }
     files = files.filter(f => f.type !== 'world');
     if (!files.length) return;

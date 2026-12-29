@@ -44,7 +44,7 @@ def checked(url, file_id, action):
 
 
 def data_packs(projects, site):
-    """Match recipes to exact JARs. They are never resource packs or required downloads."""
+    """Match world packs to exact JARs. They are never resource packs or required downloads."""
     records = {f["id"]:(p, f) for p in projects for f in p["files"]}
     packs = {n:set() for n,(_,f) in records.items() if f["role"]=="Data pack"}
     for i,(p,f) in records.items():
@@ -54,7 +54,7 @@ def data_packs(projects, site):
                 raise ValueError(f"Check the pigment pack for #{i}")
             packs[pigment].add(i)
         if target := f.get("optionalDataPackId"):
-            if (p["id"] not in (1720494,WORKSHOP,1700328) or f["role"] != "Primary" or i in (9025143,10265931,10249208)
+            if (p["id"] not in (1720494,WORKSHOP,1700328,1762839) or f["role"] != "Primary" or i in (9025143,10265931,10249208)
                     or p["id"] == WORKSHOP and f.get("edition") != "Complete"):
                 raise ValueError(f"Check the world pack input for #{i}")
             packs[target].add(i)
@@ -66,10 +66,14 @@ def data_packs(projects, site):
         blueprints = owner["id"] == WORKSHOP
         lamps = owner["id"] == 1700328
         pigments = owner["id"] == 1720494 and bool(pack.get("quarryPigments"))
-        key = ("signalworksLampPlans" if lamps else "workshopBlueprints" if blueprints
+        ashes = owner["id"] == 1762839
+        if ashes and any(records[i][1]["loaders"] != ["Fabric"] for i in ids):
+            raise ValueError(f"Check the Fabric file list for #{n}")
+        key = ("ashesBackground" if ashes else "signalworksLampPlans" if lamps else "workshopBlueprints" if blueprints
                else "quarryPigments" if pigments else "limestoneRestoration")
         slot = "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
         title, section = {
+            "ashesBackground": ("Ashes to Ashes", "ASHES_GUIDE"),
             "signalworksLampPlans": ("Signalworks Lamp Plans", "LAMP_PACK_GUIDE"),
             "workshopBlueprints": ("Workshop Blueprints", "BLUEPRINT_GUIDE"),
             "quarryPigments": ("Quarry Pigments", "PIGMENTS_GUIDE"),
@@ -77,7 +81,7 @@ def data_packs(projects, site):
         }[key]
         if any(records[i][1].get(slot) != n for i in ids):
             raise ValueError(f"Check the exact {title} file IDs")
-        if (owner["id"] not in (1720494,WORKSHOP,1700328) or pack["channel"] != "Release" or not pack.get(key)
+        if (owner["id"] not in (1720494,WORKSHOP,1700328,1762839) or pack["channel"] != "Release" or not pack.get(key)
                 or any(records[i][0]["id"] != owner["id"] for i in ids)
                 or (blueprints and pack.get("edition") != "Complete")
                 or ids != {parent, *pack["compatibleModFileIds"]} or pack["dependencies"]
@@ -91,7 +95,8 @@ def data_packs(projects, site):
             platforms=pack["staticPlatforms"], companions=sorted(ids), group=pack[key],
             url=checked(pack["downloadUrl"],n,"download"), details=checked(pack["pageUrl"],n,"files"),
             title=title, guide=site[section], bytes=pack["bytes"], sha256=pack["sha256"],
-            hint=(site["PIGMENTS_RECIPES"] + " The world host puts one matching Quarry Pigments ZIP, still closed, "
+            hint=site["ASHES_HINT"] if ashes else
+                 (site["PIGMENTS_RECIPES"] + " The world host puts one matching Quarry Pigments ZIP, still closed, "
                   "in the world’s datapacks/ folder. Joining players skip this ZIP. Limestone Restoration is separate. "
                   "File checks only. In-game recipes are untested.") if pigments else
                  ("Standalone Signalworks and matching Core only. This pack gives 32 lamps distinct crafting layouts. "

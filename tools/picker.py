@@ -124,7 +124,11 @@ def choices(projects, index, env, install):
                         continue
                     if [game, platform] not in info["platforms"]:
                         raise ValueError(f"Check the data pack on #{file['id']}")
-                    item.setdefault("dataPacks", []).append({key: info[key] for key in ("name", "url", "details", "hint", "title")})
+                    option = {key: info[key] for key in ("name", "url", "details", "hint", "title")}
+                    if info["project"] == 1762839:
+                        setup = f'?mc={game}&loader={platform}&file={file["id"]}'
+                        option["setup"] = info["guide"].replace("#", setup + "#")
+                    item.setdefault("dataPacks", []).append(option)
                 project["choices"].append([game, platform, edition, file["id"], pack])
         result[p["slug"]] = project
     assert not pairs
