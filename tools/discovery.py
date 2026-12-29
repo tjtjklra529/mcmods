@@ -21,6 +21,7 @@ PREVIEWS = {
     "/hotbars/": cover("praseodymium", "The white Praseodymium monogram on green."),
     "/hunt/": TYRANT,
     "/ideas/": cover("ideas-workshop", "A giant red mushroom beside a glass bottle filled with glowing liquid."),
+    "/inlays/": cover("more-ores-more-fun", "More Ores More Fun cover art"),
     "/install/": WORKSHOP,
     "/launch/": SERVER,
     "/pair/": SERVER,

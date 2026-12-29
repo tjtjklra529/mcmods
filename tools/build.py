@@ -1909,6 +1909,7 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
         upgrade += (f'<p class="intro" data-shulker-advice="pair"><strong>Using Carry &amp; Quarry with IDEAS Workshop?</strong> '
                     f'{h(SHULKER_ADVICE["pair"])} <a href="{h(guide)}#shulker-boxes-and-dyes">Dye guide</a></p>')
     practice_link = {
+        1699926: '<span class="meta"><a class="text-link" href="/inlays/">Make an ore pack</a> · Optional client tool for Fabric or Quilt 1.20.1 only</span>',
         1821831: '<a class="text-link" href="/fletching/">Plan arrows and sling shots</a>',
         1702292: '<a class="text-link" href="/hotbars/">Compare saved hotbars</a>',
         1762839: '<a class="text-link" href="/dodge/">Practice dodging</a><a class="text-link" href="/hunt/" data-server-plan="hunt">Plan a hunt</a>',

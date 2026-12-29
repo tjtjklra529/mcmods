@@ -25,6 +25,7 @@ for (const [slug, routes] of Object.entries({
   'cinder-tyrant-server-edition': ['launch', 'pair', 'server-plugins'],
   'grand-workshop': ['collections', 'install', 'workshop', 'workshop/room'],
   'ideas-workshop': ['ideas'],
+  'more-ores-more-fun': ['inlays'],
   praseodymium: ['hotbars'],
   'useful-stuff-server-resources': ['resource-packs'],
   'useful-stuff-survival-tools': ['fletching', 'horizon']
