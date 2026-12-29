@@ -774,5 +774,19 @@
     "loader": "Quilt",
     "sha256": "93095e704509e5a161a6e82140a7137cbe094c89d007146f7c8a362f65b967ae",
     "mode": "shaped"
+  },
+  "10705756": {
+    "edition": "complete",
+    "game": "1.20.4",
+    "loader": "Fabric",
+    "sha256": "c7040a4e77c5d4960e7857ec949282847760050c6f7d9aaa43ce92aef3e4ec5b",
+    "mode": "shaped"
+  },
+  "10705772": {
+    "edition": "complete",
+    "game": "1.20.3",
+    "loader": "Fabric",
+    "sha256": "253695e5d2efb4f5088a7123303de84606ddd8850a8837dc12449fdf6810e503",
+    "mode": "shaped"
   }
 }

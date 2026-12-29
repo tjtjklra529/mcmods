@@ -60,7 +60,7 @@ for (const [key,rule] of Object.entries(rules)) {
     }
   }
 }
-assert.equal(counts.rules,129);
+assert.equal(counts.rules,131);
 assert.equal(counts.bad,146);
 assert.equal(counts.wrongLoader,22);
 assert.equal(counts.wrongProvider,41);

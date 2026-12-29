@@ -7,7 +7,7 @@ const {files, cores} = data.hearth;
 assert.deepEqual(data.hearth, JSON.parse(read('hearth.json')));
 const sets = type => Object.keys(files).filter(k => files[k][0] === type);
 const singles = sets('standalone'), main = sets('complete'), packs = sets('atelier'), base = sets('core');
-assert.deepEqual([singles.length, main.length, packs.length, base.length], [40,76,7,48]);
+assert.deepEqual([singles.length, main.length, packs.length, base.length], [40,78,7,48]);
 let accepted = 0, rejected = 0, named = 0, plans = 0;
 const check = (tip, file, core = null) => {
   const [, , mode, risk] = files[file];

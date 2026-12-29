@@ -8,7 +8,7 @@ read=offline['read']
 def library_data(plan, hud):
     """Match reviewed direct dependency IDs to the current plan's exact library files."""
     raw=(ROOT/'tools/launch-libraries.json').read_bytes()
-    if hashlib.sha256(raw).hexdigest()!='9f13bfd4934e0922ad74358005078b39423808807a32827da4fb2d0a2cfa7d8e':
+    if hashlib.sha256(raw).hexdigest()!='c5414e4835fa63c245e59b716973c26ed8bcb567d1a9dae3ffcffc5149d34976':
         raise ValueError('Recheck the direct requirements against the current published JARs.')
     direct=json.loads(raw)
     providers={'fabric-api':306612,'fabric':306612,'legacy-fabric-api':400281,
