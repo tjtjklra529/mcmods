@@ -77,7 +77,12 @@ function examine(w, game, loader, keys, side) {
     const workshop = slug === 'grand-workshop' || module;
     const key = workshop && chosen.includes(full) ? full : slug === 'grand-workshop' ? core : slug;
     assert(chosen.includes(key),url.href);
-    const edition = key===full ? ['Complete'] : key===core ? ['Core'] : [];
+    const lamps=link.closest('#world-list') && key==='grand-workshop-signalworks';
+    const edition = key===full ? ['Complete'] : key===core ? ['Core'] : lamps ? ['standalone'] : [];
+    if(lamps) {
+      assert.equal(url.hash,'#lamp-bench');
+      assert.deepEqual(q.getAll('lampPlans'),['1']);
+    }
     assert.deepEqual(q.getAll('edition'),edition,url.href);
     if (module) {
       assert.deepEqual(q.getAll(module[0]),[String(row[key])],url.href);

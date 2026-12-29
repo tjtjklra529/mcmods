@@ -595,6 +595,7 @@
     const text = !provider ? 'Choose a compatible Core before building.' :
       (unprotected ? 'Put named dust and frame materials away before using this older worktable. ' : '') +
       (shaped ? 'Each lamp has its own crafting pattern.' :
+        core ? 'Eight lamps share a recipe in the base file. Choose at a worktable, or use the grid if your host installed Lamp Plans.' :
         'Eight lamps share a crafting recipe. Select the shape at a worktable.');
     return {file,core,url,text,shaped,unprotected};
   }
@@ -1112,10 +1113,21 @@
   }
 
   function worldMod(pack) {
+    if (pack.project === 1700328) return 'standalone Signalworks';
     return pack.project === 1700306 ? 'Grand Workshop Complete' : 'Carry & Quarry';
   }
   function worldName(pack) {
+    if (pack.project === 1700328) return 'Signalworks Lamp Plans';
     return pack.project === 1700306 ? 'Workshop Blueprints' : 'Limestone Restoration';
+  }
+  const worldsConflict = 'Use Lamp Plans with standalone Signalworks and Core, or Workshop Blueprints with Complete. Do not mix the two ZIPs.';
+  const needsLampCore = 'Lamp Plans requires standalone Signalworks and one compatible Core. Check both file IDs.';
+  function lampPair(data, pack, ids) {
+    const mods = pack.companions.filter(id => ids.has(id));
+    const bases = [...ids].filter(id => data.workshop[id]?.[0] === 'core');
+    if (mods.length !== 1 || bases.length !== 1 || !data.workshopPairs[mods[0]]?.includes(bases[0])) return null;
+    if ([...ids].some(id => data.workshop[id]?.[0] === 'complete')) return null;
+    return {mod:mods[0], core:bases[0]};
   }
   function analyzeProfile(text, data, scan = null) {
     const {game, loaderId, files} = readProfile(text);
@@ -1229,6 +1241,8 @@
     for (const {file, bundled} of worlds) {
       if (worldProjects.has(file.project)) issues.add('Keep only one ' + worldName(file) + ' data pack for this world.');
       worldProjects.add(file.project);
+      if (worldProjects.has(1700306) && worldProjects.has(1700328)) issues.add(worldsConflict);
+      if (file.project === 1700328 && !lampPair(data,file,new Set(ids))) issues.add(needsLampCore);
       if (bundled) issues.add('Data pack #' + file.id + ' is in mods. Only the world host puts the original ZIP in the world’s datapacks/ folder.');
       if (!file.companions.some(n => ids.includes(n)) || !file.platforms.some(([g,l]) => g === game && l === loader)) {
         issues.add('Data pack #' + file.id + ' needs a matching ' + worldMod(file) + ' release. Check the Minecraft version and loader.');
@@ -2132,7 +2146,12 @@
       const world = Object.values(data.dataPacks).find(pack => pack.companions.includes(mod.id));
       if (!world) continue;
       const guide = new URL(planGuide(world.guide,mods));
-      guide.searchParams.set('file',mod.id);
+      if (world.project === 1700328) {
+        const pair = lampPair(data,world,new Set(mods.map(m => m.id)));
+        if (!pair) continue;
+        guide.search = new URLSearchParams({mc:game.value,loader:loader.value,edition:'standalone',
+          lampFile:pair.mod,lampCore:pair.core,lampPlans:1});
+      } else guide.searchParams.set('file',mod.id);
       showWorldPack(world, guide, server);
       count++;
     }
@@ -2141,7 +2160,9 @@
   function showWorldPack(world, guide, server) {
     const hint = server
       ? 'The administrator puts one matching ZIP, still closed, in the server world’s datapacks/ folder. ' +
-        'Joining players skip this ZIP. ' + (world.project === 1700306 ? 'Grand Workshop Complete only. ' :
+        'Joining players skip this ZIP. ' + (world.project === 1700328 ?
+          'Use only with standalone Signalworks and matching Core. Skip with Complete or Workshop Blueprints. ' :
+          world.project === 1700306 ? 'Grand Workshop Complete only. ' :
           'Skip it if the cuts are already available. ') + 'File checks only. In-game recipes are untested.'
       : world.hint;
     $('world-extras').hidden = false;
@@ -2371,6 +2392,8 @@
       if (!byProject.has(file.project)) byProject.set(file.project, []);
       byProject.get(file.project).push(file);
     }
+    const mixedWorlds = byProject.has(1700306) && byProject.has(1700328);
+    if (mixedWorlds) node(host,'p',worldsConflict,'warning');
     for (const worlds of byProject.values()) {
       const first = worlds[0];
       if (worlds.length > 1) node(host,'p','Keep only one ' + worldName(first) + ' ZIP in the world’s datapacks/ folder.','warning');
@@ -2384,7 +2407,16 @@
         guide.searchParams.set('mc',game);
         guide.searchParams.set('loader',loader);
         if (first.project === 1700306) guide.searchParams.set('edition','Complete');
-        guide.searchParams.set('file',matches[0]);
+        if (first.project === 1700328) {
+          const pair = lampPair(data,first,mods);
+          if (!pair) node(host,'p',needsLampCore,'warning');
+          if (pair && !mixedWorlds && worlds.length === 1) {
+            guide.searchParams.set('edition','standalone');
+            guide.searchParams.set('lampFile',pair.mod);
+            guide.searchParams.set('lampCore',pair.core);
+            guide.searchParams.set('lampPlans','1');
+          }
+        } else guide.searchParams.set('file',matches[0]);
       }
       link(note,'Setup and recipes',guide.href);
     }

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-29T21:41:33.681825+00:00",
+  "checkedAt": "2026-12-29T22:07:10.133604+00:00",
   "counts": {
     "projects": 18,
-    "files": 805,
+    "files": 809,
     "primaryFiles": 590,
-    "additionalFiles": 215
+    "additionalFiles": 219
   },
   "projects": [
     {
@@ -28400,6 +28400,269 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-signalworks/",
       "files": [
         {
+          "id": 10720407,
+          "name": "Signalworks Lamp Plans 0.0.1 · World data pack · 1.21.4 to 26.3",
+          "filename": "signalworks-lamp-plans-0.0.1-mc1.21.4-26.3.zip",
+          "channel": "Release",
+          "date": "2026-12-29T21:59:18+00:00",
+          "bytes": 11673,
+          "sha256": "3f6972cefcf6e310472a46b37ce7f204f137be9968f8a4f139152a628a43e382",
+          "gameVersions": [
+            "1.21.4",
+            "1.21.6",
+            "1.21.11",
+            "26.1",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9862213,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-signalworks/files/10720407",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-signalworks/download/10720407",
+          "cdnUrl": "https://edge.forgecdn.net/files/10720/407/signalworks-lamp-plans-0.0.1-mc1.21.4-26.3.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 25",
+            "26.3"
+          ],
+          "curseForgeGameVersions": [
+            "26.3"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21.4",
+              "Fabric"
+            ],
+            [
+              "1.21.6",
+              "Fabric"
+            ],
+            [
+              "1.21.11",
+              "Fabric"
+            ],
+            [
+              "26.1",
+              "Fabric"
+            ],
+            [
+              "26.1.2",
+              "Fabric"
+            ],
+            [
+              "26.2",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Fabric"
+            ]
+          ],
+          "signalworksLampPlans": "1.21.4-26.3",
+          "compatibleModFileIds": [
+            9126934,
+            9127200,
+            9127203,
+            9127808,
+            9127888,
+            9127973,
+            9128012
+          ],
+          "checkedAt": "2026-12-29T22:07:10.133604+00:00"
+        },
+        {
+          "id": 10720406,
+          "name": "Signalworks Lamp Plans 0.0.1 · World data pack · 1.21, 1.21.1",
+          "filename": "signalworks-lamp-plans-0.0.1-mc1.21-1.21.1.zip",
+          "channel": "Release",
+          "date": "2026-12-29T21:59:17+00:00",
+          "bytes": 12093,
+          "sha256": "3743c227566cdbd857ebb89610e24916af00c29d6574e9b903ac6ac763eb3949",
+          "gameVersions": [
+            "1.21",
+            "1.21.1"
+          ],
+          "loaders": [
+            "Fabric",
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9126937,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-signalworks/files/10720406",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-signalworks/download/10720406",
+          "cdnUrl": "https://edge.forgecdn.net/files/10720/406/signalworks-lamp-plans-0.0.1-mc1.21-1.21.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 21",
+            "1.21.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.21.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21",
+              "Fabric"
+            ],
+            [
+              "1.21.1",
+              "Fabric"
+            ],
+            [
+              "1.21.1",
+              "Quilt"
+            ]
+          ],
+          "signalworksLampPlans": "1.21-1.21.1",
+          "compatibleModFileIds": [
+            9126940,
+            9985136
+          ],
+          "checkedAt": "2026-12-29T22:07:10.133604+00:00"
+        },
+        {
+          "id": 10720405,
+          "name": "Signalworks Lamp Plans 0.0.1 · World data pack · 1.20.1, 1.20.3, 1.20.4",
+          "filename": "signalworks-lamp-plans-0.0.1-mc1.20.1-1.20.4.zip",
+          "channel": "Release",
+          "date": "2026-12-29T21:59:15+00:00",
+          "bytes": 12701,
+          "sha256": "3f4014fb46aad83771021bb5dcfead7bba4e77546c667db2e95353e8df95cb5a",
+          "gameVersions": [
+            "1.20.1",
+            "1.20.3",
+            "1.20.4"
+          ],
+          "loaders": [
+            "Fabric",
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9355074,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-signalworks/files/10720405",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-signalworks/download/10720405",
+          "cdnUrl": "https://edge.forgecdn.net/files/10720/405/signalworks-lamp-plans-0.0.1-mc1.20.1-1.20.4.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.20.4"
+          ],
+          "curseForgeGameVersions": [
+            "1.20.4"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "staticPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.1",
+              "Quilt"
+            ],
+            [
+              "1.20.3",
+              "Fabric"
+            ],
+            [
+              "1.20.4",
+              "Fabric"
+            ]
+          ],
+          "signalworksLampPlans": "1.20.1-1.20.4",
+          "compatibleModFileIds": [
+            9126947,
+            9127505,
+            9127513,
+            9364508,
+            9364813,
+            9984923
+          ],
+          "checkedAt": "2026-12-29T22:07:10.133604+00:00"
+        },
+        {
+          "id": 10720402,
+          "name": "Signalworks Lamp Plans 0.0.1 · World data pack · 1.19.2",
+          "filename": "signalworks-lamp-plans-0.0.1-mc1.19.2.zip",
+          "channel": "Release",
+          "date": "2026-12-29T21:59:13+00:00",
+          "bytes": 12673,
+          "sha256": "824999c10fdf1e8269db2759ca02962a5ef5f349e13e2e62d869c9c5af80be3c",
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9366598,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-signalworks/files/10720402",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-signalworks/download/10720402",
+          "cdnUrl": "https://edge.forgecdn.net/files/10720/402/signalworks-lamp-plans-0.0.1-mc1.19.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.19.2"
+          ],
+          "curseForgeGameVersions": [
+            "1.19.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "staticPlatforms": [
+            [
+              "1.19.2",
+              "Fabric"
+            ]
+          ],
+          "signalworksLampPlans": "1.19.2",
+          "compatibleModFileIds": [
+            9127660
+          ],
+          "checkedAt": "2026-12-29T22:07:10.133604+00:00"
+        },
+        {
           "id": 10265948,
           "name": "Editable source for Signalworks 0.0.1 on NeoForge 1.21",
           "filename": "gw-signalworks-neoforge-mc1.21-0.0.1-sources.zip",
@@ -28695,7 +28958,8 @@
             "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8786256"
           },
           "runtimeVersion": "Quilt Loader 0.30.2",
-          "sourceFileId": 9985140
+          "sourceFileId": 9985140,
+          "optionalDataPackId": 10720406
         },
         {
           "id": 9984930,
@@ -28786,7 +29050,8 @@
           },
           "runtimeVersion": "Quilt Loader 0.30.2",
           "sourceFileId": 9984930,
-          "optionalPackId": 10019478
+          "optionalPackId": 10019478,
+          "optionalDataPackId": 10720405
         },
         {
           "id": 9862213,
@@ -28839,7 +29104,8 @@
             "Server",
             "26.3"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10720407
         },
         {
           "id": 9366598,
@@ -28893,7 +29159,8 @@
             "1.19.2",
             "Server"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10720402
         },
         {
           "id": 9364813,
@@ -28948,7 +29215,8 @@
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
           "installGuide": "/mods/grand-workshop-signalworks/#fabric-1-20-1-installation",
-          "optionalPackId": 10019478
+          "optionalPackId": 10019478,
+          "optionalDataPackId": 10720405
         },
         {
           "id": 9364508,
@@ -29002,7 +29270,8 @@
             "1.20.3",
             "Server"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10720405
         },
         {
           "id": 9355074,
@@ -29056,7 +29325,8 @@
             "1.20.4",
             "Server"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10720405
         },
         {
           "id": 9128012,
@@ -29110,7 +29380,8 @@
             "Server",
             "26.1"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10720407
         },
         {
           "id": 9127973,
@@ -29164,7 +29435,8 @@
             "Server",
             "26.1.2"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10720407
         },
         {
           "id": 9127888,
@@ -29218,7 +29490,8 @@
             "Server",
             "26.2"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10720407
         },
         {
           "id": 9127808,
@@ -29256,7 +29529,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "optionalDataPackId": 10720407
         },
         {
           "id": 9127660,
@@ -29294,7 +29568,8 @@
             "Fabric",
             "1.19.2",
             "Server"
-          ]
+          ],
+          "optionalDataPackId": 10720402
         },
         {
           "id": 9127513,
@@ -29332,7 +29607,8 @@
             "Fabric",
             "1.20.4",
             "Server"
-          ]
+          ],
+          "optionalDataPackId": 10720405
         },
         {
           "id": 9127505,
@@ -29370,7 +29646,8 @@
             "Fabric",
             "1.20.3",
             "Server"
-          ]
+          ],
+          "optionalDataPackId": 10720405
         },
         {
           "id": 9127203,
@@ -29424,7 +29701,8 @@
             "1.21.6",
             "Server"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10720407
         },
         {
           "id": 9127200,
@@ -29478,7 +29756,8 @@
             "1.21.4",
             "Server"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10720407
         },
         {
           "id": 9126947,
@@ -29516,7 +29795,8 @@
             "Fabric",
             "1.20.1",
             "Server"
-          ]
+          ],
+          "optionalDataPackId": 10720405
         },
         {
           "id": 9126940,
@@ -29570,7 +29850,8 @@
             "Fabric",
             "Server"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10720406
         },
         {
           "id": 9126937,
@@ -29624,7 +29905,8 @@
             "1.21.1",
             "Server"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10720406
         },
         {
           "id": 9126934,
@@ -29678,7 +29960,8 @@
             "Server",
             "1.21.11"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10720407
         }
       ]
     },

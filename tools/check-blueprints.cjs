@@ -29,9 +29,9 @@ const packs=groups.map(([ids])=>files.find(f=>ids.includes(f.parentId)&&f.role==
 const packIDs=packs.map(f=>f.id), worlds=Object.values(plan.dataPacks);
 assert.equal(new Set(packIDs).size,4);
 assert.deepEqual(sorted(worlds.filter(f=>f.project===owner).map(f=>f.id)),sorted(packIDs));
-assert.equal(worlds.length,8);
-assert.equal([...all.values()].filter(({f})=>f.optionalDataPackId).length,120);
-assert.equal([...all.values()].filter(({f})=>f.role==='Data pack').length,8);
+assert.equal(worlds.length,12);
+assert.equal([...all.values()].filter(({f})=>f.optionalDataPackId).length,140);
+assert.equal([...all.values()].filter(({f})=>f.role==='Data pack').length,12);
 for(const {f,projectID} of all.values()){
   if(projectID!==owner||!jars.includes(f))assert(!packIDs.includes(f.optionalDataPackId));
 }

@@ -49,7 +49,7 @@ def data_packs(projects, site):
     packs = {n:set() for n,(_,f) in records.items() if f["role"]=="Data pack"}
     for i,(p,f) in records.items():
         if target := f.get("optionalDataPackId"):
-            if (p["id"] not in (1720494,WORKSHOP) or f["role"] != "Primary" or i == 9025143
+            if (p["id"] not in (1720494,WORKSHOP,1700328) or f["role"] != "Primary" or i in (9025143,10265931,10249208)
                     or p["id"] == WORKSHOP and f.get("edition") != "Complete"):
                 raise ValueError(f"Check the world pack input for #{i}")
             packs[target].add(i)
@@ -59,8 +59,9 @@ def data_packs(projects, site):
         combos = {tuple(pair) for mod in ids for pair in site["version_pairs"](records[mod][1])}
         parent = pack["parentId"]
         blueprints = owner["id"] == WORKSHOP
-        key = "workshopBlueprints" if blueprints else "limestoneRestoration"
-        if (owner["id"] not in (1720494,WORKSHOP) or pack["channel"] != "Release" or not pack.get(key)
+        lamps = owner["id"] == 1700328
+        key = "signalworksLampPlans" if lamps else "workshopBlueprints" if blueprints else "limestoneRestoration"
+        if (owner["id"] not in (1720494,WORKSHOP,1700328) or pack["channel"] != "Release" or not pack.get(key)
                 or any(records[i][0]["id"] != owner["id"] for i in ids)
                 or (blueprints and pack.get("edition") != "Complete")
                 or ids != {parent, *pack["compatibleModFileIds"]} or pack["dependencies"]
@@ -73,8 +74,11 @@ def data_packs(projects, site):
             path=site["local_route"](owner), filename=pack["filename"], games=pack["gameVersions"],
             platforms=pack["staticPlatforms"], companions=sorted(ids), group=pack[key],
             url=checked(pack["downloadUrl"],n,"download"), details=checked(pack["pageUrl"],n,"files"),
-            guide=site["BLUEPRINT_GUIDE" if blueprints else "LIMESTONE_GUIDE"], bytes=pack["bytes"], sha256=pack["sha256"],
-            hint=("Grand Workshop Complete only. This pack includes 32 lamp recipes and adds unlocks for 384 existing stonecutter recipes. "
+            guide=site["LAMP_PACK_GUIDE" if lamps else "BLUEPRINT_GUIDE" if blueprints else "LIMESTONE_GUIDE"], bytes=pack["bytes"], sha256=pack["sha256"],
+            hint=("Standalone Signalworks and matching Core only. This pack gives 32 lamps distinct crafting layouts. "
+                  "Skip it with Complete or Workshop Blueprints. The world host puts one matching ZIP, still closed, in the "
+                  "world’s datapacks/ folder. Joining players skip this ZIP. File checks only. In-game recipes are untested.") if lamps else
+                 ("Grand Workshop Complete only. This pack includes 32 lamp recipes and adds unlocks for 384 existing stonecutter recipes. "
                   "The world host puts one matching Blueprints ZIP in the world’s datapacks/ folder. "
                   "Joining players skip this ZIP. File checks only. In-game recipes are untested.") if blueprints else
                  "Adds cracked limestone brick slabs, stairs and walls. The world host puts one matching ZIP, still "

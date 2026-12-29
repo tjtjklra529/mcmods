@@ -457,6 +457,7 @@ PACK_TITLES = {
     9751708: "Heedless Horticulture item artwork 0.0.3 for Minecraft 26.3",
 }
 
+LAMP_PACK_GUIDE = WIKI + "/mods/grand-workshop-signalworks/#lamp-bench"
 BLUEPRINT_GUIDE = WIKI + "/mods/grand-workshop/#workshop-blueprints"
 LIMESTONE_GUIDE = WIKI + "/mods/carry-quarry/#limestone-restoration"
 APPLIANCE_ICONS_GUIDE = WIKI + "/mods/grand-workshop-hearthworks/#appliance-inventory-icons"
@@ -1708,6 +1709,17 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         blueprint_link = BLUEPRINT_GUIDE.replace("#", setup + "#")
         pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Workshop Blueprints</a> · '
                       f'Optional world data pack for Complete. <a href="{h(blueprint_link)}">Setup and recipes</a></p>')
+    elif file_owner["id"] == 1700328 and (data_id := f.get("optionalDataPackId")):
+        owner, world_pack = file_index[data_id]
+        assert owner["id"] == 1700328 and world_pack["role"] == "Data pack" and world_pack["signalworksLampPlans"]
+        assert role == "Primary" and f["id"] not in (10265931,10249208)
+        assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
+        core, = [d["fileId"] for d in (requirements or f["dependencies"]) if d["projectId"] == 1700306]
+        assert file_index[core][1]["edition"] == "Core"
+        params = dict(mc=games[0],loader=loaders[0],edition="standalone",lampFile=f["id"],lampCore=core,lampPlans=1)
+        lamp_link = LAMP_PACK_GUIDE.replace("#","?"+urlencode(params)+"#")
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Signalworks Lamp Plans</a> · '
+                      f'Optional world data pack for Signalworks with Core. <a href="{h(lamp_link)}">Setup and lamp layouts</a></p>')
     elif data_id := f.get("optionalDataPackId"):
         owner, world_pack = file_index[data_id]
         assert owner["id"] == 1720494 and world_pack["role"] == "Data pack"
@@ -1726,6 +1738,18 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                       'world’s <code>datapacks/</code> folder. Joining players skip this ZIP. '
                       f'CurseForge lists {h(listed)}. We checked the files offline. In-game recipes are untested. '
                       f'<a href="{BLUEPRINT_GUIDE}">Choose a file and view crafting layouts</a></p>')
+    elif role == "Data pack" and file_owner["id"] == 1700328:
+        assert f["signalworksLampPlans"]
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        listed = " / ".join(f["curseForgeLoaders"]) + " " + ", ".join(f["curseForgeGameVersions"])
+        pack_link += ('<p>Requires standalone Signalworks and a matching Grand Workshop Core. Place the ingredients '
+                      'in different positions to choose one of 32 lamps. Skip this ZIP if you use Complete or '
+                      'Workshop Blueprints. The 1.21 Quilt and NeoForge releases already include these layouts.</p>'
+                      '<p>The world host backs up the save and puts one matching ZIP, still closed, in the world’s '
+                      '<code>datapacks/</code> folder. Joining players skip this ZIP. '
+                      f'CurseForge lists {h(listed)}. We checked the files offline. In-game recipes are untested. '
+                      f'<a href="{LAMP_PACK_GUIDE}">Choose a Signalworks file and view layouts</a></p>')
     elif role == "Data pack":
         assert f["limestoneRestoration"] and file_owner["id"] == 1720494
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
