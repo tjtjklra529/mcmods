@@ -1715,19 +1715,26 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
     if items_id := f.get("optionalVanillaItemsPackId"):
         _, art = file_index[items_id]
         assert art["staticItemProfiles"][games[0]]["fileId"] == f["id"]
-        pack_link += (f'<p><a href="{url(art["downloadUrl"])}">Vanilla bottles and dyes</a> · '
+        pack_label = "Legacy bottles and dyes" if art.get("legacyItemPalette") else "Vanilla bottles and dyes"
+        pack_link += (f'<p><a href="{url(art["downloadUrl"])}">{pack_label}</a> · '
                       f'<a href="/resource-packs/#file-{items_id}">Client setup and version notes</a></p>')
     if profiles := f.get("staticItemProfiles"):
         assert not f.get("testedPlatforms") and f["environments"] == ["Client"]
         compatibility = ""
         links = [f'<a href="{local_route(file_index[row["fileId"]][0])}#file-{row["fileId"]}">{h(game)}</a>'
                  for game, row in profiles.items()]
+        listed, = file_index[f["parentId"]][1]["gameVersions"]
+        assert f["curseForgeGameVersions"] == [listed]
+        if f.get("legacyItemPalette"):
+            pack_link += ('<p>Use only one bottle and dye ZIP for your game. Legacy recolors the eight dyes '
+                          'and Starlight Potion using Minecraft’s white dye and potion liquid. Other packs that '
+                          'replace either texture can change the colors.</p>')
         pack_link += ('<p>Uses Minecraft’s glass and potion shapes for 23 bottles and vials. '
                       'The eight extra dyes use the vanilla white dye shape in their own colors.</p>'
                       '<p>Keep IDEAS Workshop installed. Put the unopened ZIP in your client’s '
                       '<code>resourcepacks/</code> folder. In Options → Resource Packs, enable it above other '
                       'IDEAS artwork. Colored Water Names can stay enabled.</p>'
-                      '<p>CurseForge lists this pack under Fabric 26.2. '
+                      f'<p>CurseForge lists this pack under Fabric {h(listed)}. '
                       'We checked the item files for these Fabric builds offline. '
                       'In-game appearance is untested.</p><p>' + ' · '.join(links) + '</p>')
     if water_id := f.get("optionalWaterNamesPackId"):

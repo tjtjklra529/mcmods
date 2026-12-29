@@ -3,9 +3,9 @@
   "checkedAt": "2026-12-29T13:17:20.849917+00:00",
   "counts": {
     "projects": 18,
-    "files": 791,
+    "files": 792,
     "primaryFiles": 588,
-    "additionalFiles": 203
+    "additionalFiles": 204
   },
   "projects": [
     {
@@ -29403,6 +29403,90 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/",
       "files": [
         {
+          "id": 10716734,
+          "name": "IDEAS Legacy Bottles and Dyes 0.0.1 · Client resource pack",
+          "filename": "ideas-legacy-bottles-and-dyes-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-29T19:32:16Z",
+          "bytes": 18796,
+          "gameVersions": [
+            "1.20.1",
+            "1.20.3",
+            "1.20.4",
+            "1.21",
+            "1.21.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9859202,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10716734",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10716734",
+          "cdnUrl": "https://edge.forgecdn.net/files/10716/734/ideas-legacy-bottles-and-dyes-0.0.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 21",
+            "1.21.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.21.1"
+          ],
+          "compatibleModFileIds": [
+            9424046,
+            10010255,
+            10018450,
+            10018497
+          ],
+          "staticItemProfiles": {
+            "1.20.1": {
+              "fileId": 9424046,
+              "packFormat": [
+                15,
+                0
+              ]
+            },
+            "1.20.3": {
+              "fileId": 10010255,
+              "packFormat": [
+                22,
+                0
+              ]
+            },
+            "1.20.4": {
+              "fileId": 10018450,
+              "packFormat": [
+                22,
+                0
+              ]
+            },
+            "1.21": {
+              "fileId": 10018497,
+              "packFormat": [
+                34,
+                0
+              ]
+            },
+            "1.21.1": {
+              "fileId": 9859202,
+              "packFormat": [
+                34,
+                0
+              ]
+            }
+          },
+          "legacyItemPalette": true,
+          "sha256": "624c335c4e2f587abafdfb8e1a41522cbc59402b96bc1ae7a727a4b75b5b70d7",
+          "checkedAt": "2026-12-29T19:40:00.083206+00:00"
+        },
+        {
           "id": 10715774,
           "name": "IDEAS Vanilla Bottles and Dyes 0.0.1 · Client resource pack",
           "filename": "ideas-vanilla-bottles-and-dyes-0.0.1.zip",
@@ -29611,7 +29695,8 @@
           "sha256": "ca3ccdb8a8f215c51b9c73d380170677ab99b94eb824f6c560facaf6bab8a165",
           "runtimeVersion": "Fabric Loader 0.19.5",
           "sourceFileId": 10018638,
-          "signedEditableSourceId": 10018638
+          "signedEditableSourceId": 10018638,
+          "optionalVanillaItemsPackId": 10716734
         },
         {
           "id": 10018450,
@@ -29658,7 +29743,8 @@
           "sha256": "ff4467308cba34d3a9d31962aeca368f79f80b10691a80dc67f7b62343abc306",
           "runtimeVersion": "Fabric Loader 0.19.5",
           "sourceFileId": 10018614,
-          "signedEditableSourceId": 10018614
+          "signedEditableSourceId": 10018614,
+          "optionalVanillaItemsPackId": 10716734
         },
         {
           "id": 10010374,
@@ -29735,7 +29821,8 @@
           "version": "0.0.1.4.8-port.1.20.3.6",
           "runtimeVersion": "Fabric Loader 0.19.5",
           "sha256": "2842617ad4c11f01b5f76e90a947cf6dee57dc9455d11e795cb2ac113ce51081",
-          "sourceFileId": 10010374
+          "sourceFileId": 10010374,
+          "optionalVanillaItemsPackId": 10716734
         },
         {
           "id": 9985697,
@@ -29990,7 +30077,8 @@
             "Fabric",
             "1.21.1",
             "Server"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10716734
         },
         {
           "id": 9859155,
@@ -30682,7 +30770,8 @@
             "1.20.1",
             "Server"
           ],
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalVanillaItemsPackId": 10716734
         },
         {
           "id": 9366573,

@@ -153,10 +153,10 @@ def manifest(projects, site):
 
 
 def client_builds(data, projects):
-    """Keep side decisions tied to the exact 311 mods, 58 libraries and 26 packs reviewed."""
+    """Keep side decisions tied to the exact 311 mods, 58 libraries and 27 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "c2c627c85d5e161f3fb19dee0f28e01623aabaf4f9c7888935c33d182f264244":
+    if hashlib.sha256(content).hexdigest() != "98a2db728b233a6843fa1fa6b556ba966704c7b389dc0ebe687f042928bf1001":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -239,12 +239,16 @@ def add_pack_context(data, projects):
             raise ValueError(f"Check companion mod links and Minecraft versions for resource pack {n}")
         extra.update(games=games, companions=sorted(linked[n]), slot=slots[0])
         if profiles := pack.get("staticItemProfiles"):
-            if ("testedPlatforms" in pack or pack["curseForgeGameVersions"] != ["26.2"]
+            listed, = files[parent]["gameVersions"]
+            if ("testedPlatforms" in pack or pack["curseForgeGameVersions"] != [listed]
                     or set(profiles) != set(games) or {r["fileId"] for r in profiles.values()} != linked[n]
                     or any(files[row["fileId"]]["gameVersions"] != [game] for game, row in profiles.items())):
                 raise ValueError(f"Check item artwork for {n}")
-            extra["hint"] = ("CurseForge lists 26.2. We checked the item files for these versions offline. "
+            extra["hint"] = (f"CurseForge lists {listed}. We checked the item files for these versions offline. "
                              "In-game appearance is untested. Enable the ZIP above other IDEAS artwork in Resource Packs.")
+            if pack.get("legacyItemPalette"):
+                extra["hint"] += (" Use only one matching bottle and dye ZIP. Custom white dye and potion liquid "
+                                  "textures can affect the colors.")
 
 
 def add_export_ids(data, projects):
@@ -370,7 +374,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != '6e4027789a2ba5e256217ad04c7605a237a8a12a4c412de115dfd80a2f426cb5':
+    if hashlib.sha256(version).hexdigest() != 'b9933aca84f9a63563f6963d8512982a54f12a6b2b7b5a19b69830d1c0e029a8':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
@@ -614,7 +618,7 @@ def hud_libraries(data, projects):
 def build(projects, site):
     data = manifest(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "99102917c63639ced758e7233316d4de62c3c1b84debf4686751893a423994dc":
+    if hashlib.sha256(pins).hexdigest() != "888d16af67292633f7fd828b3df3ae34ed82c55b7e97cc7e17a9737c144c742b":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):
