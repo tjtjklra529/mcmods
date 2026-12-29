@@ -203,6 +203,10 @@ def natural(value):
 
 
 def version_pairs(file):
+    if "staticPlatforms" in file:
+        if file["role"] != "Data pack" or "testedPlatforms" in file:
+            raise ValueError(f'Check static platform evidence on {file["id"]}')
+        return file["staticPlatforms"]
     if "testedPlatforms" in file:
         return file["testedPlatforms"]
     return [(game, loader) for game in file["gameVersions"] for loader in file["loaders"]]
@@ -453,6 +457,7 @@ PACK_TITLES = {
     9751708: "Heedless Horticulture item artwork 0.0.3 for Minecraft 26.3",
 }
 
+LIMESTONE_GUIDE = WIKI + "/mods/carry-quarry/#limestone-restoration"
 APPLIANCE_ICONS_GUIDE = WIKI + "/mods/grand-workshop-hearthworks/#appliance-inventory-icons"
 APPLIANCE_ICONS_PRIORITY = "Move Appliance Icons above Fabric Mods in Resource Packs, then select Done."
 
@@ -1145,7 +1150,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
     title = PACK_TITLES.get(f["id"], f["name"])
     edition_label = " and ".join(f.get("sharedWorkshopEditions", [])) or f.get("edition")
     meta = list(dict.fromkeys([*games, *loaders, edition_label, channel]))
-    if "testedPlatforms" in f:
+    if "testedPlatforms" in f or "staticPlatforms" in f:
         pairs = version_pairs(f)
         if f.get("relicOutlines"):
             pairs = sorted(pairs, key=lambda pair: natural(pair[0]), reverse=True)
@@ -1648,7 +1653,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
     editions = workshop_editions(f, file_index)
     if editions:
         attributes += " " + attrs(edition=editions)
-    if "testedPlatforms" in f or f.get("serverPlugins"):
+    if "testedPlatforms" in f or "staticPlatforms" in f or f.get("serverPlugins"):
         attributes += " " + attrs(pairs=[f"{g}~{l}" for g, l in filter_pairs])
     pack_link = ""
     if f.get("serverArtwork"):
@@ -1693,6 +1698,26 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             pack_link += (f'<p>Put the ZIP in your client’s <code>resourcepacks/</code> folder. In Resource Packs, '
                           f'move Appliance Icons above Mod Resources and choose Done. '
                           f'<a href="{APPLIANCE_ICONS_GUIDE}">Appliance Icons guide</a></p>')
+    if data_id := f.get("optionalDataPackId"):
+        owner, world_pack = file_index[data_id]
+        assert owner["id"] == 1720494 and world_pack["role"] == "Data pack"
+        assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Limestone Restoration</a> · '
+                      f'Optional data pack for the world host. <a href="{LIMESTONE_GUIDE}">How to install</a></p>')
+    if role == "Data pack":
+        assert f["limestoneRestoration"] and file_owner["id"] == 1720494
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        listed = " / ".join(f["curseForgeLoaders"]) + " " + ", ".join(f["curseForgeGameVersions"])
+        pack_link += ('<p>Craft or stonecut Cracked Limestone Bricks into slabs, stairs and walls. Keep Carry &amp; Quarry installed. '
+                      'The world host puts one matching ZIP, still closed, in the world’s <code>datapacks/</code> folder. '
+                      'On a dedicated server the administrator does this once. Joining players can skip this ZIP. '
+                      'Skip it if the cuts are already available.</p>'
+                      f'<p>CurseForge lists {h(listed)}. The combinations above were checked offline. '
+                      'In-game recipes are untested. '
+                      f'<a href="{LIMESTONE_GUIDE}">Setup and recipe amounts</a></p>')
+        if "26.3" in games:
+            pack_link += '<p>Skip the 26.3 mod file #9025143. It lacks both smelting recipes.</p>'
     if egg_id := f.get("emberEggPackId"):
         owner, egg = file_index[egg_id]
         assert owner["id"] == 1762839 and egg["role"] == "Resource pack"

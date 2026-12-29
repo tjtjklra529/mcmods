@@ -36,7 +36,9 @@
     const title = document.createElement('b');
     title.textContent = file.name;
     const info = document.createElement('span');
-    info.textContent = [kind, file.gameVersions.length && 'Minecraft ' + file.gameVersions.join(', '),
+    info.textContent = kind === 'Data pack'
+      ? 'Data pack · World host only. See File details for exact game and loader combinations. Joining players skip this ZIP.'
+      : [kind, file.gameVersions.length && 'Minecraft ' + file.gameVersions.join(', '),
       file.loaders.join(' / ')].filter(Boolean).join(' · ');
     const published = document.createElement('bdi');
     published.textContent = file.filename;
@@ -52,7 +54,8 @@
     actions.append(link(file, 'File details #' + file.id));
     const parent = byId.get(file.parentId);
     if (parent && parent.slug === file.slug && parent.role === 'Primary') {
-      actions.append(link(parent, 'Related ' + parent.kind.toLowerCase() + ' #' + parent.id));
+      const relation = kind === 'Data pack' ? 'CurseForge attachment parent' : 'Related ' + parent.kind.toLowerCase();
+      actions.append(link(parent, relation + ' #' + parent.id));
     }
     match.append(actions);
     status.append(match);

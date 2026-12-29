@@ -44,7 +44,7 @@ function testProject(project, page, server) {
   const pairs = new Map();
   for (const file of project.files.filter(f => f.role === 'Primary' && f.filename.endsWith('.jar'))) {
     totals.jars++;
-    const platforms = file.testedPlatforms || file.gameVersions.flatMap(g => file.loaders.map(l => [g, l]));
+    const platforms = file.staticPlatforms || file.testedPlatforms || file.gameVersions.flatMap(g => file.loaders.map(l => [g, l]));
     assert(platforms.length, file.filename);
     for (const [game, loader] of platforms) {
       const key = game + '~' + loader;

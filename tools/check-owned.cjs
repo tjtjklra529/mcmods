@@ -10,9 +10,9 @@ const html = read('install/index.html');
 const data = JSON.parse(html.split('id="plan-data">')[1].split('</script>')[0]);
 const {index, pins, sizes} = catalog(data);
 const report = ids => review(data,index,ids);
-assert.equal(index.size,604);
+assert.equal(index.size,612);
 const primaries = [...index.keys()].filter(id => index.get(id).pairs);
-assert.equal(primaries.length,521);
+assert.equal(primaries.length,526);
 for (const id of index.keys()) {
   const [size,sha] = pins[id];
   assert.deepEqual(identify(pins,sizes.get(size),size,sha),[id]);
@@ -42,7 +42,7 @@ for (const [i,a] of primaries.entries()) for (const b of primaries.slice(i+1)) {
     counts.ready++;
   }
 }
-assert.equal(Object.values(counts).reduce((a,b) => a+b),135460);
+assert.equal(Object.values(counts).reduce((a,b) => a+b),primaries.length*(primaries.length-1)/2);
 
 async function exercise() {
   const fake = structuredClone(data);

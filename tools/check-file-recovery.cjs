@@ -63,6 +63,11 @@ function verifyResult(status, file, card=false) {
   assert.equal(panel.querySelector('b').textContent,file.name);
   assert.equal(panel.querySelector('bdi').textContent,file.filename);
   assert(panel.textContent.includes(type));
+  if(file.role==='Data pack'){
+    assert.match(panel.textContent,/World host only/);
+    assert.match(panel.textContent,/CurseForge attachment parent/);
+    assert.doesNotMatch(panel.textContent,/Related mod|Fabric \/|Forge \//);
+  }
   if (file.role==='Source') assert(panel.textContent.includes('Editable code only'));
   if (file.role==='Optional client HUD') assert(panel.textContent.includes('only on the client'));
   const ids = file.parentId ? [file.id,file.parentId] : [file.id];

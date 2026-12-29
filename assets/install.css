@@ -66,13 +66,13 @@
 #notice[data-review-field] .plain { min-height: 2.75rem; max-width: 100%; text-align: left; overflow-wrap: anywhere; }
 #notice[data-review-field] > a { display: inline-block; margin: .45rem 0; }
 .plan-alert { margin-top: .85rem; }
-#required, #extra-list { list-style: none; margin: 0; padding: 0; }
+#required, #extra-list, #world-list { list-style: none; margin: 0; padding: 0; }
 .planned-file { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .5rem 1rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
 .planned-file h3 { font-size: 1.01rem; line-height: 1.35; letter-spacing: 0; }
 .planned-file p { margin-top: .25rem; font-size: .87rem; line-height: 1.45; }
 .planned-file .button { font-size: .86rem; padding: .52rem .82rem; min-height: 2.55rem; }
 .planned-file .links { display: flex; flex-wrap: wrap; gap: .2rem .8rem; margin-top: .34rem; font-size: .83rem; }
-#extras, #utils { margin-top: 1.15rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
+#extras, #world-extras, #utils { margin-top: 1.15rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
 .install summary { font-weight: 700; cursor: pointer; color: var(--forest); }
 .install summary + p { margin-top: .7rem; }
 .install .actions { display: flex; flex-wrap: wrap; gap: .65rem; }

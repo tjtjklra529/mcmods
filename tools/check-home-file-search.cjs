@@ -11,7 +11,7 @@ const home = read('index.html');
 const code = read('assets/filter.js');
 const {projects} = JSON.parse(read('catalog.json'));
 const files = new Map(projects.flatMap(project => project.files.map(file => [file.id, {project, file}])));
-const physicalPairs = file => file.testedPlatforms || file.gameVersions.flatMap(game => file.loaders.map(loader => [game, loader]));
+const physicalPairs = file => file.staticPlatforms || file.testedPlatforms || file.gameVersions.flatMap(game => file.loaders.map(loader => [game, loader]));
 const hosts = JSON.parse(read('tools/server-artwork.json')).concat(
   [...files.values()].flatMap(({file}) => file.serverArtworkHost ? [file.serverArtworkHost] : []));
 const artPairs = new Map();

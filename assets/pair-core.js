@@ -45,6 +45,7 @@
   }
   const placement = {
     "Server plugin": "Put this in plugins on the Bukkit, Spigot or Paper server. Leave it out of both mods folders.",
+    "Data pack": "The world host puts one matching ZIP in the world’s datapacks/ folder. Joining players skip it.",
     "Resource pack": "Use the resource pack instructions for this download. Leave the ZIP out of mods.",
     "Source": "This is editable source code. Find the playable release on the project page.",
     "Modpack": "Import the profile in a compatible launcher. Compare the installed mods inside it.",

@@ -1124,7 +1124,7 @@
     const projects = new Set(Object.values(data.ownerByFile));
     const unresolved = new Set();
     // Preserve the difference between an exported file ID and a verified local JAR.
-    const extra = new Map(), separate = data.serverFiles.items;
+    const extra = new Map(), separate = {...data.serverFiles.items,...data.dataPacks};
     // Unknown files from a known project can change the dependency choice.
     // An unrelated project must not hide a known mod's original API requirement.
     const related = new Set(projects);
@@ -1183,7 +1183,8 @@
         const record = remember(separate[id]);
         record.bundled++;
         if (record.bundled > 1 || record.required === true) {
-          duplicates.add('A server file or HUD appears more than once. Check for duplicate copies.');
+          duplicates.add(record.file.type === 'world' ? 'Keep one matching world data pack.' :
+            'A server file or HUD appears more than once. Check for duplicate copies.');
         }
         continue;
       }
@@ -1217,12 +1218,20 @@
     }
     const ids = found.filter(f => f.required).map(f => f.id);
     const {index} = catalog(data);
+    const worlds = [...extra.values()].filter(r => r.file.type === 'world' && (r.required || r.bundled));
+    if (worlds.length > 1) issues.add('Keep only one Limestone Restoration data pack for this world.');
+    for (const {file, bundled} of worlds) {
+      if (bundled) issues.add('Data pack #' + file.id + ' is in mods. Only the world host puts the original ZIP in the world’s datapacks/ folder.');
+      if (!file.companions.some(n => ids.includes(n)) || !file.platforms.some(([g,l]) => g === game && l === loader)) {
+        issues.add('Data pack #' + file.id + ' needs a matching Carry & Quarry release. Check the Minecraft version and loader.');
+      }
+    }
     const reviewed = review(data, index, ids);
     const {choices, modCount, targets, oldEdition, overlap, repeats} = reviewed;
     if (oldEdition) issues.add('An early Grand Workshop file predates Core and Complete. Choose an edition manually before moving a world.');
     if (overlap) issues.add('Complete already includes Core and the collections. Choose Complete alone or Core with individual collections.');
     if (repeats.size) issues.add('This export requires multiple releases of the same mod or library. Check the duplicate versions first.');
-    if (!modCount) issues.add(extra.size ? 'Server files and HUDs stay separate from the mod checklist. No required mods from this catalog were found.' :
+    if (!modCount) issues.add(extra.size && !worlds.length ? 'Server files and HUDs stay separate from the mod checklist. No required mods from this catalog were found.' :
       'No required mods from this catalog were found. Optional entries and libraries don’t select mods.');
     else if (!targets.includes(pair) && loader && Object.hasOwn(data.rows, pair)) {
       issues.add('At least one required release lists a different Minecraft version or loader. Check the file links below.');
@@ -2109,6 +2118,31 @@
     return lines;
   }
 
+  function showWorldPack(mods, server) {
+    const carry = mods.find(mod => mod.key === 'carry-quarry');
+    const world = carry && Object.values(data.dataPacks).find(pack => pack.companions.includes(carry.id));
+    if (!world) return false;
+    const guide = new URL(planGuide(world.guide,mods));
+    guide.searchParams.set('file',carry.id);
+    const hint = server
+      ? 'The administrator puts one matching ZIP, still closed, in the server world’s datapacks/ folder. ' +
+        'Joining players skip this ZIP. Skip it if the cuts are already available. File checks only. In-game recipes are untested.'
+      : world.hint;
+    $('world-extras').hidden = false;
+    const li = node($('world-list'),'li','','planned-file');
+    li.dataset.file = world.id;
+    const description = node(li,'div');
+    node(description,'h3',world.name);
+    message(description,hint);
+    const links = node(description,'div','','links');
+    link(links,'File #'+world.id,world.details);
+    link(links,'Setup and recipes',guide.href);
+    const button = link(li,'Download',world.url,'button');
+    button.setAttribute('aria-label','Download '+world.name);
+    lines.push('\nOptional world data pack · World host only',world.name+' · #'+world.id,hint,guide.href,world.url);
+    return true;
+  }
+
   function showPlan(notice, resolved) {
     $('location').hidden = false;
     const server = host.checked;
@@ -2189,6 +2223,7 @@
     const total = libraries.length + mods.length;
     $('file-count').textContent = total + (total === 1 ? ' file' : ' files');
     $('extras').hidden = !optional.length;
+    const world = showWorldPack(mods,server);
     if (optional.length) lines.push('\nOptional resource packs');
     for (const n of optional) {
       const extra = data.extras[n];
@@ -2198,7 +2233,7 @@
     }
     if (!server) lines.push(...showCinderStart(notice, selectedIds, mods));
     $('utils').hidden = false;
-    $('plan-status').textContent = (server ? 'Dedicated server. ' : 'Player. ')+total+' required, '+optional.length+' optional. '+rules.text;
+    $('plan-status').textContent = (server ? 'Dedicated server. ' : 'Player. ')+total+' required, '+(optional.length+Number(world))+' optional. '+rules.text;
     $('jump').textContent = 'Your downloads ('+total+') ↓';
   }
   function render(rebuild, update = true) {
@@ -2223,6 +2258,9 @@
     notice.replaceChildren();
     $('required').replaceChildren();
     $('extra-list').replaceChildren();
+    $('world-list').replaceChildren();
+    $('world-extras').hidden = true;
+    $('world-extras').open = false;
     $('extras').hidden = $('utils').hidden = $('copy-fallback').hidden = true;
     $('extras').open = false;
     $('copy-fallback').value = $('copy-result').textContent = $('file-count').textContent = '';
@@ -2279,9 +2317,23 @@
   }
   const lookup = catalog(data);
   const other = extraCatalog(data);
+  for (const f of Object.values(data.dataPacks)) {
+    if (!other.sizes.has(f.bytes)) other.sizes.set(f.bytes, new Map());
+    other.sizes.get(f.bytes).set(f.sha256, f);
+    other.pins[f.id] = [f.bytes, f.sha256];
+  }
   const wikiCheck = 'https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/#server-files';
 
   function extraLabel(el, file, target) {
+    if (file.type === 'world') {
+      el.dataset.role = 'world';
+      link(el,file.name + ' · #' + file.id,file.path + '#file-' + file.id);
+      node(el,'small','World data pack · ' + file.games.join(' / '));
+      if (target && !file.platforms.some(([g,l]) => g === target.game && l === target.loader)) {
+        node(el,'span','Different Minecraft version or loader','warning');
+      }
+      return;
+    }
     const {type, id, keys, games, loader} = file;
     const project = [...keys].map(k => editions[k][0]).join(' + ');
     const what = {plugin:'server plugin', art:'server artwork', combined:'combined artwork', hud:'client HUD'}[type];
@@ -2298,6 +2350,17 @@
   }
 
   function extraHelp(host, files, {previous, profile, mods} = {}) {
+    const worlds = files.filter(f => f.type === 'world');
+    if (worlds.length) {
+      const first = worlds[0];
+      if (worlds.length > 1) node(host,'p','Keep only one Limestone Restoration ZIP in the world’s datapacks/ folder.','warning');
+      if (!worlds.some(pack => pack.companions.some(id => mods?.has(id)))) {
+        node(host,'p','No matching Carry & Quarry JAR selected for this data pack.','warning');
+      }
+      const note = message(host,first.hint + ' ');
+      link(note,'Setup and recipes',first.guide);
+      files = files.filter(f => f.type !== 'world');
+    }
     if (!files.length) return;
     if (files.some(f => f.type === 'hud')) {
       const p = message(host, 'The Cinder Heart HUD goes in the player’s mods folder. ' + hudPurpose(data, mods) + ' ');
@@ -2375,9 +2438,9 @@
   // Hashes identify the bytes even when a loader would skip the filename.
   // Use portable lowercase suffixes. Fabric also skips dot-prefixed JARs.
   function filenameAdvice(name, id, extra) {
-    const pack = data.extras[id] || extra?.type === 'art' || extra?.type === 'combined';
+    const pack = data.extras[id] || extra?.type === 'world' || extra?.type === 'art' || extra?.type === 'combined';
     const suffix = pack ? '.zip' : '.jar';
-    const folder = pack ? 'resourcepacks' : extra?.type === 'plugin' ? 'plugins' : 'mods';
+    const folder = extra?.type === 'world' ? 'world’s datapacks/' : pack ? 'resourcepacks' : extra?.type === 'plugin' ? 'plugins' : 'mods';
     const hidden = name.startsWith('.');
     if (!hidden && name.endsWith(suffix)) return '';
     const prefix = /\.disabled$/i.test(name) ? 'If you want to enable it, use ' : 'Use ';
@@ -2474,6 +2537,11 @@
     }
     let count = 0;
     const rows = [...$('required').children];
+    for (const li of $('world-list').children) {
+      if (checked.some(f => f.extra?.type === 'world' && f.extra.id === +li.dataset.file && !f.advice)) {
+        node(li.firstElementChild, 'p', 'You have this file', 'in-hand');
+      }
+    }
     for (const li of [...rows, ...$('extra-list').children]) {
       if (!ready.has(+li.dataset.file)) continue;
       if (li.parentElement === $('required')) count++;
@@ -2491,7 +2559,7 @@
       if (extra) {
         const label = node(li, 'div');
         extraLabel(label, extra, targets.length === 1 ? {game:targets[0].split('|')[0], loader:targets[0].split('|')[1]} : null);
-        const folder = {plugin:'Server · plugins', art:'Artwork ZIP', combined:'Locally built ZIP', hud:'Client · mods'};
+        const folder = {world:'World host · datapacks/', plugin:'Server · plugins', art:'Artwork ZIP', combined:'Locally built ZIP', hud:'Client · mods'};
         const note = [seen.has(extra) && 'Identical copy', advice].filter(Boolean).join(' · ');
         node(li, 'span', note || folder[extra.type], note || extra.type === 'plugin' ? 'warning' : '');
         seen.add(extra);
@@ -2612,7 +2680,7 @@
       }
       const required = new Set(found.filter(f => f.required).map(f => f.id));
       if (extra.length) {
-        node(results, 'h3', 'Server files and client HUDs');
+        node(results, 'h3', extra.some(row => row.file.type === 'world') ? 'Files outside the mod checklist' : 'Server files and client HUDs');
         const list = node(results, 'ul');
         for (const row of extra) {
           const li = node(list, 'li');
@@ -2850,6 +2918,21 @@
             extraLabel(node(li, 'div'), result.extra, {game:game.value, loader:loader.value});
             advice = filenameAdvice(file.name, null, result.extra);
             const extra = result.extra;
+            if (extra.type === 'world') {
+              if (!extra.companions.some(n => expected.includes(n))) {
+                node(li,'span','No matching Carry & Quarry file in this plan. Keep this data pack out of mods.');
+                continue;
+              }
+              const duplicate = found.has(extra.id);
+              found.add(extra.id);
+              if (!advice) {
+                ready.add(extra.id);
+                li.classList.remove('unmatched');
+              }
+              const tip = 'Only the world host puts one matching ZIP in the world’s datapacks/ folder. Joining players skip it.';
+              node(li,'span',(duplicate ? 'Duplicate. ' : '') + tip + (advice ? ' ' + advice : ''));
+              continue;
+            }
             if (!host.checked && !advice && extra.type === 'hud' && data.apiRules[extra.id] &&
                 extra.loader === loader.value && extra.games.includes(game.value)) huds.add(extra);
             if (advice) node(li, 'span', advice);

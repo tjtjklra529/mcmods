@@ -38,7 +38,7 @@ async function run() {
   const project = new JSDOM(read('projects/carry-quarry/index.html')).window;
   const doc = project.document;
   assert.equal(players.length,40);
-  assert.equal(files.length,64);
+  assert.equal(files.length,68);
   assert.equal(doc.querySelectorAll('[data-carry-hint]').length,10);
   for (const {id} of files) hint(doc.getElementById('file-'+id),id);
   project.close();
@@ -95,6 +95,6 @@ async function run() {
   assert(!w.document.querySelector('[data-carry-hint]'));
   w.close();
   assert.deepEqual(errors,[]);
-  console.log('Carry & Quarry passed on 64 cards, 19 copied plans, 40 profile imports and 40 simulated digest matches.');
+  console.log('Carry & Quarry passed on 68 cards, 19 copied plans, 40 profile imports and 40 simulated digest matches.');
 }
 run().catch(e=>{ console.error(e);process.exitCode=1; });

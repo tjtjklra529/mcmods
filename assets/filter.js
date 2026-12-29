@@ -386,6 +386,8 @@
   // Type words are whole tokens. "Source" must never select "resource" ZIPs.
   function fileRequest(words, explicitRelease, extras) {
     const source = words.some(w => w === 'source' || w === 'sources');
+    const world = (words.includes('data') && words.includes('pack')) || words.includes('datapack') ||
+      (words.includes('limestone') && words.includes('restoration'));
     const hud = words.includes('hud');
     const boss = words.includes('boss') && !hud;
     const version = explicitRelease || words.find(w => releases.has(w) &&
@@ -394,12 +396,13 @@
     const matches = (role, search) => {
       if (extras && role !== 'Optional client HUD' && role !== 'Resource pack') return false;
       if (source && role !== 'Source') return false;
+      if (world && role !== 'Data pack') return false;
       if (!source && hud && role !== 'Optional client HUD') return false;
       // The HUD can share a release number with the boss, but cannot spawn it.
       if (boss && (role === 'Optional client HUD' || (role === 'Source' && search.includes('hud')))) return false;
-      return remaining.every(w => search.includes(w));
+      return remaining.every(w => search.includes(world && w === 'datapack' ? 'data pack' : w));
     };
-    return {source, hud, version, matches, extras};
+    return {source, hud, world, version, matches, extras};
   }
   function showFiles(query, kind, game, loader, matchesPlatform, request) {
     const shown = new Set();
@@ -411,7 +414,7 @@
       return shown;
     }
     const exact = exactFileMatches(query);
-    const lookup = !exact.length && (request.source || request.hud || request.version || request.extras);
+    const lookup = !exact.length && (request.source || request.hud || request.world || request.version || request.extras);
     for (const {project, file, versions, search, editions} of lookup ? filesByNumber.values() : exact) {
       const [id, filename, roleIndex, platformIndex, alternativeUrl] = file;
       const role = fileIndex.roles[roleIndex];
@@ -468,6 +471,12 @@
         description.append(name);
       }
       if (platforms.length) description.append(compatibility);
+      if (role === 'Data pack') {
+        const note = document.createElement('p');
+        note.textContent = 'Only the world host puts one matching ZIP in the world’s datapacks/ folder. Joining players skip it.';
+        if (platforms.some(([game]) => game === '26.3')) note.textContent += ' Skip mod file #9025143.';
+        description.append(note);
+      }
       description.append(details);
       row.append(description, download);
       list.append(row);
@@ -1207,7 +1216,7 @@
     const boss = words.includes('boss');
     const extras = query.split(/\s+/).some(word => /^https:\/\/wiki\.mcmods\.esmp\.app\/mods\/cinder-tyrant-server-hud-and-resources(?:[/?#]|$)/.test(word));
     const request = {...fileRequest(words, explicitRelease, extras), route, edition:fileEdition, blocked:conflict};
-    const filesOnly = fileIndex && (pastedTitle || fileEdition || request.version || request.source || request.hud || extras);
+    const filesOnly = fileIndex && (pastedTitle || fileEdition || request.version || request.source || request.hud || request.world || extras);
     const exactFiles = showFiles(lookup, selectedKind, selectedGame, selectedLoader, matchesPlatform, request);
     const matchesFilters = (facets, searchable) => !conflict && !filesOnly && request.matches(facets.role, searchable) && controls.every(control => {
       const value = typed[control.name] || control.value;

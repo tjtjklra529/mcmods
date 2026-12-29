@@ -34,7 +34,7 @@ function open(html, url) {
   return {w, d:w.document, verify:()=>assert.deepEqual(errors, [], url)};
 }
 function pairs(f) {
-  return f.testedPlatforms || f.gameVersions.flatMap(g => f.loaders.map(l => [g,l]));
+  return f.staticPlatforms || f.testedPlatforms || f.gameVersions.flatMap(g => f.loaders.map(l => [g,l]));
 }
 function check(d, f, selected) {
   const row = d.getElementById('file-' + f.id);

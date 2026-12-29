@@ -70,6 +70,15 @@
       one.after(server);
       tip.textContent = 'Choose the client ZIP to import in CurseForge or the server ZIP to host a game.';
     }
+    if (file.dataPack) {
+      const details = document.createElement('details'), summary = document.createElement('summary');
+      const info = file.dataPack, help = document.createElement('p');
+      details.className = 'pick-world';
+      summary.textContent = 'Optional world data pack · Limestone Restoration';
+      help.textContent = info.hint;
+      details.append(summary, help, linkList([[info.name, info.url]], 'pick-world-links'));
+      files.append(details);
+    }
     if (file.optional?.length) {
       const details = document.createElement('details');
       details.className = 'pick-optional';

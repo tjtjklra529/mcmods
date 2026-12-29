@@ -119,6 +119,11 @@ def choices(projects, index, env, install):
                         item["optionalHint"] = info["hint"]
                         if file.get("optionalPackId") == 9972876:
                             item["optionalHint"] += " Cinder Relic Outlines can go above or below it."
+                if data_id := file.get("optionalDataPackId"):
+                    info = install["dataPacks"][data_id]
+                    if file["id"] not in info["companions"] or [game, platform] not in info["platforms"]:
+                        raise ValueError(f"Check the data pack on #{file['id']}")
+                    item["dataPack"] = {key: info[key] for key in ("name", "url", "details", "hint")}
                 project["choices"].append([game, platform, edition, file["id"], pack])
         result[p["slug"]] = project
     assert not pairs
