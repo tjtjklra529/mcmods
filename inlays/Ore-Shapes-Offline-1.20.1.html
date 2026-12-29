@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+pNCPzEAQn+OoIG2TsEDkwURASZwJ32mCRkSDPt+xy0=' 'sha256-xI4nNMj1yFU3zBU5RRjlOGzJBee5BXuJdCqnvpXjVrY=' 'sha256-LdNMf0fWFHjUBctPbk7BKmUl9BrcloK2AmUTYeqHzoo=' 'sha256-8OyCO0eSl8LewVF3UJWny+10uLyG/Mvvjjbvc1a+nxA='; style-src 'sha256-xXU7mZS18Thr/wGPTKkAHEpLtM8HYBz8ZC+79fs/uJ0='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ore Shapes · More Ores More Fun · Minecraft Java 1.20.1</title>
+<style>:root {
+  color-scheme: light;
+  --paper: #f8f7ef;
+  --card: #fffef8;
+  --ink: #1b3028;
+  --forest: #183f32;
+  --muted: #50625a;
+  --rule: #ccd1bd;
+  --tint: #e9ecdf;
+  --lime: #d8eb98;
+  --copper: #944c2a;
+  font: 100%/1.6 "Zen Kaku Gothic Antique", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+h1,h2,h3,p,figure { margin: 0; }
+a { color: inherit; text-underline-offset: .23em; }
+img { display: block; max-width: 100%; }
+button,input,select { font: inherit; color: inherit; }
+button,select { cursor: pointer; }
+[hidden] { display: none !important; }
+::selection { background: var(--lime); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--copper); outline-offset: 3px; }
+.wrap { width: min(78rem, calc(100% - 2 * clamp(1.05rem,4.5vw,4.25rem))); margin-inline: auto; }
+body{background:#f8f7ef} .wrap{width:min(68rem,calc(100% - clamp(2.1rem,9vw,8.5rem)))}
+.mast>div{min-height:4.15rem}.trail{display:flex;flex-wrap:wrap;gap:.45rem;color:var(--muted);font-size:.92rem;margin:1.75rem 0 .45rem}
+.trail a,.help a{text-decoration-color:#8f9c8b;text-decoration-thickness:1px}
+.headline,.boxtop,.subhead,.formation,.angles{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.headline{flex-wrap:wrap;gap:.65rem 1rem}
+h1{font-size:clamp(2.1rem,5.6vw,4.35rem);letter-spacing:-.055em;font-weight:900}h2{font-size:1.78rem;font-weight:900;letter-spacing:-.036em;line-height:1.18}
+.edition{font-size:1rem;font-weight:700;color:var(--forest)}.edition b{margin-left:.5rem;padding:.1em .58em;background:var(--tint);border-radius:.23rem}
+.lede{margin:.86rem 0 1.65rem;max-width:49rem;font-size:1.1rem;line-height:1.5}
+.bench{display:grid;grid-template-columns:1.05fr 1fr;box-shadow:0 10px 24px #17372b09;border:1px solid #bec7b5;border-radius:1rem;overflow:hidden;background:var(--card)}
+.viewer,.tools{min-width:0;padding:clamp(1.25rem,2.4vw,2rem)}
+.viewer{background:#153b32;color:#fffef3;display:flex;flex-direction:column;isolation:isolate}
+.viewer :focus-visible{outline-color:var(--lime)}.viewer h2{color:#fffef3;margin:.35rem 0;font-size:clamp(1.55rem,2.7vw,2.15rem);overflow-wrap:anywhere}
+.eyebrow,.angles,#mode{font-size:.8rem;color:#dfead7}.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--lime)}
+#mode{border-radius:1rem;border:1px solid #638979;padding:.12rem .68rem}
+#mode[data-filled]{background:var(--lime);color:#163d34;border-color:transparent;font-weight:700}
+.stage{display:grid;place-items:center;position:relative;flex:1;background:linear-gradient(to right,#ecffcf0a 1px,transparent 1px),linear-gradient(to bottom,#ecffcf0a 1px,transparent 1px);background-size:2rem 2rem;background-position:center center;background-color:#13382f;border:1px solid #375a4d;border-radius:.65rem;margin-top:.7rem;overflow:hidden;min-height:16rem}
+#cube{display:block;width:min(85%,22rem);height:auto;max-width:100%;margin:.2rem auto}
+button{border:none;background:none;padding:0;line-height:1.32}button:disabled,select:disabled{cursor:default}
+.turn,.formation button{display:grid;place-items:center;min-height:2.65rem;min-width:2.65rem;border-radius:50%;font:1.65rem/1 system-ui,sans-serif;color:var(--lime)}
+.turn{position:absolute;background:#153b32ed;border:1px solid #5b8072;top:50%;transform:translateY(-50%)}
+#turnBack{left:.55rem}#turnNext{right:.55rem}
+.turn:hover,.formation button:not(:disabled):hover{color:var(--forest);background:var(--lime)}
+.angles{min-height:2.4rem;flex-wrap:wrap;color:#d2dfd3}
+.selectors{display:grid;grid-template-columns:minmax(0, .92fr) minmax(0,1.3fr);gap:.8rem;margin-top:.58rem}
+.selectors label{font-size:.9rem;font-weight:700;min-width:0;color:#e5efdf}
+.selectors select{margin-top:.25rem;color:#fffef3;display:block;width:100%;height:2.9rem;border:1px solid #729486;border-radius:.35rem;background:#20483b;font-size:1rem;padding:0 .45rem;min-width:0;text-overflow:ellipsis}
+.formation{margin:.6rem 0 .2rem;justify-content:center}.formation button:disabled{opacity:.3}
+#which{min-width:8rem;text-align:center;font-size:.95rem;font-weight:700}
+.hint{font-size:.9rem;color:#d5e0d4;text-align:center}
+.small,.summary,.help p,#result{color:#43594e;font-size:.98rem;line-height:1.5}
+.small{margin:.45rem 0 .8rem}
+#dropbox{padding:1.12rem .75rem;min-height:5.7rem;border:2px dashed #82977c;border-radius:.6rem;display:flex;justify-content:center;align-items:center;text-align:center;gap:.8rem;background:#f1f3e7;color:#1b493a}
+#dropbox svg{flex-shrink:0}#dropbox[data-drag]{background:#e2f0b5;border-color:#264c39}
+#chooseFiles,#clear{font-weight:700;text-decoration:underline;text-underline-offset:.2em;min-height:2.4rem;color:#194e3f}
+#clear{font-size:.93rem}#chooseFiles:hover,#clear:hover{color:var(--copper)}
+.subhead{margin-top:1.35rem;min-height:2.4rem}.subhead h3{font-size:1.32rem;letter-spacing:-.02em}
+.subhead+.small{margin-top:.15rem}
+.row{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;min-height:3.85rem;gap:.7rem;padding:.45rem 0;cursor:pointer;border-top:1px solid #d5dacd}
+.row:last-child{border-bottom:1px solid #d5dacd}.row[data-off]{cursor:default}
+.row input{width:1.22rem;height:1.22rem;accent-color:var(--forest);margin:0}.row input:disabled{opacity:.6}
+.row strong{font-weight:700;display:block;line-height:1.25}
+.row small,.row .state{display:block;font-size:.8rem;color:#546459;line-height:1.35;margin-top:.2rem;overflow-wrap:anywhere}
+.row .state{text-align:right;margin:0;font-size:.87rem;font-weight:700}
+.row:not([data-off]) .state{color:#1b6948}.row[data-part] .state{color:#90451e}
+.tile{width:2.12rem;height:2.12rem;image-rendering:pixelated;background:#edeee5;border-radius:.23rem}
+.row[data-off]:not([data-part]) .tile{background:repeating-linear-gradient(135deg,#edeee5,#edeee5 5px,#d8dccc 5px,#d8dccc 6px)}
+.summary{margin:.85rem 0;min-height:1.5rem;font-weight:700}
+#make{background:var(--forest);color:#fffef8;border-radius:.48rem;min-height:3.2rem;display:flex;align-items:center;justify-content:space-between;padding:.6rem 1.18rem;gap:.6rem;width:100%;font-size:1.06rem;font-weight:700}
+#make span{font-size:1.45rem}#make:disabled{background:#e4e6d9;color:#546459}#make:not(:disabled):hover{background:#285c48}#result:not(:empty){margin-top:.75rem}
+#warnings{border-left:3px solid #a34a24;background:#fff2df;padding:.55rem .85rem;color:#793313;font-size:.92rem;margin-top:.75rem;overflow-wrap:anywhere}
+#warnings p+p{margin-top:.4rem}
+.help{margin:2.7rem 0 3.3rem}.help h2{margin-bottom:1.35rem}.help details{border-top:1px solid var(--rule);padding:0}.help details:last-child{border-bottom:1px solid var(--rule)}
+.help summary{padding:1.04rem 0;font-size:1.08rem;font-weight:700;cursor:pointer}.help summary::marker{color:var(--copper)}
+.help p{max-width:51rem;margin:0 0 1rem}.help p:last-child{margin-bottom:1.55rem}code{font-size:.88em;overflow-wrap:anywhere}
+@media(max-width:59rem){.bench{grid-template-columns:1fr 1.1fr}.row{gap:.5rem}.tile{width:1.75rem;height:1.75rem}.stage{min-height:13rem}.selectors{grid-template-columns:1fr}.tools,.viewer{padding:1.25rem}.dropcopy{display:none}}
+@media(max-width:48rem){.wrap{width:min(35rem,calc(100% - 2rem))}.bench{grid-template-columns:1fr}.selectors{grid-template-columns:.94fr 1.35fr}.trail{margin-top:1.2rem}.lede{margin:.8rem 0 1.25rem;font-size:1rem}#cube{width:min(75%,17rem)}.stage{min-height:0}#turnBack{left:.3rem}#turnNext{right:.3rem}.mast>div{min-height:3.7rem}.mast nav{gap:1rem}.mast nav a{font-size:.86rem}.tools,.viewer{padding:1.15rem}.headline h1{width:100%}.edition{font-size:.95rem}.help{margin-top:2rem}}
+@media(max-width:25rem){.selectors{grid-template-columns:1fr}.row{grid-template-columns:auto minmax(0,1fr) auto}.row .tile{display:none}.mast>div{flex-wrap:wrap;gap:.45rem;padding:.85rem 0}.tools,.viewer{padding:1rem}.eyebrow{letter-spacing:.05em}.angles{gap:.3rem}.turn{min-width:2.35rem;min-height:2.35rem}.turn,#which,.hint{flex-shrink:1}.row small{font-size:.78rem}}
+@media(forced-colors:active){button,select{border:1px solid ButtonText!important}#make:disabled{border-color:GrayText!important}}
+header{border-bottom:1px solid var(--rule)}
+header .wrap,footer{display:flex;align-items:center;gap:1rem;color:var(--muted);font-size:.92rem;line-height:1.35;padding:1.2rem 0}
+header strong{color:var(--forest);font-size:1.22rem;letter-spacing:-.04em}
+.badge{margin-left:auto;color:var(--forest);display:flex;align-items:center;gap:.45rem;white-space:nowrap;font-weight:650}
+.badge::before{content:"";height:.55rem;width:.55rem;background:#3c8153;border-radius:100%}
+.headline{margin:1.7rem 0 .45rem}.headline h1{line-height:1.12}
+.lede{margin:.5rem 0 1.4rem}
+.scope{display:grid;grid-template-columns:repeat(2,1fr);background:var(--tint);padding:.27rem;border-radius:.56rem;gap:.27rem}
+.scope button{padding:.68rem .25rem;font-size:.95rem;font-weight:700;border-radius:.38rem}
+.scope [aria-pressed=true]{color:var(--card);background:var(--forest);box-shadow:0 1px 3px #162c2022}
+.scope button:not([aria-pressed=true]):hover{background:#dce7d1}
+.row{grid-template-columns:auto auto minmax(0,1fr) max-content auto;gap:.56rem;cursor:default;padding-inline:.35rem}
+.single .row{grid-template-columns:auto minmax(0,1fr) max-content auto}
+.row[data-selected]{background:#eaf1dd;box-shadow:inset 3px 0 #34735a}
+.view{text-align:left;min-height:2.55rem;overflow-wrap:anywhere;width:100%}
+.view:hover strong,.view:focus-visible strong{text-decoration:underline;text-underline-offset:.2em}
+.row .erase{font-size:1.45rem;border-radius:50%;width:2.3rem;min-height:2.3rem;color:#6c4a35}
+.row .erase:hover{background:#f4dac3;color:#452719}
+.row .state{font-size:.8rem}
+.row .tile{border:1px solid #142b2118}
+.finder{margin-top:.8rem;min-width:0}
+.finder label{display:block;color:#e5efdf;font-size:.9rem;font-weight:700}
+.finder input{margin-top:.25rem;color:#fffef3;width:100%;height:2.7rem;border:1px solid #729486;border-radius:.35rem;background:#20483b;font-size:1rem;padding:0 .7rem}
+.finder input::placeholder{color:#c6d9cd}
+#hits{display:grid;padding:.4rem;background:#0f3026;border-radius:.3rem;max-height:10.5rem;overflow:auto}
+#hits button,#hits span{display:block;text-align:left;min-height:2.7rem;padding:.45rem;color:var(--card);font-size:.95rem}
+#hits button:hover,#hits button:focus-visible{background:var(--lime);color:var(--forest)}
+#scopeHint{line-height:1.42;min-height:2.65rem;font-size:.93rem}
+#result{overflow-wrap:anywhere}
+#dropbox[data-drag]{outline:3px solid #599659;outline-offset:3px}
+#dropbox[data-drag] .dropcopy{display:block;font-weight:800}
+#dropbox[data-drag] #chooseFiles{display:none}
+#dropbox[aria-busy=true]{background:#f7ecd5;border-style:solid}
+#dropbox[aria-busy=true] .dropcopy{display:none}
+footer{border-top:1px solid var(--rule);padding-block:1.6rem 2.4rem}
+@media(max-width:59rem){.row{gap:.4rem}.tools,.viewer{padding:1.05rem}.row .tile{width:1.54rem;height:1.54rem}}
+@media(max-width:34rem){header .wrap{gap:.6rem}header .wrap>span:first-of-type{display:none}.headline{margin-top:1.1rem}.row .state{font-size:.76rem}.scope button{font-size:.92rem}.row .erase{width:2rem}}
+@media(max-width:25rem){.row{grid-template-columns:auto minmax(0,1fr) auto auto}.single .row{grid-template-columns:minmax(0,1fr) auto auto}.row small{font-size:.72rem}.row .state{max-width:3rem}.hint{min-height:2.9rem}}
+@media(forced-colors:active){.scope [aria-pressed=true],.row[data-selected]{outline:2px solid Highlight}}
+</style></head>
+<body>
+<header><div class="wrap"><strong>Pixistone</strong><span>More Ores More Fun</span><span class="badge">Offline edition</span></div></header>
+<main class="wrap" id="main">
+  <div class="headline"><h1>Ore Shapes</h1><p class="edition">Fabric &amp; Quilt <b>Java 1.20.1</b></p></div>
+  <p class="lede">Put Pixistone’s mineral patterns on your rock textures. Change a single ore or make a personal resource pack for up to 79 ores.</p>
+  <noscript>Enable JavaScript to preview the mineral patterns and save a ZIP on this device.</noscript>
+  <div class="bench">
+    <section class="viewer" aria-labelledby="sample">
+      <div class="boxtop"><p class="eyebrow">Pattern viewer</p><span id="mode">Pattern only</span></div>
+      <h2 id="sample">Aluminum Ore</h2>
+      <div class="stage">
+        <button type="button" class="turn" id="turnBack" aria-label="Rotate left" title="Rotate left">↶</button>
+        <canvas id="cube" width="640" height="580" role="img" aria-label="Ore preview"></canvas>
+        <button type="button" class="turn" id="turnNext" aria-label="Rotate right" title="Rotate right">↷</button>
+      </div>
+      <div class="angles" id="angles"></div>
+      <div class="selectors">
+        <label>Rock<select id="rock"></select></label>
+        <label>Mineral<select id="ore"></select></label>
+      </div>
+      <div class="finder"><label for="find">Find an ore across all rocks</label><input id="find" type="search" autocomplete="off" placeholder="Try moldavite or aluminum" maxlength="60" aria-controls="hits"><div id="hits" hidden></div></div>
+      <div class="formation"><button type="button" id="prev" aria-label="Previous pattern">←</button><span id="which"></span><button type="button" id="next" aria-label="Next pattern">→</button></div>
+      <p class="hint" id="viewNote"></p>
+    </section>
+    <section class="tools" aria-labelledby="choose">
+      <h2 id="choose">Add your textures</h2>
+      <p class="small">Choose your own still, opaque 16×16 PNGs or a resource pack ZIP you have permission to adapt. Files stay in this tab.</p>
+      <div id="dropbox">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h11l3 3h12v15H3z M3 9V5h9l3 4 M16 24v-8m-4 4 4-4 4 4"/></svg>
+        <div><button id="chooseFiles" type="button">Choose files</button><span class="dropcopy"> or drop them here</span></div>
+        <input type="file" id="files" accept=".zip,.png" multiple hidden>
+      </div>
+      <div id="warnings" role="alert" hidden></div>
+      <div class="subhead"><h3>Export</h3><button type="button" id="clear" hidden>Clear files</button></div>
+      <div class="scope" role="group" aria-label="Export scope">
+        <button id="one" aria-pressed="true" type="button">Just this ore</button>
+        <button id="rocks" aria-pressed="false" type="button">Whole rocks</button>
+      </div>
+      <p class="small" id="scopeHint"></p>
+      <div id="groups"></div>
+      <div class="summary" id="summary" role="status" aria-live="polite" aria-atomic="true"></div>
+      <button type="button" id="make" disabled>Save resource pack <span aria-hidden="true">↓</span></button>
+      <p id="result" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+  <section class="help" aria-labelledby="using">
+    <h2 id="using">Using your pack</h2>
+    <details open><summary>Where do I put the ZIP?</summary>
+      <p>Keep More Ores More Fun and its dependencies installed. Put your unopened ZIP in the client’s <code>resourcepacks</code> folder. Open Options → Resource Packs. Place your ZIP above Ore Shapes or any other pack that changes the same ores.</p>
+      <p>You can use this ZIP without the separate Ore Shapes pack. Disable it to restore your previous models. You can load several single-ore ZIPs at once. For the same ore, the higher pack wins.</p>
+    </details>
+    <details><summary>Which textures can I use?</summary>
+      <p>Use the exact filenames shown above. A ZIP can supply any of them under <code>assets/minecraft/textures/block/</code>. Use a recent browser with local file downloads and built-in PNG and ZIP decompression. Individual PNGs must be at most 256 KiB. ZIPs can be up to 512 MiB. Encrypted archives and animated or translucent rocks won’t work.</p>
+      <p>Drop files anywhere on this page. Add more files to complete the set. Deepslate needs both its side and its top. A new valid file of the same name replaces the previous one. Clear files to start fresh. The plain preview backing is never exported. No Minecraft textures are included.</p>
+    </details>
+    <details><summary>Which blocks change?</summary>
+      <p>Just this ore includes every weighted pattern of exactly the block shown. Stone Aluminum Ore and Deepslate Aluminum Ore are separate choices. The preview arrows cycle through patterns without changing the export.</p>
+      <p>Whole rocks covers every ore on each checked rock. There are 43 on stone, 32 on deepslate, two on netherrack and two on end stone. The mod keeps its own pattern weights. Inventory icons that use the same models follow the block. The ordinary rock texture, other ores, recipes, saves, world generation and server files stay untouched.</p>
+      <p>Your rock pixels are saved in the selected ore sprites. Keep your ZIP for personal use. If you switch textures later, generate a fresh pack.</p>
+    </details>
+    <details><summary>Which mod files were checked?</summary>
+      <p>For Minecraft Java 1.20.1 only. All three files use the same model paths.</p>
+      <ul><li>Fabric 0.1.1 All-in-One Beta · #8909876</li><li>Fabric 0.1.0 September Polish Beta · #8904791</li><li>Quilt 0.0.1 · #10003144. The mod reports version 0.1.1 internally.</li></ul>
+      <p>The older Fabric beta lacks the six bundled add-ons. This tool changes only the ore art. Models and pack contents were checked offline. Preview lighting is approximate. In-game rendering, shaders and other model packs remain untested.</p>
+    </details>
+  </section>
+</main>
+<footer class="wrap">Pixistone (TurtleThePro820) · More Ores More Fun</footer>
+
+<script id="weights" type="application/json">{"alexandrite_ore":1,"alexandrite_ore_character_1":2,"alexandrite_ore_character_2":2,"alexandrite_ore_character_3":2,"alexandrite_ore_character_4":2,"alexandrite_ore_character_5":2,"alexandrite_ore_character_6":2,"aluminum_ore":1,"aluminum_ore_formation_1":1,"aluminum_ore_formation_2":1,"aluminum_ore_formation_3":1,"amber_ore":1,"amber_ore_character_1":2,"amber_ore_character_2":2,"amber_ore_character_3":2,"amber_ore_character_4":2,"amber_ore_character_5":2,"amber_ore_character_6":2,"aquamarine_ore":1,"aquamarine_ore_character_1":2,"aquamarine_ore_character_2":2,"aquamarine_ore_character_3":2,"aquamarine_ore_character_4":2,"aquamarine_ore_character_5":2,"aquamarine_ore_character_6":2,"bismuth_ore":1,"bismuth_ore_formation_1":1,"bismuth_ore_formation_2":1,"bismuth_ore_formation_3":1,"chromium_ore":1,"chromium_ore_character_1":2,"chromium_ore_character_2":2,"chromium_ore_character_3":2,"chromium_ore_character_4":2,"chromium_ore_character_5":2,"chromium_ore_character_6":2,"cinnabar_ore":1,"cinnabar_ore_seam_1":1,"cinnabar_ore_seam_2":1,"cinnabar_ore_seam_3":1,"citrine_ore":1,"citrine_ore_character_1":2,"citrine_ore_character_2":2,"citrine_ore_character_3":2,"citrine_ore_character_4":2,"citrine_ore_character_5":2,"citrine_ore_character_6":2,"cobalt_ore":1,"cobalt_ore_formation_1":1,"cobalt_ore_formation_2":1,"cobalt_ore_formation_3":1,"deepslate_alexandrite_ore":1,"deepslate_alexandrite_ore_prism_1":2,"deepslate_alexandrite_ore_prism_2":2,"deepslate_alexandrite_ore_prism_3":2,"deepslate_alexandrite_ore_prism_4":2,"deepslate_alexandrite_ore_prism_5":2,"deepslate_alexandrite_ore_prism_6":2,"deepslate_alexandrite_ore_prism_7":2,"deepslate_alexandrite_ore_prism_8":2,"deepslate_aluminum_ore":1,"deepslate_aluminum_ore_character_1":2,"deepslate_aluminum_ore_character_2":2,"deepslate_aluminum_ore_character_3":2,"deepslate_aluminum_ore_character_4":2,"deepslate_aluminum_ore_character_5":2,"deepslate_aluminum_ore_character_6":2,"deepslate_chromium_ore":1,"deepslate_chromium_ore_grain_1":2,"deepslate_chromium_ore_grain_2":2,"deepslate_chromium_ore_grain_3":2,"deepslate_chromium_ore_grain_4":2,"deepslate_chromium_ore_grain_5":2,"deepslate_chromium_ore_grain_6":2,"deepslate_chromium_ore_grain_7":2,"deepslate_chromium_ore_grain_8":2,"deepslate_cinnabar_ore":1,"deepslate_cinnabar_ore_deposit_1":2,"deepslate_cinnabar_ore_deposit_2":2,"deepslate_cinnabar_ore_deposit_3":2,"deepslate_cinnabar_ore_deposit_4":2,"deepslate_cinnabar_ore_deposit_5":2,"deepslate_cinnabar_ore_deposit_6":2,"deepslate_cinnabar_ore_deposit_7":2,"deepslate_cinnabar_ore_deposit_8":2,"deepslate_cobalt_ore":1,"deepslate_cobalt_ore_seam_1":1,"deepslate_cobalt_ore_seam_2":1,"deepslate_cobalt_ore_structure_1":2,"deepslate_cobalt_ore_structure_2":2,"deepslate_cobalt_ore_structure_3":2,"deepslate_cobalt_ore_structure_4":2,"deepslate_cobalt_ore_structure_5":2,"deepslate_cobalt_ore_structure_6":2,"deepslate_cobalt_ore_structure_7":2,"deepslate_cobalt_ore_structure_8":2,"deepslate_fluorite_ore":1,"deepslate_fluorite_ore_cleavage_1":2,"deepslate_fluorite_ore_cleavage_2":2,"deepslate_fluorite_ore_cleavage_3":2,"deepslate_fluorite_ore_cleavage_4":2,"deepslate_fluorite_ore_cleavage_5":2,"deepslate_fluorite_ore_cleavage_6":2,"deepslate_fluorite_ore_cleavage_7":2,"deepslate_fluorite_ore_cleavage_8":2,"deepslate_iridium_ore":1,"deepslate_iridium_ore_dense_1":2,"deepslate_iridium_ore_dense_2":2,"deepslate_iridium_ore_dense_3":2,"deepslate_iridium_ore_dense_4":2,"deepslate_iridium_ore_dense_5":2,"deepslate_iridium_ore_dense_6":2,"deepslate_iridium_ore_dense_7":2,"deepslate_iridium_ore_dense_8":2,"deepslate_iridium_ore_seam_1":1,"deepslate_iridium_ore_seam_2":1,"deepslate_lead_ore":1,"deepslate_lead_ore_character_1":2,"deepslate_lead_ore_character_2":2,"deepslate_lead_ore_character_3":2,"deepslate_lead_ore_character_4":2,"deepslate_lead_ore_character_5":2,"deepslate_lead_ore_character_6":2,"deepslate_lithium_ore":1,"deepslate_lithium_ore_surface_1":2,"deepslate_lithium_ore_surface_2":2,"deepslate_lithium_ore_surface_3":2,"deepslate_lithium_ore_surface_4":2,"deepslate_lithium_ore_surface_5":2,"deepslate_lithium_ore_surface_6":2,"deepslate_lithium_ore_surface_7":2,"deepslate_lithium_ore_surface_8":2,"deepslate_magnetite_ore":1,"deepslate_magnetite_ore_habit_1":2,"deepslate_magnetite_ore_habit_2":2,"deepslate_magnetite_ore_habit_3":2,"deepslate_magnetite_ore_habit_4":2,"deepslate_magnetite_ore_habit_5":2,"deepslate_magnetite_ore_habit_6":2,"deepslate_magnetite_ore_habit_7":2,"deepslate_magnetite_ore_habit_8":2,"deepslate_malachite_ore":1,"deepslate_malachite_ore_deposit_1":2,"deepslate_malachite_ore_deposit_2":2,"deepslate_malachite_ore_deposit_3":2,"deepslate_malachite_ore_deposit_4":2,"deepslate_malachite_ore_deposit_5":2,"deepslate_malachite_ore_deposit_6":2,"deepslate_malachite_ore_deposit_7":2,"deepslate_malachite_ore_deposit_8":2,"deepslate_manganese_ore":1,"deepslate_manganese_ore_surface_1":2,"deepslate_manganese_ore_surface_2":2,"deepslate_manganese_ore_surface_3":2,"deepslate_manganese_ore_surface_4":2,"deepslate_manganese_ore_surface_5":2,"deepslate_manganese_ore_surface_6":2,"deepslate_manganese_ore_surface_7":2,"deepslate_manganese_ore_surface_8":2,"deepslate_morganite_ore":1,"deepslate_morganite_ore_rose_1":2,"deepslate_morganite_ore_rose_2":2,"deepslate_morganite_ore_rose_3":2,"deepslate_morganite_ore_rose_4":2,"deepslate_morganite_ore_rose_5":2,"deepslate_morganite_ore_rose_6":2,"deepslate_morganite_ore_rose_7":2,"deepslate_morganite_ore_rose_8":2,"deepslate_nickel_ore":1,"deepslate_nickel_ore_character_1":2,"deepslate_nickel_ore_character_2":2,"deepslate_nickel_ore_character_3":2,"deepslate_nickel_ore_character_4":2,"deepslate_nickel_ore_character_5":2,"deepslate_nickel_ore_character_6":2,"deepslate_onyx_ore":1,"deepslate_onyx_ore_cleavage_1":2,"deepslate_onyx_ore_cleavage_2":2,"deepslate_onyx_ore_cleavage_3":2,"deepslate_onyx_ore_cleavage_4":2,"deepslate_onyx_ore_cleavage_5":2,"deepslate_onyx_ore_cleavage_6":2,"deepslate_onyx_ore_cleavage_7":2,"deepslate_onyx_ore_cleavage_8":2,"deepslate_osmium_ore":1,"deepslate_osmium_ore_dense_1":2,"deepslate_osmium_ore_dense_2":2,"deepslate_osmium_ore_dense_3":2,"deepslate_osmium_ore_dense_4":2,"deepslate_osmium_ore_dense_5":2,"deepslate_osmium_ore_dense_6":2,"deepslate_osmium_ore_dense_7":2,"deepslate_osmium_ore_dense_8":2,"deepslate_osmium_ore_seam_1":1,"deepslate_osmium_ore_seam_2":1,"deepslate_palladium_ore":1,"deepslate_palladium_ore_habit_1":2,"deepslate_palladium_ore_habit_2":2,"deepslate_palladium_ore_habit_3":2,"deepslate_palladium_ore_habit_4":2,"deepslate_palladium_ore_habit_5":2,"deepslate_palladium_ore_habit_6":2,"deepslate_palladium_ore_habit_7":2,"deepslate_palladium_ore_habit_8":2,"deepslate_platinum_ore":1,"deepslate_platinum_ore_aggregate_1":2,"deepslate_platinum_ore_aggregate_2":2,"deepslate_platinum_ore_aggregate_3":2,"deepslate_platinum_ore_aggregate_4":2,"deepslate_platinum_ore_aggregate_5":2,"deepslate_platinum_ore_aggregate_6":2,"deepslate_platinum_ore_aggregate_7":2,"deepslate_platinum_ore_aggregate_8":2,"deepslate_platinum_ore_seam_1":1,"deepslate_platinum_ore_seam_2":1,"deepslate_pyrite_ore":1,"deepslate_pyrite_ore_contrast_1":2,"deepslate_pyrite_ore_contrast_2":2,"deepslate_pyrite_ore_contrast_3":2,"deepslate_pyrite_ore_contrast_4":2,"deepslate_pyrite_ore_contrast_5":2,"deepslate_pyrite_ore_contrast_6":2,"deepslate_pyrite_ore_contrast_7":2,"deepslate_pyrite_ore_contrast_8":2,"deepslate_rhodonite_ore":1,"deepslate_rhodonite_ore_rose_1":2,"deepslate_rhodonite_ore_rose_2":2,"deepslate_rhodonite_ore_rose_3":2,"deepslate_rhodonite_ore_rose_4":2,"deepslate_rhodonite_ore_rose_5":2,"deepslate_rhodonite_ore_rose_6":2,"deepslate_rhodonite_ore_rose_7":2,"deepslate_rhodonite_ore_rose_8":2,"deepslate_ruby_ore":1,"deepslate_ruby_ore_corundum_1":2,"deepslate_ruby_ore_corundum_2":2,"deepslate_ruby_ore_corundum_3":2,"deepslate_ruby_ore_corundum_4":2,"deepslate_ruby_ore_corundum_5":2,"deepslate_ruby_ore_corundum_6":2,"deepslate_ruby_ore_corundum_7":2,"deepslate_ruby_ore_corundum_8":2,"deepslate_sapphire_ore":1,"deepslate_sapphire_ore_corundum_1":2,"deepslate_sapphire_ore_corundum_2":2,"deepslate_sapphire_ore_corundum_3":2,"deepslate_sapphire_ore_corundum_4":2,"deepslate_sapphire_ore_corundum_5":2,"deepslate_sapphire_ore_corundum_6":2,"deepslate_sapphire_ore_corundum_7":2,"deepslate_sapphire_ore_corundum_8":2,"deepslate_silver_ore":1,"deepslate_silver_ore_seam_1":1,"deepslate_silver_ore_seam_2":1,"deepslate_silver_ore_structure_1":2,"deepslate_silver_ore_structure_2":2,"deepslate_silver_ore_structure_3":2,"deepslate_silver_ore_structure_4":2,"deepslate_silver_ore_structure_5":2,"deepslate_silver_ore_structure_6":2,"deepslate_silver_ore_structure_7":2,"deepslate_silver_ore_structure_8":2,"deepslate_tanzanite_ore":1,"deepslate_tanzanite_ore_terminal_1":2,"deepslate_tanzanite_ore_terminal_2":2,"deepslate_tanzanite_ore_terminal_3":2,"deepslate_tanzanite_ore_terminal_4":2,"deepslate_tanzanite_ore_terminal_5":2,"deepslate_tanzanite_ore_terminal_6":2,"deepslate_tanzanite_ore_terminal_7":2,"deepslate_tanzanite_ore_terminal_8":2,"deepslate_tin_ore":1,"deepslate_tin_ore_character_1":2,"deepslate_tin_ore_character_2":2,"deepslate_tin_ore_character_3":2,"deepslate_tin_ore_character_4":2,"deepslate_tin_ore_character_5":2,"deepslate_tin_ore_character_6":2,"deepslate_titanium_ore":1,"deepslate_titanium_ore_refractory_1":2,"deepslate_titanium_ore_refractory_2":2,"deepslate_titanium_ore_refractory_3":2,"deepslate_titanium_ore_refractory_4":2,"deepslate_titanium_ore_refractory_5":2,"deepslate_titanium_ore_refractory_6":2,"deepslate_titanium_ore_refractory_7":2,"deepslate_titanium_ore_refractory_8":2,"deepslate_titanium_ore_seam_1":1,"deepslate_titanium_ore_seam_2":1,"deepslate_topaz_ore":1,"deepslate_topaz_ore_prism_1":2,"deepslate_topaz_ore_prism_2":2,"deepslate_topaz_ore_prism_3":2,"deepslate_topaz_ore_prism_4":2,"deepslate_topaz_ore_prism_5":2,"deepslate_topaz_ore_prism_6":2,"deepslate_topaz_ore_prism_7":2,"deepslate_topaz_ore_prism_8":2,"deepslate_tungsten_ore":1,"deepslate_tungsten_ore_refractory_1":2,"deepslate_tungsten_ore_refractory_2":2,"deepslate_tungsten_ore_refractory_3":2,"deepslate_tungsten_ore_refractory_4":2,"deepslate_tungsten_ore_refractory_5":2,"deepslate_tungsten_ore_refractory_6":2,"deepslate_tungsten_ore_refractory_7":2,"deepslate_tungsten_ore_refractory_8":2,"deepslate_tungsten_ore_seam_1":1,"deepslate_tungsten_ore_seam_2":1,"deepslate_uranium_ore":1,"deepslate_uranium_ore_aggregate_1":2,"deepslate_uranium_ore_aggregate_2":2,"deepslate_uranium_ore_aggregate_3":2,"deepslate_uranium_ore_aggregate_4":2,"deepslate_uranium_ore_aggregate_5":2,"deepslate_uranium_ore_aggregate_6":2,"deepslate_uranium_ore_aggregate_7":2,"deepslate_uranium_ore_aggregate_8":2,"deepslate_uranium_ore_seam_1":1,"deepslate_uranium_ore_seam_2":1,"deepslate_vanadium_ore":1,"deepslate_vanadium_ore_grain_1":2,"deepslate_vanadium_ore_grain_2":2,"deepslate_vanadium_ore_grain_3":2,"deepslate_vanadium_ore_grain_4":2,"deepslate_vanadium_ore_grain_5":2,"deepslate_vanadium_ore_grain_6":2,"deepslate_vanadium_ore_grain_7":2,"deepslate_vanadium_ore_grain_8":2,"deepslate_zinc_ore":1,"deepslate_zinc_ore_contrast_1":2,"deepslate_zinc_ore_contrast_2":2,"deepslate_zinc_ore_contrast_3":2,"deepslate_zinc_ore_contrast_4":2,"deepslate_zinc_ore_contrast_5":2,"deepslate_zinc_ore_contrast_6":2,"deepslate_zinc_ore_contrast_7":2,"deepslate_zinc_ore_contrast_8":2,"deepslate_zircon_ore":1,"deepslate_zircon_ore_terminal_1":2,"deepslate_zircon_ore_terminal_2":2,"deepslate_zircon_ore_terminal_3":2,"deepslate_zircon_ore_terminal_4":2,"deepslate_zircon_ore_terminal_5":2,"deepslate_zircon_ore_terminal_6":2,"deepslate_zircon_ore_terminal_7":2,"deepslate_zircon_ore_terminal_8":2,"end_iridium_cluster":1,"end_moldavite_cluster":1,"fluorite_ore":1,"fluorite_ore_character_1":2,"fluorite_ore_character_2":2,"fluorite_ore_character_3":2,"fluorite_ore_character_4":2,"fluorite_ore_character_5":2,"fluorite_ore_character_6":2,"garnet_ore":1,"garnet_ore_character_1":2,"garnet_ore_character_2":2,"garnet_ore_character_3":2,"garnet_ore_character_4":2,"garnet_ore_character_5":2,"garnet_ore_character_6":2,"iridium_ore":1,"iridium_ore_character_1":2,"iridium_ore_character_2":2,"iridium_ore_character_3":2,"iridium_ore_character_4":2,"iridium_ore_character_5":2,"iridium_ore_character_6":2,"jade_ore":1,"jade_ore_character_1":2,"jade_ore_character_2":2,"jade_ore_character_3":2,"jade_ore_character_4":2,"jade_ore_character_5":2,"jade_ore_character_6":2,"lead_ore":1,"lead_ore_formation_1":1,"lead_ore_formation_2":1,"lead_ore_formation_3":1,"lithium_ore":1,"lithium_ore_character_1":2,"lithium_ore_character_2":2,"lithium_ore_character_3":2,"lithium_ore_character_4":2,"lithium_ore_character_5":2,"lithium_ore_character_6":2,"magnetite_ore":1,"magnetite_ore_seam_1":1,"magnetite_ore_seam_2":1,"magnetite_ore_seam_3":1,"malachite_ore":1,"malachite_ore_seam_1":1,"malachite_ore_seam_2":1,"malachite_ore_seam_3":1,"manganese_ore":1,"manganese_ore_character_1":2,"manganese_ore_character_2":2,"manganese_ore_character_3":2,"manganese_ore_character_4":2,"manganese_ore_character_5":2,"manganese_ore_character_6":2,"moldavite_ore":1,"moldavite_ore_character_1":2,"moldavite_ore_character_2":2,"moldavite_ore_character_3":2,"moldavite_ore_character_4":2,"moldavite_ore_character_5":2,"moldavite_ore_character_6":2,"morganite_ore":1,"morganite_ore_character_1":2,"morganite_ore_character_2":2,"morganite_ore_character_3":2,"morganite_ore_character_4":2,"morganite_ore_character_5":2,"morganite_ore_character_6":2,"nether_cinnabar_cluster":1,"nether_sulfur_cluster":1,"nickel_ore":1,"nickel_ore_seam_1":1,"nickel_ore_seam_2":1,"nickel_ore_seam_3":1,"onyx_ore":1,"onyx_ore_character_1":2,"onyx_ore_character_2":2,"onyx_ore_character_3":2,"onyx_ore_character_4":2,"onyx_ore_character_5":2,"onyx_ore_character_6":2,"opal_ore":1,"opal_ore_character_1":2,"opal_ore_character_2":2,"opal_ore_character_3":2,"opal_ore_character_4":2,"opal_ore_character_5":2,"opal_ore_character_6":2,"osmium_ore":1,"osmium_ore_character_1":2,"osmium_ore_character_2":2,"osmium_ore_character_3":2,"osmium_ore_character_4":2,"osmium_ore_character_5":2,"osmium_ore_character_6":2,"palladium_ore":1,"palladium_ore_character_1":2,"palladium_ore_character_2":2,"palladium_ore_character_3":2,"palladium_ore_character_4":2,"palladium_ore_character_5":2,"palladium_ore_character_6":2,"peridot_ore":1,"peridot_ore_character_1":2,"peridot_ore_character_2":2,"peridot_ore_character_3":2,"peridot_ore_character_4":2,"peridot_ore_character_5":2,"peridot_ore_character_6":2,"platinum_ore":1,"platinum_ore_character_1":2,"platinum_ore_character_2":2,"platinum_ore_character_3":2,"platinum_ore_character_4":2,"platinum_ore_character_5":2,"platinum_ore_character_6":2,"pyrite_ore":1,"pyrite_ore_seam_1":1,"pyrite_ore_seam_2":1,"pyrite_ore_seam_3":1,"rhodonite_ore":1,"rhodonite_ore_character_1":2,"rhodonite_ore_character_2":2,"rhodonite_ore_character_3":2,"rhodonite_ore_character_4":2,"rhodonite_ore_character_5":2,"rhodonite_ore_character_6":2,"ruby_ore":1,"ruby_ore_seam_1":1,"ruby_ore_seam_2":1,"ruby_ore_seam_3":1,"sapphire_ore":1,"sapphire_ore_seam_1":1,"sapphire_ore_seam_2":1,"sapphire_ore_seam_3":1,"silver_ore":1,"silver_ore_character_1":2,"silver_ore_character_2":2,"silver_ore_character_3":2,"silver_ore_character_4":2,"silver_ore_character_5":2,"silver_ore_character_6":2,"sulfur_ore":1,"sulfur_ore_formation_1":1,"sulfur_ore_formation_2":1,"sulfur_ore_formation_3":1,"tanzanite_ore":1,"tanzanite_ore_character_1":2,"tanzanite_ore_character_2":2,"tanzanite_ore_character_3":2,"tanzanite_ore_character_4":2,"tanzanite_ore_character_5":2,"tanzanite_ore_character_6":2,"tin_ore":1,"tin_ore_seam_1":1,"tin_ore_seam_2":1,"tin_ore_seam_3":1,"titanium_ore":1,"titanium_ore_character_1":2,"titanium_ore_character_2":2,"titanium_ore_character_3":2,"titanium_ore_character_4":2,"titanium_ore_character_5":2,"titanium_ore_character_6":2,"topaz_ore":1,"topaz_ore_character_1":2,"topaz_ore_character_2":2,"topaz_ore_character_3":2,"topaz_ore_character_4":2,"topaz_ore_character_5":2,"topaz_ore_character_6":2,"tourmaline_ore":1,"tourmaline_ore_character_1":2,"tourmaline_ore_character_2":2,"tourmaline_ore_character_3":2,"tourmaline_ore_character_4":2,"tourmaline_ore_character_5":2,"tourmaline_ore_character_6":2,"tungsten_ore":1,"tungsten_ore_character_1":2,"tungsten_ore_character_2":2,"tungsten_ore_character_3":2,"tungsten_ore_character_4":2,"tungsten_ore_character_5":2,"tungsten_ore_character_6":2,"uranium_ore":1,"uranium_ore_character_1":2,"uranium_ore_character_2":2,"uranium_ore_character_3":2,"uranium_ore_character_4":2,"uranium_ore_character_5":2,"uranium_ore_character_6":2,"vanadium_ore":1,"vanadium_ore_character_1":2,"vanadium_ore_character_2":2,"vanadium_ore_character_3":2,"vanadium_ore_character_4":2,"vanadium_ore_character_5":2,"vanadium_ore_character_6":2,"zinc_ore":1,"zinc_ore_formation_1":1,"zinc_ore_formation_2":1,"zinc_ore_formation_3":1,"zircon_ore":1,"zircon_ore_character_1":2,"zircon_ore_character_2":2,"zircon_ore_character_3":2,"zircon_ore_character_4":2,"zircon_ore_character_5":2,"zircon_ore_character_6":2}</script>
+<script>// Pixistone | More Ores More Fun 1.20.1 | Original mineral marks only.
+// Each model's six sprite IDs live in PixistoneOreFaces. Treat transparent pixels as host rock.
+(() => {
+  'use strict';
+  const families = [["alexandrite_ore","Alexandrite Ore","stone",[["character",6]],"ccfbe543a79779dfbb286761263346af78cd764992"],["aluminum_ore","Aluminum Ore","stone",[["formation",3]],"d7e9ff8faac7455c7a253751ffffff"],["amber_ore","Amber Ore","stone",[["character",6]],"fff1a6ffb93ae482166c2c14a84b15"],["aquamarine_ore","Aquamarine Ore","stone",[["character",6]],"defeff39bdd48cefff167f99155369"],["bismuth_ore","Bismuth Ore","stone",[["formation",3]],"ee9163ffdca6bf5381783e6645234d50cabb33737b"],["chromium_ore","Chromium Ore","stone",[["character",6]],"f3feffb6e6f46897ac315b711c3548"],["cinnabar_ore","Cinnabar Ore","stone",[["seam",3]],"ffa17aff5941e72b28ae1723731221"],["citrine_ore","Citrine Ore","stone",[["character",6]],"ffdf6cf6ba23fffbc2c67d19824113"],["cobalt_ore","Cobalt Ore","stone",[["formation",3]],"b4e7ff6ba8e92766b320437e142a59"],["deepslate_alexandrite_ore","Deepslate Alexandrite Ore","deepslate",[["prism",8]],"ccfbe543a79779dfbb286761263346af78cd764992"],["deepslate_aluminum_ore","Deepslate Aluminum Ore","deepslate",[["character",6]],"ffffffd7e9ff8faac7455c7a253751"],["deepslate_chromium_ore","Deepslate Chromium Ore","deepslate",[["grain",8]],"f3feffb6e6f46897ac315b711c3548"],["deepslate_cinnabar_ore","Deepslate Cinnabar Ore","deepslate",[["deposit",8]],"ffa17aff5941e72b28ae1723731221"],["deepslate_cobalt_ore","Deepslate Cobalt Ore","deepslate",[["seam",2],["structure",8]],"b4e7ff6ba8e92766b320437e142a59"],["deepslate_fluorite_ore","Deepslate Fluorite Ore","deepslate",[["cleavage",8]],"f8eaff9684e2c8baff614e9f5de7ca30878a372a66"],["deepslate_iridium_ore","Deepslate Iridium Ore","deepslate",[["dense",8],["seam",2]],"f6fbffc3cef58186ae55557739394f"],["deepslate_lead_ore","Deepslate Lead Ore","deepslate",[["character",6]],"c3c0e0a19aba72678f4e466c302c49"],["deepslate_lithium_ore","Deepslate Lithium Ore","deepslate",[["surface",8]],"ffb3cec47993fff0fa8b415c50243b"],["deepslate_magnetite_ore","Deepslate Magnetite Ore","deepslate",[["habit",8]],"7f98adccdeee343f50192432090e14"],["deepslate_malachite_ore","Deepslate Malachite Ore","deepslate",[["deposit",8]],"aafaca15946a3ed28b09543a06352612604538ae5a"],["deepslate_manganese_ore","Deepslate Manganese Ore","deepslate",[["surface",8]],"fce5ffd491ec5728639863ad2d1933"],["deepslate_morganite_ore","Deepslate Morganite Ore","deepslate",[["rose",8]],"ffc1bfe482949d4c61fff7eb642644"],["deepslate_nickel_ore","Deepslate Nickel Ore","deepslate",[["character",6]],"f0ffcbc7e59888a36b4a6234223316"],["deepslate_onyx_ore","Deepslate Onyx Ore","deepslate",[["cleavage",8]],"9d789a32243e16112207060fefc7eb"],["deepslate_osmium_ore","Deepslate Osmium Ore","deepslate",[["dense",8],["seam",2]],"cbebff85afd355789a365573203147"],["deepslate_palladium_ore","Deepslate Palladium Ore","deepslate",[["habit",8]],"d8bfd3fff4fa9e829d60445830202e"],["deepslate_platinum_ore","Deepslate Platinum Ore","deepslate",[["aggregate",8],["seam",2]],"def5eefffffb92b1b5506a6a243431"],["deepslate_pyrite_ore","Deepslate Pyrite Ore","deepslate",[["contrast",8]],"fff6b4f7d351c8a22a927020584317"],["deepslate_rhodonite_ore","Deepslate Rhodonite Ore","deepslate",[["rose",8]],"ffd5cdf792a3512637cc607e863753"],["deepslate_ruby_ore","Deepslate Ruby Ore","deepslate",[["corundum",8]],"ffb1bad4144eff4871900e3e52062a"],["deepslate_sapphire_ore","Deepslate Sapphire Ore","deepslate",[["corundum",8]],"b8dcff598bff245fdf143c980c225a"],["deepslate_silver_ore","Deepslate Silver Ore","deepslate",[["seam",2],["structure",8]],"ffffffc3f3ff78b9d132678018394f"],["deepslate_tanzanite_ore","Deepslate Tanzanite Ore","deepslate",[["terminal",8]],"9982fbd4c6ff412e9a6950d3231a62"],["deepslate_tin_ore","Deepslate Tin Ore","deepslate",[["character",6]],"fff7dddac9a7b6a38985735b534639"],["deepslate_titanium_ore","Deepslate Titanium Ore","deepslate",[["refractory",8],["seam",2]],"dff9ff9fcad26a979f3c6171263c51"],["deepslate_topaz_ore","Deepslate Topaz Ore","deepslate",[["prism",8]],"ffc96fdc8e26fff7d8a45b136c2c14"],["deepslate_tungsten_ore","Deepslate Tungsten Ore","deepslate",[["refractory",8],["seam",2]],"ffe4acb5986a6f6050403329170f0b"],["deepslate_uranium_ore","Deepslate Uranium Ore","deepslate",[["aggregate",8],["seam",2]],"b0ee39e8ffa17ca719426e1026350c"],["deepslate_vanadium_ore","Deepslate Vanadium Ore","deepslate",[["grain",8]],"c7ccff6465aa433e759294e1242445"],["deepslate_zinc_ore","Deepslate Zinc Ore","deepslate",[["contrast",8]],"defdeca8d8c673a497426f6929433e"],["deepslate_zircon_ore","Deepslate Zircon Ore","deepslate",[["terminal",8]],"91d5dc60aab41d515f367684d4ffff"],["end_iridium_cluster","End Iridium Cluster","end_stone",[],"f6fbffc3cef58186ae55557739394f"],["end_moldavite_cluster","End Moldavite Cluster","end_stone",[],"ddf89398d447599932365e27213d23"],["fluorite_ore","Fluorite Ore","stone",[["character",6]],"c8baff9684e2f8eaff614e9f5de7ca372a6630878a"],["garnet_ore","Garnet Ore","stone",[["character",6]],"f99d85dc4d51ad233a78122e480f24"],["iridium_ore","Iridium Ore","stone",[["character",6]],"f6fbffc3cef58186ae55557739394f"],["jade_ore","Jade Ore","stone",[["character",6]],"e1f9be91d98b52ab72174538286c50"],["lead_ore","Lead Ore","stone",[["formation",3]],"c3c0e0a19aba72678f4e466c302c49"],["lithium_ore","Lithium Ore","stone",[["character",6]],"ffb3cefff0fac479938b415c50243b"],["magnetite_ore","Magnetite Ore","stone",[["seam",3]],"ccdeee343f50192432090e147f98ad"],["malachite_ore","Malachite Ore","stone",[["seam",3]],"aafaca15946a09543a3ed28b12604538ae5a063526"],["manganese_ore","Manganese Ore","stone",[["character",6]],"d491ec9863adfce5ff5728632d1933"],["moldavite_ore","Moldavite Ore","stone",[["character",6]],"ddf89398d447599932365e27213d23"],["morganite_ore","Morganite Ore","stone",[["character",6]],"ffc1bfe482949d4c61fff7eb642644"],["nether_cinnabar_cluster","Nether Cinnabar Cluster","netherrack",[],"ff5941e72b28ae1723ffa17a"],["nether_sulfur_cluster","Nether Sulfur Cluster","netherrack",[],"fff7acffdf50eab823b57b13855116"],["nickel_ore","Nickel Ore","stone",[["seam",3]],"c7e59888a36b4a6234223316f0ffcb"],["onyx_ore","Onyx Ore","stone",[["character",6]],"efc7eb32243e9d789a16112207060f"],["opal_ore","Opal Ore","stone",[["character",6]],"ffffffd6f5e194d1cff99bb0506e9932436a7f9fef"],["osmium_ore","Osmium Ore","stone",[["character",6]],"cbebff55789a85afd3365573203147"],["palladium_ore","Palladium Ore","stone",[["character",6]],"fff4fad8bfd39e829d60445830202e"],["peridot_ore","Peridot Ore","stone",[["character",6]],"d0ec669cc52e66891bf9ffc0344f0c"],["platinum_ore","Platinum Ore","stone",[["character",6]],"fffffbdef5ee92b1b5506a6a243431"],["pyrite_ore","Pyrite Ore","stone",[["seam",3]],"fff6b4f7d351c8a22a927020584317"],["rhodonite_ore","Rhodonite Ore","stone",[["character",6]],"ffd5cdf792a3cc607e512637863753"],["ruby_ore","Ruby Ore","stone",[["seam",3]],"ffb1baff4871d4144e900e3e52062a"],["sapphire_ore","Sapphire Ore","stone",[["seam",3]],"b8dcff245fdf598bff143c980c225a"],["silver_ore","Silver Ore","stone",[["character",6]],"c3f3ff78b9d1326780ffffff18394f"],["sulfur_ore","Sulfur Ore","stone",[["formation",3]],"fff7acffdf50eab823b57b13855116"],["tanzanite_ore","Tanzanite Ore","stone",[["character",6]],"d4c6ff9982fb6950d3412e9a231a62"],["tin_ore","Tin Ore","stone",[["seam",3]],"fff7dddac9a7b6a38985735b534639"],["titanium_ore","Titanium Ore","stone",[["character",6]],"9fcad26a979fdff9ff263c513c6171"],["topaz_ore","Topaz Ore","stone",[["character",6]],"fff7d8dc8e26ffc96fa45b136c2c14"],["tourmaline_ore","Tourmaline Ore","stone",[["character",6]],"b4ffc626826e235b471c3831f381a060c591ae476f"],["tungsten_ore","Tungsten Ore","stone",[["character",6]],"ffe4acb5986a6f6050403329170f0b"],["uranium_ore","Uranium Ore","stone",[["character",6]],"e8ffa1b0ee397ca719426e1026350c"],["vanadium_ore","Vanadium Ore","stone",[["character",6]],"c7ccff9294e16465aa433e75242445"],["zinc_ore","Zinc Ore","stone",[["formation",3]],"defdeca8d8c673a497426f6929433e"],["zircon_ore","Zircon Ore","stone",[["character",6]],"91d5dc60aab4d4ffff1d515f367684"]];
+  const bytes = atob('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');
+  const patterns = [], faces = {};
+  let offset = 0;
+  function next() {
+    if (offset >= bytes.length) throw Error('Incomplete ore art');
+    return bytes.charCodeAt(offset++);
+  }
+  for (const [block, name, host, variants, colors] of families) {
+    const top = host === 'deepslate' ? 'deepslate_top' : host;
+    const ids = [block];
+    for (const [kind, count] of variants)
+      for (let n = 1; n <= count; n++) ids.push(block + '_' + kind + '_' + n);
+    const palette = colors.match(/../g).map(s => parseInt(s, 16));
+    for (const id of ids) {
+      const a = next(), b = next(), c = next();
+      faces[id] = {up:ids[a >> 4], down:ids[a & 15], north:ids[b >> 4],
+                   south:ids[b & 15], east:ids[c >> 4], west:ids[c & 15]};
+      const image = new Uint8Array(1024);
+      let pos = 0;
+      for (let mark; (mark = next()) !== 0;) {
+        if (mark === 248) { pos += 32; continue; }
+        pos += mark >> 3;
+        const j = ((mark & 7) - 1) * 3;
+        if (pos >= 256 || j < 0 || j + 2 >= palette.length) throw Error('Invalid ore pigment');
+        const i = pos++ * 4;
+        image[i] = palette[j];
+        image[i + 1] = palette[j + 1];
+        image[i + 2] = palette[j + 2];
+        image[i + 3] = 255;
+      }
+      patterns.push({id, block, name, host, top, pixels:btoa(String.fromCharCode(...image))});
+    }
+  }
+  if (offset !== bytes.length || patterns.length !== 559) throw Error('Invalid ore catalog');
+  globalThis.PixistoneOreMotifs = {version:1, patterns};
+  globalThis.PixistoneOreFaces = faces;
+})();
+</script>
+<script>/* Local rock artwork only. No rendering, canvas, storage, requests or external code. */
+(() => {
+  'use strict';
+  const names = ['stone', 'deepslate', 'deepslate_top', 'end_stone', 'netherrack'];
+  const filesByName = new Map(names.map(key => [key + '.png', key]));
+  const KB = 1024, MB = KB * KB, imageMax = 256 * KB, metaMax = 64 * KB;
+  const pngGuide = 'Use a still, opaque 16×16 PNG.';
+  const packGuide = 'Choose a custom resource pack ZIP with a single assets folder.';
+  const badZip = 'This ZIP looks incomplete or damaged. Save a fresh ZIP and try again.';
+  const badEntry = 'This pack entry is damaged. Repack it or choose the PNG separately.';
+  const badPNG = 'The PNG is incomplete or damaged. Export it again.';
+  const animated = 'Animated textures aren’t supported. Export a single 16×16 frame as a PNG.';
+  const fileError = 'Could not read the file. Select it again.';
+  class InputError extends Error {}
+  function check(condition, message) {
+    if (!condition) throw new InputError(message);
+  }
+  const problem = error => error instanceof InputError ? error.message : fileError;
+  const view = bytes => new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+  async function bytesAt(file, start, length) {
+    check(Number.isSafeInteger(file.size) && Number.isSafeInteger(start) &&
+      Number.isSafeInteger(length) && start >= 0 && length >= 0 &&
+      start + length <= file.size && length <= 8 * MB, badZip);
+    const data = new Uint8Array(await file.slice(start, start + length).arrayBuffer());
+    check(data.length === length, fileError);
+    return data;
+  }
+
+  const table = Uint32Array.from({ length: 256 }, (_, n) => {
+    for (let bit = 0; bit < 8; bit++) n = (n >>> 1) ^ ((n & 1) ? 0xedb88320 : 0);
+    return n >>> 0;
+  });
+  function crc32(data) {
+    let v = 0xffffffff;
+    for (const byte of data) v = (v >>> 8) ^ table[(v ^ byte) & 255];
+    return (v ^ 0xffffffff) >>> 0;
+  }
+  // Feeding small compressed chunks bounds read-ahead even for a forged expanded size.
+  async function inflate(data, format, length, message) {
+    let codec;
+    try {
+      codec = new DecompressionStream(format);
+    } catch {
+      throw new InputError(format === 'deflate-raw'
+        ? 'This browser can’t unpack this ZIP. Select its PNGs separately or use an updated browser.'
+        : 'An updated browser with PNG decompression support is needed.');
+    }
+    const result = new Uint8Array(length);
+    let at = 0, out = 0;
+    const source = new ReadableStream({
+      pull(controller) {
+        if (at >= data.length) return controller.close();
+        controller.enqueue(data.subarray(at, at + 512));
+        at += 512;
+      }
+    });
+    const reader = source.pipeThrough(codec).getReader();
+    try {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        check(value.byteLength <= length - out, message);
+        result.set(value, out);
+        out += value.byteLength;
+      }
+      check(out === length, message);
+      return result;
+    } catch {
+      try { await reader.cancel(); } catch { /* malformed stream already closed */ }
+      throw new InputError(message);
+    } finally {
+      reader.releaseLock();
+    }
+  }
+
+  function pngChunks(data) {
+    check(data.length <= imageMax, 'Save the PNG under 256 KiB.');
+    check(same(data.subarray(0, 8), [137, 80, 78, 71, 13, 10, 26, 10]), pngGuide);
+    const dv = view(data);
+    let at = 8, count = 0, depth, type, interlaced, palette, transparency;
+    let idatDone = false, compressed = 0;
+    const idats = [];
+    while (at < data.length) {
+      check(++count <= 2048 && data.length - at >= 12, badPNG);
+      const n = dv.getUint32(at), end = at + 8 + n;
+      check(end + 4 <= data.length, badPNG);
+      const tag = String.fromCharCode(...data.subarray(at + 4, at + 8));
+      check(/^[A-Za-z]{2}[A-Z][A-Za-z]$/.test(tag), badPNG);
+      check(crc32(data.subarray(at + 4, end)) === dv.getUint32(end),
+        'A PNG checksum failed. Export the image again.');
+      const part = data.subarray(at + 8, end);
+      at = end + 4;
+      if (count === 1) {
+        check(tag === 'IHDR' && n === 13, badPNG);
+        const h = view(part);
+        check(h.getUint32(0) === 16 && h.getUint32(4) === 16, pngGuide);
+        depth = part[8];
+        type = part[9];
+        interlaced = part[12];
+        check(part[10] === 0 && part[11] === 0 && interlaced <= 1, badPNG);
+        check(([0, 3].includes(type) && [1, 2, 4, 8].includes(depth)) ||
+          ([2, 4, 6].includes(type) && depth === 8),
+          'Export an 8-bit-per-channel RGB, RGBA, grayscale or indexed PNG.');
+        continue;
+      }
+      if (idats.length && tag !== 'IDAT') idatDone = true;
+      switch (tag) {
+        case 'IHDR':
+          throw new InputError(badPNG);
+        case 'acTL': case 'fcTL': case 'fdAT':
+          throw new InputError(animated);
+        case 'PLTE':
+          check(!palette && !transparency && !idats.length && type !== 0 && type !== 4 &&
+            n > 0 && n % 3 === 0 && n <= 768 && (type !== 3 || n <= 3 * (1 << depth)), badPNG);
+          palette = part;
+          break;
+        case 'tRNS':
+          check(!transparency && !idats.length && ((type === 0 && n === 2) ||
+            (type === 2 && n === 6) || (type === 3 && palette && n > 0 && n <= palette.length / 3)), badPNG);
+          if (type !== 3) {
+            for (let i = 0; i < n; i += 2) check(view(part).getUint16(i) < (1 << depth), badPNG);
+          }
+          transparency = part;
+          break;
+        case 'IDAT':
+          check(!idatDone && (type !== 3 || palette), badPNG);
+          idats.push(part);
+          compressed += n;
+          break;
+        case 'IEND': {
+          check(n === 0 && compressed && at === data.length, badPNG);
+          const input = new Uint8Array(compressed);
+          let offset = 0;
+          for (const block of idats) {
+            input.set(block, offset);
+            offset += block.length;
+          }
+          return { depth, type, interlaced, palette, transparency, input };
+        }
+        default:
+          // Ancillary metadata (including color profiles) never changes stored sample values.
+          check(tag.charCodeAt(0) & 32, 'Export a standard PNG without special image extensions.');
+      }
+    }
+    throw new InputError(badPNG);
+  }
+  function paeth(a, b, c) {
+    const p = a + b - c;
+    const da = Math.abs(p - a), db = Math.abs(p - b), dc = Math.abs(p - c);
+    return da <= db && da <= dc ? a : db <= dc ? b : c;
+  }
+  async function decode(data) {
+    const { depth, type, interlaced, palette, transparency, input } = pngChunks(data);
+    const channels = [1, 0, 3, 1, 2, 0, 4][type];
+    const bits = channels * depth, stride = Math.ceil(bits / 8), mask = (1 << depth) - 1;
+    const passes = interlaced
+      ? [[0,0,8,8], [4,0,8,8], [0,4,4,8], [2,0,4,4], [0,2,2,4], [1,0,2,2], [0,1,1,2]]
+      : [[0,0,1,1]];
+    const expected = passes.reduce((sum, [, , dx, dy]) =>
+      sum + (1 + Math.ceil(16 / dx * bits / 8)) * (16 / dy), 0);
+    const bytes = await inflate(input, 'deflate', expected, badPNG);
+    const pixels = new Uint8Array(16 * 16 * 4);
+    let pos = 0;
+    for (const [x0, y0, dx, dy] of passes) {
+      // At exactly 16×16 every Adam7 pass has 16/dx samples on each of 16/dy rows.
+      const size = Math.ceil(16 / dx * bits / 8);
+      let prev = new Uint8Array(size);
+      for (let y = y0; y < 16; y += dy) {
+        const filter = bytes[pos++];
+        check(filter <= 4, badPNG);
+        const row = bytes.subarray(pos, pos + size);
+        pos += size;
+        for (let i = 0; i < size; i++) {
+          const left = i >= stride ? row[i - stride] : 0, up = prev[i], corner = i >= stride ? prev[i - stride] : 0;
+          if (filter === 1) row[i] += left;
+          if (filter === 2) row[i] += up;
+          if (filter === 3) row[i] += (left + up) >>> 1;
+          if (filter === 4) row[i] += paeth(left, up, corner);
+        }
+        prev = row;
+        for (let x = x0, bit = 0; x < 16; x += dx, bit += bits) {
+          const start = bit >>> 3, sample = (row[start] >>> (8 - depth - (bit & 7))) & mask;
+          let r, g, b, a = 255;
+          if (type === 3) {
+            const j = sample * 3;
+            check(j + 2 < palette.length, badPNG);
+            r = palette[j]; g = palette[j + 1]; b = palette[j + 2];
+            if (transparency && sample < transparency.length) a = transparency[sample];
+          } else if (type === 0 || type === 4) {
+            r = g = b = sample * 255 / mask;
+            if (type === 4) a = row[start + 1];
+            if (transparency && sample === transparency[1]) a = 0;
+          } else {
+            r = row[start]; g = row[start + 1]; b = row[start + 2];
+            if (type === 6) a = row[start + 3];
+            if (transparency && r === transparency[1] && g === transparency[3] && b === transparency[5]) a = 0;
+          }
+          check(a === 255, 'Some pixels are transparent. Flatten the rock texture on an opaque background.');
+          const index = (y * 16 + x) * 4;
+          pixels[index] = r; pixels[index + 1] = g; pixels[index + 2] = b; pixels[index + 3] = 255;
+        }
+      }
+    }
+    return pixels;
+  }
+
+  // Parse only directory names and headers. No untrusted entry becomes a filesystem path.
+  async function directory(file) {
+    check(Number.isSafeInteger(file.size) && file.size <= 512 * MB, 'This ZIP is too large. Select the PNGs separately.');
+    check(file.size >= 22, badZip);
+    let tail = await bytesAt(file, file.size - 22, 22);
+    if (view(tail).getUint32(0, true) !== 0x06054b50 || view(tail).getUint16(20, true)) {
+      const n = Math.min(file.size, 22 + 65535);
+      tail = await bytesAt(file, file.size - n, n);
+    }
+    const e = view(tail);
+    let end = tail.length - 22;
+    while (end >= 0 && (e.getUint32(end, true) !== 0x06054b50 ||
+      end + 22 + e.getUint16(end + 20, true) !== tail.length)) end--;
+    check(end >= 0, badZip);
+    const count = e.getUint16(end + 10, true), size = e.getUint32(end + 12, true);
+    const start = e.getUint32(end + 16, true);
+    check(!e.getUint32(end + 4, true) && e.getUint16(end + 8, true) === count &&
+      count !== 65535 && size !== 0xffffffff && start !== 0xffffffff,
+      'Use a single ordinary ZIP without ZIP64, or select the PNGs separately.');
+    check(count <= 30000 && size <= 8 * MB, 'This ZIP contains too many entries. Select the PNGs separately.');
+    check(start + size === file.size - tail.length + end && size >= 46 * count, badZip);
+    const central = await bytesAt(file, start, size);
+    const d = view(central);
+    const roots = new Set(), matches = new Map(), offsets = [];
+    let at = 0;
+    for (let i = 0; i < count; i++) {
+      check(at + 46 <= size && d.getUint32(at, true) === 0x02014b50, badZip);
+      const n = d.getUint16(at + 28, true);
+      const next = at + 46 + n + d.getUint16(at + 30, true) + d.getUint16(at + 32, true);
+      const offset = d.getUint32(at + 42, true);
+      check(n && next <= size && !d.getUint16(at + 34, true) && offset + 30 <= start, badZip);
+      offsets.push(offset);
+      if (n <= 1024) {
+        const name = central.subarray(at + 46, at + 46 + n);
+        // Keep path bytes exact. Target characters are ASCII. No Unicode or case folding.
+        const path = String.fromCharCode(...name);
+        check(!/(?:^|\/)(?:fabric\.mod\.json|quilt\.mod\.json|META-INF\/(?:neoforge\.)?mods\.toml|[^/]+\.class)$/.test(path),
+          'Choose a custom resource pack, not a game or mod archive.');
+        const match = /^(?:([^/\\:\x00-\x1f]+)\/)?assets\/minecraft\/textures\/block\/([a-z_]+\.png)(\.mcmeta)?$/.exec(path);
+        if (match && filesByName.has(match[2]) && match[1] !== '.' && match[1] !== '..') {
+          const root = match[1] || '';
+          if (!match[3]) roots.add(root);
+          const entry = {
+            name, offset, flags: d.getUint16(at + 8, true), method: d.getUint16(at + 10, true),
+            crc: d.getUint32(at + 16, true), packed: d.getUint32(at + 20, true), raw: d.getUint32(at + 24, true)
+          };
+          // null means duplicate. Never pick an entry based on its order in a ZIP.
+          matches.set(path, matches.has(path) ? null : entry);
+        }
+      }
+      at = next;
+    }
+    check(at === size, badZip);
+    check(roots.size <= 1, 'Several pack folders contain rock textures. Select one pack at a time.');
+    check(roots.size === 1, 'No matching rock PNGs in assets/minecraft/textures/block/. ' + packGuide);
+    offsets.sort((a, b) => a - b);
+    offsets.push(start);
+    const limits = new Map();
+    for (let i = 0; i < count; i++) {
+      check(offsets[i] + 30 <= offsets[i + 1], badZip);
+      limits.set(offsets[i], offsets[i + 1]);
+    }
+    const [root] = roots;
+    const prefix = (root ? root + '/' : '') + 'assets/minecraft/textures/block/';
+    return { matches, prefix, limits };
+  }
+
+  async function unpack(file, entry, limits, max) {
+    check(entry !== null, 'Duplicate pack entries. Keep just one copy of this texture and its metadata.');
+    const { offset, flags, method, crc, packed, raw, name } = entry;
+    check(!(flags & 1), 'Use a ZIP without a password.');
+    check((flags & ~0x080e) === 0 && (method === 0 || method === 8),
+      'Use a standard stored or deflate ZIP, or choose this PNG separately.');
+    check(raw <= max && packed <= max + KB, 'This entry is too large. Export a small 16×16 PNG.');
+    const h = view(await bytesAt(file, offset, 30));
+    check(h.getUint32(0, true) === 0x04034b50 && h.getUint16(6, true) === flags &&
+      h.getUint16(8, true) === method && h.getUint16(26, true) === name.length, badEntry);
+    const hasDescriptor = !!(flags & 8);
+    const fields = [crc, packed, raw];
+    check(fields.every((v, i) => {
+      const local = h.getUint32(14 + i * 4, true);
+      return local === v || (hasDescriptor && local === 0);
+    }), badEntry);
+    const at = offset + 30 + name.length + h.getUint16(28, true);
+    const available = limits.get(offset) - at - packed;
+    check(available >= (hasDescriptor ? 12 : 0), badEntry);
+    check(same(name, await bytesAt(file, offset + 30, name.length)), badEntry);
+    if (hasDescriptor) {
+      const desc = view(await bytesAt(file, at + packed, Math.min(available, 16)));
+      const valid = start => fields.every((v, i) => desc.getUint32(start + 4 * i, true) === v);
+      check(valid(0) || (available >= 16 && desc.getUint32(0, true) === 0x08074b50 && valid(4)), badEntry);
+    }
+    const body = await bytesAt(file, at, packed);
+    const result = method === 8 ? await inflate(body, 'deflate-raw', raw, badEntry) : body;
+    check(result.length === raw && crc32(result) === crc, 'ZIP checksum mismatch. Save a fresh pack or choose the PNG separately.');
+    return result;
+  }
+
+  async function archived(file, tiles, warnings) {
+    const { matches, prefix, limits } = await directory(file);
+    for (const key of names) {
+      const path = prefix + key + '.png';
+      if (!matches.has(path)) continue;
+      try {
+        const meta = path + '.mcmeta';
+        if (matches.has(meta)) {
+          const raw = await unpack(file, matches.get(meta), limits, metaMax);
+          const invalid = 'Check its .png.mcmeta file, or select a still PNG separately.';
+          let info;
+          try {
+            info = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(raw));
+          } catch {
+            throw new InputError(invalid);
+          }
+          check(info && typeof info === 'object' && !Array.isArray(info), invalid);
+          check(!Object.prototype.hasOwnProperty.call(info, 'animation'), animated);
+        }
+        const data = await unpack(file, matches.get(path), limits, imageMax);
+        tiles[key] = await decode(data);
+      } catch (error) {
+        warnings.push(key + '.png — ' + problem(error));
+      }
+    }
+  }
+
+  async function read(files) {
+    const tiles = {}, warnings = [];
+    try {
+      check(files && Number.isSafeInteger(files.length) && files.length > 0,
+        'Select a resource pack ZIP or one or more rock PNGs.');
+      check(files.length <= 64, 'Select one ZIP or the five rock PNGs only.');
+      const zips = [], pngs = new Map();
+      let ignored = 0;
+      for (let i = 0; i < files.length; i++) {
+        const f = files[i];
+        if (!f || typeof f.name !== 'string' || typeof f.slice !== 'function') { ignored++; continue; }
+        if (/\.zip$/i.test(f.name)) zips.push(f);
+        else if (filesByName.has(f.name)) {
+          const key = filesByName.get(f.name);
+          pngs.set(key, pngs.has(key) ? null : f);
+        } else ignored++;
+      }
+      if (ignored) warnings.push('Unrecognized files were skipped. Use ' + Array.from(filesByName.keys()).join(', ') + ' or a resource pack ZIP.');
+      if (pngs.size) {
+        if (zips.length) warnings.push('Only the individual PNGs were read. Select a ZIP on its own to use a pack.');
+        for (const key of names) {
+          if (!pngs.has(key)) continue;
+          try {
+            const file = pngs.get(key);
+            check(file, 'Several files have this name. Select just one.');
+            check(Number.isSafeInteger(file.size) && file.size >= 0 && file.size <= imageMax,
+              'Save the PNG under 256 KiB.');
+            tiles[key] = await decode(await bytesAt(file, 0, file.size));
+          } catch (error) {
+            warnings.push(key + '.png — ' + problem(error));
+          }
+        }
+      } else if (zips.length) {
+        check(zips.length === 1, 'Select one resource pack ZIP at a time.');
+        await archived(zips[0], tiles, warnings);
+      }
+    } catch (error) {
+      warnings.push(problem(error));
+    }
+    return { tiles, warnings };
+  }
+  globalThis.PixistoneOreInput = Object.freeze({ read });
+})();
+</script>
+<script>// Client-only pack assembly. Paths come from the pinned models, never from input names.
+(() => {
+  'use strict';
+  const names = {stone:'Stone',deepslate:'Deepslate',netherrack:'Netherrack',end_stone:'End stone'};
+  const hosts = Object.keys(names), sides = ['north','east','south','west','up','down'];
+  const faces = globalThis.PixistoneOreFaces;
+  const raw = globalThis.PixistoneOreMotifs;
+  const patterns = new Map(), groups = new Map();
+  if (raw.version!==1 || raw.patterns.length!==559) throw Error('Incomplete artwork');
+  for (const p of raw.patterns) {
+    if (!/^[a-z0-9_]+$/.test(p.id) || !hosts.includes(p.host) || patterns.has(p.id)) throw Error('Bad motif ID');
+    const ink = Uint8Array.from(atob(p.pixels), c=>c.charCodeAt(0));
+    if (ink.length!==1024 || !ink.every((v,i)=>i%4!==3 || v===0 || v===255)) throw Error('Invalid pigment');
+    patterns.set(p.id,{...p,ink});
+    if (!groups.has(p.block)) groups.set(p.block,[]);
+    groups.get(p.block).push(p.id);
+  }
+  if (groups.size!==79) throw Error('Incomplete artwork groups');
+  const blocks = [...groups.keys()].map(id=>patterns.get(id)).sort((a,b)=>a.name.localeCompare(b.name,'en'));
+  const families = Object.fromEntries(hosts.map(host=>[host,blocks.filter(b=>b.host===host)]));
+  for (const [id,p] of patterns) {
+    if (p.top!==(p.host==='deepslate'?'deepslate_top':p.host) ||
+        !sides.every(k=>patterns.get(faces[id]?.[k])?.block===p.block)) throw Error('Invalid rock mapping');
+  }
+  for (const list of groups.values()) list.sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+  function valid(t) {
+    return t instanceof Uint8Array && t.length===1024 && t.every((v,i)=>i%4!==3 || v===255);
+  }
+  function ready(host,tiles) {
+    return hosts.includes(host) && valid(tiles[host]) && (host!=='deepslate'||valid(tiles.deepslate_top));
+  }
+  function tile(id,side) {
+    const p=patterns.get(id);
+    return side==='up'||side==='down'?p.top:p.host;
+  }
+  function overlay(id,side,rock) {
+    const ink=patterns.get(faces[id][side]).ink;
+    const pixels=rock?rock.slice():new Uint8Array(1024);
+    for(let i=0;i<1024;i+=4) if (ink[i+3]) pixels.set(ink.subarray(i,i+4),i);
+    return pixels;
+  }
+  const encoder = new TextEncoder();
+  const utf=s=>encoder.encode(s);
+  function cat(...arrays) {
+    const out=new Uint8Array(arrays.reduce((n,a)=>n+a.length,0));
+    let offset=0;
+    for(const a of arrays){out.set(a,offset); offset+=a.length}
+    return out;
+  }
+  const u16 = n=>Uint8Array.of(n,n>>>8);
+  const u32 = n=>Uint8Array.of(n,n>>>8,n>>>16,n>>>24);
+  const big = n=>u32(n).reverse();
+  const crcTable=Uint32Array.from({length:256},(_,c)=>{
+    for(let j=0;j<8;j++) c=(c>>>1)^((c&1)?0xedb88320:0);
+    return c;
+  });
+  function crc(arr) {
+    let c=0xffffffff;
+    for(const b of arr)c=(c>>>8)^crcTable[(c^b)&255];
+    return (~c)>>>0;
+  }
+  function chunk(name,data) {
+    const b=cat(utf(name),data);
+    return cat(big(data.length),b,big(crc(b)));
+  }
+  // One stored zlib block. Fixed 16x16, full opacity, no color-space conversion.
+  function png(pixels) {
+    const raw=new Uint8Array(16*65);
+    for(let i=0;i<16;i++)raw.set(pixels.subarray(i*64,i*64+64),i*65+1);
+    let a=1,b=0;
+    for(const n of raw){a=(a+n)%65521;b=(b+a)%65521}
+    const data=cat(Uint8Array.of(120,1,1),u16(raw.length),u16(~raw.length),raw,big((b<<16)|a));
+    return cat(Uint8Array.of(137,80,78,71,13,10,26,10),
+      chunk('IHDR',cat(big(16),big(16),Uint8Array.of(8,6,0,0,0))),
+      chunk('IDAT',data),chunk('IEND',new Uint8Array()));
+  }
+  function zip(files) {
+    const records=[],directory=[];
+    let offset=0;
+    for(const [path,data] of files) {
+      const file=utf(path);
+      const common=cat(u16(20),u16(0x800),u16(0),u16(0),u16(33),u32(crc(data)),
+        u32(data.length),u32(data.length),u16(file.length),u16(0));
+      const part=cat(u32(0x04034b50),common,file,data);
+      records.push(part);
+      directory.push(cat(u32(0x02014b50),u16(20),common,new Uint8Array(10),u32(offset),file));
+      offset+=part.length;
+    }
+    const central=cat(...directory);
+    return cat(...records,central,u32(0x06054b50),u16(0),u16(0),u16(files.size),u16(files.size),u32(central.length),u32(offset),u16(0));
+  }
+  function build(tiles,selected,only=null) {
+    const wanted=new Set(selected);
+    if(!wanted.size||![...wanted].every(h=>ready(h,tiles))) throw Error('Choose a complete set of rock textures.');
+    if (only!==null && (!groups.has(only) || wanted.size!==1 || !wanted.has(patterns.get(only).host)))
+      throw Error('Choose a listed ore and its matching rock.');
+    const output=new Map(), familiesUsed=new Set();
+    const put=(path,obj)=>output.set(path,utf(JSON.stringify(obj)+'\n'));
+    const rocks=only===null?hosts.filter(k=>wanted.has(k)).map(k=>names[k]).join(', '):patterns.get(only).name;
+    put('pack.mcmeta',{pack:{pack_format:15,description:'More Ores More Fun • Personal inlays\n'+rocks+' • 1.20.1'}});
+    let models=0;
+    for (const [id,p] of patterns) {
+      if (!wanted.has(p.host) || (only!==null && p.block!==only))continue;
+      familiesUsed.add(p.block);
+      const textures={};
+      for (const side of sides) {
+        const k=tile(id,side), sprite=k+'/'+faces[id][side];
+        const dest='assets/moreores_inlays/textures/block/'+sprite+'.png';
+        if (!output.has(dest))output.set(dest,png(overlay(id,side,tiles[k])));
+        textures[side]='moreores_inlays:block/'+sprite;
+      }
+      textures.particle='#north';
+      put('assets/moreores/models/block/'+id+'.json',{parent:'minecraft:block/cube',textures});
+      models++;
+    }
+    if (!models || (only!==null && models!==groups.get(only).length)) throw Error('Incomplete model set.');
+    return {data:zip(output), models, blocks:familiesUsed.size, sprites:output.size-1-models};
+  }
+  globalThis.OreInlays={names,hosts,sides,patterns,groups,blocks,families,ready,tile,overlay,build};
+})();
+</script>
+<script>(() => {
+  'use strict';
+  const O=globalThis.OreInlays, $=id=>document.getElementById(id);
+  const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text)a.textContent=text;return a};
+  const {names,hosts,families,groups}=O;
+  const rock=$('rock'),ore=$('ore'),cube=$('cube'),ctx=cube.getContext('2d');
+  const controls={}, selected=new Set();
+  const fileList=h=>h==='deepslate'?['deepslate','deepslate_top']:[h];
+  let tiles={}, rotation=0, variant=0, generation=0, pending=false;
+  const last={stone:'aluminum_ore',deepslate:'deepslate_iridium_ore',netherrack:'nether_cinnabar_cluster',end_stone:'end_moldavite_cluster'};
+  let single=true, chosen=false;
+  const weights=JSON.parse($('weights').textContent);
+  const spin=['south','east','north','west'];
+  const cap=s=>s[0].toUpperCase()+s.slice(1);
+  function stage() {
+    const host=rock.value, list=groups.get(ore.value), id=list[variant], p=O.patterns.get(id);
+    const complete=O.ready(host,tiles), left=spin[rotation], right=spin[(rotation+1)%4];
+    $('sample').textContent=p.name;
+    $('mode').textContent=complete?'With your rock':'Pattern only';
+    $('mode').toggleAttribute('data-filled',complete);
+    $('prev').disabled=$('next').disabled=list.length<2;
+    $('which').textContent=list.length===1?'One pattern':'Pattern '+(variant+1)+' of '+list.length;
+    const hint=fileList(host).filter(n=>!tiles[n]).map(n=>n+'.png').join(' and ');
+    const weight=list.reduce((sum,k)=>sum+weights[k],0);
+    $('viewNote').textContent=complete?(list.length===1?'This ore has one model.':'Pattern weight '+weights[id]+' of '+weight+' · All '+list.length+' patterns stay together.'):'Add '+hint+' to replace the plain backing.';
+    $('angles').replaceChildren(el('span','',cap(left)+' / '+cap(right)),el('span','','16 × 16 pixels'));
+    cube.setAttribute('aria-label',p.name+', '+$('which').textContent+', viewed from '+left+' and '+right+', '+$('mode').textContent.toLowerCase());
+    // Inverse mapping keeps every 16x16 texel square on the model, with no interpolation.
+    const layer=ctx.createImageData(640,580), a=layer.data;
+    const ink=side=>O.overlay(id,side,complete?tiles[O.tile(id,side)]:null);
+    const l=ink(left),r=ink(right),t=ink('up');
+    for(let y=32;y<538;y++){
+      for(let x=94;x<546;x++){
+        const dx=(x+.5-320)/226, dy=(y+.5-33)/122, bound=Math.abs(dx);
+        if(dy<bound)continue;
+        const top=dy<2-bound, front=dx<0;
+        const u=top?(dy+dx)*8:16*(front?dx+1:dx);
+        const v=top?(dy-dx)*8:(dy-2+bound)*122*16/260;
+        if(v>=16||v<0||u<0||u>=16)continue;
+        let col=u|0,row=v|0;
+        // Rotate the cap with the sides. Up-face U points east and V points south.
+        if(top){
+          if(rotation===1)[col,row]=[row,15-col];
+          if(rotation===2)[col,row]=[15-col,15-row];
+          if(rotation===3)[col,row]=[15-row,col];
+        }
+        const src=top?t:(front?l:r), pos=(row*16+col)*4, dst=(y*640+x)*4;
+        const light=top?1:front?.87:.65;
+        const rgb=src[pos+3]?src:null;
+        a[dst]=(rgb?rgb[pos]:79)*light;
+        a[dst+1]=(rgb?rgb[pos+1]:109)*light;
+        a[dst+2]=(rgb?rgb[pos+2]:102)*light;
+        a[dst+3]=255;
+      }
+    }
+    ctx.putImageData(layer,0,0);
+    ctx.save();ctx.globalCompositeOperation='destination-over';
+    ctx.fillStyle='rgba(2,20,16,.33)';ctx.beginPath();
+    ctx.moveTo(320,316);ctx.lineTo(566,432);ctx.lineTo(320,553);ctx.lineTo(74,432);
+    ctx.closePath();ctx.fill();ctx.restore();
+  }
+  const say=(n,noun)=>n+' '+noun+(n===1?'':'s');
+  const message=text=>{$('result').textContent=text};
+  function showHost(h,id=last[h]) {
+    rock.value=h;
+    ore.replaceChildren(...families[h].map(p=>new Option(p.name.replace(/^Deepslate |^Nether |^End /,''),p.id)));
+    ore.value=id; last[h]=id; variant=0;
+  }
+  function visit(h,id) {
+    chosen=true;showHost(h,id);clearFind();message('');update();
+  }
+  function clearFind(){
+    $('find').value=''; $('hits').replaceChildren(); $('hits').hidden=true;
+  }
+  $('find').addEventListener('input',()=>{
+    const q=$('find').value.trim().toLowerCase();
+    const results=$('hits');
+    results.replaceChildren();results.hidden=!q;
+    if(!q)return;
+    for(const p of O.blocks){
+      if(!q.split(/\s+/).every(word=>(p.name+' '+names[p.host]).toLowerCase().includes(word)))continue;
+      const button=el('button','',p.name+' · '+names[p.host]);
+      button.type='button';
+      button.onclick=()=>{visit(p.host,p.id);ore.focus()};
+      results.append(button);
+    }
+    if(!results.childElementCount)results.append(el('span','','No match. Try a shorter name.'));
+    results.scrollTop=0;
+  });
+  $('find').onkeydown=event=>{
+    if(event.key==='Escape')clearFind();
+    if(event.key==='Enter'||event.key==='ArrowDown'){
+      const hit=$('hits').querySelector('button');
+      if(hit){event.preventDefault();if(event.key==='Enter')hit.click();else hit.focus()}
+    }
+  };
+  rock.addEventListener('change',()=>visit(rock.value));
+  ore.addEventListener('change',()=>visit(rock.value,ore.value));
+  for (const [id,d] of [['turnBack',-1],['turnNext',1]])$(id).onclick=()=>{rotation=(rotation+d+4)%4;stage()};
+  for (const [id,d] of [['prev',-1],['next',1]])$(id).onclick=()=>{
+    const len=groups.get(ore.value).length;
+    variant=(variant+d+len)%len;stage();
+  };
+  const scope=()=>single?[rock.value]:hosts.filter(h=>selected.has(h));
+  for(const id of ['one','rocks'])$(id).onclick=()=>{single=id==='one';message('');update()};
+  for(const h of hosts){
+    rock.add(new Option(names[h],h));
+    const row=el('div','row'),input=el('input'),sample=el('canvas','tile'),text=el('button','view'),state=el('span','state'),erase=el('button','erase','×');
+    input.type='checkbox';input.id='include-'+h;
+    input.setAttribute('aria-label','Include all '+names[h]+' ores');
+    input.onchange=()=>{
+      if(input.checked)selected.add(h);else selected.delete(h);
+      message('');update();
+    };
+    sample.width=sample.height=16;sample.setAttribute('aria-hidden','true');
+    text.type='button';text.title='View '+names[h]+' ores';text.id='view-'+h;
+    text.append(el('strong','',names[h]+' · '+families[h].length),el('small','',fileList(h).map(n=>n+'.png').join(' + ')));
+    text.onclick=()=>visit(h);
+    erase.type='button';erase.id='clear-'+h;erase.title='Remove '+names[h]+' textures';
+    erase.setAttribute('aria-label',erase.title);
+    erase.onclick=()=>{
+      for(const k of fileList(h))delete tiles[k];
+      selected.delete(h);warn([]);message('Removed '+names[h].toLowerCase()+' textures.');
+      update();text.focus();
+    };
+    row.append(input,sample,text,state,erase);$('groups').append(row);
+    controls[h]={row,input,sample,text,state,erase};
+  }
+  function update(){
+    $('one').setAttribute('aria-pressed',String(single));
+    $('rocks').setAttribute('aria-pressed',String(!single));
+    $('groups').classList.toggle('single',single);
+    const focus=O.patterns.get(ore.value);
+    $('scopeHint').textContent=single?'Pick a rock below, then choose a mineral in the viewer. Only '+focus.name+' will change.':'Check rocks to include all their ores. Click a rock name to preview it.';
+    for(const h of hosts){
+      const {row,input,sample,text,state,erase}=controls[h];
+      const ready=O.ready(h,tiles), partial=!ready&&fileList(h).some(n=>tiles[n]);
+      const active=single?h===rock.value:selected.has(h);
+      if(!ready)selected.delete(h);
+      row.toggleAttribute('data-off',!ready);row.toggleAttribute('data-part',partial);
+      row.toggleAttribute('data-selected',active);
+      input.hidden=single;input.checked=selected.has(h);input.disabled=!ready||pending;
+      erase.hidden=!ready&&!partial;erase.disabled=pending;
+      text.setAttribute('aria-pressed',String(rock.value===h));
+      state.textContent=ready?(active?(single?'This ore':'Included'):'Ready'):partial?(!tiles.deepslate?'Add side':'Add top'):'Missing';
+      const pen=sample.getContext('2d'),texture=tiles[h]||(h==='deepslate'?tiles.deepslate_top:null);
+      pen.clearRect(0,0,16,16);
+      if(texture){const img=pen.createImageData(16,16);img.data.set(texture);pen.putImageData(img,0,0)}
+    }
+    $('clear').hidden=!pending&&!Object.keys(tiles).length&&$('warnings').hidden;
+    const target=scope();
+    const ready=target.length>0&&target.every(h=>O.ready(h,tiles));
+    const missing=target.flatMap(fileList).filter(n=>!tiles[n]).map(n=>n+'.png');
+    const ids=single?[focus.id]:target.flatMap(h=>families[h].map(p=>p.id));
+    const size=ids.reduce((sum,k)=>sum+groups.get(k).length,0);
+    const title=single?focus.name:target.map(h=>names[h]).join(', ');
+    $('summary').textContent=pending?'Reading textures…':!ready?(missing.length?'Add '+missing.join(' and ')+'.':'Choose at least one ready rock.'):
+      title+' · '+say(ids.length,'ore')+' · '+say(size,'model');
+    $('make').disabled=!ready||pending;
+    $('dropbox').setAttribute('aria-busy',String(pending));
+    $('chooseFiles').disabled=pending;
+    stage();
+  }
+  function warn(lines){
+    $('warnings').replaceChildren(...lines.map(s=>el('p','',s)));
+    $('warnings').hidden=!lines.length;
+  }
+  async function accept(files){
+    if(!files.length){warn(['Drop PNG files or one ZIP. For folders, choose the texture files directly.']);update();return}
+    const job=++generation;
+    pending=true;warn([]);message('');update();
+    try{
+      const answer=await globalThis.PixistoneOreInput.read(files);
+      if(job!==generation)return;
+      const incoming=answer.tiles,added=Object.keys(incoming),old=Object.keys(tiles);
+      const replace=added.filter(n=>tiles[n]);
+      const merged={...tiles,...incoming};
+      const first=hosts.find(h=>fileList(h).some(n=>incoming[n])&&O.ready(h,merged)) ||
+                  hosts.find(h=>fileList(h).some(n=>incoming[n]));
+      for(const h of hosts)if(!O.ready(h,tiles)&&O.ready(h,merged))selected.add(h);
+      tiles=merged;
+      const notes=[...answer.warnings];
+      if(!added.length&&old.length)notes.push('No new textures loaded. Your previous selection is unchanged.');
+      if(added.length)message(replace.length?'Replaced '+replace.map(n=>n+'.png').join(', ')+'.':'Loaded '+say(added.length,'texture')+' on this device.');
+      warn(notes);
+      if(first&&!fileList(rock.value).some(n=>incoming[n])&&(!single||!chosen&&!O.ready(rock.value,tiles)))showHost(first);
+    }catch(error){
+      if(job===generation)warn(['Could not read the selection. Try separate 16×16 PNG files.']);
+    }finally{
+      if(job===generation){pending=false;update()}
+    }
+  }
+  $('chooseFiles').onclick=()=>$('files').click();
+  $('files').onchange=e=>{const files=Array.from(e.target.files);e.target.value='';accept(files)};
+  $('clear').onclick=()=>{
+    generation++;pending=false;tiles={};selected.clear();warn([]);
+    $('files').value='';message('');clearFind();drag(false);update();$('chooseFiles').focus();
+  };
+  const drop=$('dropbox');
+  let depth=0;
+  function drag(on){
+    drop.toggleAttribute('data-drag',on);
+    if(!on)depth=0;
+    drop.querySelector('.dropcopy').textContent=on?'Release to load':' or drop anywhere';
+  }
+  for(const type of ['dragenter','dragover','dragleave','drop'])document.addEventListener(type,e=>{
+    if(type==='dragleave'){
+      if(--depth<=0)drag(false);return;
+    }
+    const dt=e.dataTransfer;
+    if(!dt||!Array.from(dt.types||[]).includes('Files')&&!dt.files?.length)return;
+    e.preventDefault();
+    if(type==='drop'){drag(false);accept(Array.from(dt.files));return}
+    if(type==='dragenter')depth++;
+    dt.dropEffect='copy';drag(true);
+  });
+  window.addEventListener('blur',()=>drag(false));
+  window.addEventListener('dragend',()=>drag(false));
+  $('make').onclick=()=>{
+    if(pending||$('make').disabled)return;
+    const wanted=scope(), item=single?ore.value:null;
+    try {
+      const built=O.build(tiles,wanted,item);
+      const url=URL.createObjectURL(new Blob([built.data],{type:'application/zip'}));
+      const link=el('a');
+      link.href=url;link.download='Ore-Shapes-1.20.1-'+(item||wanted.join('-'))+'.zip';
+      document.body.append(link);link.click();link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+      message('Prepared '+link.download+'. Keep the ZIP closed and enable it in Resource Packs.');
+    }catch(e){warn(['Could not prepare your ZIP. Clear files and try again.'])}
+  };
+  showHost('stone');drag(false);update();
+})();
+</script>
+</body></html>
