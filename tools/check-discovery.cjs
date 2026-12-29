@@ -32,6 +32,7 @@ for (const [slug, routes] of Object.entries({
   for (const route of routes) expectCover('/' + route + '/', slug);
 }
 
+expectCover('/projects/make-n-partake/', 'make-n-partake');
 const robots = read('robots.txt').split(/\r?\n/).filter(Boolean);
 assert.deepEqual(robots, ['User-agent: *', 'Disallow: /tools/', 'Sitemap: ' + site + '/sitemap.xml']);
 const xml = new JSDOM(read('sitemap.xml'), { contentType: 'application/xml' });
@@ -80,7 +81,11 @@ for (const [route, art] of pages) {
   if (!images.has(art)) {
     const bytes = fs.readFileSync(path.join(root, art.slice(1)));
     assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', art);
-    assert(bytes.readUInt32BE(16) >= 400 && bytes.readUInt32BE(20) >= 400, art);
+    if (art === '/assets/covers/make-n-partake.png') {
+      // Reuse the official project thumbnail at its actual size.
+      assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [256, 256]);
+      assert.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'), '1b026eca802da59f639a791d48c2e81cfd8e32b7217097967a29756b83d4a3dd');
+    } else assert(bytes.readUInt32BE(16) >= 400 && bytes.readUInt32BE(20) >= 400, art);
     images.add(art);
   }
 }

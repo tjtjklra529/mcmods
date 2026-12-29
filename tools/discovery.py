@@ -14,6 +14,7 @@ WORKSHOP = cover("grand-workshop", "A mallet and square on a workbench with roll
 # These public tools share the approved project artwork. File choices and local
 # player data stay out of the preview, including on the four offline pages.
 PREVIEWS = {
+    "/projects/make-n-partake/": cover("make-n-partake", "Make ’n Partake test kitchen artwork"),
     "/cargo/": QUARRY,
     "/dodge/": TYRANT,
     "/fletching/": cover("useful-stuff-survival-tools", "A leather pouch holding two torches beside an obsidian hammer."),
