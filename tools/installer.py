@@ -109,6 +109,23 @@ def manifest(projects, site):
                     hint.append(f["channel"])
                 builds[i] = dict(url=url, filename=f["filename"], hint=" · ".join(hint),
                                  required=required, optional=optional, core=core)
+    # Include packs used exclusively by older Mod releases in the file checker.
+    # Keep optional installs on the matching builds selected above.
+    for project in projects:
+        if site["label"](project["kind"]) != "Mod":
+            continue
+        for parent in project["files"]:
+            if parent["role"] != "Primary":
+                continue
+            for key, pack in parent.items():
+                if not key.endswith("PackId") or pack in extras:
+                    continue
+                extra = files[pack]
+                if (extra["role"] != "Resource pack" or
+                        not set(extra["gameVersions"]).intersection(parent["gameVersions"])):
+                    raise ValueError(f"Check historical resource pack {pack}")
+                extras[pack] = dict(name=extra["name"], url=checked(extra["downloadUrl"], pack, "download"),
+                                    details=checked(extra["pageUrl"], pack, "files"))
     rules = {}
     for pair, options in rows.items():
         game, loader = pair.split("|")
@@ -139,7 +156,7 @@ def client_builds(data, projects):
     """Keep side decisions tied to the exact 311 mods, 58 libraries and 25 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "f438374ac6c7b3e3be081d9ba3ae1e8c7655c8299f215deadf615a1116e69f96":
+    if hashlib.sha256(content).hexdigest() != "31dd0ea6560a6216743aff0af963c7c8cbdf79accefb2b959aea4ae5c831e3f7":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -154,13 +171,13 @@ def client_builds(data, projects):
 def add_history(data, projects, site):
     """Recognize archived player JARs without making them download recommendations."""
     raw = (ROOT / "tools/previous-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(raw).hexdigest() != "a58ee447afa062969662e0261d77550702ac4af2664b33a6f4bfbce5a3076544":
+    if hashlib.sha256(raw).hexdigest() != "1ca9b727fbf13e7ed1bda0aff8fa85946346bb07ce06441a7a4dc30044e1a6f8":
         raise ValueError("Check previous files against public release evidence")
     previous = json.loads(raw)
     # External requirements from the exact published JARs, including nested
     # providers. A different edition's upgrade plan cannot prove these.
     raw = (ROOT / "tools/history-requirements.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(raw).hexdigest() != "5077df7c200e889dd6cdffb99249fd92f6057362c69aff32f2e3d7a96e9d738d":
+    if hashlib.sha256(raw).hexdigest() != "b4f11a04877c50fccac79951bba20a465951a70cca357531d3d9b561dea9d213":
         raise ValueError("Check historical dependency choices against the release archives")
     requirements = json.loads(raw)
     if previous.keys() != requirements.keys():
@@ -346,11 +363,11 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != '6eb8fb3cc8e5c4c4476dc23b243c4cfffc047a00ec814b6a6c48523a89803060':
+    if hashlib.sha256(version).hexdigest() != 'c004a499ceb9bff87a4e67cf08637a195f9714dda1e2737c3df51d5250b18df4':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
-        ("library-rules.json", "4e75874de8feb528195e1f70867f211b56fce7b4844dbcc974e4920a5dc2bc07"),
+        ("library-rules.json", "d9d0900640c48bdf1e3ff22373641c129560c3b948cde75e5db5688b91e824a1"),
         ("hud-rules.json", "4994fda36eb2349c50da3c038a06e557f3756b680804fb5fe589d3bd2bf1e8dc"),
     ):
         raw = (ROOT / "tools" / filename).read_text(encoding="utf-8").encode()
@@ -373,7 +390,7 @@ def api_rules(data):
 def export_loaders(data):
     """Align the earlier mod and HUD descriptors with the file pins checked by api_rules."""
     raw = (ROOT / "tools/export-loaders.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(raw).hexdigest() != "8dfe372d83b02ec18f063c8b313c1dc5a9e2479406eaf25508c7a6f850a0ed80":
+    if hashlib.sha256(raw).hexdigest() != "0b999de895a46b1d9351b3baa87b25a882e704e8303fdd9639c7da8528d93f5f":
         raise ValueError("Check loader declarations on previous releases and HUDs")
     table = json.loads(raw)
     huds = {str(k) for k, item in data["serverFiles"]["items"].items() if item["type"] == "hud"}
@@ -385,7 +402,7 @@ def export_loaders(data):
 def runtime_requirements(data):
     """Match the audited file IDs, published bytes and loader-specific choices before rendering."""
     content = (ROOT / "tools/runtime.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(content).hexdigest() != "187a4564ae37753133ff4ff0077a91af3471a81a973d0ed2b37e536dd8090e3e":
+    if hashlib.sha256(content).hexdigest() != "c2b969dc4a9cc2d9123627cd327e9c070004332eed9a637e61d59e17492ef10a":
         raise ValueError("Recheck loader and Java requirements for the current files")
     runtime = json.loads(content)
     if set(runtime["mods"]) != set(map(str, data["builds"])) or set(runtime["libraries"]) != set(map(str, data["libraries"])):
@@ -413,7 +430,7 @@ def workshop_notes(data):
     """Match published Workshop and Companions IDs to their reviewed bytes before showing tips."""
     path = ROOT / "tools/workshop.json"
     blob = path.read_text("utf-8").encode()
-    if hashlib.sha256(blob).hexdigest() != "e233299afc751703b1284303abebf63398184ae357be729488834e21ec49f25c":
+    if hashlib.sha256(blob).hexdigest() != "1558a6f23273c4684d7891db884c95d799b3d708bbd10a175365df2b11116a5d":
         raise ValueError("Check Workshop advice before changing the file table")
     table = json.loads(blob)
     ids = {int(k) for k, owner in data["ownerByFile"].items() if owner in (WORKSHOP, 1700322) and k not in data["extras"]}
@@ -426,7 +443,7 @@ def workshop_notes(data):
         else:
             pins[str(file_id)] = data["history"][str(file_id)]["pin"]
     frozen = json.dumps(pins, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(frozen).hexdigest() != "6dfa1b623473e6b3a0711a00bc0fcd3cfc6d720a28cd89bbf23c41ec0184927d":
+    if hashlib.sha256(frozen).hexdigest() != "8ad1d815cd307463131d38cd5993e7a081d927a4434b713ba51b1153982fa468":
         raise ValueError("Review changes to the Workshop and Companions files")
     return table
 
@@ -434,7 +451,7 @@ def workshop_notes(data):
 def recycling_notes(data):
     """Use only the exact file identities checked by workshop_notes."""
     blob = (ROOT / "tools/recycling.json").read_text("utf-8").encode()
-    if hashlib.sha256(blob).hexdigest() != "83ac422661e21ce0615a5b5c11e112c4da062a7d34ec219f48558eac398b937c":
+    if hashlib.sha256(blob).hexdigest() != "ec09e9b33f66a104cc0b6424cbe6791ec7a1781462b3fa24470478f891dd9ea9":
         raise ValueError("Check recycling behavior against the mod files")
     table = json.loads(blob)
     if set(table) != {key for key, row in data["workshop"].items() if row[0] != "addon"}:
@@ -445,7 +462,7 @@ def recycling_notes(data):
 def hearth_notes(data):
     """Match the reviewed Hearthworks inputs, including the original Atelier manifests."""
     raw = (ROOT / "tools/hearth.json").read_text("utf-8").encode()
-    if hashlib.sha256(raw).hexdigest() != "6d085a04bda2f9c99b7fe9a4e730690ee32b69ed978102dd0d2caaf3aaf71ccb":
+    if hashlib.sha256(raw).hexdigest() != "957fa3cb5d4db9f6e4db0fd87a02842c1484234fcc59f7d21474f81452dab575":
         raise ValueError("Check Hearthworks recipes, Core ranges and worktable guards")
     notes = json.loads(raw)
     ids = {str(k) for k, owner in data["ownerByFile"].items() if owner == 1700638}
@@ -590,7 +607,7 @@ def hud_libraries(data, projects):
 def build(projects, site):
     data = manifest(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "b7c06d69708bcd040cd6f487dafe543aaea7516fbaec55084ff874181dc5caf7":
+    if hashlib.sha256(pins).hexdigest() != "a74eb3a82f8ac2e250fb25f946e3e9a3b9fd045d374dba61a7fc74074ae039aa":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):

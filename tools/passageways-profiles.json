@@ -684,5 +684,11 @@
     "game": "1.20.3",
     "loader": "Fabric",
     "sha256": "253695e5d2efb4f5088a7123303de84606ddd8850a8837dc12449fdf6810e503"
+  },
+  "10707256": {
+    "edition": "complete",
+    "game": "1.19.2",
+    "loader": "Fabric",
+    "sha256": "406cff1ae529fcdae767be8cbcb39ee60ad7273a27931c021911b26bb3e5fe33"
   }
 }

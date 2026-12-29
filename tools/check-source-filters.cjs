@@ -77,8 +77,8 @@ for (const project of projects) {
   w.close();
 }
 assert.deepEqual(errors,[]);
-assert.equal(report.checked,141);
-assert.equal(report.derived,48);
+assert.equal(report.checked,142);
+assert.equal(report.derived,49);
 assert.equal(report.different,11);
 assert(report.blocked>=5);
 console.log(JSON.stringify(report));

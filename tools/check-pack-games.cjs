@@ -29,6 +29,12 @@ for (const [file, pack] of Object.entries(data.extras)) {
 }
 assert.equal(Object.keys(data.extras).length, 25);
 assert.equal(links, 124);
+for (const pack of [9969375,9978051,9982455]) {
+  assert.deepEqual(data.extras[pack].companions, pack===9982455 ? [9854569,9969179] : [9969179]);
+  assert.deepEqual(warnings([9969179,pack], '1.19.2'), []);
+  assert.equal(warnings([10707256,pack], '1.19.2')[0].pick, null);
+}
+assert.deepEqual(data.builds[10707256].optional, []);
 const entry = (fileID, required = true) => ({
   fileID, required, projectID:data.ownerByFile[fileID] ?? data.libraries[fileID]?.project ?? data.serverFiles.items[fileID].project
 });

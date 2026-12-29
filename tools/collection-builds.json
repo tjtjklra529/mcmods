@@ -1720,11 +1720,46 @@
       ]
     },
     {
+      "id": 10707256,
+      "game": "1.19.2",
+      "loader": "Fabric",
+      "version": "0.9.3",
+      "current": true,
+      "runtime": "Fabric Loader 0.19.5+",
+      "library": {
+        "label": "Fabric API 0.77.0+1.19.2",
+        "url": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/4902659",
+        "projectId": 306612
+      },
+      "sha256": "406cff1ae529fcdae767be8cbcb39ee60ad7273a27931c021911b26bb3e5fe33",
+      "modules": [
+        "gw_arcades",
+        "gw_climbworks",
+        "gw_companions",
+        "gw_conservatory",
+        "gw_cultivation",
+        "gw_gallery",
+        "gw_gardens",
+        "gw_hearthworks",
+        "gw_industry",
+        "gw_interiors",
+        "gw_lighting",
+        "gw_passageways",
+        "gw_pergolas",
+        "gw_roofs",
+        "gw_shutters",
+        "gw_signalworks",
+        "gw_stonework",
+        "gw_storage",
+        "gw_terraces"
+      ]
+    },
+    {
       "id": 9969179,
       "game": "1.19.2",
       "loader": "Fabric",
       "version": "0.9.2",
-      "current": true,
+      "current": false,
       "runtime": "Fabric Loader 0.19.5+",
       "library": {
         "label": "Fabric API 0.77.0+1.19.2",

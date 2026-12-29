@@ -1090,5 +1090,12 @@
     false,
     true,
     false
+  ],
+  "10707256": [
+    "complete",
+    "1.19.2|Fabric",
+    false,
+    true,
+    true
   ]
 }

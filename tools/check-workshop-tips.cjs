@@ -23,9 +23,9 @@ function exportFor(ids, pair = '1.21.1|Fabric', loader) {
 const crypto = require('node:crypto');
 const kinds = ids => workshopTips(data, ids).map(t => t.key);
 const rows = Object.entries(data.workshop);
-assert.equal(rows.length,156);
+assert.equal(rows.length,157);
 const n = match => rows.filter(([,a]) => match(a)).length;
-assert.deepEqual([n(a => a[2]), n(a => a[3]), n(a => a[4])],[25,35,7]);
+assert.deepEqual([n(a => a[2]), n(a => a[3]), n(a => a[4])],[25,36,8]);
 let applicable = 0, pairs = 0;
 const totals = {bucket:0,batch:0,porter:0,manual:0};
 for (const [pair, available] of Object.entries(data.rows)) {
@@ -70,7 +70,7 @@ const errors = [];
 async function exercise() {
   const fake = structuredClone(data);
   const bytes = id => Buffer.from('fake archive ' + id);
-  const samples = [9969015,9964750,9854559,9364773,9969179,10268495,8786256];
+  const samples = [9969015,9964750,9854559,9364773,9969179,10707256,10268495,8786256];
   for (const id of samples) {
     const b = bytes(id), pin = [b.length,crypto.createHash('sha256').update(b).digest('hex')];
     if (fake.history[id]) fake.history[id].pin = pin;
@@ -107,6 +107,8 @@ async function exercise() {
   assert.deepEqual(tags('#review'),['batch']);
   await check(9854559,9364773);
   assert.deepEqual(tags('#review'),['batch','porter']);
+  await check(10707256);
+  assert.deepEqual(tags('#review'),['batch','manual']);
   await check(9969179);
   assert.deepEqual(tags('#review'),['batch','manual']);
   await check(9969015,8786256);

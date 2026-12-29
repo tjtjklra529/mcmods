@@ -60,10 +60,16 @@ for (const [key,rule] of Object.entries(rules)) {
     }
   }
 }
-assert.equal(counts.rules,131);
+assert.equal(counts.rules,132);
+for (const [mc,file,api] of [['1.19.2',10707256,4902659],['1.19.2',9969179,4902659],
+                            ['1.20.4',10705756,6674317],['1.20.3',10705772,4905493]]) {
+  const mk=lib=>exported(mc+'|Fabric',[file,lib]).apiIssues;
+  assert.deepEqual(mk(api),[]);
+  assert.equal(mk(2702281)[0].pick,api);
+}
 assert.equal(counts.bad,146);
 assert.equal(counts.wrongLoader,22);
-assert.equal(counts.wrongProvider,41);
+assert.equal(counts.wrongProvider,43);
 for (const [pair, choices] of Object.entries(data.rows)) {
   for (const name of Object.keys(choices)) {
     const plan=resolve(data,pair,[name]);
