@@ -29,10 +29,16 @@
     <h2 id="heading" tabindex="-1"></h2>
     <p id="stats"></p>
     <p class="c-note" id="caution"></p>
+    <details id="recovery">
+      <summary>What if a bindle’s contents are uncertain?</summary>
+      <p>Choose <b>Uncertain bindles</b> below. Note each file, player and location. Two lists can disagree, a loot table can still be waiting to fill the bag, or an entry may be unreadable. The checker only counts readable entries in the usual list. A blank result here cannot prove the bag is empty.</p>
+      <p><b>Keep your backup untouched.</b> Scan an earlier backup for the same location. On a shared world, ask the server owner for help. Leave the bag alone. Equipping, opening, dyeing or collecting drops with it can rewrite the saved contents. Avoid editing the save or combining the lists by hand.</p>
+      <p>To check a known good backup in game, use a separate copy with the original Minecraft version, loader and complete mod set. Restore missing mods before loading it. If the contents match what you expect, unload that copy into ordinary chests and check again after a restart. If anything is missing or still uncertain, stop before upgrading.</p>
+    </details>
     <details id="issues" hidden><summary id="issue-title"></summary><ul id="errors"></ul></details>
     <div id="browse" hidden>
       <div class="c-row">
-        <label>Show <select id="filter"><option value="all">All records</option><option value="pending">Still to check</option><option value="loaded">Loaded bindles</option><option value="empty">Other bindles</option><option value="Boat">Boat gear</option><option value="notes">Check by hand</option></select></label>
+        <label>Show <select id="filter"><option value="all">All records</option><option value="pending">Still to check</option><option value="review">Uncertain bindles</option><option value="loaded">Loaded bindles</option><option value="empty">Bindles without stacks</option><option value="Boat">Boat gear</option><option value="notes">Check by hand</option></select></label>
         <label>Find <input id="query" type="search" autocomplete="off" placeholder="Item, place or player ID"></label>
       </div>
       <div class="c-row c-progress">
@@ -47,7 +53,7 @@
   <section class="c-tasks" aria-labelledby="after">
     <h2 id="after">Before you switch versions</h2>
     <ol>
-      <li><b>Unload in the old version</b>Move stacks into ordinary chests. Check your offhand, Ender chest and boxes stored inside other boxes.</li>
+      <li><b>Unload in the old version</b>Resolve any warnings first. On a copy, move stacks into ordinary chests. Check your offhand, Ender chest and boxes stored inside other boxes.</li>
       <li><b>Bring the boat gear ashore</b>Recover the sail first. Empty the attached hold, then remove the crate. Check a chest boat’s own inventory separately.</li>
       <li><b>Test a copy</b>Keep your original backup. Upgrade a copy of the unloaded world, restart it and compare chest contents before you keep playing.</li>
     </ol>

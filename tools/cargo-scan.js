@@ -12,6 +12,9 @@ globalThis.CarryScan = (() => {
     && x.id!=='minecraft:air' && Number.isInteger(x.Count) && x.Count>0 && x.Count<=127;
   const air = x => obj(x) && x.id==='minecraft:air' && x.Count===0;
   const has = (v,k) => Object.prototype.hasOwnProperty.call(v,k);
+  const list = v => globalThis.CarryNBT?.isStackList(v) ?? Array.isArray(v);
+  const unusual = v => globalThis.CarryNBT?.unusualStackFields(v);
+  const pending = v => obj(v) && (has(v,'LootTable') || has(v,'LootTableSeed'));
   function slot(k,x,i) {
     const n = Number.isInteger(x?.Slot) ? x.Slot & 255 : i;
     if (k==='Inventory') {
@@ -43,33 +46,47 @@ globalThis.CarryScan = (() => {
       if (!obj(node)) return;
       if (depth>80) return warn('Container nesting too deep');
       const pos = where(node,location);
-      const add = (kind,title,items,notes) => {
+      const add = (kind,title,items,notes,review=false) => {
         if (notes.length) warn('Check '+kind.toLowerCase()+' by hand');
-        hit({kind,title,items:items.slice(0,32).map(x=>x.Count+' × '+itemName(x.id)),notes,count:items.length,area:zone,loc:pos,trail,path:label(path)});
+        hit({kind,title,items:items.slice(0,32).map(x=>x.Count+' × '+itemName(x.id)),notes,review,count:items.length,area:zone,loc:pos,trail,path:label(path)});
       };
       if (node.id==='carryandquarry:bindle') {
         const notes=[],items=[],seen=new Set(), t=node.tag, bag=t?.BlockEntityTag;
-        if (!valid(node)) notes.push('Unusual item count');
-        if (has(node,'components') || (t!==undefined && !obj(t)) || (bag!==undefined && !obj(bag)) ||
-            (obj(bag) && Object.keys(bag).some(k=>k!=='Items')) || t?.Items!==undefined) notes.push('Unrecognized storage');
-        if (bag?.Items!==undefined && !Array.isArray(bag.Items)) notes.push('Unreadable contents');
-        if (Array.isArray(bag?.Items)) {
+        if (!valid(node) || unusual(node)) notes.push('Unusual bindle count or slot');
+        if (has(node,'components') || has(node,'BlockEntityTag') || (t!==undefined && !obj(t)) ||
+            (bag!==undefined && !obj(bag)) || (obj(bag) && Object.keys(bag).some(k=>!['Items','LootTable','LootTableSeed'].includes(k))))
+          notes.push('Unrecognized storage');
+        if ([node,t,bag].some(pending)) notes.push('Loot table or seed present · contents may be pending');
+        // Only the native sparse list contributes sightings. A second list
+        // may repeat it, disagree with it or be the only trace of cargo.
+        for (const extra of [node.Items,t?.Items]) {
+          if (extra===undefined) continue;
+          const reason=!list(extra) || extra.some(x=>!valid(x)) ? 'Malformed extra item list'
+            : !extra.length ? 'Extra inventory tag · its list is empty'
+            : list(bag?.Items) && bag.Items.length ? 'Conflicting item lists' : 'Items outside the usual bindle storage';
+          if (!notes.includes(reason)) notes.push(reason);
+        }
+        if (bag?.Items!==undefined && !list(bag.Items)) notes.push('Unreadable contents');
+        if (list(bag?.Items)) {
           for (const x of bag.Items) {
             if (!valid(x)) { if (!notes.includes('Invalid stack')) notes.push('Invalid stack'); continue; }
+            if ((unusual(x) || (has(x,'tag') && !obj(x.tag)) || has(x,'components')) && !notes.includes('Unexpected stack data'))
+              notes.push('Unexpected stack data');
             const n = Number.isInteger(x.Slot) ? x.Slot & 255 : -1;
             if (!Number.isInteger(x.Slot) || x.Slot < -128 || x.Slot>127 || seen.has(n)) {
               if (!notes.includes('Check slot numbers')) notes.push('Check slot numbers');
             }
             seen.add(n); items.push(x);
           }
-          if ([...seen].some(n=>n>8) || items.length>9) notes.push('Check beyond slot 9');
         }
-        if (items.length && node.Count>1) notes.push('Stacked bindles · separate carefully');
+        if (items.length && node.Count>1) notes.push('Stacked bindles with cargo');
+        const review=notes.length>0;
+        if ([...seen].some(n=>n>8) || items.length>9) notes.push('Check beyond slot 9');
         const dye = t?.carryandquarry_color;
         const color = Number.isInteger(dye) && dyes[dye] || '';
         if (dye!==undefined && !color) notes.push('Unknown color');
         const title = [color, t?.carryandquarry_upgraded ? 'upgraded' : '', 'bindle'].filter(Boolean).join(' ');
-        add('Bindle',title[0].toUpperCase()+title.slice(1)+(node.Count>1?' × '+node.Count:''),items,notes);
+        add('Bindle',title[0].toUpperCase()+title.slice(1)+(node.Count>1?' × '+node.Count:''),items,notes,review);
       }
       const inv=node.carryandquarry_cargo, attachment=node.carryandquarry_attachment;
       const tags=Array.isArray(node.Tags)?node.Tags:[];
@@ -165,6 +182,7 @@ globalThis.CarryScan = (() => {
   async function scan(files,progress,readFile) {
     const {selected,paths,ignored}=select(files);
     let version='',total=0,stacks=0,issues=0,read=0,roots=0,processed=0,players=0,boats=0,bags=0,loaded=0;
+    let review=0;
     const hits=[], problems=[], referenced=new Set();
     function issue(path,message) {
       issues++;
@@ -175,7 +193,7 @@ globalThis.CarryScan = (() => {
     if (!selected.some(p=>p.startsWith('entities/'))) issue('Overworld','No entity files. Check boats in game');
     const hit = rec=>{
       total++; stacks+=rec.count;
-      if (rec.kind==='Boat') boats++; else { bags++; if(rec.items.length) loaded++; }
+      if (rec.kind==='Boat') boats++; else { bags++; if(rec.review) review++; else if(rec.items.length) loaded++; }
       if (hits.length<2000) {
         rec.trail=rec.trail.slice(0,640); hits.push(rec);
       }
@@ -202,7 +220,7 @@ globalThis.CarryScan = (() => {
       progress(processed,selected.length,total);
     }
     for (const path of paths.keys()) if (path.endsWith('.mcc') && !referenced.has(path)) issue(path,'Unreferenced external chunk');
-    return {version,total,stacks,issues,read,roots,processed,players,boats,bags,loaded,hits,problems};
+    return {version,total,stacks,issues,read,roots,processed,players,boats,bags,loaded,review,hits,problems};
   }
   return {scan,inspect,select};
 })();

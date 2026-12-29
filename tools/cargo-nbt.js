@@ -3,6 +3,9 @@
   'use strict';
   const MiB = 1024 * 1024;
   const SECTOR = 4096;
+  // Keep the distinction between an empty list of compounds and a numeric
+  // array, even when both decode to []. Weak sets live only in this worker.
+  const nonStackLists = new WeakSet(), unusualStackFields = new WeakSet();
   const utf8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
   class Invalid extends Error {}
   function check(condition, message = 'Malformed or truncated NBT.') {
@@ -78,6 +81,7 @@
           check(n >= 0 && inner <= 12 && (inner || !n));
           check(n <= left && n <= budget.tags, 'NBT list limit reached.');
           const list = [];
+          if (inner !== 10 && inner !== 0) nonStackLists.add(list);
           for (let i = 0; i < n; i++) list.push(read(inner, depth + 1));
           return list;
         }
@@ -88,6 +92,7 @@
             if (!inner) return obj;
             const key = text();
             check(!Object.hasOwn(obj, key), 'Duplicate NBT field.');
+            if ((key === 'Slot' || key === 'Count') && inner !== 1) unusualStackFields.add(obj);
             obj[key] = read(inner, depth + 1);
           }
         }
@@ -103,6 +108,7 @@
             return null;
           }
           const array = [];
+          nonStackLists.add(array);
           const inner = type === 7 ? 1 : type === 11 ? 3 : 4;
           for (let i = 0; i < n; i++) array.push(read(inner, depth + 1));
           return array;
@@ -252,5 +258,9 @@
     return count;
   }
 
-  globalThis.CarryNBT = Object.freeze({ readFile });
+  globalThis.CarryNBT = Object.freeze({
+    readFile,
+    isStackList: value => Array.isArray(value) && !nonStackLists.has(value),
+    unusualStackFields: value => unusualStackFields.has(value)
+  });
 })();

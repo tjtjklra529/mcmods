@@ -11,8 +11,8 @@
   }
   function card(rec) {
     const node=document.createElement('article');
-    const goods=rec.count ? rec.items.join('  ·  ')+(rec.count>rec.items.length?'  ·  +'+(rec.count-rec.items.length)+' more':'')
-      : rec.notes.length ? 'Check contents by hand' : rec.kind==='Boat'?'No hold stacks found':'No stacks found';
+    const goods=rec.count ? (rec.review?'Readable entries only · ':'')+rec.items.join('  ·  ')+(rec.count>rec.items.length?'  ·  +'+(rec.count-rec.items.length)+' more':'')
+      : rec.review?'Contents unknown · leave this bindle alone':rec.notes.length ? 'Check contents by hand' : rec.kind==='Boat'?'No hold stacks found':'No stacks found';
     node.append(el('p',trail(rec),'kind'),el('h3',rec.title),el('p',rec.trail,'c-place'),el('p',goods,'c-goods'));
     if (rec.notes.length) node.append(el('p',rec.notes.join(' · '),'c-warn'));
     node.append(el('p',rec.path,'c-origin'));
@@ -39,21 +39,24 @@
     const matches=records.filter(r=>{
       if (filter==='pending' && r.done) return false;
       if (filter==='notes' && !r.notes.length || filter==='Boat' && r.kind!=='Boat') return false;
-      if (filter==='loaded' && (r.kind!=='Bindle' || !r.count)) return false;
-      if (filter==='empty' && (r.kind!=='Bindle' || r.count)) return false;
-      return !q || [r.title,r.trail,r.path,r.loc,r.area,...r.items].join(' ').toLowerCase().includes(q);
+      if (filter==='review' && !r.review) return false;
+      if (filter==='loaded' && (r.kind!=='Bindle' || !r.count || r.review)) return false;
+      if (filter==='empty' && (r.kind!=='Bindle' || r.count || r.review)) return false;
+      return !q || [r.title,r.trail,r.path,r.loc,r.area,...r.items,...r.notes].join(' ').toLowerCase().includes(q);
     });
     $('finds').replaceChildren(...matches.slice(0,limit).map(card));
     $('more').hidden=matches.length<=limit;
-    $('count').textContent=matches.length ? 'Showing '+Math.min(matches.length,limit)+' of '+quantity(matches.length,'matching record') : filter==='pending' && !q ? 'All listed records checked. Verify the upgraded copy after restarting.' : 'No matches. Change the filter or search.';
+    $('count').textContent=matches.length ? 'Showing '+Math.min(matches.length,limit)+' of '+quantity(matches.length,'matching record') : filter==='pending' && !q ? 'All listed records checked. Resolve any warnings before upgrading.' : 'No matches. Change the filter or search.';
   }
   function report(r,example) {
     records=r.hits; tally();
     const partial = r.issues>0 || r.total>records.length;
     $('source').textContent=[example?'Example world':'World copy',r.version?'Java '+r.version:'Version unverified',partial?'Partial check':''].filter(Boolean).join(' · ');
     $('heading').textContent=(r.total ? [r.bags && quantity(r.bags,'bindle'),r.boats && quantity(r.boats,'boat')].filter(Boolean).join(' and ')+' to check' : partial?'No finds in readable records':'No cargo tags found');
-    $('stats').textContent=r.read+' of '+quantity(r.processed,'file')+' with readable data · '+quantity(r.loaded,'loaded bindle')+' · '+quantity(r.stacks,'cargo stack')+' · '+quantity(r.players,'player file');
+    $('stats').textContent=r.read+' of '+quantity(r.processed,'file')+' with readable data · '+quantity(r.loaded,'loaded bindle')+' · '+quantity(r.stacks,'readable cargo stack')+' · '+quantity(r.players,'player file');
     const caution=[];
+    $('recovery').open=!!r.review;
+    if (r.review) caution.push(quantity(r.review,'bindle')+' with uncertain contents. Pause the upgrade and leave these bindles untouched.');
     if (r.issues) caution.push('Some data needs a manual check.');
     if (r.total>records.length) caution.push('Only the first '+records.length+' records are shown.');
     if (r.total) caution.push('Player records can overlap. Use the locations as a checklist.');
@@ -76,7 +79,7 @@
     busy(false);
     records=[]; limit=20;
     $('folder').value=$('query').value=''; $('filter').value='all';
-    $('report').hidden=true;
+    $('report').hidden=true; $('recovery').open=false;
     for (const id of ['source','heading','stats','caution','issue-title','remaining','count','finds','errors']) $(id).replaceChildren();
     $('status').textContent=message;
   }
