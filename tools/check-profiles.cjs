@@ -41,7 +41,7 @@ function bundled(obj, ids, skipped = 0) {
 }
 const apiOnly = exportFor([8882089],'26.3|Fabric');
 const restored = bundled(apiOnly,[9861916]);
-assert.deepEqual(restored.plan.mods,[{id:9967528,key:'grand-workshop-complete'}]);
+assert.deepEqual(restored.plan.mods,[{id:10717761,key:'grand-workshop-complete'}]);
 assert.deepEqual(restored.plan.libraries,[8882089]);
 assert.equal(restored.atelier,null);
 assert.deepEqual([...restored.bundled],[9861916]);
@@ -80,7 +80,7 @@ for (const [id, file] of index) {
     }
   }
 }
-assert.deepEqual([index.size,pairs,legacy],[604,522,9]);
+assert.deepEqual([index.size,pairs,legacy],[611,527,9]);
 const forge = analyze(exportFor([9975843],'1.21.1|Forge'));
 assert(forge.plan.english && forge.plan.autoCore);
 assert.deepEqual(forge.plan.mods.map(f => f.id),[10018941,9975843]);

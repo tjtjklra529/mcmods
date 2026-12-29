@@ -629,7 +629,7 @@
       $('room-share').disabled = true;
       $('room-recipes').removeAttribute('href');
     } else {
-      file = loaded?.file || files.find(f => f.id===9967528) || files.find(f => f.current);
+      file = loaded?.file || files.find(f => f.current && f.loader==='Fabric' && f.game==='26.3') || files.find(f => f.current);
       select.value = String(file.id);
       if (!loaded || loaded.template === 'studio') {
         load('studio',true);

@@ -243,7 +243,7 @@
     else if (change) history.replaceState(null,'',url(file,p));
   }
   const exact = query.getAll('file').length <= 1 && query.getAll('piece').length <= 1;
-  release.value = exact ? query.get('file') ?? '9967528' : '';
+  release.value = exact ? query.get('file') ?? files.find(f => f.current && f.loader==='Fabric' && f.game==='26.3')?.id ?? '' : '';
   const initial = byId(exact ? query.get('piece') ?? 'gw_storage:walnut_cabinet' : '');
   chooseItem(initial);
   collection.addEventListener('change',()=>{

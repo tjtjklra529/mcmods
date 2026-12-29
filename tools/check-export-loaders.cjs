@@ -30,7 +30,7 @@ for (const [id,f] of Object.entries(data.history)) {
 for (const f of Object.values(data.serverFiles.items)) if (f.type==='hud') {
   for (const game of f.games) routes.push([game+'|'+f.loader,f.id,...data.exportLoaders[f.id]]);
 }
-assert.equal(new Set(routes.map(r=>r[1])).size,534);
+assert.equal(new Set(routes.map(r=>r[1])).size,539);
 let checked=0, below=0, upper=0, unspecified=0;
 for (const [pair,id,min,end] of routes) {
   const test = (version,state,files=[id],bundled=[]) => {
@@ -73,7 +73,11 @@ assert.equal(compareExport(requirements(data,fabric,earlier.plan),'0.15.0'),'old
 assert.equal(inspect(neo,'26.3.0.15-beta',[9751498]).fileLoaders[0].state,'older');
 assert.equal(inspect(neo,'26.3.0.16-beta',[9751498]).fileLoaders[0].state,'within');
 assert.equal(inspect(neo,'26.3.0.16',[9751498]).fileLoaders[0].state,'within');
-assert.equal(inspect(neo,'26.3.0.118-beta',[9967530]).fileLoaders[0].state,'older');
+for (const n of [9967530,10717763]) {
+  assert.equal(inspect(neo,'26.3.0.118-beta',[n]).fileLoaders[0].state,'older');
+  assert.equal(inspect(neo,'26.3.0.118',[n]).fileLoaders[0].state,'within');
+  assert.equal(inspect(neo,'26.4',[n]).fileLoaders[0].state,'newer');
+}
 assert.equal(inspect(fabric,'0.19.5-beta',[9966262]).fileLoaders[0].state,'unknown');
 assert.equal(inspect('1.21|Forge','0.0',[9966262,9967064]).fileLoaders.length,0);
 assert.equal(inspect(fabric,'0.0',[5383715,10227676]).fileLoaders.length,0);
@@ -112,6 +116,6 @@ async function browser() {
   assert.equal(review.textContent,'');
   assert.deepEqual(errors,[]);
   w.close();
-  console.log(JSON.stringify({files:534,pairs:routes.length,checked,below,upper,unspecified,browser:6}));
+  console.log(JSON.stringify({files:539,pairs:routes.length,checked,below,upper,unspecified,browser:6}));
 }
 browser().catch(e=>{console.error(e);process.exitCode=1;});

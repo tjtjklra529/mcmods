@@ -15,7 +15,7 @@ project.window.close();
 assert.equal([...plans.values()].filter(Boolean).length,24);
 // Both editors share the complete order. Stored v1 links still use the first 80.
 assert.deepEqual(data,parse(recipes));
-assert.equal(data.files.length,79);
+assert.equal(data.files.length,81);
 assert.equal(data.pieces.length,528);
 const ids=data.pieces.map(p=>p.id);
 function open(link){
@@ -78,6 +78,7 @@ const first=open(address);
 let designs=0,files=0;
 try{
   const {w,d,$,select,clicks,square,check,layers}=first;
+  assert.equal(check().file,10717761);
   assert.equal(check().cells.filter(Boolean).length,18);
   assert.equal($('undo').disabled,true);
   clicks('clear');

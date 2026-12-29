@@ -795,5 +795,19 @@
     "loader": "Fabric",
     "sha256": "406cff1ae529fcdae767be8cbcb39ee60ad7273a27931c021911b26bb3e5fe33",
     "mode": "shaped"
+  },
+  "10717761": {
+    "edition": "complete",
+    "game": "26.3",
+    "loader": "Fabric",
+    "sha256": "43d7f8ab9af67abd1f42baa7dea71d371d1df5109a1ca554dad6986defe69c84",
+    "mode": "shaped"
+  },
+  "10717763": {
+    "edition": "complete",
+    "game": "26.3",
+    "loader": "NeoForge",
+    "sha256": "17d011216affb1f15336e4cbad15496b8e798d02bb5b3690158a0175ba04a0bb",
+    "mode": "shaped"
   }
 }

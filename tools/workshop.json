@@ -1097,5 +1097,19 @@
     false,
     true,
     true
+  ],
+  "10717761": [
+    "complete",
+    "26.3|Fabric",
+    false,
+    false,
+    false
+  ],
+  "10717763": [
+    "complete",
+    "26.3|NeoForge",
+    false,
+    false,
+    false
   ]
 }

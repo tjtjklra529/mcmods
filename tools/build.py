@@ -1219,6 +1219,17 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         assert not f["dependencies"] and not f.get("optionalPackId") and "sourceFileId" not in f
         requires += ('<p>Use Java 21 and NeoForge 21.0.167. Put the boss JAR in the <code>mods</code> folder '
                      'on each client and the server. No other mod is required.</p>')
+    if f.get("installGuide") in ("/mods/grand-workshop/#fabric-on-minecraft-26-3",
+                                 "/mods/grand-workshop/#neoforge-on-minecraft-26-3"):
+        _, editable = file_index[f["sourceFileId"]]
+        assert editable["role"] == "Source" and editable["parentId"] == f["id"]
+        assert f["edition"] == "Complete" and games == ["26.3"] and f["java"] == ["Java 25"]
+        assert loaders in (["Fabric"], ["NeoForge"])
+        assert [d["fileId"] for d in f["dependencies"]] == ([8882089] if loaders == ["Fabric"] else [])
+        requires += ('<p>Craft 80 distinct Cabinetry, Gallery and Signalworks designs. '
+                     'English worktable names are built in.</p>'
+                     f'<p>For developers · <a href="{url(editable["downloadUrl"])}">Editable source ZIP</a>. '
+                     'Keep this ZIP outside the mods folder.</p>')
     if f.get("installGuide")=="/mods/grand-workshop/#quilt-on-minecraft-1-21-1":
         _, source = file_index[f["sourceFileId"]]
         assert source["parentId"]==f["id"] and source["role"]=="Source"

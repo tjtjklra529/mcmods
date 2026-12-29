@@ -25,7 +25,7 @@ const addon = primary(1700457), complete = primary(1700306,'Complete'), core = p
 const packs = primary(1700495), legacy = primary(1700306);
 const report = {links:0, duplicate:0, skipped:0, paired:0, rejected:0, lone:0, bundled:0, packs:0, players:0, servers:0};
 const errors = [], events = new VirtualConsole().on('jsdomError', e => errors.push(String(e)));
-assert.deepEqual([addon.length,complete.length,core.length,packs.length,legacy.length],[23,76,48,7,9]);
+assert.deepEqual([addon.length,complete.length,core.length,packs.length,legacy.length],[23,81,48,7,9]);
 assert.deepEqual(plan.workshopPairs, matrix);
 assert.deepEqual(new Set(Object.keys(pins).map(Number)),new Set([...addon,...complete,...packs]));
 assert.equal(Object.values(pins).filter(p=>p.unprotected).length,25);
@@ -140,8 +140,8 @@ async function checklists() {
     }
   }
   assert.deepEqual(errors,[]);
-  assert.deepEqual(report,{links:106,duplicate:50,skipped:88,paired:52,rejected:1052,
-    lone:23,bundled:76,packs:7,players:44,servers:44});
+  assert.deepEqual(report,{links:111,duplicate:55,skipped:93,paired:52,rejected:1052,
+    lone:23,bundled:81,packs:7,players:44,servers:44});
   console.log(JSON.stringify(report));
 }
 checklists().catch(e=>{console.error(e);process.exitCode=1;});

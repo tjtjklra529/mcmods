@@ -18,7 +18,8 @@ const fixtures = [
   ['1.21','NeoForge','21.0.167',10264095],
   ['1.21.1','NeoForge','21.1.267',9974261],
   ['26.1.2','NeoForge','26.1.2.95',9738575],
-  ['26.3','NeoForge','26.3.0.118',9967530]
+  ['26.3','NeoForge','26.3.0.118',9967530],
+  ['26.3','NeoForge','26.3.0.118',10717763]
 ];
 assert.deepEqual(new Set(fixtures.map(([game, platform]) => game + '|' + platform)),
   new Set(Object.keys(data.rows).filter(pair => /\|(?:Forge|NeoForge)$/.test(pair))));
@@ -49,7 +50,7 @@ for (const fixture of fixtures) {
       assert.equal(result.issues.length, 1, context + ': ' + result.issues.join(' '));
       assert.ok(result.issues[0].includes('#' + id), context);
       assert.deepEqual(result.plan.libraries, [], context);
-      assert.deepEqual(result.plan.mods.map(m => m.id), [mod], context);
+      assert.deepEqual(result.plan.mods.map(m => m.id), [mod===9967530 ? 10717763 : mod], context);
       if (excluded) {
         assert.match(result.issues[0], /excludes Minecraft/);
         assert.equal(result.dependencyIssues.length,0);
