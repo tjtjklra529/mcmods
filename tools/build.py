@@ -457,6 +457,7 @@ PACK_TITLES = {
     9751708: "Heedless Horticulture item artwork 0.0.3 for Minecraft 26.3",
 }
 
+BLUEPRINT_GUIDE = WIKI + "/mods/grand-workshop/#workshop-blueprints"
 LIMESTONE_GUIDE = WIKI + "/mods/carry-quarry/#limestone-restoration"
 APPLIANCE_ICONS_GUIDE = WIKI + "/mods/grand-workshop-hearthworks/#appliance-inventory-icons"
 APPLIANCE_ICONS_PRIORITY = "Move Appliance Icons above Fabric Mods in Resource Packs, then select Done."
@@ -487,7 +488,7 @@ def with_source_platforms(f, file_index):
 def workshop_editions(file, file_index):
     """Keep the same edition rules on the project page and in exact homepage searches."""
     project, _ = file_index[file["id"]]
-    if project["id"] != 1700306 or file["role"] not in ("Primary", "Source"):
+    if project["id"] != 1700306 or file["role"] not in ("Primary", "Source", "Data pack"):
         return []
     if file.get("sharedWorkshopEditions"):
         return file["sharedWorkshopEditions"]
@@ -1698,13 +1699,34 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             pack_link += (f'<p>Put the ZIP in your client’s <code>resourcepacks/</code> folder. In Resource Packs, '
                           f'move Appliance Icons above Mod Resources and choose Done. '
                           f'<a href="{APPLIANCE_ICONS_GUIDE}">Appliance Icons guide</a></p>')
-    if data_id := f.get("optionalDataPackId"):
+    if file_owner["id"] == 1700306 and (data_id := f.get("optionalDataPackId")):
+        owner, world_pack = file_index[data_id]
+        assert owner["id"] == 1700306 and world_pack["role"] == "Data pack" and world_pack["workshopBlueprints"]
+        assert role == "Primary" and f["edition"] == "Complete"
+        assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
+        setup = f'?mc={games[0]}&loader={loaders[0]}&edition=Complete&file={f["id"]}'
+        blueprint_link = BLUEPRINT_GUIDE.replace("#", setup + "#")
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Workshop Blueprints</a> · '
+                      f'Optional world data pack for Complete. <a href="{h(blueprint_link)}">Setup and recipes</a></p>')
+    elif data_id := f.get("optionalDataPackId"):
         owner, world_pack = file_index[data_id]
         assert owner["id"] == 1720494 and world_pack["role"] == "Data pack"
         assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
         pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Limestone Restoration</a> · '
                       f'Optional data pack for the world host. <a href="{LIMESTONE_GUIDE}">How to install</a></p>')
-    if role == "Data pack":
+    if role == "Data pack" and file_owner["id"] == 1700306:
+        assert f["workshopBlueprints"] and f["edition"] == "Complete"
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        listed = " / ".join(f["curseForgeLoaders"]) + " " + ", ".join(f["curseForgeGameVersions"])
+        pack_link += ('<p>Workshop Blueprints requires Grand Workshop Complete. It adds 32 lamp recipes, gives storage '
+                      'pieces distinct layouts and adds unlocks for 384 existing stonecutter recipes. Skip this pack on '
+                      'Core or separate collections.</p>'
+                      '<p>The world host backs up the save and puts one matching Blueprints ZIP, still closed, in the '
+                      'world’s <code>datapacks/</code> folder. Joining players skip this ZIP. '
+                      f'CurseForge lists {h(listed)}. We checked the files offline. In-game recipes are untested. '
+                      f'<a href="{BLUEPRINT_GUIDE}">Choose a file and view crafting layouts</a></p>')
+    elif role == "Data pack":
         assert f["limestoneRestoration"] and file_owner["id"] == 1720494
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
         compatibility = ""

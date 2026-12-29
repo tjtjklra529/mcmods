@@ -179,6 +179,25 @@ const launchAdvice=(()=>{
         body=name+' belongs on the player’s client. Try a server copy without this client mod before installing any extra libraries.';
         return {title,body,line,links};
       }
+      // Core lacks the collections required by Complete. A separate collection
+      // is an option only if its exact game and loader have a published Core pair.
+      const nested = mod === 'grandworkshop' && data.keys.bundled[dep] === workshop;
+      const needsCore = dep === 'grandworkshop' && data.keys.bundled[mod] === workshop;
+      if ((nested || needsCore) && (kind === 'missing' || kind === 'version')) {
+        const standalone = needsCore && id !== workshop && route(data,env,id,'mod');
+        if (!standalone?.files?.length) {
+          const collection = (nested ? dep : mod).slice(3);
+          const title = collection.charAt(0).toUpperCase()+collection.slice(1)+' in Grand Workshop';
+          const all = route(data,env,workshop,'complete');
+          const body = all?.files?.length
+            ? (nested ? 'Complete needs its bundled collection. Core alone cannot supply it. ' :
+                'There is no standalone collection and Core pair here for this game and loader. ') +
+              'Back up your world. In a copy of the profile use one matching Complete JAR with its required libraries. ' +
+              'Remove separate Workshop Core and collection JARs from that copy.'
+            : 'Check the Minecraft version and loader before replacing any files. Keep Complete separate from Core and individual collections.';
+          return {title,body,line,links:all?.files?.length ? [all] : []};
+        }
+      }
       if(kind==='duplicate') {
         title='Two copies of '+name;
         body=isWorkshop?'Grand Workshop Complete already includes its collections. In a copy of the profile, keep Complete alone or use Core with separate collections. Check for older copies with different filenames too.':

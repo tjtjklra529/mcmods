@@ -9,6 +9,13 @@
   const byId = key => byKey.get(key);
   const families=new Map(pieces.map(p=>[p.slug,p.family]));
   const supports=(f,p)=>p.method==='grid'?f.grid:p.method==='hearth'&&f.hearth;
+  function blueprint(file,p) {
+    if (!file || !p || (p.method !== 'table' && p.method !== 'grid' && p.method !== 'hearth') || supports(file,p)) return null;
+    const url = new URL('https://wiki.mcmods.esmp.app/mods/grand-workshop/');
+    url.search = new URLSearchParams({mc:file.game,loader:file.loader,edition:'Complete',file:file.id,blueprint:p.id});
+    url.hash = 'workshop-blueprints';
+    return url.href;
+  }
   const title=p=>p.material+' '+p.design;
   // Match by the English item name, even if only one variant is on the list.
   const counts=new Map();
@@ -169,6 +176,7 @@
     $('piece-project').href = '/projects/grand-workshop/?edition=Complete'+(valid ? '#file-'+file.id : '');
     $('piece-plan').hidden = !valid || !file.current;
     $('piece-install').removeAttribute('href');
+    $('problem').replaceChildren();
     if (!valid) {
       for(const id of ['download','guide','requirements','newer','open-room'])$(id).removeAttribute('href');
       if (list) list(null,null,null,false);
@@ -220,6 +228,14 @@
     const duplicate=pieces.filter(o=>o.material===p.material&&o.method===p.method&&o.extras.join()===extra.join()).length;
     $('problem').textContent=shaped||stone?'':p.method==='table'?'Select this fixture at the worktable. It has no separate crafting or stonecutter recipe.':
       'On this file, '+duplicate+' pieces share the same crafting ingredients. Changing their positions won’t pick the result. Use the worktable to make the '+name+'.';
+    const link=blueprint(file,p);
+    if (link) {
+      $('problem').append(' If your world uses the optional Workshop Blueprints data pack, you can also ');
+      const recipe=make($('problem'),'a','craft this piece with a grid');
+      recipe.dataset.blueprint=p.id;
+      recipe.href=link;
+      $('problem').append('.');
+    }
     $('how').textContent=shaped||stone?'Or use the '+p.table:'For one '+name;
     $('ingredients').replaceChildren();
     for(const ingredient of [material,...extra])make($('ingredients'),'li','1 × '+ingredient);

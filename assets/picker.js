@@ -74,7 +74,7 @@
       const details = document.createElement('details'), summary = document.createElement('summary');
       const info = file.dataPack, help = document.createElement('p');
       details.className = 'pick-world';
-      summary.textContent = 'Optional world data pack · Limestone Restoration';
+      summary.textContent = 'Optional world data pack · ' + (project.route === '/projects/grand-workshop/' ? 'Workshop Blueprints' : 'Limestone Restoration');
       help.textContent = info.hint;
       details.append(summary, help, linkList([[info.name, info.url]], 'pick-world-links'));
       files.append(details);

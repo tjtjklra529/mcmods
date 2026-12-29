@@ -46,7 +46,9 @@ for (const [loader,previous,core,version,runtime,extra] of [
   assert.deepEqual(plan.builds[n].required,loader==='Fabric' ? [8882089] : []);
   assert.deepEqual(plan.historicalRequirements[previous],plan.builds[n].required);
   assert.deepEqual(plan.builds[n].optional,[]);
-  assert(!Object.keys(jar).some(k=>k.endsWith('PackId')));
+  assert.deepEqual(Object.keys(jar).filter(k=>k.endsWith('PackId')),['optionalDataPackId']);
+  assert(plan.dataPacks[jar.optionalDataPackId].companions.includes(n));
+  assert.equal(plan.dataPacks[jar.optionalDataPackId].project,1700306);
   assert.equal(plan.history[previous].key,complete);
   assert(!plan.pins[previous] && !plan.ownerByFile[src.id]);
   assert.deepEqual(plan.pins[n],[jar.bytes,jar.sha256]);

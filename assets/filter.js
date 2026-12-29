@@ -387,7 +387,7 @@
   function fileRequest(words, explicitRelease, extras) {
     const source = words.some(w => w === 'source' || w === 'sources');
     const world = (words.includes('data') && words.includes('pack')) || words.includes('datapack') ||
-      (words.includes('limestone') && words.includes('restoration'));
+      (words.includes('limestone') && words.includes('restoration')) || words.includes('blueprints');
     const hud = words.includes('hud');
     const boss = words.includes('boss') && !hud;
     const version = explicitRelease || words.find(w => releases.has(w) &&
@@ -397,6 +397,9 @@
       if (extras && role !== 'Optional client HUD' && role !== 'Resource pack') return false;
       if (source && role !== 'Source') return false;
       if (world && role !== 'Data pack') return false;
+      // The data pack has its own release number. Do not substitute it for a requested mod version.
+      if (version && role === 'Data pack' && !world && remaining.length &&
+          form.elements.namedItem('role')?.value !== 'Data pack') return false;
       if (!source && hud && role !== 'Optional client HUD') return false;
       // The HUD can share a release number with the boss, but cannot spawn it.
       if (boss && (role === 'Optional client HUD' || (role === 'Source' && search.includes('hud')))) return false;
@@ -474,7 +477,8 @@
       if (role === 'Data pack') {
         const note = document.createElement('p');
         note.textContent = 'Only the world host puts one matching ZIP in the world’s datapacks/ folder. Joining players skip it.';
-        if (platforms.some(([game]) => game === '26.3')) note.textContent += ' Skip mod file #9025143.';
+        if (project.id === 1700306) note.textContent += ' Requires Grand Workshop Complete.';
+        if (project.id === 1720494 && platforms.some(([game]) => game === '26.3')) note.textContent += ' Skip mod file #9025143.';
         description.append(note);
       }
       description.append(details);

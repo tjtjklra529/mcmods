@@ -72,7 +72,7 @@ assert.deepEqual(visibleFiles(), workshop.files.filter(f => f.edition === 'Core'
   f.gameVersions.includes('1.20.1') && f.loaders.includes('Forge')).map(f => f.id).sort((a,b) => a-b));
 let downloadChecks = 0, filterChecks = 0;
 for (const [game, loader] of pairs.values()) {
-  const matches = workshop.files.filter(f => f.gameVersions.includes(game) && byLoader(f,loader));
+  const matches = workshop.files.filter(f => f.staticPlatforms ? f.staticPlatforms.some(([g,l])=>g===game && l===loader) : f.gameVersions.includes(game) && byLoader(f,loader));
   for (const query of ['', 'Grand Workshop Core', 'Grand Workshop Complete']) {
     select(home, {q: query, game, loader});
     for (const [edition, button] of Object.entries(installers)) {

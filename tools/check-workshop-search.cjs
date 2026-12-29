@@ -14,6 +14,11 @@ const route = 'projects/grand-workshop/';
 const stats = {indexed:0, sources:0, shared:0, packs:0, unlabelled:0, oldNames:0, searches:0, rejected:0, restored:0};
 function editions(file) {
   if (file.role === 'Resource pack') return [];
+  if (file.role === 'Data pack') {
+    assert.equal(file.edition,'Complete');
+    assert.equal(files.get(file.parentId).edition,'Complete');
+    return ['Complete'];
+  }
   if (file.role === 'Source') {
     const parent = files.get(file.parentId);
     assert.equal(parent.role, 'Primary');

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-29T21:13:02.971305+00:00",
+  "checkedAt": "2026-12-29T21:41:33.681825+00:00",
   "counts": {
     "projects": 18,
-    "files": 801,
+    "files": 805,
     "primaryFiles": 590,
-    "additionalFiles": 211
+    "additionalFiles": 215
   },
   "projects": [
     {
@@ -13285,6 +13285,376 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop/",
       "files": [
         {
+          "id": 10719729,
+          "name": "Workshop Blueprints 0.0.1 · Complete world data pack · 1.21.4 to 26.3",
+          "filename": "grand-workshop-blueprints-0.0.1-mc1.21.4-26.3.zip",
+          "channel": "Release",
+          "date": "2026-12-29T21:36:37+00:00",
+          "bytes": 68023,
+          "sha256": "bf957e2788c841381d87631b9aae35d3ba030f78395f09e33721693bcf67add9",
+          "gameVersions": [
+            "1.21.4",
+            "1.21.6",
+            "1.21.7",
+            "1.21.8",
+            "1.21.11",
+            "26.1",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric",
+            "NeoForge"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "edition": "Complete",
+          "parentId": 10717761,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10719729",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10719729",
+          "cdnUrl": "https://edge.forgecdn.net/files/10719/729/grand-workshop-blueprints-0.0.1-mc1.21.4-26.3.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 25",
+            "26.3"
+          ],
+          "curseForgeGameVersions": [
+            "26.3"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21.4",
+              "Fabric"
+            ],
+            [
+              "1.21.6",
+              "Fabric"
+            ],
+            [
+              "1.21.7",
+              "Fabric"
+            ],
+            [
+              "1.21.8",
+              "Fabric"
+            ],
+            [
+              "1.21.11",
+              "Fabric"
+            ],
+            [
+              "26.1",
+              "Fabric"
+            ],
+            [
+              "26.1.2",
+              "Fabric"
+            ],
+            [
+              "26.2",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "NeoForge"
+            ]
+          ],
+          "workshopBlueprints": "1.21.4-26.3",
+          "compatibleModFileIds": [
+            8909908,
+            8910554,
+            9061072,
+            9127142,
+            9127153,
+            9127722,
+            9127836,
+            9127897,
+            9127979,
+            9748130,
+            9854489,
+            9854534,
+            9854603,
+            9854610,
+            9854618,
+            9854621,
+            9861462,
+            9861784,
+            9861916,
+            9967528,
+            9967530,
+            9969021,
+            9969159,
+            9969186,
+            9969187,
+            9969188,
+            9969190,
+            10253738,
+            10256652,
+            10717763
+          ],
+          "checkedAt": "2026-12-29T21:41:33.681825+00:00"
+        },
+        {
+          "id": 10719727,
+          "name": "Workshop Blueprints 0.0.1 · Complete world data pack · 1.21, 1.21.1",
+          "filename": "grand-workshop-blueprints-0.0.1-mc1.21-1.21.1.zip",
+          "channel": "Release",
+          "date": "2026-12-29T21:36:36+00:00",
+          "bytes": 69504,
+          "sha256": "1e3b14667863400b3e9d8986a68a20471a0e62212e4d4668fb2dfb1483b47b0a",
+          "gameVersions": [
+            "1.21",
+            "1.21.1"
+          ],
+          "loaders": [
+            "Fabric",
+            "Forge",
+            "NeoForge",
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "edition": "Complete",
+          "parentId": 10268495,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10719727",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10719727",
+          "cdnUrl": "https://edge.forgecdn.net/files/10719/727/grand-workshop-blueprints-0.0.1-mc1.21-1.21.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 21",
+            "1.21.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.21.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21",
+              "Fabric"
+            ],
+            [
+              "1.21",
+              "Forge"
+            ],
+            [
+              "1.21",
+              "NeoForge"
+            ],
+            [
+              "1.21",
+              "Quilt"
+            ],
+            [
+              "1.21.1",
+              "Fabric"
+            ],
+            [
+              "1.21.1",
+              "Forge"
+            ],
+            [
+              "1.21.1",
+              "NeoForge"
+            ],
+            [
+              "1.21.1",
+              "Quilt"
+            ]
+          ],
+          "workshopBlueprints": "1.21-1.21.1",
+          "compatibleModFileIds": [
+            9061324,
+            9061352,
+            9127287,
+            9127298,
+            9364942,
+            9365490,
+            9854565,
+            9854600,
+            9855934,
+            9857558,
+            9858236,
+            9968410,
+            9968887,
+            9968896,
+            9969015,
+            9969131,
+            10018879,
+            10023312,
+            10024511,
+            10226494,
+            10266772,
+            10268003,
+            10269135,
+            10269615
+          ],
+          "checkedAt": "2026-12-29T21:41:33.681825+00:00"
+        },
+        {
+          "id": 10719724,
+          "name": "Workshop Blueprints 0.0.1 · Complete world data pack · 1.20.1, 1.20.3, 1.20.4",
+          "filename": "grand-workshop-blueprints-0.0.1-mc1.20.1-1.20.4.zip",
+          "channel": "Release",
+          "date": "2026-12-29T21:36:35+00:00",
+          "bytes": 75375,
+          "sha256": "268230640fe2928c9a2f9592d87526a943cd502fc8e2369ff63853b1ec57d52f",
+          "gameVersions": [
+            "1.20.1",
+            "1.20.3",
+            "1.20.4"
+          ],
+          "loaders": [
+            "Fabric",
+            "Forge",
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "edition": "Complete",
+          "parentId": 10705756,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10719724",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10719724",
+          "cdnUrl": "https://edge.forgecdn.net/files/10719/724/grand-workshop-blueprints-0.0.1-mc1.20.1-1.20.4.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.20.4"
+          ],
+          "curseForgeGameVersions": [
+            "1.20.4"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "staticPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.1",
+              "Forge"
+            ],
+            [
+              "1.20.1",
+              "Quilt"
+            ],
+            [
+              "1.20.3",
+              "Fabric"
+            ],
+            [
+              "1.20.4",
+              "Fabric"
+            ]
+          ],
+          "workshopBlueprints": "1.20.1-1.20.4",
+          "compatibleModFileIds": [
+            9061379,
+            9127303,
+            9127408,
+            9127425,
+            9355025,
+            9355291,
+            9364749,
+            9854561,
+            9854608,
+            9854616,
+            9855371,
+            9858867,
+            9968235,
+            9968893,
+            9969126,
+            9969171,
+            9969181,
+            9977827,
+            10705772
+          ],
+          "checkedAt": "2026-12-29T21:41:33.681825+00:00"
+        },
+        {
+          "id": 10719722,
+          "name": "Workshop Blueprints 0.0.1 · Complete world data pack · 1.19.2",
+          "filename": "grand-workshop-blueprints-0.0.1-mc1.19.2.zip",
+          "channel": "Release",
+          "date": "2026-12-29T21:36:32+00:00",
+          "bytes": 75008,
+          "sha256": "452137bfb7091a141c747d998c9556847e8ca891a437facb886ffe6facb62c0c",
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "edition": "Complete",
+          "parentId": 10707256,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10719722",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10719722",
+          "cdnUrl": "https://edge.forgecdn.net/files/10719/722/grand-workshop-blueprints-0.0.1-mc1.19.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.19.2"
+          ],
+          "curseForgeGameVersions": [
+            "1.19.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "staticPlatforms": [
+            [
+              "1.19.2",
+              "Fabric"
+            ]
+          ],
+          "workshopBlueprints": "1.19.2",
+          "compatibleModFileIds": [
+            9127597,
+            9366577,
+            9854571,
+            9969179
+          ],
+          "checkedAt": "2026-12-29T21:41:33.681825+00:00"
+        },
+        {
           "id": 10717855,
           "name": "Editable source for Grand Workshop Complete 0.0.4 on NeoForge 26.3",
           "filename": "grand-workshop-complete-neoforge-mc26.3-0.0.4-sources.zip",
@@ -13402,7 +13772,8 @@
             "gw_terraces"
           ],
           "sourceFileId": 10717855,
-          "installGuide": "/mods/grand-workshop/#neoforge-on-minecraft-26-3"
+          "installGuide": "/mods/grand-workshop/#neoforge-on-minecraft-26-3",
+          "optionalDataPackId": 10719729
         },
         {
           "id": 10717761,
@@ -13478,7 +13849,8 @@
             "gw_terraces"
           ],
           "sourceFileId": 10717854,
-          "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-26-3"
+          "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-26-3",
+          "optionalDataPackId": 10719729
         },
         {
           "id": 10707333,
@@ -13581,7 +13953,8 @@
             "gw_terraces"
           ],
           "sourceFileId": 10707333,
-          "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-1-19-2"
+          "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-1-19-2",
+          "optionalDataPackId": 10719722
         },
         {
           "id": 10705824,
@@ -13711,7 +14084,8 @@
             "gw_terraces"
           ],
           "sourceFileId": 10705824,
-          "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-1-20-3"
+          "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-1-20-3",
+          "optionalDataPackId": 10719724
         },
         {
           "id": 10705756,
@@ -13787,7 +14161,8 @@
             "gw_terraces"
           ],
           "sourceFileId": 10705818,
-          "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-1-20-4"
+          "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-1-20-4",
+          "optionalDataPackId": 10719724
         },
         {
           "id": 10269619,
@@ -13890,7 +14265,8 @@
             "gw_terraces"
           ],
           "installGuide": "/mods/grand-workshop/#quilt-on-minecraft-1-21",
-          "sourceFileId": 10269619
+          "sourceFileId": 10269619,
+          "optionalDataPackId": 10719727
         },
         {
           "id": 10269146,
@@ -13993,7 +14369,8 @@
             "gw_terraces"
           ],
           "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-1-21",
-          "sourceFileId": 10269146
+          "sourceFileId": 10269146,
+          "optionalDataPackId": 10719727
         },
         {
           "id": 10268579,
@@ -14097,7 +14474,8 @@
           ],
           "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-1-21-1",
           "sourceFileId": 10268579,
-          "worktableNamesPackId": 9978055
+          "worktableNamesPackId": 9978055,
+          "optionalDataPackId": 10719727
         },
         {
           "id": 10268033,
@@ -14200,7 +14578,8 @@
             "gw_terraces"
           ],
           "installGuide": "/mods/grand-workshop/#quilt-on-minecraft-1-21-1",
-          "sourceFileId": 10268033
+          "sourceFileId": 10268033,
+          "optionalDataPackId": 10719727
         },
         {
           "id": 10266826,
@@ -14292,7 +14671,8 @@
             "gw_terraces"
           ],
           "installGuide": "/mods/grand-workshop/#neoforge-on-minecraft-1-21",
-          "sourceFileId": 10266826
+          "sourceFileId": 10266826,
+          "optionalDataPackId": 10719727
         },
         {
           "id": 10256707,
@@ -14390,7 +14770,8 @@
             "gw_stonework",
             "gw_storage",
             "gw_terraces"
-          ]
+          ],
+          "optionalDataPackId": 10719729
         },
         {
           "id": 10254387,
@@ -14488,7 +14869,8 @@
             "gw_stonework",
             "gw_storage",
             "gw_terraces"
-          ]
+          ],
+          "optionalDataPackId": 10719729
         },
         {
           "id": 10228927,
@@ -14674,7 +15056,8 @@
           ],
           "sharedWorkshopSourceId": 10226519,
           "sourceFileId": 10226519,
-          "signedEditableSourceId": 10226519
+          "signedEditableSourceId": 10226519,
+          "optionalDataPackId": 10719727
         },
         {
           "id": 10226483,
@@ -14929,7 +15312,8 @@
           ],
           "sharedWorkshopSourceId": 10225937,
           "sourceFileId": 10225937,
-          "signedEditableSourceId": 10225937
+          "signedEditableSourceId": 10225937,
+          "optionalDataPackId": 10719727
         },
         {
           "id": 10024496,
@@ -15103,7 +15487,8 @@
               "modId": 306612,
               "relationType": 3
             }
-          ]
+          ],
+          "optionalDataPackId": 10719727
         },
         {
           "id": 10023252,
@@ -15238,7 +15623,8 @@
           "edition": "Complete",
           "runtimeVersion": "Forge 52.1.20",
           "distinctApplianceRecipes": 16,
-          "sha256": "d841cff2703d5393dd61030313b045e5dd90d204074cbc27145fd7af62ab4489"
+          "sha256": "d841cff2703d5393dd61030313b045e5dd90d204074cbc27145fd7af62ab4489",
+          "optionalDataPackId": 10719727
         },
         {
           "id": 10018637,
@@ -15714,7 +16100,8 @@
           "sourceFileId": 9979413,
           "distinctApplianceRecipes": 16,
           "porterToolboxPackId": 10018637,
-          "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-forge-1-20-1"
+          "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-forge-1-20-1",
+          "optionalDataPackId": 10719724
         },
         {
           "id": 9969375,
@@ -15937,7 +16324,8 @@
           "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9969188,
@@ -15985,7 +16373,8 @@
           "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9969187,
@@ -16035,7 +16424,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
           "porterToolboxPackId": 10228927,
-          "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21-11"
+          "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21-11",
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9969186,
@@ -16083,7 +16473,8 @@
           "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9969181,
@@ -16131,7 +16522,8 @@
           "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "optionalDataPackId": 10719724
         },
         {
           "id": 9969179,
@@ -16180,7 +16572,8 @@
           "germanNamesPackId": 9982455,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "optionalDataPackId": 10719722
         },
         {
           "id": 9969171,
@@ -16228,7 +16621,8 @@
           "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "optionalDataPackId": 10719724
         },
         {
           "id": 9969159,
@@ -16276,7 +16670,8 @@
           "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9969131,
@@ -16326,7 +16721,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
           "porterToolboxPackId": 10226368,
-          "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21"
+          "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21",
+          "optionalDataPackId": 10719727
         },
         {
           "id": 9969126,
@@ -16375,7 +16771,8 @@
           "germanNamesPackId": 9982383,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "optionalDataPackId": 10719724
         },
         {
           "id": 9969021,
@@ -16423,7 +16820,8 @@
           "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9969015,
@@ -16474,7 +16872,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
           "porterToolboxPackId": 10226368,
-          "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21"
+          "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21",
+          "optionalDataPackId": 10719727
         },
         {
           "id": 9968896,
@@ -16520,7 +16919,8 @@
           ],
           "edition": "Complete",
           "runtimeVersion": "Quilt Loader 0.30.2",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "optionalDataPackId": 10719727
         },
         {
           "id": 9968893,
@@ -16566,7 +16966,8 @@
           ],
           "edition": "Complete",
           "runtimeVersion": "Quilt Loader 0.30.2",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "optionalDataPackId": 10719724
         },
         {
           "id": 9968887,
@@ -16603,7 +17004,8 @@
           "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "NeoForge 21.1.267",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "optionalDataPackId": 10719727
         },
         {
           "id": 9968410,
@@ -16640,7 +17042,8 @@
           "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Forge 52.1.20",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "optionalDataPackId": 10719727
         },
         {
           "id": 9968235,
@@ -16677,7 +17080,8 @@
           "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "Forge 47.4.28",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "optionalDataPackId": 10719724
         },
         {
           "id": 9967530,
@@ -16714,7 +17118,8 @@
           "worktableNamesPackId": 9978055,
           "edition": "Complete",
           "runtimeVersion": "NeoForge 26.3.0.118",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9967528,
@@ -16763,7 +17168,8 @@
           "germanNamesPackId": 9982383,
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9861917,
@@ -16852,7 +17258,8 @@
             "26.3"
           ],
           "edition": "Complete",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9861784,
@@ -16887,7 +17294,8 @@
             "26.3"
           ],
           "edition": "Complete",
-          "runtimeVersion": "NeoForge 26.3.0.118"
+          "runtimeVersion": "NeoForge 26.3.0.118",
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9861782,
@@ -16954,7 +17362,8 @@
             "Server",
             "26.3"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9861459,
@@ -17021,7 +17430,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "runtimeVersion": "Forge 47.4.28"
+          "runtimeVersion": "Forge 47.4.28",
+          "optionalDataPackId": 10719724
         },
         {
           "id": 9858853,
@@ -17092,7 +17502,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "runtimeVersion": "Forge 52.1.20"
+          "runtimeVersion": "Forge 52.1.20",
+          "optionalDataPackId": 10719727
         },
         {
           "id": 9858219,
@@ -17198,7 +17609,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "runtimeVersion": "NeoForge 21.1.267"
+          "runtimeVersion": "NeoForge 21.1.267",
+          "optionalDataPackId": 10719727
         },
         {
           "id": 9855934,
@@ -17240,7 +17652,8 @@
             "Quilt"
           ],
           "edition": "Complete",
-          "runtimeVersion": "Quilt Loader 0.30.2"
+          "runtimeVersion": "Quilt Loader 0.30.2",
+          "optionalDataPackId": 10719727
         },
         {
           "id": 9855933,
@@ -17329,7 +17742,8 @@
             "Quilt"
           ],
           "edition": "Complete",
-          "runtimeVersion": "Quilt Loader 0.30.2"
+          "runtimeVersion": "Quilt Loader 0.30.2",
+          "optionalDataPackId": 10719724
         },
         {
           "id": 9855369,
@@ -17418,7 +17832,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9854620,
@@ -17506,7 +17921,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9854617,
@@ -17594,7 +18010,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10719724
         },
         {
           "id": 9854613,
@@ -17682,7 +18099,8 @@
             "26.1"
           ],
           "edition": "Complete",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9854609,
@@ -17770,7 +18188,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10719724
         },
         {
           "id": 9854605,
@@ -17858,7 +18277,8 @@
             "26.1.2"
           ],
           "edition": "Complete",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9854602,
@@ -17946,7 +18366,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10719727
         },
         {
           "id": 9854599,
@@ -18034,7 +18455,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10719722
         },
         {
           "id": 9854569,
@@ -18123,7 +18545,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10719727
         },
         {
           "id": 9854564,
@@ -18212,7 +18635,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10719724
         },
         {
           "id": 9854559,
@@ -18301,7 +18725,8 @@
             "26.2"
           ],
           "edition": "Complete",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9854533,
@@ -18389,7 +18814,8 @@
             "1.21.11"
           ],
           "edition": "Complete",
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9854467,
@@ -18474,7 +18900,8 @@
             "Server",
             "26.3"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9748126,
@@ -18591,7 +19018,8 @@
             "1.19.2",
             "Server"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719722
         },
         {
           "id": 9365497,
@@ -18669,7 +19097,8 @@
             "Fabric",
             "Server"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719727
         },
         {
           "id": 9364943,
@@ -18747,7 +19176,8 @@
             "1.21.1",
             "Server"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719727
         },
         {
           "id": 9364761,
@@ -18831,7 +19261,8 @@
             "1.20.1",
             "Server"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719724
         },
         {
           "id": 9355300,
@@ -18909,7 +19340,8 @@
             "1.20.3",
             "Server"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719724
         },
         {
           "id": 9355054,
@@ -18987,7 +19419,8 @@
             "1.20.4",
             "Server"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719724
         },
         {
           "id": 9127987,
@@ -19065,7 +19498,8 @@
             "Server",
             "26.1"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9127930,
@@ -19143,7 +19577,8 @@
             "Server",
             "26.1.2"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9127843,
@@ -19221,7 +19656,8 @@
             "Server",
             "26.2"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9127724,
@@ -19299,7 +19735,8 @@
             "Server",
             "26.3"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9127605,
@@ -19377,7 +19814,8 @@
             "1.19.2",
             "Server"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719722
         },
         {
           "id": 9127436,
@@ -19455,7 +19893,8 @@
             "1.20.4",
             "Server"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719724
         },
         {
           "id": 9127422,
@@ -19533,7 +19972,8 @@
             "1.20.3",
             "Server"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719724
         },
         {
           "id": 9127308,
@@ -19611,7 +20051,8 @@
             "1.20.1",
             "Server"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719724
         },
         {
           "id": 9127300,
@@ -19689,7 +20130,8 @@
             "1.21.1",
             "Server"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719727
         },
         {
           "id": 9127296,
@@ -19767,7 +20209,8 @@
             "Fabric",
             "Server"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719727
         },
         {
           "id": 9127156,
@@ -19845,7 +20288,8 @@
             "1.21.6",
             "Server"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9127147,
@@ -19923,7 +20367,8 @@
             "1.21.4",
             "Server"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719729
         },
         {
           "id": 9061532,
@@ -20118,7 +20563,8 @@
             "1.20.1",
             "Server"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719724
         },
         {
           "id": 9061352,
@@ -20157,7 +20603,8 @@
             "Fabric",
             "Server"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719727
         },
         {
           "id": 9061324,
@@ -20196,7 +20643,8 @@
             "1.21.1",
             "Server"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719727
         },
         {
           "id": 9061072,
@@ -20235,7 +20683,8 @@
             "Server",
             "1.21.11"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719729
         },
         {
           "id": 8910554,
@@ -20274,7 +20723,8 @@
             "Server",
             "26.3"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719729
         },
         {
           "id": 8909908,
@@ -20313,7 +20763,8 @@
             "Server",
             "26.3"
           ],
-          "edition": "Complete"
+          "edition": "Complete",
+          "optionalDataPackId": 10719729
         },
         {
           "id": 8909449,

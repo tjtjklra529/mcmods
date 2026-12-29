@@ -21,9 +21,9 @@ const groups=[
 const packs=groups.map(([ids])=>files.find(f=>f.parentId===ids[0] && f.role==='Data pack'));
 const packIDs=packs.map(f=>f.id), sorted=values=>[...values].sort((a,b)=>a-b);
 assert.equal(new Set(packIDs).size,4);
-assert.deepEqual(sorted(Object.keys(plan.dataPacks).map(Number)),sorted(packIDs));
-assert.equal(projects.flatMap(p=>p.files).filter(f=>f.optionalDataPackId).length,39);
-assert.equal(projects.flatMap(p=>p.files).filter(f=>f.role==='Data pack').length,4);
+assert.deepEqual(sorted(Object.values(plan.dataPacks).filter(f=>f.project===owner).map(f=>f.id)),sorted(packIDs));
+assert.equal(files.filter(f=>f.optionalDataPackId).length,39);
+assert.equal(files.filter(f=>f.role==='Data pack').length,4);
 const errors=[], tick=()=>new Promise(resolve=>setImmediate(resolve));
 const counts={ids:packIDs,current:0,archived:0,playerLists:0,serverLists:0,exact:0,conflicts:0,profiles:0,recognized:0,realArchives:!!archives};
 function open(page, query, scripts){
@@ -143,12 +143,13 @@ async function run(){
     for (const row of matches){
       assert.match(row.textContent,/world host/);
       assert.match(row.textContent,/datapacks\//);
-      assert.equal(row.querySelector('a.button').href,file(Number(row.dataset.fileMatch)).downloadUrl);
+      assert.equal(row.querySelector('a.button').href,plan.dataPacks[row.dataset.fileMatch].url);
     }
   }
   search('q=limestone+restoration', packIDs);
-  search('q=data+pack', packIDs);
-  search('q=datapack&game=1.20.1&loader=Forge',[packs[1].id]);
+  const worlds=Object.values(plan.dataPacks);
+  search('q=data+pack',worlds.map(f=>f.id));
+  search('q=datapack&game=1.20.1&loader=Forge',worlds.filter(p=>p.platforms.some(([g,l])=>g==='1.20.1'&&l==='Forge')).map(p=>p.id));
   search('q=limestone+restoration&game=1.20.4&loader=Forge',[]);
   search('q=limestone+restoration&game=1.21&loader=Quilt',[]);
   search('q=limestone+restoration&game=1.21.1&loader=Quilt',[packs[2].id]);

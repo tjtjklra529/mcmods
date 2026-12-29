@@ -60,6 +60,9 @@ def build(plan, index, site):
         f = index[number][1]
         if site['RELEASE_DIGESTS'][str(number)] != recipes['sha256'][str(number)]:
             raise ValueError(f'Check the recipes in Complete #{number}')
+        pack = plan['dataPacks'].get(f.get('optionalDataPackId'))
+        if not pack or pack['project'] != 1700306 or number not in pack['companions']:
+            raise ValueError(f'Check the Workshop Blueprints link for Complete #{number}')
         game, = f['gameVersions']
         loader, = f['loaders']
         grid = number in recipes['grids']
