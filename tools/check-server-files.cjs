@@ -10,7 +10,10 @@ const {items, combined} = data.serverFiles;
 const actual = extraCatalog(data), primary = catalog(data);
 const records = [...Object.values(items), ...combined];
 const slugs = {c:'cinder-tyrant-server-edition', h:'heedless-horticulture-server-edition', u:'useful-stuff-server-tools'};
-assert.equal(primary.index.size, 604);
+// Compare the client set by ID so an unrelated mod release cannot invalidate this check.
+const clients = new Set([data.ownerByFile, data.libraries, data.extras].flatMap(group => Object.keys(group).map(Number)));
+assert.deepEqual(new Set(primary.index.keys()), clients);
+assert.deepEqual(new Set(Object.keys(primary.pins).map(Number)), clients);
 assert.equal(records.length, 107);
 assert.equal(Object.keys(actual.pins).length, 88);
 assert.equal(setup.plans.length, 48);

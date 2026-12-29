@@ -1,6 +1,7 @@
 """Publish only the same downloads used by the catalog cards and exact server plans."""
 import hashlib
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -11,6 +12,31 @@ def asset(extension):
     name = "assets/picker." + extension
     rev = hashlib.sha256((ROOT / name).read_text(encoding="utf-8").encode()).hexdigest()[:12]
     return "/" + name + "?v=" + rev
+
+
+def required_files(file, index, relations):
+    """Keep the per-release pins, including APIs that differ at the same game version."""
+    links = {}
+    core = False
+    for dep in file.get("dependencies") or []:
+        if str(dep.get("relation", "")).lower() not in relations:
+            continue
+        label, target, key = dep["fileLabel"], dep["fileUrl"], dep["fileId"]
+        if dep["projectId"] == 1700306:
+            core = True
+            # Use the same tested worktable name fix as the full install instructions.
+            if file["id"] in (9975843, 9971993, 9982022) and key == 9858219:
+                key = 10018941
+                owner, english = index[key]
+                assert owner["id"] == dep["projectId"] and english["edition"] == "Core"
+                assert english["runtimeVersion"] == file["runtimeVersion"] == "Forge 52.1.20"
+                label, target = label + " (English r1)", english["pageUrl"]
+        if (not label.strip() or dep.get("filesByGame") or not isinstance(key, int)
+                or not re.fullmatch(r"https://www\.curseforge\.com/minecraft/mc-mods/[a-z0-9-]+/files/" + str(key), target)
+                or target != dep["pageUrl"] + "/files/" + str(key)):
+            raise ValueError(f'Check version-specific requirement for {file["id"]}')
+        links[key] = [label, target]
+    return list(links.values()), core
 
 
 def choices(projects, index, env):
@@ -31,9 +57,13 @@ def choices(projects, index, env):
             if (addr.scheme != "https" or addr.netloc != "www.curseforge.com" or
                     not addr.path.endswith("/download/" + str(file["id"])) or addr.query or addr.fragment):
                 raise ValueError(f'Unrecognized download for {file["id"]}')
-            project["files"][file["id"]] = dict(url=file["downloadUrl"], name=file["filename"],
-                channel=file["channel"], needs=any(str(dep.get("relation", "")).lower() in env['REQUIRED_RELATIONS']
-                                                   for dep in file.get("dependencies") or []))
+            links, core = required_files(file, index, env["REQUIRED_RELATIONS"])
+            item = dict(url=file["downloadUrl"], name=file["filename"], channel=file["channel"], needs=bool(links))
+            if links:
+                item["requires"] = links
+            if core:
+                item["addon"] = True
+            project["files"][file["id"]] = item
         by_url = {f["downloadUrl"]: f for f in p["files"]}
         editions = ("Complete", "Core") if p["id"] == 1700306 else ("",)
         for edition in editions:

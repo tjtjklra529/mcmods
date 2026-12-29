@@ -28,7 +28,7 @@ const show = slug => {
   d.querySelector('.quick-pick button').click();
   assert(dialog.open);
 };
-let checked=0, pairs=0, singles=0;
+let checked=0, pairs=0, singles=0, withRequirements=0, requiredLinks=0;
 assert.equal(id('project').value,'');
 assert.equal(Object.keys(data).length,catalog.length);
 assert.equal(d.querySelectorAll('.project[data-record] .pick-open').length,19);
@@ -63,6 +63,7 @@ for (const project of catalog) {
       if(loaders.length>1) {
         choose('loader','');
         assert(id('one').hidden&&id('both').hidden&&!id('one').hasAttribute('href'));
+        assert(!dialog.querySelector('.pick-files a[href]'));
       }
       for (const loader of loaders) {
         choose('loader',loader);
@@ -74,7 +75,24 @@ for (const project of catalog) {
         assert.equal(id('details').hash,'#file-'+fileId);
         assert.equal(id('details').pathname,options.route);
         assert.equal(new URL(id('details').href).searchParams.get('game'),game);
-        assert.equal(!!file.dependencies?.some(d=>/^(3|required|required dependency|requireddependency)$/i.test(d.relation)),options.files[fileId].needs);
+        const required = (file.dependencies || []).filter(d=>/^(3|required|required dependency|requireddependency)$/i.test(d.relation));
+        assert.equal(!!required.length,options.files[fileId].needs);
+        const shown = [...dialog.querySelectorAll('.pick-required a')];
+        assert.equal(shown.length,required.length);
+        assert.equal(!!dialog.querySelector('.pick-required-title'),!!required.length);
+        for (const [i, dep] of required.entries()) {
+          const english = [9975843,9971993,9982022].includes(fileId) && dep.fileId===9858219;
+          const href = dep.pageUrl + '/files/' + (english ? 10018941 : dep.fileId);
+          assert.equal(shown[i].href,href);
+          assert.equal(shown[i].textContent,dep.fileLabel + (english ? ' (English r1)' : ''));
+          assert.equal(shown[i].target,'_blank');
+          assert(shown[i].relList.contains('noopener') && shown[i].relList.contains('noreferrer'));
+          assert(page.includes(english ? '/download/10018941' : href));
+        }
+        assert.equal(dialog.querySelector('.pick-tip').textContent.includes('Grand Workshop Complete'),
+          required.some(d=>d.projectId===1700306));
+        if (shown.length) withRequirements++;
+        requiredLinks+=shown.length;
         if(project.kind==='Server plugin') {
           const picked=jars.get([project.id,game,loader].join('/'));
           assert.equal(picked.jar,fileId);
@@ -111,6 +129,14 @@ setFilters({game:'1.0',loader:'Spigot'});
 show('ideas-workshop');
 assert(id('one').hidden&&id('both').hidden);
 assert(dialog.querySelector('.pick-warning'));
+assert(!dialog.querySelector('.pick-use, .pick-files a[href], #pick-details[href], #pick-one[href]'));
+dialog.close();
+setFilters({game:'1.0',loader:'Fabric'});
+show('ideas-workshop');
+assert(!dialog.querySelector('.pick-files a[href], #pick-details[href], #pick-one[href]'));
+dialog.querySelector('.pick-use').click();
+assert(!id('one').hidden && id('one').href.includes('/download/'));
+assert(dialog.querySelector('.pick-required a[href]'));
 dialog.close();
 w.close();
-console.log(JSON.stringify({projects:catalog.length,checked,pairs,singles}));
+console.log(JSON.stringify({projects:catalog.length,checked,pairs,singles,withRequirements,requiredLinks}));

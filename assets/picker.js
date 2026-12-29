@@ -33,8 +33,30 @@
     link.textContent = label;
     p.append(link, document.createTextNode(file.name));
   }
-  function renderFile() {
-    const match = row();
+  function showRequirements(file) {
+    if (!file.requires?.length) {
+      if (file.needs) tip.textContent = 'Check install requirements for dependencies.';
+      return;
+    }
+    note('Also required', 'pick-required-title');
+    const list = document.createElement('ul');
+    list.className = 'pick-required';
+    for (const [label, url] of file.requires) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = url;
+      link.textContent = label;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      item.append(link);
+      list.append(item);
+    }
+    files.append(list);
+    tip.textContent = file.addon
+      ? 'Install one copy of Core with this add-on. If you have Grand Workshop Complete, skip both.'
+      : 'Open the links above for any required files you still need.';
+  }
+  function clearFile() {
     files.replaceChildren();
     pack = null;
     both.hidden = true;
@@ -43,7 +65,17 @@
     el('details').hidden = true;
     el('details').removeAttribute('href');
     tip.textContent = '';
+  }
+  function renderFile() {
+    const match = row();
+    clearFile();
     if (!match) {
+      if (preferred) {
+        const action = plugin() ? 'Choose different server software' : 'Choose another loader';
+        note(preferred + ' is unavailable for Minecraft ' + versions[slider.value] + '. ' +
+          action + ' or change the version.', 'pick-warning');
+        return;
+      }
       note(plugin() ? 'Choose your server software to see the plugin and resource pack.' :
         'Choose a loader to see the matching file.', 'pick-hint');
       return;
@@ -69,7 +101,7 @@
       note(file.name, 'pick-name');
       one.href = file.url;
       one.hidden = false;
-      if (file.needs) tip.textContent = 'Check install requirements for dependencies.';
+      showRequirements(file);
     }
   }
   function updateGame() {
@@ -87,9 +119,11 @@
     const options = choices.filter(([v]) => v === game).map(([,l]) => l).sort();
     const optional = options.length === 1 && options[0] === '';
     platform.replaceChildren(...options.map(v => opt(v, v || 'No loader required')));
-    if (options.length > 1) platform.prepend(opt('', plugin() ? 'Choose server software' : 'Choose a loader'));
+    // A single option may be a different loader from the one the player chose.
+    const missing = preferred && !optional && !options.includes(preferred);
+    if (options.length > 1 || missing) platform.prepend(opt('', plugin() ? 'Choose server software' : 'Choose a loader'));
     platform.disabled = optional;
-    platform.value = options.includes(preferred) ? preferred : options.length === 1 ? options[0] : '';
+    platform.value = options.includes(preferred) ? preferred : platform.options[0].value;
     renderFile();
   }
   function updateList(wanted) {
@@ -123,18 +157,18 @@
     if (filters.conflict || (game && game !== versions[slider.value]) ||
         (loader && loader !== platform.value && !platform.disabled)) {
       // Never send an explicit but unsupported filter to an unrelated build.
-      files.replaceChildren();
-      note('Those filters have no matching download. Pick a supported version or loader.', 'pick-warning');
-      one.hidden = both.hidden = el('details').hidden = true;
-      one.removeAttribute('href');
-      pack = null;
-      tip.textContent = '';
-      const accept = document.createElement('button');
-      accept.type = 'button';
-      accept.className = 'pick-use';
-      accept.textContent = 'Use the selection shown';
-      accept.onclick = renderFile;
-      files.append(accept);
+      if (row() || !preferred) {
+        clearFile();
+        note('Those filters have no matching download. Pick a supported version or loader.', 'pick-warning');
+        if (row()) {
+          const accept = document.createElement('button');
+          accept.type = 'button';
+          accept.className = 'pick-use';
+          accept.textContent = 'Use the selection shown';
+          accept.onclick = renderFile;
+          files.append(accept);
+        }
+      }
     }
     dialog.showModal();
     dialog.scrollTop = 0;

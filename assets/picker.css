@@ -55,6 +55,9 @@ body:has(#download-picker[open]) { overflow:hidden; }
 #pick-snap { accent-color:var(--forest); width:1.1rem; height:1.1rem; vertical-align:middle; margin:0 .4rem 0 0; }
 .pick-files { font-size:.94rem; overflow-wrap:anywhere; background:var(--paper); border:1px solid var(--rule); padding:.75rem; border-radius:.3rem; }
 .pick-name, .pick-link { font-size:.88rem; line-height:1.45; }
+.pick-required-title { border-top:1px solid var(--rule); padding-top:.55rem; margin-top:.6rem; font-weight:750; }
+.pick-required { margin:.12rem 0 0; padding-left:1.15rem; color:var(--forest); }
+.pick-required a { display:inline-block; max-width:100%; padding:.24rem 0; font-size:.9rem; line-height:1.45; font-weight:650; color:inherit; text-underline-offset:.18em; }
 .pick-link + .pick-link { border-top:1px solid var(--rule); margin-top:.6rem; padding-top:.6rem; }
 .pick-link a { display:block; width:fit-content; color:var(--forest); font-size:.95rem; font-weight:750; margin-bottom:.2rem; }
 .pick-warning { font-weight:700; color:var(--copper); }
