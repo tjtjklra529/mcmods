@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T04:18:31.464286+00:00",
+  "checkedAt": "2026-12-30T04:38:59.329057+00:00",
   "counts": {
     "projects": 18,
-    "files": 842,
+    "files": 847,
     "primaryFiles": 593,
-    "additionalFiles": 249
+    "additionalFiles": 254
   },
   "projects": [
     {
@@ -19,6 +19,384 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2293/587/639326596508138231.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/carry-quarry/",
       "files": [
+        {
+          "id": 10729167,
+          "name": "Quarry Recovery 0.0.1 · World data pack · 1.19.2",
+          "filename": "carry-quarry-recovery-0.0.1-mc1.19.2.zip",
+          "channel": "Release",
+          "date": "2026-12-30T04:32:04+00:00",
+          "bytes": 2155,
+          "sha256": "118fa47f1c007936bec1e0a3be53038fcc803a04e4d9e9ab11bdc07ab87dcd5c",
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9860852,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/10729167",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/10729167",
+          "cdnUrl": "https://edge.forgecdn.net/files/10729/167/carry-quarry-recovery-0.0.1-mc1.19.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.19.2"
+          ],
+          "curseForgeGameVersions": [
+            "1.19.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.19.2",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9306071
+          ],
+          "checkedAt": "2026-12-30T04:38:59.329057+00:00",
+          "quarryRecovery": "1.19.2",
+          "recoveryRoutes": {
+            "9306071": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9306071#quarry-recovery",
+            "9860852": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9860852#quarry-recovery"
+          }
+        },
+        {
+          "id": 10729166,
+          "name": "Quarry Recovery 0.0.1 · World data pack · 1.21 to 1.21.1",
+          "filename": "carry-quarry-recovery-0.0.1-mc1.21-1.21.1.zip",
+          "channel": "Release",
+          "date": "2026-12-30T04:32:03+00:00",
+          "bytes": 2143,
+          "sha256": "31a9f8c62ceb49dcdbc9fb252c2fc51e4ec90e6758372bd94d348736a0d44feb",
+          "gameVersions": [
+            "1.21",
+            "1.21.1"
+          ],
+          "loaders": [
+            "Fabric",
+            "NeoForge",
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9982079,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/10729166",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/10729166",
+          "cdnUrl": "https://edge.forgecdn.net/files/10729/166/carry-quarry-recovery-0.0.1-mc1.21-1.21.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 21",
+            "1.21.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.21.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 21"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21",
+              "Fabric"
+            ],
+            [
+              "1.21",
+              "NeoForge"
+            ],
+            [
+              "1.21.1",
+              "Fabric"
+            ],
+            [
+              "1.21.1",
+              "NeoForge"
+            ],
+            [
+              "1.21.1",
+              "Quilt"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9205151,
+            9205319,
+            9856757,
+            9974261,
+            9982076,
+            10023626,
+            10265204
+          ],
+          "checkedAt": "2026-12-30T04:38:59.329057+00:00",
+          "quarryRecovery": "1.21-1.21.1",
+          "recoveryRoutes": {
+            "9205151": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9205151#quarry-recovery",
+            "9205319": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9205319#quarry-recovery",
+            "9856757": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9856757#quarry-recovery",
+            "9974261": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9974261#quarry-recovery",
+            "9982076": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9982076#quarry-recovery",
+            "9982079": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9982079#quarry-recovery",
+            "10023626": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=10023626#quarry-recovery",
+            "10265204": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=10265204#quarry-recovery"
+          }
+        },
+        {
+          "id": 10729165,
+          "name": "Quarry Recovery 0.0.1 · World data pack · 1.21.4 to 26.3",
+          "filename": "carry-quarry-recovery-0.0.1-mc1.21.4-26.3.zip",
+          "channel": "Release",
+          "date": "2026-12-30T04:32:03+00:00",
+          "bytes": 2170,
+          "sha256": "8e6f2a802f5239792c1622899756b62881cc2b4caa8d483abe9c929ca205f1fd",
+          "gameVersions": [
+            "1.21.4",
+            "1.21.6",
+            "1.21.11",
+            "26.1",
+            "26.1.1",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9856531,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/10729165",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/10729165",
+          "cdnUrl": "https://edge.forgecdn.net/files/10729/165/carry-quarry-recovery-0.0.1-mc1.21.4-26.3.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 25",
+            "26.3"
+          ],
+          "curseForgeGameVersions": [
+            "26.3"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 25"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21.4",
+              "Fabric"
+            ],
+            [
+              "1.21.6",
+              "Fabric"
+            ],
+            [
+              "1.21.11",
+              "Fabric"
+            ],
+            [
+              "26.1",
+              "Fabric"
+            ],
+            [
+              "26.1.1",
+              "Fabric"
+            ],
+            [
+              "26.1.2",
+              "Fabric"
+            ],
+            [
+              "26.2",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9025143,
+            9128694,
+            9129328,
+            9129933,
+            9130056,
+            9130117,
+            9130274,
+            9156169,
+            9156177,
+            9156186,
+            9156195,
+            9156206,
+            9156518,
+            9170782,
+            9857299,
+            9979281,
+            9980008,
+            9980010,
+            9980052,
+            9987264,
+            9987370
+          ],
+          "checkedAt": "2026-12-30T04:38:59.329057+00:00",
+          "quarryRecovery": "1.21.4-26.3",
+          "recoveryRoutes": {
+            "9025143": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9025143#quarry-recovery",
+            "9128694": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9128694#quarry-recovery",
+            "9129328": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9129328#quarry-recovery",
+            "9129933": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9129933#quarry-recovery",
+            "9130056": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9130056#quarry-recovery",
+            "9130117": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9130117#quarry-recovery",
+            "9130274": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9130274#quarry-recovery",
+            "9156169": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9156169#quarry-recovery",
+            "9156177": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9156177#quarry-recovery",
+            "9156186": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9156186#quarry-recovery",
+            "9156195": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9156195#quarry-recovery",
+            "9156206": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9156206#quarry-recovery",
+            "9156518": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9156518#quarry-recovery",
+            "9170782": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9170782#quarry-recovery",
+            "9856531": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9856531#quarry-recovery",
+            "9857299": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9857299#quarry-recovery",
+            "9979281": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9979281#quarry-recovery",
+            "9980008": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9980008#quarry-recovery",
+            "9980010": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9980010#quarry-recovery",
+            "9980052": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9980052#quarry-recovery",
+            "9987264": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9987264#quarry-recovery",
+            "9987370": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9987370#quarry-recovery"
+          }
+        },
+        {
+          "id": 10729163,
+          "name": "Quarry Recovery 0.0.1 · World data pack · 1.20.1 to 1.20.4",
+          "filename": "carry-quarry-recovery-0.0.1-mc1.20.1-1.20.4.zip",
+          "channel": "Release",
+          "date": "2026-12-30T04:32:02+00:00",
+          "bytes": 2180,
+          "sha256": "dfd76b8ef3efbe28caf1aabc80b52aa233f8246fd700aef4d4eec90b3abb1b53",
+          "gameVersions": [
+            "1.20.1",
+            "1.20.3",
+            "1.20.4"
+          ],
+          "loaders": [
+            "Fabric",
+            "Forge",
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9860923,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/10729163",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/10729163",
+          "cdnUrl": "https://edge.forgecdn.net/files/10729/163/carry-quarry-recovery-0.0.1-mc1.20.1-1.20.4.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.20.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.20.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.1",
+              "Forge"
+            ],
+            [
+              "1.20.1",
+              "Quilt"
+            ],
+            [
+              "1.20.3",
+              "Fabric"
+            ],
+            [
+              "1.20.4",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9237428,
+            9237500,
+            9237631,
+            9966492,
+            9973248,
+            9981839,
+            9981852
+          ],
+          "checkedAt": "2026-12-30T04:38:59.329057+00:00",
+          "quarryRecovery": "1.20.1-1.20.4",
+          "recoveryRoutes": {
+            "9237428": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9237428#quarry-recovery",
+            "9237500": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9237500#quarry-recovery",
+            "9237631": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9237631#quarry-recovery",
+            "9860923": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9860923#quarry-recovery",
+            "9966492": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9966492#quarry-recovery",
+            "9973248": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9973248#quarry-recovery",
+            "9981839": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9981839#quarry-recovery",
+            "9981852": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?recoveryFile=9981852#quarry-recovery"
+          }
+        },
         {
           "id": 10726088,
           "name": "Rope Ladder Fix 0.0.1 · World data pack · 1.21.4 to 26.3",
@@ -991,7 +1369,8 @@
           "installGuide": "/mods/carry-quarry/#install-on-neoforge-for-minecraft-1-21",
           "optionalDataPackId": 10718915,
           "optionalQuarryPigmentsId": 10721966,
-          "optionalRopeLadderId": 10726084
+          "optionalRopeLadderId": 10726084,
+          "optionalQuarryRecoveryId": 10729166
         },
         {
           "id": 10023649,
@@ -1106,7 +1485,8 @@
           "signedEditableSourceId": 10023649,
           "optionalDataPackId": 10718915,
           "optionalQuarryPigmentsId": 10721966,
-          "optionalRopeLadderId": 10726084
+          "optionalRopeLadderId": 10726084,
+          "optionalQuarryRecoveryId": 10729166
         },
         {
           "id": 9987413,
@@ -1184,7 +1564,8 @@
           "sourceFileId": 9987413,
           "optionalDataPackId": 10718914,
           "optionalQuarryPigmentsId": 10721967,
-          "optionalRopeLadderId": 10726088
+          "optionalRopeLadderId": 10726088,
+          "optionalQuarryRecoveryId": 10729165
         },
         {
           "id": 9987293,
@@ -1262,7 +1643,8 @@
           "sourceFileId": 9987293,
           "optionalDataPackId": 10718914,
           "optionalQuarryPigmentsId": 10721967,
-          "optionalRopeLadderId": 10726088
+          "optionalRopeLadderId": 10726088,
+          "optionalQuarryRecoveryId": 10729165
         },
         {
           "id": 9982102,
@@ -1369,7 +1751,8 @@
           "sourceFileId": 9982085,
           "optionalDataPackId": 10718915,
           "optionalQuarryPigmentsId": 10721966,
-          "optionalRopeLadderId": 10726084
+          "optionalRopeLadderId": 10726084,
+          "optionalQuarryRecoveryId": 10729166
         },
         {
           "id": 9982076,
@@ -1420,7 +1803,8 @@
           "sourceFileId": 9982102,
           "optionalDataPackId": 10718915,
           "optionalQuarryPigmentsId": 10721966,
-          "optionalRopeLadderId": 10726084
+          "optionalRopeLadderId": 10726084,
+          "optionalQuarryRecoveryId": 10729166
         },
         {
           "id": 9981873,
@@ -1527,7 +1911,8 @@
           "sourceFileId": 9981873,
           "optionalDataPackId": 10718911,
           "optionalQuarryPigmentsId": 10721964,
-          "optionalRopeLadderId": 10726086
+          "optionalRopeLadderId": 10726086,
+          "optionalQuarryRecoveryId": 10729163
         },
         {
           "id": 9981839,
@@ -1578,7 +1963,8 @@
           "sourceFileId": 9981863,
           "optionalDataPackId": 10718911,
           "optionalQuarryPigmentsId": 10721964,
-          "optionalRopeLadderId": 10726086
+          "optionalRopeLadderId": 10726086,
+          "optionalQuarryRecoveryId": 10729163
         },
         {
           "id": 9980067,
@@ -1656,7 +2042,8 @@
           "sourceFileId": 9980067,
           "optionalDataPackId": 10718914,
           "optionalQuarryPigmentsId": 10721967,
-          "optionalRopeLadderId": 10726088
+          "optionalRopeLadderId": 10726088,
+          "optionalQuarryRecoveryId": 10729165
         },
         {
           "id": 9980026,
@@ -1762,7 +2149,8 @@
           "sourceFileId": 9980025,
           "optionalDataPackId": 10718914,
           "optionalQuarryPigmentsId": 10721967,
-          "optionalRopeLadderId": 10726088
+          "optionalRopeLadderId": 10726088,
+          "optionalQuarryRecoveryId": 10729165
         },
         {
           "id": 9980008,
@@ -1812,7 +2200,8 @@
           "sourceFileId": 9980026,
           "optionalDataPackId": 10718914,
           "optionalQuarryPigmentsId": 10721967,
-          "optionalRopeLadderId": 10726088
+          "optionalRopeLadderId": 10726088,
+          "optionalQuarryRecoveryId": 10729165
         },
         {
           "id": 9979317,
@@ -1890,7 +2279,8 @@
           "sourceFileId": 9979317,
           "optionalDataPackId": 10718914,
           "optionalQuarryPigmentsId": 10721967,
-          "optionalRopeLadderId": 10726088
+          "optionalRopeLadderId": 10726088,
+          "optionalQuarryRecoveryId": 10729165
         },
         {
           "id": 9974275,
@@ -1957,7 +2347,8 @@
           "optionalPackId": 9965246,
           "optionalDataPackId": 10718915,
           "optionalQuarryPigmentsId": 10721966,
-          "optionalRopeLadderId": 10726084
+          "optionalRopeLadderId": 10726084,
+          "optionalQuarryRecoveryId": 10729166
         },
         {
           "id": 9973412,
@@ -2024,7 +2415,8 @@
           "optionalPackId": 9965245,
           "optionalDataPackId": 10718911,
           "optionalQuarryPigmentsId": 10721964,
-          "optionalRopeLadderId": 10726086
+          "optionalRopeLadderId": 10726086,
+          "optionalQuarryRecoveryId": 10729163
         },
         {
           "id": 9966500,
@@ -2100,7 +2492,8 @@
           "runtimeVersion": "Quilt 0.30.2",
           "optionalDataPackId": 10718911,
           "optionalQuarryPigmentsId": 10721964,
-          "optionalRopeLadderId": 10726086
+          "optionalRopeLadderId": 10726086,
+          "optionalQuarryRecoveryId": 10729163
         },
         {
           "id": 9965649,
@@ -2518,7 +2911,8 @@
           "optionalPackId": 9965245,
           "optionalDataPackId": 10718911,
           "optionalQuarryPigmentsId": 10721964,
-          "optionalRopeLadderId": 10726086
+          "optionalRopeLadderId": 10726086,
+          "optionalQuarryRecoveryId": 10729163
         },
         {
           "id": 9860852,
@@ -2565,7 +2959,8 @@
           "optionalPackId": 9965545,
           "optionalDataPackId": 10718909,
           "optionalQuarryPigmentsId": 10721956,
-          "optionalRopeLadderId": 10726087
+          "optionalRopeLadderId": 10726087,
+          "optionalQuarryRecoveryId": 10729167
         },
         {
           "id": 9857299,
@@ -2612,7 +3007,8 @@
           "optionalPackId": 9965649,
           "optionalDataPackId": 10718914,
           "optionalQuarryPigmentsId": 10721967,
-          "optionalRopeLadderId": 10726088
+          "optionalRopeLadderId": 10726088,
+          "optionalQuarryRecoveryId": 10729165
         },
         {
           "id": 9856757,
@@ -2654,7 +3050,8 @@
           "optionalPackId": 9965246,
           "optionalDataPackId": 10718915,
           "optionalQuarryPigmentsId": 10721966,
-          "optionalRopeLadderId": 10726084
+          "optionalRopeLadderId": 10726084,
+          "optionalQuarryRecoveryId": 10729166
         },
         {
           "id": 9856531,
@@ -2701,7 +3098,8 @@
           "optionalPackId": 9965247,
           "optionalDataPackId": 10718914,
           "optionalQuarryPigmentsId": 10721967,
-          "optionalRopeLadderId": 10726088
+          "optionalRopeLadderId": 10726088,
+          "optionalQuarryRecoveryId": 10729165
         },
         {
           "id": 9306071,
@@ -2742,7 +3140,8 @@
           ],
           "optionalDataPackId": 10718909,
           "optionalQuarryPigmentsId": 10721956,
-          "optionalRopeLadderId": 10726087
+          "optionalRopeLadderId": 10726087,
+          "optionalQuarryRecoveryId": 10729167
         },
         {
           "id": 9237631,
@@ -2783,7 +3182,8 @@
           ],
           "optionalDataPackId": 10718911,
           "optionalQuarryPigmentsId": 10721964,
-          "optionalRopeLadderId": 10726086
+          "optionalRopeLadderId": 10726086,
+          "optionalQuarryRecoveryId": 10729163
         },
         {
           "id": 9237500,
@@ -2831,7 +3231,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5",
           "optionalDataPackId": 10718911,
           "optionalQuarryPigmentsId": 10721964,
-          "optionalRopeLadderId": 10726086
+          "optionalRopeLadderId": 10726086,
+          "optionalQuarryRecoveryId": 10729163
         },
         {
           "id": 9237428,
@@ -2879,7 +3280,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5",
           "optionalDataPackId": 10718911,
           "optionalQuarryPigmentsId": 10721964,
-          "optionalRopeLadderId": 10726086
+          "optionalRopeLadderId": 10726086,
+          "optionalQuarryRecoveryId": 10729163
         },
         {
           "id": 9205319,
@@ -2921,7 +3323,8 @@
           "optionalPackId": 9965246,
           "optionalDataPackId": 10718915,
           "optionalQuarryPigmentsId": 10721966,
-          "optionalRopeLadderId": 10726084
+          "optionalRopeLadderId": 10726084,
+          "optionalQuarryRecoveryId": 10729166
         },
         {
           "id": 9205151,
@@ -2962,7 +3365,8 @@
           ],
           "optionalDataPackId": 10718915,
           "optionalQuarryPigmentsId": 10721966,
-          "optionalRopeLadderId": 10726084
+          "optionalRopeLadderId": 10726084,
+          "optionalQuarryRecoveryId": 10729166
         },
         {
           "id": 9170782,
@@ -3004,7 +3408,8 @@
           "optionalPackId": 9965596,
           "optionalDataPackId": 10718914,
           "optionalQuarryPigmentsId": 10721967,
-          "optionalRopeLadderId": 10726088
+          "optionalRopeLadderId": 10726088,
+          "optionalQuarryRecoveryId": 10729165
         },
         {
           "id": 9156518,
@@ -3046,7 +3451,8 @@
           "optionalPackId": 9965598,
           "optionalDataPackId": 10718914,
           "optionalQuarryPigmentsId": 10721967,
-          "optionalRopeLadderId": 10726088
+          "optionalRopeLadderId": 10726088,
+          "optionalQuarryRecoveryId": 10729165
         },
         {
           "id": 9156206,
@@ -3088,7 +3494,8 @@
           "optionalPackId": 9965600,
           "optionalDataPackId": 10718914,
           "optionalQuarryPigmentsId": 10721967,
-          "optionalRopeLadderId": 10726088
+          "optionalRopeLadderId": 10726088,
+          "optionalQuarryRecoveryId": 10729165
         },
         {
           "id": 9156195,
@@ -3130,7 +3537,8 @@
           "optionalPackId": 9965647,
           "optionalDataPackId": 10718914,
           "optionalQuarryPigmentsId": 10721967,
-          "optionalRopeLadderId": 10726088
+          "optionalRopeLadderId": 10726088,
+          "optionalQuarryRecoveryId": 10729165
         },
         {
           "id": 9156186,
@@ -3172,7 +3580,8 @@
           "optionalPackId": 9965647,
           "optionalDataPackId": 10718914,
           "optionalQuarryPigmentsId": 10721967,
-          "optionalRopeLadderId": 10726088
+          "optionalRopeLadderId": 10726088,
+          "optionalQuarryRecoveryId": 10729165
         },
         {
           "id": 9156177,
@@ -3213,7 +3622,8 @@
           ],
           "optionalDataPackId": 10718914,
           "optionalQuarryPigmentsId": 10721967,
-          "optionalRopeLadderId": 10726088
+          "optionalRopeLadderId": 10726088,
+          "optionalQuarryRecoveryId": 10729165
         },
         {
           "id": 9156169,
@@ -3254,7 +3664,8 @@
           ],
           "optionalDataPackId": 10718914,
           "optionalQuarryPigmentsId": 10721967,
-          "optionalRopeLadderId": 10726088
+          "optionalRopeLadderId": 10726088,
+          "optionalQuarryRecoveryId": 10729165
         },
         {
           "id": 9130274,
@@ -3295,7 +3706,8 @@
           ],
           "optionalDataPackId": 10718914,
           "optionalQuarryPigmentsId": 10721967,
-          "optionalRopeLadderId": 10726088
+          "optionalRopeLadderId": 10726088,
+          "optionalQuarryRecoveryId": 10729165
         },
         {
           "id": 9130117,
@@ -3336,7 +3748,8 @@
           ],
           "optionalDataPackId": 10718914,
           "optionalQuarryPigmentsId": 10721967,
-          "optionalRopeLadderId": 10726088
+          "optionalRopeLadderId": 10726088,
+          "optionalQuarryRecoveryId": 10729165
         },
         {
           "id": 9130056,
@@ -3377,7 +3790,8 @@
           ],
           "optionalDataPackId": 10718914,
           "optionalQuarryPigmentsId": 10721967,
-          "optionalRopeLadderId": 10726088
+          "optionalRopeLadderId": 10726088,
+          "optionalQuarryRecoveryId": 10729165
         },
         {
           "id": 9129933,
@@ -3418,7 +3832,8 @@
           ],
           "optionalDataPackId": 10718914,
           "optionalQuarryPigmentsId": 10721967,
-          "optionalRopeLadderId": 10726088
+          "optionalRopeLadderId": 10726088,
+          "optionalQuarryRecoveryId": 10729165
         },
         {
           "id": 9129328,
@@ -3459,7 +3874,8 @@
           ],
           "optionalDataPackId": 10718914,
           "optionalQuarryPigmentsId": 10721967,
-          "optionalRopeLadderId": 10726088
+          "optionalRopeLadderId": 10726088,
+          "optionalQuarryRecoveryId": 10729165
         },
         {
           "id": 9128694,
@@ -3500,7 +3916,8 @@
           ],
           "optionalDataPackId": 10718914,
           "optionalQuarryPigmentsId": 10721967,
-          "optionalRopeLadderId": 10726088
+          "optionalRopeLadderId": 10726088,
+          "optionalQuarryRecoveryId": 10729165
         },
         {
           "id": 9025143,
@@ -3540,7 +3957,8 @@
             "26.3"
           ],
           "optionalQuarryPigmentsId": 10721967,
-          "optionalRopeLadderId": 10726088
+          "optionalRopeLadderId": 10726088,
+          "optionalQuarryRecoveryId": 10729165
         }
       ]
     },
@@ -3555,6 +3973,127 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2293/582/639326596297264487.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/",
       "files": [
+        {
+          "id": 10729164,
+          "name": "Cinder Relics 0.0.1 · Client resource pack · 1.8 to 1.8.9",
+          "filename": "cinder-relics-0.0.1-mc1.8-1.8.9.zip",
+          "channel": "Release",
+          "date": "2026-12-30T04:32:02+00:00",
+          "bytes": 1280,
+          "sha256": "59a01afb26cec27f005c847bb6ad5cb1423fcc1b0490cc97ebee95d29739d440",
+          "gameVersions": [
+            "1.8",
+            "1.8.1",
+            "1.8.2",
+            "1.8.3",
+            "1.8.4",
+            "1.8.5",
+            "1.8.6",
+            "1.8.7",
+            "1.8.8",
+            "1.8.9"
+          ],
+          "loaders": [
+            "Legacy Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9578350,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10729164",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10729164",
+          "cdnUrl": "https://edge.forgecdn.net/files/10729/164/cinder-relics-0.0.1-mc1.8-1.8.9.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 8",
+            "1.8.9"
+          ],
+          "curseForgeGameVersions": [
+            "1.8.9"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 8"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.8",
+              "Legacy Fabric"
+            ],
+            [
+              "1.8.1",
+              "Legacy Fabric"
+            ],
+            [
+              "1.8.2",
+              "Legacy Fabric"
+            ],
+            [
+              "1.8.3",
+              "Legacy Fabric"
+            ],
+            [
+              "1.8.4",
+              "Legacy Fabric"
+            ],
+            [
+              "1.8.5",
+              "Legacy Fabric"
+            ],
+            [
+              "1.8.6",
+              "Legacy Fabric"
+            ],
+            [
+              "1.8.7",
+              "Legacy Fabric"
+            ],
+            [
+              "1.8.8",
+              "Legacy Fabric"
+            ],
+            [
+              "1.8.9",
+              "Legacy Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9578365,
+            9578371,
+            9578374,
+            9578382,
+            9578386,
+            9578389,
+            9578392,
+            9578393,
+            9578397
+          ],
+          "checkedAt": "2026-12-30T04:38:59.329057+00:00",
+          "cinderRelics": "1.8-1.8.9",
+          "relicRoutes": {
+            "9578350": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?relicFile=9578350#cinder-relics",
+            "9578365": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?relicFile=9578365#cinder-relics",
+            "9578371": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?relicFile=9578371#cinder-relics",
+            "9578374": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?relicFile=9578374#cinder-relics",
+            "9578382": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?relicFile=9578382#cinder-relics",
+            "9578386": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?relicFile=9578386#cinder-relics",
+            "9578389": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?relicFile=9578389#cinder-relics",
+            "9578392": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?relicFile=9578392#cinder-relics",
+            "9578393": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?relicFile=9578393#cinder-relics",
+            "9578397": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?relicFile=9578397#cinder-relics"
+          }
+        },
         {
           "id": 10723143,
           "name": "Ashes to Ashes 0.0.1 · World data pack · 26.3",
@@ -7136,7 +7675,8 @@
             "Server"
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "cinderRelicsPackId": 10729164
         },
         {
           "id": 9578393,
@@ -7171,7 +7711,8 @@
             "1.8.1"
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "cinderRelicsPackId": 10729164
         },
         {
           "id": 9578392,
@@ -7206,7 +7747,8 @@
             "1.8.2"
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "cinderRelicsPackId": 10729164
         },
         {
           "id": 9578389,
@@ -7241,7 +7783,8 @@
             "Server"
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "cinderRelicsPackId": 10729164
         },
         {
           "id": 9578386,
@@ -7276,7 +7819,8 @@
             "Server"
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "cinderRelicsPackId": 10729164
         },
         {
           "id": 9578382,
@@ -7311,7 +7855,8 @@
             "1.8.5"
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "cinderRelicsPackId": 10729164
         },
         {
           "id": 9578374,
@@ -7346,7 +7891,8 @@
             "Server"
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "cinderRelicsPackId": 10729164
         },
         {
           "id": 9578371,
@@ -7381,7 +7927,8 @@
             "Server"
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "cinderRelicsPackId": 10729164
         },
         {
           "id": 9578365,
@@ -7416,7 +7963,8 @@
             "Server"
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "cinderRelicsPackId": 10729164
         },
         {
           "id": 9578350,
@@ -7461,7 +8009,8 @@
             "1.8.9"
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "cinderRelicsPackId": 10729164
         },
         {
           "id": 9578342,

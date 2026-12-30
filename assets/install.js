@@ -1135,6 +1135,7 @@
   }
 
   function worldGuideLabel(pack) {
+    if (pack.title === 'Quarry Recovery') return 'Unpack steel and slag';
     if (pack.title === 'Rope Ladder Fix') return 'Compare ladders and bows';
     if (pack.project === 1699926) return 'Storage block guide';
     return pack.project === 1762839 ? 'Advancement and setup' : 'Setup and recipes';
@@ -2201,6 +2202,8 @@
           if (!pair) continue;
           guide.search = new URLSearchParams({mc:game.value,loader:loader.value,edition:'standalone',
             lampFile:pair.mod,lampCore:pair.core,lampPlans:1});
+        } else if (world.recoveryRoutes) {
+          guide.href = world.recoveryRoutes[mod.id];
         } else if (world.project!==1699926) guide.searchParams.set('file',mod.id);
         showWorldPack(world, guide, server);
         count++;
@@ -2209,7 +2212,7 @@
     return count;
   }
   function showWorldPack(world, guide, server) {
-    const hint = server && (world.title === 'Rope Ladder Fix' || world.project === 1762839 || world.project === 1699936 || world.project === 1699926)
+    const hint = server && (world.title === 'Quarry Recovery' || world.title === 'Rope Ladder Fix' || world.project === 1762839 || world.project === 1699936 || world.project === 1699926)
       ? world.hint.replace('The world host', 'The server administrator')
       : server
       ? 'The administrator puts one matching ZIP, still closed, in the server world’s datapacks/ folder. ' +
@@ -2334,7 +2337,7 @@
         row(n,extra.name,extra.url,'Adds 24 English colored water block names. Checked offline for this file. Enable in Resource Packs and select English (US).',extra.details,null,true);
         continue;
       }
-      const setup = extra.loftRoutes || extra.toolRoutes || extra.grainRoutes || extra.fireboxRoutes;
+      const setup = extra.relicRoutes || extra.loftRoutes || extra.toolRoutes || extra.grainRoutes || extra.fireboxRoutes;
       const match = selectedIds.find(i => setup?.[i]);
       row(n,extra.name,extra.url,note,extra.details,match ? setup[match] : null,true);
     }
@@ -2479,7 +2482,9 @@
         ? worlds.length > 1 || [...(mods || [])].filter(id => data.ownerByFile[id]===1699936 && !data.extras[id]).length>1
         : first.project === 1762839 && (worlds.length > 1 ||
         [...(mods || [])].filter(id => data.cinder[id]).length > 1);
-      if (first.project===1699936 && !ambiguous && matches.length===1) {
+      if (first.recoveryRoutes) {
+        if (worlds.length===1 && matches.length===1) guide.href=first.recoveryRoutes[matches[0]];
+      } else if (first.project===1699936 && !ambiguous && matches.length===1) {
         guide.searchParams.set('file',matches[0]);
       } else if (first.project!==1699926 && pairs?.length === 1 && !ambiguous) {
         const [game,loader] = pairs[0].split('|');

@@ -92,6 +92,26 @@ function examine(w, game, loader, keys, side) {
       totals.copied++;
       continue;
     }
+    if (['#quarry-recovery','#cinder-relics'].includes(url.hash)) {
+      const world=url.hash==='#quarry-recovery', key=world?'carry-quarry':'cinder-tyrant';
+      const file=row[key];
+      assert(chosen.includes(key));
+      assert.equal(url.pathname,'/mods/'+key+'/');
+      assert.deepEqual([...q],[[world?'recoveryFile':'relicFile',String(file)]]);
+      if (!world) assert.equal(side,'player');
+      assert(link.closest(world?'#world-list':'#extra-list'));
+      const pack=(world?data.dataPacks:data.extras)[link.closest('[data-file]').dataset.file];
+      assert.equal((world?pack.recoveryRoutes:pack.relicRoutes)[file],url.href);
+      if (wiki) {
+        const text=fs.readFileSync(path.join(wiki,url.pathname,'index.html'),'utf8');
+        assert(text.includes('id="'+url.hash.slice(1)+'"'),url.href);
+        const info=JSON.parse(fs.readFileSync(path.join(wiki,'assets',world?'recovery-files.json':'relics-files.json')));
+        assert(info.files.some(f=>f.id===file),url.href);
+        totals.wiki++;
+      }
+      totals.copied++;
+      continue;
+    }
     if (url.hash==='#climbworks-loft') {
       const slug = 'grand-workshop';
       const key = full;

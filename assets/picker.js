@@ -104,6 +104,9 @@
         details.append(linkList([['Compare 16 Grain & Glaze finishes',file.grainGuide]], 'pick-grain'));
       }
       if (file.toolGuides) details.append(linkList(file.toolGuides,'pick-tools'));
+      if (file.relicGuide) {
+        details.append(linkList([['Cinder Relics setup',file.relicGuide]], 'pick-relic'));
+      }
       if (file.loftGuide) {
         details.append(linkList([['Climbworks Joinery setup',file.loftGuide]], 'pick-loft'));
       }

@@ -178,6 +178,11 @@ def choices(projects, index, env, install):
                         assert [extra["name"],extra["url"]] in extras
                         item["optionalHint"] = (item.get("optionalHint", "") + " " + extra["hint"]).strip()
                         item["loftGuide"] = extra["loftRoutes"][str(file["id"])]
+                    if relic := file.get("cinderRelicsPackId"):
+                        extra = install["extras"][relic]
+                        assert [extra["name"],extra["url"]] in extras
+                        item["optionalHint"] = extra["hint"]
+                        item["relicGuide"] = extra["relicRoutes"][str(file["id"])]
                     if egg := file.get("emberEggPackId"):
                         info = install["extras"][egg]
                         assert [info["name"], info["url"]] in extras
@@ -197,6 +202,9 @@ def choices(projects, index, env, install):
                     if info["project"] == 1762839 or info["title"] == "Rope Ladder Fix":
                         setup = f'?mc={game}&loader={platform}&file={file["id"]}'
                         option["setup"] = info["guide"].replace("#", setup + "#")
+                    if info["title"] == "Quarry Recovery":
+                        option["setup"] = info["recoveryRoutes"][str(file["id"])]
+                        item["recoveryGuide"] = option["setup"]
                     item.setdefault("dataPacks", []).append(option)
                 project["choices"].append([game, platform, edition, file["id"], pack])
         result[p["slug"]] = project
