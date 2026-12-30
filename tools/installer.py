@@ -458,10 +458,10 @@ def manifest(projects, site):
 
 
 def client_builds(data, projects):
-    """Keep side decisions tied to the exact 328 mods, 73 libraries and 50 packs reviewed."""
+    """Keep side decisions tied to the exact 328 mods, 73 libraries and 53 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "a7d51e7c205c002627a8e7011e1916cd19b894dcce1e21667a674db3d36443d1":
+    if hashlib.sha256(content).hexdigest() != "2d17a983e3d119d0797a1eab9f17b7cb64b94019dd120a5babd70918831ef5b3":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -849,6 +849,32 @@ def add_pack_context(data, projects, site):
                            "Put one unopened ZIP in resourcepacks/ and enable it above the mod on your client. "
                            "CurseForge lists Fabric "+listed+". File checks only. Appearance in Minecraft is untested.")
             extra["chimneyRoutes"]={key:url for key,url in routes.items() if int(key) in data["builds"]}
+        if "workshopLabels" in pack or "workshopLabelsPackId" in slots:
+            group=pack.get("workshopLabels")
+            legacy=group=="1.19.2"
+            eligible={i for i,f in files.items() if f["role"]=="Primary" and
+                      owners.get(i)==WORKSHOP and f.get("edition")=="Complete" and
+                      (f["gameVersions"]==["1.19.2"])==legacy}
+            pairs={(files[i]["gameVersions"][0],files[i]["loaders"][0]) for i in eligible}
+            routes={str(i):f"https://wiki.mcmods.esmp.app/mods/grand-workshop/?labelFile={i}#workshop-labels" for i in eligible}
+            listed="1.19.2" if legacy else "26.3"
+            if (group not in ("1.19.2","1.20.1-26.3") or owners[n]!=WORKSHOP or parent!=(10707256 if legacy else 10717761)
+                    or slots!=["workshopLabelsPackId"] or "testedPlatforms" in pack or len(eligible)!=(5 if legacy else 82)
+                    or eligible!=linked[n] or eligible!={i for i in linked[10739917 if legacy else 10739916] if owners[i]==WORKSHOP}
+                    or pack["compatibleModFileIds"]!=sorted(eligible-{parent}) or pack.get("labelRoutes")!=routes
+                    or pack["environments"]!=["Client"] or pack["role"]!="Resource pack" or pack["channel"]!="Release"
+                    or pack["filename"]!=f"workshop-labels-0.0.1-mc{group}.zip" or pack["dependencies"]
+                    or pack["curseForgeGameVersions"]!=[listed] or pack["curseForgeLoaders"]!=["Fabric"]
+                    or pack["sha256"]!=site["RELEASE_DIGESTS"][str(n)] or pack["bytes"]<1
+                    or set(games)!={g for g,l in pairs} or set(pack["loaders"])!={l for g,l in pairs}
+                    or set(map(tuple,pack["staticPlatforms"]))!=pairs or len(pack["staticPlatforms"])!=len(pairs)
+                    or pack["pageUrl"]!=f"https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/{n}"
+                    or pack["downloadUrl"]!=f"https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/{n}"):
+                raise ValueError(f"Check Workshop Labels coverage on #{n}")
+            extra["hint"]=("Workshop Labels distinguishes ten pairs of blocks in Grand Workshop Complete. English Worktable Names can stay on. "
+                           "Put one unopened ZIP in resourcepacks/ and enable it above other name packs. Choose English (US). "
+                           "CurseForge lists Fabric "+listed+". File checks only. In-game labels are untested.")
+            extra["labelRoutes"]={key:url for key,url in routes.items() if int(key) in data["builds"]}
         if group := pack.get("fireboxDoors"):
             known = {"1.19.2":9972749,"1.20.1-26.3":9967047}
             eligible = {int(i) for i in pack["fireboxRoutes"]}
@@ -1030,7 +1056,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != '92f9dcf00eae0d28966f64d1079a286d4ec8d684c8dd7995a419dd0f7832f790':
+    if hashlib.sha256(version).hexdigest() != 'ff2e3b7605e0bc3baebab2f08d50987a8967bd02a62468600e3a43e494411d89':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
@@ -1275,7 +1301,7 @@ def build(projects, site):
     data = manifest(projects, site)
     data["dataPacks"] = data_packs(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "afc1eb73f98ec8ce65b7ff43683b2cd2394db6842f941d10dd62ba76e9f4840c":
+    if hashlib.sha256(pins).hexdigest() != "8df35ddd55a0de0175760992edcc70a9aa35a72ca10610d071927f79f3c71347":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):

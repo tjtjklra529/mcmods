@@ -201,6 +201,21 @@ function examine(w, game, loader, keys, side) {
       totals.copied++;
       continue;
     }
+    if (url.hash==='#workshop-labels') {
+      const key=full, id=row[key];
+      assert(chosen.includes(key));
+      assert.equal(url.pathname,'/mods/grand-workshop/');
+      assert.deepEqual([...q],[['labelFile',String(id)]]);
+      assert.equal(side,'player');
+      assert(link.closest('#extra-list'));
+      const pack=data.extras[link.closest('[data-file]').dataset.file];
+      assert.equal(pack.labelRoutes[id],url.href);
+      if (wiki) {
+        const text=fs.readFileSync(path.join(wiki,url.pathname,'index.html'),'utf8');
+        assert(text.includes('id="workshop-labels"') && text.includes(String(id)),url.href);
+      }
+      continue;
+    }
     if (url.hash==='#chimney-caps') {
       const slug='grand-workshop-hearthworks', key=chosen.includes(full)?full:slug, id=row[key];
       assert(chosen.includes(key));

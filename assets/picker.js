@@ -221,6 +221,9 @@
       if (file.chimneyGuide) {
         details.append(linkList([['Chimney Caps setup for this file',file.chimneyGuide]], 'pick-chimney'));
       }
+      if (file.labelGuide) {
+        details.append(linkList([['Workshop Labels setup for this file',file.labelGuide]], 'pick-labels'));
+      }
       extras.append(details);
     }
   }

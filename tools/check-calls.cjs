@@ -75,7 +75,7 @@ async function install(file,options) {
 }
 async function run(){
   const {id}=calls;
-  A.equal(all.length,912);
+  A.equal(all.length,914);
   A.equal(calls.parentId,9862301);
   A.equal(new Set(calls.languageSettings).size,16);
   A.equal(calls.cinderCalls,'1.20-26.3');

@@ -204,6 +204,11 @@ def choices(projects, index, env, install):
                         assert [extra["name"],extra["url"]] in extras
                         item["optionalHint"] = (item.get("optionalHint", "") + " " + extra["hint"]).strip()
                         item["chimneyGuide"] = extra["chimneyRoutes"][str(file["id"])]
+                    if caps := file.get("workshopLabelsPackId"):
+                        extra = install["extras"][caps]
+                        assert [extra["name"],extra["url"]] in extras
+                        item["optionalHint"] = (item.get("optionalHint", "") + " " + extra["hint"]).strip()
+                        item["labelGuide"] = extra["labelRoutes"][str(file["id"])]
                     if loft := file.get("climbJoineryPackId"):
                         extra = install["extras"][loft]
                         assert [extra["name"],extra["url"]] in extras
