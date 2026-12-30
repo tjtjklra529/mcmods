@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T06:04:18.000Z",
+  "checkedAt": "2026-12-30T06:26:52+00:00",
   "counts": {
     "projects": 18,
-    "files": 872,
+    "files": 873,
     "primaryFiles": 613,
-    "additionalFiles": 259
+    "additionalFiles": 260
   },
   "projects": [
     {
@@ -16844,7 +16844,10 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241,
+          "porterToolboxPackId": 10228927,
+          "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21-11"
         },
         {
           "id": 10719729,
@@ -17428,7 +17431,9 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10707333,
@@ -17537,7 +17542,9 @@
           "grainGlazePackId": 10726881,
           "toolJointsPackId": 10728273,
           "fieldToolsPackId": 10728272,
-          "climbJoineryPackId": 10728785
+          "climbJoineryPackId": 10728785,
+          "optionalPackId": 9969375,
+          "germanNamesPackId": 9982455
         },
         {
           "id": 10705824,
@@ -17673,7 +17680,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 10705756,
@@ -17755,7 +17763,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 10269619,
@@ -17973,7 +17982,10 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241,
+          "porterToolboxPackId": 10226368,
+          "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21"
         },
         {
           "id": 10268579,
@@ -18083,7 +18095,11 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383,
+          "porterToolboxPackId": 10226368,
+          "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21"
         },
         {
           "id": 10268033,
@@ -18548,13 +18564,17 @@
           "porterToolbox": true,
           "toolboxGuide": "/mods/grand-workshop-companions/#porter-toolbox-1-21-11",
           "compatibleModFileIds": [
-            9126874
+            9126874,
+            10722646
           ],
           "testedPlatforms": [
             [
               "1.21.11",
               "Fabric"
             ]
+          ],
+          "checkedCompanions": [
+            10722646
           ]
         },
         {
@@ -18806,7 +18826,9 @@
           "compatibleModFileIds": [
             9969015,
             9126881,
-            9126878
+            9126878,
+            10269135,
+            10268495
           ],
           "testedPlatforms": [
             [
@@ -18817,6 +18839,10 @@
               "1.21.1",
               "Fabric"
             ]
+          ],
+          "checkedCompanions": [
+            10269135,
+            10268495
           ]
         },
         {
@@ -19338,6 +19364,9 @@
               "1.20.1",
               "Forge"
             ]
+          ],
+          "checkedCompanions": [
+            10730384
           ]
         },
         {
@@ -19453,7 +19482,11 @@
             ]
           ],
           "compatibleModFileIds": [
-            9854569
+            9854569,
+            10707256
+          ],
+          "checkedCompanions": [
+            10707256
           ]
         },
         {
@@ -19510,6 +19543,13 @@
             9854564,
             9969015,
             9861917,
+            10730380,
+            10717761,
+            10268495
+          ],
+          "checkedCompanions": [
+            10717761,
+            10268495,
             10730380
           ]
         },
@@ -19797,8 +19837,13 @@
             "1.19.2",
             "Server"
           ],
-          "compatibleModFileIds": [],
-          "hearthworksIcons": true
+          "compatibleModFileIds": [
+            10707256
+          ],
+          "hearthworksIcons": true,
+          "checkedCompanions": [
+            10707256
+          ]
         },
         {
           "id": 9969241,
@@ -19862,7 +19907,14 @@
             9966971,
             9977827,
             10730380,
-            10730384
+            10730384,
+            10722646,
+            10717761,
+            10705772,
+            10705756,
+            10269135,
+            10268495,
+            10001303
           ],
           "hearthworksIcons": true,
           "testedPlatforms": [
@@ -19943,7 +19995,18 @@
             "complete": [
               9977827
             ]
-          }
+          },
+          "checkedCompanions": [
+            10722646,
+            10717761,
+            10705772,
+            10705756,
+            10269135,
+            10268495,
+            10001303,
+            10730384,
+            10730380
+          ]
         },
         {
           "id": 9969190,
@@ -29687,7 +29750,8 @@
           "distinctApplianceRecipes": 16,
           "runtimeVersion": "Forge 47.4.28",
           "sourceFileId": 10001508,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9973959,
@@ -39821,6 +39885,74 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/more-ores-more-fun/",
       "files": [
         {
+          "id": 10730658,
+          "name": "Tool Marks 0.0.1 · Client resource pack · 1.20.1",
+          "filename": "more-ores-tool-marks-0.0.1-mc1.20.1.zip",
+          "channel": "Release",
+          "date": "2026-12-30T06:26:52+00:00",
+          "bytes": 70210,
+          "sha256": "f0273169482291951732dfe713c37908114bf883eafe6924612f0eb138afe8a7",
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Fabric",
+            "Quilt"
+          ],
+          "java": [],
+          "role": "Resource pack",
+          "parentId": 8909876,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/more-ores-more-fun/files/10730658",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/more-ores-more-fun/download/10730658",
+          "cdnUrl": "https://edge.forgecdn.net/files/10730/658/more-ores-tool-marks-0.0.1-mc1.20.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.20.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.20.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.1",
+              "Quilt"
+            ]
+          ],
+          "environments": [
+            "Client"
+          ],
+          "toolMarks": {
+            "textures": 133,
+            "tools": 84,
+            "weapons": 49,
+            "models": 0,
+            "packFormat": 15
+          },
+          "compatibleModFileIds": [
+            8904791,
+            10003144
+          ],
+          "checkedAt": "2026-12-30T06:26:52+00:00"
+        },
+        {
           "id": 10725411,
           "name": "Masonry Fixes 0.0.1 · World data pack · 1.20.1",
           "filename": "more-ores-masonry-fixes-0.0.1-mc1.20.1.zip",
@@ -40085,7 +40217,8 @@
           "sourceFileId": 10003189,
           "optionalOreShapesPackId": 10009611,
           "optionalDataPackId": 10725411,
-          "optionalStoragePackId": 10725409
+          "optionalStoragePackId": 10725409,
+          "optionalToolMarksPackId": 10730658
         },
         {
           "id": 8909876,
@@ -40132,7 +40265,8 @@
           "runtimeVersion": "Fabric Loader 0.16.9+",
           "optionalOreShapesPackId": 10009611,
           "optionalDataPackId": 10725411,
-          "optionalStoragePackId": 10725409
+          "optionalStoragePackId": 10725409,
+          "optionalToolMarksPackId": 10730658
         },
         {
           "id": 8904791,
@@ -40172,7 +40306,8 @@
             "Server"
           ],
           "optionalDataPackId": 10725411,
-          "optionalStoragePackId": 10725409
+          "optionalStoragePackId": 10725409,
+          "optionalToolMarksPackId": 10730658
         }
       ]
     },

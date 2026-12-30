@@ -98,6 +98,9 @@
       if (file.storageGuide) {
         details.append(linkList([['See the blocks and count materials',file.storageGuide]], 'pick-storage'));
       }
+      if (file.toolMarksGuide) {
+        details.append(linkList([['See tool and weapon icons',file.toolMarksGuide]], 'pick-tool-marks'));
+      }
       if (file.bottleGuide) {
         details.append(linkList([['Bottles and dyes for this file',file.bottleGuide]], 'pick-bottles'));
       }

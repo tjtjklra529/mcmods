@@ -267,10 +267,10 @@ def manifest(projects, site):
 
 
 def client_builds(data, projects):
-    """Keep side decisions tied to the exact 328 mods, 73 libraries and 41 packs reviewed."""
+    """Keep side decisions tied to the exact 328 mods, 73 libraries and 42 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "0c784fd71bc0195bdcaab4191842388ebf4ff07e57ece93d6b983197a2a28932":
+    if hashlib.sha256(content).hexdigest() != "e269113c71489ebe01c415a85d0b684040af39c119f80cd337bd608470fa54be":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -352,6 +352,21 @@ def add_pack_context(data, projects):
                        or not set(games).intersection(files[mod]["gameVersions"]) for mod in linked[n])):
             raise ValueError(f"Check companion mod links and Minecraft versions for resource pack {n}")
         extra.update(games=games, companions=sorted(linked[n]), slot=slots[0])
+        if art := pack.get("toolMarks"):
+            targets = {8904791,8909876,10003144}
+            if (parent!=8909876 or owners[n]!=1699926 or slots!=["optionalToolMarksPackId"]
+                    or linked[n]!=targets or targets!={parent,*pack["compatibleModFileIds"]}
+                    or games!=["1.20.1"] or pack["environments"]!=["Client"]
+                    or pack["curseForgeLoaders"]!=["Fabric"] or "testedPlatforms" in pack
+                    or any(files[i]["gameVersions"]!=games or owners[i]!=owners[n] for i in targets)
+                    or pack["staticPlatforms"]!=[["1.20.1","Fabric"],["1.20.1","Quilt"]]
+                    or art!=dict(textures=133,tools=84,weapons=49,models=0,packFormat=15)):
+                raise ValueError(f"Check Tool Marks releases for {n}")
+            extra["hint"] = ("Tool Marks changes the icons for 84 tools, 21 swords and 28 daggers. "
+                             "English tooltips and guide pages now explain mining levels. "
+                             "Enable it above the mod in Resource Packs. It works alongside Ore Shapes and Cut Blocks. "
+                             "In-game appearance is untested.")
+            extra["toolMarksGuide"] = "https://wiki.mcmods.esmp.app/mods/more-ores-more-fun/#tool-marks"
         if art := pack.get("storageBlocks"):
             targets = {8904791,8909876,10003144}
             if (parent!=8909876 or owners[n]!=1699926 or slots!=["optionalStoragePackId"]
@@ -622,7 +637,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != 'ca9285808a53c632969d64e5bc8e8fb2e75c4465c55164eeda896b79d68f695d':
+    if hashlib.sha256(version).hexdigest() != '457c6186b9e8cdbd79b17b9789b61728a558d5f98a5e2829695c4f16849f62ea':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
@@ -867,7 +882,7 @@ def build(projects, site):
     data = manifest(projects, site)
     data["dataPacks"] = data_packs(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "dc0ffbfde4b53f8a79500d4a7aac46dba18fe1855a41ea61f2ec18096e23d7c9":
+    if hashlib.sha256(pins).hexdigest() != "6db9ee20568e378174a780fafa152aa4974e7a282ec3062b64254dbc178b4899":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):

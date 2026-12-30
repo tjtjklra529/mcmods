@@ -142,6 +142,11 @@ def choices(projects, index, env, install):
                         assert [extra["name"],extra["url"]] in extras
                         item["storageGuide"] = extra["storageGuide"]
                         item["optionalHint"] = extra["hint"]
+                    if marks := file.get("optionalToolMarksPackId"):
+                        extra = install["extras"][marks]
+                        assert [extra["name"],extra["url"]] in extras
+                        item["toolMarksGuide"] = extra["toolMarksGuide"]
+                        item["optionalHint"] += " Tool Marks adds 133 tool and weapon icons and explains mining levels in English."
                     if bottles := file.get("optionalVanillaItemsPackId"):
                         extra = install["extras"][bottles]
                         assert [extra["name"],extra["url"]] in extras

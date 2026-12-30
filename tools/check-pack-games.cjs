@@ -27,19 +27,20 @@ for (const [file, pack] of Object.entries(data.extras)) {
     links++;
   }
 }
-assert.equal(Object.keys(data.extras).length, 41);
-assert.equal(links, 830);
+assert.equal(Object.keys(data.extras).length, 42);
+assert.equal(links, 847);
 for (const pack of [9969375,9978051,9982455]) {
-  assert.deepEqual(data.extras[pack].companions, pack===9982455 ? [9854569,9969179] : [9969179]);
+  assert.deepEqual(data.extras[pack].companions, pack===9982455 ? [9854569,9969179,10707256] : pack===9978051 ? [9969179] : [9969179,10707256]);
   assert.deepEqual(warnings([9969179,pack], '1.19.2'), []);
-  assert.equal(warnings([10707256,pack], '1.19.2')[0].pick, null);
+  if (pack===9978051) assert.equal(warnings([10707256,pack], '1.19.2')[0].pick, null);
+  else assert.deepEqual(warnings([10707256,pack], '1.19.2'), []);
 }
 const doors = files.find(f=>f.fireboxDoors === '1.19.2').id;
 const grain = files.find(f=>f.grainGlaze === '1.19.2').id;
 const legacyTools = files.filter(f=>f.toolGroup?.endsWith('-1.19.2')).map(f=>f.id).sort((a,b)=>a-b);
 assert.equal(legacyTools.length,2);
 const loft = files.find(f=>f.climbJoinery==='1.19.2').id;
-assert.deepEqual(data.builds[10707256].optional, [doors,grain,...legacyTools,loft]);
+assert.deepEqual(data.builds[10707256].optional, [9969375,9982455,doors,grain,...legacyTools,loft]);
 assert.equal(data.extras[grain].slot,'grainGlazePackId');
 assert.equal(data.extras[doors].slot,'fireboxDoorsPackId');
 const entry = (fileID, required = true) => ({
@@ -143,7 +144,7 @@ async function exercise() {
   assert.deepEqual(errors,[]);
   w.close();
 }
-exercise().then(() => console.log('Pack checks passed', {packs:41,links})).catch(e => {
+exercise().then(() => console.log('Pack checks passed', {packs:Object.keys(data.extras).length,links})).catch(e => {
   console.error(e);
   process.exitCode = 1;
 });

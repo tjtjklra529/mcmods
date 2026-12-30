@@ -11,6 +11,7 @@ const plan=JSON.parse(read('install/index.html').split('id="plan-data">')[1].spl
 const {index}=catalog(plan);
 const all=JSON.parse(read('catalog.json')).projects.find(p=>p.id===project).files;
 const byID=Object.fromEntries(all.map(f=>[f.id,f]));
+const marks=all.find(f=>f.toolMarks);
 const cut=all.find(f=>f.storageBlocks),ore=byID[10009611],jars=all.filter(f=>f.role==='Primary');
 const masonry=all.find(f=>f.masonryFixes);
 const id=cut.id,sorted=a=>[...a].sort((a,b)=>a-b);
@@ -78,7 +79,7 @@ async function lists(jar) {
   const rows=list=>[...get(list).children].map(r=>Number(r.dataset.file));
   for (const server of [false,true]) {
     if(server)get('host').click();
-    const expected=server?[]:sorted([id,ore.id]);
+    const expected=server?[]:sorted([id,ore.id,marks.id]);
     A.deepEqual(sorted(rows('required')),sorted([jar.id,jar.dependencies[0].fileId]));
     A.deepEqual(rows('world-list'),[masonry.id]);
     const host=get('world-list');
@@ -100,7 +101,7 @@ async function lists(jar) {
     }
     get('copy-list').click();await new Promise(r=>setImmediate(r));
     const text=get('copy-fallback').value;
-    for(const f of [cut,ore])A.equal(text.includes(f.downloadUrl),!server);
+    for(const f of [cut,ore,marks])A.equal(text.includes(f.downloadUrl),!server);
     A(text.includes(masonry.downloadUrl));A(text.includes(guide));
     A(!server||!text.includes('Cut Blocks'));
     A(text.includes(jar.downloadUrl));
@@ -116,7 +117,7 @@ async function run(){
   const button=d.querySelector('.project-head .pick-open'),jump=d.querySelector('.project-head .pick-result');
   if(archives)counts.verifiedBytes=input(cut).size;
   const extra=plan.extras[id];
-  A.equal(all.length,7);A.equal(all.filter(f=>f.storageBlocks).length,1);
+  A.equal(all.length,8);A.equal(all.filter(f=>f.storageBlocks).length,1);
   if(archives)world.verifiedBytes=input(masonry).size;
   const data=plan.dataPacks[masonry.id];
   A.equal(masonry.parentId,8909876);A.equal(data.guide,guide);
@@ -190,7 +191,7 @@ async function run(){
     A.equal(get('pick-loader').value,loader);A.equal(get('pick-version').textContent,'1.20.1');
     A.equal(dialog.querySelector('.pick-storage a').href,guide);
     A.match(dialog.querySelector('.pick-optional').textContent,/49 storage blocks.*Ore Shapes.*untested/);
-    A.deepEqual(sorted([...dialog.querySelectorAll('.pick-extras a')].map(a=>+a.href.split('/').pop())),sorted([id,ore.id]));
+    A.deepEqual(sorted([...dialog.querySelectorAll('.pick-extras a')].map(a=>+a.href.split('/').pop())),sorted([id,ore.id,marks.id]));
     A.deepEqual([...dialog.querySelectorAll('.pick-world a')].map(a=>a.href),[masonry.downloadUrl,guide]);
     A(!dialog.querySelector('.pick-world').open);
     await lists(jar);

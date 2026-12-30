@@ -204,7 +204,7 @@ def natural(value):
 
 def version_pairs(file):
     if "staticPlatforms" in file:
-        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup") or file.get("climbJoinery") or file.get("cinderRelics")))) or "testedPlatforms" in file:
+        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("toolMarks") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup") or file.get("climbJoinery") or file.get("cinderRelics")))) or "testedPlatforms" in file:
             raise ValueError(f'Check static platform evidence on {file["id"]}')
         return file["staticPlatforms"]
     if file.get("waterNames"):
@@ -1032,7 +1032,7 @@ def outfit_guide(project, file):
 
 
 def expedition_guide(project, file):
-    if project["id"] != 1699926 or file["role"] == "Source" or file.get("storageBlocks") or file.get("masonryFixes"):
+    if project["id"] != 1699926 or file["role"] == "Source" or file.get("toolMarks") or file.get("storageBlocks") or file.get("masonryFixes"):
         return ""
     key = str(file["id"])
     pin = {k: file[k] for k in ("role", "loaders", "channel")}
@@ -1735,11 +1735,16 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
     if f.get("parentId"):
         owner, parent = file_index[f["parentId"]]
         parent_link = f'<p>Parent release · <a href="{local_route(owner)}#file-{parent["id"]}">{h(parent["name"])}</a></p>'
-    peer_links = []
+    peer_links, checked = [], []
     for fid in f.get("compatibleModFileIds", []):
         peer, mod = file_index[fid]
-        peer_links.append(f'<a href="{local_route(peer)}#file-{fid}">{h(mod["name"])}</a>')
+        target = checked if fid in f.get("checkedCompanions", []) else peer_links
+        target.append(f'<a href="{local_route(peer)}#file-{fid}">{h(mod["name"])}</a>')
     compatibility = "<p>Also tested with " + ", ".join(peer_links) + "</p>" if peer_links else ""
+    if checked:
+        compatibility += "<p>Also checked offline with " + ", ".join(checked) + "</p>"
+    if f.get("toolMarks"):
+        search += " mining levels tools pickaxes swords daggers weapons"
     if f.get("ashesBackground"):
         search += " obsidian background"
     if f.get("quarryRecovery"):
@@ -1806,7 +1811,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             if artwork_owner["id"] == 1822077:
                 pack_link += f' · <a href="{local_route(artwork_owner)}#file-{pack["id"]}">ZIP details</a>'
             pack_link += '</p>'
-    elif "optionalPackId" in f and not f.get("fieldToolsPackId"):
+    elif "optionalPackId" in f and (not f.get("fieldToolsPackId") or file_index[f["optionalPackId"]][1].get("hearthworksIcons")):
         _, pack = file_index[f["optionalPackId"]]
         link_label = "Download optional artwork"
         if pack["id"] == 10019478:
@@ -2160,6 +2165,18 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                       'How to enable the pack</a></p>')
     elif file_owner["id"] == 1700306 and role == "Primary":
         pack_link += worktable_note(f["id"])
+    if marks_id := f.get("optionalToolMarksPackId"):
+        _, art = file_index[marks_id]
+        assert art["toolMarks"] and f["id"] in [art["parentId"], *art["compatibleModFileIds"]]
+        assert [games[0],loaders[0]] in art["staticPlatforms"]
+        pack_link += (f'<p><a href="{url(art["downloadUrl"])}">Tool Marks</a> · Optional icons for 133 tools and weapons. '
+                      f'<a href="{WIKI}/mods/more-ores-more-fun/?mc=1.20.1&amp;loader={loaders[0]}#tool-marks">See the icons and mining levels</a></p>')
+    if f.get("toolMarks"):
+        compatibility = ""
+        pack_link += ('<p>New 16×16 icons for 84 tools, 21 swords and 28 daggers. English tooltips, sample reports and the field guide use mining levels. '
+                      'Enable this optional client ZIP above the mod in Resource Packs. It works alongside Ore Shapes and Cut Blocks. '
+                      'Checked offline against the Fabric and Quilt files for 1.20.1. In-game appearance is untested. '
+                      f'<a href="{WIKI}/mods/more-ores-more-fun/#tool-marks">See the icons and mining levels</a></p>')
     if storage_id := f.get("optionalStoragePackId"):
         _, art = file_index[storage_id]
         assert art["storageBlocks"] and f["id"] in [art["parentId"], *art["compatibleModFileIds"]]

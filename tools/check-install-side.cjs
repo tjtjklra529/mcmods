@@ -80,7 +80,7 @@ assert.deepEqual(sorted(seen),sorted(Object.keys(builds).map(Number).filter(n =>
 // Two packs accompany the superseded Fabric 1.19.2 Complete release only.
 const packIds = Object.keys(data.extras).map(Number);
 const pastPacks = packIds.filter(n => !data.extras[n].companions.some(i => data.builds[i]));
-assert.deepEqual(pastPacks,[9969375,9978051]);
+assert.deepEqual(pastPacks,[9978051]);
 for (const n of pastPacks) assert.deepEqual(data.extras[n].companions,[9969179]);
 assert.deepEqual(data.history[9969179].pairs,['1.19.2|Fabric']);
 assert.equal(data.rows['1.19.2|Fabric']['grand-workshop-complete'],10707256);

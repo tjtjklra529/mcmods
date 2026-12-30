@@ -45,6 +45,7 @@ for (const [loader,previous,core,version,runtime,extra] of [
   assert.deepEqual(plan.exportLoaders[previous],runtime.slice(1));
   assert.deepEqual(plan.builds[n].required,loader==='Fabric' ? [8882089] : []);
   assert.deepEqual(plan.historicalRequirements[previous],plan.builds[n].required);
+  const restored = extra.filter(id=>id!==9978055);
   const doors = jar.fireboxDoorsPackId;
   assert.equal(plan.ownerByFile[doors],1700638);
   const grain = jar.grainGlazePackId;
@@ -52,10 +53,10 @@ for (const [loader,previous,core,version,runtime,extra] of [
   const tools=[jar.toolJointsPackId,jar.fieldToolsPackId,jar.climbJoineryPackId].sort((a,b)=>a-b);
   assert.equal(plan.ownerByFile[jar.toolJointsPackId],1700306);
   assert.equal(plan.ownerByFile[jar.fieldToolsPackId],1700318);
-  assert.deepEqual(plan.builds[n].optional,[doors,grain,...tools]);
+  assert.deepEqual(plan.builds[n].optional,[...restored,doors,grain,...tools]);
   assert(plan.extras[grain].companions.includes(n));
   assert(plan.extras[doors].companions.includes(n));
-  assert.deepEqual(Object.keys(jar).filter(k=>k.endsWith('PackId')).sort(),['optionalDataPackId','fireboxDoorsPackId','grainGlazePackId','fieldToolsPackId','toolJointsPackId','climbJoineryPackId'].sort());
+  assert.deepEqual(Object.keys(jar).filter(k=>k.endsWith('PackId')).sort(),[...restored.map(id=>plan.extras[id].slot),'optionalDataPackId','fireboxDoorsPackId','grainGlazePackId','fieldToolsPackId','toolJointsPackId','climbJoineryPackId'].sort());
   assert(plan.dataPacks[jar.optionalDataPackId].companions.includes(n));
   assert.equal(plan.dataPacks[jar.optionalDataPackId].project,1700306);
   assert.equal(plan.history[previous].key,complete);
@@ -64,13 +65,13 @@ for (const [loader,previous,core,version,runtime,extra] of [
   assert.deepEqual(plan.history[previous].pin,[files.get(previous).bytes,digests[previous]]);
   for (const id of extra) {
     assert(plan.extras[id].companions.includes(previous));
-    assert(!plan.extras[id].companions.includes(n));
+    assert.equal(plan.extras[id].companions.includes(n),restored.includes(id));
   }
   assert.deepEqual(select.choices.filter(c=>c[0]==='26.3' && c[1]===loader && c[2]==='Complete'),
                    [['26.3',loader,'Complete',n,null]]);
   assert(!select.files[previous] && !select.files[src.id]);
   assert.equal(select.files[n].url,jar.downloadUrl);
-  assert.deepEqual(select.files[n].optional,[doors,grain,...tools].map(k=>[plan.extras[k].name,plan.extras[k].url]));
+  assert.deepEqual(select.files[n].optional,[...restored,doors,grain,...tools].map(k=>[plan.extras[k].name,plan.extras[k].url]));
   assert.equal(bundles.find(f=>f.id===n).version,version);
   for (const [id,current] of [[n,true],[previous,false]]) {
     const piece = recipes.files.find(f=>f.id===id);
