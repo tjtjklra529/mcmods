@@ -138,6 +138,12 @@ def choices(projects, index, env, install):
                     item["server"] = server_id
                 elif extras := optional_packs(file, game, platform, index, install):
                     item["optional"] = extras
+                    if p["id"]==1720494:
+                        extra=install["extras"][file["optionalPackId"]]
+                        ident=str(file["id"])
+                        assert extra["shapesPairs"][ident]==game+"|"+platform and extras==[[extra["name"],extra["url"]]]
+                        item["shapesGuide"]=extra["shapesRoutes"][ident]
+                        item["optionalHint"]=extra["shapesHints"][ident]
                     if storage := file.get("optionalStoragePackId"):
                         extra = install["extras"][storage]
                         assert [extra["name"],extra["url"]] in extras

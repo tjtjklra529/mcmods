@@ -1749,7 +1749,8 @@
           "optionalQuarryPigmentsId": 10721966,
           "optionalRopeLadderId": 10726084,
           "optionalQuarryRecoveryId": 10729166,
-          "optionalNurseryPackId": 10730836
+          "optionalNurseryPackId": 10730836,
+          "optionalPackId": 9965246
         },
         {
           "id": 10023649,
@@ -2916,6 +2917,24 @@
             "Fabric",
             "Server",
             "26.2"
+          ],
+          "materialShapes": true,
+          "sha256": "037ff2654e791d11c58df80eccd056e3b44bcd337960470b08f2078c45a91f98",
+          "shapesRoutes": {
+            "9129328": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9129328#material-shapes",
+            "9156177": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9156177#material-shapes",
+            "9857299": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9857299#material-shapes"
+          },
+          "runtimeCompanions": [
+            9857299
+          ],
+          "checkedCompanions": [
+            9129328,
+            9156177
+          ],
+          "compatibleModFileIds": [
+            9129328,
+            9156177
           ]
         },
         {
@@ -2953,7 +2972,31 @@
             9156195,
             9980010,
             9980052,
-            9980008
+            9980008,
+            9130056,
+            9130117
+          ],
+          "materialShapes": true,
+          "sha256": "49a771e3f83bf5e3fb4903acb610143c73c9409a2cbda39b6c17f67513bfc2de",
+          "shapesRoutes": {
+            "9130056": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9130056#material-shapes",
+            "9130117": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9130117#material-shapes",
+            "9156186": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9156186#material-shapes",
+            "9156195": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9156195#material-shapes",
+            "9980008": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9980008#material-shapes",
+            "9980010": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9980010#material-shapes",
+            "9980052": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9980052#material-shapes"
+          },
+          "runtimeCompanions": [
+            9156186,
+            9156195,
+            9980008,
+            9980010,
+            9980052
+          ],
+          "checkedCompanions": [
+            9130056,
+            9130117
           ]
         },
         {
@@ -2986,6 +3029,21 @@
             "1.21.11"
           ],
           "compatibleModFileIds": [
+            9979281,
+            9129933
+          ],
+          "materialShapes": true,
+          "sha256": "ae71e576afd8e4a00fb0545a4b739c21a4588b0677ec974d2364daa4d505bd91",
+          "shapesRoutes": {
+            "9129933": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9129933#material-shapes",
+            "9156206": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9156206#material-shapes",
+            "9979281": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9979281#material-shapes"
+          },
+          "runtimeCompanions": [
+            9156206
+          ],
+          "checkedCompanions": [
+            9129933,
             9979281
           ]
         },
@@ -3020,7 +3078,18 @@
           ],
           "compatibleModFileIds": [
             9987370
-          ]
+          ],
+          "materialShapes": true,
+          "sha256": "a94e4c0e17cff7be7f544cbba50766cf7a41b9e93671d9299c0f487d5007af0c",
+          "shapesRoutes": {
+            "9156518": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9156518#material-shapes",
+            "9987370": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9987370#material-shapes"
+          },
+          "runtimeCompanions": [
+            9156518,
+            9987370
+          ],
+          "checkedCompanions": []
         },
         {
           "id": 9965596,
@@ -3053,7 +3122,18 @@
           ],
           "compatibleModFileIds": [
             9987264
-          ]
+          ],
+          "materialShapes": true,
+          "sha256": "7f6832d4cc5a5f9044b9fe4a853f7255795fa05752bf540cceb5b7bc564a9c7c",
+          "shapesRoutes": {
+            "9170782": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9170782#material-shapes",
+            "9987264": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9987264#material-shapes"
+          },
+          "runtimeCompanions": [
+            9170782,
+            9987264
+          ],
+          "checkedCompanions": []
         },
         {
           "id": 9965546,
@@ -3089,7 +3169,22 @@
             9237500,
             9981852,
             9981839
-          ]
+          ],
+          "materialShapes": true,
+          "sha256": "639c8246f16b7f9236633506790ab4df42dacfc40eb6556dc9e96796c2adcc6f",
+          "shapesRoutes": {
+            "9237428": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9237428#material-shapes",
+            "9237500": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9237500#material-shapes",
+            "9981839": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9981839#material-shapes",
+            "9981852": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9981852#material-shapes"
+          },
+          "runtimeCompanions": [
+            9237428,
+            9237500,
+            9981839,
+            9981852
+          ],
+          "checkedCompanions": []
         },
         {
           "id": 9965545,
@@ -3119,6 +3214,21 @@
             "Fabric",
             "1.19.2",
             "Server"
+          ],
+          "materialShapes": true,
+          "sha256": "1c45c0000b6ea2f72840b28c5fac4d320398f9cfbaf8b4c57df10671a6f901fa",
+          "shapesRoutes": {
+            "9306071": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9306071#material-shapes",
+            "9860852": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9860852#material-shapes"
+          },
+          "runtimeCompanions": [
+            9860852
+          ],
+          "checkedCompanions": [
+            9306071
+          ],
+          "compatibleModFileIds": [
+            9306071
           ]
         },
         {
@@ -3149,6 +3259,30 @@
             "Fabric",
             "Server",
             "26.3"
+          ],
+          "materialShapes": true,
+          "sha256": "74bcee23510a94c70a0f9aaac896d2c5aee1107d73927a1cf205a1f7ef4a9387",
+          "shapesRoutes": {
+            "9025143": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9025143#material-shapes",
+            "9128694": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9128694#material-shapes",
+            "9130274": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9130274#material-shapes",
+            "9156169": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9156169#material-shapes",
+            "9856531": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9856531#material-shapes"
+          },
+          "runtimeCompanions": [
+            9856531
+          ],
+          "checkedCompanions": [
+            9025143,
+            9128694,
+            9130274,
+            9156169
+          ],
+          "compatibleModFileIds": [
+            9025143,
+            9128694,
+            9130274,
+            9156169
           ]
         },
         {
@@ -3188,7 +3322,9 @@
             9974261,
             9982076,
             9982079,
-            10023626
+            10023626,
+            9205151,
+            10265204
           ],
           "testedPlatforms": [
             [
@@ -3206,6 +3342,36 @@
             [
               "1.21.1",
               "Quilt"
+            ]
+          ],
+          "materialShapes": true,
+          "sha256": "69413720336f7f824af6ac6dbad15be8275ac8f1b244802db4b1c23851b006e0",
+          "shapesRoutes": {
+            "9205151": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9205151#material-shapes",
+            "9205319": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9205319#material-shapes",
+            "9856757": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9856757#material-shapes",
+            "9974261": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9974261#material-shapes",
+            "9982076": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9982076#material-shapes",
+            "9982079": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9982079#material-shapes",
+            "10023626": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=10023626#material-shapes",
+            "10265204": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=10265204#material-shapes"
+          },
+          "runtimeCompanions": [
+            9205319,
+            9856757,
+            9974261,
+            9982076,
+            9982079,
+            10023626
+          ],
+          "checkedCompanions": [
+            9205151,
+            10265204
+          ],
+          "checkedPlatforms": [
+            [
+              "1.21",
+              "NeoForge"
             ]
           ]
         },
@@ -3242,7 +3408,8 @@
           ],
           "compatibleModFileIds": [
             9966492,
-            9973248
+            9973248,
+            9237631
           ],
           "testedPlatforms": [
             [
@@ -3257,6 +3424,22 @@
               "1.20.1",
               "Forge"
             ]
+          ],
+          "materialShapes": true,
+          "sha256": "2622a86262b1993dd77c5df85869756feba05d906e00218f7001361c4d2e96dc",
+          "shapesRoutes": {
+            "9237631": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9237631#material-shapes",
+            "9860923": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9860923#material-shapes",
+            "9966492": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9966492#material-shapes",
+            "9973248": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes=9973248#material-shapes"
+          },
+          "runtimeCompanions": [
+            9860923,
+            9966492,
+            9973248
+          ],
+          "checkedCompanions": [
+            9237631
           ]
         },
         {
@@ -3540,7 +3723,8 @@
           "optionalQuarryPigmentsId": 10721956,
           "optionalRopeLadderId": 10726087,
           "optionalQuarryRecoveryId": 10729167,
-          "optionalNurseryPackId": 10730834
+          "optionalNurseryPackId": 10730834,
+          "optionalPackId": 9965545
         },
         {
           "id": 9237631,
@@ -3583,7 +3767,8 @@
           "optionalQuarryPigmentsId": 10721964,
           "optionalRopeLadderId": 10726086,
           "optionalQuarryRecoveryId": 10729163,
-          "optionalNurseryPackId": 10730833
+          "optionalNurseryPackId": 10730833,
+          "optionalPackId": 9965245
         },
         {
           "id": 9237500,
@@ -3770,7 +3955,8 @@
           "optionalQuarryPigmentsId": 10721966,
           "optionalRopeLadderId": 10726084,
           "optionalQuarryRecoveryId": 10729166,
-          "optionalNurseryPackId": 10730836
+          "optionalNurseryPackId": 10730836,
+          "optionalPackId": 9965246
         },
         {
           "id": 9170782,
@@ -4033,7 +4219,8 @@
           "optionalQuarryPigmentsId": 10721967,
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
-          "optionalNurseryPackId": 10730835
+          "optionalNurseryPackId": 10730835,
+          "optionalPackId": 9965649
         },
         {
           "id": 9156169,
@@ -4076,7 +4263,8 @@
           "optionalQuarryPigmentsId": 10721967,
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
-          "optionalNurseryPackId": 10730835
+          "optionalNurseryPackId": 10730835,
+          "optionalPackId": 9965247
         },
         {
           "id": 9130274,
@@ -4119,7 +4307,8 @@
           "optionalQuarryPigmentsId": 10721967,
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
-          "optionalNurseryPackId": 10730835
+          "optionalNurseryPackId": 10730835,
+          "optionalPackId": 9965247
         },
         {
           "id": 9130117,
@@ -4162,7 +4351,8 @@
           "optionalQuarryPigmentsId": 10721967,
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
-          "optionalNurseryPackId": 10730835
+          "optionalNurseryPackId": 10730835,
+          "optionalPackId": 9965647
         },
         {
           "id": 9130056,
@@ -4205,7 +4395,8 @@
           "optionalQuarryPigmentsId": 10721967,
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
-          "optionalNurseryPackId": 10730835
+          "optionalNurseryPackId": 10730835,
+          "optionalPackId": 9965647
         },
         {
           "id": 9129933,
@@ -4248,7 +4439,8 @@
           "optionalQuarryPigmentsId": 10721967,
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
-          "optionalNurseryPackId": 10730835
+          "optionalNurseryPackId": 10730835,
+          "optionalPackId": 9965600
         },
         {
           "id": 9129328,
@@ -4291,7 +4483,8 @@
           "optionalQuarryPigmentsId": 10721967,
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
-          "optionalNurseryPackId": 10730835
+          "optionalNurseryPackId": 10730835,
+          "optionalPackId": 9965649
         },
         {
           "id": 9128694,
@@ -4334,7 +4527,8 @@
           "optionalQuarryPigmentsId": 10721967,
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
-          "optionalNurseryPackId": 10730835
+          "optionalNurseryPackId": 10730835,
+          "optionalPackId": 9965247
         },
         {
           "id": 9025143,
@@ -4376,7 +4570,8 @@
           "optionalQuarryPigmentsId": 10721967,
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
-          "optionalNurseryPackId": 10730835
+          "optionalNurseryPackId": 10730835,
+          "optionalPackId": 9965247
         }
       ]
     },

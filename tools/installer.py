@@ -532,6 +532,26 @@ def add_pack_context(data, projects, site):
             extra["loftRoutes"] = {key:url for key,url in routes.items() if int(key) in data["builds"]}
 
 
+        if owners[n]==1720494:
+            eligible={i for i,f in files.items() if owners.get(i)==1720494 and f["role"]=="Primary"
+                      and len(f["gameVersions"])==len(f["loaders"])==1 and f["gameVersions"][0] in games}
+            pairs={str(i):files[i]["gameVersions"][0]+"|"+files[i]["loaders"][0] for i in sorted(eligible)}
+            routes={str(i):f"https://wiki.mcmods.esmp.app/mods/carry-quarry/?shapes={i}#material-shapes" for i in sorted(eligible)}
+            runtime=set(pack.get("runtimeCompanions",[]))
+            checked=set(pack.get("checkedCompanions",[]))
+            valid={"|".join(p) for p in site["version_pairs"](pack)}
+            if (not pack.get("materialShapes") or pack["role"]!="Resource pack" or slots!=["optionalPackId"]
+                    or pack["environments"]!=["Client"] or set(pairs.values())!=valid or set(games)!={s.split("|")[0] for s in valid}
+                    or not eligible or eligible!=linked[n] or eligible!={parent,*pack["compatibleModFileIds"]}
+                    or pack.get("shapesRoutes")!=routes or checked & runtime or checked | runtime!=eligible
+                    or any(files[i].get("optionalPackId")!=n for i in eligible)
+                    or pack.get("sha256")!=site["RELEASE_DIGESTS"][str(n)]
+                    or (n==9965246 and (10265204 not in checked or pack.get("checkedPlatforms")!=[["1.21","NeoForge"]]))
+                    or (n==9965600 and 9979281 not in checked)):
+                raise ValueError(f"Check Material Shapes links for #{n}")
+            extra["shapesRoutes"]=routes
+            extra["shapesPairs"]=pairs
+            extra["shapesHints"]={str(i):site["shapes_hint"](pack,i,files[i]["loaders"][0]) for i in sorted(eligible)}
         if group := pack.get("floorMarkerArrows"):
             known = {"1.19.2":9366598, "1.20.1":9364813, "1.20.3-26.3":9862213}
             def marker_group(f):
@@ -774,7 +794,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != '12ab29cc4a6572e218cf4ac067124d65813806062b1ebede5ddfc017e3bf2a2f':
+    if hashlib.sha256(version).hexdigest() != 'acc6bd72f884aedeb975a0ba9c997ed83eea1e644910525173ffd714afec374e':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (

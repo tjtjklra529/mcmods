@@ -56,7 +56,11 @@
           unified = true;
         } else return {conflict: true};
       }
-      for (const n of file.optional) optional.add(n);
+      for (const n of file.optional) {
+        const extra = data.extras[n];
+        if (key === 'carry-quarry' && (extra?.shapesPairs?.[id] !== pair || !extra.shapesRoutes?.[id])) return {conflict:true};
+        optional.add(n);
+      }
       mods.push({id,key});
     }
     const plan = {libraries: [...required.values()], mods, optional: [...optional], autoCore, unified, english};
@@ -320,7 +324,8 @@
       const pack = data.extras[id];
       if (!pack?.games || !pack.companions) continue;
       const wrongGame = data.games.includes(game) && !pack.games.includes(game);
-      const unpaired = mods.length && !pack.companions.some(n => active.has(n));
+      const unpaired = mods.length && !pack.companions.some(n => active.has(n) &&
+        (!pack.shapesPairs || !data.games.includes(game) || pack.shapesPairs[n]?.split('|')[0] === game));
       if (pack.previousFieldTools) {
         const choices = Object.keys(data.extras).map(Number).filter(n => {
           const other = data.extras[n];
@@ -1453,6 +1458,12 @@
       for (const name of names) control.add(new Option(name,name));
       control.value = current === '?' ? '' : current || other || '';
     }
+    if (query.has('shapes')) {
+      const ids=query.getAll('shapes');
+      const match=data.rows[pair()]?.['carry-quarry'];
+      if (ids.length!==1 || !selected.has('carry-quarry') || !match || String(match)!==ids[0] ||
+          !v || !l || host.checked) pending.add('shapes');
+    }
     if (query.has('api')) {
       const values = query.getAll('api');
       const id = values.length === 1 && /^[1-9]\d{0,9}$/.test(values[0]) ? Number(values[0]) : 0;
@@ -1504,6 +1515,10 @@
         if (shown.size === 6) break;
       }
       offer('Keep my selection', () => {});
+    } else if (field === 'shapes') {
+      node(notice,'h3','Check the Carry & Quarry file');
+      message(notice,'This Material Shapes link does not match the selected game, loader or client file.');
+      offer('Use my selected version and loader',()=>{});
     } else if (field === 'api') {
       node(notice, 'h3', 'Check the Fabric API file');
       message(notice, 'This link does not identify one verified API for the selected setup. Check any Cinder Heart HUD separately.');
@@ -2377,6 +2392,13 @@
       const appliance = selectedIds.find(i => extra.applianceRoutes?.[i]);
       if (appliance) {
         row(n,extra.name,extra.url,extra.applianceHints[appliance],extra.details,extra.applianceRoutes[appliance],true);
+        continue;
+      }
+      if (extra.shapesRoutes) {
+        const id=mods.find(m=>m.key==='carry-quarry')?.id;
+        if (!server && id && extra.shapesPairs[id]===pair() && extra.shapesRoutes[id]) {
+          row(n,extra.name,extra.url,extra.shapesHints[id],extra.details,extra.shapesRoutes[id],true);
+        }
         continue;
       }
       if (extra.arrowRoutes) {

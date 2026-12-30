@@ -519,6 +519,16 @@ PIGMENTS_RECIPES = ("Verdigris Powder makes cyan dye, Rusty Powder makes brown d
                     "to recolor all eight. Plain blocks and mixed colors work together.")
 APPLIANCE_ICONS_GUIDE = WIKI + "/mods/grand-workshop-hearthworks/#appliance-icons"
 
+def shapes_hint(pack, jar, loader):
+    if jar not in {pack["parentId"], *pack["compatibleModFileIds"]}:
+        raise ValueError(f"Unmatched Material Shapes link for #{jar}")
+    priority = " Enable the ZIP above Mod Resources." if loader in ("Forge","NeoForge") else " Enable the ZIP above the mod in Resource Packs."
+    proof = (" The icons were checked in game with this file." if jar in pack["runtimeCompanions"]
+             else " Assets checked offline. This pairing is untested in game.")
+    return "Material Shapes gives seven ingredients distinct silhouettes, including salt, limestone powder and rusty powder." + priority + proof
+
+
+
 ARROWS_HINT = ("Floor Marker Arrows shows a chevron when the marker is idle and a solid arrow when powered. "
                "Enable one matching ZIP above the mods in Resource Packs.")
 ARROWS_CHECKED = " These assets were checked offline. In-game rendering on this file is untested."
@@ -1346,7 +1356,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
     requires = '<p class="requirements">Requires ' + ", ".join(dependencies) + "</p>" if dependencies else ""
     requires += note
     if f.get("carryNeo121"):
-        assert not f["dependencies"] and not f.get("optionalPackId") and "sourceFileId" not in f
+        assert not f["dependencies"] and f.get("optionalPackId")==9965246 and "sourceFileId" not in f
         requires += ('<p>Use Java 21 and NeoForge 21.0.167. Put this JAR in the <code>mods</code> folder '
                      'on each client and the server. MixinExtras is included.</p>')
     if f.get("cinderNeo121"):
@@ -1875,6 +1885,12 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         if pack["filename"].startswith("carry-quarry-material-shapes-"):
             link_label += " · Material Shapes"
         pack_link = f'<p><a href="{url(pack["downloadUrl"])}">{link_label}</a></p>'
+        if pack.get("materialShapes"):
+            assert file_owner["id"]==1720494 and f["role"]=="Primary"
+            assert [games[0],loaders[0]] in list(map(list,version_pairs(pack)))
+            setup=pack["shapesRoutes"][str(f["id"])]
+            pack_link += (f'<p>{h(shapes_hint(pack,f["id"],loaders[0]))} '
+                          f'<a href="{h(setup)}">Compare the seven ingredients for this file</a></p>')
         if pack.get("relicOutlines"):
             pack_link = (f'<p><a href="{url(pack["downloadUrl"])}">{link_label}</a> · '
                          f'<a href="{h(pack["outlineRoutes"][str(f["id"])])}">How to enable it</a></p>')
@@ -2467,6 +2483,16 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         pack_link = (f'<p>Earlier Field Tools version. Disable it if you install 0.0.2. Put the ZIP in your client’s '
                      f'<code>resourcepacks/</code> folder. <a href="{WIKI}/mods/grand-workshop-cultivation/#cultivation-field-tools">'
                      f'Enable Field Tools for {h(games[0])}</a></p>')
+    if f.get("materialShapes"):
+        assert file_owner["id"]==1720494 and role=="Resource pack"
+        parent_link=parent_link.replace("Parent release ·","Attached on CurseForge to ·")
+        setup=f["shapesRoutes"][str(f["parentId"])]
+        pack_link += (f'<p>Keep this optional client ZIP closed in <code>resourcepacks/</code>. '
+                      'Enable it above Carry &amp; Quarry in Resource Packs. Each player can choose independently. '
+                      f'<a href="{h(setup)}">Compare all seven icons and choose your mod file</a> · '
+                      f'<a href="{WIKI}/mods/carry-quarry/#recognize-ingredients-with-material-shapes">Original examples</a></p>')
+        if f["id"]==9965246:
+            pack_link += '<p>NeoForge 1.21 file #10265204 matches the seven item models and textures. This pairing was checked offline.</p>' 
     if f["id"] == 9965246 and ["1.21.1", "NeoForge"] in f.get("testedPlatforms", []):
         pack_link += (f'<p>On NeoForge 1.21.1, move Material Shapes above Mod Resources in the selected Resource Packs column, then choose Done. '
                       f'<a href="{WIKI}/mods/carry-quarry/#install-on-neoforge-for-minecraft-1-21-1">Installation</a></p>')
