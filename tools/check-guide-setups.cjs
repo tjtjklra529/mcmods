@@ -201,6 +201,11 @@ function examine(w, game, loader, keys, side) {
       assert.equal(game,'1.20.1');
       assert(['Fabric','Quilt'].includes(loader));
       assert(link.closest('#world-list'));
+    } else if (url.pathname==='/mods/more-ores-more-fun/' && url.hash==='#pyrite-armor') {
+      assert.deepEqual([...q],[]);
+      assert.equal(game,'1.20.1');
+      assert(['Fabric','Quilt'].includes(loader));
+      assert(link.closest('#world-list'));
     } else if (url.pathname==='/mods/more-ores-more-fun/' && url.hash==='#storage-blocks') {
       assert.deepEqual([...q],[]);
       assert.equal(game,'1.20.1');

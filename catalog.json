@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T08:38:33+00:00",
+  "checkedAt": "2026-12-30T09:00:15+00:00",
   "counts": {
     "projects": 18,
-    "files": 879,
+    "files": 880,
     "primaryFiles": 613,
-    "additionalFiles": 266
+    "additionalFiles": 267
   },
   "projects": [
     {
@@ -42515,6 +42515,68 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/more-ores-more-fun/",
       "files": [
         {
+          "id": 10733086,
+          "name": "Pyrite Armor 0.0.1 · World data pack · 1.20.1",
+          "filename": "more-ores-pyrite-armor-0.0.1-mc1.20.1.zip",
+          "channel": "Release",
+          "date": "2026-12-30T09:00:15+00:00",
+          "bytes": 3769,
+          "sha256": "5648143d0f06ec3dde84799aa8c57cda62bbc80b530c688fa9db9ae9e1dfb724",
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Fabric",
+            "Quilt"
+          ],
+          "java": [],
+          "role": "Data pack",
+          "parentId": 8909876,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/more-ores-more-fun/files/10733086",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/more-ores-more-fun/download/10733086",
+          "cdnUrl": "https://edge.forgecdn.net/files/10733/86/more-ores-pyrite-armor-0.0.1-mc1.20.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.20.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.20.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.1",
+              "Quilt"
+            ]
+          ],
+          "environments": [
+            "Server"
+          ],
+          "pyriteArmor": "1.20.1",
+          "compatibleModFileIds": [
+            8904791,
+            10003144
+          ],
+          "checkedAt": "2026-12-30T09:00:15+00:00"
+        },
+        {
           "id": 10732805,
           "name": "Cinnabar Dagger 0.0.1 · World data pack · 1.20.1",
           "filename": "more-ores-cinnabar-dagger-0.0.1-mc1.20.1.zip",
@@ -42911,7 +42973,8 @@
           "optionalDataPackId": 10725411,
           "optionalStoragePackId": 10725409,
           "optionalToolMarksPackId": 10730658,
-          "optionalDaggerId": 10732805
+          "optionalDaggerId": 10732805,
+          "optionalPyriteArmorId": 10733086
         },
         {
           "id": 8909876,
@@ -42960,7 +43023,8 @@
           "optionalDataPackId": 10725411,
           "optionalStoragePackId": 10725409,
           "optionalToolMarksPackId": 10730658,
-          "optionalDaggerId": 10732805
+          "optionalDaggerId": 10732805,
+          "optionalPyriteArmorId": 10733086
         },
         {
           "id": 8904791,
@@ -43002,7 +43066,8 @@
           "optionalDataPackId": 10725411,
           "optionalStoragePackId": 10725409,
           "optionalToolMarksPackId": 10730658,
-          "optionalDaggerId": 10732805
+          "optionalDaggerId": 10732805,
+          "optionalPyriteArmorId": 10733086
         }
       ]
     },

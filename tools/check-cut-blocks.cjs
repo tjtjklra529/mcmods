@@ -14,6 +14,7 @@ const byID=Object.fromEntries(all.map(f=>[f.id,f]));
 const marks=all.find(f=>f.toolMarks);
 const cut=all.find(f=>f.storageBlocks),ore=byID[10009611],jars=all.filter(f=>f.role==='Primary');
 const dagger=all.find(f=>f.cinnabarDagger);
+const armor=all.find(f=>f.pyriteArmor);
 const masonry=all.find(f=>f.masonryFixes);
 const id=cut.id,sorted=a=>[...a].sort((a,b)=>a-b);
 const errors=[],requests=[],vc=new VirtualConsole().on('jsdomError',e=>errors.push(String(e)));
@@ -82,7 +83,7 @@ async function lists(jar) {
     if(server)get('host').click();
     const expected=server?[]:sorted([id,ore.id,marks.id]);
     A.deepEqual(sorted(rows('required')),sorted([jar.id,jar.dependencies[0].fileId]));
-    A.deepEqual(sorted(rows('world-list')),sorted([masonry.id,dagger.id]));
+    A.deepEqual(sorted(rows('world-list')),sorted([masonry.id,dagger.id,armor.id]));
     const host=get('world-list');
     for(const link of [guide,masonry.downloadUrl,masonry.pageUrl])A(host.querySelector('a[href="'+link+'"]'));
     A(host.textContent.includes(server?'administrator':'world host'));
@@ -118,7 +119,7 @@ async function run(){
   const button=d.querySelector('.project-head .pick-open'),jump=d.querySelector('.project-head .pick-result');
   if(archives)counts.verifiedBytes=input(cut).size;
   const extra=plan.extras[id];
-  A.equal(all.length,9);A.equal(all.filter(f=>f.storageBlocks).length,1);
+  A.equal(all.length,10);A.equal(all.filter(f=>f.storageBlocks).length,1);
   if(archives)world.verifiedBytes=input(masonry).size;
   const data=plan.dataPacks[masonry.id];
   A.equal(masonry.parentId,8909876);A.equal(data.guide,guide);
@@ -193,7 +194,7 @@ async function run(){
     A.equal(dialog.querySelector('.pick-storage a').href,guide);
     A.match(dialog.querySelector('.pick-optional').textContent,/49 storage blocks.*Ore Shapes.*untested/);
     A.deepEqual(sorted([...dialog.querySelectorAll('.pick-extras a')].map(a=>+a.href.split('/').pop())),sorted([id,ore.id,marks.id]));
-    A.deepEqual([...dialog.querySelectorAll('.pick-world a')].map(a=>a.href).sort(),[masonry.downloadUrl,guide,dagger.downloadUrl,plan.dataPacks[dagger.id].guide].sort());
+    A.deepEqual([...dialog.querySelectorAll('.pick-world a')].map(a=>a.href).sort(),[masonry.downloadUrl,guide,dagger.downloadUrl,plan.dataPacks[dagger.id].guide,armor.downloadUrl,plan.dataPacks[armor.id].guide].sort());
     A(!dialog.querySelector('.pick-world').open);
     await lists(jar);
     counts.current++;
