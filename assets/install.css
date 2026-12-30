@@ -56,6 +56,20 @@
 }
 #file-count { font-weight: 700; font-size: .95rem; }
 .checklist-body { padding: 1.25rem 1.4rem; }
+#player-profile { margin: 0 0 1.15rem; padding: 0 0 1.05rem; border-bottom: 1px solid var(--rule); }
+#profile-title { margin: 0; font-size: 1.12rem; line-height: 1.4; }
+#profile-contents { margin-top: .25rem; }
+#save-profile { display: inline-flex; align-items: center; justify-content: center; max-width: 100%; gap: .55rem;
+  margin: .8rem 0 .45rem; padding: .62rem 1rem; min-height: 2.85rem; background: var(--forest); color: var(--card);
+  font-weight: 700; font-size: .99rem; border: 0; border-radius: .28rem; cursor: pointer; }
+#save-profile::before { content: "↓"; font-size: 1.18em; line-height: 1; color: var(--lime); }
+#profile-how { border: 0; padding: 0; margin: 0; font-size: .94rem; }
+#profile-how summary { width: fit-content; padding: .2rem 0; }
+#profile-how ol { padding-left: 1.3rem; margin: .5rem 0; }
+#profile-how li + li { margin-top: .4rem; }
+#profile-how a { display: inline-block; margin-top: .4rem; }
+#manual-profile, #profile-save-status:not(:empty) { margin: .6rem 0; color: var(--forest); font-weight: 600; }
+@media (max-width: 32rem) { #save-profile { width: 100%; } }
 .checklist-body p, .install-about p, .plan-alert { font-size: .95rem; color: var(--muted); }
 .checklist-body p + p { margin-top: .55rem; }
 #notice h3 { font-size: 1.22rem; line-height: 1.4; margin: 0 0 .35rem; }

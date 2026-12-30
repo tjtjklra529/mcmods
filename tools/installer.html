@@ -1,7 +1,7 @@
 <p class="crumbs"><a href="/#projects">Downloads</a> / Mod install planner</p>
 <header class="install-head">
   <h1>Plan a mod install</h1>
-  <p>Pick your mods and Minecraft version. Switch between the files each player needs and the ones to put on a dedicated server. <a href="/pair/">Compare two sets of files</a> before joining. If startup fails, <a href="/launch/">check your launch log</a>.</p>
+  <p>Pick your mods, Minecraft version and loader. Save a CurseForge profile where available or choose individual files for a player or dedicated server. <a href="/pair/">Compare two sets of files</a> before joining. If startup fails, <a href="/launch/">check your launch log</a>.</p>
 </header>
 <noscript><p class="install-fallback">This planner uses JavaScript. <a href="/#projects">Browse all downloads</a> for individual files and requirements.</p></noscript>
 <section class="install" id="planner" hidden aria-label="Mod install planner">
@@ -86,6 +86,23 @@
       <dl id="runtime" class="runtime" aria-label="Profile requirements" hidden></dl>
       <div class="checklist-body">
         <p class="sr-plan" role="status" id="plan-status"></p>
+        <section id="player-profile" aria-labelledby="profile-title" hidden>
+          <h3 id="profile-title">Install with the CurseForge app</h3>
+          <p id="profile-contents"></p>
+          <button type="button" id="save-profile" aria-describedby="profile-contents">Download profile ZIP</button>
+          <details id="profile-how">
+            <summary>How to import</summary>
+            <ol>
+              <li>In CurseForge, open Minecraft and choose <strong>Import</strong>.</li>
+              <li>Choose <strong>Import Profile .zip</strong> and select the ZIP as it is.</li>
+              <li>Check the mods in the new profile. Try a new world before opening a saved one.</li>
+            </ol>
+            <p>The app fetches the required files from CurseForge. Optional packs are separate. These custom profiles haven’t been tested in the app. If the import fails, use the individual downloads below.</p>
+            <a href="https://support.curseforge.com/support/solutions/articles/9000198501-exporting-and-importing-modpacks">CurseForge import guide</a>
+          </details>
+          <p id="profile-save-status" role="status"></p>
+        </section>
+        <p id="manual-profile" hidden>Use the individual files below. A CurseForge profile isn’t available for this selection.</p>
         <div id="notice"></div>
         <ol id="required" aria-label="Required downloads"></ol>
         <details id="world-extras" hidden><summary>Optional world data packs</summary>
@@ -135,4 +152,5 @@
     <p>Use the separate <a href="/server-plugins/">server plugin</a> and <a href="/resource-packs/">resource pack</a> lists for those files.</p>
   </details>
 </section>
+<script type="application/json" id="profile-loaders">{{LOADERS}}</script>
 <script type="application/json" id="plan-data">{{DATA}}</script>

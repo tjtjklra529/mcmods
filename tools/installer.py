@@ -932,14 +932,32 @@ def build(projects, site):
     data["hudLibraries"] = hud_libraries(data, projects)
     data["clientOnly"] = client_builds(data, projects)
     encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace("&", "\\u0026")
+    loaders = json.loads((ROOT / "tools/profile-loaders.json").read_text(encoding="utf-8"))
+    for pair, pin in loaders.items():
+        if pair not in data["rows"] or not re.fullmatch(r"\d+(?:\.\d+){1,2}\|(Fabric|Forge|NeoForge|Quilt)", pair):
+            raise ValueError(f"Unknown profile target {pair}")
+        prefix = pair.split("|")[1].lower() + "-"
+        if not re.fullmatch(prefix + r"\d+(?:\.\d+){1,4}(?:-beta)?", pin):
+            raise ValueError(f"Invalid primary loader {pin} for {pair}")
     body = (ROOT / "tools/installer.html").read_text(encoding="utf-8").replace("{{DATA}}", encoded)
+    client = {"loaders": loaders, "manual": [], "beta": []}
+    for project in projects:
+        for f in project["files"]:
+            if f["id"] not in data["builds"]:
+                continue
+            if "Client" not in f["environments"] or f["channel"] not in ("Release", "Beta"):
+                client["manual"].append(f["id"])
+            elif f["channel"] == "Beta":
+                client["beta"].append(f["id"])
+    body = body.replace("{{LOADERS}}", json.dumps(client, separators=(",", ":"), sort_keys=True))
     summary = "Choose Minecraft mods for one version and loader. Find their required libraries and download each file from CurseForge."
     html = site["page"]("Mod install planner", summary, "/install/", body)
     def asset(name):
         digest = hashlib.sha256((ROOT / "assets" / name).read_text(encoding="utf-8").encode()).hexdigest()[:12]
         return "/assets/" + name + "?v=" + digest
     html = html.replace(f'<script defer src="/assets/filter.js?v={site["FILTER_REVISION"]}"></script>',
-                        f'<link rel="stylesheet" href="{asset("install.css")}"><script defer src="{asset("profile-archive.js")}"></script><script defer src="{asset("install.js")}"></script>')
+                        f'<link rel="stylesheet" href="{asset("install.css")}"><script defer src="{asset("profile-archive.js")}"></script>'
+                        f'<script defer src="{asset("profile-maker.js")}"></script><script defer src="{asset("install.js")}"></script>')
     if '/assets/filter.js' in html or '/assets/install.js?' not in html:
         raise ValueError("Check the generated planner scripts")
     out = ROOT / "install"

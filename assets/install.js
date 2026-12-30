@@ -2236,6 +2236,34 @@
     lines.push('\nOptional world data pack · World host only',world.name+' · #'+world.id,hint,guide.href,world.url);
   }
 
+  const profileOptions = $('profile-loaders') && JSON.parse($('profile-loaders').textContent);
+  function showProfile(result) {
+    if (!profileOptions || !window.playerProfile || !window.TextEncoder ||
+        typeof window.URL.createObjectURL !== 'function') return;
+    const profile = window.playerProfile.prepare(profileOptions, data, pair(), result,
+      {requirements, compareExport, analyzeProfile, shulkerAdvice});
+    if (!profile) {
+      $('manual-profile').hidden = false;
+      return;
+    }
+    const count = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+    const pieces = [count(result.mods.length, 'mod', 'mods')];
+    if (result.libraries.length) pieces.push(count(result.libraries.length, 'library', 'libraries'));
+    $('profile-contents').textContent = profile.label + ' · ' + pieces.join(' + ') +
+      (profile.previews.length ? ' · Beta builds include ' + profile.previews.join(', ') : '') +
+      (result.preferredApi ? ' · Install the server HUD separately.' : '');
+    $('player-profile').hidden = false;
+    $('save-profile').onclick = function saveCurrent() {
+      if ($('save-profile').onclick !== saveCurrent || host.checked || invalid) return;
+      try {
+        window.playerProfile.save(profile);
+        $('profile-how').open = true;
+        $('profile-save-status').textContent = 'Import ' + profile.filename + ' in CurseForge. Keep it zipped.';
+      } catch {
+        $('profile-save-status').textContent = 'Your browser couldn’t save the ZIP. Use the individual downloads below.';
+      }
+    };
+  }
   function showPlan(notice, resolved) {
     $('location').hidden = false;
     const server = host.checked;
@@ -2249,12 +2277,14 @@
     }
     const rules = requirements(data, pair(), result);
     setupSummary(rules);
+    if (!server) showProfile(result);
     if (server) {
       message(notice,'Put one copy of each JAR in the mods folder of your '+loader.value+' server. Each person joining needs the Player list.');
       if (result.clientMods.length) message(notice,'Keep '+result.clientMods.map(m => projects[m.key].name).join(', ')+' on the player’s computer.');
       if (resolved.optional.length) message(notice,'Optional resource packs are on the Player list.');
     } else {
-      message(notice,'Put these JARs in the mods folder of your '+loader.value+' profile. Keep one copy of each file.');
+      message(notice,($('player-profile')?.hidden === false ? 'Installing manually? ' : '') +
+        'Put these JARs in the mods folder of your '+loader.value+' profile. Keep one copy of each file.');
     }
     if (autoCore) message(notice,'Core is included for your Workshop add-ons.');
     const selectedIds = mods.map(m => m.id);
@@ -2348,6 +2378,12 @@
   }
   function render(rebuild, update = true) {
     revision++;
+    if ($('player-profile')) {
+      $('player-profile').hidden = $('manual-profile').hidden = true;
+      $('profile-how').open = false;
+      $('save-profile').onclick = null;
+      $('profile-save-status').textContent = $('profile-contents').textContent = '';
+    }
     if (game.value) pending.delete('game');
     if (loader.value) pending.delete('loader');
     invalid = pending.size > 0;
