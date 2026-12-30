@@ -71,7 +71,15 @@ function examine(w, game, loader, keys, side) {
   assert.deepEqual(copied.sort(),guides.map(a=>a.href).sort(),[game,loader,side].join(' '));
   for (const link of guides) {
     const url = new URL(link.href), q = url.searchParams;
-    if (url.pathname==='/mods/ideas-workshop/' && ['#ink-and-wool','#bottle-and-dye-picker'].includes(url.hash)) {
+    const grain = url.pathname==='/mods/grand-workshop/' && url.hash==='#grain-and-glaze';
+    if (grain) {
+      const file = row[chosen.includes(full)?full:core];
+      assert.deepEqual([...q],[['grainFile',String(file)]]);
+      assert.equal(side,'player');
+      assert(link.closest('#extra-list'));
+      const pack = data.extras[link.closest('[data-file]').dataset.file];
+      assert.equal(pack.grainRoutes[file],url.href);
+    } else if (url.pathname==='/mods/ideas-workshop/' && ['#ink-and-wool','#bottle-and-dye-picker'].includes(url.hash)) {
       assert.deepEqual([...q],[['file',String(row['ideas-workshop'])]]);
       assert.equal(loader,'Fabric');
       if(url.hash==='#ink-and-wool') assert(link.closest('#world-list'));
@@ -96,7 +104,7 @@ function examine(w, game, loader, keys, side) {
       assert.equal(url.hash,'#lamp-bench');
       assert.deepEqual(q.getAll('lampPlans'),['1']);
     }
-    assert.deepEqual(q.getAll('edition'),edition,url.href);
+    assert.deepEqual(q.getAll('edition'),grain ? [] : edition,url.href);
     if (module) {
       assert.deepEqual(q.getAll(module[0]),[String(row[key])],url.href);
       assert.deepEqual(q.getAll(module[1]),key===full ? [] : [String(row[core])],url.href);

@@ -27,15 +27,17 @@ for (const [file, pack] of Object.entries(data.extras)) {
     links++;
   }
 }
-assert.equal(Object.keys(data.extras).length, 32);
-assert.equal(links, 324);
+assert.equal(Object.keys(data.extras).length, 34);
+assert.equal(links, 463);
 for (const pack of [9969375,9978051,9982455]) {
   assert.deepEqual(data.extras[pack].companions, pack===9982455 ? [9854569,9969179] : [9969179]);
   assert.deepEqual(warnings([9969179,pack], '1.19.2'), []);
   assert.equal(warnings([10707256,pack], '1.19.2')[0].pick, null);
 }
 const doors = files.find(f=>f.fireboxDoors === '1.19.2').id;
-assert.deepEqual(data.builds[10707256].optional, [doors]);
+const grain = files.find(f=>f.grainGlaze === '1.19.2').id;
+assert.deepEqual(data.builds[10707256].optional, [doors,grain]);
+assert.equal(data.extras[grain].slot,'grainGlazePackId');
 assert.equal(data.extras[doors].slot,'fireboxDoorsPackId');
 const entry = (fileID, required = true) => ({
   fileID, required, projectID:data.ownerByFile[fileID] ?? data.libraries[fileID]?.project ?? data.serverFiles.items[fileID].project
@@ -138,7 +140,7 @@ async function exercise() {
   assert.deepEqual(errors,[]);
   w.close();
 }
-exercise().then(() => console.log('Pack checks passed', {packs:32,links})).catch(e => {
+exercise().then(() => console.log('Pack checks passed', {packs:34,links})).catch(e => {
   console.error(e);
   process.exitCode = 1;
 });

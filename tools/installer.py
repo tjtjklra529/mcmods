@@ -242,10 +242,10 @@ def manifest(projects, site):
 
 
 def client_builds(data, projects):
-    """Keep side decisions tied to the exact 311 mods, 58 libraries and 32 packs reviewed."""
+    """Keep side decisions tied to the exact 311 mods, 58 libraries and 34 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "14642e843909d6d316bdb8ecf793419d174f6974965461b95a46abfe251f5138":
+    if hashlib.sha256(content).hexdigest() != "bfc9f4c0299e17081ed581615e23e5f2f4c959d13d33a3e1e105f7622a3f7f69":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -341,6 +341,22 @@ def add_pack_context(data, projects):
                              "Use either or both. Enable your ZIPs above the mod in Resource Packs. "
                              "Cut Blocks was checked offline. In-game appearance is untested.")
             extra["storageGuide"] = "https://wiki.mcmods.esmp.app/mods/more-ores-more-fun/#storage-blocks"
+        if group := pack.get("grainGlaze"):
+            known = {"1.19.2":10707256,"1.20.1-26.3":10717761}
+            eligible = {i for i,f in files.items() if f["role"]=="Primary" and owners.get(i)==WORKSHOP
+                        and (f["gameVersions"]==["1.19.2"])==(group=="1.19.2")}
+            routes = {str(i):f"https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile={i}#grain-and-glaze" for i in eligible}
+            listed, = pack["curseForgeGameVersions"]
+            if (known.get(group) != parent or slots != ["grainGlazePackId"] or "testedPlatforms" in pack
+                    or eligible != {parent,*pack["compatibleModFileIds"]} or eligible != linked[n]
+                    or pack["environments"] != ["Client"] or owners[n] != WORKSHOP or routes != pack["grainRoutes"]
+                    or files[parent]["gameVersions"] != [listed] or pack["curseForgeLoaders"] != ["Fabric"]
+                    or set(games) != {files[i]["gameVersions"][0] for i in eligible}
+                    or set(map(tuple,pack["staticPlatforms"])) != {(files[i]["gameVersions"][0],files[i]["loaders"][0]) for i in eligible}):
+                raise ValueError(f"Check Grain & Glaze releases for {n}")
+            extra["hint"] = ("Grain & Glaze redraws 16 Workshop materials. Enable one ZIP above the mod in Resource Packs. "
+                             "Your builds stay the same. CurseForge lists Fabric " + listed + ". Files checked offline. In-game appearance is untested.")
+            extra["grainRoutes"] = {key:url for key,url in routes.items() if int(key) in data["builds"]}
         if group := pack.get("fireboxDoors"):
             known = {"1.19.2":9972749,"1.20.1-26.3":9967047}
             eligible = {int(i) for i in pack["fireboxRoutes"]}
@@ -522,7 +538,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != '53a0be180faca38fc83bb4e28f6bd6efaea1467e9b32bb0cad8e3bfc69b22d6f':
+    if hashlib.sha256(version).hexdigest() != '741fc8a8c47c9310acb2bdeb09a65dc438bc373672b2b439dc05b9603643cc6b':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
@@ -767,7 +783,7 @@ def build(projects, site):
     data = manifest(projects, site)
     data["dataPacks"] = data_packs(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "7ad3777929814d7cb5e961c4aa2e2401a031c249b8b81c295a29abf622d29570":
+    if hashlib.sha256(pins).hexdigest() != "ab6aad817b2f090eacfd9fdb641c9d6904dcdec7198b87d193588590a4e0e41c":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):

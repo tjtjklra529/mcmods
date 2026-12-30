@@ -102,7 +102,7 @@ for (const project of index.projects) {
 assert.equal(stats.oldNames, 46);
 assert.equal(stats.unlabelled, 9);
 assert.equal(stats.shared, 2);
-assert.equal(stats.packs, 9);
+assert.equal(stats.packs, 11);
 for (const view of [home,page]) {
   view.check('Grand Workshop Core #9861917',[9861917]);
   view.check('Grand Workshop Complete #9861917',[]);

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T01:57:25.716193+00:00",
+  "checkedAt": "2026-12-30T02:21:54.872906+00:00",
   "counts": {
     "projects": 18,
-    "files": 832,
+    "files": 834,
     "primaryFiles": 591,
-    "additionalFiles": 241
+    "additionalFiles": 243
   },
   "projects": [
     {
@@ -14259,6 +14259,500 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop/",
       "files": [
         {
+          "id": 10726883,
+          "name": "Grain & Glaze 0.0.1 · Client resource pack · 1.20.1 to 26.3",
+          "filename": "grand-workshop-grain-and-glaze-0.0.1-mc1.20.1-26.3.zip",
+          "channel": "Release",
+          "date": "2026-12-30T02:15:20+00:00",
+          "bytes": 8748,
+          "sha256": "27a9f06cc09a1d1cc98b1b899a92979eba24066ebfcb18eff70e703c10791056",
+          "gameVersions": [
+            "1.20.1",
+            "1.20.3",
+            "1.20.4",
+            "1.21",
+            "1.21.1",
+            "1.21.4",
+            "1.21.6",
+            "1.21.7",
+            "1.21.8",
+            "1.21.11",
+            "26.1",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric",
+            "Forge",
+            "NeoForge",
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 10717761,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10726883",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10726883",
+          "cdnUrl": "https://edge.forgecdn.net/files/10726/883/grand-workshop-grain-and-glaze-0.0.1-mc1.20.1-26.3.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 25",
+            "26.3"
+          ],
+          "curseForgeGameVersions": [
+            "26.3"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 25"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.1",
+              "Forge"
+            ],
+            [
+              "1.20.1",
+              "Quilt"
+            ],
+            [
+              "1.20.3",
+              "Fabric"
+            ],
+            [
+              "1.20.4",
+              "Fabric"
+            ],
+            [
+              "1.21",
+              "Fabric"
+            ],
+            [
+              "1.21",
+              "Forge"
+            ],
+            [
+              "1.21",
+              "NeoForge"
+            ],
+            [
+              "1.21",
+              "Quilt"
+            ],
+            [
+              "1.21.1",
+              "Fabric"
+            ],
+            [
+              "1.21.1",
+              "Forge"
+            ],
+            [
+              "1.21.1",
+              "NeoForge"
+            ],
+            [
+              "1.21.1",
+              "Quilt"
+            ],
+            [
+              "1.21.4",
+              "Fabric"
+            ],
+            [
+              "1.21.6",
+              "Fabric"
+            ],
+            [
+              "1.21.7",
+              "Fabric"
+            ],
+            [
+              "1.21.8",
+              "Fabric"
+            ],
+            [
+              "1.21.11",
+              "Fabric"
+            ],
+            [
+              "26.1",
+              "Fabric"
+            ],
+            [
+              "26.1.2",
+              "Fabric"
+            ],
+            [
+              "26.2",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "NeoForge"
+            ]
+          ],
+          "grainGlaze": "1.20.1-26.3",
+          "grainRoutes": {
+            "8907285": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=8907285#grain-and-glaze",
+            "8907872": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=8907872#grain-and-glaze",
+            "8908049": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=8908049#grain-and-glaze",
+            "8908188": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=8908188#grain-and-glaze",
+            "8908415": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=8908415#grain-and-glaze",
+            "8908701": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=8908701#grain-and-glaze",
+            "8909158": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=8909158#grain-and-glaze",
+            "8909286": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=8909286#grain-and-glaze",
+            "8909449": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=8909449#grain-and-glaze",
+            "8909908": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=8909908#grain-and-glaze",
+            "8910554": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=8910554#grain-and-glaze",
+            "9061072": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9061072#grain-and-glaze",
+            "9061324": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9061324#grain-and-glaze",
+            "9061352": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9061352#grain-and-glaze",
+            "9061379": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9061379#grain-and-glaze",
+            "9061406": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9061406#grain-and-glaze",
+            "9061425": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9061425#grain-and-glaze",
+            "9061464": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9061464#grain-and-glaze",
+            "9061532": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9061532#grain-and-glaze",
+            "9127142": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127142#grain-and-glaze",
+            "9127147": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127147#grain-and-glaze",
+            "9127153": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127153#grain-and-glaze",
+            "9127156": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127156#grain-and-glaze",
+            "9127287": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127287#grain-and-glaze",
+            "9127296": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127296#grain-and-glaze",
+            "9127298": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127298#grain-and-glaze",
+            "9127300": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127300#grain-and-glaze",
+            "9127303": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127303#grain-and-glaze",
+            "9127308": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127308#grain-and-glaze",
+            "9127408": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127408#grain-and-glaze",
+            "9127422": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127422#grain-and-glaze",
+            "9127425": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127425#grain-and-glaze",
+            "9127436": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127436#grain-and-glaze",
+            "9127722": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127722#grain-and-glaze",
+            "9127724": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127724#grain-and-glaze",
+            "9127836": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127836#grain-and-glaze",
+            "9127843": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127843#grain-and-glaze",
+            "9127897": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127897#grain-and-glaze",
+            "9127930": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127930#grain-and-glaze",
+            "9127979": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127979#grain-and-glaze",
+            "9127987": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127987#grain-and-glaze",
+            "9355025": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9355025#grain-and-glaze",
+            "9355054": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9355054#grain-and-glaze",
+            "9355291": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9355291#grain-and-glaze",
+            "9355300": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9355300#grain-and-glaze",
+            "9364749": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9364749#grain-and-glaze",
+            "9364761": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9364761#grain-and-glaze",
+            "9364942": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9364942#grain-and-glaze",
+            "9364943": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9364943#grain-and-glaze",
+            "9365490": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9365490#grain-and-glaze",
+            "9365497": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9365497#grain-and-glaze",
+            "9748126": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9748126#grain-and-glaze",
+            "9748130": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9748130#grain-and-glaze",
+            "9854467": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854467#grain-and-glaze",
+            "9854489": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854489#grain-and-glaze",
+            "9854533": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854533#grain-and-glaze",
+            "9854534": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854534#grain-and-glaze",
+            "9854559": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854559#grain-and-glaze",
+            "9854561": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854561#grain-and-glaze",
+            "9854564": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854564#grain-and-glaze",
+            "9854565": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854565#grain-and-glaze",
+            "9854599": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854599#grain-and-glaze",
+            "9854600": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854600#grain-and-glaze",
+            "9854602": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854602#grain-and-glaze",
+            "9854603": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854603#grain-and-glaze",
+            "9854605": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854605#grain-and-glaze",
+            "9854608": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854608#grain-and-glaze",
+            "9854609": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854609#grain-and-glaze",
+            "9854610": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854610#grain-and-glaze",
+            "9854613": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854613#grain-and-glaze",
+            "9854616": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854616#grain-and-glaze",
+            "9854617": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854617#grain-and-glaze",
+            "9854618": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854618#grain-and-glaze",
+            "9854620": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854620#grain-and-glaze",
+            "9854621": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854621#grain-and-glaze",
+            "9855369": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9855369#grain-and-glaze",
+            "9855371": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9855371#grain-and-glaze",
+            "9855933": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9855933#grain-and-glaze",
+            "9855934": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9855934#grain-and-glaze",
+            "9857558": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9857558#grain-and-glaze",
+            "9857577": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9857577#grain-and-glaze",
+            "9858219": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9858219#grain-and-glaze",
+            "9858236": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9858236#grain-and-glaze",
+            "9858853": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9858853#grain-and-glaze",
+            "9858867": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9858867#grain-and-glaze",
+            "9861459": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9861459#grain-and-glaze",
+            "9861462": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9861462#grain-and-glaze",
+            "9861782": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9861782#grain-and-glaze",
+            "9861784": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9861784#grain-and-glaze",
+            "9861916": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9861916#grain-and-glaze",
+            "9861917": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9861917#grain-and-glaze",
+            "9967528": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9967528#grain-and-glaze",
+            "9967530": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9967530#grain-and-glaze",
+            "9968235": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9968235#grain-and-glaze",
+            "9968410": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9968410#grain-and-glaze",
+            "9968887": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9968887#grain-and-glaze",
+            "9968893": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9968893#grain-and-glaze",
+            "9968896": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9968896#grain-and-glaze",
+            "9969015": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9969015#grain-and-glaze",
+            "9969021": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9969021#grain-and-glaze",
+            "9969126": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9969126#grain-and-glaze",
+            "9969131": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9969131#grain-and-glaze",
+            "9969159": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9969159#grain-and-glaze",
+            "9969171": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9969171#grain-and-glaze",
+            "9969181": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9969181#grain-and-glaze",
+            "9969186": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9969186#grain-and-glaze",
+            "9969187": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9969187#grain-and-glaze",
+            "9969188": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9969188#grain-and-glaze",
+            "9969190": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9969190#grain-and-glaze",
+            "9977827": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9977827#grain-and-glaze",
+            "9983898": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9983898#grain-and-glaze",
+            "10018879": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10018879#grain-and-glaze",
+            "10018941": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10018941#grain-and-glaze",
+            "10023252": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10023252#grain-and-glaze",
+            "10023312": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10023312#grain-and-glaze",
+            "10024496": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10024496#grain-and-glaze",
+            "10024511": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10024511#grain-and-glaze",
+            "10226483": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10226483#grain-and-glaze",
+            "10226494": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10226494#grain-and-glaze",
+            "10253738": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10253738#grain-and-glaze",
+            "10256652": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10256652#grain-and-glaze",
+            "10266772": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10266772#grain-and-glaze",
+            "10268003": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10268003#grain-and-glaze",
+            "10268495": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10268495#grain-and-glaze",
+            "10269135": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10269135#grain-and-glaze",
+            "10269615": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10269615#grain-and-glaze",
+            "10705756": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10705756#grain-and-glaze",
+            "10705772": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10705772#grain-and-glaze",
+            "10717761": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10717761#grain-and-glaze",
+            "10717763": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10717763#grain-and-glaze",
+            "10722646": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10722646#grain-and-glaze"
+          },
+          "compatibleModFileIds": [
+            8907285,
+            8907872,
+            8908049,
+            8908188,
+            8908415,
+            8908701,
+            8909158,
+            8909286,
+            8909449,
+            8909908,
+            8910554,
+            9061072,
+            9061324,
+            9061352,
+            9061379,
+            9061406,
+            9061425,
+            9061464,
+            9061532,
+            9127142,
+            9127147,
+            9127153,
+            9127156,
+            9127287,
+            9127296,
+            9127298,
+            9127300,
+            9127303,
+            9127308,
+            9127408,
+            9127422,
+            9127425,
+            9127436,
+            9127722,
+            9127724,
+            9127836,
+            9127843,
+            9127897,
+            9127930,
+            9127979,
+            9127987,
+            9355025,
+            9355054,
+            9355291,
+            9355300,
+            9364749,
+            9364761,
+            9364942,
+            9364943,
+            9365490,
+            9365497,
+            9748126,
+            9748130,
+            9854467,
+            9854489,
+            9854533,
+            9854534,
+            9854559,
+            9854561,
+            9854564,
+            9854565,
+            9854599,
+            9854600,
+            9854602,
+            9854603,
+            9854605,
+            9854608,
+            9854609,
+            9854610,
+            9854613,
+            9854616,
+            9854617,
+            9854618,
+            9854620,
+            9854621,
+            9855369,
+            9855371,
+            9855933,
+            9855934,
+            9857558,
+            9857577,
+            9858219,
+            9858236,
+            9858853,
+            9858867,
+            9861459,
+            9861462,
+            9861782,
+            9861784,
+            9861916,
+            9861917,
+            9967528,
+            9967530,
+            9968235,
+            9968410,
+            9968887,
+            9968893,
+            9968896,
+            9969015,
+            9969021,
+            9969126,
+            9969131,
+            9969159,
+            9969171,
+            9969181,
+            9969186,
+            9969187,
+            9969188,
+            9969190,
+            9977827,
+            9983898,
+            10018879,
+            10018941,
+            10023252,
+            10023312,
+            10024496,
+            10024511,
+            10226483,
+            10226494,
+            10253738,
+            10256652,
+            10266772,
+            10268003,
+            10268495,
+            10269135,
+            10269615,
+            10705756,
+            10705772,
+            10717763,
+            10722646
+          ],
+          "checkedAt": "2026-12-30T02:21:54.872906+00:00"
+        },
+        {
+          "id": 10726881,
+          "name": "Grain & Glaze 0.0.1 · Client resource pack · 1.19.2",
+          "filename": "grand-workshop-grain-and-glaze-0.0.1-mc1.19.2.zip",
+          "channel": "Release",
+          "date": "2026-12-30T02:15:20+00:00",
+          "bytes": 8697,
+          "sha256": "3ff04133ceff78d1b48761d067085e84b75657d92dc4676917ca28582a6e0950",
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 10707256,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10726881",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10726881",
+          "cdnUrl": "https://edge.forgecdn.net/files/10726/881/grand-workshop-grain-and-glaze-0.0.1-mc1.19.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.19.2"
+          ],
+          "curseForgeGameVersions": [
+            "1.19.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.19.2",
+              "Fabric"
+            ]
+          ],
+          "grainGlaze": "1.19.2",
+          "grainRoutes": {
+            "9127597": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127597#grain-and-glaze",
+            "9127605": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9127605#grain-and-glaze",
+            "9366577": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9366577#grain-and-glaze",
+            "9366584": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9366584#grain-and-glaze",
+            "9854569": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854569#grain-and-glaze",
+            "9854571": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9854571#grain-and-glaze",
+            "9969179": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=9969179#grain-and-glaze",
+            "10707256": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10707256#grain-and-glaze"
+          },
+          "compatibleModFileIds": [
+            9127597,
+            9127605,
+            9366577,
+            9366584,
+            9854569,
+            9854571,
+            9969179
+          ],
+          "checkedAt": "2026-12-30T02:21:54.872906+00:00"
+        },
+        {
           "id": 10722658,
           "name": "Editable source for Grand Workshop Complete 0.9.3 on Fabric 1.21.11",
           "filename": "grand-workshop-complete-0.9.3-mc1.21.11-sources.zip",
@@ -14361,7 +14855,8 @@
           "sourceFileId": 10722658,
           "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-1-21-11",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 10719729,
@@ -14854,7 +15349,8 @@
           "sourceFileId": 10717855,
           "installGuide": "/mods/grand-workshop/#neoforge-on-minecraft-26-3",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 10717761,
@@ -14932,7 +15428,8 @@
           "sourceFileId": 10717854,
           "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-26-3",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 10707333,
@@ -15037,7 +15534,8 @@
           "sourceFileId": 10707333,
           "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-1-19-2",
           "optionalDataPackId": 10719722,
-          "fireboxDoorsPackId": 10723721
+          "fireboxDoorsPackId": 10723721,
+          "grainGlazePackId": 10726881
         },
         {
           "id": 10705824,
@@ -15169,7 +15667,8 @@
           "sourceFileId": 10705824,
           "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-1-20-3",
           "optionalDataPackId": 10719724,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 10705756,
@@ -15247,7 +15746,8 @@
           "sourceFileId": 10705818,
           "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-1-20-4",
           "optionalDataPackId": 10719724,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 10269619,
@@ -15352,7 +15852,8 @@
           "installGuide": "/mods/grand-workshop/#quilt-on-minecraft-1-21",
           "sourceFileId": 10269619,
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 10269146,
@@ -15457,7 +15958,8 @@
           "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-1-21",
           "sourceFileId": 10269146,
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 10268579,
@@ -15563,7 +16065,8 @@
           "sourceFileId": 10268579,
           "worktableNamesPackId": 9978055,
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 10268033,
@@ -15668,7 +16171,8 @@
           "installGuide": "/mods/grand-workshop/#quilt-on-minecraft-1-21-1",
           "sourceFileId": 10268033,
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 10266826,
@@ -15762,7 +16266,8 @@
           "installGuide": "/mods/grand-workshop/#neoforge-on-minecraft-1-21",
           "sourceFileId": 10266826,
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 10256707,
@@ -15862,7 +16367,8 @@
             "gw_terraces"
           ],
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 10254387,
@@ -15962,7 +16468,8 @@
             "gw_terraces"
           ],
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 10228927,
@@ -16150,7 +16657,8 @@
           "sourceFileId": 10226519,
           "signedEditableSourceId": 10226519,
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 10226483,
@@ -16211,7 +16719,8 @@
           "workshopOriginalForge": true,
           "installGuide": "/mods/grand-workshop/#forge-on-minecraft-1-21",
           "bundledWorkshopModules": [],
-          "sharedWorkshopSourceId": 10226519
+          "sharedWorkshopSourceId": 10226519,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 10226368,
@@ -16407,7 +16916,8 @@
           "sourceFileId": 10225937,
           "signedEditableSourceId": 10225937,
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 10024496,
@@ -16468,7 +16978,8 @@
           "workshopOriginalNeoForge": true,
           "installGuide": "/mods/grand-workshop/#neoforge-on-minecraft-1-21",
           "bundledWorkshopModules": [],
-          "sharedWorkshopSourceId": 10225937
+          "sharedWorkshopSourceId": 10225937,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 10023312,
@@ -16583,7 +17094,8 @@
             }
           ],
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 10023252,
@@ -16645,7 +17157,8 @@
             "Quilt"
           ],
           "runtimeVersion": "Quilt Loader 0.30.2",
-          "installGuide": "/mods/grand-workshop/#quilt-on-minecraft-1-21"
+          "installGuide": "/mods/grand-workshop/#quilt-on-minecraft-1-21",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 10018941,
@@ -16681,7 +17194,8 @@
           ],
           "edition": "Core",
           "runtimeVersion": "Forge 52.1.20",
-          "sha256": "15d36f55270c86162f958d0b0fc409788f033a7959f35eed3d2a888d905be10c"
+          "sha256": "15d36f55270c86162f958d0b0fc409788f033a7959f35eed3d2a888d905be10c",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 10018879,
@@ -16720,7 +17234,8 @@
           "distinctApplianceRecipes": 16,
           "sha256": "d841cff2703d5393dd61030313b045e5dd90d204074cbc27145fd7af62ab4489",
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 10018637,
@@ -16849,7 +17364,8 @@
             9966971,
             9979256
           ],
-          "sourceFileId": 9983912
+          "sourceFileId": 9983912,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9982455,
@@ -17198,7 +17714,8 @@
           "porterToolboxPackId": 10018637,
           "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-forge-1-20-1",
           "optionalDataPackId": 10719724,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9969375,
@@ -17423,7 +17940,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9969188,
@@ -17473,7 +17991,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9969187,
@@ -17525,7 +18044,8 @@
           "porterToolboxPackId": 10228927,
           "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21-11",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9969186,
@@ -17575,7 +18095,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9969181,
@@ -17625,7 +18146,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
           "optionalDataPackId": 10719724,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9969179,
@@ -17676,7 +18198,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
           "optionalDataPackId": 10719722,
-          "fireboxDoorsPackId": 10723721
+          "fireboxDoorsPackId": 10723721,
+          "grainGlazePackId": 10726881
         },
         {
           "id": 9969171,
@@ -17726,7 +18249,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
           "optionalDataPackId": 10719724,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9969159,
@@ -17776,7 +18300,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9969131,
@@ -17828,7 +18353,8 @@
           "porterToolboxPackId": 10226368,
           "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21",
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9969126,
@@ -17879,7 +18405,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
           "optionalDataPackId": 10719724,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9969021,
@@ -17929,7 +18456,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9969015,
@@ -17982,7 +18510,8 @@
           "porterToolboxPackId": 10226368,
           "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21",
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9968896,
@@ -18030,7 +18559,8 @@
           "runtimeVersion": "Quilt Loader 0.30.2",
           "distinctApplianceRecipes": 16,
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9968893,
@@ -18078,7 +18608,8 @@
           "runtimeVersion": "Quilt Loader 0.30.2",
           "distinctApplianceRecipes": 16,
           "optionalDataPackId": 10719724,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9968887,
@@ -18117,7 +18648,8 @@
           "runtimeVersion": "NeoForge 21.1.267",
           "distinctApplianceRecipes": 16,
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9968410,
@@ -18156,7 +18688,8 @@
           "runtimeVersion": "Forge 52.1.20",
           "distinctApplianceRecipes": 16,
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9968235,
@@ -18195,7 +18728,8 @@
           "runtimeVersion": "Forge 47.4.28",
           "distinctApplianceRecipes": 16,
           "optionalDataPackId": 10719724,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9967530,
@@ -18234,7 +18768,8 @@
           "runtimeVersion": "NeoForge 26.3.0.118",
           "distinctApplianceRecipes": 16,
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9967528,
@@ -18285,7 +18820,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9861917,
@@ -18332,7 +18868,8 @@
           "germanNamesPackId": 9982383,
           "edition": "Core",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "workshopCoreLibraryId": 8882089
+          "workshopCoreLibraryId": 8882089,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9861916,
@@ -18376,7 +18913,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9861784,
@@ -18413,7 +18951,8 @@
           "edition": "Complete",
           "runtimeVersion": "NeoForge 26.3.0.118",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9861782,
@@ -18448,7 +18987,8 @@
             "26.3"
           ],
           "edition": "Core",
-          "runtimeVersion": "NeoForge 26.3.0.118"
+          "runtimeVersion": "NeoForge 26.3.0.118",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9861462,
@@ -18482,7 +19022,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9861459,
@@ -18514,7 +19055,8 @@
             "Server",
             "26.3"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9858867,
@@ -18551,7 +19093,8 @@
           "edition": "Complete",
           "runtimeVersion": "Forge 47.4.28",
           "optionalDataPackId": 10719724,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9858853,
@@ -18587,7 +19130,8 @@
           ],
           "newerCoreFileId": 9983898,
           "edition": "Core",
-          "runtimeVersion": "Forge 47.4.28"
+          "runtimeVersion": "Forge 47.4.28",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9858236,
@@ -18624,7 +19168,8 @@
           "edition": "Complete",
           "runtimeVersion": "Forge 52.1.20",
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9858219,
@@ -18660,7 +19205,8 @@
           ],
           "worktableNamesPackId": 9978055,
           "edition": "Core",
-          "runtimeVersion": "Forge 52.1.20"
+          "runtimeVersion": "Forge 52.1.20",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9857577,
@@ -18695,7 +19241,8 @@
             "Server"
           ],
           "edition": "Core",
-          "runtimeVersion": "NeoForge 21.1.267"
+          "runtimeVersion": "NeoForge 21.1.267",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9857558,
@@ -18732,7 +19279,8 @@
           "edition": "Complete",
           "runtimeVersion": "NeoForge 21.1.267",
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9855934,
@@ -18776,7 +19324,8 @@
           "edition": "Complete",
           "runtimeVersion": "Quilt Loader 0.30.2",
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9855933,
@@ -18823,7 +19372,8 @@
           "worktableNamesPackId": 9978055,
           "edition": "Core",
           "runtimeVersion": "Quilt Loader 0.30.2",
-          "workshopCoreLibraryId": 8786256
+          "workshopCoreLibraryId": 8786256,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9855371,
@@ -18867,7 +19417,8 @@
           "edition": "Complete",
           "runtimeVersion": "Quilt Loader 0.30.2",
           "optionalDataPackId": 10719724,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9855369,
@@ -18914,7 +19465,8 @@
           "worktableNamesPackId": 9978055,
           "edition": "Core",
           "runtimeVersion": "Quilt Loader 0.30.2",
-          "workshopCoreLibraryId": 5955603
+          "workshopCoreLibraryId": 5955603,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9854621,
@@ -18958,7 +19510,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9854620,
@@ -19004,7 +19557,8 @@
           ],
           "edition": "Core",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "workshopCoreLibraryId": 6720807
+          "workshopCoreLibraryId": 6720807,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9854618,
@@ -19048,7 +19602,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9854617,
@@ -19094,7 +19649,8 @@
           ],
           "edition": "Core",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "workshopCoreLibraryId": 6863303
+          "workshopCoreLibraryId": 6863303,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9854616,
@@ -19138,7 +19694,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "optionalDataPackId": 10719724,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9854613,
@@ -19184,7 +19741,8 @@
           ],
           "edition": "Core",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "workshopCoreLibraryId": 4905493
+          "workshopCoreLibraryId": 4905493,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9854610,
@@ -19228,7 +19786,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9854609,
@@ -19274,7 +19833,8 @@
           ],
           "edition": "Core",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "workshopCoreLibraryId": 7853579
+          "workshopCoreLibraryId": 7853579,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9854608,
@@ -19318,7 +19878,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "optionalDataPackId": 10719724,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9854605,
@@ -19364,7 +19925,8 @@
           ],
           "edition": "Core",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "workshopCoreLibraryId": 6674317
+          "workshopCoreLibraryId": 6674317,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9854603,
@@ -19408,7 +19970,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9854602,
@@ -19454,7 +20017,8 @@
           ],
           "edition": "Core",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "workshopCoreLibraryId": 8831744
+          "workshopCoreLibraryId": 8831744,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9854600,
@@ -19498,7 +20062,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9854599,
@@ -19544,7 +20109,8 @@
           ],
           "edition": "Core",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "workshopCoreLibraryId": 5605482
+          "workshopCoreLibraryId": 5605482,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9854571,
@@ -19588,7 +20154,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "optionalDataPackId": 10719722,
-          "fireboxDoorsPackId": 10723721
+          "fireboxDoorsPackId": 10723721,
+          "grainGlazePackId": 10726881
         },
         {
           "id": 9854569,
@@ -19635,7 +20202,8 @@
           "germanNamesPackId": 9982455,
           "edition": "Core",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "workshopCoreLibraryId": 4902659
+          "workshopCoreLibraryId": 4902659,
+          "grainGlazePackId": 10726881
         },
         {
           "id": 9854565,
@@ -19679,7 +20247,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9854564,
@@ -19726,7 +20295,8 @@
           "germanNamesPackId": 9982383,
           "edition": "Core",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "workshopCoreLibraryId": 8786256
+          "workshopCoreLibraryId": 8786256,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9854561,
@@ -19770,7 +20340,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "optionalDataPackId": 10719724,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9854559,
@@ -19817,7 +20388,8 @@
           "germanNamesPackId": 9982383,
           "edition": "Core",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "workshopCoreLibraryId": 8784061
+          "workshopCoreLibraryId": 8784061,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9854534,
@@ -19861,7 +20433,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9854533,
@@ -19907,7 +20480,8 @@
           ],
           "edition": "Core",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "workshopCoreLibraryId": 8913446
+          "workshopCoreLibraryId": 8913446,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9854489,
@@ -19951,7 +20525,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9854467,
@@ -19997,7 +20572,8 @@
           ],
           "edition": "Core",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "workshopCoreLibraryId": 8525513
+          "workshopCoreLibraryId": 8525513,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9748130,
@@ -20038,7 +20614,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9748126,
@@ -20077,7 +20654,8 @@
             "Server",
             "26.3"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9366584,
@@ -20116,7 +20694,8 @@
             "1.19.2",
             "Server"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726881
         },
         {
           "id": 9366577,
@@ -20157,7 +20736,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719722,
-          "fireboxDoorsPackId": 10723721
+          "fireboxDoorsPackId": 10723721,
+          "grainGlazePackId": 10726881
         },
         {
           "id": 9365497,
@@ -20196,7 +20776,8 @@
             "Fabric",
             "Server"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9365490,
@@ -20237,7 +20818,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9364943,
@@ -20276,7 +20858,8 @@
             "1.21.1",
             "Server"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9364942,
@@ -20317,7 +20900,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9364761,
@@ -20362,7 +20946,8 @@
             "Server"
           ],
           "edition": "Core",
-          "runtimeVersion": "Fabric Loader 0.19.5"
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9364749,
@@ -20403,7 +20988,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719724,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9355300,
@@ -20442,7 +21028,8 @@
             "1.20.3",
             "Server"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9355291,
@@ -20483,7 +21070,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719724,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9355054,
@@ -20522,7 +21110,8 @@
             "1.20.4",
             "Server"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9355025,
@@ -20563,7 +21152,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719724,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9127987,
@@ -20602,7 +21192,8 @@
             "Server",
             "26.1"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9127979,
@@ -20643,7 +21234,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9127930,
@@ -20682,7 +21274,8 @@
             "Server",
             "26.1.2"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9127897,
@@ -20723,7 +21316,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9127843,
@@ -20762,7 +21356,8 @@
             "Server",
             "26.2"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9127836,
@@ -20803,7 +21398,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9127724,
@@ -20842,7 +21438,8 @@
             "Server",
             "26.3"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9127722,
@@ -20883,7 +21480,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9127605,
@@ -20922,7 +21520,8 @@
             "1.19.2",
             "Server"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726881
         },
         {
           "id": 9127597,
@@ -20963,7 +21562,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719722,
-          "fireboxDoorsPackId": 10723721
+          "fireboxDoorsPackId": 10723721,
+          "grainGlazePackId": 10726881
         },
         {
           "id": 9127436,
@@ -21002,7 +21602,8 @@
             "1.20.4",
             "Server"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9127425,
@@ -21043,7 +21644,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719724,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9127422,
@@ -21082,7 +21684,8 @@
             "1.20.3",
             "Server"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9127408,
@@ -21123,7 +21726,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719724,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9127308,
@@ -21162,7 +21766,8 @@
             "1.20.1",
             "Server"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9127303,
@@ -21203,7 +21808,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719724,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9127300,
@@ -21242,7 +21848,8 @@
             "1.21.1",
             "Server"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9127298,
@@ -21283,7 +21890,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9127296,
@@ -21322,7 +21930,8 @@
             "Fabric",
             "Server"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9127287,
@@ -21363,7 +21972,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9127156,
@@ -21402,7 +22012,8 @@
             "1.21.6",
             "Server"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9127153,
@@ -21443,7 +22054,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9127147,
@@ -21482,7 +22094,8 @@
             "1.21.4",
             "Server"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9127142,
@@ -21523,7 +22136,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9061532,
@@ -21562,7 +22176,8 @@
             "1.20.1",
             "Server"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9061464,
@@ -21601,7 +22216,8 @@
             "Fabric",
             "Server"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9061425,
@@ -21640,7 +22256,8 @@
             "1.21.1",
             "Server"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9061406,
@@ -21679,7 +22296,8 @@
             "Server",
             "1.21.11"
           ],
-          "edition": "Core"
+          "edition": "Core",
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9061379,
@@ -21720,7 +22338,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719724,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9061352,
@@ -21761,7 +22380,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9061324,
@@ -21802,7 +22422,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719727,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 9061072,
@@ -21843,7 +22464,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 8910554,
@@ -21884,7 +22506,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 8909908,
@@ -21925,7 +22548,8 @@
           ],
           "edition": "Complete",
           "optionalDataPackId": 10719729,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883
         },
         {
           "id": 8909449,
@@ -21963,7 +22587,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "grainGlazePackId": 10726883
         },
         {
           "id": 8909286,
@@ -22001,7 +22626,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "grainGlazePackId": 10726883
         },
         {
           "id": 8909158,
@@ -22039,7 +22665,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "grainGlazePackId": 10726883
         },
         {
           "id": 8908701,
@@ -22077,7 +22704,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "grainGlazePackId": 10726883
         },
         {
           "id": 8908415,
@@ -22115,7 +22743,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "grainGlazePackId": 10726883
         },
         {
           "id": 8908188,
@@ -22153,7 +22782,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "grainGlazePackId": 10726883
         },
         {
           "id": 8908049,
@@ -22191,7 +22821,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "grainGlazePackId": 10726883
         },
         {
           "id": 8907872,
@@ -22229,7 +22860,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "grainGlazePackId": 10726883
         },
         {
           "id": 8907285,
@@ -22267,7 +22899,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "grainGlazePackId": 10726883
         }
       ]
     },

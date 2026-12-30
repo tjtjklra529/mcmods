@@ -452,6 +452,8 @@
       install.href = '/install/?'+setup+'#downloads';
     } else install.removeAttribute('href');
     $('room-file-link').href = '/projects/grand-workshop/?edition=Complete#file-'+file.id;
+    $('room-grain').href = 'https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile='+file.id+'#grain-and-glaze';
+    $('room-grain').hidden = false;
     $('room-file-link').textContent = (file.current ? 'Complete' : 'Earlier release')+' #'+file.id+' · Download details';
     $('room-rule').textContent = alternate === 'table'
       ? 'Use worktables to choose these designs in this release.'

@@ -145,6 +145,11 @@ def choices(projects, index, env, install):
                         assert [extra["name"],extra["url"]] in extras
                         item["optionalHint"] = extra["hint"]
                         item["fireboxGuide"] = extra["fireboxRoutes"][str(file["id"])]
+                    if grain := file.get("grainGlazePackId"):
+                        extra = install["extras"][grain]
+                        assert [extra["name"],extra["url"]] in extras
+                        item["optionalHint"] = (item.get("optionalHint", "") + " " + extra["hint"]).strip()
+                        item["grainGuide"] = extra["grainRoutes"][str(file["id"])]
                     if egg := file.get("emberEggPackId"):
                         info = install["extras"][egg]
                         assert [info["name"], info["url"]] in extras
