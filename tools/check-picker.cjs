@@ -53,6 +53,12 @@ function checkExtras(file, game, loader) {
       assert.equal(pack.channel,'Release');
       assert(pack.gameVersions.includes(game) && pack.loaders.includes(loader));
       assert(!pack.testedPlatforms || [...pack.testedPlatforms,...(pack.checkedPlatforms||[])].some(([g,l])=>g===game && l===loader));
+      if (pack.porterToolbox) {
+        assert(extra.companions.includes(file.id) && install.builds[file.id].porterAlternative===key);
+        assert.equal(extra.url,pack.downloadUrl);
+        packs.add(key);
+        continue;
+      }
       assert(extra.companions.includes(file.id) && install.builds[file.id].optional.includes(key));
       assert.equal(extra.url,pack.downloadUrl);
       assert(pack.parentId===file.id || pack.compatibleModFileIds?.includes(file.id) ||
@@ -73,6 +79,11 @@ function checkExtras(file, game, loader) {
     const zip = files.get(file.arrowClientPack);
     assert(pin.server && !install.builds[file.id]);
     expected.push([zip.name,zip.downloadUrl]);packs.add(zip.id);
+  }
+  if (file.fieldCaseClientPack) {
+    const pack=files.get(file.fieldCaseClientPack);
+    assert(pin.server && !install.builds[file.id]);
+    expected.push([pack.name,pack.downloadUrl]);packs.add(pack.id);
   }
   const details = dialog.querySelector('details.pick-optional');
   assert.equal(!!details,expected.length>0);
@@ -154,6 +165,12 @@ function checkExtras(file, game, loader) {
       const door = shown.pop();
       assert.equal(door.href,install.extras[file.fireboxDoorsPackId].fireboxRoutes[file.id]);
       assert.equal(door.target,'_blank');
+    }
+    if (file.fieldCasePackId || file.fieldCaseClientPack) {
+      const guide = shown.pop();
+      assert.equal(guide.href,install.extras[file.fieldCasePackId || file.fieldCaseClientPack].fieldCaseRoutes[file.id]);
+      assert.equal(guide.target,'_blank');
+      assert.equal(!!dialog.querySelector('#pick-porter-style'),!!(install.builds[file.id]?.porterAlternative || file.toolboxClientPack));
     }
     assert.deepEqual(shown.map(a=>[a.textContent,a.href]).sort(),expected.sort());
     assert(shown.every(a=>a.target==='_blank' && a.relList.contains('noopener') && a.relList.contains('noreferrer')));
@@ -268,7 +285,7 @@ for (const project of catalog) {
 }
 assert.equal(pairs,jars.size);
 assert.equal(serverChoices,pins.filter(p=>p.server).length);
-assert.deepEqual([optionalChoices,optionalLinks,packs.size],[217,575,43]);
+assert.deepEqual([optionalChoices,optionalLinks,packs.size],[217,611,45]);
 const setFilters = detail => d.querySelector('[data-filters]').dispatchEvent(new w.CustomEvent('releasefilter',{detail}));
 setFilters({game:'1.21.1',loader:'Fabric'});
 show('cinder-tyrant');

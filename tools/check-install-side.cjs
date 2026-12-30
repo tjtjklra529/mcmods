@@ -61,6 +61,14 @@ for (const [pair, available] of Object.entries(data.rows)) {
       totals.sharedAPI++;
       assert.ok(host.libraries.includes(data.shared[pair]));
     }
+    if(player.mods.some(m=>builds[m.id].porterAlternative)) {
+      const alt=resolve(data,pair,picks,null,'toolbox');
+      const original=alt.optional.filter(n=>data.extras[n].toolboxRoutes);
+      assert.equal(original.length,1);
+      assert(!alt.optional.some(n=>data.extras[n].fieldCaseRoutes));
+      assert.deepEqual(serverPlan(data,alt).optional,[]);
+      seenPacks.add(original[0]);
+    }
     player.optional.forEach(n => seenPacks.add(n));
     const rules = requirements(data,pair,host);
     if (expected.size) {

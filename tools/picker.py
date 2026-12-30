@@ -244,6 +244,22 @@ def choices(projects, index, env, install):
                     item["arrowsGuide"]=extra["arrowRoutes"][str(file["id"])]
                     status = "" if target in (9364813,9984923) else extra["arrowChecked"]
                     item["optionalHint"]=(item.get("optionalHint","")+" "+extra["hint"]+status).strip()
+                if case := file.get("fieldCasePackId") or file.get("fieldCaseClientPack"):
+                    extra=install["extras"][case]
+                    target=file.get("toolboxComplete",file["id"])
+                    key=str(file["id"])
+                    if file.get("fieldCaseClientPack"):
+                        assert p["id"]==1700495 and item["server"] and target==file["arrowComplete"]
+                        item["optional"].append([extra["name"],extra["url"]])
+                    assert target in extra["companions"] and item["optional"].count([extra["name"],extra["url"]])==1
+                    item["porterGuide"]=extra["fieldCaseRoutes"][key]
+                    item["porterPack"]=[extra["name"],extra["url"]]
+                    item["porterHint"]=extra["fieldCaseHints"][key]
+                    alternative=file.get("toolboxClientPack") or install["builds"].get(target,{}).get("porterAlternative")
+                    if alternative:
+                        other=install["extras"][alternative]
+                        assert target in other["companions"]
+                        item["porterAlternative"]=dict(pack=[other["name"],other["url"]],guide=other["toolboxRoutes"][key],hint=other["toolboxHints"][key])
                 for info in install["dataPacks"].values():
                     if file["id"] not in info["companions"]:
                         continue

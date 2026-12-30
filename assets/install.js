@@ -29,7 +29,7 @@
     }
   }
 
-  function resolve(data, pair, selection, preferredApi) {
+  function resolve(data, pair, selection, preferredApi, style='case') {
     const options = data.rows[pair] || {};
     const keys = [...new Set(selection)];
     const missing = keys.filter(key => !Object.hasOwn(options, key));
@@ -59,7 +59,12 @@
       for (const n of file.optional) {
         const extra = data.extras[n];
         if (key === 'carry-quarry' && (extra?.shapesPairs?.[id] !== pair || !extra.shapesRoutes?.[id])) return {conflict:true};
-        optional.add(n);
+        if (extra?.fieldCaseRoutes) {
+          const alt=file.porterAlternative, other=data.extras[alt];
+          if (extra.fieldCasePairs[id]!==pair || !extra.fieldCaseRoutes[id] ||
+              alt && (other?.toolboxPairs?.[id]!==pair || !other.toolboxRoutes?.[id])) return {conflict:true};
+          optional.add(style==='toolbox' && alt ? alt : n);
+        } else optional.add(n);
       }
       mods.push({id,key});
     }
@@ -323,6 +328,10 @@
     for (const id of active) {
       const pack = data.extras[id];
       if (!pack?.games || !pack.companions) continue;
+      if (pack.toolboxRoutes && [...active].some(key=>data.extras[key]?.fieldCaseRoutes)) {
+        warnings.push({id,text:'Both Porter kit styles were found. Enable only one of Porter Field Case and Porter Toolbox.',pick:null,present:false});
+        continue;
+      }
       const wrongGame = data.games.includes(game) && !pack.games.includes(game);
       const unpaired = mods.length && !pack.companions.some(n => active.has(n) &&
         (!pack.shapesPairs || !data.games.includes(game) || pack.shapesPairs[n]?.split('|')[0] === game));
@@ -1421,7 +1430,7 @@
   if (raw.some(key => !known(key))) pending.add('unknown');
   const selected = new Set(raw.filter(known));
   let invalid = pending.size > 0;
-  let preferredApi;
+  let preferredApi, porterStyle='case';
   const plans = Object.entries(data.rows);
   const pair = () => game.value + '|' + loader.value;
   const message = (parent, text) => node(parent, 'p', text);
@@ -1457,6 +1466,12 @@
       control.add(new Option('Choose ' + (control === game ? 'version' : 'loader'), ''));
       for (const name of names) control.add(new Option(name,name));
       control.value = current === '?' ? '' : current || other || '';
+    }
+    if (query.has('kit')) {
+      const match=resolve(data,pair(),selected);
+      if (query.getAll('kit').length===1 && query.get('kit')==='toolbox' && v && l && !host.checked &&
+          match.mods?.some(m=>data.builds[m.id].porterAlternative)) porterStyle='toolbox';
+      else pending.add('kit');
     }
     if (query.has('shapes')) {
       const ids=query.getAll('shapes');
@@ -1515,6 +1530,10 @@
         if (shown.size === 6) break;
       }
       offer('Keep my selection', () => {});
+    } else if (field === 'kit') {
+      node(notice,'h3','Check the Porter kit artwork');
+      message(notice,'This version, loader and edition do not match the requested Toolbox.');
+      offer('Use the available artwork',()=>{porterStyle='case';});
     } else if (field === 'shapes') {
       node(notice,'h3','Check the Carry & Quarry file');
       message(notice,'This Material Shapes link does not match the selected game, loader or client file.');
@@ -1737,6 +1756,7 @@
     const chosen = keys.filter(k => selected.has(k));
     if (chosen.length) url.searchParams.set('mods',chosen.join(','));
     if (chosen.length && preferredApi && preferredApi === data.shared[pair()]) url.searchParams.set('api', preferredApi);
+    if (!host.checked && porterStyle==='toolbox' && chosen.some(k=>data.builds[data.rows[pair()]?.[k]]?.porterAlternative)) url.searchParams.set('kit','toolbox');
     if (host.checked) url.searchParams.set('side','server');
     return url;
   }
@@ -2381,6 +2401,31 @@
       const extra = data.extras[n];
       const pairedEgg = extra.slot === 'emberEggPackId' && optional.includes(9972876);
       const note = (extra.hint || '') + (pairedEgg ? ' Cinder Relic Outlines can go above or below it.' : '');
+      if (extra.fieldCaseRoutes || extra.toolboxRoutes) {
+        const original=!!extra.toolboxRoutes;
+        const routes=original?extra.toolboxRoutes:extra.fieldCaseRoutes;
+        const target=mods.find(m=>routes[m.id]);
+        if (!server && target) {
+          const hint=original?extra.toolboxHints[target.id]:extra.fieldCaseHints[target.id];
+          row(n,extra.name,extra.url,hint,extra.details,routes[target.id],true);
+          if (data.builds[target.id].porterAlternative) {
+            const parent=$('extra-list').lastElementChild.firstElementChild;
+            const label=node(parent,'label','Porter kit artwork · Choose one ');
+            const choice=node(label,'select');
+            choice.id='porter-style';
+            choice.add(new Option('3D field case','case'));
+            choice.add(new Option('Flat toolbox','toolbox'));
+            choice.value=original?'toolbox':'case';
+            choice.addEventListener('change',()=>{
+              porterStyle=choice.value;
+              render(true);
+              $('extras').open=true;
+              $('porter-style')?.focus({preventScroll:true});
+            });
+          }
+        }
+        continue;
+      }
       if (extra.clusterRoutes) {
         const match=mods.find(m=>m.key==='more-ores-more-fun' && extra.clusterRoutes[m.id]);
         if (!server && match) row(n,extra.name,extra.url,note,extra.details,extra.clusterRoutes[match.id],true);
@@ -2473,7 +2518,8 @@
     $('copy-fallback').value = $('copy-result').textContent = $('file-count').textContent = '';
     $('clear').disabled = !invalid && !selected.size;
     $('jump').textContent = 'Your downloads ↓';
-    const result = resolve(data, pair(), keys.filter(k => selected.has(k)), preferredApi);
+    const result = resolve(data, pair(), keys.filter(k => selected.has(k)), preferredApi,porterStyle);
+    if (!result.mods?.some(m=>data.builds[m.id].porterAlternative)) porterStyle='case';
     preferredApi = result.preferredApi;
     if (invalid) {
       reviewLink(notice, result);
@@ -2949,6 +2995,11 @@
         link(note, 'Choose a worktable recipe', 'https://wiki.mcmods.esmp.app/mods/grand-workshop-atelier/?pack=' + atelier + '#pick-a-piece');
         note.append(' · ');
         link(note, 'Check the original pack', 'https://wiki.mcmods.esmp.app/mods/grand-workshop-atelier/?pack=' + atelier + '#match-your-pack');
+        const fieldCase = Object.values(data.extras).find(item=>item.fieldCaseRoutes?.[atelier]);
+        if (fieldCase && !host.checked) {
+          note.append(' · ');
+          link(note,'Porter kit artwork for this client pack',fieldCase.fieldCaseRoutes[atelier]);
+        }
         const arrows = Object.values(data.extras).find(item => item.arrowRoutes?.[atelier]);
         if (arrows && !host.checked) {
           note.append(' · ');

@@ -94,7 +94,33 @@
       const help = document.createElement('p');
       help.textContent = 'Put the ZIP in your client’s resourcepacks folder and enable it in Options.';
       if (file.optionalHint) help.textContent += ' ' + file.optionalHint;
-      details.append(summary, linkList(file.optional, 'pick-extras'), help);
+      const packs=linkList(file.optional, 'pick-extras');
+      details.append(summary, packs, help);
+      if (file.porterGuide) {
+        const compare=linkList([['Compare Porter kit artwork',file.porterGuide]],'pick-porter');
+        const status=document.createElement('p');
+        status.textContent=file.porterHint;
+        if(file.porterAlternative){
+          const label=document.createElement('label');
+          label.textContent='Porter kit artwork · Choose one ';
+          const choice=document.createElement('select');
+          choice.id='pick-porter-style';
+          choice.add(new Option('3D field case','case'));
+          choice.add(new Option('Flat toolbox','toolbox'));
+          const link=[...packs.querySelectorAll('a')].find(a=>a.href===file.porterPack[1]);
+          choice.addEventListener('change',()=>{
+            const alt=choice.value==='toolbox' && file.porterAlternative;
+            const [name,url]=alt?alt.pack:file.porterPack;
+            link.href=url;
+            link.textContent=name;
+            compare.querySelector('a').href=alt?alt.guide:file.porterGuide;
+            status.textContent=alt?alt.hint:file.porterHint;
+          });
+          label.append(choice);
+          details.insertBefore(label,packs);
+        }
+        details.append(status,compare);
+      }
       if (file.shapesGuide) {
         details.append(linkList([['Compare Material Shapes for this file',file.shapesGuide]], 'pick-shapes'));
       }

@@ -204,7 +204,7 @@ def natural(value):
 
 def version_pairs(file):
     if "staticPlatforms" in file:
-        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("deepClusters") or file.get("toolMarks") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup") or file.get("climbJoinery") or file.get("cinderCalls") or file.get("cinderRelics") or file.get("floorMarkerArrows")))) or "testedPlatforms" in file:
+        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("porterFieldCase") or file.get("deepClusters") or file.get("toolMarks") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup") or file.get("climbJoinery") or file.get("cinderCalls") or file.get("cinderRelics") or file.get("floorMarkerArrows")))) or "testedPlatforms" in file:
             raise ValueError(f'Check static platform evidence on {file["id"]}')
         return file["staticPlatforms"]
     if file.get("waterNames"):
@@ -518,6 +518,17 @@ PIGMENTS_RECIPES = ("Verdigris Powder makes cyan dye, Rusty Powder makes brown d
                     "Craft one pigment on its own for dye, or surround the raw pigment with eight Hardened Concrete blocks "
                     "to recolor all eight. Plain blocks and mixed colors work together.")
 APPLIANCE_ICONS_GUIDE = WIKI + "/mods/grand-workshop-hearthworks/#appliance-icons"
+
+def porter_art_hint(pack,jar):
+    if jar not in {pack["parentId"], *pack["compatibleModFileIds"]}:
+        raise ValueError(f"Incorrect Porter kit for {jar}")
+    original=pack.get("porterToolbox")
+    name="a flat copper toolbox" if original else "a 3D field case"
+    status=("The kit was checked in game with this file." if jar in pack.get("runtimeCompanions",[]) else
+            "Assets checked offline. This pairing is untested in game.")
+    return "The Porter Assembly Kit gets "+name+". Enable just one kit style above the mod in Resource Packs. "+status
+
+
 
 def shapes_hint(pack, jar, loader):
     if jar not in {pack["parentId"], *pack["compatibleModFileIds"]}:
@@ -935,7 +946,7 @@ def file_checklists(plan):
 def release_guides(file, route, label):
     """Keep the exact release context on chapters shared by several games."""
     chapter = urlparse(route)
-    pairs = version_pairs(file)
+    pairs = file["testedPlatforms"] if file.get("porterToolbox") else version_pairs(file)
     if not (chapter.path.startswith("/mods/") and chapter.fragment and not chapter.query
             and pairs and len({loader for _, loader in pairs}) == 1):
         raise ValueError(f'Check release guide for {file["id"]}')
@@ -949,7 +960,7 @@ def release_guides(file, route, label):
         if len(pairs) > 1 and label:
             text += f" for {game}"
         # The existing page filter hides sibling choices on a shared release.
-        attrs = f' data-companion="{h(game)}~{h(loader)}"' if len(pairs) > 1 else ""
+        attrs = f' data-companion="{h(game)}~{h(loader)}"' if len(pairs) > 1 or file.get("porterToolbox") else ""
         choices.append(f'<a{attrs} href="{WIKI}{h(target)}">{h(text)}</a>')
     return choices[0] if len(choices) == 1 else '<span class="file-actions">' + "".join(choices) + '</span>'
 
@@ -1749,8 +1760,11 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         _, toolbox = file_index[toolbox_id]
         assert f["id"] in [toolbox["parentId"], *toolbox.get("compatibleModFileIds", [])]
         assert toolbox["role"]=="Resource pack" and toolbox["porterToolbox"]
+        setup=toolbox["toolboxRoutes"][str(f["id"])]
         requires += (f'<p><a href="{url(toolbox["downloadUrl"])}">Download optional Porter Toolbox artwork</a> · '
-                     f'{release_guides(f, f["toolboxGuide"], "See the change in game")}</p>')
+                     f'<a href="{h(setup)}">Compare the flat icon</a> · {h(porter_art_hint(toolbox,f["id"]))}</p>')
+        if f.get("toolboxGuide"):
+            requires += f'<p>{release_guides(f, f["toolboxGuide"], "Original Toolbox setup")}</p>' 
     if f.get("porterToolbox"):
         requires += (f'<p>Give the Porter Assembly Kit a copper toolbox icon. Put this ZIP in your client’s <code>resourcepacks/</code> folder. '
                      f'{release_guides(f, f["toolboxGuide"], "Porter Toolbox setup")}</p>')
@@ -1772,7 +1786,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
     if f.get("curseForgeListedGameVersions") and set(f["curseForgeListedGameVersions"]) != set(games):
         listed = ", ".join(f["curseForgeListedGameVersions"])
         if f.get("porterToolbox"):
-            detail = "The toolbox artwork was tested on Minecraft " + " and ".join(games) + "."
+            detail = "The original Fabric checks covered Minecraft " + " and ".join(games) + "."
         elif f.get("stockClientArtTestedPlatforms"):
             detail = "This artwork was tested on each listed Minecraft client."
         else:
@@ -1900,7 +1914,10 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                 pack_link += '<p>Move Relic Outlines above Fabric Mods in the selected resource packs.</p>'
         if pack.get("porterToolbox"):
             assert f["id"] in pack["compatibleModFileIds"]
-            pack_link += f'<p>{release_guides(f, f["toolboxGuide"], "Enable the Porter Toolbox icon")}</p>'
+            setup=pack["toolboxRoutes"][str(f["id"])]
+            pack_link += f'<p><a href="{h(setup)}">Compare the flat icon</a> · {h(porter_art_hint(pack,f["id"]))}</p>'
+            if f.get("toolboxGuide"):
+                pack_link += f'<p>{release_guides(f, f["toolboxGuide"], "Original Toolbox setup")}</p>' 
         if pack.get("hearthworksIcons"):
             setup = pack["applianceRoutes"][str(f["id"])]
             pack_link += (f'<p>{h(appliance_hint(pack,f))} '
@@ -2338,6 +2355,24 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         assert ["1.20.1",edition] in artwork["testedPlatforms"]
         pack_link += (f'<p><a href="{url(artwork["downloadUrl"])}">Download Ore Shapes for {h(edition)} 1.20.1</a> · '
                       f'<a href="{WIKI}/mods/more-ores-more-fun/#ore-shapes">Compare the ore textures</a></p>')
+    if field_id := f.get("fieldCasePackId") or f.get("fieldCaseClientPack"):
+        _, case=file_index[field_id]
+        target=f.get("toolboxComplete",f["id"])
+        setup=case["fieldCaseRoutes"][str(f["id"])]
+        side=f'On your client with Complete #{target}. ' if f.get("fieldCaseClientPack") else "Optional client artwork. "
+        pack_link += (f'<p><a href="{url(case["downloadUrl"])}">Porter Field Case</a> · {side}'
+                      f'<a href="{h(setup)}">View the 3D kit</a> · {h(porter_art_hint(case,target))}</p>')
+        if other_id := f.get("toolboxClientPack"):
+            _, other=file_index[other_id]
+            setup=other["toolboxRoutes"][str(f["id"])]
+            pack_link += (f'<p>Alternative for this client · <a href="{url(other["downloadUrl"])}">Porter Toolbox</a> · '
+                          f'<a href="{h(setup)}">View the flat icon</a> · {h(porter_art_hint(other,target))}</p>')
+    if f.get("porterToolbox") or f.get("porterFieldCase"):
+        setup=f.get("fieldCaseRoutes",f.get("toolboxRoutes"))[str(f["parentId"])]
+        if f.get("porterFieldCase"):
+            compatibility=""
+        pack_link += (f'<p>{h(porter_art_hint(f,f["parentId"]))} '
+                      f'<a href="{h(setup)}">Compare the kit styles and choose your file</a></p>')
     if arrows := f.get("floorMarkerArrowsPackId") or f.get("arrowClientPack"):
         _, artwork = file_index[arrows]
         target = f.get("arrowComplete", f["id"])

@@ -264,6 +264,12 @@ def manifest(projects, site):
                     hint.append(f["channel"])
                 builds[i] = dict(url=url, filename=f["filename"], hint=" · ".join(hint),
                                  required=required, optional=optional, core=core)
+                for pack in list(optional):
+                    if files[pack].get("porterToolbox"):
+                        if f.get("fieldCasePackId") not in optional or "porterAlternative" in builds[i]:
+                            raise ValueError(f"Check Porter icon choices for {i}")
+                        optional.remove(pack)
+                        builds[i]["porterAlternative"]=pack
     # Include packs used exclusively by older Mod releases in the file checker.
     # Keep optional installs on the matching builds selected above.
     for project in projects:
@@ -315,10 +321,10 @@ def manifest(projects, site):
 
 
 def client_builds(data, projects):
-    """Keep side decisions tied to the exact 328 mods, 73 libraries and 46 packs reviewed."""
+    """Keep side decisions tied to the exact 328 mods, 73 libraries and 48 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "e412dd570061c6d269c4f1c333c3e11714c7e96904e3ef2cc8181ca68426add9":
+    if hashlib.sha256(content).hexdigest() != "732f713bb1146c3dfdaa4462b5248a6630a79fe5a7f75d85685085e5439c8eb0":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -403,6 +409,40 @@ def add_pack_context(data, projects, site):
                        or not set(games).intersection(files[mod]["gameVersions"]) for mod in linked[n])):
             raise ValueError(f"Check companion mod links and Minecraft versions for resource pack {n}")
         extra.update(games=games, companions=sorted(linked[n]), slot=slots[0])
+        if pack.get("porterToolbox") or pack.get("porterFieldCase"):
+            original=bool(pack.get("porterToolbox"))
+            kind="toolbox" if original else "fieldCase"
+            targets={i for i,f in files.items()if f["role"]=="Primary" and
+                     (owners.get(i)==1700322 or owners.get(i)==WORKSHOP and f.get("edition")=="Complete") and
+                     (f["gameVersions"][0]in games if original else
+                      (f["gameVersions"]==["1.19.2"])==(pack["porterFieldCase"]=="1.19.2"))}
+            profiles={i:f["toolboxComplete"] for i,f in files.items() if f.get(kind+"ClientPack")==n}
+            routes={}
+            pairs={}
+            for i in sorted(targets):
+                addon=owners[i]==1700322
+                slug="grand-workshop-companions" if addon else "grand-workshop"
+                slot=("optionalPackId" if addon else "porterToolboxPackId") if original else "fieldCasePackId"
+                if files[i].get(slot)!=n:raise ValueError(f"Porter icon mismatch for #{i}")
+                routes[str(i)]=f"https://wiki.mcmods.esmp.app/mods/{slug}/?toolbox={i}"+("&style=toolbox" if original else "")+"#porter-toolbox"
+                pairs[str(i)]=files[i]["gameVersions"][0]+"|"+files[i]["loaders"][0]
+            for i,target in profiles.items():
+                if target not in targets or files[i].get("arrowComplete")!=target:
+                    raise ValueError(f"Porter profile mismatch for #{i}")
+                routes[str(i)]=routes[str(target)]
+            flags={tuple(p)for p in site["version_pairs"](pack)}
+            if (linked[n]!=targets or not targets or targets!={parent,*pack["compatibleModFileIds"]} or owners[n]!=WORKSHOP
+                or slots!=["porterToolboxPackId" if original else "fieldCasePackId"]
+                or flags!={tuple(v.split("|"))for v in pairs.values()} or pack["environments"]!=["Client"]
+                or pack.get(kind+"Routes")!=routes or site["RELEASE_DIGESTS"][str(n)]!=pack["sha256"]
+                or original and (set(pack["runtimeCompanions"])&set(pack["checkedCompanions"]) or
+                    set(pack["runtimeCompanions"])|set(pack["checkedCompanions"])!=targets)
+                or not original and ("testedPlatforms" in pack or flags!=set(map(tuple,pack["staticPlatforms"])))):
+                raise ValueError(f"Check Porter releases for #{n}")
+            extra[kind+"Routes"]=routes
+            extra[kind+"Pairs"]=pairs
+            extra[kind+"Hints"]={str(i):site["porter_art_hint"](pack,i) for i in targets}
+            extra[kind+"Hints"].update({str(i):extra[kind+"Hints"][str(t)] for i,t in profiles.items()})
         if art := pack.get("deepClusters"):
             targets={8904791,8909876,10003144}
             routes={str(i):f"https://wiki.mcmods.esmp.app/mods/more-ores-more-fun/?clusters={i}#deep-clusters" for i in sorted(targets)}
@@ -811,7 +851,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != '92d1c4daf42846a2e2a3bd416d065e2bbc9e57f6c451925c3dcaf786a0aee6f2':
+    if hashlib.sha256(version).hexdigest() != '20710e36ed7d000cd4a9c61180d30461f467309b6ee115570d75f8b997adeff0':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
@@ -1056,7 +1096,7 @@ def build(projects, site):
     data = manifest(projects, site)
     data["dataPacks"] = data_packs(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "f42947d2b9cef7c5260eaa4097e915354365b9784ead411fbfc3ceae3304fd41":
+    if hashlib.sha256(pins).hexdigest() != "c14e476c96c1745f82d503a96905bff7c1f27a58efd08c8e25094e51e1696c0f":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):

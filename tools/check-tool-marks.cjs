@@ -128,7 +128,7 @@ async function run(){
       const extra=plan.extras[n],art=files.get(n);
       A.equal(current[extra.slot],n);A.equal(previous[extra.slot],n);
       A(art.checkedCompanions.includes(latest));
-      A(plan.builds[latest].optional.includes(n));
+      A(art.porterToolbox ? plan.builds[latest].porterAlternative===n : plan.builds[latest].optional.includes(n));
       A(page.get('file-'+latest).querySelector('a[href="'+art.downloadUrl+'"]'));
       for(const row of [current,previous]){
         A(extra.companions.includes(row.id));

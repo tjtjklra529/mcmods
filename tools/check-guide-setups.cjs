@@ -92,6 +92,28 @@ function examine(w, game, loader, keys, side) {
       totals.copied++;
       continue;
     }
+    if (url.hash==='#porter-toolbox') {
+      const id=Number(q.get('toolbox')), key=chosen.find(k=>row[k]===id);
+      assert(['grand-workshop-complete','grand-workshop-companions'].includes(key));
+      assert.equal(url.pathname,'/mods/'+key.replace('-complete','')+'/');
+      assert.deepEqual([...q],[['toolbox',String(id)]]);
+      assert.equal(side,'player');
+      const pack=data.extras[link.closest('[data-file]').dataset.file];
+      assert.equal(pack.fieldCaseRoutes[id],url.href);
+      if (wiki) {
+        const text=fs.readFileSync(path.join(wiki,url.pathname,'index.html'),'utf8');
+        assert(text.includes('id="porter-toolbox"') && text.includes('id="pf-file"'),url.href);
+        const catalog=JSON.parse(text.split(/id="pf-data"[^>]*>/)[1].split('</script>')[0]);
+        const match=catalog.files[id];
+        assert.equal(Number(match.id),id);
+        assert.equal(match.game,game);
+        assert.equal(match.loader,loader);
+        assert.equal(catalog.packs[match.pack].download,pack.url);
+        totals.wiki++;
+      }
+      totals.copied++;
+      continue;
+    }
     if (url.hash==='#deep-clusters') {
       const id=row['more-ores-more-fun'];
       assert(chosen.includes('more-ores-more-fun'));
