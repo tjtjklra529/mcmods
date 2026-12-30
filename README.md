@@ -4,6 +4,14 @@ The download directory for Pixistone (TurtleThePro820) lives at [mcmods.esmp.app
 
 The site serves ordinary HTML through GitHub Pages. Each file has a CurseForge download, changelog, Minecraft versions and loader information. Companion files link to the server or mod release they belong to. Search and filters run in the browser.
 
+## Pick a version or loader first
+
+Use **Download** and choose the Minecraft version directly from the menu, or drag the slider. The two controls stay in sync. Enable **Include previews** to see published snapshots. A game chosen in the filters or on a linked file takes priority. With no version selected, the picker favors the newest stable game with a Release for that edition and loader. Beta files stay available and carry a warning.
+
+For a specific loader across versions, press **Loader first**. For example, choose Forge for [Cinder Tyrant](https://mcmods.esmp.app/projects/cinder-tyrant/) to see just its Forge versions. Use **Server first** on a plugin to match both the JAR and its resource pack to the server software. Press the same button again for the full version range.
+
+If an edition, loader or preview change removes your version, the picker keeps downloads off until you choose a version or confirm the suggested replacement. Switching back before confirming restores your original version. Historical files and companion packs still have individual links.
+
 ## Find the download from a wiki link
 
 Paste a link from the [wiki](https://wiki.mcmods.esmp.app/) into **Search projects and files**. A [Cinder Tyrant dodge guide](https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?mc=1.21.7&loader=Spigot&file=9984337&reward=9984337#dodge-map) opens the Spigot release for Minecraft 1.21.7. A [Workshop lamp design](https://wiki.mcmods.esmp.app/mods/grand-workshop-signalworks/?lampFile=10269615&mc=1.21&loader=Quilt&edition=Complete#lamp-bench) uses the Complete file it came from. A guide with just a game and platform filters the project list.

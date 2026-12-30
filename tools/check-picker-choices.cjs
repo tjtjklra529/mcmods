@@ -133,12 +133,46 @@ run('Workshop edition changes', 'grand-workshop', () => {
   choose('edition', 'Complete'); prompt();
   slide('1.21.1'); ready('Forge');
 });
+function confirmSwap(was) {
+  assert(dialog.querySelector('.pick-warning')?.textContent.includes(was));
+  assert(!dialog.querySelector('.pick-files a[href], #pick-server, .pick-optional, #pick-one[href], #pick-details[href]'));
+  assert(id('both').hidden && id('one').hidden);
+  assert(dialog.querySelector('.pick-use').textContent.includes(versions()));
+  dialog.querySelector('.pick-use').click();
+}
+run('Unavailable version never changes silently', 'grand-workshop', () => {
+  choose('edition', 'Complete'); choose('exact','1.21.8'); select('Fabric');
+  choose('edition','Core');
+  confirmSwap('1.21.8'); ready('Fabric');
+  choose('edition','Complete'); choose('exact','1.21.7');
+  choose('edition','Core'); choose('edition','Complete');
+  assert.equal(versions(),'1.21.7'); ready('Fabric');
+});
+run('Find Forge first, then return to the full slider', 'cinder-tyrant', () => {
+  choose('exact','1.0');
+  id('order').click(); choose('loader','Forge');
+  assert.equal(versions(),'1.20.1');
+  assert.equal(id('exact').options.length,1);
+  confirmSwap('1.0'); ready('Forge');
+  id('order').click();
+  assert.equal(id('exact').options.length,104);
+  assert.equal(versions(),'1.20.1'); ready('Forge');
+});
+run('Start with a Release if nobody chose a game', 'ideas-workshop', () => {
+  assert.equal(versions(),'26.2'); ready('Fabric');
+  choose('exact','26.3'); ready('Fabric');
+  assert.match(dialog.querySelector('.pick-warning').textContent,/Beta/);
+});
+run('Keep an explicit Beta', 'praseodymium', () => {
+  assert.equal(versions(),'26.3'); ready('Fabric');
+  assert.match(dialog.querySelector('.pick-warning').textContent,/Beta/);
+}, {game:'26.3',loader:'Fabric'});
 run('Snapshot toggle and replacement', 'heedless-horticulture', () => {
   slide('26.3'); select('Forge'); choose('snap', true);
   slide('26.4 Snapshot 1'); prompt();
-  choose('snap', false); ready('Forge');
+  choose('snap', false); confirmSwap('26.4 Snapshot 1'); ready('Forge');
   choose('snap', true); slide('26.4 Snapshot 1'); select('Fabric');
-  choose('snap', false); ready('Fabric');
+  choose('snap', false); confirmSwap('26.4 Snapshot 1'); ready('Fabric');
 });
 run('Server pair and step buttons', 'cinder-tyrant-server-edition', () => {
   slide('1.21.10'); select('Spigot');

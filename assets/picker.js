@@ -22,11 +22,65 @@
   const row = () => choices.find(([g, l]) => g === versions[slider.value] && l === platform.value);
   const plugin = () => project.kind === 'Server plugin';
   const opt = (value, label = value) => new Option(label, value);
+  // Enhance the existing picker. With scripting off the file lists still work.
+  const body = dialog.querySelector('.pick-body');
+  const versionLine = dialog.querySelector('.pick-version');
+  const versionLabel = versionLine.querySelector('label');
+  const platformLine = platform.closest('label');
+  const exact = document.createElement('select');
+  exact.id = 'pick-exact';
+  exact.setAttribute('aria-label', 'Exact Minecraft version');
+  versionLine.append(exact);
+  const order = document.createElement('button');
+  order.type = 'button';
+  order.id = 'pick-order';
+  order.setAttribute('aria-pressed', 'false');
+  const fieldHead = document.createElement('div');
+  fieldHead.className = 'pick-field-head';
+  versionLine.before(fieldHead);
+  const afterTrack = document.createComment('loader position');
+  platformLine.before(afterTrack);
+  const extras = document.createElement('div');
+  extras.className = 'pick-additions';
+  tip.after(extras);
+  // Announce the selected build or the issue once, without reading out every pack.
+  files.removeAttribute('aria-live');
+  files.removeAttribute('aria-atomic');
+  const status = document.createElement('div');
+  status.className = 'pick-status';
+  status.setAttribute('role','status');
+  status.setAttribute('aria-atomic','true');
+  body.append(status);
+  let byLoader = false;
+  let unavailable = '';
+  let conflict = false;
+  let availableLoaders;
+  const shown = () => versions[slider.valueAsNumber];
+  const wantedGame = () => unavailable || shown();
+  function setOrder(active, canChange) {
+    byLoader = active && canChange;
+    order.hidden = !canChange;
+    order.setAttribute('aria-pressed', String(byLoader));
+    order.textContent = plugin() ? 'Server first' : 'Loader first';
+    if (order.isConnected && (fieldHead.nextElementSibling === platformLine) === byLoader) return;
+    if (byLoader) {
+      fieldHead.after(platformLine);
+      versionLine.prepend(versionLabel);
+      fieldHead.replaceChildren(el('platform'), order);
+      platform.setAttribute('aria-label',plugin() ? 'Server software' : 'Loader');
+    } else {
+      afterTrack.after(platformLine);
+      platformLine.prepend(el('platform'));
+      fieldHead.replaceChildren(versionLabel, order);
+      platform.removeAttribute('aria-label');
+    }
+  }
   function note(text, className) {
     const p = document.createElement('p');
     p.className = className;
     p.textContent = text;
     files.append(p);
+    if (className === 'pick-warning' || className === 'pick-hint') status.textContent = text;
     return p;
   }
   function fileLink(label, file) {
@@ -83,7 +137,7 @@
       const links = [[info.name, info.url]];
       if (info.setup) links.push(['Host setup for this file', info.setup]);
       details.append(summary, help, linkList(links, 'pick-world-links'));
-      files.append(details);
+      extras.append(details);
     }
     if (file.optional?.length) {
       const details = document.createElement('details');
@@ -164,7 +218,7 @@
       if (file.loftGuide) {
         details.append(linkList([['Climbworks Joinery setup',file.loftGuide]], 'pick-loft'));
       }
-      files.append(details);
+      extras.append(details);
     }
   }
   function showCinder(game, server, jar, file, pack) {
@@ -233,6 +287,8 @@
 
   function clearFile() {
     files.replaceChildren();
+    extras.replaceChildren();
+    status.textContent = '';
     pack = null;
     both.hidden = true;
     el('server')?.remove();
@@ -246,6 +302,28 @@
   function renderFile() {
     const match = row();
     clearFile();
+    if (unavailable || conflict) {
+      const current = shown();
+      const reason = unavailable
+        ? 'Minecraft ' + unavailable + ' is unavailable with these settings.'
+        : 'Those filters have no matching download.';
+      const pick = !platform.value && !platform.disabled;
+      const instruction = pick ? (plugin() ? ' Choose server software for ' : ' Choose a loader for ') + current + '.' : ' Check the version before continuing.';
+      note(reason + instruction, 'pick-warning');
+      status.textContent = reason + instruction;
+      if (match) {
+        const accept = document.createElement('button');
+        accept.type = 'button';
+        accept.className = 'pick-use';
+        accept.textContent = 'Use ' + [current, platform.value, edition.value].filter(Boolean).join(' · ');
+        accept.onclick = () => {
+          confirmGame();
+          (both.hidden ? one : both).focus({preventScroll:true});
+        };
+        files.append(accept);
+      }
+      return;
+    }
     if (!match) {
       if (preferred) {
         const action = plugin() ? 'Choose different server software' : 'Choose another loader';
@@ -258,6 +336,7 @@
       return;
     }
     const [game, loader, kind, id, pair] = match;
+    status.textContent = [game, loader, kind, pair ? 'Plugin and resource pack' : 'File ready'].filter(Boolean).join(' · ');
     const file = project.files[id];
     pack = pair && project.files[pair];
     const query = new URLSearchParams({game});
@@ -293,21 +372,27 @@
     }
   }
   function updateGame() {
-    const game = versions[slider.valueAsNumber];
+    const game = shown();
+    exact.value = game;
     el('version').textContent = game;
     slider.setAttribute('aria-valuetext', game);
     const hasRange = versions.length > 1;
     slider.disabled = !hasRange;
+    exact.hidden = !hasRange;
+    el('version').hidden = hasRange;
+    versionLabel.htmlFor = hasRange ? exact.id : slider.id;
+    slider.setAttribute('aria-label','Minecraft version');
     el('back').disabled = +slider.value === 0;
     el('next').disabled = +slider.value === versions.length - 1;
     slider.style.setProperty('--pos', (hasRange ? 100 * slider.valueAsNumber / (versions.length - 1) : 100) + '%');
     const labels = dialog.querySelector('.pick-ends');
     labels.firstElementChild.textContent = hasRange ? versions[0] : 'Only supported version';
     labels.lastElementChild.textContent = hasRange ? versions.at(-1) : '';
-    const options = choices.filter(([v]) => v === game).map(([,l]) => l).sort();
+    // A loader suggested by a single-file release is temporary. Only an explicit
+    // loader preference can narrow the set of Minecraft versions.
+    const options = byLoader ? availableLoaders : choices.filter(([v]) => v === game).map(([,l]) => l).sort();
     const optional = options.length === 1 && options[0] === '';
     platform.replaceChildren(...options.map(v => opt(v, v || 'No loader required')));
-    // A single option may be a different loader from the one the player chose.
     const missing = preferred && !optional && !options.includes(preferred);
     if (options.length > 1 || missing) platform.prepend(opt('', plugin() ? 'Choose server software' : 'Choose a loader'));
     platform.disabled = optional;
@@ -315,15 +400,37 @@
     renderFile();
   }
   function updateList(wanted) {
-    choices = project.choices.filter(([, ,e]) => e === edition.value);
-    const all = unique(choices.map(([g]) => g)).sort(compare);
-    snapshots.closest('label').hidden = all.every(stable) || !all.some(stable);
-    if (!all.some(stable)) snapshots.checked = true;
-    versions = all.filter(v => snapshots.checked || stable(v));
-    const game = versions.includes(wanted) ? wanted :
-      versions.filter(v => choices.some(([g,l]) => v === g && l === preferred)).at(-1) || versions.at(-1);
+    const editionRows = project.choices.filter(([, ,e]) => e === edition.value);
+    const games = unique(editionRows.map(([g]) => g));
+    snapshots.closest('label').hidden = games.every(stable) || !games.some(stable);
+    if (!games.some(stable)) snapshots.checked = true;
+    const visible = editionRows.filter(([g]) => snapshots.checked || stable(g));
+    availableLoaders = unique(visible.map(([,l]) => l)).sort();
+    setOrder(byLoader, availableLoaders.length > 1 && unique(visible.map(([g]) => g)).length > 1);
+    choices = byLoader && availableLoaders.includes(preferred)
+      ? visible.filter(([,l]) => l === preferred) : visible;
+    versions = unique(choices.map(([g]) => g)).sort(compare);
+    unavailable = wanted && !versions.includes(wanted) ? wanted : '';
+    const channel = ([,,,id]) => project.files[id].channel;
+    const eligible = v => choices.filter(([g]) => g === v);
+    const matches = versions.filter(v => eligible(v).some(([,l]) => !preferred || l === preferred));
+    const pool = matches.length ? matches : versions;
+    // Prefer a published Release when no version was requested. A requested
+    // game is always authoritative, even on an older Beta or snapshot.
+    const recommended = pool.filter(v => stable(v) && eligible(v).some(row =>
+      (!matches.length || !preferred || row[1] === preferred) && channel(row) === 'Release')).at(-1);
+    const game = versions.includes(wanted) ? wanted : recommended || pool.at(-1);
+    exact.replaceChildren(...versions.slice().reverse().map(v => {
+      const channels = unique(eligible(v).map(channel));
+      return opt(v, channels.length === 1 && channels[0] !== 'Release' ? v + ' · ' + channels[0] : v);
+    }));
     slider.max = String(versions.length - 1);
     slider.value = String(versions.indexOf(game));
+    updateGame();
+  }
+  function confirmGame() {
+    unavailable = '';
+    conflict = false;
     updateGame();
   }
   function open(slug, preset = '', selection) {
@@ -342,32 +449,37 @@
     dialog.querySelector('.kind').textContent = project.kind;
     dialog.querySelector('img').src = project.image;
     el('platform').textContent = plugin() ? 'Server software' : 'Loader';
+    conflict = Boolean(filters.conflict);
+    byLoader = false;
     updateList(game);
-    if (filters.conflict || (game && game !== versions[slider.value]) ||
-        (loader && loader !== platform.value && !platform.disabled)) {
-      // Never send an explicit but unsupported filter to an unrelated build.
-      if (row() || !preferred) {
-        clearFile();
-        note('Those filters have no matching download. Pick a supported version or loader.', 'pick-warning');
-        if (row()) {
-          const accept = document.createElement('button');
-          accept.type = 'button';
-          accept.className = 'pick-use';
-          accept.textContent = 'Use the selection shown';
-          accept.onclick = renderFile;
-          files.append(accept);
-        }
-      }
-    }
     dialog.showModal();
     dialog.scrollTop = 0;
     (slider.disabled ? platform.disabled ? dialog.querySelector('.pick-close') : platform : slider).focus({preventScroll:true});
   }
-  slider.oninput = updateGame;
-  el('back').onclick = () => { slider.stepDown(); updateGame(); };
-  el('next').onclick = () => { slider.stepUp(); updateGame(); };
-  snapshots.onchange = edition.onchange = () => updateList(versions[slider.value]);
-  platform.onchange = () => { preferred = platform.value; renderFile(); };
+  slider.oninput = confirmGame;
+  exact.onchange = () => {
+    const index = versions.indexOf(exact.value);
+    if (index < 0) { exact.value = shown(); return; }
+    slider.value = String(index);
+    confirmGame();
+  };
+  el('back').onclick = () => { slider.stepDown(); confirmGame(); };
+  el('next').onclick = () => { slider.stepUp(); confirmGame(); };
+  snapshots.onchange = edition.onchange = () => updateList(wantedGame());
+  order.onclick = () => {
+    byLoader = !byLoader;
+    updateList(wantedGame());
+    order.focus({preventScroll:true});
+  };
+  platform.onchange = () => {
+    preferred = platform.value;
+    if (byLoader) {
+      updateList(wantedGame());
+    } else {
+      if (preferred && !unavailable) conflict = false;
+      renderFile();
+    }
+  };
   dialog.querySelector('.pick-close').onclick = () => dialog.close();
   for (const link of dialog.querySelectorAll('.pick-foot a')) {
     link.addEventListener('click', () => dialog.close());

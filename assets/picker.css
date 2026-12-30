@@ -92,3 +92,36 @@ body:has(#download-picker[open]) { overflow:hidden; }
   .pick-ct-links a, .pick-ct-client a, .pick-ct-pack a { display:inline-block; padding-block:.25rem; max-width:100%; }
 }
 
+
+/* Select a precise release or scrub through versions with the same controls. */
+.pick-field-head { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .6rem; justify-content:space-between; }
+.pick-field-head:has(+label) > span { font-size:.96rem; font-weight:700; }
+.pick-field-head + :is(label,.pick-version) { margin-top:-.6rem; }
+#pick-order {
+  display:inline-flex; align-items:center; gap:.4rem; border:1px solid var(--rule);
+  border-radius:.35rem; padding:.25rem .55rem; background:var(--card); color:var(--forest);
+  font-size:.85rem; font-weight:700; min-height:2.25rem;
+}
+#pick-order::before { content:"⇅"; font:600 1rem/1 system-ui; }
+#pick-order:hover { background:var(--tint); }
+#pick-order[aria-pressed=true] { border-color:var(--forest); color:var(--card); background:var(--forest); }
+#pick-order[aria-pressed=true]::before { color:var(--lime); transform:scaleX(-1); }
+#download-picker #pick-exact {
+  flex:1 0 100%; margin-top:0; font-size:1.04rem; font-weight:750;
+  background-color:#eef5d8; border-color:#879e5b; color:var(--forest);
+}
+.pick-version:has(>label) { gap:.45rem; }
+.pick-track { margin-top:-.45rem; }
+.pick-additions:empty { display:none; }
+.pick-additions { font-size:.94rem; overflow-wrap:anywhere; }
+.pick-additions details:first-child { margin-top:0; }
+.pick-additions details summary { padding-block:.2rem; }
+.pick-additions a { color:var(--forest); font-weight:650; }
+#download-picker .pick-use { color:var(--forest); font-weight:750; padding:.5rem .3rem; text-underline-offset:.2rem; }
+#download-picker .pick-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+#download-picker .pick-files:empty { display:none; }
+@media(max-width:480px) {
+  #download-picker .pick-body { gap:.8rem; }
+  #download-picker .pick-files { padding:.65rem; }
+  .pick-close,.pick-track button { width:2.75rem; height:2.75rem; }
+}
