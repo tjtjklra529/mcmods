@@ -1162,6 +1162,7 @@
     if (pack.title === 'Limestone Cuts') return 'Compare cuts and crafting';
     if (pack.title === 'Glass Refining') return 'Compare crafting and smelting';
     if (pack.title === 'Seed Nursery') return 'See the plant recipes';
+    if (pack.title === 'Workshop Timber') return 'Worktable recipes and host setup';
     if (pack.title === 'Mineral Packing') return 'Pack Salt and Limestone Powder';
     if (pack.title === 'Quarry Recovery') return 'Unpack steel and slag';
     if (pack.title === 'Rope Ladder Fix') return 'Compare ladders and bows';
@@ -1179,6 +1180,7 @@
     if (pack.project === 1699936) return 'IDEAS Workshop';
     if (pack.project === 1762839) return 'Cinder Tyrant';
     if (pack.project === 1700328) return 'standalone Signalworks';
+    if (pack.timberRoutes) return 'Grand Workshop';
     return pack.project === 1700306 ? 'Grand Workshop Complete' : 'Carry & Quarry';
   }
   function worldName(pack) {
@@ -1306,7 +1308,7 @@
     for (const {file, bundled} of worlds) {
       if (families.has(worldName(file))) issues.add('Keep only one ' + worldName(file) + ' data pack for this world.');
       families.add(worldName(file));
-      worldProjects.add(file.project);
+      if (!file.timberRoutes) worldProjects.add(file.project);
       if (worldProjects.has(1700306) && worldProjects.has(1700328)) issues.add(worldsConflict);
       if (file.project === 1700328 && !lampPair(data,file,new Set(ids))) issues.add(needsLampCore);
       if (bundled) issues.add('Data pack #' + file.id + ' is in mods. Only the world host puts the original ZIP in the world’s datapacks/ folder.');
@@ -2311,6 +2313,8 @@
           guide.href = world.glassRoutes[mod.id];
         } else if (world.nurseryRoutes) {
           guide.href = world.nurseryRoutes[mod.id];
+        } else if (world.timberRoutes) {
+          guide.href = world.timberRoutes[mod.id];
         } else if (world.mineralRoutes) {
           guide.href = world.mineralRoutes[mod.id];
         } else if (world.recoveryRoutes) {
@@ -2323,7 +2327,7 @@
     return count;
   }
   function showWorldPack(world, guide, server, recipeFix) {
-    const details = server && (world.title === 'Limestone Cuts' || world.title === 'Glass Refining' || world.title === 'Seed Nursery' || world.title === 'Mineral Packing' || world.title === 'Quarry Recovery' || world.title === 'Rope Ladder Fix' || world.project === 1762839 || world.project === 1699936 || world.project === 1699926)
+    const details = server && (world.title === 'Limestone Cuts' || world.title === 'Glass Refining' || world.title === 'Seed Nursery' || world.title === 'Workshop Timber' || world.title === 'Mineral Packing' || world.title === 'Quarry Recovery' || world.title === 'Rope Ladder Fix' || world.project === 1762839 || world.project === 1699936 || world.project === 1699926)
       ? world.hint.replace('The world host', 'The server administrator')
       : server
       ? 'The administrator puts one matching ZIP, still closed, in the server world’s datapacks/ folder. ' +
@@ -2684,7 +2688,7 @@
       const family = worldName(file);
       if (!byFamily.has(family)) byFamily.set(family, []);
       byFamily.get(family).push(file);
-      worldProjects.add(file.project);
+      if (!file.timberRoutes) worldProjects.add(file.project);
     }
     const mixedWorlds = worldProjects.has(1700306) && worldProjects.has(1700328);
     if (mixedWorlds) node(host,'p',worldsConflict,'warning');
@@ -2714,6 +2718,8 @@
         if (worlds.length===1 && matches.length===1) guide.href=first.glassRoutes[matches[0]];
       } else if (first.nurseryRoutes) {
         if (worlds.length===1 && matches.length===1) guide.href=first.nurseryRoutes[matches[0]];
+      } else if (first.timberRoutes) {
+        if (worlds.length===1 && matches.length===1) guide.href=first.timberRoutes[matches[0]];
       } else if (first.mineralRoutes) {
         if (worlds.length===1 && matches.length===1) guide.href=first.mineralRoutes[matches[0]];
       } else if (first.recoveryRoutes) {

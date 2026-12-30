@@ -15,7 +15,7 @@ const archives=process.env.MCMODS_RECOVERY_ROOT,legacy=process.env.MCMODS_RELICS
 const sorted=a=>[...a].sort((a,b)=>a-b),packs=[...recovery,...art],ids=sorted(packs.map(p=>p.id));
 const errors=[],requests=[],vc=new VirtualConsole().on('jsdomError',e=>errors.push(String(e)));
 const counts={ids,verifiedBytes:0,realArchives:!!archives&&!!legacy,carry:{matched:0,current:0,archived:0,player:0,server:0,wrong:0},relic:{matched:0,current:0,player:0,server:0,excluded:0}};
-A.equal(all.length,924);
+A.equal(all.length,928);
 A.deepEqual(sorted(recovery.map(p=>p.parentId)),sorted([9860852,9860923,9982079,9856531]));
 A.deepEqual(art.map(p=>p.parentId),[9578350]);A.equal(new Set(ids).size,5);
 function open(page,query,scripts){

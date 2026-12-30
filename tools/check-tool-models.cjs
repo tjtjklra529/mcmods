@@ -20,7 +20,7 @@ const used=(f,family)=>family==='joints'?f.toolJointsPackId:f.fieldToolsPackId;
 const errors=[],requests=[],vc=new VirtualConsole().on('jsdomError',e=>errors.push(String(e)));
 const archives=process.env.MCMODS_TOOLS_ROOT;
 const counts={ids,dual:0,legacy:0,current:0,archived:0,player:0,server:0,wrong:0,matched:0,verifiedBytes:0,realArchives:!!archives};
-A.equal(all.length,924);A.equal(new Set(ids).size,4);
+A.equal(all.length,928);A.equal(new Set(ids).size,4);
 A.deepEqual(sorted(packs.map(p=>p.parentId)),[9127740,9366594,10707256,10717761]);
 function open(page,query,scripts){
   const w=new JSDOM(read(page+'index.html'),{url:base+page+query,runScripts:'outside-only',virtualConsole:vc}).window;

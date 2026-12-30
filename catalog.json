@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T20:24:24+00:00",
+  "checkedAt": "2026-12-30T21:16:36+00:00",
   "counts": {
     "projects": 18,
-    "files": 924,
+    "files": 928,
     "primaryFiles": 613,
-    "additionalFiles": 311
+    "additionalFiles": 315
   },
   "projects": [
     {
@@ -17825,6 +17825,631 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop/",
       "files": [
         {
+          "id": 10749984,
+          "name": "Workshop Timber 0.0.1 · World data pack · 1.21.4-26.3",
+          "filename": "grand-workshop-timber-0.0.1-mc1.21.4-26.3.zip",
+          "channel": "Release",
+          "date": "2026-12-30T21:16:36+00:00",
+          "bytes": 4348,
+          "sha256": "9d1991217fe5b9c6e43590143e9b5084129e75ef21f03aff8f4b59f662b52652",
+          "gameVersions": [
+            "1.21.4",
+            "1.21.6",
+            "1.21.7",
+            "1.21.8",
+            "1.21.11",
+            "26.1",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric",
+            "NeoForge"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 10717761,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10749984",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10749984",
+          "cdnUrl": "https://edge.forgecdn.net/files/10749/984/grand-workshop-timber-0.0.1-mc1.21.4-26.3.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 25",
+            "26.3"
+          ],
+          "curseForgeGameVersions": [
+            "26.3"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 25"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21.4",
+              "Fabric"
+            ],
+            [
+              "1.21.6",
+              "Fabric"
+            ],
+            [
+              "1.21.7",
+              "Fabric"
+            ],
+            [
+              "1.21.8",
+              "Fabric"
+            ],
+            [
+              "1.21.11",
+              "Fabric"
+            ],
+            [
+              "26.1",
+              "Fabric"
+            ],
+            [
+              "26.1.2",
+              "Fabric"
+            ],
+            [
+              "26.2",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "NeoForge"
+            ]
+          ],
+          "compatibleModFileIds": [
+            8907285,
+            8907872,
+            8908049,
+            8908188,
+            8908415,
+            8908701,
+            8909158,
+            8909286,
+            8909449,
+            8909908,
+            8910554,
+            9061072,
+            9061406,
+            9127142,
+            9127147,
+            9127153,
+            9127156,
+            9127722,
+            9127724,
+            9127836,
+            9127843,
+            9127897,
+            9127930,
+            9127979,
+            9127987,
+            9748126,
+            9748130,
+            9854467,
+            9854489,
+            9854533,
+            9854534,
+            9854602,
+            9854603,
+            9854609,
+            9854610,
+            9854617,
+            9854618,
+            9854620,
+            9854621,
+            9861459,
+            9861462,
+            9861782,
+            9861784,
+            9861916,
+            9861917,
+            9967528,
+            9967530,
+            9969021,
+            9969159,
+            9969186,
+            9969187,
+            9969188,
+            9969190,
+            10253738,
+            10256652,
+            10717763,
+            10722646
+          ],
+          "checkedAt": "2026-12-30T21:16:36+00:00",
+          "sharedWorkshopEditions": [
+            "Complete",
+            "Core"
+          ],
+          "workshopTimber": "1.21.4-26.3",
+          "timberRoutes": {
+            "8907285": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=8907285#workshop-timber",
+            "8907872": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=8907872#workshop-timber",
+            "8908049": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=8908049#workshop-timber",
+            "8908188": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=8908188#workshop-timber",
+            "8908415": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=8908415#workshop-timber",
+            "8908701": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=8908701#workshop-timber",
+            "8909158": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=8909158#workshop-timber",
+            "8909286": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=8909286#workshop-timber",
+            "8909449": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=8909449#workshop-timber",
+            "8909908": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=8909908#workshop-timber",
+            "8910554": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=8910554#workshop-timber",
+            "9061072": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9061072#workshop-timber",
+            "9061406": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9061406#workshop-timber",
+            "9127142": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127142#workshop-timber",
+            "9127147": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127147#workshop-timber",
+            "9127153": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127153#workshop-timber",
+            "9127156": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127156#workshop-timber",
+            "9127722": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127722#workshop-timber",
+            "9127724": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127724#workshop-timber",
+            "9127836": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127836#workshop-timber",
+            "9127843": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127843#workshop-timber",
+            "9127897": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127897#workshop-timber",
+            "9127930": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127930#workshop-timber",
+            "9127979": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127979#workshop-timber",
+            "9127987": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127987#workshop-timber",
+            "9748126": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9748126#workshop-timber",
+            "9748130": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9748130#workshop-timber",
+            "9854467": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854467#workshop-timber",
+            "9854489": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854489#workshop-timber",
+            "9854533": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854533#workshop-timber",
+            "9854534": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854534#workshop-timber",
+            "9854602": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854602#workshop-timber",
+            "9854603": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854603#workshop-timber",
+            "9854609": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854609#workshop-timber",
+            "9854610": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854610#workshop-timber",
+            "9854617": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854617#workshop-timber",
+            "9854618": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854618#workshop-timber",
+            "9854620": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854620#workshop-timber",
+            "9854621": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854621#workshop-timber",
+            "9861459": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9861459#workshop-timber",
+            "9861462": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9861462#workshop-timber",
+            "9861782": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9861782#workshop-timber",
+            "9861784": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9861784#workshop-timber",
+            "9861916": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9861916#workshop-timber",
+            "9861917": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9861917#workshop-timber",
+            "9967528": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9967528#workshop-timber",
+            "9967530": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9967530#workshop-timber",
+            "9969021": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9969021#workshop-timber",
+            "9969159": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9969159#workshop-timber",
+            "9969186": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9969186#workshop-timber",
+            "9969187": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9969187#workshop-timber",
+            "9969188": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9969188#workshop-timber",
+            "9969190": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9969190#workshop-timber",
+            "10253738": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10253738#workshop-timber",
+            "10256652": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10256652#workshop-timber",
+            "10717761": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10717761#workshop-timber",
+            "10717763": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10717763#workshop-timber",
+            "10722646": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10722646#workshop-timber"
+          }
+        },
+        {
+          "id": 10749983,
+          "name": "Workshop Timber 0.0.1 · World data pack · 1.21-1.21.1",
+          "filename": "grand-workshop-timber-0.0.1-mc1.21-1.21.1.zip",
+          "channel": "Release",
+          "date": "2026-12-30T21:16:34+00:00",
+          "bytes": 4461,
+          "sha256": "14cfc3e93fac6613fb6658f446dc17bc8688099faefcaea6e9ddc5fe8e0d0aae",
+          "gameVersions": [
+            "1.21",
+            "1.21.1"
+          ],
+          "loaders": [
+            "Fabric",
+            "Forge",
+            "NeoForge",
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 10729746,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10749983",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10749983",
+          "cdnUrl": "https://edge.forgecdn.net/files/10749/983/grand-workshop-timber-0.0.1-mc1.21-1.21.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Forge",
+            "Java 21",
+            "1.21.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.21.1"
+          ],
+          "curseForgeLoaders": [
+            "Forge"
+          ],
+          "curseForgeJava": [
+            "Java 21"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21",
+              "Fabric"
+            ],
+            [
+              "1.21",
+              "Forge"
+            ],
+            [
+              "1.21",
+              "NeoForge"
+            ],
+            [
+              "1.21",
+              "Quilt"
+            ],
+            [
+              "1.21.1",
+              "Fabric"
+            ],
+            [
+              "1.21.1",
+              "Forge"
+            ],
+            [
+              "1.21.1",
+              "NeoForge"
+            ],
+            [
+              "1.21.1",
+              "Quilt"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9061324,
+            9061352,
+            9061425,
+            9061464,
+            9127287,
+            9127296,
+            9127298,
+            9127300,
+            9364942,
+            9364943,
+            9365490,
+            9365497,
+            9854564,
+            9854565,
+            9854599,
+            9854600,
+            9855933,
+            9855934,
+            9857558,
+            9857577,
+            9858219,
+            9858236,
+            9968410,
+            9968887,
+            9968896,
+            9969015,
+            9969131,
+            10018879,
+            10018941,
+            10023252,
+            10023312,
+            10024496,
+            10024511,
+            10226483,
+            10226494,
+            10266772,
+            10268003,
+            10268495,
+            10269135,
+            10269615,
+            10729747
+          ],
+          "checkedAt": "2026-12-30T21:16:34+00:00",
+          "sharedWorkshopEditions": [
+            "Complete",
+            "Core"
+          ],
+          "workshopTimber": "1.21-1.21.1",
+          "timberRoutes": {
+            "9061324": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9061324#workshop-timber",
+            "9061352": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9061352#workshop-timber",
+            "9061425": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9061425#workshop-timber",
+            "9061464": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9061464#workshop-timber",
+            "9127287": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127287#workshop-timber",
+            "9127296": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127296#workshop-timber",
+            "9127298": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127298#workshop-timber",
+            "9127300": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127300#workshop-timber",
+            "9364942": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9364942#workshop-timber",
+            "9364943": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9364943#workshop-timber",
+            "9365490": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9365490#workshop-timber",
+            "9365497": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9365497#workshop-timber",
+            "9854564": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854564#workshop-timber",
+            "9854565": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854565#workshop-timber",
+            "9854599": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854599#workshop-timber",
+            "9854600": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854600#workshop-timber",
+            "9855933": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9855933#workshop-timber",
+            "9855934": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9855934#workshop-timber",
+            "9857558": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9857558#workshop-timber",
+            "9857577": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9857577#workshop-timber",
+            "9858219": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9858219#workshop-timber",
+            "9858236": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9858236#workshop-timber",
+            "9968410": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9968410#workshop-timber",
+            "9968887": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9968887#workshop-timber",
+            "9968896": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9968896#workshop-timber",
+            "9969015": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9969015#workshop-timber",
+            "9969131": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9969131#workshop-timber",
+            "10018879": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10018879#workshop-timber",
+            "10018941": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10018941#workshop-timber",
+            "10023252": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10023252#workshop-timber",
+            "10023312": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10023312#workshop-timber",
+            "10024496": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10024496#workshop-timber",
+            "10024511": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10024511#workshop-timber",
+            "10226483": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10226483#workshop-timber",
+            "10226494": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10226494#workshop-timber",
+            "10266772": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10266772#workshop-timber",
+            "10268003": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10268003#workshop-timber",
+            "10268495": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10268495#workshop-timber",
+            "10269135": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10269135#workshop-timber",
+            "10269615": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10269615#workshop-timber",
+            "10729746": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10729746#workshop-timber",
+            "10729747": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10729747#workshop-timber"
+          }
+        },
+        {
+          "id": 10749982,
+          "name": "Workshop Timber 0.0.1 · World data pack · 1.20.1-1.20.4",
+          "filename": "grand-workshop-timber-0.0.1-mc1.20.1-1.20.4.zip",
+          "channel": "Release",
+          "date": "2026-12-30T21:16:32+00:00",
+          "bytes": 4622,
+          "sha256": "8d053620a021fbf720bfeb33bd28d3d17d30d1bc993e76a319d6881a6e5e29f2",
+          "gameVersions": [
+            "1.20.1",
+            "1.20.3",
+            "1.20.4"
+          ],
+          "loaders": [
+            "Fabric",
+            "Forge",
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 10730380,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10749982",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10749982",
+          "cdnUrl": "https://edge.forgecdn.net/files/10749/982/grand-workshop-timber-0.0.1-mc1.20.1-1.20.4.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.20.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.20.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.1",
+              "Forge"
+            ],
+            [
+              "1.20.1",
+              "Quilt"
+            ],
+            [
+              "1.20.3",
+              "Fabric"
+            ],
+            [
+              "1.20.4",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9061379,
+            9061532,
+            9127303,
+            9127308,
+            9127408,
+            9127422,
+            9127425,
+            9127436,
+            9355025,
+            9355054,
+            9355291,
+            9355300,
+            9364749,
+            9364761,
+            9854559,
+            9854561,
+            9854605,
+            9854608,
+            9854613,
+            9854616,
+            9855369,
+            9855371,
+            9858853,
+            9858867,
+            9968235,
+            9968893,
+            9969126,
+            9969171,
+            9969181,
+            9977827,
+            9983898,
+            10705756,
+            10705772,
+            10730382,
+            10730384
+          ],
+          "checkedAt": "2026-12-30T21:16:32+00:00",
+          "sharedWorkshopEditions": [
+            "Complete",
+            "Core"
+          ],
+          "workshopTimber": "1.20.1-1.20.4",
+          "timberRoutes": {
+            "9061379": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9061379#workshop-timber",
+            "9061532": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9061532#workshop-timber",
+            "9127303": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127303#workshop-timber",
+            "9127308": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127308#workshop-timber",
+            "9127408": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127408#workshop-timber",
+            "9127422": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127422#workshop-timber",
+            "9127425": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127425#workshop-timber",
+            "9127436": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127436#workshop-timber",
+            "9355025": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9355025#workshop-timber",
+            "9355054": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9355054#workshop-timber",
+            "9355291": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9355291#workshop-timber",
+            "9355300": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9355300#workshop-timber",
+            "9364749": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9364749#workshop-timber",
+            "9364761": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9364761#workshop-timber",
+            "9854559": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854559#workshop-timber",
+            "9854561": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854561#workshop-timber",
+            "9854605": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854605#workshop-timber",
+            "9854608": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854608#workshop-timber",
+            "9854613": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854613#workshop-timber",
+            "9854616": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854616#workshop-timber",
+            "9855369": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9855369#workshop-timber",
+            "9855371": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9855371#workshop-timber",
+            "9858853": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9858853#workshop-timber",
+            "9858867": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9858867#workshop-timber",
+            "9968235": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9968235#workshop-timber",
+            "9968893": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9968893#workshop-timber",
+            "9969126": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9969126#workshop-timber",
+            "9969171": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9969171#workshop-timber",
+            "9969181": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9969181#workshop-timber",
+            "9977827": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9977827#workshop-timber",
+            "9983898": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9983898#workshop-timber",
+            "10705756": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10705756#workshop-timber",
+            "10705772": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10705772#workshop-timber",
+            "10730380": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10730380#workshop-timber",
+            "10730382": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10730382#workshop-timber",
+            "10730384": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10730384#workshop-timber"
+          }
+        },
+        {
+          "id": 10749974,
+          "name": "Workshop Timber 0.0.1 · World data pack · 1.19.2",
+          "filename": "grand-workshop-timber-0.0.1-mc1.19.2.zip",
+          "channel": "Release",
+          "date": "2026-12-30T21:16:17+00:00",
+          "bytes": 4503,
+          "sha256": "3ff6a230ae4fb7d0660d6e43181d011ae9c45b982140ee27d50220cde91308eb",
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 10707256,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10749974",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10749974",
+          "cdnUrl": "https://edge.forgecdn.net/files/10749/974/grand-workshop-timber-0.0.1-mc1.19.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.19.2"
+          ],
+          "curseForgeGameVersions": [
+            "1.19.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.19.2",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9127597,
+            9127605,
+            9366577,
+            9366584,
+            9854569,
+            9854571,
+            9969179
+          ],
+          "checkedAt": "2026-12-30T21:16:17+00:00",
+          "sharedWorkshopEditions": [
+            "Complete",
+            "Core"
+          ],
+          "workshopTimber": "1.19.2",
+          "timberRoutes": {
+            "9127597": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127597#workshop-timber",
+            "9127605": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9127605#workshop-timber",
+            "9366577": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9366577#workshop-timber",
+            "9366584": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9366584#workshop-timber",
+            "9854569": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854569#workshop-timber",
+            "9854571": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9854571#workshop-timber",
+            "9969179": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=9969179#workshop-timber",
+            "10707256": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?timber=10707256#workshop-timber"
+          }
+        },
+        {
           "id": 10747482,
           "name": "Workshop Labels 0.0.1 · Client resource pack · 1.20.1 to 26.3",
           "filename": "workshop-labels-0.0.1-mc1.20.1-26.3.zip",
@@ -19286,7 +19911,8 @@
           "floorMarkerArrowsPackId": 10019478,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 10730382,
@@ -19376,7 +20002,8 @@
           "porterToolboxPackId": 10018637,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 10730380,
@@ -19466,7 +20093,8 @@
           "porterToolboxPackId": 10018637,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 10729766,
@@ -19602,7 +20230,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 10729746,
@@ -19682,7 +20311,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 10728785,
@@ -21199,7 +21829,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 10719729,
@@ -21707,7 +22338,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 10717761,
@@ -21795,7 +22427,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 10707333,
@@ -21910,7 +22543,8 @@
           "floorMarkerArrowsPackId": 10733581,
           "fieldCasePackId": 10734798,
           "chimneyCapsPackId": 10739917,
-          "workshopLabelsPackId": 10747475
+          "workshopLabelsPackId": 10747475,
+          "optionalTimberId": 10749974
         },
         {
           "id": 10705824,
@@ -22052,7 +22686,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 10705756,
@@ -22140,7 +22775,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 10269619,
@@ -22256,7 +22892,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 10269146,
@@ -22373,7 +23010,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 10268579,
@@ -22491,7 +23129,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 10268033,
@@ -22607,7 +23246,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 10266826,
@@ -22712,7 +23352,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 10256707,
@@ -22822,7 +23463,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 10254387,
@@ -22932,7 +23574,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 10228927,
@@ -23151,7 +23794,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 10226483,
@@ -23215,7 +23859,8 @@
           "sharedWorkshopSourceId": 10226519,
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749983
         },
         {
           "id": 10226368,
@@ -23548,7 +24193,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 10024496,
@@ -23612,7 +24258,8 @@
           "sharedWorkshopSourceId": 10225937,
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749983
         },
         {
           "id": 10023312,
@@ -23738,7 +24385,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 10023252,
@@ -23803,7 +24451,8 @@
           "installGuide": "/mods/grand-workshop/#quilt-on-minecraft-1-21",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749983
         },
         {
           "id": 10018941,
@@ -23842,7 +24491,8 @@
           "sha256": "15d36f55270c86162f958d0b0fc409788f033a7959f35eed3d2a888d905be10c",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749983
         },
         {
           "id": 10018879,
@@ -23892,7 +24542,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 10018637,
@@ -24089,7 +24740,8 @@
           "sourceFileId": 9983912,
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9982455,
@@ -25374,7 +26026,8 @@
           "floorMarkerArrowsPackId": 10019478,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9969375,
@@ -26039,7 +26692,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9969188,
@@ -26098,7 +26752,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9969187,
@@ -26159,7 +26814,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9969186,
@@ -26218,7 +26874,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9969181,
@@ -26277,7 +26934,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9969179,
@@ -26336,7 +26994,8 @@
           "floorMarkerArrowsPackId": 10733581,
           "fieldCasePackId": 10734798,
           "chimneyCapsPackId": 10739917,
-          "workshopLabelsPackId": 10747475
+          "workshopLabelsPackId": 10747475,
+          "optionalTimberId": 10749974
         },
         {
           "id": 9969171,
@@ -26395,7 +27054,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9969159,
@@ -26454,7 +27114,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9969131,
@@ -26515,7 +27176,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9969126,
@@ -26575,7 +27237,8 @@
           "porterToolboxPackId": 10018637,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9969021,
@@ -26634,7 +27297,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9969015,
@@ -26695,7 +27359,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9968896,
@@ -26754,7 +27419,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9968893,
@@ -26813,7 +27479,8 @@
           "porterToolboxPackId": 10018637,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9968887,
@@ -26863,7 +27530,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9968410,
@@ -26913,7 +27581,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9968235,
@@ -26963,7 +27632,8 @@
           "porterToolboxPackId": 10018637,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9967530,
@@ -27012,7 +27682,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9967528,
@@ -27071,7 +27742,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9861917,
@@ -27120,7 +27792,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "workshopCoreLibraryId": 8882089,
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9861916,
@@ -27174,7 +27847,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9861784,
@@ -27221,7 +27895,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9861782,
@@ -27259,7 +27934,8 @@
           "runtimeVersion": "NeoForge 26.3.0.118",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9861462,
@@ -27303,7 +27979,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9861459,
@@ -27338,7 +28015,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9858867,
@@ -27386,7 +28064,8 @@
           "porterToolboxPackId": 10018637,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9858853,
@@ -27425,7 +28104,8 @@
           "runtimeVersion": "Forge 47.4.28",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9858236,
@@ -27473,7 +28153,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9858219,
@@ -27512,7 +28193,8 @@
           "runtimeVersion": "Forge 52.1.20",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9857577,
@@ -27550,7 +28232,8 @@
           "runtimeVersion": "NeoForge 21.1.267",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9857558,
@@ -27598,7 +28281,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9855934,
@@ -27653,7 +28337,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9855933,
@@ -27703,7 +28388,8 @@
           "workshopCoreLibraryId": 8786256,
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9855371,
@@ -27758,7 +28444,8 @@
           "porterToolboxPackId": 10018637,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9855369,
@@ -27808,7 +28495,8 @@
           "workshopCoreLibraryId": 5955603,
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9854621,
@@ -27862,7 +28550,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9854620,
@@ -27911,7 +28600,8 @@
           "workshopCoreLibraryId": 6720807,
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9854618,
@@ -27965,7 +28655,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9854617,
@@ -28014,7 +28705,8 @@
           "workshopCoreLibraryId": 6863303,
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9854616,
@@ -28068,7 +28760,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9854613,
@@ -28117,7 +28810,8 @@
           "workshopCoreLibraryId": 4905493,
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9854610,
@@ -28171,7 +28865,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9854609,
@@ -28220,7 +28915,8 @@
           "workshopCoreLibraryId": 7853579,
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9854608,
@@ -28274,7 +28970,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9854605,
@@ -28323,7 +29020,8 @@
           "workshopCoreLibraryId": 6674317,
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9854603,
@@ -28377,7 +29075,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9854602,
@@ -28426,7 +29125,8 @@
           "workshopCoreLibraryId": 8831744,
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9854600,
@@ -28481,7 +29181,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9854599,
@@ -28530,7 +29231,8 @@
           "workshopCoreLibraryId": 5605482,
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9854571,
@@ -28584,7 +29286,8 @@
           "floorMarkerArrowsPackId": 10733581,
           "fieldCasePackId": 10734798,
           "chimneyCapsPackId": 10739917,
-          "workshopLabelsPackId": 10747475
+          "workshopLabelsPackId": 10747475,
+          "optionalTimberId": 10749974
         },
         {
           "id": 9854569,
@@ -28633,7 +29336,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "workshopCoreLibraryId": 4902659,
           "grainGlazePackId": 10726881,
-          "toolJointsPackId": 10728273
+          "toolJointsPackId": 10728273,
+          "optionalTimberId": 10749974
         },
         {
           "id": 9854565,
@@ -28688,7 +29392,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9854564,
@@ -28737,7 +29442,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "workshopCoreLibraryId": 8786256,
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9854561,
@@ -28792,7 +29498,8 @@
           "porterToolboxPackId": 10018637,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9854559,
@@ -28841,7 +29548,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "workshopCoreLibraryId": 8784061,
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9854534,
@@ -28895,7 +29603,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9854533,
@@ -28944,7 +29653,8 @@
           "workshopCoreLibraryId": 8913446,
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9854489,
@@ -28999,7 +29709,8 @@
           "porterToolboxPackId": 10228927,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9854467,
@@ -29048,7 +29759,8 @@
           "workshopCoreLibraryId": 8525513,
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9748130,
@@ -29099,7 +29811,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9748126,
@@ -29141,7 +29854,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9366584,
@@ -29183,7 +29897,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726881,
           "toolJointsPackId": 10728273,
-          "germanNamesPackId": 9982455
+          "germanNamesPackId": 9982455,
+          "optionalTimberId": 10749974
         },
         {
           "id": 9366577,
@@ -29234,7 +29949,8 @@
           "floorMarkerArrowsPackId": 10733581,
           "fieldCasePackId": 10734798,
           "chimneyCapsPackId": 10739917,
-          "workshopLabelsPackId": 10747475
+          "workshopLabelsPackId": 10747475,
+          "optionalTimberId": 10749974
         },
         {
           "id": 9365497,
@@ -29276,7 +29992,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9365490,
@@ -29328,7 +30045,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9364943,
@@ -29370,7 +30088,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9364942,
@@ -29422,7 +30141,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9364761,
@@ -29470,7 +30190,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9364749,
@@ -29522,7 +30243,8 @@
           "porterToolboxPackId": 10018637,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9355300,
@@ -29564,7 +30286,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9355291,
@@ -29615,7 +30338,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9355054,
@@ -29657,7 +30381,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9355025,
@@ -29708,7 +30433,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9127987,
@@ -29750,7 +30476,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9127979,
@@ -29801,7 +30528,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9127930,
@@ -29843,7 +30571,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9127897,
@@ -29894,7 +30623,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9127843,
@@ -29936,7 +30666,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9127836,
@@ -29987,7 +30718,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9127724,
@@ -30029,7 +30761,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9127722,
@@ -30080,7 +30813,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9127605,
@@ -30122,7 +30856,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726881,
           "toolJointsPackId": 10728273,
-          "germanNamesPackId": 9982455
+          "germanNamesPackId": 9982455,
+          "optionalTimberId": 10749974
         },
         {
           "id": 9127597,
@@ -30173,7 +30908,8 @@
           "floorMarkerArrowsPackId": 10733581,
           "fieldCasePackId": 10734798,
           "chimneyCapsPackId": 10739917,
-          "workshopLabelsPackId": 10747475
+          "workshopLabelsPackId": 10747475,
+          "optionalTimberId": 10749974
         },
         {
           "id": 9127436,
@@ -30215,7 +30951,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9127425,
@@ -30266,7 +31003,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9127422,
@@ -30308,7 +31046,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9127408,
@@ -30359,7 +31098,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9127308,
@@ -30401,7 +31141,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9127303,
@@ -30453,7 +31194,8 @@
           "porterToolboxPackId": 10018637,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9127300,
@@ -30495,7 +31237,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9127298,
@@ -30547,7 +31290,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9127296,
@@ -30589,7 +31333,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9127287,
@@ -30641,7 +31386,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9127156,
@@ -30683,7 +31429,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9127153,
@@ -30734,7 +31481,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9127147,
@@ -30776,7 +31524,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9127142,
@@ -30827,7 +31576,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9061532,
@@ -30869,7 +31619,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9061464,
@@ -30911,7 +31662,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9061425,
@@ -30953,7 +31705,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9061406,
@@ -30995,7 +31748,8 @@
           "edition": "Core",
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 9061379,
@@ -31047,7 +31801,8 @@
           "porterToolboxPackId": 10018637,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749982
         },
         {
           "id": 9061352,
@@ -31099,7 +31854,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9061324,
@@ -31151,7 +31907,8 @@
           "porterToolboxPackId": 10226368,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749983
         },
         {
           "id": 9061072,
@@ -31203,7 +31960,8 @@
           "porterToolboxPackId": 10228927,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 8910554,
@@ -31254,7 +32012,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 8909908,
@@ -31305,7 +32064,8 @@
           "floorMarkerArrowsPackId": 10733582,
           "fieldCasePackId": 10734801,
           "chimneyCapsPackId": 10739916,
-          "workshopLabelsPackId": 10747482
+          "workshopLabelsPackId": 10747482,
+          "optionalTimberId": 10749984
         },
         {
           "id": 8909449,
@@ -31346,7 +32106,8 @@
           ],
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 8909286,
@@ -31387,7 +32148,8 @@
           ],
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 8909158,
@@ -31428,7 +32190,8 @@
           ],
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 8908701,
@@ -31469,7 +32232,8 @@
           ],
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 8908415,
@@ -31510,7 +32274,8 @@
           ],
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 8908188,
@@ -31551,7 +32316,8 @@
           ],
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 8908049,
@@ -31592,7 +32358,8 @@
           ],
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 8907872,
@@ -31633,7 +32400,8 @@
           ],
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         },
         {
           "id": 8907285,
@@ -31674,7 +32442,8 @@
           ],
           "grainGlazePackId": 10726883,
           "toolJointsPackId": 10728271,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "optionalTimberId": 10749984
         }
       ]
     },

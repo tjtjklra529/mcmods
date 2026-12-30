@@ -25,13 +25,13 @@ const groups=['1.19.2','1.20.1-1.20.4','1.21-1.21.1','1.21.4-26.3'].map(group=>{
   return [members.filter(i=>active.has(i)),members.filter(i=>!active.has(i))];
 });
 assert.deepEqual(groups.map(([curr,old])=>[curr.length,old.length]),[[1,4],[5,18],[8,19],[10,22]]);
-const packs=groups.map(([ids])=>files.find(f=>ids.includes(f.parentId)&&f.role==='Data pack'));
+const packs=groups.map(([ids])=>files.find(f=>ids.includes(f.parentId)&&f.role==='Data pack'&&f.workshopBlueprints));
 const packIDs=packs.map(f=>f.id), worlds=Object.values(plan.dataPacks);
 assert.equal(new Set(packIDs).size,4);
-assert.deepEqual(sorted(worlds.filter(f=>f.project===owner).map(f=>f.id)),sorted(packIDs));
-assert.equal(worlds.length,70);
+assert.deepEqual(sorted(worlds.filter(f=>f.project===owner&&f.title==="Workshop Blueprints").map(f=>f.id)),sorted(packIDs));
+assert.equal(worlds.length,74);
 assert.equal([...all.values()].filter(({f})=>f.optionalDataPackId).length,211);
-assert.equal([...all.values()].filter(({f})=>f.role==='Data pack').length,70);
+assert.equal([...all.values()].filter(({f})=>f.role==='Data pack').length,74);
 for(const {f,projectID} of all.values()){
   if(projectID!==owner||!jars.includes(f))assert(!packIDs.includes(f.optionalDataPackId));
 }
@@ -70,14 +70,16 @@ function profile(own,ids,bundled=[]){
 async function checkList(n,pack,query){
   const {get,w}=open('install/',query+'&mods='+key,['install']);
   const rows=id=>[...get(id).children].map(r=>Number(r.dataset.file));
+  const timber=all.get(n).f.optionalTimberId;
+  assert.equal(plan.dataPacks[timber].title,"Workshop Timber");
   for (const server of [false,true]){
     if(server)get('host').click();
     assert(!get('world-extras').hidden && !get('world-extras').open);
-    assert.deepEqual(rows('world-list'),[pack.id]);
+    assert.deepEqual(sorted(rows('world-list')),sorted([pack.id,timber]));
     assert(rows('required').includes(n));
     assert(!rows('required').some(id=>packIDs.includes(id)));
     assert.deepEqual(rows('extra-list'),server?[]:plan.builds[n].optional);
-    const list=get('world-list');
+    const list=get('world-list').querySelector('[data-file="'+pack.id+'"]');
     const repairs=[10256652,10253738,10226494,9969190,9969188,9969186,9969159,9969021];
     const hint='On this release, 80 Cabinetry, Gallery and Signalworks recipes share ingredients. Blueprints gives each result a distinct crafting layout at the same cost.';
     assert.equal(list.textContent.includes(hint),repairs.includes(n));
@@ -154,6 +156,8 @@ async function dual(n,pack,query,carry){
   assert.equal(companion.project,1720494);
   const {w,get}=open('install/',query+'&mods='+key+',carry-quarry',['install']);
   const rows=id=>[...get(id).children].map(r=>Number(r.dataset.file));
+  const timber=all.get(n).f.optionalTimberId;
+  assert.equal(plan.dataPacks[timber].title,"Workshop Timber");
   const pigmentsId=all.get(carry).f.optionalQuarryPigmentsId;
   assert.equal(plan.dataPacks[pigmentsId].title,'Quarry Pigments');
   const ropeId=all.get(carry).f.optionalRopeLadderId;
@@ -177,18 +181,24 @@ async function dual(n,pack,query,carry){
   assert(profile(n,[carry,pack.id]).issues.some(v=>v.includes('matching Grand Workshop Complete')));
   for(const server of [false,true]){
     if(server)get('host').click();
-    assert.deepEqual(sorted(rows('world-list')),sorted([...triple,ropeId,recoveryId,nurseryId,glassId,cutsId,mineralId]));
+    assert.deepEqual(sorted(rows('world-list')),sorted([...triple,ropeId,recoveryId,nurseryId,glassId,cutsId,mineralId,timber]));
     assert([n,carry].every(i=>rows('required').includes(i)));
     assert(!triple.some(i=>rows('required').includes(i)));
-    assert(get('plan-status').textContent.includes((9+rows('extra-list').length)+' optional.'));
+    assert(get('plan-status').textContent.includes((10+rows('extra-list').length)+' optional.'));
     get('copy-list').click();await tick();
     const text=get('copy-fallback').value;
-    for(const id of [...triple,ropeId,recoveryId,nurseryId,glassId,cutsId,mineralId]){
+    for(const id of [...triple,ropeId,recoveryId,nurseryId,glassId,cutsId,mineralId,timber]){
       const world=plan.dataPacks[id];
       assert.equal(text.split(world.url).length,2);
       const li=get('world-list').querySelector('[data-file="'+id+'"]');
       const url=new URL(li.querySelector('a[href^="https://wiki.mcmods.esmp.app/"]').href);
       assert.equal(url.origin+url.pathname+url.hash,world.guide);
+      if(id===timber){
+        assert.equal(url.search,'?timber='+n);
+        assert.equal(url.hash,'#workshop-timber');
+        assert(text.includes(url.href));
+        continue;
+      }
       if(id===mineralId){
         assert.equal(url.search,'?mineralFile='+carry);
         assert.equal(url.hash,'#mineral-packing');
@@ -318,7 +328,7 @@ async function run(){
       }
       assert(dialog.open && get('pick-both').hidden);
       assert.equal(get('pick-one').href,mod.downloadUrl);
-      const details=dialog.querySelector('details.pick-world');
+      const details=[...dialog.querySelectorAll('details.pick-world')].find(t=>t.textContent.includes('Workshop Blueprints'));
       assert(!details.open && details.textContent.includes('world host') && details.textContent.includes('datapacks/'));
       assert.match(details.textContent,/Workshop Blueprints/);
       assert.deepEqual([...details.querySelectorAll('a')].map(a=>a.href),[pack.downloadUrl]);
@@ -335,7 +345,7 @@ async function run(){
       if(core){
         assert(profile(core,[core,id]).issues.some(v=>v.includes('matching Grand Workshop Complete')));
         visit(core,game,loader);button.click();
-        assert(dialog.open && !dialog.querySelector('.pick-world'));
+        assert(dialog.open && dialog.querySelectorAll('.pick-world').length===1 && dialog.querySelector('.pick-world').textContent.includes('Workshop Timber'));
         assert.equal(get('pick-one').href,file(core).downloadUrl);
       }
     }

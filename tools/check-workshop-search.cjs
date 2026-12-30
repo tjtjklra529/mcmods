@@ -15,6 +15,10 @@ const stats = {indexed:0, sources:0, shared:0, packs:0, unlabelled:0, oldNames:0
 function editions(file) {
   if (file.role === 'Resource pack') return [];
   if (file.role === 'Data pack') {
+    if(file.workshopTimber) {
+      assert.deepEqual(file.sharedWorkshopEditions,['Complete','Core']);
+      return ['Complete','Core'];
+    }
     assert.equal(file.edition,'Complete');
     assert.equal(files.get(file.parentId).edition,'Complete');
     return ['Complete'];
@@ -101,7 +105,7 @@ for (const project of index.projects) {
 }
 assert.equal(stats.oldNames, 46);
 assert.equal(stats.unlabelled, 9);
-assert.equal(stats.shared, 2);
+assert.equal(stats.shared, 6);
 assert.equal(stats.packs, 21);
 for (const view of [home,page]) {
   view.check('Grand Workshop Core #9861917',[9861917]);

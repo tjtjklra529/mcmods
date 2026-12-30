@@ -22,7 +22,7 @@ const sources = new Map(workshop.files.filter(f => f.role === 'Source').map(f =>
   const editions = f.sharedWorkshopEditions || [f.edition || parent.edition];
   return [f.id, {editions, loaders:f.loaders.length ? f.loaders : parent.loaders}];
 }));
-const hasEdition = (file, edition) => sources.get(file.id)?.editions.includes(edition) ?? file.edition === edition;
+const hasEdition = (file, edition) => sources.get(file.id)?.editions.includes(edition) ?? file.sharedWorkshopEditions?.includes(edition) ?? file.edition === edition;
 const byLoader = (file, loader) => (sources.get(file.id)?.loaders || file.loaders).includes(loader);
 const primary = workshop.files.filter(f => f.role === 'Primary' && f.edition);
 const pairs = new Map(primary.flatMap(f => f.gameVersions.flatMap(game => f.loaders.map(loader =>
@@ -68,7 +68,7 @@ const rows = [...project.window.document.querySelectorAll('.file')];
 function visibleFiles() {
   return rows.filter(r => !r.hidden).map(r => Number(r.id.slice(5))).sort((a, b) => a - b);
 }
-assert.deepEqual(visibleFiles(), workshop.files.filter(f => f.edition === 'Core' &&
+assert.deepEqual(visibleFiles(), workshop.files.filter(f => (f.edition === 'Core'||f.workshopTimber) &&
   f.gameVersions.includes('1.20.1') && f.loaders.includes('Forge')).map(f => f.id).sort((a,b) => a-b));
 let downloadChecks = 0, filterChecks = 0;
 for (const [game, loader] of pairs.values()) {

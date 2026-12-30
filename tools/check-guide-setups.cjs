@@ -201,6 +201,22 @@ function examine(w, game, loader, keys, side) {
       totals.copied++;
       continue;
     }
+    if(url.hash==='#workshop-timber') {
+      const key=chosen.includes(full)?full:core, id=row[key];
+      assert(chosen.includes(key));
+      assert.equal(url.pathname,'/mods/grand-workshop/');
+      assert.deepEqual([...q],[['timber',String(id)]]);
+      assert(link.closest('#world-list'));
+      const pack=data.dataPacks[link.closest('[data-file]').dataset.file];
+      assert.equal(pack.timberRoutes[id],url.href);
+      if (wiki) {
+        const text=fs.readFileSync(path.join(wiki,url.pathname,'index.html'),'utf8');
+        assert(text.includes('id="workshop-timber"') && text.includes(String(id)),url.href);
+        totals.wiki++;
+      }
+      totals.copied++;
+      continue;
+    }
     if (url.hash==='#workshop-labels') {
       const key=full, id=row[key];
       assert(chosen.includes(key));

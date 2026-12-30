@@ -475,6 +475,11 @@ LAMP_PACK_GUIDE = WIKI + "/mods/grand-workshop-signalworks/#lamp-bench"
 BLUEPRINT_REPAIRS = (10256652,10253738,10226494,9969190,9969188,9969186,9969159,9969021)
 BLUEPRINT_FIX = ("On this release, 80 Cabinetry, Gallery and Signalworks recipes share ingredients. "
                  "Blueprints gives each result a distinct crafting layout at the same cost.")
+TIMBER_GUIDE = WIKI + "/mods/grand-workshop/#workshop-timber"
+TIMBER_HINT = ("Craft the Carpenter Worktable with three matching acacia, birch or dark oak planks across the top. "
+               "Place a crafting table in the center and any planks in the four remaining side slots. Leave the bottom center empty. "
+               "Use plain items. The world host backs up the save and puts one matching ZIP, still closed, in the world’s datapacks/ folder. "
+               "Joining players skip this ZIP. Files checked offline. In-game crafting is untested.")
 BLUEPRINT_GUIDE = WIKI + "/mods/grand-workshop/#workshop-blueprints"
 LIMESTONE_GUIDE = WIKI + "/mods/carry-quarry/#limestone-restoration"
 PIGMENTS_GUIDE = WIKI + "/mods/carry-quarry/#quarry-pigments"
@@ -1979,6 +1984,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         search += " ancient seed bone meal spore blossom small dripleaf lily pad"
         if f["seedNursery"] != "1.19.2":
             search += " torchflower seeds pitcher pod"
+    if f.get("workshopTimber"):
+        search += " workshop timber carpenter worktable acacia birch dark oak planks"
     if f.get("mineralPacking"):
         search += " pink salt block limestone powder mineral packing"
     if f.get("quarryRecovery"):
@@ -2243,6 +2250,14 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         recipe_link = PIGMENTS_GUIDE.replace("#", setup + "#")
         pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Quarry Pigments</a> · '
                       f'Optional data pack for the world host. <a href="{h(recipe_link)}">Dyes and concrete recipes</a></p>')
+    if timber_id := f.get("optionalTimberId"):
+        owner, world_pack = file_index[timber_id]
+        assert owner["id"] == file_owner["id"] == 1700306 and world_pack["workshopTimber"]
+        assert role == "Primary" and world_pack["role"] == "Data pack"
+        assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
+        setup = world_pack["timberRoutes"][str(f["id"])]
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Workshop Timber</a> · '
+                      f'Optional world data pack. <a href="{h(setup)}">Craft a worktable with acacia, birch or dark oak</a>.</p>')
     if file_owner["id"] == 1700306 and (data_id := f.get("optionalDataPackId")):
         owner, world_pack = file_index[data_id]
         assert owner["id"] == 1700306 and world_pack["role"] == "Data pack" and world_pack["workshopBlueprints"]
@@ -2305,7 +2320,15 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
         pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Limestone Restoration</a> · '
                       f'Optional data pack for the world host. <a href="{LIMESTONE_GUIDE}">How to install</a></p>')
-    if role == "Data pack" and file_owner["id"] == 1700306:
+    if role == "Data pack" and f.get("workshopTimber"):
+        assert file_owner["id"] == 1700306
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        listed = " / ".join(f["curseForgeLoaders"]) + " " + ", ".join(f["curseForgeGameVersions"])
+        pack_link += (f'<p>{h(TIMBER_HINT)}</p><p>Keep Grand Workshop installed. Use Complete or Core, or check an early file by ID. '
+                      f'CurseForge lists {h(listed)}. See the game and loader combinations above. '
+                      f'<a href="{TIMBER_GUIDE}">Check a file and view the layout</a></p>')
+    elif role == "Data pack" and file_owner["id"] == 1700306:
         assert f["workshopBlueprints"] and f["edition"] == "Complete"
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
         compatibility = ""
