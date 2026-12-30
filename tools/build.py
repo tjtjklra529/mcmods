@@ -507,8 +507,15 @@ ASHES_HINT = ("Restore the obsidian background behind Ashes to Ashes. The kill c
 PIGMENTS_RECIPES = ("Verdigris Powder makes cyan dye, Rusty Powder makes brown dye and an Agate Piece makes light blue dye. "
                     "Craft one pigment on its own for dye, or surround the raw pigment with eight Hardened Concrete blocks "
                     "to recolor all eight. Plain blocks and mixed colors work together.")
-APPLIANCE_ICONS_GUIDE = WIKI + "/mods/grand-workshop-hearthworks/#appliance-inventory-icons"
-APPLIANCE_ICONS_PRIORITY = "Move Appliance Icons above Fabric Mods in Resource Packs, then select Done."
+APPLIANCE_ICONS_GUIDE = WIKI + "/mods/grand-workshop-hearthworks/#appliance-icons"
+
+def appliance_hint(pack, jar):
+    entry = "Fabric Mods" if jar["loaders"][0] in ("Fabric", "Quilt") else "Mod Resources"
+    appearance = ("Only the inventory icons change. Held and dropped items keep their block models."
+                  if jar["id"] in pack["guiOnly"] else
+                  "The 16 flat icons also appear on held and dropped items.")
+    status = " File match checked offline." if jar["id"] in pack["checkedCompanions"] else ""
+    return f"Appliance Icons works alongside Firebox Doors. {appearance} Move the ZIP above {entry} in Resource Packs.{status}"
 
 
 def search_platforms(file):
@@ -1856,15 +1863,10 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         if pack.get("porterToolbox"):
             assert f["id"] in pack["compatibleModFileIds"]
             pack_link += f'<p>{release_guides(f, f["toolboxGuide"], "Enable the Porter Toolbox icon")}</p>'
-        if pack.get("hearthworksIcons") and (loaders == ["Quilt"] or games == ["1.19.2"]):
-            priority = APPLIANCE_ICONS_PRIORITY + " " if (games, loaders) in [
-                (["1.21.1"], ["Quilt"]), (["1.19.2"], ["Fabric"])
-            ] else ""
-            pack_link += f'<p>{priority}<a href="{APPLIANCE_ICONS_GUIDE}">How to enable Appliance Icons</a></p>'
-        if f["id"] in {ids[0] for ids in pack.get("forge1201IconProfiles", {}).values()}:
-            pack_link += (f'<p>Put the ZIP in your client’s <code>resourcepacks/</code> folder. In Resource Packs, '
-                          f'move Appliance Icons above Mod Resources and choose Done. '
-                          f'<a href="{APPLIANCE_ICONS_GUIDE}">Appliance Icons guide</a></p>')
+        if pack.get("hearthworksIcons"):
+            setup = pack["applianceRoutes"][str(f["id"])]
+            pack_link += (f'<p>{h(appliance_hint(pack,f))} '
+                          f'<a href="{h(setup)}">How to enable Appliance Icons for this file</a></p>')
     if nursery_id := f.get("optionalNurseryPackId"):
         owner, world_pack = file_index[nursery_id]
         assert owner["id"] == file_owner["id"] == 1720494 and world_pack["seedNursery"]
@@ -2339,23 +2341,26 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         pack_link += (f'<p>Corrects five English worktable names. Enable this ZIP above the mod resources in Resource Packs. '
                       f'<a href="{WIKI}/mods/grand-workshop/#fix-worktable-names-in-an-older-world">Installation and tested editions</a></p>')
     if f.get("hearthworksIcons"):
-        order = " In Resource Packs, move Appliance Icons above Fabric Mods." if games == ["1.19.2"] else ""
-        if ["1.21.1", "Quilt"] in f.get("testedPlatforms", []):
-            order += " On Quilt 1.21.1, move Appliance Icons above Fabric Mods in Resource Packs, then select Done."
-        pack_link = (f'<p>Install Grand Workshop Complete, or Hearthworks and its matching Core.{order} '
-                     f'<a href="{APPLIANCE_ICONS_GUIDE}">How to enable Appliance Icons</a></p>')
-        if profiles := f.get("forge1201IconProfiles"):
-            choices = []
-            if "complete" in profiles:
-                complete = file_index[profiles["complete"][0]][1]
-                choices.append(f'<a href="{url(complete["downloadUrl"])}">Grand Workshop Complete 0.0.3</a>')
-            if "standalone" in profiles:
-                mod, core = (file_index[fid][1] for fid in profiles["standalone"])
-                choices.append(f'<a href="{url(mod["downloadUrl"])}">Hearthworks 0.0.1</a> with '
-                               f'<a href="{url(core["downloadUrl"])}">Grand Workshop Core 0.0.1</a>')
-            pack_link += (f'<p>For Forge 1.20.1, install {" or ".join(choices)}. Put the ZIP in your client’s '
-                          '<code>resourcepacks/</code> folder. In Resource Packs, move Appliance Icons above Mod Resources '
-                          'and choose Done.</p>')
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        peer_ids = [f["parentId"],*f["compatibleModFileIds"]]
+        ordered = sorted(peer_ids, key=lambda n: (
+            natural(file_index[n][1]["gameVersions"][0]),file_index[n][1]["loaders"][0],file_index[n][0]["id"],n), reverse=True)
+        choices = []
+        for n in ordered:
+            peer, mod = file_index[n]
+            edition_label = "Complete" if peer["id"] == 1700306 else "Standalone"
+            mod_title = mod["loaders"][0]+" "+mod["gameVersions"][0]+" · "+edition_label+" #"+str(n)
+            choices.append(f'<li><a href="{local_route(peer)}#file-{n}">{h(mod_title)}</a></li>')
+        compatibility = (f'<details><summary>Matching mod files ({len(choices)})</summary><ul>'+''.join(choices)+'</ul></details>')
+        listed = file_index[f["parentId"]][1]["gameVersions"][0]
+        appearance = ("On 1.21.4 and later, only the inventory icons change. On earlier versions the flat icons also "
+                      "appear on held and dropped items." if f["guiOnly"] else
+                      "The flat icons also appear on held and dropped items.")
+        pack_link = ('<p>Keep Grand Workshop Complete or Hearthworks with its matching Core. Put this optional ZIP in '
+                     'your client’s <code>resourcepacks/</code> folder and move it above the mod in Resource Packs. '
+                     f'{appearance} It can be used with Firebox Doors.</p>'
+                     f'<p>CurseForge lists Fabric {h(listed)}. Additional matches were checked offline. '
+                     f'<a href="{APPLIANCE_ICONS_GUIDE}">Compare all 16 Appliance Icons</a></p>')
     if f.get("relicOutlines"):
         pack_link = (f'<p>Add outlines to the Cinder Heart, Kiln Shard and Cinder Sigil. Put the ZIP in your client’s '
                      f'<code>resourcepacks/</code> folder and enable it in Resource Packs. Move it above Fabric Mods if that entry appears. '

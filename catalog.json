@@ -15989,7 +15989,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 10730380,
@@ -16203,7 +16204,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 10729746,
@@ -16276,7 +16278,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 10728785,
@@ -18290,7 +18293,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 10717761,
@@ -18814,7 +18818,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 10269146,
@@ -19149,7 +19154,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 10266826,
@@ -19247,7 +19253,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 10256707,
@@ -19351,7 +19358,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 10254387,
@@ -19455,7 +19463,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 10228927,
@@ -19651,7 +19660,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 10226483,
@@ -19920,7 +19930,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 10024496,
@@ -20102,7 +20113,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 10023252,
@@ -20247,7 +20259,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 10018637,
@@ -20779,12 +20792,35 @@
             "Server"
           ],
           "compatibleModFileIds": [
-            10707256
+            10707256,
+            9127597,
+            9127641,
+            9366577,
+            9366596,
+            9854571,
+            9972749
           ],
           "hearthworksIcons": true,
           "checkedCompanions": [
-            10707256
-          ]
+            10707256,
+            9127597,
+            9127641,
+            9366577,
+            9366596,
+            9854571,
+            9972749
+          ],
+          "applianceRoutes": {
+            "9127597": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9127597#appliance-icons",
+            "9127641": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9127641#appliance-icons",
+            "9366577": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9366577#appliance-icons",
+            "9366596": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9366596#appliance-icons",
+            "9854571": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9854571#appliance-icons",
+            "9969179": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9969179#appliance-icons",
+            "9972749": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9972749#appliance-icons",
+            "10707256": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10707256#appliance-icons"
+          },
+          "guiOnly": []
         },
         {
           "id": 9969241,
@@ -20799,6 +20835,8 @@
             "26.1.2",
             "26.1",
             "1.21.11",
+            "1.21.8",
+            "1.21.7",
             "1.21.6",
             "1.21.4",
             "1.21.1",
@@ -20855,7 +20893,99 @@
             10705756,
             10269135,
             10268495,
-            10001303
+            10001303,
+            8909307,
+            8909908,
+            8910554,
+            9061072,
+            9061324,
+            9061352,
+            9061379,
+            9126899,
+            9126904,
+            9126908,
+            9126913,
+            9127142,
+            9127153,
+            9127183,
+            9127189,
+            9127287,
+            9127298,
+            9127303,
+            9127408,
+            9127425,
+            9127486,
+            9127493,
+            9127722,
+            9127765,
+            9127836,
+            9127878,
+            9127897,
+            9127962,
+            9127979,
+            9128004,
+            9355025,
+            9355072,
+            9355291,
+            9364502,
+            9364749,
+            9364795,
+            9364942,
+            9365490,
+            9748130,
+            9854489,
+            9854534,
+            9854561,
+            9854565,
+            9854600,
+            9854603,
+            9854608,
+            9854610,
+            9854616,
+            9854618,
+            9854621,
+            9855371,
+            9855934,
+            9857558,
+            9858236,
+            9858867,
+            9861462,
+            9861784,
+            9861916,
+            9862211,
+            9967047,
+            9967530,
+            9968235,
+            9968410,
+            9968887,
+            9968893,
+            9968896,
+            9972681,
+            9972697,
+            9972723,
+            9972729,
+            9972751,
+            9972762,
+            9972767,
+            9972813,
+            9972818,
+            9972823,
+            9972830,
+            10018879,
+            10023312,
+            10024511,
+            10226494,
+            10245542,
+            10253738,
+            10256652,
+            10258100,
+            10266772,
+            10268003,
+            10269615,
+            10717763,
+            10729746,
+            10729747,
+            10730382
           ],
           "hearthworksIcons": true,
           "testedPlatforms": [
@@ -20946,7 +21076,296 @@
             10268495,
             10001303,
             10730384,
-            10730380
+            10730380,
+            8909307,
+            8909908,
+            8910554,
+            9061072,
+            9061324,
+            9061352,
+            9061379,
+            9126899,
+            9126904,
+            9126908,
+            9126913,
+            9127142,
+            9127153,
+            9127183,
+            9127189,
+            9127287,
+            9127298,
+            9127303,
+            9127408,
+            9127425,
+            9127486,
+            9127493,
+            9127722,
+            9127765,
+            9127836,
+            9127878,
+            9127897,
+            9127962,
+            9127979,
+            9128004,
+            9355025,
+            9355072,
+            9355291,
+            9364502,
+            9364749,
+            9364795,
+            9364942,
+            9365490,
+            9748130,
+            9854489,
+            9854534,
+            9854561,
+            9854565,
+            9854600,
+            9854603,
+            9854608,
+            9854610,
+            9854616,
+            9854618,
+            9854621,
+            9855371,
+            9855934,
+            9857558,
+            9858236,
+            9858867,
+            9861462,
+            9861784,
+            9861916,
+            9862211,
+            9967047,
+            9967530,
+            9968235,
+            9968410,
+            9968887,
+            9968893,
+            9968896,
+            9972681,
+            9972697,
+            9972723,
+            9972729,
+            9972751,
+            9972762,
+            9972767,
+            9972813,
+            9972818,
+            9972823,
+            9972830,
+            10018879,
+            10023312,
+            10024511,
+            10226494,
+            10245542,
+            10253738,
+            10256652,
+            10258100,
+            10266772,
+            10268003,
+            10269615,
+            10717763,
+            10729746,
+            10729747,
+            10730382
+          ],
+          "applianceRoutes": {
+            "8909307": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=8909307#appliance-icons",
+            "8909908": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=8909908#appliance-icons",
+            "8910554": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=8910554#appliance-icons",
+            "9061072": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9061072#appliance-icons",
+            "9061324": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9061324#appliance-icons",
+            "9061352": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9061352#appliance-icons",
+            "9061379": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9061379#appliance-icons",
+            "9126899": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9126899#appliance-icons",
+            "9126904": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9126904#appliance-icons",
+            "9126908": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9126908#appliance-icons",
+            "9126913": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9126913#appliance-icons",
+            "9127142": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9127142#appliance-icons",
+            "9127153": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9127153#appliance-icons",
+            "9127183": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9127183#appliance-icons",
+            "9127189": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9127189#appliance-icons",
+            "9127287": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9127287#appliance-icons",
+            "9127298": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9127298#appliance-icons",
+            "9127303": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9127303#appliance-icons",
+            "9127408": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9127408#appliance-icons",
+            "9127425": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9127425#appliance-icons",
+            "9127486": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9127486#appliance-icons",
+            "9127493": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9127493#appliance-icons",
+            "9127722": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9127722#appliance-icons",
+            "9127765": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9127765#appliance-icons",
+            "9127836": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9127836#appliance-icons",
+            "9127878": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9127878#appliance-icons",
+            "9127897": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9127897#appliance-icons",
+            "9127962": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9127962#appliance-icons",
+            "9127979": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9127979#appliance-icons",
+            "9128004": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9128004#appliance-icons",
+            "9355025": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9355025#appliance-icons",
+            "9355072": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9355072#appliance-icons",
+            "9355291": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9355291#appliance-icons",
+            "9364502": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9364502#appliance-icons",
+            "9364749": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9364749#appliance-icons",
+            "9364795": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9364795#appliance-icons",
+            "9364942": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9364942#appliance-icons",
+            "9365490": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9365490#appliance-icons",
+            "9748130": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9748130#appliance-icons",
+            "9854489": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9854489#appliance-icons",
+            "9854534": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9854534#appliance-icons",
+            "9854561": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9854561#appliance-icons",
+            "9854565": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9854565#appliance-icons",
+            "9854600": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9854600#appliance-icons",
+            "9854603": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9854603#appliance-icons",
+            "9854608": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9854608#appliance-icons",
+            "9854610": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9854610#appliance-icons",
+            "9854616": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9854616#appliance-icons",
+            "9854618": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9854618#appliance-icons",
+            "9854621": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9854621#appliance-icons",
+            "9855371": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9855371#appliance-icons",
+            "9855934": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9855934#appliance-icons",
+            "9857558": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9857558#appliance-icons",
+            "9858236": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9858236#appliance-icons",
+            "9858867": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9858867#appliance-icons",
+            "9861462": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9861462#appliance-icons",
+            "9861784": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9861784#appliance-icons",
+            "9861916": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9861916#appliance-icons",
+            "9862211": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9862211#appliance-icons",
+            "9966971": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9966971#appliance-icons",
+            "9967047": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9967047#appliance-icons",
+            "9967528": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9967528#appliance-icons",
+            "9967530": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9967530#appliance-icons",
+            "9968235": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9968235#appliance-icons",
+            "9968410": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9968410#appliance-icons",
+            "9968887": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9968887#appliance-icons",
+            "9968893": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9968893#appliance-icons",
+            "9968896": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9968896#appliance-icons",
+            "9969015": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9969015#appliance-icons",
+            "9969021": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9969021#appliance-icons",
+            "9969126": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9969126#appliance-icons",
+            "9969131": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9969131#appliance-icons",
+            "9969159": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9969159#appliance-icons",
+            "9969171": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9969171#appliance-icons",
+            "9969181": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9969181#appliance-icons",
+            "9969186": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9969186#appliance-icons",
+            "9969187": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9969187#appliance-icons",
+            "9969188": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9969188#appliance-icons",
+            "9969190": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9969190#appliance-icons",
+            "9971143": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9971143#appliance-icons",
+            "9971993": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9971993#appliance-icons",
+            "9972681": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9972681#appliance-icons",
+            "9972697": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9972697#appliance-icons",
+            "9972723": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9972723#appliance-icons",
+            "9972729": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9972729#appliance-icons",
+            "9972751": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9972751#appliance-icons",
+            "9972762": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9972762#appliance-icons",
+            "9972767": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9972767#appliance-icons",
+            "9972813": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9972813#appliance-icons",
+            "9972818": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9972818#appliance-icons",
+            "9972823": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9972823#appliance-icons",
+            "9972830": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9972830#appliance-icons",
+            "9973887": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9973887#appliance-icons",
+            "9973951": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9973951#appliance-icons",
+            "9977827": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=9977827#appliance-icons",
+            "10001303": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10001303#appliance-icons",
+            "10018879": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10018879#appliance-icons",
+            "10023312": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10023312#appliance-icons",
+            "10024511": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10024511#appliance-icons",
+            "10226494": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10226494#appliance-icons",
+            "10245542": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10245542#appliance-icons",
+            "10253738": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10253738#appliance-icons",
+            "10256652": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10256652#appliance-icons",
+            "10258100": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10258100#appliance-icons",
+            "10266772": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10266772#appliance-icons",
+            "10268003": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10268003#appliance-icons",
+            "10268495": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10268495#appliance-icons",
+            "10269135": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10269135#appliance-icons",
+            "10269615": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10269615#appliance-icons",
+            "10705756": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10705756#appliance-icons",
+            "10705772": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10705772#appliance-icons",
+            "10717761": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10717761#appliance-icons",
+            "10717763": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10717763#appliance-icons",
+            "10722646": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10722646#appliance-icons",
+            "10729746": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10729746#appliance-icons",
+            "10729747": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10729747#appliance-icons",
+            "10730380": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10730380#appliance-icons",
+            "10730382": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10730382#appliance-icons",
+            "10730384": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile=10730384#appliance-icons"
+          },
+          "guiOnly": [
+            8909307,
+            8909908,
+            8910554,
+            9061072,
+            9126899,
+            9127142,
+            9127153,
+            9127183,
+            9127189,
+            9127722,
+            9127765,
+            9127836,
+            9127878,
+            9127897,
+            9127962,
+            9127979,
+            9128004,
+            9748130,
+            9854489,
+            9854534,
+            9854603,
+            9854610,
+            9854618,
+            9854621,
+            9861462,
+            9861784,
+            9861916,
+            9862211,
+            9967047,
+            9967528,
+            9967530,
+            9969021,
+            9969159,
+            9969186,
+            9969187,
+            9969188,
+            9969190,
+            9972729,
+            9972767,
+            9972813,
+            9972818,
+            9972823,
+            9972830,
+            10253738,
+            10256652,
+            10717761,
+            10717763,
+            10722646
+          ],
+          "checkedPlatforms": [
+            [
+              "1.21",
+              "Forge"
+            ],
+            [
+              "1.21",
+              "NeoForge"
+            ],
+            [
+              "1.21",
+              "Quilt"
+            ],
+            [
+              "1.21.7",
+              "Fabric"
+            ],
+            [
+              "1.21.8",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "NeoForge"
+            ]
           ]
         },
         {
@@ -21656,7 +22075,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9968893,
@@ -21708,7 +22128,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9968887,
@@ -21751,7 +22172,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9968410,
@@ -21794,7 +22216,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9968235,
@@ -21837,7 +22260,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9967530,
@@ -21880,7 +22304,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9967528,
@@ -22032,7 +22457,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9861784,
@@ -22073,7 +22499,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9861782,
@@ -22148,7 +22575,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9861459,
@@ -22223,7 +22651,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9858853,
@@ -22302,7 +22731,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9858219,
@@ -22418,7 +22848,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9855934,
@@ -22466,7 +22897,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9855933,
@@ -22563,7 +22995,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9855369,
@@ -22660,7 +23093,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9854620,
@@ -22756,7 +23190,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9854617,
@@ -22852,7 +23287,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9854613,
@@ -22948,7 +23384,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9854609,
@@ -23044,7 +23481,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9854605,
@@ -23140,7 +23578,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9854602,
@@ -23236,7 +23675,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9854599,
@@ -23332,7 +23772,8 @@
           "grainGlazePackId": 10726881,
           "toolJointsPackId": 10728273,
           "fieldToolsPackId": 10728272,
-          "climbJoineryPackId": 10728785
+          "climbJoineryPackId": 10728785,
+          "optionalPackId": 9969375
         },
         {
           "id": 9854569,
@@ -23429,7 +23870,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9854564,
@@ -23526,7 +23968,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9854559,
@@ -23623,7 +24066,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9854533,
@@ -23719,7 +24163,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9854467,
@@ -23812,7 +24257,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9748126,
@@ -23939,7 +24385,8 @@
           "grainGlazePackId": 10726881,
           "toolJointsPackId": 10728273,
           "fieldToolsPackId": 10728272,
-          "climbJoineryPackId": 10728785
+          "climbJoineryPackId": 10728785,
+          "optionalPackId": 9969375
         },
         {
           "id": 9365497,
@@ -24025,7 +24472,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9364943,
@@ -24111,7 +24559,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9364761,
@@ -24203,7 +24652,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9355300,
@@ -24289,7 +24739,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9355054,
@@ -24375,7 +24826,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9127987,
@@ -24461,7 +24913,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9127930,
@@ -24547,7 +25000,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9127843,
@@ -24633,7 +25087,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9127724,
@@ -24719,7 +25174,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9127605,
@@ -24805,7 +25261,8 @@
           "grainGlazePackId": 10726881,
           "toolJointsPackId": 10728273,
           "fieldToolsPackId": 10728272,
-          "climbJoineryPackId": 10728785
+          "climbJoineryPackId": 10728785,
+          "optionalPackId": 9969375
         },
         {
           "id": 9127436,
@@ -24891,7 +25348,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9127422,
@@ -24977,7 +25435,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9127308,
@@ -25063,7 +25522,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9127300,
@@ -25149,7 +25609,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9127296,
@@ -25235,7 +25696,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9127156,
@@ -25321,7 +25783,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9127147,
@@ -25407,7 +25870,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9061532,
@@ -25616,7 +26080,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9061352,
@@ -25661,7 +26126,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9061324,
@@ -25706,7 +26172,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 9061072,
@@ -25751,7 +26218,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 8910554,
@@ -25796,7 +26264,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 8909908,
@@ -25841,7 +26310,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241
         },
         {
           "id": 8909449,
@@ -30523,7 +30993,8 @@
           "installGuide": "/mods/grand-workshop-hearthworks/#neoforge-1-21-installation",
           "hearthworksNeo121": true,
           "sourceFileId": 10258144,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 10245546,
@@ -30610,7 +31081,8 @@
           "sourceFileId": 10245546,
           "runtimeVersion": "Quilt Loader 0.30.2",
           "installGuide": "/mods/grand-workshop-hearthworks/#quilt-1-21-installation",
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 10001508,
@@ -31255,7 +31727,8 @@
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9972823,
@@ -31310,7 +31783,8 @@
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9972818,
@@ -31365,7 +31839,8 @@
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9972813,
@@ -31420,7 +31895,8 @@
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9972767,
@@ -31475,7 +31951,8 @@
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9972762,
@@ -31530,7 +32007,8 @@
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9972751,
@@ -31585,7 +32063,8 @@
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9972749,
@@ -31640,7 +32119,8 @@
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
-          "fireboxDoorsPackId": 10723721
+          "fireboxDoorsPackId": 10723721,
+          "optionalPackId": 9969375
         },
         {
           "id": 9972729,
@@ -31695,7 +32175,8 @@
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9972723,
@@ -31750,7 +32231,8 @@
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9972697,
@@ -31805,7 +32287,8 @@
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9972681,
@@ -31860,7 +32343,8 @@
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9971999,
@@ -32093,7 +32577,8 @@
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9966987,
@@ -32214,7 +32699,8 @@
             "Server",
             "26.3"
           ],
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9366596,
@@ -32261,7 +32747,8 @@
             "1.19.2",
             "Server"
           ],
-          "fireboxDoorsPackId": 10723721
+          "fireboxDoorsPackId": 10723721,
+          "optionalPackId": 9969375
         },
         {
           "id": 9364795,
@@ -32308,7 +32795,8 @@
             "1.20.1",
             "Server"
           ],
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9364502,
@@ -32355,7 +32843,8 @@
             "1.20.3",
             "Server"
           ],
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9355072,
@@ -32402,7 +32891,8 @@
             "1.20.4",
             "Server"
           ],
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9128004,
@@ -32449,7 +32939,8 @@
             "Server",
             "26.1"
           ],
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9127962,
@@ -32496,7 +32987,8 @@
             "Server",
             "26.1.2"
           ],
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9127878,
@@ -32543,7 +33035,8 @@
             "Server",
             "26.2"
           ],
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9127765,
@@ -32588,7 +33081,8 @@
             "Server",
             "26.3"
           ],
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9127641,
@@ -32633,7 +33127,8 @@
             "1.19.2",
             "Server"
           ],
-          "fireboxDoorsPackId": 10723721
+          "fireboxDoorsPackId": 10723721,
+          "optionalPackId": 9969375
         },
         {
           "id": 9127493,
@@ -32678,7 +33173,8 @@
             "1.20.4",
             "Server"
           ],
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9127486,
@@ -32723,7 +33219,8 @@
             "1.20.3",
             "Server"
           ],
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9127189,
@@ -32770,7 +33267,8 @@
             "1.21.6",
             "Server"
           ],
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9127183,
@@ -32817,7 +33315,8 @@
             "1.21.4",
             "Server"
           ],
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9126913,
@@ -32862,7 +33361,8 @@
             "1.20.1",
             "Server"
           ],
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9126908,
@@ -32909,7 +33409,8 @@
             "Fabric",
             "Server"
           ],
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9126904,
@@ -32954,7 +33455,8 @@
             "Fabric",
             "1.21.1"
           ],
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 9126899,
@@ -33001,7 +33503,8 @@
             "Server",
             "1.21.11"
           ],
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         },
         {
           "id": 8909307,
@@ -33046,7 +33549,8 @@
             "Server",
             "26.3"
           ],
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "optionalPackId": 9969241
         }
       ]
     },

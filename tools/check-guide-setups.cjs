@@ -92,6 +92,23 @@ function examine(w, game, loader, keys, side) {
       totals.copied++;
       continue;
     }
+    if (url.hash==='#appliance-icons') {
+      const slug='grand-workshop-hearthworks', key=chosen.includes(full)?full:slug, id=row[key];
+      assert(chosen.includes(key));
+      assert.equal(url.pathname,'/mods/'+slug+'/');
+      assert.deepEqual([...q],[['applianceFile',String(id)]]);
+      assert.equal(side,'player');
+      assert(link.closest('#extra-list'));
+      const pack=data.extras[link.closest('[data-file]').dataset.file];
+      assert.equal(pack.applianceRoutes[id],url.href);
+      if (wiki) {
+        const text=fs.readFileSync(path.join(wiki,url.pathname,'index.html'),'utf8');
+        assert(text.includes('id="appliance-icons"') && text.includes('value="'+id+'"'),url.href);
+        totals.wiki++;
+      }
+      totals.copied++;
+      continue;
+    }
     if (['#cinder-calls','#cinder-relic-outlines'].includes(url.hash)) {
       const calls=url.hash==='#cinder-calls', key='cinder-tyrant', file=row[key];
       assert(chosen.includes(key));

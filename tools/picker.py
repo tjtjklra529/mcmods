@@ -161,6 +161,10 @@ def choices(projects, index, env, install):
                         assert [extra["name"],extra["url"]] in extras
                         item["optionalHint"] = extra["hint"]
                         item["fireboxGuide"] = extra["fireboxRoutes"][str(file["id"])]
+                        icons = install["extras"][file["optionalPackId"]]
+                        assert [icons["name"],icons["url"]] in extras
+                        item["applianceGuide"] = icons["applianceRoutes"][str(file["id"])]
+                        item["optionalHint"] += " " + icons["applianceHints"][str(file["id"])]
                     if grain := file.get("grainGlazePackId"):
                         extra = install["extras"][grain]
                         assert [extra["name"],extra["url"]] in extras

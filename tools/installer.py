@@ -353,7 +353,7 @@ def add_history(data, projects, site):
     data["historicalRequirements"] = requirements
 
 
-def add_pack_context(data, projects):
+def add_pack_context(data, projects, site):
     """Keep catalog game versions and direct links, including earlier companion files."""
     files = {f["id"]: f for p in projects for f in p["files"]}
     owners = data["ownerByFile"]
@@ -501,6 +501,21 @@ def add_pack_context(data, projects):
             extra["hint"] = ("Climbworks Joinery adds fittings to ladders, posts, platforms and rails in Complete. Enable one ZIP above the mod. "
                              "It works with Grain & Glaze. CurseForge lists Fabric " + listed + ". Files checked offline. In-game appearance is untested.")
             extra["loftRoutes"] = {key:url for key,url in routes.items() if int(key) in data["builds"]}
+
+        if pack.get("hearthworksIcons"):
+            door = {9969375:10723721,9969241:10723723}[n]
+            eligible = linked[door]
+            options = {(files[i]["gameVersions"][0],files[i]["loaders"][0]) for i in eligible}
+            routes = {str(i):f"https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?applianceFile={i}#appliance-icons" for i in eligible}
+            gui = sorted(i for i in eligible if tuple(map(int,files[i]["gameVersions"][0].split("."))) >= (1,21,4))
+            if (slots != ["optionalPackId"] or owners[n]!=WORKSHOP or eligible!=linked[n]
+                    or pack["applianceRoutes"]!=routes or gui!=pack["guiOnly"]
+                    or pack["environments"]!=["Client"] or set(map(tuple,site["version_pairs"](pack)))!=options
+                    or eligible!={parent,*pack["compatibleModFileIds"]} or len(eligible)!=(8 if n==9969375 else 119)):
+                raise ValueError(f"Check Appliance Icons coverage on #{n}")
+            active = sorted(eligible & set(data["builds"]))
+            extra["applianceRoutes"] = {str(i):routes[str(i)] for i in active}
+            extra["applianceHints"] = {str(i):site["appliance_hint"](pack,files[i]) for i in active}
         if group := pack.get("fireboxDoors"):
             known = {"1.19.2":9972749,"1.20.1-26.3":9967047}
             eligible = {int(i) for i in pack["fireboxRoutes"]}
@@ -682,7 +697,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != '70c1ae43fe83e19c1459b5635aeb1910eebf73fd3978b1ffb9b59a0f64665ac2':
+    if hashlib.sha256(version).hexdigest() != 'cf1ef7ec87f20cbec8a602fc19fd961ddefe9c36e30358625116f87f38d808dd':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
@@ -942,7 +957,7 @@ def build(projects, site):
                 or data["rows"][pair]["cinder-tyrant"] != fixed):
             raise ValueError(f"Check Ashes to Ashes on #{old} and #{fixed}")
     add_export_ids(data, projects)
-    add_pack_context(data, projects)
+    add_pack_context(data, projects, site)
     data["serverFiles"] = server_files(data, projects, site)
     data["carryNotes"] = carry_notes(data, projects)
     data["carryUpgrade"] = site["CARRY_UPGRADE"]

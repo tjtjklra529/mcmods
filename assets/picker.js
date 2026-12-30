@@ -107,6 +107,9 @@
       if (file.fireboxGuide) {
         details.append(linkList([['Firebox Doors setup for this file',file.fireboxGuide]], 'pick-firebox'));
       }
+      if (file.applianceGuide) {
+        details.append(linkList([['See Appliance Icons for this file',file.applianceGuide]], 'pick-appliance'));
+      }
       if (file.grainGuide) {
         details.append(linkList([['Compare 16 Grain & Glaze finishes',file.grainGuide]], 'pick-grain'));
       }

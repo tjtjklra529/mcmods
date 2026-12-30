@@ -2372,6 +2372,11 @@
         row(n,extra.name,extra.url,note,extra.details,extra.storageGuide,true);
         continue;
       }
+      const appliance = selectedIds.find(i => extra.applianceRoutes?.[i]);
+      if (appliance) {
+        row(n,extra.name,extra.url,extra.applianceHints[appliance],extra.details,extra.applianceRoutes[appliance],true);
+        continue;
+      }
       const bottleFile = selectedIds.find(i => extra.bottleRoutes?.[i]);
       if (bottleFile) {
         row(n,extra.name,extra.url,note,extra.details,extra.bottleRoutes[bottleFile],true);

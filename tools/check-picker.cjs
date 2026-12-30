@@ -114,6 +114,9 @@ function checkExtras(file, game, loader) {
       assert.equal(guide.target,'_blank');
     }
     if (file.fireboxDoorsPackId) {
+      const icons = shown.pop();
+      assert.equal(icons.href,install.extras[file.optionalPackId].applianceRoutes[file.id]);
+      assert.equal(icons.target,'_blank');
       const door = shown.pop();
       assert.equal(door.href,install.extras[file.fireboxDoorsPackId].fireboxRoutes[file.id]);
       assert.equal(door.target,'_blank');
@@ -231,7 +234,7 @@ for (const project of catalog) {
 }
 assert.equal(pairs,jars.size);
 assert.equal(serverChoices,pins.filter(p=>p.server).length);
-assert.deepEqual([optionalChoices,optionalLinks,packs.size],[165,369,40]);
+assert.deepEqual([optionalChoices,optionalLinks,packs.size],[165,394,40]);
 const setFilters = detail => d.querySelector('[data-filters]').dispatchEvent(new w.CustomEvent('releasefilter',{detail}));
 setFilters({game:'1.21.1',loader:'Fabric'});
 show('cinder-tyrant');
