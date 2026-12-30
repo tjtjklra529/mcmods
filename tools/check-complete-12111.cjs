@@ -55,13 +55,13 @@ for (const [loader,previous,core,version,runtime,extra] of [
   assert.equal(plan.ownerByFile[doors],1700638);
   const grain = jar.grainGlazePackId;
   assert.equal(plan.ownerByFile[grain],1700306);
-  const tools=[jar.toolJointsPackId,jar.fieldToolsPackId].sort((a,b)=>a-b);
+  const tools=[jar.toolJointsPackId,jar.fieldToolsPackId,jar.climbJoineryPackId].sort((a,b)=>a-b);
   assert.equal(plan.ownerByFile[jar.toolJointsPackId],1700306);
   assert.equal(plan.ownerByFile[jar.fieldToolsPackId],1700318);
   assert.deepEqual(plan.builds[n].optional,[doors,grain,...tools]);
   assert(plan.extras[grain].companions.includes(n));
   assert(plan.extras[doors].companions.includes(n));
-  assert.deepEqual(Object.keys(jar).filter(k=>k.endsWith('PackId')).sort(),['optionalDataPackId','fireboxDoorsPackId','grainGlazePackId','fieldToolsPackId','toolJointsPackId'].sort());
+  assert.deepEqual(Object.keys(jar).filter(k=>k.endsWith('PackId')).sort(),['optionalDataPackId','fireboxDoorsPackId','grainGlazePackId','fieldToolsPackId','toolJointsPackId','climbJoineryPackId'].sort());
   assert(plan.dataPacks[jar.optionalDataPackId].companions.includes(n));
   assert.equal(plan.dataPacks[jar.optionalDataPackId].project,1700306);
   assert.equal(plan.history[previous].key,complete);

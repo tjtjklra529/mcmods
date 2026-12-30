@@ -92,6 +92,25 @@ function examine(w, game, loader, keys, side) {
       totals.copied++;
       continue;
     }
+    if (url.hash==='#climbworks-loft') {
+      const slug = 'grand-workshop';
+      const key = full;
+      const file = row[key];
+      assert(chosen.includes(key));
+      assert.equal(url.pathname,'/mods/'+slug+'/');
+      assert.deepEqual([...q],[['loftFile',String(file)]]);
+      assert.equal(side,'player');
+      assert(link.closest('#extra-list'));
+      const pack = data.extras[link.closest('[data-file]').dataset.file];
+      assert.equal(pack.loftRoutes[file],url.href);
+      if (wiki) {
+        const text = fs.readFileSync(path.join(wiki,url.pathname,'index.html'),'utf8');
+        assert(text.includes('id="'+url.hash.slice(1)+'"') && text.includes(String(file)),url.href);
+        totals.wiki++;
+      }
+      totals.copied++;
+      continue;
+    }
     if (grain) {
       const file = row[chosen.includes(full)?full:core];
       assert.deepEqual([...q],[['grainFile',String(file)]]);

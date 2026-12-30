@@ -242,10 +242,10 @@ def manifest(projects, site):
 
 
 def client_builds(data, projects):
-    """Keep side decisions tied to the exact 313 mods, 60 libraries and 38 packs reviewed."""
+    """Keep side decisions tied to the exact 313 mods, 60 libraries and 40 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "8d3149db348387067d541cf148fce2b50ad4c4b62cb50bdab473335730fd15f2":
+    if hashlib.sha256(content).hexdigest() != "1351aaf8644bdba785d90dd5d0002752c0cc1e85db981225ce5d69e5dbd01994":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -386,6 +386,22 @@ def add_pack_context(data, projects):
             extra["hint"] = ("Grain & Glaze redraws 16 Workshop materials. Enable one ZIP above the mod in Resource Packs. "
                              "Your builds stay the same. CurseForge lists Fabric " + listed + ". Files checked offline. In-game appearance is untested.")
             extra["grainRoutes"] = {key:url for key,url in routes.items() if int(key) in data["builds"]}
+        if group := pack.get("climbJoinery"):
+            known = {"1.19.2":10707256,"1.20.1-26.3":10717761}
+            eligible = {i for i,f in files.items() if f["role"]=="Primary" and owners.get(i)==WORKSHOP and f.get("edition")=="Complete"
+                        and (f["gameVersions"]==["1.19.2"])==(group=="1.19.2")}
+            routes = {str(i):f"https://wiki.mcmods.esmp.app/mods/grand-workshop/?loftFile={i}#climbworks-loft" for i in eligible}
+            listed, = pack["curseForgeGameVersions"]
+            if (known.get(group) != parent or slots != ["climbJoineryPackId"] or "testedPlatforms" in pack
+                    or eligible != {parent,*pack["compatibleModFileIds"]} or eligible != linked[n]
+                    or pack["environments"] != ["Client"] or owners[n] != WORKSHOP or routes != pack["loftRoutes"]
+                    or files[parent]["gameVersions"] != [listed] or pack["curseForgeLoaders"] != ["Fabric"]
+                    or set(games) != {files[i]["gameVersions"][0] for i in eligible}
+                    or set(map(tuple,pack["staticPlatforms"])) != {(files[i]["gameVersions"][0],files[i]["loaders"][0]) for i in eligible}):
+                raise ValueError(f"Check Climbworks Joinery releases for {n}")
+            extra["hint"] = ("Climbworks Joinery adds fittings to ladders, posts, platforms and rails in Complete. Enable one ZIP above the mod. "
+                             "It works with Grain & Glaze. CurseForge lists Fabric " + listed + ". Files checked offline. In-game appearance is untested.")
+            extra["loftRoutes"] = {key:url for key,url in routes.items() if int(key) in data["builds"]}
         if group := pack.get("fireboxDoors"):
             known = {"1.19.2":9972749,"1.20.1-26.3":9967047}
             eligible = {int(i) for i in pack["fireboxRoutes"]}
@@ -567,7 +583,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != '0f7efa98b5cee91e2ee13b3f53543fdc734cd5ed5976ac198ca0106caff6606c':
+    if hashlib.sha256(version).hexdigest() != '64e2f8506d01528f9dd98b8adcbb944d02631baf5e4cc592bc2a00c53c1c9c2c':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
@@ -812,7 +828,7 @@ def build(projects, site):
     data = manifest(projects, site)
     data["dataPacks"] = data_packs(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "8fcd55e21ef1e8f7cf3e3910be62b328bb9be6a8a1139d25afdb407ae1980dff":
+    if hashlib.sha256(pins).hexdigest() != "1771620797dcc776c08d9a9e5349773d2922dd3f1c3fdb14a648df96c4342c56":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):

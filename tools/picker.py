@@ -173,6 +173,11 @@ def choices(projects, index, env, install):
                         note = ""
                     if note:
                         item["optionalHint"] = (item.get("optionalHint", "") + " " + note + " Files checked offline. Rendering is untested.").strip()
+                    if loft := file.get("climbJoineryPackId"):
+                        extra = install["extras"][loft]
+                        assert [extra["name"],extra["url"]] in extras
+                        item["optionalHint"] = (item.get("optionalHint", "") + " " + extra["hint"]).strip()
+                        item["loftGuide"] = extra["loftRoutes"][str(file["id"])]
                     if egg := file.get("emberEggPackId"):
                         info = install["extras"][egg]
                         assert [info["name"], info["url"]] in extras

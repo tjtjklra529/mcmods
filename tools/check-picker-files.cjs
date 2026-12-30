@@ -139,5 +139,5 @@ for (const project of projects) {
   reset();w.close();counts.projects++;
 }
 assert.deepEqual(errors,[]);
-assert.deepEqual([counts.projects,counts.files,counts.pairs],[18,840,399]);
+assert.deepEqual([counts.projects,counts.files,counts.pairs],[18,842,399]);
 console.log(JSON.stringify(counts));

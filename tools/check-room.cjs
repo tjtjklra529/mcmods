@@ -51,6 +51,8 @@ function open(link){
     assert.equal($('method').selectedOptions[0].disabled,false);
     assert.equal($('care').hidden,!f.legacyCost);
     assert.equal($('file-link').hash,'#file-'+f.id);
+    assert.equal($('loft').hidden,false);
+    assert.equal($('loft').href,'https://wiki.mcmods.esmp.app/mods/grand-workshop/?loftFile='+f.id+'#climbworks-loft');
     assert.equal($('grain').hidden,false);
     assert.equal($('grain').href,'https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile='+f.id+'#grain-and-glaze');
     assert.ok($('file-link').textContent.startsWith((f.current?'Complete':'Earlier release')+' #'+f.id));
