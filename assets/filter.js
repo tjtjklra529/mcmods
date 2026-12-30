@@ -553,10 +553,19 @@
       for (const version of releaseNumbers(title, games)) releases.add(version);
     }
   }
+  // Launcher IDs and Fabric manifest IDs refer to the same preview. Match the
+  // whole version so "26.4-snapshot-1" cannot select a Snapshot 10 filename.
+  function previewGame(value) {
+    const snapshot = /^(26\.[34])-(?:snapshot-|alpha\.)(10|[1-9])$/i.exec(value);
+    if (snapshot) return snapshot[1] + ' Snapshot ' + snapshot[2];
+    const late = /^26\.3-(pre|rc)[.-](10|[1-9])$/i.exec(value);
+    if (late) return '26.3 ' + (late[1].toLowerCase() === 'pre' ? 'Pre-Release ' : 'Release Candidate ') + late[2];
+    return '';
+  }
   function parseSearch(query) {
     // Keep an explicit game marker for numbers that are also mod releases.
     // Only collapse edition labels immediately before a whole game version.
-    const gamePrefix = /(^|\s)(?:(?:minecraft|mc)(?::?\s+java(?:\s+edition)?)?|java\s+edition)(?:\s+version)?(?::\s*|\s+)(?=v?(?:1|2[6-9])\.\d+(?:\.\d+)?[)\],:]*(?:\s|$))/g;
+    const gamePrefix = /(^|\s)(?:(?:minecraft|mc)(?::?\s+java(?:\s+edition)?)?|java\s+edition)(?:\s+version)?(?::\s*|\s+)(?=v?(?:1|2[6-9])\.\d+(?:\.\d+)?(?:-(?:snapshot-|alpha\.|(?:pre|rc)[.-])\d+)?[)\],:]*(?:\s|$))/g;
     const tokens = query.replace(gamePrefix, '$1minecraft ').split(/\s+/).filter(Boolean);
     const words = [];
     const typed = {};
@@ -571,7 +580,7 @@
       // Keep "Minecraft v1.2.1" as a game and leave filenames and IDs intact.
       if (token.startsWith('v')) {
         const value = token.slice(1);
-        if (['mc','minecraft'].includes(words.at(-1)) && /^(?:1|2[6-9])\.\d+(?:\.\d+)?$/.test(value)) {
+        if (['mc','minecraft'].includes(words.at(-1)) && (previewGame(value) || /^(?:1|2[6-9])\.\d+(?:\.\d+)?$/.test(value))) {
           tokens[i] = value;
         } else if (releases.has(value)) {
           if (explicitRelease && explicitRelease !== value) conflict = true;
@@ -593,11 +602,8 @@
       for (let n = Math.min(4, tokens.length - i); n > 0; n--) {
         const phrase = tokens.slice(i, i + n).join(' ').replace(/^[(\[]+|[)\],:]+$/g, '');
         const name = phrase.replace(/^mc(?=\d+\.)/, '');
-        const preview = /^26\.3-(?:(snapshot)-|(alpha)\.|(pre|rc)[.-])(10|[1-9])$/.exec(name);
-        if (preview) {
-          const phase = preview[3] === 'rc' ? 'Release Candidate' : preview[3] === 'pre' ? 'Pre-Release' : 'Snapshot';
-          found = {key:'game', value:'26.3 ' + phase + ' ' + preview[4]};
-        } else found = platformNames.get(name);
+        const preview = previewGame(name);
+        found = preview ? {key:'game', value:preview} : platformNames.get(name);
         if (!found && name === '1.5') found = platformNames.get('1.5.0');
         if (!found && /^(?:1|2[6-9])\.\d+(?:\.\d+)?(?: (?:snapshot|release candidate|pre-release) \d+)?$/.test(name)) {
           // A missing game must never prefix-match a different patch release.
@@ -765,7 +771,8 @@
     const values = new Map();
     for (const [key, value] of new URLSearchParams(search)) {
       if (!value || values.has(key) || !['q','game','loader','edition'].includes(key)) return null;
-      values.set(key, value.toLowerCase());
+      const resolved = key === 'game' && previewGame(value);
+      values.set(key, (resolved || value).toLowerCase());
     }
     let id = values.has('q') ? values.get('q').replace(/^#/, '') : anchor;
     // The resource project itself has no loader label. Its individual
@@ -874,7 +881,14 @@
     // Keep repeated searches intact so a refresh cannot erase a conflict.
     const queries = params.getAll('q');
     const cleaned = queries.map(cleanSearch);
-    if (cleaned.some((text, i) => queries[i] !== text)) {
+    const games = params.getAll('game');
+    const aliases = games.some(previewGame);
+    if (aliases) {
+      // Preserve repeated filters so two different versions still need a choice.
+      params.delete('game');
+      for (const game of games) params.append('game', previewGame(game) || game);
+    }
+    if (aliases || cleaned.some((text, i) => queries[i] !== text)) {
       params.delete('q');
       for (const text of cleaned) params.append('q', text);
       const url = new URL(location.href);
