@@ -504,6 +504,11 @@ ARMOR_HINT = ("Craft a helmet, chestplate, leggings and boots at a crafting tabl
                "Pick up a Pyrite ingot to unlock all four recipes. "
                "The world host backs up the save, puts the unopened ZIP in the world’s datapacks/ folder and reloads the world. "
                "Joining players skip this ZIP. File checks only. The recipes are untested in game.")
+GEM_GUIDE = WIKI + "/mods/more-ores-more-fun/#gem-smithing"
+GEM_HINT = ("Use 18 gems with armor trim templates at a smithing table. Keep More Ores More Fun installed. "
+            "Back up the save and put the unopened ZIP in the world’s datapacks/ folder. "
+            "Fully reopen the world or restart the server and reconnect. A reload alone cannot refresh trim materials. "
+            "Joining players need no client ZIP. File checks only. Crafting and rendering are untested in game.")
 MASONRY_GUIDE = WIKI + "/mods/more-ores-more-fun/#storage-blocks"
 MASONRY_HINT = ("Craft magnetite, onyx and pyrite slabs, stairs and walls with storage blocks. "
                 "Get two slabs back from 39 kinds of double slab, including Moon Rock. "
@@ -1105,7 +1110,7 @@ def outfit_guide(project, file):
 
 
 def expedition_guide(project, file):
-    if project["id"] != 1699926 or file["role"] == "Source" or file.get("pyriteArmor") or file.get("cinnabarDagger") or file.get("deepClusters") or file.get("toolMarks") or file.get("storageBlocks") or file.get("masonryFixes"):
+    if project["id"] != 1699926 or file["role"] == "Source" or file.get("gemSmithing") or file.get("pyriteArmor") or file.get("cinnabarDagger") or file.get("deepClusters") or file.get("toolMarks") or file.get("storageBlocks") or file.get("masonryFixes"):
         return ""
     key = str(file["id"])
     pin = {k: file[k] for k in ("role", "loaders", "channel")}
@@ -1911,6 +1916,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         search += " cinnabar dagger recipe fix gem stick weapon crafting world host"
     if f.get("pyriteArmor"):
         search += " pyrite armor armour helmet chestplate leggings boots recipe ingot crafting world host"
+    if f.get("gemSmithing"):
+        search += " gem smithing armor armour trims patterns trim materials templates palettes worn colors colours jade amber onyx sapphire ruby world host"
     if f.get("masonryFixes"):
         search += " storage blocks magnetite pyrite onyx stairs walls double slabs moon rock"
     filter_pairs = download_filter_pairs(f)
@@ -2034,6 +2041,14 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         setup = world_pack["glassRoutes"][str(f["id"])]
         pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Glass Refining</a> · '
                       f'Optional data pack for the world host. <a href="{h(setup)}">Compare crafting and smelting</a></p>')
+    if gem_id := f.get("optionalGemSmithingId"):
+        owner, world_pack = file_index[gem_id]
+        assert owner["id"] == file_owner["id"] == 1699926 and world_pack["gemSmithing"]
+        assert role == "Primary" and world_pack["role"] == "Data pack"
+        assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
+        assert f["id"] in {world_pack["parentId"], *world_pack["compatibleModFileIds"]}
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Gem Smithing</a> · '
+                      f'Optional world data pack for the host. <a href="{GEM_GUIDE}">Gem colors and host setup</a></p>')
     if nursery_id := f.get("optionalNurseryPackId"):
         owner, world_pack = file_index[nursery_id]
         assert owner["id"] == file_owner["id"] == 1720494 and world_pack["seedNursery"]
@@ -2159,6 +2174,13 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         pack_link += (f'<p>{h(ARMOR_HINT)}</p><p>Keep More Ores More Fun installed. Masonry Fixes and Cinnabar Dagger are separate. '
                       'CurseForge lists Fabric 1.20.1. The files match both Fabric releases and Quilt 1.20.1. '
                       f'<a href="{ARMOR_GUIDE}">Armor recipes and host setup</a></p>')
+    elif role == "Data pack" and f.get("gemSmithing"):
+        assert file_owner["id"] == 1699926
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        pack_link += (f'<p>{h(GEM_HINT)}</p><p>Masonry Fixes, Cinnabar Dagger and Pyrite Armor are separate. '
+                      'CurseForge lists Fabric 1.20.1. The files match both Fabric releases and Quilt 1.20.1. '
+                      f'<a href="{GEM_GUIDE}">Gem colors and host setup</a></p>')
     elif role == "Data pack" and file_owner["id"] == 1699926:
         assert f["masonryFixes"]
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")

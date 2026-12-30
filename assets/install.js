@@ -1162,6 +1162,7 @@
     if (pack.title === 'Rope Ladder Fix') return 'Compare ladders and bows';
     if (pack.project === 1699926 && pack.title === 'Cinnabar Dagger') return 'Dagger recipe and host setup';
     if (pack.project === 1699926 && pack.title === 'Pyrite Armor') return 'Armor recipes and host setup';
+    if (pack.project === 1699926 && pack.title === 'Gem Smithing') return 'Gem colors and host setup';
     if (pack.project === 1699926) return 'Storage block guide';
     return pack.project === 1762839 ? 'Advancement and setup' : 'Setup and recipes';
   }
