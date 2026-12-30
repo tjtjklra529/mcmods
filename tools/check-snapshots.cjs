@@ -23,8 +23,8 @@ function archive(id,...parts) {
   stats.bytes+=bytes.length;
   stats.archives++;
 }
-assert.equal(garden.choices.length,14);
-assert.equal(Object.keys(garden.files).length,13);
+assert.equal(garden.choices.length,29);
+assert.equal(Object.keys(garden.files).length,28);
 assert.equal(garden.choices[0][0],'26.3');
 for(let i=1;i<=10;i++) {
   const name='26.4 Snapshot '+i,slugGame='26.4-snapshot-'+i,alias='26.4-alpha.'+i;

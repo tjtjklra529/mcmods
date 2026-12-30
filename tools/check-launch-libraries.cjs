@@ -116,6 +116,6 @@ for(const line of [input(game,[carry, input(game,[carry])]),carry,input('1.20.1|
 const excerpt=scan(input(game,[carry]),site.keys);
 assert.equal(library(site,{...excerpt,omitted:true}),null);
 assert.equal(library(site,{...excerpt,mixed:true}),null);
-assert.equal(stats.profiles,75);
-assert.equal(stats.pins,170);
+assert.equal(stats.profiles,89);
+assert.equal(stats.pins,185);
 console.log(JSON.stringify(stats));

@@ -87,7 +87,7 @@ for (const project of projects) {
     assert(dialog.open && !button.disabled && !button.hidden && jump.hidden && !jump.hasAttribute('href'));
     assert.equal(button.textContent,'Download');
     assert.equal(Number(id('game').max)+1,new Set(data.choices.filter(c=>c[2]===id('edition').value &&
-      !c[0].includes('Snapshot')).map(c=>c[0])).size);
+      !/(Snapshot|Pre-Release|Release Candidate)/.test(c[0])).map(c=>c[0])).size);
   }
   for(const file of project.files){
     if(file.id!==first) visit(address(file.id));
@@ -139,5 +139,5 @@ for (const project of projects) {
   reset();w.close();counts.projects++;
 }
 assert.deepEqual(errors,[]);
-assert.deepEqual([counts.projects,counts.files,counts.pairs],[18,851,399]);
+assert.deepEqual([counts.projects,counts.files,counts.pairs],[18,866,414]);
 console.log(JSON.stringify(counts));

@@ -11,8 +11,12 @@
   const unique = values => [...new Set(values)];
   const stable = game => /^\d+(\.\d+)+$/.test(game);
   function compare(a, b) {
-    const [x, sx] = a.split(' Snapshot '), [y, sy] = b.split(' Snapshot ');
-    return x.localeCompare(y, 'en', {numeric:true}) || Number(sx || 1e6) - Number(sy || 1e6);
+    const stage = value => {
+      const m = /^([0-9.]+) (Snapshot|Pre-Release|Release Candidate) ([0-9]+)$/.exec(value);
+      return m ? [m[1], {'Snapshot':0, 'Pre-Release':1, 'Release Candidate':2}[m[2]], Number(m[3])] : [value,3,0];
+    };
+    const x = stage(a), y = stage(b);
+    return x[0].localeCompare(y[0], 'en', {numeric:true}) || x[1] - y[1] || x[2] - y[2];
   }
   let project, versions, choices, filters = {}, pack, preferred = '';
   const row = () => choices.find(([g, l]) => g === versions[slider.value] && l === platform.value);
@@ -200,7 +204,7 @@
     details.href = project.route + '?' + query + '#file-' + id;
     details.textContent = file.needs ? 'Install requirements' : 'File details';
     if (file.channel !== 'Release') note(file.channel + ' build', 'pick-warning');
-    if (!stable(game)) note('Minecraft snapshot', 'pick-warning');
+    if (!stable(game)) note(game.includes(' Snapshot ') ? 'Minecraft snapshot' : 'Minecraft preview', 'pick-warning');
     if (pack) {
       fileLink('Plugin', file);
       fileLink('Resource pack', pack);

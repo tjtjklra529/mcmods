@@ -75,7 +75,7 @@ for (const [pair, choices] of Object.entries(data.rows)) {
 assert.equal(tally.addons,93);
 assert.equal(tally.corePairs,195);
 assert.equal(tally.alternativeCores,5);
-assert.equal(tally.incompatibleApis,96);
+assert.equal(tally.incompatibleApis,291);
 
 // The boss accepts the original library. Installing the missing Core raises its floor.
 const fabric = '1.20.1|Fabric', modern = '26.3|Fabric';

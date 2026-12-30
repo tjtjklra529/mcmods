@@ -225,7 +225,7 @@ def markup(data):
     <input type="range" id="pick-game" min="0" step="1">
     <button type="button" aria-label="Next version" id="pick-next">+</button></div>
     <div class="pick-ends" aria-hidden="true"><span></span><span></span></div>
-    <label class="pick-snap"><input type="checkbox" id="pick-snap"> Include snapshots</label>
+    <label class="pick-snap"><input type="checkbox" id="pick-snap"> Include previews</label>
     <label><span id="pick-platform">Loader</span><select id="pick-loader"></select></label>
     <div class="pick-files" aria-live="polite" aria-atomic="true"></div>
     <div class="pick-actions"><button type="button" id="pick-both" class="button" hidden>Download both on CurseForge</button>

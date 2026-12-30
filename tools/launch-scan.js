@@ -17,7 +17,11 @@ function inspectLog(text, data) {
   let total=0, long=0, dedicated=false, started=false, pending=null, args=null, omitted=false, boots=0;
   function environment(game,loader) {
     if (game) {
-      const match = game.toLowerCase().replace(/^26\.4-alpha\.(10|[1-9])$/, '26.4 snapshot $1').replace(/-snapshot-/g,' snapshot ');
+      const match = game.toLowerCase()
+        .replace(/^26\.([34])-alpha\.(10|[1-9])$/, '26.$1 snapshot $2')
+        .replace(/^26\.3-pre[.-]([1-3])$/, '26.3 pre-release $1')
+        .replace(/^26\.3-rc[.-]([1-3])$/, '26.3 release candidate $1')
+        .replace(/-snapshot-/g,' snapshot ');
       // The launcher and the published file can use different names for these two releases.
       const alias=match==='1.0.0'?'1.0':match==='1.5'?'1.5.0':'';
       games.add(data.games.find(g=>g.toLowerCase()===match) || (alias && data.games.includes(alias) ? alias : 'unlisted'));
@@ -64,7 +68,7 @@ function inspectLog(text, data) {
     if (/^at net\.fabricmc\.loader\.impl\.launch\.(?:knot\.KnotServer|server\.FabricServerLauncher)\.main\(/.test(s)) dedicated=true;
     if (/\bSpongePowered MIXIN Subsystem\b.*\bService=Knot\/Fabric Env=SERVER\b/.test(s)) dedicated=true;
     let m;
-    if (/\bLoading Minecraft [\w.-]+(?: Snapshot \d+)? with (Fabric|Quilt) Loader\b|ModLauncher running: args|\[bootstrap\] Loading (?:Paper|Spigot)\b/i.test(s)) boots++;
+    if (/\bLoading Minecraft [\w.-]+(?: (?:Snapshot|Pre-Release|Release Candidate) \d+)? with (Fabric|Quilt) Loader\b|ModLauncher running: args|\[bootstrap\] Loading (?:Paper|Spigot)\b/i.test(s)) boots++;
     if ((m=s.match(/\b(Forge|NeoForge) mod loading, version ([\w.+-]+), for MC ([\w.-]+(?: (?:Snapshot|Pre-Release|Release Candidate) \d+)?)/i))) {
       environment(m[3],m[1]);
       if(/^Forge$/i.test(m[1])) forgeBuilds.add(m[2]);
@@ -79,8 +83,8 @@ function inspectLog(text, data) {
     if (/^Description: Ticking (?:entity|block entity|world|player|server)\b/i.test(s)) report('runtime');
     if (!lootLine && /^(?:Caused by: )?java\.lang\.IllegalStateException: Can not retrieve LootModifierManager until resources have loaded once\.$/.test(s)) lootLine=total;
     if (/^Type:\s*Dedicated Server\b/i.test(s)) dedicated=true;
-    if ((m=s.match(/\bLoading Minecraft ([a-z0-9._-]+(?: Snapshot \d+)?) with (Fabric|Quilt) Loader\b/i))) environment(m[1],m[2]);
-    if ((m=s.match(/^(?:Minecraft Version(?: ID)?|Game Version):\s*([\w.-]+(?: Snapshot \d+)?)$/i))) environment(m[1]);
+    if ((m=s.match(/\bLoading Minecraft ([a-z0-9._-]+(?: (?:Snapshot|Pre-Release|Release Candidate) \d+)?) with (Fabric|Quilt) Loader\b/i))) environment(m[1],m[2]);
+    if ((m=s.match(/^(?:Minecraft Version(?: ID)?|Game Version):\s*([\w.-]+(?: (?:Snapshot|Pre-Release|Release Candidate) \d+)?)$/i))) environment(m[1]);
     if (/ModLauncher running: args/i.test(s)) {
       const game=s.match(/--fml\.mcVersion(?:,\s*|=)([\w.-]+)/i);
       const platform=/--fml\.neoForgeVersion\b/i.test(s)?'NeoForge':/--fml\.forgeVersion\b/i.test(s)?'Forge':'';

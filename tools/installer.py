@@ -253,17 +253,24 @@ def manifest(projects, site):
             if (project != FABRIC or loader != "Fabric" or game not in SHARED or set(SHARED[game]) != pins):
                 raise ValueError(f"Review conflicting dependencies on {pair}")
             rules[pair] = SHARED[game][1]
-    games = sorted({k.split("|")[0] for k in rows}, key=lambda v: ("Snapshot" not in v, site["natural"](v)), reverse=True)
+    def game_order(v):
+        # Keep stable releases first, then previews ordered by release and development phase.
+        preview = re.fullmatch(r"([0-9.]+) (Snapshot|Pre-Release|Release Candidate) ([0-9]+)", v)
+        if not preview:
+            return (1, site["natural"](v))
+        phase = {"Snapshot": 0, "Pre-Release": 1, "Release Candidate": 2}
+        return (0, site["natural"](preview[1]), phase[preview[2]], int(preview[3]))
+    games = sorted({k.split("|")[0] for k in rows}, key=game_order, reverse=True)
     platforms = sorted({k.split("|")[1] for k in rows})
     return dict(projects=groups, rows=rows, builds=builds, libraries=libs, extras=extras, shared=rules,
                 games=games, platforms=platforms)
 
 
 def client_builds(data, projects):
-    """Keep side decisions tied to the exact 313 mods, 60 libraries and 41 packs reviewed."""
+    """Keep side decisions tied to the exact 328 mods, 73 libraries and 41 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "4d1c9f2273d149fd65f3d9c28f62b948383fdf8d42a105704b0ad22a8a0207f2":
+    if hashlib.sha256(content).hexdigest() != "1950b3d20529f07ef5aee1c54b34562e69f6236eb48bb7d97ceaa26da521c162":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -597,8 +604,8 @@ def library_games(data):
     raw = (ROOT / "tools/library-games.json").read_text(encoding="utf-8").encode()
     pins = {str(k): data["pins"][str(k)] for k in data["libraries"]}
     reviewed = json.dumps([data["games"], pins], sort_keys=True, separators=(",", ":")).encode()
-    if (hashlib.sha256(reviewed).hexdigest() != "353474431a9f847e0df7363c32c0f48887ed2dc64cd83714e5d8e78710fe719e"
-            or hashlib.sha256(raw).hexdigest() != "3552aa2f9bf4c8bcb5cd84b8d8c7ad1541eccfded57d0f8a1ce7c777061bc55d"):
+    if (hashlib.sha256(reviewed).hexdigest() != "5c2fd223aad807a6f03b7b45397c67e1d7e8a5457e838940597a2501f8133eab"
+            or hashlib.sha256(raw).hexdigest() != "729caebe79812b26b32b2363be29ecf7b41b34eee2ef3644c7a043cef3cdaaab"):
         raise ValueError("Check library Minecraft requirements against the pinned JARs and game versions")
     table = json.loads(raw)
     for pair, row in data["rows"].items():
@@ -615,11 +622,11 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != 'f724e6f3627565020f29682f410cf78418b40ffcacff0822dbe58c7818fe795c':
+    if hashlib.sha256(version).hexdigest() != '191161b837c806056595eb6628a5166af06a0198c07319e2ae2376e3690157a3':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
-        ("library-rules.json", "a06b9203c94096a71f6313fc17235a6c3e65cfca13263a3ffcb584045ae817e9"),
+        ("library-rules.json", "33d706178bfa3762de588c0582df87451003c3d7ed8a0faa340ffdb554543b27"),
         ("hud-rules.json", "4994fda36eb2349c50da3c038a06e557f3756b680804fb5fe589d3bd2bf1e8dc"),
     ):
         raw = (ROOT / "tools" / filename).read_text(encoding="utf-8").encode()
@@ -654,7 +661,7 @@ def export_loaders(data):
 def runtime_requirements(data):
     """Match the audited file IDs, published bytes and loader-specific choices before rendering."""
     content = (ROOT / "tools/runtime.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(content).hexdigest() != "e56b970f0654a5c5092a9b37f7e3af5fef10f3bc0bca7b89b720ca644dc077b2":
+    if hashlib.sha256(content).hexdigest() != "466dc05de14235e243cf9ee80c9799b3c05434acf49160aeb421b4b74d2b7c00":
         raise ValueError("Recheck loader and Java requirements for the current files")
     runtime = json.loads(content)
     if set(runtime["mods"]) != set(map(str, data["builds"])) or set(runtime["libraries"]) != set(map(str, data["libraries"])):
@@ -860,7 +867,7 @@ def build(projects, site):
     data = manifest(projects, site)
     data["dataPacks"] = data_packs(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "7814cb6daac3ef22e41e852acae52abc2110de8b981870a03428551f160b7601":
+    if hashlib.sha256(pins).hexdigest() != "8a74512fd245ca582f0b61c0140e7eff083f0a84838de419e72b4e04d7fccc9e":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):

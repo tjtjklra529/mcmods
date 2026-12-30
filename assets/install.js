@@ -4,6 +4,12 @@
   const core = 'grand-workshop-core';
   const complete = 'grand-workshop-complete';
   const normalizeGame = value => {
+    // Match the exact launcher or Fabric preview ID. Never round a preview down to 26.3.
+    const preview = /^26\.3-(?:(snapshot)-|(alpha)\.|(pre|rc)[.-])(10|[1-9])$/i.exec(value);
+    if (preview) {
+      const phase = preview[3]?.toLowerCase();
+      return '26.3 ' + (phase === 'pre' ? 'Pre-Release' : phase === 'rc' ? 'Release Candidate' : 'Snapshot') + ' ' + preview[4];
+    }
     // Fabric profiles can use either the launcher ID or the exact alpha ID in fabric.mod.json.
     const snapshot = /^26\.4(?:-snapshot-|[-]alpha\.)(10|[1-9])$/.exec(value);
     return snapshot ? '26.4 Snapshot '+snapshot[1] : value === '1.5' ? '1.5.0' : value;
@@ -379,7 +385,7 @@
     9981852, 9982076, 9982079, 9987264, 9987370, 10004233, 10009303, 10010255, 10018450, 10018497,
     10018794, 10226097, 10227275, 10230723, 10231014, 10231250, 10241370, 10242073, 10242738, 10242790,
     10244759, 10244764, 10253738, 10255074, 10256652, 10268495, 10269135,
-    10705756, 10705772, 10707256, 10717761, 10722646, 10727991, 10727993
+    10705756, 10705772, 10707256, 10717761, 10722646, 10727991, 10727993, 10730097, 10730104, 10730107, 10730112, 10730117, 10730123, 10730124, 10730126, 10730132, 10730135, 10730145, 10730146, 10730148, 10730149, 10730150
   ]);
   function providerWarning(data, index, found, pair, plan, id) {
     const [game, loader] = pair?.split('|') || [];
@@ -439,17 +445,17 @@
         const reason = rule.bad.includes(id) ? 'version' : rule.wrongLoader.includes(id) ? 'loader' :
           rule.wrongProvider.includes(id) ? 'provider' :
           rule.snapshotApi && library.project === 306612 && id !== rule.snapshotApi &&
-            data.libraryGames[id]?.some(x => x.startsWith('26.4 Snapshot ')) ? 'snapshot' : null;
+            data.libraryGames[id]?.some(x => x.startsWith('26.4 Snapshot ') || x === '26.3') ? 'snapshot' : null;
         if (!reason) continue;
         const key = index.get(mod)?.key;
         const name = data.projects[key]?.name || index.get(mod)?.title || 'Cinder Heart HUD';
         const subject = name + ' #' + mod;
         const range = rule.requires.startsWith('>=') ? rule.requires.slice(2) + ' or later' :
           rule.requires.replace(/^=/, '') + ' exactly';
-        const needs = rule.snapshotApi ? data.libraries[rule.snapshotApi].name + ' for the tested snapshot' :
+        const needs = rule.snapshotApi ? data.libraries[rule.snapshotApi].name + ' for the tested preview' :
           rule.requires === '*' ? rule.name : rule.name + ' ' + range;
         const text = reason === 'snapshot' ?
-          label + ' differs from the tested build for ' + subject + '. Keep the snapshot matched to ' +
+          label + ' differs from the tested build for ' + subject + '. Keep the preview matched to ' +
             data.libraries[rule.snapshotApi].name + ' (#' + rule.snapshotApi + '). Newer API files can change required methods.' :
           reason === 'version' ? subject + ' requires ' + needs + '. ' +
           (rule.requires.startsWith('>=') ? 'File #' + id + ' is too old (' + library.name + ').' : label + ' has a different API version.') :

@@ -156,5 +156,155 @@
       "Fabric"
     ],
     "sha256": "5bc10da30b6ddf9db7b070a81919b972761def083e29bcd1ab7de2f35f19818e"
+  },
+  "10730097": {
+    "project": 1821928,
+    "games": [
+      "26.3 Snapshot 1"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "6235ea4bd0073c58b14017783d625b57b35c534d53510f91040dd79a811d7e27"
+  },
+  "10730104": {
+    "project": 1821928,
+    "games": [
+      "26.3 Snapshot 2"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "7cd68c0afdd50ef4df20f3da9f8e88f54b9bd5e46c8de22cfe12220b6a7a82fb"
+  },
+  "10730107": {
+    "project": 1821928,
+    "games": [
+      "26.3 Snapshot 4"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "ff2c547ba35537faaebc11aad2d7410fcfbac90c9fa9d53c4505748cb4e78fbe"
+  },
+  "10730112": {
+    "project": 1821928,
+    "games": [
+      "26.3 Snapshot 5"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "e937724b41ef506682a465a8886d7ce47a82c4c1de2500d2f24de282a2b7680b"
+  },
+  "10730117": {
+    "project": 1821928,
+    "games": [
+      "26.3 Snapshot 6"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "f25e3bdb987f5956aeed0def354075e58d7a432859a3e66fc0eeebefa0b8678d"
+  },
+  "10730123": {
+    "project": 1821928,
+    "games": [
+      "26.3 Snapshot 7"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "42010976a4d7889514f446b7099b512a357f152c1922bfce243116b72ebdb890"
+  },
+  "10730124": {
+    "project": 1821928,
+    "games": [
+      "26.3 Snapshot 8"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "144e64b829dcb5771ceed905685a282eb340c8010d241f0403922f77d9ff560a"
+  },
+  "10730126": {
+    "project": 1821928,
+    "games": [
+      "26.3 Snapshot 9"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "b89d7b6e26d1f32f74d550f3b6fd02cadc1e3fb5ab0a0421ab33051fb6c68ec4"
+  },
+  "10730132": {
+    "project": 1821928,
+    "games": [
+      "26.3 Snapshot 10"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "e874c4452b90e694d1e0fa3fcc98b99e82c2e85bf3ed2a0bab1b543709f6b0e1"
+  },
+  "10730135": {
+    "project": 1821928,
+    "games": [
+      "26.3 Pre-Release 1"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "ad698ebc50d732301cd463fb5ee5919c107147687681996c6a4d6d7a6ca25ee3"
+  },
+  "10730145": {
+    "project": 1821928,
+    "games": [
+      "26.3 Pre-Release 2"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "cfc477e26c7ce020f4d61e86bd4406ece7f90f150f25f06973628faade89d688"
+  },
+  "10730146": {
+    "project": 1821928,
+    "games": [
+      "26.3 Pre-Release 3"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "b5cd75015efd6bd58122c9c6c1f894cc985432f26451cbcbeaa2857dd0800c57"
+  },
+  "10730148": {
+    "project": 1821928,
+    "games": [
+      "26.3 Release Candidate 1"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "8050ac88e1dca784cdfaa5deedfea878b291e1577de9bb3634d1d3c49c9435e2"
+  },
+  "10730149": {
+    "project": 1821928,
+    "games": [
+      "26.3 Release Candidate 2"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "0e7381b5ad962d3cbce6ed4c8187c0447235f7923143ea5ea5be7b6218e1deed"
+  },
+  "10730150": {
+    "project": 1821928,
+    "games": [
+      "26.3 Release Candidate 3"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "333c1d047531024589addbd340b7d9d9bdf90e775ed4fa06756d1e50e95128f9"
   }
 }

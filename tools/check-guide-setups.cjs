@@ -188,7 +188,7 @@ for (const [platform,row] of Object.entries(data.rows)) {
     } finally {w.close();}
   }
 }
-assert.equal(coverage.size,314);
+assert.equal(coverage.size,329);
 assert.equal(coverage.size,Object.values(data.rows).flatMap(Object.keys).length);
 const invalid = open('1.21','NeoForge',['carry-quarry','unknown']);
 assert.equal(invalid.document.querySelectorAll('#required a').length,0);

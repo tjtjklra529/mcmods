@@ -6,7 +6,7 @@ const root = path.join(__dirname, '..');
 const {analyzeProfile, libraryPlatforms, libraryWarnings, libraryConflicts, resolve} = require('../assets/install.js');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'install/index.html'), 'utf8').split('id="plan-data">')[1].split('</script>')[0]);
 const libraries = Object.keys(data.libraries).map(Number);
-assert.equal(libraries.length, 60);
+assert.equal(libraries.length, 73);
 const projects = new Set(libraries.map(id => data.libraries[id].project));
 assert.deepEqual(projects, new Set([306612, 400281, 353426, 634179]));
 const fixtures = [

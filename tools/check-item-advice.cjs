@@ -18,13 +18,16 @@ const carry = projects.find(p => p.id === 1720494);
 const protectedTransfer = [10265204,9974261];
 const workshop = projects.find(p => p.id === 1700306);
 const forgeLoot = [10226483,10226494], lootURL = 'https://mcmods.esmp.app/launch/#forge-loot';
-const garden = projects.find(p=>p.id===1821928), care=[9751439, 9751498, 9751606, 9751654, 9751655, 9751664, 9751666, 9751669, 9751679, 9751680, 9751682, 10727991, 10727993], gap=[10727991, 10727993];
+const garden = projects.find(p=>p.id===1821928), care=[9751439, 9751498, 9751606, 9751654, 9751655, 9751664, 9751666, 9751669, 9751679, 9751680, 9751682, 10727991, 10727993, 10730097, 10730104, 10730107, 10730112, 10730117, 10730123, 10730124, 10730126, 10730132, 10730135, 10730145, 10730146, 10730148, 10730149, 10730150], previews=[10730097, 10730104, 10730107, 10730112, 10730117, 10730123, 10730124, 10730126, 10730132, 10730135, 10730145, 10730146, 10730148, 10730149, 10730150], gap=[10727991, 10727993];
 const builds = [ideas, tools, pr, carry, workshop, garden].flatMap(p => p.files);
 const byId = new Map(builds.map(f => [f.id, f]));
 const dye = [9859149,9858754,9858587,9425462,9425450,9425261,9425244,9319150,9319128,9319112,
              9319105,9306658,9306605,9306512,9306448,9206160,9130209,9129820,9039426,9030711];
 const ammo = [9740687,9740320,9738575];
 const rules = [
+  ...previews.map(id => [garden,[id],'Match the 26.3 preview','Check your files',
+    'heedless-horticulture/?' + new URLSearchParams({mc:byId.get(id).gameVersions[0],loader:'Fabric'}) + '#check-your-files',
+    /Use Minecraft 26.3 .* with Fabric API .*Back up/]),
   [garden, care, 'Before harvesting', 'Prickly care', 'heedless-horticulture/#start-a-prickly-patch', /plain bottles.*named ones.*intact plants.*Scrape painted iron/],
   [garden, gap, 'Check the API filename', 'Snapshot setup', 'heedless-horticulture/#choose-your-files', /26\.1-snapshot.*Snapshot 4.*fabric-api-0\.163\.0\+26\.4\.jar.*Snapshot 5.*fabric-api-0\.164\.1\+26\.4\.jar/],
   [workshop, forgeLoot, 'Singleplayer on Forge 51.0.33', 'See the loot error in Launch Help', lootURL, /If you used Quick Play.*loot error.*mob dies.*break a block.*quit.*back up.*Try opening a copy.*title screen/],
@@ -50,7 +53,7 @@ const rules = [
   return {...entry, files:ids};
 });
 assert.equal(data.itemAdvice.length, rules.length);
-assert.equal(new Set([...dye, ...ammo, ...startup, ...protectedTransfer, ...forgeLoot,...care,...gap]).size, 54);
+assert.equal(new Set([...dye, ...ammo, ...startup, ...protectedTransfer, ...forgeLoot,...care,...gap,...previews]).size, 69);
 assert.match(read('launch/index.html'), /location\.hash\s*===\s*['"]#forge-loot['"]\s*\)\s*inspect\(sample\.loot,/);
 for (const id of forgeLoot) {
   const f = byId.get(id);
@@ -63,7 +66,7 @@ const marker = '[data-item-advice]';
 const errors = [];
 const counts = {pages:0, releases:0, plans:0, local:0, historical:0, imports:0, archivedBytes:0};
 function adviceUrl(href, pair) {
-  if (!pair || href === lootURL) return href;
+  if (!pair || href === lootURL || href.includes('?mc=')) return href;
   const [mc,loader] = pair.split('|');
   return href.replace('#','?' + new URLSearchParams({mc,loader}) + '#');
 }

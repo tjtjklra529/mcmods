@@ -566,14 +566,18 @@
       }
       let found;
       // Try "26.4 Snapshot 10" and "Neo Forge" before shorter terms.
-      for (let n = Math.min(3, tokens.length - i); n > 0; n--) {
+      for (let n = Math.min(4, tokens.length - i); n > 0; n--) {
         const phrase = tokens.slice(i, i + n).join(' ').replace(/^[(\[]+|[)\],:]+$/g, '');
         const name = phrase.replace(/^mc(?=\d+\.)/, '');
-        found = platformNames.get(name);
+        const preview = /^26\.3-(?:(snapshot)-|(alpha)\.|(pre|rc)[.-])(10|[1-9])$/.exec(name);
+        if (preview) {
+          const phase = preview[3] === 'rc' ? 'Release Candidate' : preview[3] === 'pre' ? 'Pre-Release' : 'Snapshot';
+          found = {key:'game', value:'26.3 ' + phase + ' ' + preview[4]};
+        } else found = platformNames.get(name);
         if (!found && name === '1.5') found = platformNames.get('1.5.0');
-        if (!found && /^(?:1|2[6-9])\.\d+(?:\.\d+)?(?: snapshot \d+)?$/.test(name)) {
+        if (!found && /^(?:1|2[6-9])\.\d+(?:\.\d+)?(?: (?:snapshot|release candidate|pre-release) \d+)?$/.test(name)) {
           // A missing game must never prefix-match a different patch release.
-          found = {key: 'game', value: name.replace('snapshot', 'Snapshot')};
+          found = {key: 'game', value: name.replace('snapshot', 'Snapshot').replace('pre-release','Pre-Release').replace('release candidate','Release Candidate')};
         }
         if (found) {
           const marked = found.key === 'game' && ['mc', 'minecraft'].includes(words.at(-1));

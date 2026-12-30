@@ -35,7 +35,7 @@ for (const [key, file] of Object.entries(data.files)) {
     other++;
   }
 }
-assert.deepEqual([mods,client,libs,other],[517,27,60,307]);
+assert.deepEqual([mods,client,libs,other],[532,27,73,307]);
 assert.match(checks([10226494],[10226483]), /different editions/);
 assert.match(checks([9854564,9126878],[10268495]), /different editions/);
 assert.match(checks([10268495,9126878],[10268495]), /already included/);
