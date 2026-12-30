@@ -48,6 +48,12 @@ def data_packs(projects, site):
     records = {f["id"]:(p, f) for p in projects for f in p["files"]}
     packs = {n:set() for n,(_,f) in records.items() if f["role"]=="Data pack"}
     for i,(p,f) in records.items():
+        if nursery := f.get("optionalNurseryPackId"):
+            if (p["id"] != 1720494 or f["role"] != "Primary" or nursery not in packs
+                    or not records[nursery][1].get("seedNursery")
+                    or nursery in (f.get("optionalQuarryRecoveryId"),f.get("optionalDataPackId"),f.get("optionalRopeLadderId"),f.get("optionalQuarryPigmentsId"))):
+                raise ValueError(f"Check the Seed Nursery pack for #{i}")
+            packs[nursery].add(i)
         if recovery := f.get("optionalQuarryRecoveryId"):
             if (p["id"] != 1720494 or f["role"] != "Primary" or recovery not in packs
                     or not records[recovery][1].get("quarryRecovery")
@@ -79,6 +85,16 @@ def data_packs(projects, site):
         lamps = owner["id"] == 1700328
         pigments = owner["id"] == 1720494 and bool(pack.get("quarryPigments"))
         rope = owner["id"] == 1720494 and bool(pack.get("ropeLadderFix"))
+        nursery = owner["id"] == 1720494 and bool(pack.get("seedNursery"))
+        if nursery:
+            group = pack["seedNursery"]
+            parent_files = {"1.19.2":9860852,"1.20.1-1.20.4":9860923,"1.21-1.21.1":9982079,"1.21.4-26.3":9856531}
+            expected = {str(i):f"https://wiki.mcmods.esmp.app/mods/carry-quarry/?nurseryFile={i}#seed-nursery" for i in ids}
+            if (pack.get("quarryRecovery") or pigments or rope or pack.get("limestoneRestoration") or pack["environments"] != ["Server"]
+                    or parent_files.get(group)!=parent or pack["nurseryRoutes"]!=expected
+                    or pack["filename"]!=f'carry-quarry-nursery-0.0.1-mc{group}.zip'
+                    or any(records[records[i][1]["optionalQuarryRecoveryId"]][1]["quarryRecovery"]!=group for i in ids)):
+                raise ValueError(f"Check the Seed Nursery download for #{n}")
         recovery = owner["id"] == 1720494 and bool(pack.get("quarryRecovery"))
         if recovery:
             group = pack["quarryRecovery"]
@@ -104,14 +120,15 @@ def data_packs(projects, site):
         if ashes and any(records[i][1]["loaders"] != ["Fabric"] for i in ids):
             raise ValueError(f"Check the Fabric file list for #{n}")
         key = ("masonryFixes" if masonry else "inkAndWool" if ink else "ashesBackground" if ashes else "signalworksLampPlans" if lamps else "workshopBlueprints" if blueprints
-               else "quarryRecovery" if recovery else "ropeLadderFix" if rope else "quarryPigments" if pigments else "limestoneRestoration")
-        slot = "optionalQuarryRecoveryId" if recovery else "optionalRopeLadderId" if rope else "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
+               else "seedNursery" if nursery else "quarryRecovery" if recovery else "ropeLadderFix" if rope else "quarryPigments" if pigments else "limestoneRestoration")
+        slot = "optionalNurseryPackId" if nursery else "optionalQuarryRecoveryId" if recovery else "optionalRopeLadderId" if rope else "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
         title, section = {
             "masonryFixes": ("Masonry Fixes","MASONRY_GUIDE"),
             "inkAndWool": ("IDEAS Recipe Fixes","INK_GUIDE"),
             "ashesBackground": ("Ashes to Ashes", "ASHES_GUIDE"),
             "signalworksLampPlans": ("Signalworks Lamp Plans", "LAMP_PACK_GUIDE"),
             "workshopBlueprints": ("Workshop Blueprints", "BLUEPRINT_GUIDE"),
+            "seedNursery": ("Seed Nursery", "NURSERY_GUIDE"),
             "quarryRecovery": ("Quarry Recovery", "RECOVERY_GUIDE"),
             "ropeLadderFix": ("Rope Ladder Fix", "ROPE_GUIDE"),
             "quarryPigments": ("Quarry Pigments", "PIGMENTS_GUIDE"),
@@ -133,7 +150,7 @@ def data_packs(projects, site):
             platforms=pack["staticPlatforms"], companions=sorted(ids), group=pack[key],
             url=checked(pack["downloadUrl"],n,"download"), details=checked(pack["pageUrl"],n,"files"),
             title=title, guide=site[section], bytes=pack["bytes"], sha256=pack["sha256"],
-            hint=site["RECOVERY_HINT"] if recovery else site["ROPE_HINT"] if rope else site["MASONRY_HINT"] if masonry else site["INK_HINT"] if ink else site["ASHES_HINT"] if ashes else
+            hint=site["nursery_hint"](pack["seedNursery"]) if nursery else site["RECOVERY_HINT"] if recovery else site["ROPE_HINT"] if rope else site["MASONRY_HINT"] if masonry else site["INK_HINT"] if ink else site["ASHES_HINT"] if ashes else
                  (site["PIGMENTS_RECIPES"] + " The world host puts one matching Quarry Pigments ZIP, still closed, "
                   "in the world’s datapacks/ folder. Joining players skip this ZIP. Limestone Restoration is separate. "
                   "File checks only. In-game recipes are untested.") if pigments else
@@ -146,6 +163,7 @@ def data_packs(projects, site):
                  "Adds cracked limestone brick slabs, stairs and walls. The world host puts one matching ZIP, still "
                  "closed, in the world’s datapacks/ folder. Joining a server? Skip this ZIP. Skip it if the cuts "
                  "are already available. File checks only. In-game recipes are untested.")
+        if nursery: output[n]["nurseryRoutes"] = pack["nurseryRoutes"]
         if recovery: output[n]["recoveryRoutes"] = pack["recoveryRoutes"]
     return output
 
@@ -195,7 +213,7 @@ def manifest(projects, site):
                     required.append(target)
                 if bool(core) != (slug.startswith("grand-workshop-") and not edition):
                     raise ValueError(f"Review standalone collections on {i}")
-                optional = sorted({v for k, v in f.items() if k.endswith("PackId") and k != "optionalDataPackId" and v not in (9975968,9975969)})
+                optional = sorted({v for k, v in f.items() if k.endswith("PackId") and k not in ("optionalDataPackId","optionalNurseryPackId") and v not in (9975968,9975969)})
                 for pack in optional:
                     extra = files[pack]
                     if extra["role"] != "Resource pack" or (game, loader) not in map(tuple, site["version_pairs"](extra)):
@@ -225,7 +243,7 @@ def manifest(projects, site):
             if parent["role"] != "Primary":
                 continue
             for key, pack in parent.items():
-                if key == "optionalDataPackId" or not key.endswith("PackId") or pack in extras:
+                if key in ("optionalDataPackId","optionalNurseryPackId") or not key.endswith("PackId") or pack in extras:
                     continue
                 extra = files[pack]
                 if (extra["role"] != "Resource pack" or

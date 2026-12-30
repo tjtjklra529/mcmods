@@ -464,6 +464,18 @@ BLUEPRINT_GUIDE = WIKI + "/mods/grand-workshop/#workshop-blueprints"
 LIMESTONE_GUIDE = WIKI + "/mods/carry-quarry/#limestone-restoration"
 PIGMENTS_GUIDE = WIKI + "/mods/carry-quarry/#quarry-pigments"
 ROPE_GUIDE = WIKI + "/mods/carry-quarry/#rope-ladder-fix"
+NURSERY_GUIDE = WIKI + "/mods/carry-quarry/#seed-nursery"
+
+
+def nursery_hint(group):
+    plants = ("a spore blossom, a small dripleaf or a lily pad" if group == "1.19.2" else
+              "a spore blossom, a small dripleaf, a lily pad, torchflower seeds or a pitcher pod")
+    return ("Combine one Ancient Seed, one bone meal and one plant in any slots to get two plain plants of the same kind. "
+            f"Use {plants}. Save named plants for later. Picking up an Ancient Seed unlocks these recipes. "
+            "The world host backs up the save and puts one matching ZIP, still closed, "
+            "in the world’s datapacks/ folder. Joining players skip this ZIP. Checked offline. In-game crafting is untested.")
+
+
 RECOVERY_GUIDE = WIKI + "/mods/carry-quarry/#quarry-recovery"
 RECOVERY_HINT = ("Unpack one plain Slag Block into nine Slag or one plain Steel Block into nine Steel Ingots. "
                  "Pick up the block to unlock its recipe. Leave treated steel and wet slag out. "
@@ -1747,6 +1759,10 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         search += " mining levels tools pickaxes swords daggers weapons"
     if f.get("ashesBackground"):
         search += " obsidian background"
+    if f.get("seedNursery"):
+        search += " ancient seed bone meal spore blossom small dripleaf lily pad"
+        if f["seedNursery"] != "1.19.2":
+            search += " torchflower seeds pitcher pod"
     if f.get("quarryRecovery"):
         search += " slag block steel ingot unpack recovery"
     if f.get("cinderRelics"):
@@ -1844,6 +1860,14 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             pack_link += (f'<p>Put the ZIP in your client’s <code>resourcepacks/</code> folder. In Resource Packs, '
                           f'move Appliance Icons above Mod Resources and choose Done. '
                           f'<a href="{APPLIANCE_ICONS_GUIDE}">Appliance Icons guide</a></p>')
+    if nursery_id := f.get("optionalNurseryPackId"):
+        owner, world_pack = file_index[nursery_id]
+        assert owner["id"] == file_owner["id"] == 1720494 and world_pack["seedNursery"]
+        assert role == "Primary" and world_pack["role"] == "Data pack"
+        assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
+        setup = world_pack["nurseryRoutes"][str(f["id"])]
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Seed Nursery</a> · '
+                      f'Optional data pack for the world host. <a href="{h(setup)}">See how to grow a second plant</a></p>')
     if recovery_id := f.get("optionalQuarryRecoveryId"):
         owner, world_pack = file_index[recovery_id]
         assert owner["id"] == file_owner["id"] == 1720494 and world_pack["quarryRecovery"]
@@ -1974,6 +1998,14 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         jar_links = ", ".join(f'<a href="{local_route(file_owner)}#file-{n}">{h(file_index[n][1]["gameVersions"][0])} #{n}</a>' for n in matched)
         pack_link += (f'<p>{h(ASHES_HINT)}</p><p>Use only with these Fabric files · {jar_links}. '
                       f'CurseForge lists {h(listed)}. <a href="{ASHES_GUIDE}">Check your JAR and installation steps</a></p>')
+    elif role == "Data pack" and f.get("seedNursery"):
+        assert file_owner["id"] == 1720494
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        listed = " / ".join(f["curseForgeLoaders"]) + " " + ", ".join(f["curseForgeGameVersions"])
+        pack_link += (f'<p>{h(nursery_hint(f["seedNursery"]))}</p><p>Keep Carry &amp; Quarry installed. CurseForge lists {h(listed)}. '
+                      'Use the game and loader combinations above to choose a file. '
+                      f'<a href="{NURSERY_GUIDE}">See the plant recipes</a></p>')
     elif role == "Data pack" and f.get("quarryRecovery"):
         assert file_owner["id"] == 1720494
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")

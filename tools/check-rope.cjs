@@ -79,10 +79,10 @@ async function lists(jar,p,l,wrong,pigment){
   for(const server of [false,true]){
     if(server)get('host').click();
     A(!get('world-extras').open&&!get('world-extras').hidden);
-    A.deepEqual(sorted(rows('world-list')),sorted([...companions.map(f=>f.id),jar.optionalQuarryRecoveryId]));
+    A.deepEqual(sorted(rows('world-list')),sorted([...companions.map(f=>f.id),jar.optionalQuarryRecoveryId,jar.optionalNurseryPackId]));
     A.deepEqual(rows('extra-list'),server?[]:plan.builds[jar.id].optional);
     A(rows('required').includes(jar.id)&&!rows('required').some(id=>plan.dataPacks[id]));
-    A(get('plan-status').textContent.includes((4+rows('extra-list').length)+' optional.'));
+    A(get('plan-status').textContent.includes((5+rows('extra-list').length)+' optional.'));
     const note=get('world-list').querySelector('[data-file="'+p.id+'"]');
     for(const word of ['datapacks/','untested','bow','eight','column','string','sticks',server?'administrator':'world host'])
       A(note.textContent.includes(word),word);
@@ -200,10 +200,10 @@ async function run(){
     }
     A(dialog.open&&get('pick-both').hidden&&get('pick-one').href===jar.downloadUrl);
     const details=[...dialog.querySelectorAll('details.pick-world')];
-    A.equal(details.length,4);
+    A.equal(details.length,5);
     A(details.every(el=>!el.open&&el.textContent.includes('world host')&&el.textContent.includes('datapacks/')));
     const links=details.map(el=>el.querySelector('a').href);
-    A.deepEqual(links.sort(),[p.downloadUrl,l.downloadUrl,pigment.downloadUrl,byID[jar.optionalQuarryRecoveryId].downloadUrl].sort());
+    A.deepEqual(links.sort(),[p.downloadUrl,l.downloadUrl,pigment.downloadUrl,byID[jar.optionalQuarryRecoveryId].downloadUrl,byID[jar.optionalNurseryPackId].downloadUrl].sort());
     const own=details.filter(el=>el.querySelector('a[href="'+p.downloadUrl+'"]'));
     A.equal(own.length,1);
     A(own[0].querySelector('a[href="'+setup+'"]'));

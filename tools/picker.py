@@ -207,6 +207,9 @@ def choices(projects, index, env, install):
                     if info["project"] == 1762839 or info["title"] == "Rope Ladder Fix":
                         setup = f'?mc={game}&loader={platform}&file={file["id"]}'
                         option["setup"] = info["guide"].replace("#", setup + "#")
+                    if info["title"] == "Seed Nursery":
+                        option["setup"] = info["nurseryRoutes"][str(file["id"])]
+                        item["nurseryGuide"] = option["setup"]
                     if info["title"] == "Quarry Recovery":
                         option["setup"] = info["recoveryRoutes"][str(file["id"])]
                         item["recoveryGuide"] = option["setup"]

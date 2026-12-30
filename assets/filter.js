@@ -391,6 +391,7 @@
       (fileIndex && (words.includes('ashes') || words.includes('obsidian') ||
         (words.includes('recipe') && words.includes('fixes')) || words.includes('ink') && words.includes('wool'))) ||
       (words.includes('rope') && words.includes('ladder') && words.includes('fix')) ||
+      (words.includes('seed') && words.includes('nursery')) ||
       (words.includes('quarry') && words.includes('recovery')) ||
       (words.includes('quarry') && words.includes('pigments')) ||
       (words.includes('limestone') && words.includes('restoration')) || words.includes('blueprints') ||

@@ -1141,6 +1141,7 @@
   }
 
   function worldGuideLabel(pack) {
+    if (pack.title === 'Seed Nursery') return 'See the plant recipes';
     if (pack.title === 'Quarry Recovery') return 'Unpack steel and slag';
     if (pack.title === 'Rope Ladder Fix') return 'Compare ladders and bows';
     if (pack.project === 1699926) return 'Storage block guide';
@@ -2208,6 +2209,8 @@
           if (!pair) continue;
           guide.search = new URLSearchParams({mc:game.value,loader:loader.value,edition:'standalone',
             lampFile:pair.mod,lampCore:pair.core,lampPlans:1});
+        } else if (world.nurseryRoutes) {
+          guide.href = world.nurseryRoutes[mod.id];
         } else if (world.recoveryRoutes) {
           guide.href = world.recoveryRoutes[mod.id];
         } else if (world.project!==1699926) guide.searchParams.set('file',mod.id);
@@ -2218,7 +2221,7 @@
     return count;
   }
   function showWorldPack(world, guide, server) {
-    const hint = server && (world.title === 'Quarry Recovery' || world.title === 'Rope Ladder Fix' || world.project === 1762839 || world.project === 1699936 || world.project === 1699926)
+    const hint = server && (world.title === 'Seed Nursery' || world.title === 'Quarry Recovery' || world.title === 'Rope Ladder Fix' || world.project === 1762839 || world.project === 1699936 || world.project === 1699926)
       ? world.hint.replace('The world host', 'The server administrator')
       : server
       ? 'The administrator puts one matching ZIP, still closed, in the server world’s datapacks/ folder. ' +
@@ -2528,7 +2531,9 @@
         ? worlds.length > 1 || [...(mods || [])].filter(id => data.ownerByFile[id]===1699936 && !data.extras[id]).length>1
         : first.project === 1762839 && (worlds.length > 1 ||
         [...(mods || [])].filter(id => data.cinder[id]).length > 1);
-      if (first.recoveryRoutes) {
+      if (first.nurseryRoutes) {
+        if (worlds.length===1 && matches.length===1) guide.href=first.nurseryRoutes[matches[0]];
+      } else if (first.recoveryRoutes) {
         if (worlds.length===1 && matches.length===1) guide.href=first.recoveryRoutes[matches[0]];
       } else if (first.project===1699936 && !ambiguous && matches.length===1) {
         guide.searchParams.set('file',matches[0]);

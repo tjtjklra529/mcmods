@@ -44,7 +44,7 @@ function checkExtras(file, game, loader) {
   const expected = [];
   if (install.builds[file.id]) {
     for (const [slot,key] of Object.entries(file)) {
-      if (!slot.endsWith('PackId') || slot === 'optionalDataPackId' || [9975968,9975969].includes(key)) continue;
+      if (!slot.endsWith('PackId') || ['optionalDataPackId','optionalNurseryPackId'].includes(slot) || [9975968,9975969].includes(key)) continue;
       const pack = files.get(key), extra = install.extras[key];
       assert.equal(pack.role,'Resource pack');
       assert.equal(pack.channel,'Release');
