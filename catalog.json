@@ -15906,7 +15906,8 @@
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
           "optionalPackId": 9969241,
-          "porterToolboxPackId": 10018637
+          "porterToolboxPackId": 10018637,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10730382,
@@ -15990,7 +15991,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10730380,
@@ -16205,7 +16207,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10729746,
@@ -16279,7 +16282,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10728785,
@@ -17791,7 +17795,8 @@
           "climbJoineryPackId": 10728783,
           "optionalPackId": 9969241,
           "porterToolboxPackId": 10228927,
-          "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21-11"
+          "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21-11",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10719729,
@@ -18294,7 +18299,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10717761,
@@ -18626,7 +18632,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10705756,
@@ -18709,7 +18716,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10269619,
@@ -18819,7 +18827,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10269146,
@@ -18931,7 +18940,8 @@
           "climbJoineryPackId": 10728783,
           "optionalPackId": 9969241,
           "porterToolboxPackId": 10226368,
-          "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21"
+          "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10268579,
@@ -19155,7 +19165,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10266826,
@@ -19254,7 +19265,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10256707,
@@ -19359,7 +19371,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10254387,
@@ -19464,7 +19477,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10228927,
@@ -19661,7 +19675,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10226483,
@@ -19724,7 +19739,8 @@
           "bundledWorkshopModules": [],
           "sharedWorkshopSourceId": 10226519,
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10226368,
@@ -19931,7 +19947,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10024496,
@@ -19994,7 +20011,8 @@
           "bundledWorkshopModules": [],
           "sharedWorkshopSourceId": 10225937,
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10023312,
@@ -20114,7 +20132,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10023252,
@@ -20178,7 +20197,8 @@
           "runtimeVersion": "Quilt Loader 0.30.2",
           "installGuide": "/mods/grand-workshop/#quilt-on-minecraft-1-21",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10018941,
@@ -20216,7 +20236,8 @@
           "runtimeVersion": "Forge 52.1.20",
           "sha256": "15d36f55270c86162f958d0b0fc409788f033a7959f35eed3d2a888d905be10c",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10018879,
@@ -20260,7 +20281,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10018637,
@@ -20395,7 +20417,8 @@
           ],
           "sourceFileId": 9983912,
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9982455,
@@ -20437,9 +20460,62 @@
           ],
           "compatibleModFileIds": [
             9854569,
-            10707256
+            10707256,
+            9127597,
+            9127605,
+            9127617,
+            9127628,
+            9127641,
+            9127655,
+            9127660,
+            9366577,
+            9366584,
+            9366591,
+            9366594,
+            9366596,
+            9366598,
+            9854571,
+            9972749
           ],
           "checkedCompanions": [
+            10707256,
+            9127597,
+            9127605,
+            9127617,
+            9127628,
+            9127641,
+            9127655,
+            9127660,
+            9366577,
+            9366584,
+            9366591,
+            9366594,
+            9366596,
+            9366598,
+            9854571,
+            9972749
+          ],
+          "germanRoutes": {
+            "9127597": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127597#use-german-names",
+            "9127605": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127605#use-german-names",
+            "9127617": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127617#use-german-names",
+            "9127628": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127628#use-german-names",
+            "9127641": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127641#use-german-names",
+            "9127655": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127655#use-german-names",
+            "9127660": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127660#use-german-names",
+            "9366577": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9366577#use-german-names",
+            "9366584": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9366584#use-german-names",
+            "9366591": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9366591#use-german-names",
+            "9366594": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9366594#use-german-names",
+            "9366596": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9366596#use-german-names",
+            "9366598": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9366598#use-german-names",
+            "9854569": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854569#use-german-names",
+            "9854571": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854571#use-german-names",
+            "9969179": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9969179#use-german-names",
+            "9972749": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9972749#use-german-names",
+            "10707256": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10707256#use-german-names"
+          },
+          "seatFallback": [
             10707256
           ]
         },
@@ -20451,12 +20527,26 @@
           "date": "2026-12-03T03:47:17.243Z",
           "bytes": 11324,
           "gameVersions": [
-            "1.20.1",
+            "26.3",
+            "26.2",
+            "26.1.2",
+            "26.1",
+            "1.21.11",
+            "1.21.8",
+            "1.21.7",
+            "1.21.6",
+            "1.21.4",
             "1.21.1",
-            "26.3"
+            "1.21",
+            "1.20.4",
+            "1.20.3",
+            "1.20.1"
           ],
           "loaders": [
-            "Fabric"
+            "Fabric",
+            "Forge",
+            "NeoForge",
+            "Quilt"
           ],
           "java": [],
           "environments": [
@@ -20499,12 +20589,860 @@
             9861917,
             10730380,
             10717761,
-            10268495
+            10268495,
+            8907285,
+            8907384,
+            8907872,
+            8908049,
+            8908188,
+            8908233,
+            8908415,
+            8908701,
+            8909158,
+            8909286,
+            8909307,
+            8909449,
+            8909908,
+            8910554,
+            9061072,
+            9061324,
+            9061352,
+            9061379,
+            9061406,
+            9061425,
+            9061464,
+            9061532,
+            9126874,
+            9126878,
+            9126881,
+            9126883,
+            9126886,
+            9126889,
+            9126893,
+            9126894,
+            9126899,
+            9126904,
+            9126908,
+            9126913,
+            9126916,
+            9126920,
+            9126925,
+            9126927,
+            9126934,
+            9126937,
+            9126940,
+            9126947,
+            9127142,
+            9127147,
+            9127153,
+            9127156,
+            9127169,
+            9127175,
+            9127177,
+            9127180,
+            9127183,
+            9127189,
+            9127198,
+            9127200,
+            9127203,
+            9127208,
+            9127287,
+            9127296,
+            9127298,
+            9127300,
+            9127303,
+            9127308,
+            9127408,
+            9127422,
+            9127425,
+            9127436,
+            9127439,
+            9127446,
+            9127450,
+            9127479,
+            9127486,
+            9127493,
+            9127495,
+            9127501,
+            9127505,
+            9127513,
+            9127722,
+            9127724,
+            9127731,
+            9127740,
+            9127765,
+            9127792,
+            9127808,
+            9127836,
+            9127843,
+            9127858,
+            9127870,
+            9127878,
+            9127882,
+            9127888,
+            9127897,
+            9127930,
+            9127942,
+            9127955,
+            9127962,
+            9127969,
+            9127973,
+            9127979,
+            9127987,
+            9127990,
+            9127996,
+            9128004,
+            9128010,
+            9128012,
+            9355025,
+            9355054,
+            9355064,
+            9355069,
+            9355072,
+            9355074,
+            9355291,
+            9355300,
+            9364497,
+            9364500,
+            9364502,
+            9364508,
+            9364749,
+            9364761,
+            9364773,
+            9364781,
+            9364795,
+            9364813,
+            9364942,
+            9364943,
+            9365490,
+            9365497,
+            9748126,
+            9748130,
+            9854467,
+            9854489,
+            9854533,
+            9854534,
+            9854561,
+            9854565,
+            9854599,
+            9854600,
+            9854602,
+            9854603,
+            9854605,
+            9854608,
+            9854609,
+            9854610,
+            9854613,
+            9854616,
+            9854617,
+            9854618,
+            9854620,
+            9854621,
+            9855369,
+            9855371,
+            9855933,
+            9855934,
+            9857558,
+            9857577,
+            9858219,
+            9858236,
+            9858853,
+            9858867,
+            9861459,
+            9861462,
+            9861782,
+            9861784,
+            9861916,
+            9862211,
+            9862212,
+            9862213,
+            9966971,
+            9967047,
+            9967530,
+            9968235,
+            9968410,
+            9968887,
+            9968893,
+            9968896,
+            9969021,
+            9969131,
+            9969159,
+            9969171,
+            9969181,
+            9969186,
+            9969187,
+            9969188,
+            9969190,
+            9971143,
+            9971993,
+            9972681,
+            9972697,
+            9972723,
+            9972729,
+            9972751,
+            9972762,
+            9972767,
+            9972813,
+            9972818,
+            9972823,
+            9972830,
+            9973887,
+            9973951,
+            9974695,
+            9974713,
+            9975842,
+            9975843,
+            9977247,
+            9977827,
+            9979256,
+            9982022,
+            9982035,
+            9983805,
+            9983898,
+            9984873,
+            9984923,
+            9985017,
+            9985136,
+            10001303,
+            10009972,
+            10018428,
+            10018879,
+            10018941,
+            10023252,
+            10023312,
+            10024496,
+            10024511,
+            10226483,
+            10226494,
+            10245366,
+            10245542,
+            10246584,
+            10249208,
+            10250822,
+            10253738,
+            10256652,
+            10258100,
+            10259178,
+            10260031,
+            10265931,
+            10265934,
+            10266772,
+            10268003,
+            10269135,
+            10269615,
+            10705756,
+            10705772,
+            10717763,
+            10722646,
+            10729746,
+            10729747,
+            10730382,
+            10730384
           ],
           "checkedCompanions": [
             10717761,
             10268495,
-            10730380
+            10730380,
+            8907285,
+            8907384,
+            8907872,
+            8908049,
+            8908188,
+            8908233,
+            8908415,
+            8908701,
+            8909158,
+            8909286,
+            8909307,
+            8909449,
+            8909908,
+            8910554,
+            9061072,
+            9061324,
+            9061352,
+            9061379,
+            9061406,
+            9061425,
+            9061464,
+            9061532,
+            9126874,
+            9126878,
+            9126881,
+            9126883,
+            9126886,
+            9126889,
+            9126893,
+            9126894,
+            9126899,
+            9126904,
+            9126908,
+            9126913,
+            9126916,
+            9126920,
+            9126925,
+            9126927,
+            9126934,
+            9126937,
+            9126940,
+            9126947,
+            9127142,
+            9127147,
+            9127153,
+            9127156,
+            9127169,
+            9127175,
+            9127177,
+            9127180,
+            9127183,
+            9127189,
+            9127198,
+            9127200,
+            9127203,
+            9127208,
+            9127287,
+            9127296,
+            9127298,
+            9127300,
+            9127303,
+            9127308,
+            9127408,
+            9127422,
+            9127425,
+            9127436,
+            9127439,
+            9127446,
+            9127450,
+            9127479,
+            9127486,
+            9127493,
+            9127495,
+            9127501,
+            9127505,
+            9127513,
+            9127722,
+            9127724,
+            9127731,
+            9127740,
+            9127765,
+            9127792,
+            9127808,
+            9127836,
+            9127843,
+            9127858,
+            9127870,
+            9127878,
+            9127882,
+            9127888,
+            9127897,
+            9127930,
+            9127942,
+            9127955,
+            9127962,
+            9127969,
+            9127973,
+            9127979,
+            9127987,
+            9127990,
+            9127996,
+            9128004,
+            9128010,
+            9128012,
+            9355025,
+            9355054,
+            9355064,
+            9355069,
+            9355072,
+            9355074,
+            9355291,
+            9355300,
+            9364497,
+            9364500,
+            9364502,
+            9364508,
+            9364749,
+            9364761,
+            9364773,
+            9364781,
+            9364795,
+            9364813,
+            9364942,
+            9364943,
+            9365490,
+            9365497,
+            9748126,
+            9748130,
+            9854467,
+            9854489,
+            9854533,
+            9854534,
+            9854561,
+            9854565,
+            9854599,
+            9854600,
+            9854602,
+            9854603,
+            9854605,
+            9854608,
+            9854609,
+            9854610,
+            9854613,
+            9854616,
+            9854617,
+            9854618,
+            9854620,
+            9854621,
+            9855369,
+            9855371,
+            9855933,
+            9855934,
+            9857558,
+            9857577,
+            9858219,
+            9858236,
+            9858853,
+            9858867,
+            9861459,
+            9861462,
+            9861782,
+            9861784,
+            9861916,
+            9862211,
+            9862212,
+            9862213,
+            9966971,
+            9967047,
+            9967530,
+            9968235,
+            9968410,
+            9968887,
+            9968893,
+            9968896,
+            9969021,
+            9969131,
+            9969159,
+            9969171,
+            9969181,
+            9969186,
+            9969187,
+            9969188,
+            9969190,
+            9971143,
+            9971993,
+            9972681,
+            9972697,
+            9972723,
+            9972729,
+            9972751,
+            9972762,
+            9972767,
+            9972813,
+            9972818,
+            9972823,
+            9972830,
+            9973887,
+            9973951,
+            9974695,
+            9974713,
+            9975842,
+            9975843,
+            9977247,
+            9977827,
+            9979256,
+            9982022,
+            9982035,
+            9983805,
+            9983898,
+            9984873,
+            9984923,
+            9985017,
+            9985136,
+            10001303,
+            10009972,
+            10018428,
+            10018879,
+            10018941,
+            10023252,
+            10023312,
+            10024496,
+            10024511,
+            10226483,
+            10226494,
+            10245366,
+            10245542,
+            10246584,
+            10249208,
+            10250822,
+            10253738,
+            10256652,
+            10258100,
+            10259178,
+            10260031,
+            10265931,
+            10265934,
+            10266772,
+            10268003,
+            10269135,
+            10269615,
+            10705756,
+            10705772,
+            10717763,
+            10722646,
+            10729746,
+            10729747,
+            10730382,
+            10730384
+          ],
+          "checkedPlatforms": [
+            [
+              "1.20.1",
+              "Forge"
+            ],
+            [
+              "1.20.1",
+              "Quilt"
+            ],
+            [
+              "1.20.3",
+              "Fabric"
+            ],
+            [
+              "1.20.4",
+              "Fabric"
+            ],
+            [
+              "1.21",
+              "Fabric"
+            ],
+            [
+              "1.21",
+              "Forge"
+            ],
+            [
+              "1.21",
+              "NeoForge"
+            ],
+            [
+              "1.21",
+              "Quilt"
+            ],
+            [
+              "1.21.1",
+              "Forge"
+            ],
+            [
+              "1.21.1",
+              "NeoForge"
+            ],
+            [
+              "1.21.1",
+              "Quilt"
+            ],
+            [
+              "1.21.4",
+              "Fabric"
+            ],
+            [
+              "1.21.6",
+              "Fabric"
+            ],
+            [
+              "1.21.7",
+              "Fabric"
+            ],
+            [
+              "1.21.8",
+              "Fabric"
+            ],
+            [
+              "1.21.11",
+              "Fabric"
+            ],
+            [
+              "26.1",
+              "Fabric"
+            ],
+            [
+              "26.1.2",
+              "Fabric"
+            ],
+            [
+              "26.2",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "NeoForge"
+            ]
+          ],
+          "germanRoutes": {
+            "8907285": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=8907285#use-german-names",
+            "8907384": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=8907384#use-german-names",
+            "8907872": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=8907872#use-german-names",
+            "8908049": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=8908049#use-german-names",
+            "8908188": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=8908188#use-german-names",
+            "8908233": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=8908233#use-german-names",
+            "8908415": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=8908415#use-german-names",
+            "8908701": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=8908701#use-german-names",
+            "8909158": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=8909158#use-german-names",
+            "8909286": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=8909286#use-german-names",
+            "8909307": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=8909307#use-german-names",
+            "8909449": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=8909449#use-german-names",
+            "8909908": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=8909908#use-german-names",
+            "8910554": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=8910554#use-german-names",
+            "8910639": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=8910639#use-german-names",
+            "9061072": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9061072#use-german-names",
+            "9061324": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9061324#use-german-names",
+            "9061352": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9061352#use-german-names",
+            "9061379": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9061379#use-german-names",
+            "9061406": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9061406#use-german-names",
+            "9061425": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9061425#use-german-names",
+            "9061464": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9061464#use-german-names",
+            "9061532": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9061532#use-german-names",
+            "9126874": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9126874#use-german-names",
+            "9126878": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9126878#use-german-names",
+            "9126881": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9126881#use-german-names",
+            "9126883": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9126883#use-german-names",
+            "9126886": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9126886#use-german-names",
+            "9126889": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9126889#use-german-names",
+            "9126893": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9126893#use-german-names",
+            "9126894": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9126894#use-german-names",
+            "9126899": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9126899#use-german-names",
+            "9126904": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9126904#use-german-names",
+            "9126908": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9126908#use-german-names",
+            "9126913": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9126913#use-german-names",
+            "9126916": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9126916#use-german-names",
+            "9126920": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9126920#use-german-names",
+            "9126925": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9126925#use-german-names",
+            "9126927": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9126927#use-german-names",
+            "9126934": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9126934#use-german-names",
+            "9126937": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9126937#use-german-names",
+            "9126940": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9126940#use-german-names",
+            "9126947": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9126947#use-german-names",
+            "9127142": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127142#use-german-names",
+            "9127147": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127147#use-german-names",
+            "9127153": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127153#use-german-names",
+            "9127156": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127156#use-german-names",
+            "9127169": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127169#use-german-names",
+            "9127175": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127175#use-german-names",
+            "9127177": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127177#use-german-names",
+            "9127180": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127180#use-german-names",
+            "9127183": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127183#use-german-names",
+            "9127189": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127189#use-german-names",
+            "9127198": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127198#use-german-names",
+            "9127200": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127200#use-german-names",
+            "9127203": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127203#use-german-names",
+            "9127208": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127208#use-german-names",
+            "9127287": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127287#use-german-names",
+            "9127296": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127296#use-german-names",
+            "9127298": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127298#use-german-names",
+            "9127300": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127300#use-german-names",
+            "9127303": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127303#use-german-names",
+            "9127308": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127308#use-german-names",
+            "9127408": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127408#use-german-names",
+            "9127422": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127422#use-german-names",
+            "9127425": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127425#use-german-names",
+            "9127436": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127436#use-german-names",
+            "9127439": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127439#use-german-names",
+            "9127446": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127446#use-german-names",
+            "9127450": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127450#use-german-names",
+            "9127479": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127479#use-german-names",
+            "9127486": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127486#use-german-names",
+            "9127493": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127493#use-german-names",
+            "9127495": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127495#use-german-names",
+            "9127501": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127501#use-german-names",
+            "9127505": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127505#use-german-names",
+            "9127513": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127513#use-german-names",
+            "9127722": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127722#use-german-names",
+            "9127724": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127724#use-german-names",
+            "9127731": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127731#use-german-names",
+            "9127740": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127740#use-german-names",
+            "9127765": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127765#use-german-names",
+            "9127792": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127792#use-german-names",
+            "9127808": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127808#use-german-names",
+            "9127836": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127836#use-german-names",
+            "9127843": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127843#use-german-names",
+            "9127858": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127858#use-german-names",
+            "9127870": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127870#use-german-names",
+            "9127878": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127878#use-german-names",
+            "9127882": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127882#use-german-names",
+            "9127888": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127888#use-german-names",
+            "9127897": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127897#use-german-names",
+            "9127930": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127930#use-german-names",
+            "9127942": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127942#use-german-names",
+            "9127955": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127955#use-german-names",
+            "9127962": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127962#use-german-names",
+            "9127969": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127969#use-german-names",
+            "9127973": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127973#use-german-names",
+            "9127979": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127979#use-german-names",
+            "9127987": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127987#use-german-names",
+            "9127990": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127990#use-german-names",
+            "9127996": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9127996#use-german-names",
+            "9128004": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9128004#use-german-names",
+            "9128010": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9128010#use-german-names",
+            "9128012": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9128012#use-german-names",
+            "9355025": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9355025#use-german-names",
+            "9355054": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9355054#use-german-names",
+            "9355064": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9355064#use-german-names",
+            "9355069": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9355069#use-german-names",
+            "9355072": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9355072#use-german-names",
+            "9355074": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9355074#use-german-names",
+            "9355291": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9355291#use-german-names",
+            "9355300": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9355300#use-german-names",
+            "9364497": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9364497#use-german-names",
+            "9364500": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9364500#use-german-names",
+            "9364502": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9364502#use-german-names",
+            "9364508": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9364508#use-german-names",
+            "9364749": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9364749#use-german-names",
+            "9364761": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9364761#use-german-names",
+            "9364773": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9364773#use-german-names",
+            "9364781": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9364781#use-german-names",
+            "9364795": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9364795#use-german-names",
+            "9364813": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9364813#use-german-names",
+            "9364942": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9364942#use-german-names",
+            "9364943": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9364943#use-german-names",
+            "9365490": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9365490#use-german-names",
+            "9365497": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9365497#use-german-names",
+            "9748126": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9748126#use-german-names",
+            "9748130": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9748130#use-german-names",
+            "9854467": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854467#use-german-names",
+            "9854489": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854489#use-german-names",
+            "9854533": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854533#use-german-names",
+            "9854534": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854534#use-german-names",
+            "9854549": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854549#use-german-names",
+            "9854559": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854559#use-german-names",
+            "9854561": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854561#use-german-names",
+            "9854564": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854564#use-german-names",
+            "9854565": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854565#use-german-names",
+            "9854599": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854599#use-german-names",
+            "9854600": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854600#use-german-names",
+            "9854602": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854602#use-german-names",
+            "9854603": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854603#use-german-names",
+            "9854605": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854605#use-german-names",
+            "9854608": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854608#use-german-names",
+            "9854609": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854609#use-german-names",
+            "9854610": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854610#use-german-names",
+            "9854613": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854613#use-german-names",
+            "9854616": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854616#use-german-names",
+            "9854617": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854617#use-german-names",
+            "9854618": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854618#use-german-names",
+            "9854620": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854620#use-german-names",
+            "9854621": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9854621#use-german-names",
+            "9855369": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9855369#use-german-names",
+            "9855371": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9855371#use-german-names",
+            "9855933": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9855933#use-german-names",
+            "9855934": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9855934#use-german-names",
+            "9857558": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9857558#use-german-names",
+            "9857577": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9857577#use-german-names",
+            "9858219": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9858219#use-german-names",
+            "9858236": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9858236#use-german-names",
+            "9858853": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9858853#use-german-names",
+            "9858867": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9858867#use-german-names",
+            "9861459": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9861459#use-german-names",
+            "9861462": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9861462#use-german-names",
+            "9861782": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9861782#use-german-names",
+            "9861784": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9861784#use-german-names",
+            "9861916": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9861916#use-german-names",
+            "9861917": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9861917#use-german-names",
+            "9862211": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9862211#use-german-names",
+            "9862212": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9862212#use-german-names",
+            "9862213": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9862213#use-german-names",
+            "9966229": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9966229#use-german-names",
+            "9966971": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9966971#use-german-names",
+            "9967047": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9967047#use-german-names",
+            "9967528": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9967528#use-german-names",
+            "9967530": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9967530#use-german-names",
+            "9968235": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9968235#use-german-names",
+            "9968410": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9968410#use-german-names",
+            "9968887": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9968887#use-german-names",
+            "9968893": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9968893#use-german-names",
+            "9968896": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9968896#use-german-names",
+            "9969015": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9969015#use-german-names",
+            "9969021": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9969021#use-german-names",
+            "9969126": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9969126#use-german-names",
+            "9969131": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9969131#use-german-names",
+            "9969159": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9969159#use-german-names",
+            "9969171": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9969171#use-german-names",
+            "9969181": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9969181#use-german-names",
+            "9969186": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9969186#use-german-names",
+            "9969187": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9969187#use-german-names",
+            "9969188": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9969188#use-german-names",
+            "9969190": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9969190#use-german-names",
+            "9971143": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9971143#use-german-names",
+            "9971294": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9971294#use-german-names",
+            "9971993": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9971993#use-german-names",
+            "9972681": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9972681#use-german-names",
+            "9972697": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9972697#use-german-names",
+            "9972723": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9972723#use-german-names",
+            "9972729": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9972729#use-german-names",
+            "9972751": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9972751#use-german-names",
+            "9972762": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9972762#use-german-names",
+            "9972767": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9972767#use-german-names",
+            "9972813": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9972813#use-german-names",
+            "9972818": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9972818#use-german-names",
+            "9972823": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9972823#use-german-names",
+            "9972830": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9972830#use-german-names",
+            "9973887": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9973887#use-german-names",
+            "9973951": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9973951#use-german-names",
+            "9974695": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9974695#use-german-names",
+            "9974713": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9974713#use-german-names",
+            "9974898": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9974898#use-german-names",
+            "9974900": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9974900#use-german-names",
+            "9975842": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9975842#use-german-names",
+            "9975843": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9975843#use-german-names",
+            "9977247": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9977247#use-german-names",
+            "9977827": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9977827#use-german-names",
+            "9978345": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9978345#use-german-names",
+            "9979256": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9979256#use-german-names",
+            "9982022": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9982022#use-german-names",
+            "9982035": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9982035#use-german-names",
+            "9983805": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9983805#use-german-names",
+            "9983898": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9983898#use-german-names",
+            "9984873": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9984873#use-german-names",
+            "9984923": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9984923#use-german-names",
+            "9985017": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9985017#use-german-names",
+            "9985136": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=9985136#use-german-names",
+            "10001303": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10001303#use-german-names",
+            "10009972": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10009972#use-german-names",
+            "10018428": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10018428#use-german-names",
+            "10018879": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10018879#use-german-names",
+            "10018941": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10018941#use-german-names",
+            "10023252": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10023252#use-german-names",
+            "10023312": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10023312#use-german-names",
+            "10024496": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10024496#use-german-names",
+            "10024511": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10024511#use-german-names",
+            "10226483": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10226483#use-german-names",
+            "10226494": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10226494#use-german-names",
+            "10245366": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10245366#use-german-names",
+            "10245542": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10245542#use-german-names",
+            "10246584": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10246584#use-german-names",
+            "10249208": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10249208#use-german-names",
+            "10250822": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10250822#use-german-names",
+            "10253738": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10253738#use-german-names",
+            "10256652": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10256652#use-german-names",
+            "10258100": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10258100#use-german-names",
+            "10259178": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10259178#use-german-names",
+            "10260031": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10260031#use-german-names",
+            "10265931": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10265931#use-german-names",
+            "10265934": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10265934#use-german-names",
+            "10266772": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10266772#use-german-names",
+            "10268003": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10268003#use-german-names",
+            "10268495": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10268495#use-german-names",
+            "10269135": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10269135#use-german-names",
+            "10269615": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10269615#use-german-names",
+            "10705756": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10705756#use-german-names",
+            "10705772": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10705772#use-german-names",
+            "10717761": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10717761#use-german-names",
+            "10717763": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10717763#use-german-names",
+            "10722646": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10722646#use-german-names",
+            "10729746": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10729746#use-german-names",
+            "10729747": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10729747#use-german-names",
+            "10730380": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10730380#use-german-names",
+            "10730382": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10730382#use-german-names",
+            "10730384": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile=10730384#use-german-names"
+          },
+          "seatFallback": [
+            10705756,
+            10705772
           ]
         },
         {
@@ -20760,7 +21698,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9969375,
@@ -21420,7 +22359,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9969188,
@@ -21474,7 +22414,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9969187,
@@ -21530,7 +22471,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9969186,
@@ -21584,7 +22526,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9969181,
@@ -21638,7 +22581,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9969179,
@@ -21747,7 +22691,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9969159,
@@ -21801,7 +22746,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9969131,
@@ -21857,7 +22803,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9969126,
@@ -21966,7 +22913,8 @@
           "grainGlazePackId": 10726883,
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
-          "climbJoineryPackId": 10728783
+          "climbJoineryPackId": 10728783,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9969015,
@@ -22076,7 +23024,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9968893,
@@ -22129,7 +23078,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9968887,
@@ -22173,7 +23123,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9968410,
@@ -22217,7 +23168,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9968235,
@@ -22261,7 +23213,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9967530,
@@ -22305,7 +23258,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9967528,
@@ -22458,7 +23412,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9861784,
@@ -22500,7 +23455,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9861782,
@@ -22537,7 +23493,8 @@
           "edition": "Core",
           "runtimeVersion": "NeoForge 26.3.0.118",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9861462,
@@ -22576,7 +23533,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9861459,
@@ -22610,7 +23568,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9858867,
@@ -22652,7 +23611,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9858853,
@@ -22690,7 +23650,8 @@
           "edition": "Core",
           "runtimeVersion": "Forge 47.4.28",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9858236,
@@ -22732,7 +23693,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9858219,
@@ -22770,7 +23732,8 @@
           "edition": "Core",
           "runtimeVersion": "Forge 52.1.20",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9857577,
@@ -22807,7 +23770,8 @@
           "edition": "Core",
           "runtimeVersion": "NeoForge 21.1.267",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9857558,
@@ -22849,7 +23813,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9855934,
@@ -22898,7 +23863,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9855933,
@@ -22947,7 +23913,8 @@
           "runtimeVersion": "Quilt Loader 0.30.2",
           "workshopCoreLibraryId": 8786256,
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9855371,
@@ -22996,7 +23963,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9855369,
@@ -23045,7 +24013,8 @@
           "runtimeVersion": "Quilt Loader 0.30.2",
           "workshopCoreLibraryId": 5955603,
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9854621,
@@ -23094,7 +24063,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9854620,
@@ -23142,7 +24112,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "workshopCoreLibraryId": 6720807,
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9854618,
@@ -23191,7 +24162,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9854617,
@@ -23239,7 +24211,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "workshopCoreLibraryId": 6863303,
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9854616,
@@ -23288,7 +24261,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9854613,
@@ -23336,7 +24310,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "workshopCoreLibraryId": 4905493,
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9854610,
@@ -23385,7 +24360,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9854609,
@@ -23433,7 +24409,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "workshopCoreLibraryId": 7853579,
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9854608,
@@ -23482,7 +24459,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9854605,
@@ -23530,7 +24508,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "workshopCoreLibraryId": 6674317,
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9854603,
@@ -23579,7 +24558,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9854602,
@@ -23627,7 +24607,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "workshopCoreLibraryId": 8831744,
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9854600,
@@ -23676,7 +24657,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9854599,
@@ -23724,7 +24706,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "workshopCoreLibraryId": 5605482,
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9854571,
@@ -23773,7 +24756,8 @@
           "toolJointsPackId": 10728273,
           "fieldToolsPackId": 10728272,
           "climbJoineryPackId": 10728785,
-          "optionalPackId": 9969375
+          "optionalPackId": 9969375,
+          "germanNamesPackId": 9982455
         },
         {
           "id": 9854569,
@@ -23871,7 +24855,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9854564,
@@ -23969,7 +24954,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9854559,
@@ -24067,7 +25053,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9854533,
@@ -24115,7 +25102,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "workshopCoreLibraryId": 8913446,
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9854489,
@@ -24164,7 +25152,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9854467,
@@ -24212,7 +25201,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "workshopCoreLibraryId": 8525513,
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9748130,
@@ -24258,7 +25248,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9748126,
@@ -24299,7 +25290,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9366584,
@@ -24340,7 +25332,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726881,
-          "toolJointsPackId": 10728273
+          "toolJointsPackId": 10728273,
+          "germanNamesPackId": 9982455
         },
         {
           "id": 9366577,
@@ -24386,7 +25379,8 @@
           "toolJointsPackId": 10728273,
           "fieldToolsPackId": 10728272,
           "climbJoineryPackId": 10728785,
-          "optionalPackId": 9969375
+          "optionalPackId": 9969375,
+          "germanNamesPackId": 9982455
         },
         {
           "id": 9365497,
@@ -24427,7 +25421,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9365490,
@@ -24473,7 +25468,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9364943,
@@ -24514,7 +25510,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9364942,
@@ -24560,7 +25557,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9364761,
@@ -24607,7 +25605,8 @@
           "edition": "Core",
           "runtimeVersion": "Fabric Loader 0.19.5",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9364749,
@@ -24653,7 +25652,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9355300,
@@ -24694,7 +25694,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9355291,
@@ -24740,7 +25741,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9355054,
@@ -24781,7 +25783,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9355025,
@@ -24827,7 +25830,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127987,
@@ -24868,7 +25872,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127979,
@@ -24914,7 +25919,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127930,
@@ -24955,7 +25961,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127897,
@@ -25001,7 +26008,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127843,
@@ -25042,7 +26050,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127836,
@@ -25088,7 +26097,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127724,
@@ -25129,7 +26139,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127722,
@@ -25175,7 +26186,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127605,
@@ -25216,7 +26228,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726881,
-          "toolJointsPackId": 10728273
+          "toolJointsPackId": 10728273,
+          "germanNamesPackId": 9982455
         },
         {
           "id": 9127597,
@@ -25262,7 +26275,8 @@
           "toolJointsPackId": 10728273,
           "fieldToolsPackId": 10728272,
           "climbJoineryPackId": 10728785,
-          "optionalPackId": 9969375
+          "optionalPackId": 9969375,
+          "germanNamesPackId": 9982455
         },
         {
           "id": 9127436,
@@ -25303,7 +26317,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127425,
@@ -25349,7 +26364,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127422,
@@ -25390,7 +26406,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127408,
@@ -25436,7 +26453,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127308,
@@ -25477,7 +26495,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127303,
@@ -25523,7 +26542,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127300,
@@ -25564,7 +26584,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127298,
@@ -25610,7 +26631,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127296,
@@ -25651,7 +26673,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127287,
@@ -25697,7 +26720,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127156,
@@ -25738,7 +26762,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127153,
@@ -25784,7 +26809,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127147,
@@ -25825,7 +26851,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127142,
@@ -25871,7 +26898,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9061532,
@@ -25912,7 +26940,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9061464,
@@ -25953,7 +26982,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9061425,
@@ -25994,7 +27024,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9061406,
@@ -26035,7 +27066,8 @@
           ],
           "edition": "Core",
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9061379,
@@ -26081,7 +27113,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9061352,
@@ -26127,7 +27160,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9061324,
@@ -26173,7 +27207,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9061072,
@@ -26219,7 +27254,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 8910554,
@@ -26265,7 +27301,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 8909908,
@@ -26311,7 +27348,8 @@
           "fieldToolsPackId": 10728274,
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 8909449,
@@ -26351,7 +27389,8 @@
             "26.3"
           ],
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 8909286,
@@ -26391,7 +27430,8 @@
             "26.3"
           ],
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 8909158,
@@ -26431,7 +27471,8 @@
             "26.3"
           ],
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 8908701,
@@ -26471,7 +27512,8 @@
             "26.3"
           ],
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 8908415,
@@ -26511,7 +27553,8 @@
             "26.3"
           ],
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 8908188,
@@ -26551,7 +27594,8 @@
             "26.3"
           ],
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 8908049,
@@ -26591,7 +27635,8 @@
             "26.3"
           ],
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 8907872,
@@ -26631,7 +27676,8 @@
             "26.3"
           ],
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 8907285,
@@ -26671,7 +27717,8 @@
             "26.3"
           ],
           "grainGlazePackId": 10726883,
-          "toolJointsPackId": 10728271
+          "toolJointsPackId": 10728271,
+          "germanNamesPackId": 9982383
         }
       ]
     },
@@ -26775,7 +27822,8 @@
             "sha256": "240112616ba29c1752ad2a101a8b27edd5182f8cbef55958c3e9695c07b2dc07"
           },
           "runtimeVersion": "Forge 47.4.28",
-          "atelierForge1201": true
+          "atelierForge1201": true,
+          "germanClientPack": 9982383
         },
         {
           "id": 9974950,
@@ -26903,7 +27951,8 @@
             9974950
           ],
           "runtimeVersion": "NeoForge 21.1.267",
-          "atelier1211": true
+          "atelier1211": true,
+          "germanClientPack": 9982383
         },
         {
           "id": 9974898,
@@ -26954,7 +28003,8 @@
             9974942
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
-          "atelier1211": true
+          "atelier1211": true,
+          "germanClientPack": 9982383
         },
         {
           "id": 9972083,
@@ -27048,7 +28098,8 @@
           "serverPackIds": [
             9972083
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5"
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "germanClientPack": 9982383
         },
         {
           "id": 9966229,
@@ -27095,7 +28146,8 @@
             "Fabric",
             "26.3"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5"
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "germanClientPack": 9982383
         },
         {
           "id": 9854549,
@@ -27142,7 +28194,8 @@
             "Fabric",
             "26.3"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5"
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "germanClientPack": 9982383
         },
         {
           "id": 8910639,
@@ -27189,7 +28242,8 @@
             "Fabric",
             "26.3"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5"
+          "runtimeVersion": "Fabric Loader 0.19.5",
+          "germanClientPack": 9982383
         }
       ]
     },
@@ -27279,7 +28333,8 @@
           "runtimeVersion": "NeoForge 21.0.167",
           "workshopAddonNeo121": "companions",
           "installGuide": "/mods/grand-workshop-companions/#neoforge-1-21-installation",
-          "sourceFileId": 10265949
+          "sourceFileId": 10265949,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10250841,
@@ -27365,7 +28420,8 @@
           "quiltWorkshop121": "companions",
           "sourceFileId": 10250841,
           "runtimeVersion": "Quilt Loader 0.30.2",
-          "installGuide": "/mods/grand-workshop-companions/#quilt-1-21-installation"
+          "installGuide": "/mods/grand-workshop-companions/#quilt-1-21-installation",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10018575,
@@ -27441,7 +28497,8 @@
           "sourceFileId": 10018575,
           "signedEditableSourceId": 10018575,
           "optionalPackId": 10018637,
-          "toolboxGuide": "/mods/grand-workshop-companions/#porter-toolbox-forge-1-20-1"
+          "toolboxGuide": "/mods/grand-workshop-companions/#porter-toolbox-forge-1-20-1",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9366591,
@@ -27494,7 +28551,8 @@
             "1.19.2",
             "Server"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982455
         },
         {
           "id": 9364773,
@@ -27547,7 +28605,8 @@
             "1.20.1",
             "Server"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9364497,
@@ -27600,7 +28659,8 @@
             "1.20.3",
             "Server"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9355064,
@@ -27653,7 +28713,8 @@
             "1.20.4",
             "Server"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127990,
@@ -27706,7 +28767,8 @@
             "Server",
             "26.1"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127942,
@@ -27759,7 +28821,8 @@
             "Server",
             "26.1.2"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127858,
@@ -27810,7 +28873,8 @@
             "Server",
             "26.2"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127731,
@@ -27863,7 +28927,8 @@
             "Server",
             "26.3"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127617,
@@ -27907,7 +28972,8 @@
             "Fabric",
             "1.19.2",
             "Server"
-          ]
+          ],
+          "germanNamesPackId": 9982455
         },
         {
           "id": 9127446,
@@ -27951,7 +29017,8 @@
             "Fabric",
             "1.20.4",
             "Server"
-          ]
+          ],
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127439,
@@ -27995,7 +29062,8 @@
             "Fabric",
             "1.20.3",
             "Server"
-          ]
+          ],
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127175,
@@ -28048,7 +29116,8 @@
             "1.21.6",
             "Server"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127169,
@@ -28101,7 +29170,8 @@
             "1.21.4",
             "Server"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9126883,
@@ -28145,7 +29215,8 @@
             "Fabric",
             "1.20.1",
             "Server"
-          ]
+          ],
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9126881,
@@ -28199,7 +29270,8 @@
             "Server"
           ],
           "optionalPackId": 10226368,
-          "toolboxGuide": "/mods/grand-workshop-companions/#porter-toolbox-1-21"
+          "toolboxGuide": "/mods/grand-workshop-companions/#porter-toolbox-1-21",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9126878,
@@ -28253,7 +29325,8 @@
             "Server"
           ],
           "optionalPackId": 10226368,
-          "toolboxGuide": "/mods/grand-workshop-companions/#porter-toolbox-1-21"
+          "toolboxGuide": "/mods/grand-workshop-companions/#porter-toolbox-1-21",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9126874,
@@ -28307,7 +29380,8 @@
             "1.21.11"
           ],
           "optionalPackId": 10228927,
-          "toolboxGuide": "/mods/grand-workshop-companions/#porter-toolbox-1-21-11"
+          "toolboxGuide": "/mods/grand-workshop-companions/#porter-toolbox-1-21-11",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 8907384,
@@ -28351,7 +29425,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "germanNamesPackId": 9982383
         }
       ]
     },
@@ -28885,7 +29960,8 @@
           "installGuide": "/mods/grand-workshop-cultivation/#neoforge-1-21-installation",
           "cultivationNeo121": true,
           "sourceFileId": 10259193,
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10245373,
@@ -28972,7 +30048,8 @@
           "sourceFileId": 10245373,
           "runtimeVersion": "Quilt Loader 0.30.2",
           "installGuide": "/mods/grand-workshop-cultivation/#quilt-1-21-installation",
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9983809,
@@ -29051,7 +30128,8 @@
           "optionalPackId": 9975969,
           "sourceFileId": 9983809,
           "previousCompatibleCoreFileId": 9858853,
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9977258,
@@ -29136,7 +30214,8 @@
           "standaloneCultivationCore": 9855369,
           "sourceFileId": 9977258,
           "optionalPackId": 9975969,
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9975969,
@@ -29348,7 +30427,8 @@
           "standaloneCultivationCore": 9858219,
           "sourceFileId": 9975948,
           "optionalPackId": 9975968,
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9975842,
@@ -29397,7 +30477,8 @@
           "sourceFileId": 9975947,
           "optionalPackId": 9975969,
           "newerCultivationFileId": 9983805,
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9974726,
@@ -29510,7 +30591,8 @@
           "standaloneCultivationCore": 9855933,
           "sourceFileId": 9974726,
           "optionalPackId": 9975968,
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9974695,
@@ -29558,7 +30640,8 @@
           "standaloneCultivationCore": 9857577,
           "sourceFileId": 9974725,
           "optionalPackId": 9975968,
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9366594,
@@ -29613,7 +30696,8 @@
             "Server"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "fieldToolsPackId": 10728272
+          "fieldToolsPackId": 10728272,
+          "germanNamesPackId": 9982455
         },
         {
           "id": 9364781,
@@ -29669,7 +30753,8 @@
           "cultivationFabricCore": 9854559,
           "optionalPackId": 9975969,
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9364500,
@@ -29724,7 +30809,8 @@
             "Server"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9355069,
@@ -29779,7 +30865,8 @@
             "Server"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127996,
@@ -29834,7 +30921,8 @@
             "26.1"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127955,
@@ -29889,7 +30977,8 @@
             "26.1.2"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127870,
@@ -29944,7 +31033,8 @@
             "26.2"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127740,
@@ -29999,7 +31089,8 @@
             "26.3"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127628,
@@ -30038,7 +31129,8 @@
             "1.19.2",
             "Server"
           ],
-          "fieldToolsPackId": 10728272
+          "fieldToolsPackId": 10728272,
+          "germanNamesPackId": 9982455
         },
         {
           "id": 9127479,
@@ -30077,7 +31169,8 @@
             "1.20.4",
             "Server"
           ],
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127450,
@@ -30116,7 +31209,8 @@
             "1.20.3",
             "Server"
           ],
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127180,
@@ -30171,7 +31265,8 @@
             "Server"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127177,
@@ -30226,7 +31321,8 @@
             "Server"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9126894,
@@ -30265,7 +31361,8 @@
             "1.20.1",
             "Server"
           ],
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9126893,
@@ -30320,7 +31417,8 @@
             "Server"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9126889,
@@ -30376,7 +31474,8 @@
           "cultivationFabricCore": 9854564,
           "optionalPackId": 9975968,
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9126886,
@@ -30431,7 +31530,8 @@
             "1.21.11"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "fieldToolsPackId": 10728274
+          "fieldToolsPackId": 10728274,
+          "germanNamesPackId": 9982383
         }
       ]
     },
@@ -30994,7 +32094,8 @@
           "hearthworksNeo121": true,
           "sourceFileId": 10258144,
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10245546,
@@ -31082,7 +32183,8 @@
           "runtimeVersion": "Quilt Loader 0.30.2",
           "installGuide": "/mods/grand-workshop-hearthworks/#quilt-1-21-installation",
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10001508,
@@ -31164,7 +32266,8 @@
           "runtimeVersion": "Forge 47.4.28",
           "sourceFileId": 10001508,
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9973959,
@@ -31250,7 +32353,8 @@
           "standaloneQuiltCore": 9855933,
           "optionalPackId": 9969241,
           "sourceFileId": 9973959,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9973903,
@@ -31336,7 +32440,8 @@
           "standaloneQuiltCore": 9855369,
           "optionalPackId": 9969241,
           "sourceFileId": 9973903,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9972901,
@@ -31728,7 +32833,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9972823,
@@ -31784,7 +32890,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9972818,
@@ -31840,7 +32947,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9972813,
@@ -31896,7 +33004,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9972767,
@@ -31952,7 +33061,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9972762,
@@ -32008,7 +33118,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9972751,
@@ -32064,7 +33175,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9972749,
@@ -32120,7 +33232,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723721,
-          "optionalPackId": 9969375
+          "optionalPackId": 9969375,
+          "germanNamesPackId": 9982455
         },
         {
           "id": 9972729,
@@ -32176,7 +33289,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9972723,
@@ -32232,7 +33346,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9972697,
@@ -32288,7 +33403,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9972681,
@@ -32344,7 +33460,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5",
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9971999,
@@ -32419,7 +33536,8 @@
           "runtimeVersion": "Forge 52.1.20",
           "distinctApplianceRecipes": 16,
           "optionalPackId": 9969241,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9971146,
@@ -32494,7 +33612,8 @@
           "runtimeVersion": "NeoForge 21.1.267",
           "distinctApplianceRecipes": 16,
           "optionalPackId": 9969241,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9967053,
@@ -32578,7 +33697,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9966987,
@@ -32654,7 +33774,8 @@
           "distinctApplianceRecipes": 16,
           "optionalPackId": 9969241,
           "newerHearthworksFileId": 10001303,
-          "fireboxDoorsPackId": 10723723
+          "fireboxDoorsPackId": 10723723,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9862211,
@@ -32700,7 +33821,8 @@
             "26.3"
           ],
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9366596,
@@ -32748,7 +33870,8 @@
             "Server"
           ],
           "fireboxDoorsPackId": 10723721,
-          "optionalPackId": 9969375
+          "optionalPackId": 9969375,
+          "germanNamesPackId": 9982455
         },
         {
           "id": 9364795,
@@ -32796,7 +33919,8 @@
             "Server"
           ],
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9364502,
@@ -32844,7 +33968,8 @@
             "Server"
           ],
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9355072,
@@ -32892,7 +34017,8 @@
             "Server"
           ],
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9128004,
@@ -32940,7 +34066,8 @@
             "26.1"
           ],
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127962,
@@ -32988,7 +34115,8 @@
             "26.1.2"
           ],
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127878,
@@ -33036,7 +34164,8 @@
             "26.2"
           ],
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127765,
@@ -33082,7 +34211,8 @@
             "26.3"
           ],
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127641,
@@ -33128,7 +34258,8 @@
             "Server"
           ],
           "fireboxDoorsPackId": 10723721,
-          "optionalPackId": 9969375
+          "optionalPackId": 9969375,
+          "germanNamesPackId": 9982455
         },
         {
           "id": 9127493,
@@ -33174,7 +34305,8 @@
             "Server"
           ],
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127486,
@@ -33220,7 +34352,8 @@
             "Server"
           ],
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127189,
@@ -33268,7 +34401,8 @@
             "Server"
           ],
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127183,
@@ -33316,7 +34450,8 @@
             "Server"
           ],
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9126913,
@@ -33362,7 +34497,8 @@
             "Server"
           ],
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9126908,
@@ -33410,7 +34546,8 @@
             "Server"
           ],
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9126904,
@@ -33456,7 +34593,8 @@
             "1.21.1"
           ],
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9126899,
@@ -33504,7 +34642,8 @@
             "1.21.11"
           ],
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 8909307,
@@ -33550,7 +34689,8 @@
             "26.3"
           ],
           "fireboxDoorsPackId": 10723723,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
         }
       ]
     },
@@ -33641,7 +34781,8 @@
           "passagewaysVersion": "0.0.1",
           "installGuide": "/mods/grand-workshop-passageways/#neoforge-1-21-installation",
           "passagewaysNeo121": true,
-          "sourceFileId": 10260037
+          "sourceFileId": 10260037,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10246600,
@@ -33727,7 +34868,8 @@
           "quiltWorkshop121": "passageways",
           "sourceFileId": 10246600,
           "runtimeVersion": "Quilt Loader 0.30.2",
-          "installGuide": "/mods/grand-workshop-passageways/#quilt-1-21-installation"
+          "installGuide": "/mods/grand-workshop-passageways/#quilt-1-21-installation",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10009988,
@@ -33806,7 +34948,8 @@
           "standalonePassagewaysCore": 9983898,
           "previousCompatibleCoreFileId": 9858853,
           "runtimeVersion": "Forge 47.4.28",
-          "sourceFileId": 10009988
+          "sourceFileId": 10009988,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9985021,
@@ -33896,7 +35039,8 @@
             "fileLabel": "Fabric API 0.116.17",
             "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8786256"
           },
-          "sourceFileId": 9985021
+          "sourceFileId": 9985021,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9984876,
@@ -33986,7 +35130,8 @@
             "fileLabel": "Quilted Fabric API 7.7.0 and Quilt Standard Libraries 6.3.0",
             "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/qsl/files/5955603"
           },
-          "sourceFileId": 9984876
+          "sourceFileId": 9984876,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9982045,
@@ -34062,7 +35207,8 @@
           "standalonePassagewaysCore": 9857577,
           "runtimeVersion": "NeoForge 21.1.267",
           "sourceFileId": 9982045,
-          "sharedSourceParentId": 9982022
+          "sharedSourceParentId": 9982022,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9982022,
@@ -34109,7 +35255,8 @@
           "passagewaysRelease": "0.0.1",
           "standalonePassagewaysCore": 9858219,
           "runtimeVersion": "Forge 52.1.20",
-          "sourceFileId": 9982045
+          "sourceFileId": 9982045,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9979270,
@@ -34184,7 +35331,8 @@
           "runtimeVersion": "Forge 47.4.28",
           "standalonePassagewaysCore": 9858853,
           "sourceFileId": 9979270,
-          "newerPassagewaysFileId": 10009972
+          "newerPassagewaysFileId": 10009972,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9862212,
@@ -34237,7 +35385,8 @@
             "Server",
             "26.3"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9128010,
@@ -34290,7 +35439,8 @@
             "Server",
             "26.1"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127969,
@@ -34343,7 +35493,8 @@
             "Server",
             "26.1.2"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127882,
@@ -34396,7 +35547,8 @@
             "Server",
             "26.2"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127792,
@@ -34440,7 +35592,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127655,
@@ -34493,7 +35646,8 @@
             "1.19.2",
             "Server"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982455
         },
         {
           "id": 9127501,
@@ -34546,7 +35700,8 @@
             "1.20.4",
             "Server"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127495,
@@ -34599,7 +35754,8 @@
             "1.20.3",
             "Server"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127208,
@@ -34652,7 +35808,8 @@
             "1.21.4",
             "Server"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127198,
@@ -34705,7 +35862,8 @@
             "1.21.6",
             "Server"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9126927,
@@ -34758,7 +35916,8 @@
             "1.20.1",
             "Server"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9126925,
@@ -34811,7 +35970,8 @@
             "Fabric",
             "Server"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9126920,
@@ -34864,7 +36024,8 @@
             "1.21.1",
             "Server"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9126916,
@@ -34917,7 +36078,8 @@
             "Server",
             "1.21.11"
           ],
-          "runtimeVersion": "Fabric Loader 0.19.5+"
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 8908233,
@@ -34961,7 +36123,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "germanNamesPackId": 9982383
         }
       ]
     },
@@ -35314,7 +36477,8 @@
           "runtimeVersion": "NeoForge 21.0.167",
           "workshopAddonNeo121": "signalworks",
           "installGuide": "/mods/grand-workshop-signalworks/#neoforge-1-21-installation",
-          "sourceFileId": 10265948
+          "sourceFileId": 10265948,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10249219,
@@ -35400,7 +36564,8 @@
           "quiltWorkshop121": "signalworks",
           "sourceFileId": 10249219,
           "runtimeVersion": "Quilt Loader 0.30.2",
-          "installGuide": "/mods/grand-workshop-signalworks/#quilt-1-21-installation"
+          "installGuide": "/mods/grand-workshop-signalworks/#quilt-1-21-installation",
+          "germanNamesPackId": 9982383
         },
         {
           "id": 10019478,
@@ -35536,7 +36701,8 @@
           },
           "runtimeVersion": "Quilt Loader 0.30.2",
           "sourceFileId": 9985140,
-          "optionalDataPackId": 10720406
+          "optionalDataPackId": 10720406,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9984930,
@@ -35628,7 +36794,8 @@
           "runtimeVersion": "Quilt Loader 0.30.2",
           "sourceFileId": 9984930,
           "optionalPackId": 10019478,
-          "optionalDataPackId": 10720405
+          "optionalDataPackId": 10720405,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9862213,
@@ -35682,7 +36849,8 @@
             "26.3"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10720407
+          "optionalDataPackId": 10720407,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9366598,
@@ -35737,7 +36905,8 @@
             "Server"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10720402
+          "optionalDataPackId": 10720402,
+          "germanNamesPackId": 9982455
         },
         {
           "id": 9364813,
@@ -35793,7 +36962,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5",
           "installGuide": "/mods/grand-workshop-signalworks/#fabric-1-20-1-installation",
           "optionalPackId": 10019478,
-          "optionalDataPackId": 10720405
+          "optionalDataPackId": 10720405,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9364508,
@@ -35848,7 +37018,8 @@
             "Server"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10720405
+          "optionalDataPackId": 10720405,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9355074,
@@ -35903,7 +37074,8 @@
             "Server"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10720405
+          "optionalDataPackId": 10720405,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9128012,
@@ -35958,7 +37130,8 @@
             "26.1"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10720407
+          "optionalDataPackId": 10720407,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127973,
@@ -36013,7 +37186,8 @@
             "26.1.2"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10720407
+          "optionalDataPackId": 10720407,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127888,
@@ -36068,7 +37242,8 @@
             "26.2"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10720407
+          "optionalDataPackId": 10720407,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127808,
@@ -36107,7 +37282,8 @@
             "Server",
             "26.3"
           ],
-          "optionalDataPackId": 10720407
+          "optionalDataPackId": 10720407,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127660,
@@ -36146,7 +37322,8 @@
             "1.19.2",
             "Server"
           ],
-          "optionalDataPackId": 10720402
+          "optionalDataPackId": 10720402,
+          "germanNamesPackId": 9982455
         },
         {
           "id": 9127513,
@@ -36185,7 +37362,8 @@
             "1.20.4",
             "Server"
           ],
-          "optionalDataPackId": 10720405
+          "optionalDataPackId": 10720405,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127505,
@@ -36224,7 +37402,8 @@
             "1.20.3",
             "Server"
           ],
-          "optionalDataPackId": 10720405
+          "optionalDataPackId": 10720405,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127203,
@@ -36279,7 +37458,8 @@
             "Server"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10720407
+          "optionalDataPackId": 10720407,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9127200,
@@ -36334,7 +37514,8 @@
             "Server"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10720407
+          "optionalDataPackId": 10720407,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9126947,
@@ -36373,7 +37554,8 @@
             "1.20.1",
             "Server"
           ],
-          "optionalDataPackId": 10720405
+          "optionalDataPackId": 10720405,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9126940,
@@ -36428,7 +37610,8 @@
             "Server"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10720406
+          "optionalDataPackId": 10720406,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9126937,
@@ -36483,7 +37666,8 @@
             "Server"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10720406
+          "optionalDataPackId": 10720406,
+          "germanNamesPackId": 9982383
         },
         {
           "id": 9126934,
@@ -36538,7 +37722,8 @@
             "1.21.11"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10720407
+          "optionalDataPackId": 10720407,
+          "germanNamesPackId": 9982383
         }
       ]
     },

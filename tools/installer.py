@@ -502,6 +502,24 @@ def add_pack_context(data, projects, site):
                              "It works with Grain & Glaze. CurseForge lists Fabric " + listed + ". Files checked offline. In-game appearance is untested.")
             extra["loftRoutes"] = {key:url for key,url in routes.items() if int(key) in data["builds"]}
 
+
+        if pack.get("workshopGermanNames"):
+            eligible = linked[n]
+            profiles = {i for i,f in files.items() if f.get("germanClientPack")==n}
+            options = {(files[i]["gameVersions"][0],files[i]["loaders"][0]) for i in eligible}
+            routes = {str(i):f"https://wiki.mcmods.esmp.app/mods/grand-workshop/?germanFile={i}#use-german-names" for i in eligible | profiles}
+            if (slots != ["germanNamesPackId"] or owners[n]!=WORKSHOP or pack["germanRoutes"]!=routes
+                    or pack["environments"]!=["Client"] or set(map(tuple,site["version_pairs"](pack)))!=options
+                    or eligible!={parent,*pack["compatibleModFileIds"]} or len(eligible)!=(18 if n==9982455 else 257)
+                    or len(profiles)!=(0 if n==9982455 else 7)
+                    or any(files[i]["role"]!="Primary" or not files[i]["filename"].endswith(".jar") for i in eligible)
+                    or any(files[i]["role"]!="Primary" or not files[i]["filename"].endswith(".zip") for i in profiles)
+                    or set(pack["seatFallback"])!=eligible & {10705756,10705772,10707256}):
+                raise ValueError(f"Check German language resources on #{n}")
+            active = sorted((eligible & set(data["builds"])) | profiles)
+            extra["germanRoutes"] = {str(i):routes[str(i)] for i in active}
+            extra["seatFallback"] = list(pack["seatFallback"])
+            extra["hint"] = site["GERMAN_HINT"]
         if pack.get("hearthworksIcons"):
             door = {9969375:10723721,9969241:10723723}[n]
             eligible = linked[door]
@@ -697,7 +715,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != 'cf1ef7ec87f20cbec8a602fc19fd961ddefe9c36e30358625116f87f38d808dd':
+    if hashlib.sha256(version).hexdigest() != 'd799f08eca471ae811306c2f75f9efc3d2a73ab0d70ec0d4931cbb4609bc52bf':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (

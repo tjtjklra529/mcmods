@@ -26,7 +26,7 @@ const row = id => dom.window.document.getElementById('file-'+id);
 const ids = {};
 for (const [loader,previous,core,version,runtime,extra] of [
   ['Fabric',9967528,9861917,'0.9.4',[25,'0.19.5',null],[9969241,9978055,9982383]],
-  ['NeoForge',9967530,9861782,'0.0.4',[25,'26.3.0.118','26.4'],[9969241,9978055]]
+  ['NeoForge',9967530,9861782,'0.0.4',[25,'26.3.0.118','26.4'],[9969241,9978055,9982383]]
 ]) {
   const platform = '26.3|'+loader;
   const n = plan.rows[platform][complete];

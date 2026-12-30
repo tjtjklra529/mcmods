@@ -208,6 +208,17 @@ def choices(projects, index, env, install):
                         assert [extra["name"],extra["url"]] in extras
                         item[target] = extra[field][str(file["id"])]
                         item["optionalHint"] = (item.get("optionalHint", "") + " " + extra["hint"]).strip()
+                if lang := file.get("germanNamesPackId") or file.get("germanClientPack"):
+                    extra = install["extras"][lang]
+                    if file.get("germanClientPack"):
+                        assert p["id"] == 1700495 and item["server"] and "optional" not in item
+                        client = next(a for a in install["atelier"] if a["id"] == file["id"])
+                        assert len(set(client["files"]) & set(extra["companions"])) == 1
+                        item["optional"] = [[extra["name"],extra["url"]]]
+                    assert [extra["name"],extra["url"]] in item["optional"]
+                    item["germanGuide"] = extra["germanRoutes"][str(file["id"])]
+                    hint = extra["hint"] + (env["GERMAN_SEAT"] if file["id"] in extra["seatFallback"] else "")
+                    item["optionalHint"] = (item.get("optionalHint", "") + " " + hint).strip()
                 for info in install["dataPacks"].values():
                     if file["id"] not in info["companions"]:
                         continue

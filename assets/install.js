@@ -2377,6 +2377,13 @@
         row(n,extra.name,extra.url,extra.applianceHints[appliance],extra.details,extra.applianceRoutes[appliance],true);
         continue;
       }
+      if (extra.germanRoutes) {
+        const match = mods.find(m => m.key !== core && extra.germanRoutes[m.id]) ||
+          mods.find(m => extra.germanRoutes[m.id]);
+        const seat = extra.seatFallback.includes(match.id) ? ' The seat label stays in English on this release.' : '';
+        row(n,extra.name,extra.url,extra.hint+seat,extra.details,extra.germanRoutes[match.id],true);
+        continue;
+      }
       const bottleFile = selectedIds.find(i => extra.bottleRoutes?.[i]);
       if (bottleFile) {
         row(n,extra.name,extra.url,note,extra.details,extra.bottleRoutes[bottleFile],true);
@@ -2907,6 +2914,11 @@
         link(note, 'Choose a worktable recipe', 'https://wiki.mcmods.esmp.app/mods/grand-workshop-atelier/?pack=' + atelier + '#pick-a-piece');
         note.append(' · ');
         link(note, 'Check the original pack', 'https://wiki.mcmods.esmp.app/mods/grand-workshop-atelier/?pack=' + atelier + '#match-your-pack');
+        const language = Object.values(data.extras).find(item => item.germanRoutes?.[atelier]);
+        if (language && !host.checked) {
+          note.append(' · ');
+          link(note, 'German names for this client pack', language.germanRoutes[atelier]);
+        }
 
       }
       showPairWarnings(results, mismatches);

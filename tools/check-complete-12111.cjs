@@ -25,7 +25,7 @@ const dom = new JSDOM(read(page),{url:'https://mcmods.esmp.app/projects/grand-wo
 const row = id => dom.window.document.getElementById('file-'+id);
 const ids = {};
 for (const [loader,previous,core,version,runtime,extra] of [
-  ['Fabric',9969187,9854467,'0.9.3',[21,'0.19.5',null],[9969241,9978055,10228927]]
+  ['Fabric',9969187,9854467,'0.9.3',[21,'0.19.5',null],[9969241,9978055,9982383,10228927]]
 ]) {
   const platform = '1.21.11|'+loader;
   const n = plan.rows[platform][complete];

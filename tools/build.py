@@ -509,6 +509,11 @@ PIGMENTS_RECIPES = ("Verdigris Powder makes cyan dye, Rusty Powder makes brown d
                     "to recolor all eight. Plain blocks and mixed colors work together.")
 APPLIANCE_ICONS_GUIDE = WIKI + "/mods/grand-workshop-hearthworks/#appliance-icons"
 
+GERMAN_HINT = ("For German names, enable one copy of Grand Workshop auf Deutsch above the mods and "
+               "choose Deutsch (Deutschland). The same ZIP covers Core and its add-ons.")
+GERMAN_SEAT = " The seat label stays in English on this release."
+
+
 def appliance_hint(pack, jar):
     entry = "Fabric Mods" if jar["loaders"][0] in ("Fabric", "Quilt") else "Mod Resources"
     appearance = ("Only the inventory icons change. Held and dropped items keep their block models."
@@ -2331,11 +2336,31 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                       'Only the three older 1.21.1 files need it. Current 1.21.1 file #9859202 includes these names. '
                       'The additional matches, including older 1.21.1 files, are based on file checks.</p>'
                       f'<p><a href="{WIKI}/mods/ideas-workshop/#colored-water-names">Installation and screenshots</a></p>')
-    if f.get("germanNamesPackId"):
-        _, language = file_index[f["germanNamesPackId"]]
-        pack_link += f'<p><a href="{url(language["downloadUrl"])}">Download German names for Grand Workshop</a></p>'
+    if language_id := f.get("germanNamesPackId") or f.get("germanClientPack"):
+        _, language = file_index[language_id]
+        setup = language["germanRoutes"][str(f["id"])]
+        seat = GERMAN_SEAT if f["id"] in language["seatFallback"] else ""
+        client = " in your Atelier client profile" if f.get("germanClientPack") else " on the client"
+        status = " Checked offline." if f["id"] in language["checkedCompanions"] or f.get("germanClientPack") else ""
+        pack_link += (f'<p><a href="{url(language["downloadUrl"])}">Download German names for Grand Workshop</a> · '
+                      f'Enable one ZIP{client} and choose <span lang="de">Deutsch (Deutschland)</span>.{seat}{status} '
+                      f'<a href="{h(setup)}">German names for this file</a></p>')
     if f.get("workshopGermanNames"):
-        pack_link += (f'<p>Enable the ZIP in Resource Packs and select <span lang="de">Deutsch (Deutschland)</span>. '
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        listed = file_index[f["parentId"]][1]["gameVersions"][0]
+        matched = sorted([f["parentId"], *f["compatibleModFileIds"]], key=lambda n: (
+            natural(file_index[n][1]["gameVersions"][0]),file_index[n][1]["loaders"][0],file_index[n][0]["id"],n), reverse=True)
+        choices = []
+        for n in matched:
+            peer, mod = file_index[n]
+            label = mod.get("edition","Early beta") if peer["id"]==1700306 else peer["name"].split(": ")[-1]
+            title = mod["loaders"][0]+" "+mod["gameVersions"][0]+" · "+label+" #"+str(n)
+            choices.append(f'<li><a href="{local_route(peer)}#file-{n}">{h(title)}</a></li>')
+        compatibility = (f'<details><summary>Matching mod files ({len(choices)})</summary><ul>'+''.join(choices)+'</ul></details>')
+        caveat = ", ".join("#"+str(i) for i in f["seatFallback"])
+        pack_link += ('<p>Put the ZIP in your client’s <code>resourcepacks/</code> folder. '
+                      f'{GERMAN_HINT} The seat label stays in English on Complete {caveat}.</p>'
+                      f'<p>CurseForge lists Fabric {h(listed)}. Additional matches were checked offline. '
                       f'<a href="{WIKI}/mods/grand-workshop/#use-german-names">German names and installation</a></p>')
     if f.get("worktableNames"):
         pack_link += (f'<p>Corrects five English worktable names. Enable this ZIP above the mod resources in Resource Packs. '

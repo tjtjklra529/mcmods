@@ -92,6 +92,23 @@ function examine(w, game, loader, keys, side) {
       totals.copied++;
       continue;
     }
+    if (url.hash==='#use-german-names') {
+      const id=Number(q.get('germanFile')), key=chosen.find(k=>row[k]===id);
+      assert(key && key.startsWith('grand-workshop-'));
+      assert.equal(url.pathname,'/mods/grand-workshop/');
+      assert.deepEqual([...q],[['germanFile',String(id)]]);
+      assert.equal(side,'player');
+      assert(link.closest('#extra-list'));
+      const pack=data.extras[link.closest('[data-file]').dataset.file];
+      assert.equal(pack.germanRoutes[id],url.href);
+      if (wiki) {
+        const text=fs.readFileSync(path.join(wiki,url.pathname,'index.html'),'utf8');
+        assert(text.includes('id="use-german-names"') && text.includes('value="'+id+'"'),url.href);
+        totals.wiki++;
+      }
+      totals.copied++;
+      continue;
+    }
     if (url.hash==='#appliance-icons') {
       const slug='grand-workshop-hearthworks', key=chosen.includes(full)?full:slug, id=row[key];
       assert(chosen.includes(key));

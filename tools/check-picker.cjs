@@ -60,6 +60,12 @@ function checkExtras(file, game, loader) {
       packs.add(key);
     }
   }
+  if (file.germanClientPack) {
+    const zip = files.get(file.germanClientPack);
+    assert(pin.server && !install.builds[file.id]);
+    expected.push([zip.name,zip.downloadUrl]);
+    packs.add(zip.id);
+  }
   const details = dialog.querySelector('details.pick-optional');
   assert.equal(!!details,expected.length>0);
   if (details) {
@@ -86,6 +92,11 @@ function checkExtras(file, game, loader) {
     if (file.climbJoineryPackId) {
       const guide = shown.pop();
       assert.equal(guide.href,install.extras[file.climbJoineryPackId].loftRoutes[file.id]);
+      assert.equal(guide.target,'_blank');
+    }
+    if (file.germanNamesPackId || file.germanClientPack) {
+      const guide = shown.pop();
+      assert.equal(guide.href,install.extras[file.germanNamesPackId || file.germanClientPack].germanRoutes[file.id]);
       assert.equal(guide.target,'_blank');
     }
     for (const i of [file.fieldToolsPackId,file.toolJointsPackId].filter(Boolean)) {
@@ -234,7 +245,7 @@ for (const project of catalog) {
 }
 assert.equal(pairs,jars.size);
 assert.equal(serverChoices,pins.filter(p=>p.server).length);
-assert.deepEqual([optionalChoices,optionalLinks,packs.size],[165,394,40]);
+assert.deepEqual([optionalChoices,optionalLinks,packs.size],[216,529,40]);
 const setFilters = detail => d.querySelector('[data-filters]').dispatchEvent(new w.CustomEvent('releasefilter',{detail}));
 setFilters({game:'1.21.1',loader:'Fabric'});
 show('cinder-tyrant');
