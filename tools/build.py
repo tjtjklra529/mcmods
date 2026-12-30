@@ -204,7 +204,7 @@ def natural(value):
 
 def version_pairs(file):
     if "staticPlatforms" in file:
-        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("porterFieldCase") or file.get("deepClusters") or file.get("toolMarks") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup") or file.get("climbJoinery") or file.get("cinderCalls") or file.get("cinderRelics") or file.get("floorMarkerArrows")))) or "testedPlatforms" in file:
+        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("hudOutlines") or file.get("porterFieldCase") or file.get("deepClusters") or file.get("toolMarks") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup") or file.get("climbJoinery") or file.get("cinderCalls") or file.get("cinderRelics") or file.get("floorMarkerArrows")))) or "testedPlatforms" in file:
             raise ValueError(f'Check static platform evidence on {file["id"]}')
         return file["staticPlatforms"]
     if file.get("waterNames"):
@@ -1263,6 +1263,68 @@ def server_hud_options(plugin, file_index):
     return ('<p class="requirements ct-hud"><strong>Optional Heart HUD.</strong> '
             'Install only one HUD in your client’s <code>mods/</code> folder. '
             + " or ".join(choices) + "." + note + "</p>")
+
+
+def hud_artwork(index):
+    # A client sprite never substitutes for server artwork or a server plugin.
+    project, art = next((p,f) for p,f in index.values() if f.get("hudOutlines"))
+    ident = art["id"]
+    root = WIKI+"/mods/cinder-tyrant-server-"
+    url = project["projectUrl"]
+    if (project["id"] != 1823067 or art["role"] != "Resource pack" or art["channel"] != "Release"
+            or art["parentId"] != 10226851 or not art["filename"].endswith(".zip")
+            or art["environments"] != ["Client"] or art["sha256"] != RELEASE_DIGESTS.get(str(ident))
+            or art.get("hosting") or art.get("serverPlugins") or art.get("compatibleModFileIds")
+            or art["downloadUrl"] != f'{url}/download/{ident}' or art["pageUrl"] != f'{url}/files/{ident}'):
+        raise ValueError("Check Cinder Heart Outlines against its release")
+    routes, pairs = {}, {}
+    for p, f in index.values():
+        n = f["id"]
+        cinder = p["id"] == project["id"]
+        hud = cinder and f["role"] == "Optional client HUD"
+        plugin = cinder and f["role"] == "Primary"
+        if (bool(f.get("hudOutlines")) != (n == ident) or ("heartOutlineId" in f) != hud
+                or ("relicArtworkRoutes" in f) != plugin or f.get("optionalPackId") == ident):
+            raise ValueError(f"Check the client and server artwork roles on {n}")
+        if plugin:
+            expected = {game: root + f'edition/?relics={n}' + (f'&mc={game}' if len(f["gameVersions"]) > 1 else '')
+                        + '#relic-artwork' for game in f["gameVersions"]}
+            if f["relicArtworkRoutes"] != expected:
+                raise ValueError(f"Check the server artwork guide for plugin {n}")
+        if hud:
+            if (f["heartOutlineId"] != ident or f["environments"] != ["Client"] or f["channel"] != "Release"
+                    or len(f["loaders"]) != 1 or not f["filename"].endswith(".jar")):
+                raise ValueError(f"Check the Heart display on {n}")
+            routes[str(n)] = root + f'hud-and-resources/?heartHud={n}#relic-artwork'
+            pairs[str(n)] = [list(pair) for pair in version_pairs(f)]
+    platforms = {tuple(pair) for options in pairs.values() for pair in options}
+    if (len(routes) != 13 or routes != art["hudRoutes"] or sorted(map(int,routes)) != art["compatibleHudFileIds"]
+            or len(platforms) != 13 or len(version_pairs(art)) != 13 or set(map(tuple,version_pairs(art))) != platforms
+            or set(art["gameVersions"]) != {g for g,l in platforms} or set(art["loaders"]) != {l for g,l in platforms}):
+        raise ValueError("Check the exact Heart Outlines platform list")
+    return dict(type="hud-art", project=project["id"], id=ident, path=local_route(project), bytes=art["bytes"],
+                name=art["filename"], url=art["downloadUrl"], details=art["pageUrl"], sha256=art["sha256"],
+                games=art["gameVersions"], platforms=version_pairs(art), huds=art["compatibleHudFileIds"],
+                routes=routes, pairs=pairs)
+
+
+def heart_outline_links(f, index):
+    if f.get("heartOutlineId"):
+        art = index[f["heartOutlineId"]][1]
+        setup = art["hudRoutes"][str(f["id"])]
+        return (f'<p class="requirements ct-outline"><a href="{h(setup)}">Preview Heart Outlines</a> · '
+                f'<a href="{h(art["downloadUrl"])}">Download optional client ZIP</a>. '
+                'Leave it zipped in <code>resourcepacks/</code> and enable it above the HUD. '
+                'Only the counter icon changes. Compatibility checked from files.</p>')
+    if f.get("relicArtworkRoutes"):
+        links = []
+        for game,url in f["relicArtworkRoutes"].items():
+            scope = attrs(companion=[f"{g}~{l}" for g,l in version_pairs(f) if g == game])
+            label = "Customize item outlines" + (f" · {game}" if len(f["gameVersions"]) > 1 else "")
+            links.append(f'<p class="requirements ct-relics" {scope}><a href="{h(url)}">{h(label)}</a></p>')
+        return "".join(links)
+    return ""
+
 
 
 def server_picker(file):
@@ -2535,6 +2597,12 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         pack_link = (f'<p>Earlier Field Tools version. Disable it if you install 0.0.2. Put the ZIP in your client’s '
                      f'<code>resourcepacks/</code> folder. <a href="{WIKI}/mods/grand-workshop-cultivation/#cultivation-field-tools">'
                      f'Enable Field Tools for {h(games[0])}</a></p>')
+    if f.get("hudOutlines"):
+        parent_link=parent_link.replace("Parent release ·","Attached on CurseForge to ·")
+        pack_link += (f'<p>For players with the optional Server Edition HUD. Put this ZIP in <code>resourcepacks/</code> '
+                      'and enable it above the HUD to outline the Heart counter. Keep the server’s own artwork enabled for the boss and items. '
+                      'Compatibility checked from files. '
+                      f'<a href="{WIKI}/mods/cinder-tyrant-server-hud-and-resources/#relic-artwork">Find your HUD and preview the icon</a></p>')
     if f.get("materialShapes"):
         assert file_owner["id"]==1720494 and role=="Resource pack"
         parent_link=parent_link.replace("Parent release ·","Attached on CurseForge to ·")
@@ -2579,7 +2647,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             assert server["role"] == "Server pack" and server["parentId"] == f["id"]
             links.append(f'<a class="button" href="{url(server["downloadUrl"])}" aria-label="Download server pack {h(server["name"])}">Download server pack</a>')
         actions = '<div class="file-actions">' + "".join(links) + "</div>"
-    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{heart}{requires}{pack_link}{appliance}{checklist}{server_picker(f)}{outfit_guide(file_index[f["id"]][0], f)}{expedition_guide(file_index[f["id"]][0], f)}{garden_guide(file_index[f["id"]][0], f)}{porter_guide(file_index[f["id"]][0], f)}{lamp_guide(file_index[f["id"]][0], f)}{passageways_guide(file_index[f["id"]][0], f)}</div>
+    return f'''<li class="file" id="file-{int(f["id"])}" data-record {attributes}><div><h3>{h(title)}</h3><p class="meta">{h(words(meta))}</p>{heart}{requires}{pack_link}{appliance}{checklist}{server_picker(f)}{heart_outline_links(f,file_index)}{outfit_guide(file_index[f["id"]][0], f)}{expedition_guide(file_index[f["id"]][0], f)}{garden_guide(file_index[f["id"]][0], f)}{porter_guide(file_index[f["id"]][0], f)}{lamp_guide(file_index[f["id"]][0], f)}{passageways_guide(file_index[f["id"]][0], f)}</div>
 {actions}
 <details><summary>File details</summary><p>{h(f["filename"])} · {technical}</p>{server_heart_details}{hosting}{parent_link}{compatibility}{includes}{release_check(f)}<a href="{url(f["pageUrl"])}">Changelog on CurseForge</a></details></li>'''
 

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T10:44:48+00:00",
+  "checkedAt": "2026-12-30T11:07:23+00:00",
   "counts": {
     "projects": 18,
-    "files": 885,
+    "files": 886,
     "primaryFiles": 613,
-    "additionalFiles": 272
+    "additionalFiles": 273
   },
   "projects": [
     {
@@ -11890,6 +11890,138 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/",
       "files": [
         {
+          "id": 10735311,
+          "name": "Cinder Heart Outlines 0.0.1 · Client HUD resource pack · 1.20.1 to 1.21.11",
+          "filename": "cinder-heart-outlines-0.0.1-mc1.20.1-1.21.11.zip",
+          "channel": "Release",
+          "date": "2026-12-30T11:07:23+00:00",
+          "bytes": 1336,
+          "sha256": "3c6afe409cefb8d47701755b1519b6ca75356c996947c5133a4e715244091afc",
+          "gameVersions": [
+            "1.20.1",
+            "1.21.1",
+            "1.21.3",
+            "1.21.4",
+            "1.21.5",
+            "1.21.6",
+            "1.21.7",
+            "1.21.8",
+            "1.21.9",
+            "1.21.10",
+            "1.21.11"
+          ],
+          "loaders": [
+            "Fabric",
+            "Forge",
+            "NeoForge"
+          ],
+          "java": [],
+          "role": "Resource pack",
+          "parentId": 10226851,
+          "pageUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/files/10735311",
+          "downloadUrl": "https://www.curseforge.com/minecraft/bukkit-plugins/cinder-tyrant-server-edition/download/10735311",
+          "cdnUrl": "https://edge.forgecdn.net/files/10735/311/cinder-heart-outlines-0.0.1-mc1.20.1-1.21.11.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.21.11"
+          ],
+          "curseForgeGameVersions": [
+            "1.21.11"
+          ],
+          "curseForgeLoaders": [],
+          "curseForgeJava": [],
+          "curseForgeEnvironments": [],
+          "staticPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.1",
+              "Forge"
+            ],
+            [
+              "1.21.1",
+              "Fabric"
+            ],
+            [
+              "1.21.1",
+              "NeoForge"
+            ],
+            [
+              "1.21.3",
+              "Fabric"
+            ],
+            [
+              "1.21.4",
+              "Fabric"
+            ],
+            [
+              "1.21.5",
+              "Fabric"
+            ],
+            [
+              "1.21.6",
+              "Fabric"
+            ],
+            [
+              "1.21.7",
+              "Fabric"
+            ],
+            [
+              "1.21.8",
+              "Fabric"
+            ],
+            [
+              "1.21.9",
+              "Fabric"
+            ],
+            [
+              "1.21.10",
+              "Fabric"
+            ],
+            [
+              "1.21.11",
+              "Fabric"
+            ]
+          ],
+          "environments": [
+            "Client"
+          ],
+          "hudOutlines": true,
+          "hudRoutes": {
+            "10227275": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-hud-and-resources/?heartHud=10227275#relic-artwork",
+            "10226097": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-hud-and-resources/?heartHud=10226097#relic-artwork",
+            "9981268": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-hud-and-resources/?heartHud=9981268#relic-artwork",
+            "9979632": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-hud-and-resources/?heartHud=9979632#relic-artwork",
+            "9979172": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-hud-and-resources/?heartHud=9979172#relic-artwork",
+            "9979170": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-hud-and-resources/?heartHud=9979170#relic-artwork",
+            "9977946": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-hud-and-resources/?heartHud=9977946#relic-artwork",
+            "9975385": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-hud-and-resources/?heartHud=9975385#relic-artwork",
+            "9973847": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-hud-and-resources/?heartHud=9973847#relic-artwork",
+            "9967064": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-hud-and-resources/?heartHud=9967064#relic-artwork",
+            "9861382": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-hud-and-resources/?heartHud=9861382#relic-artwork",
+            "9859252": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-hud-and-resources/?heartHud=9859252#relic-artwork",
+            "9747631": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-hud-and-resources/?heartHud=9747631#relic-artwork"
+          },
+          "compatibleHudFileIds": [
+            9747631,
+            9859252,
+            9861382,
+            9967064,
+            9973847,
+            9975385,
+            9977946,
+            9979170,
+            9979172,
+            9979632,
+            9981268,
+            10226097,
+            10227275
+          ],
+          "checkedAt": "2026-12-30T11:07:23+00:00"
+        },
+        {
           "id": 10227702,
           "name": "Cinder Tyrant Server 0.0.5 source for Paper 1.21.9 and 1.21.10",
           "filename": "cinder-tyrant-server-0.0.5-mc1.21.9-1.21.10-sources.zip",
@@ -11992,7 +12124,11 @@
           "optionalPackId": 9980410,
           "existingServerArtworkId": 9980410,
           "serverSourceFileId": 10227702,
-          "signedEditableSourceId": 10227702
+          "signedEditableSourceId": 10227702,
+          "relicArtworkRoutes": {
+            "1.21.9": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=10227676&mc=1.21.9#relic-artwork",
+            "1.21.10": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=10227676&mc=1.21.10#relic-artwork"
+          }
         },
         {
           "id": 10227278,
@@ -12080,7 +12216,8 @@
           "cinderFabricHud": true,
           "runtimeVersion": "Fabric Loader 0.17.3+",
           "hudGuide": "/mods/cinder-tyrant-server-hud-and-resources/#fabric-hud-on-minecraft-1-21-11",
-          "sourceFileId": 10227278
+          "sourceFileId": 10227278,
+          "heartOutlineId": 10735311
         },
         {
           "id": 10227150,
@@ -12187,7 +12324,11 @@
           "optionalPackId": 9979366,
           "existingServerArtworkId": 9979366,
           "serverSourceFileId": 10227150,
-          "signedEditableSourceId": 10227150
+          "signedEditableSourceId": 10227150,
+          "relicArtworkRoutes": {
+            "1.21.8": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=10227148&mc=1.21.8#relic-artwork",
+            "1.21.7": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=10227148&mc=1.21.7#relic-artwork"
+          }
         },
         {
           "id": 10227145,
@@ -12274,7 +12415,10 @@
           "optionalPackId": 9977326,
           "existingServerArtworkId": 9977326,
           "serverSourceFileId": 10227145,
-          "signedEditableSourceId": 10227145
+          "signedEditableSourceId": 10227145,
+          "relicArtworkRoutes": {
+            "1.21.6": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=10227144#relic-artwork"
+          }
         },
         {
           "id": 10227138,
@@ -12361,7 +12505,10 @@
           "optionalPackId": 9974890,
           "existingServerArtworkId": 9974890,
           "serverSourceFileId": 10227138,
-          "signedEditableSourceId": 10227138
+          "signedEditableSourceId": 10227138,
+          "relicArtworkRoutes": {
+            "1.21.5": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=10227132#relic-artwork"
+          }
         },
         {
           "id": 10227126,
@@ -12448,7 +12595,10 @@
           "optionalPackId": 9972967,
           "existingServerArtworkId": 9972967,
           "serverSourceFileId": 10227126,
-          "signedEditableSourceId": 10227126
+          "signedEditableSourceId": 10227126,
+          "relicArtworkRoutes": {
+            "1.21.4": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=10227122#relic-artwork"
+          }
         },
         {
           "id": 10226875,
@@ -12577,7 +12727,10 @@
           "serverSourceFileId": 10226875,
           "signedEditableSourceId": 10226875,
           "optionalHudFileId": 10227275,
-          "hudSourceFileId": 10227278
+          "hudSourceFileId": 10227278,
+          "relicArtworkRoutes": {
+            "1.21.11": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=10226851#relic-artwork"
+          }
         },
         {
           "id": 10226107,
@@ -12708,7 +12861,8 @@
           "cinderFabricHud": true,
           "runtimeVersion": "Fabric Loader 0.16.14+",
           "hudGuide": "/mods/cinder-tyrant-server-hud-and-resources/#fabric-hud-on-minecraft-1-21-3",
-          "sourceFileId": 10226107
+          "sourceFileId": 10226107,
+          "heartOutlineId": 10735311
         },
         {
           "id": 10023258,
@@ -12792,7 +12946,10 @@
           "optionalPackId": 9747796,
           "installGuide": "/mods/cinder-tyrant-server-edition/#install-on-paper-1-21",
           "serverSourceFileId": 10023258,
-          "signedEditableSourceId": 10023258
+          "signedEditableSourceId": 10023258,
+          "relicArtworkRoutes": {
+            "1.21": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=10023255#relic-artwork"
+          }
         },
         {
           "id": 10020060,
@@ -12863,7 +13020,10 @@
               "CraftBukkit"
             ]
           ],
-          "serverSourceFileId": 10020060
+          "serverSourceFileId": 10020060,
+          "relicArtworkRoutes": {
+            "1.20.3": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=10020052#relic-artwork"
+          }
         },
         {
           "id": 10018566,
@@ -12977,7 +13137,10 @@
           "signedEditableSourceId": 10018566,
           "optionalHudFileId": 10226097,
           "hudSourceFileId": 10226107,
-          "optionalPackId": 10226102
+          "optionalPackId": 10226102,
+          "relicArtworkRoutes": {
+            "1.21.3": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=10018385#relic-artwork"
+          }
         },
         {
           "id": 10018380,
@@ -13016,7 +13179,10 @@
           ],
           "runtimeVersion": "Paper 1.21.1 build 133",
           "serverSourceFileId": 10018563,
-          "signedEditableSourceId": 10018563
+          "signedEditableSourceId": 10018563,
+          "relicArtworkRoutes": {
+            "1.21.1": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=10018380#relic-artwork"
+          }
         },
         {
           "id": 10018358,
@@ -13055,7 +13221,10 @@
           ],
           "runtimeVersion": "Paper 1.20.1 build 196",
           "serverSourceFileId": 10018557,
-          "signedEditableSourceId": 10018557
+          "signedEditableSourceId": 10018557,
+          "relicArtworkRoutes": {
+            "1.20.1": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=10018358#relic-artwork"
+          }
         },
         {
           "id": 9985537,
@@ -13130,7 +13299,10 @@
               }
             ]
           },
-          "supersededByServerFileId": 10227144
+          "supersededByServerFileId": 10227144,
+          "relicArtworkRoutes": {
+            "1.21.6": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9985468#relic-artwork"
+          }
         },
         {
           "id": 9985456,
@@ -13205,7 +13377,10 @@
               }
             ]
           },
-          "supersededByServerFileId": 10227132
+          "supersededByServerFileId": 10227132,
+          "relicArtworkRoutes": {
+            "1.21.5": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9985444#relic-artwork"
+          }
         },
         {
           "id": 9984341,
@@ -13303,6 +13478,10 @@
           },
           "supersededByServerFileIdsByLoader": {
             "Paper": 10227148
+          },
+          "relicArtworkRoutes": {
+            "1.21.8": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9984337&mc=1.21.8#relic-artwork",
+            "1.21.7": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9984337&mc=1.21.7#relic-artwork"
           }
         },
         {
@@ -13384,6 +13563,9 @@
           },
           "supersededByServerFileIdsByLoader": {
             "Paper": 10227122
+          },
+          "relicArtworkRoutes": {
+            "1.21.4": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9984121#relic-artwork"
           }
         },
         {
@@ -13451,6 +13633,9 @@
             "hudIds": [],
             "defaultPackUrl": "https://mediafilez.forgecdn.net/files/9747/796/cinder-tyrant-rewards-0.0.1-mc1.21.1.zip",
             "engineLabel": "Paper #130, Spigot build 4289, CraftBukkit build 4289"
+          },
+          "relicArtworkRoutes": {
+            "1.21": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9983815#relic-artwork"
           }
         },
         {
@@ -13518,6 +13703,9 @@
             "hudIds": [],
             "defaultPackUrl": "",
             "engineLabel": "Paper #151, Spigot build 4195-b, CraftBukkit build 4195-b"
+          },
+          "relicArtworkRoutes": {
+            "1.20.6": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9983605#relic-artwork"
           }
         },
         {
@@ -13585,6 +13773,9 @@
             "hudIds": [],
             "defaultPackUrl": "",
             "engineLabel": "Paper #499, Spigot build 4090, CraftBukkit build 4090"
+          },
+          "relicArtworkRoutes": {
+            "1.20.4": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9983457#relic-artwork"
           }
         },
         {
@@ -13652,6 +13843,9 @@
             "hudIds": [],
             "defaultPackUrl": "",
             "engineLabel": "Paper #318, Spigot build 3950, CraftBukkit build 3950"
+          },
+          "relicArtworkRoutes": {
+            "1.20.2": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9983452#relic-artwork"
           }
         },
         {
@@ -13719,7 +13913,10 @@
             "defaultPackUrl": "https://mediafilez.forgecdn.net/files/9747/793/cinder-tyrant-rewards-0.0.1-mc1.20.4.zip",
             "engineLabel": "Spigot build 3961, CraftBukkit build 3961"
           },
-          "supersededByServerFileId": 10020052
+          "supersededByServerFileId": 10020052,
+          "relicArtworkRoutes": {
+            "1.20.3": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9983442#relic-artwork"
+          }
         },
         {
           "id": 9982869,
@@ -13789,6 +13986,9 @@
             ],
             "defaultPackUrl": "",
             "engineLabel": "Paper #133, Spigot build 4344, CraftBukkit build 4344"
+          },
+          "relicArtworkRoutes": {
+            "1.21.1": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9982866#relic-artwork"
           }
         },
         {
@@ -13859,6 +14059,9 @@
             ],
             "defaultPackUrl": "",
             "engineLabel": "Paper #196, Spigot build 3871, CraftBukkit build 3871"
+          },
+          "relicArtworkRoutes": {
+            "1.20.1": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9982849#relic-artwork"
           }
         },
         {
@@ -13939,6 +14142,10 @@
           "serverMediaEvidence": "cinder-server-1.21.9-1.21.10-2026-12-03",
           "supersededByServerFileIdsByLoader": {
             "Paper": 10227676
+          },
+          "relicArtworkRoutes": {
+            "1.21.9": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9982465&mc=1.21.9#relic-artwork",
+            "1.21.10": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9982465&mc=1.21.10#relic-artwork"
           }
         },
         {
@@ -14020,7 +14227,8 @@
           "cinderFabricHud": true,
           "sharedHudEvidence": "cinder-server-hud-fabric-1.21.9-1.21.10-2026-12-03",
           "sourceFileId": 9981271,
-          "runtimeVersion": "Fabric Loader 0.17.3+"
+          "runtimeVersion": "Fabric Loader 0.17.3+",
+          "heartOutlineId": 10735311
         },
         {
           "id": 9980411,
@@ -14131,7 +14339,11 @@
             }
           },
           "sharedServerEvidence": "cinder-server-1.21.9-1.21.10-2026-12-03",
-          "supersededByServerFileId": 9982465
+          "supersededByServerFileId": 9982465,
+          "relicArtworkRoutes": {
+            "1.21.9": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9980405&mc=1.21.9#relic-artwork",
+            "1.21.10": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9980405&mc=1.21.10#relic-artwork"
+          }
         },
         {
           "id": 9979633,
@@ -14212,7 +14424,8 @@
           "cinderFabricHud": true,
           "sharedHudEvidence": "cinder-server-hud-fabric-1.21.7-1.21.8-2026-12-02",
           "sourceFileId": 9979633,
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "heartOutlineId": 10735311
         },
         {
           "id": 9979367,
@@ -14310,7 +14523,11 @@
           "nativeServerVerified": true,
           "serverSourceFileId": 9979367,
           "optionalPackId": 9979366,
-          "supersededByServerFileId": 9984337
+          "supersededByServerFileId": 9984337,
+          "relicArtworkRoutes": {
+            "1.21.8": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9979357&mc=1.21.8#relic-artwork",
+            "1.21.7": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9979357&mc=1.21.7#relic-artwork"
+          }
         },
         {
           "id": 9979173,
@@ -14378,7 +14595,8 @@
           "cinderFabricHud": true,
           "hotbarBorderFixed": true,
           "sourceFileId": 9979173,
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "heartOutlineId": 10735311
         },
         {
           "id": 9979171,
@@ -14446,7 +14664,8 @@
           "cinderFabricHud": true,
           "hotbarBorderFixed": true,
           "sourceFileId": 9979171,
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "heartOutlineId": 10735311
         },
         {
           "id": 9977950,
@@ -14513,7 +14732,8 @@
           ],
           "runtimeVersion": "Fabric Loader 0.16.14+",
           "cinderFabricHud": true,
-          "sourceFileId": 9977950
+          "sourceFileId": 9977950,
+          "heartOutlineId": 10735311
         },
         {
           "id": 9977327,
@@ -14607,6 +14827,9 @@
           "optionalPackId": 9977326,
           "supersededByServerFileIdsByLoader": {
             "Paper": 10227144
+          },
+          "relicArtworkRoutes": {
+            "1.21.6": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9977317#relic-artwork"
           }
         },
         {
@@ -14674,7 +14897,8 @@
           ],
           "runtimeVersion": "Fabric Loader 0.16.14+",
           "cinderFabricHud": true,
-          "sourceFileId": 9975388
+          "sourceFileId": 9975388,
+          "heartOutlineId": 10735311
         },
         {
           "id": 9974893,
@@ -14768,6 +14992,9 @@
           "optionalPackId": 9974890,
           "supersededByServerFileIdsByLoader": {
             "Paper": 10227132
+          },
+          "relicArtworkRoutes": {
+            "1.21.5": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9974886#relic-artwork"
           }
         },
         {
@@ -14835,7 +15062,8 @@
           ],
           "runtimeVersion": "Fabric Loader 0.16.14+",
           "cinderFabricHud": true,
-          "sourceFileId": 9973856
+          "sourceFileId": 9973856,
+          "heartOutlineId": 10735311
         },
         {
           "id": 9972975,
@@ -14927,7 +15155,10 @@
           "nativeServerVerified": true,
           "serverSourceFileId": 9972975,
           "optionalPackId": 9972967,
-          "supersededByServerFileId": 9984121
+          "supersededByServerFileId": 9984121,
+          "relicArtworkRoutes": {
+            "1.21.4": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9972940#relic-artwork"
+          }
         },
         {
           "id": 9969522,
@@ -14985,7 +15216,10 @@
             "1.20.3"
           ],
           "optionalPackId": 9747793,
-          "supersededByServerFileId": 9983442
+          "supersededByServerFileId": 9983442,
+          "relicArtworkRoutes": {
+            "1.20.3": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9969458#relic-artwork"
+          }
         },
         {
           "id": 9967067,
@@ -15040,7 +15274,8 @@
           "gameVersionTags": [
             "1.21.1"
           ],
-          "runtimeVersion": "NeoForge 21.1.267"
+          "runtimeVersion": "NeoForge 21.1.267",
+          "heartOutlineId": 10735311
         },
         {
           "id": 9965107,
@@ -15100,7 +15335,10 @@
             "1.21"
           ],
           "supersededByServerFileId": 9983815,
-          "optionalPackId": 9747796
+          "optionalPackId": 9747796,
+          "relicArtworkRoutes": {
+            "1.21": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9965094#relic-artwork"
+          }
         },
         {
           "id": 9861390,
@@ -15165,7 +15403,8 @@
           "gameVersionTags": [
             "1.21.1"
           ],
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "heartOutlineId": 10735311
         },
         {
           "id": 9859678,
@@ -15305,7 +15544,10 @@
           "gameVersionTags": [
             "1.21.1"
           ],
-          "supersededByServerFileId": 9982866
+          "supersededByServerFileId": 9982866,
+          "relicArtworkRoutes": {
+            "1.21.1": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9859667#relic-artwork"
+          }
         },
         {
           "id": 9859665,
@@ -15337,7 +15579,10 @@
           "gameVersionTags": [
             "1.20.6"
           ],
-          "supersededByServerFileId": 9983605
+          "supersededByServerFileId": 9983605,
+          "relicArtworkRoutes": {
+            "1.20.6": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9859665#relic-artwork"
+          }
         },
         {
           "id": 9859663,
@@ -15369,7 +15614,10 @@
           "gameVersionTags": [
             "1.20.4"
           ],
-          "supersededByServerFileId": 9983457
+          "supersededByServerFileId": 9983457,
+          "relicArtworkRoutes": {
+            "1.20.4": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9859663#relic-artwork"
+          }
         },
         {
           "id": 9859660,
@@ -15401,7 +15649,10 @@
           "gameVersionTags": [
             "1.20.2"
           ],
-          "supersededByServerFileId": 9983452
+          "supersededByServerFileId": 9983452,
+          "relicArtworkRoutes": {
+            "1.20.2": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9859660#relic-artwork"
+          }
         },
         {
           "id": 9859394,
@@ -15456,7 +15707,10 @@
           "gameVersionTags": [
             "1.20.1"
           ],
-          "supersededByServerFileId": 9982849
+          "supersededByServerFileId": 9982849,
+          "relicArtworkRoutes": {
+            "1.20.1": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9859391#relic-artwork"
+          }
         },
         {
           "id": 9859252,
@@ -15486,7 +15740,8 @@
           "gameVersionTags": [
             "1.20.1"
           ],
-          "runtimeVersion": "Forge 47.4.28"
+          "runtimeVersion": "Forge 47.4.28",
+          "heartOutlineId": 10735311
         },
         {
           "id": 9854539,
@@ -15513,7 +15768,10 @@
           "dependencies": [],
           "gameVersionTags": [
             "1.20.6"
-          ]
+          ],
+          "relicArtworkRoutes": {
+            "1.20.6": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9854539#relic-artwork"
+          }
         },
         {
           "id": 9854537,
@@ -15540,7 +15798,10 @@
           "dependencies": [],
           "gameVersionTags": [
             "1.20.4"
-          ]
+          ],
+          "relicArtworkRoutes": {
+            "1.20.4": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9854537#relic-artwork"
+          }
         },
         {
           "id": 9854536,
@@ -15567,7 +15828,10 @@
           "dependencies": [],
           "gameVersionTags": [
             "1.20.2"
-          ]
+          ],
+          "relicArtworkRoutes": {
+            "1.20.2": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9854536#relic-artwork"
+          }
         },
         {
           "id": 9854535,
@@ -15596,7 +15860,10 @@
           "dependencies": [],
           "gameVersionTags": [
             "1.20.1"
-          ]
+          ],
+          "relicArtworkRoutes": {
+            "1.20.1": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9854535#relic-artwork"
+          }
         },
         {
           "id": 9854498,
@@ -15623,7 +15890,10 @@
           "dependencies": [],
           "gameVersionTags": [
             "1.21.1"
-          ]
+          ],
+          "relicArtworkRoutes": {
+            "1.21.1": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9854498#relic-artwork"
+          }
         },
         {
           "id": 9747796,
@@ -15755,7 +16025,10 @@
           "dependencies": [],
           "gameVersionTags": [
             "1.21.1"
-          ]
+          ],
+          "relicArtworkRoutes": {
+            "1.21.1": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9747781#relic-artwork"
+          }
         },
         {
           "id": 9747778,
@@ -15782,7 +16055,10 @@
           "dependencies": [],
           "gameVersionTags": [
             "1.20.6"
-          ]
+          ],
+          "relicArtworkRoutes": {
+            "1.20.6": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9747778#relic-artwork"
+          }
         },
         {
           "id": 9747776,
@@ -15809,7 +16085,10 @@
           "dependencies": [],
           "gameVersionTags": [
             "1.20.4"
-          ]
+          ],
+          "relicArtworkRoutes": {
+            "1.20.4": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9747776#relic-artwork"
+          }
         },
         {
           "id": 9747772,
@@ -15836,7 +16115,10 @@
           "dependencies": [],
           "gameVersionTags": [
             "1.20.2"
-          ]
+          ],
+          "relicArtworkRoutes": {
+            "1.20.2": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9747772#relic-artwork"
+          }
         },
         {
           "id": 9747631,
@@ -15876,7 +16158,8 @@
           "gameVersionTags": [
             "1.20.1"
           ],
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "heartOutlineId": 10735311
         },
         {
           "id": 9747630,
@@ -15928,7 +16211,10 @@
           "dependencies": [],
           "gameVersionTags": [
             "1.20.1"
-          ]
+          ],
+          "relicArtworkRoutes": {
+            "1.20.1": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant-server-edition/?relics=9747605#relic-artwork"
+          }
         }
       ]
     },

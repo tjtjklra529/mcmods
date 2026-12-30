@@ -15,7 +15,7 @@ const clients = new Set([data.ownerByFile, data.libraries, data.extras].flatMap(
 assert.deepEqual(new Set(primary.index.keys()), clients);
 assert.deepEqual(new Set(Object.keys(primary.pins).map(Number)), clients);
 assert.equal(records.length, 107);
-assert.equal(Object.keys(actual.pins).length, 88);
+assert.equal(Object.keys(actual.pins).length, 89);
 assert.equal(setup.plans.length, 48);
 for (const f of records) {
   assert.equal(actual.sizes.get(f.bytes).get(f.sha256), f);

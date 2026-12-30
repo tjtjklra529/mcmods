@@ -191,6 +191,8 @@
     }
     const actions = note('', 'pick-ct-links');
     actions.append(a('Server checklist', plan), a('Check your summon site', guide+'?ctFile='+jar+'#summon-site'));
+    const relics = file.relicArtworkRoutes[game], outline = project.hudArtwork;
+    if (relics) note('', 'pick-ct-relics').append(a('Customize server item outlines', relics));
     const panel=document.createElement('details'), summary=document.createElement('summary');
     panel.className='pick-ct-players';
     summary.textContent=huds.length ? 'Players · Optional Heart HUD' : 'Players · Vanilla client';
@@ -209,6 +211,18 @@
         const runtime=document.createElement('span');
         runtime.textContent=hud.runtime;
         option.append(runtime);
+      }
+      const matched = huds.filter(hud => outline.pairs[hud.id]?.some(([g,l]) => g === game && l === hud.loader));
+      if (relics && matched.length) {
+        const extra = line('For the counter icon only. ');
+        extra.className = 'pick-ct-outlines';
+        extra.append(a('Heart Outlines ZIP', outline.url), ' · Optional. Enable in Resource Packs above the HUD. Checked from files.');
+        for (const hud of matched) {
+          const preview = new URL(outline.routes[hud.id]);
+          preview.search = new URL(relics).search;
+          preview.searchParams.set('heartHud', hud.id);
+          extra.append(' ', a('Preview on ' + hud.loader, preview.href));
+        }
       }
       if (huds.some(h=>[9979170,9979172].includes(h.id))) line('Remove the earlier 0.0.1 HUD before installing 0.0.2.');
     } else line('No matching Heart HUD is published for '+game+'. You can still equip Hearts.');

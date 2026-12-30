@@ -156,6 +156,8 @@ def selections(files, index, env):
             projects[pid] = dict(name=LABELS[pid], slug=project["slug"], image=env["cover_preview"](project)[0],
                                  wiki=f'{env["WIKI"]}/mods/{env["guide_slug"](project)}/')
             jars[jid] = dict(project=pid, version=version.group(1), name=jar["filename"], url=link(jar, ".jar"))
+            if pid == 1823067:
+                jars[jid]["relicArtworkRoutes"] = jar["relicArtworkRoutes"]
             packs[pack["id"]] = pack_offer(pack, pid, env["WIKI"])
             pick = dict(jar=jid, pack=pack["id"], note=details(project, jar, game, server))
             if pid == 1823067 and (huds := heart_displays(jid, game, index)):
@@ -163,7 +165,7 @@ def selections(files, index, env):
             picks.append(pick)
         java, = runtimes
         plans.append(dict(game=game, server=server, java=java, picks=picks))
-    return dict(projects=projects, jars=jars, packs=packs, plans=plans)
+    return dict(projects=projects, jars=jars, packs=packs, plans=plans, hudArtwork=env["hud_artwork"](index))
 
 
 def panel(files, index, env):

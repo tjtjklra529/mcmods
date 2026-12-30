@@ -909,7 +909,7 @@
   }
 
   function serverOptions(data, files, profile) {
-    const active = [...new Set(files)].filter(f => f.type !== 'hud');
+    const active = [...new Set(files)].filter(f => f.type !== 'hud' && f.type !== 'hud-art');
     const keys = Object.keys(editions).filter(k => active.some(f => f.keys.includes(k)));
     if (!keys.length || active.some(f => f.historical)) return [];
     for (const key of keys) {
@@ -950,7 +950,7 @@
 
   function extraCatalog(data) {
     const sizes = new Map(), pins = {};
-    for (const f of [...Object.values(data.serverFiles.items), ...data.serverFiles.combined]) {
+    for (const f of [...Object.values(data.serverFiles.items), ...data.serverFiles.combined, ...[data.hudArtwork].filter(Boolean)]) {
       if (!sizes.has(f.bytes)) sizes.set(f.bytes, new Map());
       sizes.get(f.bytes).set(f.sha256, f);
       if (f.id) pins[f.id] = [f.bytes, f.sha256];
@@ -1196,6 +1196,7 @@
     const unresolved = new Set();
     // Preserve the difference between an exported file ID and a verified local JAR.
     const extra = new Map(), separate = {...data.serverFiles.items,...data.dataPacks};
+    if (data.hudArtwork) separate[data.hudArtwork.id] = data.hudArtwork;
     // Unknown files from a known project can change the dependency choice.
     // An unrelated project must not hide a known mod's original API requirement.
     const related = new Set(projects);
@@ -2587,6 +2588,16 @@
       }
       return;
     }
+    if (file.type === 'hud-art') {
+      el.dataset.hudArt = file.id;
+      el.dataset.role = file.type;
+      link(el, 'Cinder Heart Outlines · #' + file.id, file.path + '#file-' + file.id);
+      node(el,'small','Optional client resource pack for the Server Edition HUD');
+      if (target && !file.platforms.some(([g,l]) => g === target.game && l === target.loader)) {
+        node(el,'span','Different Minecraft version or loader','warning');
+      }
+      return;
+    }
     const {type, id, keys, games, loader} = file;
     const project = [...keys].map(k => editions[k][0]).join(' + ');
     const what = {plugin:'server plugin', art:'server artwork', combined:'combined artwork', hud:'client HUD'}[type];
@@ -2649,7 +2660,17 @@
       }
       link(note,worldGuideLabel(first),guide.href);
     }
-    files = files.filter(f => f.type !== 'world');
+    const artwork = files.find(f => f.type === 'hud-art');
+    if (artwork) {
+      const clients = [...new Set(files.filter(f => f.type === 'hud'))];
+      const hud = clients[0];
+      const matched = clients.length === 1 && artwork.pairs[hud.id]?.some(([g,l]) =>
+        l === hud.loader && hud.games.includes(g) && (!profile || g === profile.game && l === profile.loader));
+      const info = message(host, 'Enable Cinder Heart Outlines in resourcepacks/ above the optional client HUD. Keep the server artwork for the boss and items. ');
+      if (matched) link(info,'Preview the ' + hud.loader + ' HUD icon',artwork.routes[hud.id]);
+      else node(info,'span','Select one matching Server Edition HUD JAR to use this ZIP.','warning');
+    }
+    files = files.filter(f => f.type !== 'world' && f.type !== 'hud-art');
     if (!files.length) return;
     if (files.some(f => f.type === 'hud')) {
       const p = message(host, 'The Cinder Heart HUD goes in the player’s mods folder. ' + hudPurpose(data, mods) + ' ');
@@ -2727,7 +2748,7 @@
   // Hashes identify the bytes even when a loader would skip the filename.
   // Use portable lowercase suffixes. Fabric also skips dot-prefixed JARs.
   function filenameAdvice(name, id, extra) {
-    const pack = data.extras[id] || extra?.type === 'world' || extra?.type === 'art' || extra?.type === 'combined';
+    const pack = data.extras[id] || extra?.type === 'hud-art' || extra?.type === 'world' || extra?.type === 'art' || extra?.type === 'combined';
     const suffix = pack ? '.zip' : '.jar';
     const folder = extra?.type === 'world' ? 'world’s datapacks/' : pack ? 'resourcepacks' : extra?.type === 'plugin' ? 'plugins' : 'mods';
     const hidden = name.startsWith('.');
@@ -2849,7 +2870,7 @@
       if (extra) {
         const label = node(li, 'div');
         extraLabel(label, extra, targets.length === 1 ? {game:targets[0].split('|')[0], loader:targets[0].split('|')[1]} : null);
-        const folder = {world:'World host · datapacks/', plugin:'Server · plugins', art:'Artwork ZIP', combined:'Locally built ZIP', hud:'Client · mods'};
+        const folder = {'hud-art':'Client · resourcepacks/', world:'World host · datapacks/', plugin:'Server · plugins', art:'Artwork ZIP', combined:'Locally built ZIP', hud:'Client · mods'};
         const note = [seen.has(extra) && 'Identical copy', advice].filter(Boolean).join(' · ');
         node(li, 'span', note || folder[extra.type], note || extra.type === 'plugin' ? 'warning' : '');
         seen.add(extra);
@@ -2981,7 +3002,7 @@
           const limit = fileLoaders.find(c => c.id === row.file.id);
           if (limit) notes.push(limit.needs);
           node(li, 'small', notes.join(' · '));
-          if (row.bundled && row.file.type === 'art') node(li, 'span', 'Artwork in mods. Restore the .zip extension.', 'warning');
+          if (row.bundled && (row.file.type === 'art' || row.file.type === 'hud-art')) node(li, 'span', 'Artwork in mods. Restore the .zip extension.', 'warning');
         }
         const active = extra.filter(row => row.required || row.bundled);
         extraHelp(results, active.map(row => row.file), {profile:{game, loader, loaderVersion}, mods:required});
@@ -3227,6 +3248,10 @@
             extraLabel(node(li, 'div'), result.extra, {game:game.value, loader:loader.value});
             advice = filenameAdvice(file.name, null, result.extra);
             const extra = result.extra;
+            if (extra.type === 'hud-art') {
+              node(li,'span',advice || 'For players with the optional Server Edition HUD. Put this ZIP in resourcepacks/.');
+              continue;
+            }
             if (extra.type === 'world') {
               if (!extra.companions.some(n => expected.includes(n))) {
                 node(li,'span','No matching ' + worldMod(extra) + ' file in this plan. Keep this data pack out of mods.');

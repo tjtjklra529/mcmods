@@ -114,6 +114,8 @@ def choices(projects, index, env, install):
                     pack = pairs.pop((file["id"], game, platform))
                     artwork = include(index[pack][1])
                     if p["id"] == 1823067:
+                        project["hudArtwork"] = install["hudArtwork"]
+                        item["relicArtworkRoutes"] = file["relicArtworkRoutes"]
                         # Some versions share a HUD JAR but need different Fabric API files.
                         huds = env["SERVER_PLAN"]["heart_displays"](file["id"],game,index)
                         clients = project.setdefault("heartClients", {})

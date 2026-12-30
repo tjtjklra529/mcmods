@@ -1113,6 +1113,7 @@ def build(projects, site):
     add_export_ids(data, projects)
     add_pack_context(data, projects, site)
     data["serverFiles"] = server_files(data, projects, site)
+    data["hudArtwork"] = site["hud_artwork"]({f["id"]:(p,f) for p in projects for f in p["files"]})
     data["carryNotes"] = carry_notes(data, projects)
     data["carryUpgrade"] = site["CARRY_UPGRADE"]
     data["shulkerAdvice"] = site["SHULKER_ADVICE"]

@@ -4,7 +4,7 @@
   const form = document.querySelector('[data-filters]');
   const panel = document.querySelector('[data-server-plan]');
   if (!panel || !form || form.hidden) return;
-  const {projects, jars, packs, plans} = JSON.parse(document.querySelector('[data-server-data]').textContent);
+  const {projects, jars, packs, plans, hudArtwork} = JSON.parse(document.querySelector('[data-server-data]').textContent);
   const el = key => panel.querySelector('[data-' + key + ']');
   const status = el('plan-status');
   const shortcuts = el('choices');
@@ -119,7 +119,7 @@
     return (requested.length === 1 && choices.find(c => c.loader === requested[0])) || chooseHud;
   }
 
-  function clientDisplay(plan, choices) {
+  function clientDisplay(plan, choices, jar) {
     const box = item('details');
     box.dataset.clientHud = '';
     const summary = item('summary', 'Optional Cinder Heart HUD for players');
@@ -139,9 +139,13 @@
     runtime.dataset.hudRuntime = '';
     runtime.setAttribute('aria-live', 'polite');
     const actions = item('div', '', 'sp-client-files');
+    const cosmetic = item('p');
+    cosmetic.dataset.heartOutlines = '';
     let choice = selected && selected !== noHud ? selected : choices[0];
     let picker;
     function display() {
+      cosmetic.replaceChildren();
+      cosmetic.hidden = true;
       if (picker) {
         picker.hidden = !toggle.checked;
         picker.querySelector('select').disabled = !toggle.checked;
@@ -170,6 +174,20 @@
         dependency.href = choice.api.url;
         actions.append(dependency);
       }
+      const guide = jar.relicArtworkRoutes[plan.game];
+      if (guide && hudArtwork.pairs[choice.id]?.some(([g,l]) => g === plan.game && l === choice.loader)) {
+        const visit = new URL(hudArtwork.routes[choice.id]);
+        visit.search = new URL(guide).search;
+        visit.searchParams.set('heartHud', choice.id);
+        const preview = item('a', 'Preview ' + choice.loader + ' icon');
+        preview.href = visit.href;
+        const pack = item('a', 'Heart Outlines ZIP');
+        pack.href = hudArtwork.url;
+        pack.title = hudArtwork.name;
+        cosmetic.append('Optional player artwork · ', pack, ' · ', preview,
+          '. Enable in Resource Packs above the HUD. Only the counter icon changes. Checked from files.');
+        cosmetic.hidden = false;
+      }
     }
     if (choices.length > 1 || selected === chooseHud) {
       const label = item('label', 'Client loader');
@@ -193,7 +211,7 @@
     }
     toggle.addEventListener('change', display);
     display();
-    body.append(runtime, actions);
+    body.append(runtime, actions, cosmetic);
     box.append(summary, body);
     box.open = Boolean(selected);
     return box;
@@ -249,6 +267,12 @@
     guide.href = wiki(project, plan, boss ? 'cinder-server-' + plan.game.replaceAll('.', '-') : 'choose-your-files');
     guide.setAttribute('aria-label', 'Setup guide for ' + project.name);
     actions.append(files, art, guide);
+    if (boss && jar.relicArtworkRoutes[plan.game]) {
+      const relics = item('a', 'Customize item outlines');
+      relics.dataset.relics = pick.jar;
+      relics.href = jar.relicArtworkRoutes[plan.game];
+      actions.append(relics);
+    }
     if (jar.project === 1822067) {
       const gear = item('a', 'Plan gear and supplies');
       gear.dataset.outfit = pick.jar;
@@ -263,7 +287,7 @@
     }
     li.append(label, actions);
     if (pick.note) li.append(item('p', pick.note, 'sp-note'));
-    if (boss && pick.huds) li.append(clientDisplay(plan, pick.huds));
+    if (boss && pick.huds) li.append(clientDisplay(plan, pick.huds, jar));
     if (boss && !pick.huds && requestedHud([]) === chooseHud) {
       li.append(item('p', 'No Cinder Heart HUD is listed for Minecraft ' + plan.game +
         '. You can use the server plugin on its own.', 'sp-note'));
