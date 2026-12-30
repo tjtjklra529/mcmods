@@ -169,7 +169,7 @@
     let note = '';
     if (key === 'rope_ladder' && kind === 'crafting_shapeless') {
       hint='Fill one column with three pieces of string and the next with three sticks. Leave the third column empty.';
-      note='This file has a shapeless recipe. Keeping the sticks straight avoids the bow pattern. Check for eight Rope Ladders before taking the result.';
+      note='This file has a shapeless recipe. Keeping the sticks straight avoids the bow pattern. Check for eight Rope Ladders. The optional Rope Ladder Fix requires these two columns, in either order.';
     }
     if (key === 'ceramic_cream') note = r.slots.includes('#minecraft:leaves') ?
       'Use three blocks of leaves in this file. Leaf litter is a different item.' :
@@ -192,6 +192,15 @@
     const params=new URLSearchParams({mc:f.game,loader:f.loader,file:f.id});
     if (key==='bindle' && qty) params.set('bindles',qty);
     $('guide').href = 'https://wiki.mcmods.esmp.app/mods/carry-quarry/?'+params+'#'+anchor;
+    if (key==='rope_ladder' && kind==='crafting_shapeless') {
+      if (qty) {
+        params.set('grid','ST-ST-ST-');
+        params.set('ladders',qty);
+        params.set('bows','0');
+        $('note').append(' ');
+        put($('note'),'a','Compare ladders and bows').href='https://wiki.mcmods.esmp.app/mods/carry-quarry/?'+params+'#rope-ladder-fix';
+      }
+    }
   }
   function url(key,n,target=goal) {
     const params=new URLSearchParams({file:file.value,recipe:key,amount:n});
@@ -293,7 +302,11 @@
       text('waste',extra); checklist.push(extra);
     }
     checklist.push('',$('tip').textContent);
-    if (!$('note').hidden) checklist.push($('note').textContent);
+    if (!$('note').hidden) {
+      checklist.push($('note').textContent);
+      const fix=$('note').querySelector('a');
+      if (fix) checklist.push(fix.href);
+    }
     checklist.push($('guide').href,new URL(url(key,qty),location.origin).href);
     copyText=checklist.join('\n');
   }

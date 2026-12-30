@@ -38,12 +38,26 @@ for (const f of files.files) {
   assert.equal($('q-guide').href,guide);
   assert.equal($('q-result').textContent,'Makes 24 in 3 batches · 7 extra');
   assert.match($('q-note').textContent,/shapeless/);
+  const fix=guide.replace('#plan-your-descent','&grid=ST-ST-ST-&ladders=17&bows=0#rope-ladder-fix');
+  assert.equal($('q-note').querySelector('a').href,fix);
   const copied=copy($('q-copy'));
+  assert(copied.includes(fix));
+  for (const n of [1,8,33,4096]) {
+    set($('q-amount'),n,'input');
+    const changed=fix.replace('ladders=17','ladders='+n);
+    assert.equal($('q-note').querySelector('a').href,changed);
+    assert(copy($('q-copy')).includes(changed));
+  }
+  set($('q-amount'),0,'input');
+  assert($('q-copy').disabled && !$('q-note').querySelector('a'));
+  set($('q-amount'),17,'input');
   for(const text of [guide,'9 × String','9 × Stick','one column','three sticks','bow pattern','eight Rope Ladders']) assert(copied.includes(text),text);
   const url=$('q-trip').href;
   set($('q-item'),'steel_block');
   assert.match($('q-waste').textContent,/153 × Slag/);
   assert(!copy($('q-copy')).includes('bow pattern'));
+  assert(!copy($('q-copy')).includes(fix));
+  assert(!$('q-note').querySelector('a'));
   set($('q-amount'),1,'input');
   set($('q-item'),'stainless_steel_block');
   assert.match(copy($('q-copy')),/9 × Slag/);
@@ -58,6 +72,8 @@ for (const f of files.files) {
   assert.equal(trip.$('file').value,String(f.id));
   assert.equal(trip.$('tips').querySelector('a').href,guide);
   const detail=trip.copy(trip.$('copy'));
+  assert(detail.includes(fix));
+  assert.equal(trip.$('tips').querySelector('a[href$="#rope-ladder-fix"]').href,fix);
   for(const text of ['9 × String','9 × Stick','7 × Rope Ladder','bow pattern',guide]) assert(detail.includes(text),text);
   trip.$('kits').children[0].click();
   assert.match(trip.$('tips').textContent,/three sticks/);

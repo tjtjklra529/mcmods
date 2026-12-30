@@ -29,9 +29,9 @@ const packs=groups.map(([ids])=>files.find(f=>ids.includes(f.parentId)&&f.role==
 const packIDs=packs.map(f=>f.id), worlds=Object.values(plan.dataPacks);
 assert.equal(new Set(packIDs).size,4);
 assert.deepEqual(sorted(worlds.filter(f=>f.project===owner).map(f=>f.id)),sorted(packIDs));
-assert.equal(worlds.length,25);
+assert.equal(worlds.length,29);
 assert.equal([...all.values()].filter(({f})=>f.optionalDataPackId).length,206);
-assert.equal([...all.values()].filter(({f})=>f.role==='Data pack').length,25);
+assert.equal([...all.values()].filter(({f})=>f.role==='Data pack').length,29);
 for(const {f,projectID} of all.values()){
   if(projectID!==owner||!jars.includes(f))assert(!packIDs.includes(f.optionalDataPackId));
 }
@@ -152,6 +152,8 @@ async function dual(n,pack,query,carry){
   const rows=id=>[...get(id).children].map(r=>Number(r.dataset.file));
   const pigmentsId=all.get(carry).f.optionalQuarryPigmentsId;
   assert.equal(plan.dataPacks[pigmentsId].title,'Quarry Pigments');
+  const ropeId=all.get(carry).f.optionalRopeLadderId;
+  assert.equal(plan.dataPacks[ropeId].title,'Rope Ladder Fix');
   const triple=sorted([pack.id,limestoneId,pigmentsId]);
   const active=profile(n,[carry,n,...triple]);
   assert.deepEqual(active.plan,profile(n,[carry,n]).plan);
@@ -161,13 +163,13 @@ async function dual(n,pack,query,carry){
   assert(profile(n,[carry,pack.id]).issues.some(v=>v.includes('matching Grand Workshop Complete')));
   for(const server of [false,true]){
     if(server)get('host').click();
-    assert.deepEqual(sorted(rows('world-list')),triple);
+    assert.deepEqual(sorted(rows('world-list')),sorted([...triple,ropeId]));
     assert([n,carry].every(i=>rows('required').includes(i)));
     assert(!triple.some(i=>rows('required').includes(i)));
-    assert(get('plan-status').textContent.includes((3+rows('extra-list').length)+' optional.'));
+    assert(get('plan-status').textContent.includes((4+rows('extra-list').length)+' optional.'));
     get('copy-list').click();await tick();
     const text=get('copy-fallback').value;
-    for(const id of triple){
+    for(const id of [...triple,ropeId]){
       const world=plan.dataPacks[id];
       assert.equal(text.split(world.url).length,2);
       const li=get('world-list').querySelector('[data-file="'+id+'"]');

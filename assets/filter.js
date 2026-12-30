@@ -390,6 +390,7 @@
     const world = (words.includes('data') && words.includes('pack')) || words.includes('datapack') ||
       (fileIndex && (words.includes('ashes') || words.includes('obsidian') ||
         (words.includes('recipe') && words.includes('fixes')) || words.includes('ink') && words.includes('wool'))) ||
+      (words.includes('rope') && words.includes('ladder') && words.includes('fix')) ||
       (words.includes('quarry') && words.includes('pigments')) ||
       (words.includes('limestone') && words.includes('restoration')) || words.includes('blueprints') ||
       (words.includes('lamp') && words.includes('plans'));

@@ -48,6 +48,12 @@ def data_packs(projects, site):
     records = {f["id"]:(p, f) for p in projects for f in p["files"]}
     packs = {n:set() for n,(_,f) in records.items() if f["role"]=="Data pack"}
     for i,(p,f) in records.items():
+        if rope := f.get("optionalRopeLadderId"):
+            if (p["id"] != 1720494 or f["role"] != "Primary" or rope not in packs
+                    or not records[rope][1].get("ropeLadderFix")
+                    or rope in (f.get("optionalDataPackId"), f.get("optionalQuarryPigmentsId"))):
+                raise ValueError(f"Check the rope ladder pack for #{i}")
+            packs[rope].add(i)
         if pigment := f.get("optionalQuarryPigmentsId"):
             if (p["id"] != 1720494 or f["role"] != "Primary" or not records[pigment][1].get("quarryPigments")
                     or pigment == f.get("optionalDataPackId")):
@@ -66,6 +72,10 @@ def data_packs(projects, site):
         blueprints = owner["id"] == WORKSHOP
         lamps = owner["id"] == 1700328
         pigments = owner["id"] == 1720494 and bool(pack.get("quarryPigments"))
+        rope = owner["id"] == 1720494 and bool(pack.get("ropeLadderFix"))
+        if rope and (pigments or pack.get("limestoneRestoration") or pack["environments"] != ["Server"]
+                     or pack["filename"] != f'carry-quarry-rope-ladder-fix-0.0.1-mc{pack["ropeLadderFix"]}.zip'):
+            raise ValueError(f"Check the Rope Ladder Fix download for #{n}")
         masonry = owner["id"] == 1699926
         if masonry and (ids!={8904791,8909876,10003144} or parent!=8909876 or pack["role"]!="Data pack"
                         or pack["environments"]!=["Server"] or pack["curseForgeLoaders"]!=["Fabric"]
@@ -78,14 +88,15 @@ def data_packs(projects, site):
         if ashes and any(records[i][1]["loaders"] != ["Fabric"] for i in ids):
             raise ValueError(f"Check the Fabric file list for #{n}")
         key = ("masonryFixes" if masonry else "inkAndWool" if ink else "ashesBackground" if ashes else "signalworksLampPlans" if lamps else "workshopBlueprints" if blueprints
-               else "quarryPigments" if pigments else "limestoneRestoration")
-        slot = "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
+               else "ropeLadderFix" if rope else "quarryPigments" if pigments else "limestoneRestoration")
+        slot = "optionalRopeLadderId" if rope else "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
         title, section = {
             "masonryFixes": ("Masonry Fixes","MASONRY_GUIDE"),
             "inkAndWool": ("IDEAS Recipe Fixes","INK_GUIDE"),
             "ashesBackground": ("Ashes to Ashes", "ASHES_GUIDE"),
             "signalworksLampPlans": ("Signalworks Lamp Plans", "LAMP_PACK_GUIDE"),
             "workshopBlueprints": ("Workshop Blueprints", "BLUEPRINT_GUIDE"),
+            "ropeLadderFix": ("Rope Ladder Fix", "ROPE_GUIDE"),
             "quarryPigments": ("Quarry Pigments", "PIGMENTS_GUIDE"),
             "limestoneRestoration": ("Limestone Restoration", "LIMESTONE_GUIDE"),
         }[key]
@@ -105,7 +116,7 @@ def data_packs(projects, site):
             platforms=pack["staticPlatforms"], companions=sorted(ids), group=pack[key],
             url=checked(pack["downloadUrl"],n,"download"), details=checked(pack["pageUrl"],n,"files"),
             title=title, guide=site[section], bytes=pack["bytes"], sha256=pack["sha256"],
-            hint=site["MASONRY_HINT"] if masonry else site["INK_HINT"] if ink else site["ASHES_HINT"] if ashes else
+            hint=site["ROPE_HINT"] if rope else site["MASONRY_HINT"] if masonry else site["INK_HINT"] if ink else site["ASHES_HINT"] if ashes else
                  (site["PIGMENTS_RECIPES"] + " The world host puts one matching Quarry Pigments ZIP, still closed, "
                   "in the world’s datapacks/ folder. Joining players skip this ZIP. Limestone Restoration is separate. "
                   "File checks only. In-game recipes are untested.") if pigments else

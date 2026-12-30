@@ -335,6 +335,11 @@
       const row=put($('tips'),'p','For eight Rope Ladders, fill one column with three pieces of string and the next with three sticks. Leave the third column empty to avoid the bow pattern. ');
       const params=new URLSearchParams({mc:file.game,loader:file.loader,file:file.id});
       put(row,'a','Plan your descent').href='https://wiki.mcmods.esmp.app/mods/carry-quarry/?'+params+'#plan-your-descent';
+      params.set('grid','ST-ST-ST-');
+      params.set('ladders',orders.get('rope_ladder'));
+      params.set('bows','0');
+      const fix=put($('tips'),'p','The optional Rope Ladder Fix requires those two columns, in either order. ');
+      put(fix,'a','Compare ladders and bows').href='https://wiki.mcmods.esmp.app/mods/carry-quarry/?'+params+'#rope-ladder-fix';
     }
     if (estimate) lines.push(estimate,'One independent 1 in 1,000 roll per shard. You may get none.');
     tip(keys.has('ceramic_cream'),book.ceramic_cream.slots.includes('#minecraft:leaves')?

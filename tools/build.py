@@ -463,6 +463,11 @@ LAMP_PACK_GUIDE = WIKI + "/mods/grand-workshop-signalworks/#lamp-bench"
 BLUEPRINT_GUIDE = WIKI + "/mods/grand-workshop/#workshop-blueprints"
 LIMESTONE_GUIDE = WIKI + "/mods/carry-quarry/#limestone-restoration"
 PIGMENTS_GUIDE = WIKI + "/mods/carry-quarry/#quarry-pigments"
+ROPE_GUIDE = WIKI + "/mods/carry-quarry/#rope-ladder-fix"
+ROPE_HINT = ("For eight rope ladders, fill one column with string and the next with sticks, in either order. "
+             "Curved sticks still make a bow. Keep Carry & Quarry installed. "
+             "The world host backs up the save and puts the unopened ZIP in the world’s datapacks/ folder. "
+             "Joining players skip this ZIP. Checked against the files. In-game crafting is untested.")
 MASONRY_GUIDE = WIKI + "/mods/more-ores-more-fun/#storage-blocks"
 MASONRY_HINT = ("Craft magnetite, onyx and pyrite slabs, stairs and walls with storage blocks. "
                 "Get two slabs back from 39 kinds of double slab, including Moon Rock. "
@@ -1690,6 +1695,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
     compatibility = "<p>Also tested with " + ", ".join(peer_links) + "</p>" if peer_links else ""
     if f.get("ashesBackground"):
         search += " obsidian background"
+    if f.get("ropeLadderFix"):
+        search += " bow bows sticks string ladders"
     if f.get("inkAndWool"):
         search += " ink wool ink sacs chiseled wood"
     if f.get("storageBlocks"):
@@ -1781,6 +1788,15 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             pack_link += (f'<p>Put the ZIP in your client’s <code>resourcepacks/</code> folder. In Resource Packs, '
                           f'move Appliance Icons above Mod Resources and choose Done. '
                           f'<a href="{APPLIANCE_ICONS_GUIDE}">Appliance Icons guide</a></p>')
+    if rope_id := f.get("optionalRopeLadderId"):
+        owner, world_pack = file_index[rope_id]
+        assert owner["id"] == file_owner["id"] == 1720494 and world_pack["ropeLadderFix"]
+        assert role == "Primary" and world_pack["role"] == "Data pack"
+        assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
+        setup = "?" + urlencode(dict(mc=games[0], loader=loaders[0], file=f["id"]))
+        recipe_link = ROPE_GUIDE.replace("#", setup + "#")
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Rope Ladder Fix</a> · '
+                      f'Optional data pack for the world host. <a href="{h(recipe_link)}">Ladders and bows</a></p>')
     if pigment_id := f.get("optionalQuarryPigmentsId"):
         owner, world_pack = file_index[pigment_id]
         assert owner["id"] == file_owner["id"] == 1720494 and world_pack["quarryPigments"]
@@ -1894,6 +1910,14 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         jar_links = ", ".join(f'<a href="{local_route(file_owner)}#file-{n}">{h(file_index[n][1]["gameVersions"][0])} #{n}</a>' for n in matched)
         pack_link += (f'<p>{h(ASHES_HINT)}</p><p>Use only with these Fabric files · {jar_links}. '
                       f'CurseForge lists {h(listed)}. <a href="{ASHES_GUIDE}">Check your JAR and installation steps</a></p>')
+    elif role == "Data pack" and f.get("ropeLadderFix"):
+        assert file_owner["id"] == 1720494
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        listed = " / ".join(f["curseForgeLoaders"]) + " " + ", ".join(f["curseForgeGameVersions"])
+        pack_link += (f'<p>{h(ROPE_HINT)}</p><p>CurseForge lists {h(listed)}. '
+                      'Use the game and loader combinations above to choose a file. '
+                      f'<a href="{ROPE_GUIDE}">Compare the two recipes</a></p>')
     elif role == "Data pack" and f.get("quarryPigments"):
         assert file_owner["id"] == 1720494
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")

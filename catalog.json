@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T01:33:18.341872+00:00",
+  "checkedAt": "2026-12-30T01:57:25.716193+00:00",
   "counts": {
     "projects": 18,
-    "files": 828,
+    "files": 832,
     "primaryFiles": 591,
-    "additionalFiles": 237
+    "additionalFiles": 241
   },
   "projects": [
     {
@@ -19,6 +19,336 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2293/587/639326596508138231.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/carry-quarry/",
       "files": [
+        {
+          "id": 10726088,
+          "name": "Rope Ladder Fix 0.0.1 · World data pack · 1.21.4 to 26.3",
+          "filename": "carry-quarry-rope-ladder-fix-0.0.1-mc1.21.4-26.3.zip",
+          "channel": "Release",
+          "date": "2026-12-30T01:47:49+00:00",
+          "bytes": 965,
+          "sha256": "48fb4067943628292c62ba99e1142eb6d2a55595c10cfd1ad379ee7bef9c258d",
+          "gameVersions": [
+            "1.21.4",
+            "1.21.6",
+            "1.21.11",
+            "26.1",
+            "26.1.1",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9856531,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/10726088",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/10726088",
+          "cdnUrl": "https://edge.forgecdn.net/files/10726/88/carry-quarry-rope-ladder-fix-0.0.1-mc1.21.4-26.3.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 25",
+            "26.3"
+          ],
+          "curseForgeGameVersions": [
+            "26.3"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 25"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21.4",
+              "Fabric"
+            ],
+            [
+              "1.21.6",
+              "Fabric"
+            ],
+            [
+              "1.21.11",
+              "Fabric"
+            ],
+            [
+              "26.1",
+              "Fabric"
+            ],
+            [
+              "26.1.1",
+              "Fabric"
+            ],
+            [
+              "26.1.2",
+              "Fabric"
+            ],
+            [
+              "26.2",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Fabric"
+            ]
+          ],
+          "ropeLadderFix": "1.21.4-26.3",
+          "compatibleModFileIds": [
+            9025143,
+            9128694,
+            9129328,
+            9129933,
+            9130056,
+            9130117,
+            9130274,
+            9156169,
+            9156177,
+            9156186,
+            9156195,
+            9156206,
+            9156518,
+            9170782,
+            9857299,
+            9979281,
+            9980008,
+            9980010,
+            9980052,
+            9987264,
+            9987370
+          ],
+          "checkedAt": "2026-12-30T01:57:25.716193+00:00"
+        },
+        {
+          "id": 10726087,
+          "name": "Rope Ladder Fix 0.0.1 · World data pack · 1.19.2",
+          "filename": "carry-quarry-rope-ladder-fix-0.0.1-mc1.19.2.zip",
+          "channel": "Release",
+          "date": "2026-12-30T01:47:48+00:00",
+          "bytes": 935,
+          "sha256": "ae130efaf1818c61aeda8c44c146300b701d3e0511cd94635e9ff24c078d7a56",
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9860852,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/10726087",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/10726087",
+          "cdnUrl": "https://edge.forgecdn.net/files/10726/87/carry-quarry-rope-ladder-fix-0.0.1-mc1.19.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.19.2"
+          ],
+          "curseForgeGameVersions": [
+            "1.19.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.19.2",
+              "Fabric"
+            ]
+          ],
+          "ropeLadderFix": "1.19.2",
+          "compatibleModFileIds": [
+            9306071
+          ],
+          "checkedAt": "2026-12-30T01:57:25.716193+00:00"
+        },
+        {
+          "id": 10726086,
+          "name": "Rope Ladder Fix 0.0.1 · World data pack · 1.20.1 to 1.20.4",
+          "filename": "carry-quarry-rope-ladder-fix-0.0.1-mc1.20.1-1.20.4.zip",
+          "channel": "Release",
+          "date": "2026-12-30T01:47:48+00:00",
+          "bytes": 958,
+          "sha256": "2768f44d69a6a15a272547491fc726f3793487730ec8edc9e2078c35e4df4388",
+          "gameVersions": [
+            "1.20.1",
+            "1.20.3",
+            "1.20.4"
+          ],
+          "loaders": [
+            "Fabric",
+            "Forge",
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9860923,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/10726086",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/10726086",
+          "cdnUrl": "https://edge.forgecdn.net/files/10726/86/carry-quarry-rope-ladder-fix-0.0.1-mc1.20.1-1.20.4.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.20.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.20.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.1",
+              "Forge"
+            ],
+            [
+              "1.20.1",
+              "Quilt"
+            ],
+            [
+              "1.20.3",
+              "Fabric"
+            ],
+            [
+              "1.20.4",
+              "Fabric"
+            ]
+          ],
+          "ropeLadderFix": "1.20.1-1.20.4",
+          "compatibleModFileIds": [
+            9237428,
+            9237500,
+            9237631,
+            9966492,
+            9973248,
+            9981839,
+            9981852
+          ],
+          "checkedAt": "2026-12-30T01:57:25.716193+00:00"
+        },
+        {
+          "id": 10726084,
+          "name": "Rope Ladder Fix 0.0.1 · World data pack · 1.21 to 1.21.1",
+          "filename": "carry-quarry-rope-ladder-fix-0.0.1-mc1.21-1.21.1.zip",
+          "channel": "Release",
+          "date": "2026-12-30T01:47:47+00:00",
+          "bytes": 936,
+          "sha256": "51434e18f96edd316760d204b06471264767ced29ae67878721a07c376e3f0e3",
+          "gameVersions": [
+            "1.21",
+            "1.21.1"
+          ],
+          "loaders": [
+            "Fabric",
+            "NeoForge",
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9982079,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/10726084",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/10726084",
+          "cdnUrl": "https://edge.forgecdn.net/files/10726/84/carry-quarry-rope-ladder-fix-0.0.1-mc1.21-1.21.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 21",
+            "1.21.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.21.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 21"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21",
+              "Fabric"
+            ],
+            [
+              "1.21",
+              "NeoForge"
+            ],
+            [
+              "1.21.1",
+              "Fabric"
+            ],
+            [
+              "1.21.1",
+              "NeoForge"
+            ],
+            [
+              "1.21.1",
+              "Quilt"
+            ]
+          ],
+          "ropeLadderFix": "1.21-1.21.1",
+          "compatibleModFileIds": [
+            9205151,
+            9205319,
+            9856757,
+            9974261,
+            9982076,
+            10023626,
+            10265204
+          ],
+          "checkedAt": "2026-12-30T01:57:25.716193+00:00"
+        },
         {
           "id": 10721967,
           "name": "Quarry Pigments 0.0.1 · World data pack · 1.21.4 to 26.3",
@@ -660,7 +990,8 @@
           "carryNeo121": true,
           "installGuide": "/mods/carry-quarry/#install-on-neoforge-for-minecraft-1-21",
           "optionalDataPackId": 10718915,
-          "optionalQuarryPigmentsId": 10721966
+          "optionalQuarryPigmentsId": 10721966,
+          "optionalRopeLadderId": 10726084
         },
         {
           "id": 10023649,
@@ -774,7 +1105,8 @@
           "sourceFileId": 10023649,
           "signedEditableSourceId": 10023649,
           "optionalDataPackId": 10718915,
-          "optionalQuarryPigmentsId": 10721966
+          "optionalQuarryPigmentsId": 10721966,
+          "optionalRopeLadderId": 10726084
         },
         {
           "id": 9987413,
@@ -851,7 +1183,8 @@
           "optionalPackId": 9965598,
           "sourceFileId": 9987413,
           "optionalDataPackId": 10718914,
-          "optionalQuarryPigmentsId": 10721967
+          "optionalQuarryPigmentsId": 10721967,
+          "optionalRopeLadderId": 10726088
         },
         {
           "id": 9987293,
@@ -928,7 +1261,8 @@
           "optionalPackId": 9965596,
           "sourceFileId": 9987293,
           "optionalDataPackId": 10718914,
-          "optionalQuarryPigmentsId": 10721967
+          "optionalQuarryPigmentsId": 10721967,
+          "optionalRopeLadderId": 10726088
         },
         {
           "id": 9982102,
@@ -1034,7 +1368,8 @@
           "optionalPackId": 9965246,
           "sourceFileId": 9982085,
           "optionalDataPackId": 10718915,
-          "optionalQuarryPigmentsId": 10721966
+          "optionalQuarryPigmentsId": 10721966,
+          "optionalRopeLadderId": 10726084
         },
         {
           "id": 9982076,
@@ -1084,7 +1419,8 @@
           "optionalPackId": 9965246,
           "sourceFileId": 9982102,
           "optionalDataPackId": 10718915,
-          "optionalQuarryPigmentsId": 10721966
+          "optionalQuarryPigmentsId": 10721966,
+          "optionalRopeLadderId": 10726084
         },
         {
           "id": 9981873,
@@ -1190,7 +1526,8 @@
           "optionalPackId": 9965546,
           "sourceFileId": 9981873,
           "optionalDataPackId": 10718911,
-          "optionalQuarryPigmentsId": 10721964
+          "optionalQuarryPigmentsId": 10721964,
+          "optionalRopeLadderId": 10726086
         },
         {
           "id": 9981839,
@@ -1240,7 +1577,8 @@
           "optionalPackId": 9965546,
           "sourceFileId": 9981863,
           "optionalDataPackId": 10718911,
-          "optionalQuarryPigmentsId": 10721964
+          "optionalQuarryPigmentsId": 10721964,
+          "optionalRopeLadderId": 10726086
         },
         {
           "id": 9980067,
@@ -1317,7 +1655,8 @@
           "optionalPackId": 9965647,
           "sourceFileId": 9980067,
           "optionalDataPackId": 10718914,
-          "optionalQuarryPigmentsId": 10721967
+          "optionalQuarryPigmentsId": 10721967,
+          "optionalRopeLadderId": 10726088
         },
         {
           "id": 9980026,
@@ -1422,7 +1761,8 @@
           "optionalPackId": 9965647,
           "sourceFileId": 9980025,
           "optionalDataPackId": 10718914,
-          "optionalQuarryPigmentsId": 10721967
+          "optionalQuarryPigmentsId": 10721967,
+          "optionalRopeLadderId": 10726088
         },
         {
           "id": 9980008,
@@ -1471,7 +1811,8 @@
           "optionalPackId": 9965647,
           "sourceFileId": 9980026,
           "optionalDataPackId": 10718914,
-          "optionalQuarryPigmentsId": 10721967
+          "optionalQuarryPigmentsId": 10721967,
+          "optionalRopeLadderId": 10726088
         },
         {
           "id": 9979317,
@@ -1548,7 +1889,8 @@
           "optionalPackId": 9965600,
           "sourceFileId": 9979317,
           "optionalDataPackId": 10718914,
-          "optionalQuarryPigmentsId": 10721967
+          "optionalQuarryPigmentsId": 10721967,
+          "optionalRopeLadderId": 10726088
         },
         {
           "id": 9974275,
@@ -1614,7 +1956,8 @@
           "carryNeoForgeVerified": true,
           "optionalPackId": 9965246,
           "optionalDataPackId": 10718915,
-          "optionalQuarryPigmentsId": 10721966
+          "optionalQuarryPigmentsId": 10721966,
+          "optionalRopeLadderId": 10726084
         },
         {
           "id": 9973412,
@@ -1680,7 +2023,8 @@
           "carryForgeVerified": true,
           "optionalPackId": 9965245,
           "optionalDataPackId": 10718911,
-          "optionalQuarryPigmentsId": 10721964
+          "optionalQuarryPigmentsId": 10721964,
+          "optionalRopeLadderId": 10726086
         },
         {
           "id": 9966500,
@@ -1755,7 +2099,8 @@
           "optionalPackId": 9965245,
           "runtimeVersion": "Quilt 0.30.2",
           "optionalDataPackId": 10718911,
-          "optionalQuarryPigmentsId": 10721964
+          "optionalQuarryPigmentsId": 10721964,
+          "optionalRopeLadderId": 10726086
         },
         {
           "id": 9965649,
@@ -2172,7 +2517,8 @@
           ],
           "optionalPackId": 9965245,
           "optionalDataPackId": 10718911,
-          "optionalQuarryPigmentsId": 10721964
+          "optionalQuarryPigmentsId": 10721964,
+          "optionalRopeLadderId": 10726086
         },
         {
           "id": 9860852,
@@ -2218,7 +2564,8 @@
           ],
           "optionalPackId": 9965545,
           "optionalDataPackId": 10718909,
-          "optionalQuarryPigmentsId": 10721956
+          "optionalQuarryPigmentsId": 10721956,
+          "optionalRopeLadderId": 10726087
         },
         {
           "id": 9857299,
@@ -2264,7 +2611,8 @@
           ],
           "optionalPackId": 9965649,
           "optionalDataPackId": 10718914,
-          "optionalQuarryPigmentsId": 10721967
+          "optionalQuarryPigmentsId": 10721967,
+          "optionalRopeLadderId": 10726088
         },
         {
           "id": 9856757,
@@ -2305,7 +2653,8 @@
           ],
           "optionalPackId": 9965246,
           "optionalDataPackId": 10718915,
-          "optionalQuarryPigmentsId": 10721966
+          "optionalQuarryPigmentsId": 10721966,
+          "optionalRopeLadderId": 10726084
         },
         {
           "id": 9856531,
@@ -2351,7 +2700,8 @@
           ],
           "optionalPackId": 9965247,
           "optionalDataPackId": 10718914,
-          "optionalQuarryPigmentsId": 10721967
+          "optionalQuarryPigmentsId": 10721967,
+          "optionalRopeLadderId": 10726088
         },
         {
           "id": 9306071,
@@ -2391,7 +2741,8 @@
             "Server"
           ],
           "optionalDataPackId": 10718909,
-          "optionalQuarryPigmentsId": 10721956
+          "optionalQuarryPigmentsId": 10721956,
+          "optionalRopeLadderId": 10726087
         },
         {
           "id": 9237631,
@@ -2431,7 +2782,8 @@
             "Server"
           ],
           "optionalDataPackId": 10718911,
-          "optionalQuarryPigmentsId": 10721964
+          "optionalQuarryPigmentsId": 10721964,
+          "optionalRopeLadderId": 10726086
         },
         {
           "id": 9237500,
@@ -2478,7 +2830,8 @@
           "optionalPackId": 9965546,
           "runtimeVersion": "Fabric Loader 0.19.5",
           "optionalDataPackId": 10718911,
-          "optionalQuarryPigmentsId": 10721964
+          "optionalQuarryPigmentsId": 10721964,
+          "optionalRopeLadderId": 10726086
         },
         {
           "id": 9237428,
@@ -2525,7 +2878,8 @@
           "optionalPackId": 9965546,
           "runtimeVersion": "Fabric Loader 0.19.5",
           "optionalDataPackId": 10718911,
-          "optionalQuarryPigmentsId": 10721964
+          "optionalQuarryPigmentsId": 10721964,
+          "optionalRopeLadderId": 10726086
         },
         {
           "id": 9205319,
@@ -2566,7 +2920,8 @@
           ],
           "optionalPackId": 9965246,
           "optionalDataPackId": 10718915,
-          "optionalQuarryPigmentsId": 10721966
+          "optionalQuarryPigmentsId": 10721966,
+          "optionalRopeLadderId": 10726084
         },
         {
           "id": 9205151,
@@ -2606,7 +2961,8 @@
             "Server"
           ],
           "optionalDataPackId": 10718915,
-          "optionalQuarryPigmentsId": 10721966
+          "optionalQuarryPigmentsId": 10721966,
+          "optionalRopeLadderId": 10726084
         },
         {
           "id": 9170782,
@@ -2647,7 +3003,8 @@
           ],
           "optionalPackId": 9965596,
           "optionalDataPackId": 10718914,
-          "optionalQuarryPigmentsId": 10721967
+          "optionalQuarryPigmentsId": 10721967,
+          "optionalRopeLadderId": 10726088
         },
         {
           "id": 9156518,
@@ -2688,7 +3045,8 @@
           ],
           "optionalPackId": 9965598,
           "optionalDataPackId": 10718914,
-          "optionalQuarryPigmentsId": 10721967
+          "optionalQuarryPigmentsId": 10721967,
+          "optionalRopeLadderId": 10726088
         },
         {
           "id": 9156206,
@@ -2729,7 +3087,8 @@
           ],
           "optionalPackId": 9965600,
           "optionalDataPackId": 10718914,
-          "optionalQuarryPigmentsId": 10721967
+          "optionalQuarryPigmentsId": 10721967,
+          "optionalRopeLadderId": 10726088
         },
         {
           "id": 9156195,
@@ -2770,7 +3129,8 @@
           ],
           "optionalPackId": 9965647,
           "optionalDataPackId": 10718914,
-          "optionalQuarryPigmentsId": 10721967
+          "optionalQuarryPigmentsId": 10721967,
+          "optionalRopeLadderId": 10726088
         },
         {
           "id": 9156186,
@@ -2811,7 +3171,8 @@
           ],
           "optionalPackId": 9965647,
           "optionalDataPackId": 10718914,
-          "optionalQuarryPigmentsId": 10721967
+          "optionalQuarryPigmentsId": 10721967,
+          "optionalRopeLadderId": 10726088
         },
         {
           "id": 9156177,
@@ -2851,7 +3212,8 @@
             "26.2"
           ],
           "optionalDataPackId": 10718914,
-          "optionalQuarryPigmentsId": 10721967
+          "optionalQuarryPigmentsId": 10721967,
+          "optionalRopeLadderId": 10726088
         },
         {
           "id": 9156169,
@@ -2891,7 +3253,8 @@
             "26.3"
           ],
           "optionalDataPackId": 10718914,
-          "optionalQuarryPigmentsId": 10721967
+          "optionalQuarryPigmentsId": 10721967,
+          "optionalRopeLadderId": 10726088
         },
         {
           "id": 9130274,
@@ -2931,7 +3294,8 @@
             "26.3"
           ],
           "optionalDataPackId": 10718914,
-          "optionalQuarryPigmentsId": 10721967
+          "optionalQuarryPigmentsId": 10721967,
+          "optionalRopeLadderId": 10726088
         },
         {
           "id": 9130117,
@@ -2971,7 +3335,8 @@
             "26.1"
           ],
           "optionalDataPackId": 10718914,
-          "optionalQuarryPigmentsId": 10721967
+          "optionalQuarryPigmentsId": 10721967,
+          "optionalRopeLadderId": 10726088
         },
         {
           "id": 9130056,
@@ -3011,7 +3376,8 @@
             "26.1.2"
           ],
           "optionalDataPackId": 10718914,
-          "optionalQuarryPigmentsId": 10721967
+          "optionalQuarryPigmentsId": 10721967,
+          "optionalRopeLadderId": 10726088
         },
         {
           "id": 9129933,
@@ -3051,7 +3417,8 @@
             "1.21.11"
           ],
           "optionalDataPackId": 10718914,
-          "optionalQuarryPigmentsId": 10721967
+          "optionalQuarryPigmentsId": 10721967,
+          "optionalRopeLadderId": 10726088
         },
         {
           "id": 9129328,
@@ -3091,7 +3458,8 @@
             "26.2"
           ],
           "optionalDataPackId": 10718914,
-          "optionalQuarryPigmentsId": 10721967
+          "optionalQuarryPigmentsId": 10721967,
+          "optionalRopeLadderId": 10726088
         },
         {
           "id": 9128694,
@@ -3131,7 +3499,8 @@
             "26.3"
           ],
           "optionalDataPackId": 10718914,
-          "optionalQuarryPigmentsId": 10721967
+          "optionalQuarryPigmentsId": 10721967,
+          "optionalRopeLadderId": 10726088
         },
         {
           "id": 9025143,
@@ -3170,7 +3539,8 @@
             "Server",
             "26.3"
           ],
-          "optionalQuarryPigmentsId": 10721967
+          "optionalQuarryPigmentsId": 10721967,
+          "optionalRopeLadderId": 10726088
         }
       ]
     },
