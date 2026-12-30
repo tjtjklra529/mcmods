@@ -72,6 +72,26 @@ function examine(w, game, loader, keys, side) {
   for (const link of guides) {
     const url = new URL(link.href), q = url.searchParams;
     const grain = url.pathname==='/mods/grand-workshop/' && url.hash==='#grain-and-glaze';
+    if (['#tool-joints','#cultivation-field-tools'].includes(url.hash)) {
+      const field = url.hash==='#cultivation-field-tools';
+      const slug = field ? 'grand-workshop-cultivation' : 'grand-workshop';
+      const key = chosen.includes(full)?full:field?slug:core;
+      const file = row[key];
+      assert(chosen.includes(key));
+      assert.equal(url.pathname,'/mods/'+slug+'/');
+      assert.deepEqual([...q],[['toolFile',String(file)]]);
+      assert.equal(side,'player');
+      assert(link.closest('#extra-list'));
+      const pack = data.extras[link.closest('[data-file]').dataset.file];
+      assert.equal(pack.toolRoutes[file],url.href);
+      if (wiki) {
+        const text = fs.readFileSync(path.join(wiki,url.pathname,'index.html'),'utf8');
+        assert(text.includes('id="'+url.hash.slice(1)+'"') && text.includes(String(file)),url.href);
+        totals.wiki++;
+      }
+      totals.copied++;
+      continue;
+    }
     if (grain) {
       const file = row[chosen.includes(full)?full:core];
       assert.deepEqual([...q],[['grainFile',String(file)]]);

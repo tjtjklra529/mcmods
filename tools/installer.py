@@ -177,7 +177,7 @@ def manifest(projects, site):
                     required.append(target)
                 if bool(core) != (slug.startswith("grand-workshop-") and not edition):
                     raise ValueError(f"Review standalone collections on {i}")
-                optional = sorted({v for k, v in f.items() if k.endswith("PackId") and k != "optionalDataPackId"})
+                optional = sorted({v for k, v in f.items() if k.endswith("PackId") and k != "optionalDataPackId" and v not in (9975968,9975969)})
                 for pack in optional:
                     extra = files[pack]
                     if extra["role"] != "Resource pack" or (game, loader) not in map(tuple, site["version_pairs"](extra)):
@@ -242,10 +242,10 @@ def manifest(projects, site):
 
 
 def client_builds(data, projects):
-    """Keep side decisions tied to the exact 313 mods, 60 libraries and 34 packs reviewed."""
+    """Keep side decisions tied to the exact 313 mods, 60 libraries and 38 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "329565a33f2a41fc24c9dc6ff02867212e5114e4a4aae6a04ddf74e75d2df32a":
+    if hashlib.sha256(content).hexdigest() != "8d3149db348387067d541cf148fce2b50ad4c4b62cb50bdab473335730fd15f2":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -341,6 +341,35 @@ def add_pack_context(data, projects):
                              "Use either or both. Enable your ZIPs above the mod in Resource Packs. "
                              "Cut Blocks was checked offline. In-game appearance is untested.")
             extra["storageGuide"] = "https://wiki.mcmods.esmp.app/mods/more-ores-more-fun/#storage-blocks"
+        if family := pack.get("toolFamily"):
+            if family=="field":
+                owner, slot, slug, anchor = 1700318, "fieldToolsPackId", "grand-workshop-cultivation", "cultivation-field-tools"
+                parents = {"field-1.19.2":9366594,"field-1.20.1-26.3":9127740}
+                description = ("Field Tools 0.0.2 gives the watering can and seed planter their own copper and oak finishes. "
+                               "Disable Field Tools 0.0.1. If using both packs, put Field Tools above Tool Joints.")
+            elif family=="joints":
+                owner, slot, slug, anchor = WORKSHOP, "toolJointsPackId", "grand-workshop", "tool-joints"
+                parents = {"joints-1.19.2":10707256,"joints-1.20.1-26.3":10717761}
+                description = ("Tool Joints adjusts the mallet, rod and original watering can where installed. "
+                               "It keeps your Workshop textures. Give Field Tools 0.0.2 priority for its copper finish.")
+            else:
+                raise ValueError(f"Unknown tool pack {n}")
+            group = pack["toolGroup"]
+            eligible = {i for i,f in files.items() if f["role"]=="Primary" and
+                        (owners.get(i)==owner or family=="field" and owners.get(i)==WORKSHOP and f.get("edition")=="Complete")
+                        and (f["gameVersions"]==["1.19.2"])==group.endswith("-1.19.2")}
+            routes = {str(i):f"https://wiki.mcmods.esmp.app/mods/{slug}/?toolFile={i}#{anchor}" for i in eligible}
+            listed, = pack["curseForgeGameVersions"]
+            if (parents.get(group) != parent or slots != [slot] or "testedPlatforms" in pack or eligible != linked[n]
+                    or eligible != {parent,*pack["compatibleModFileIds"]} or owners[n]!=owner or routes!=pack["toolRoutes"]
+                    or pack["environments"]!=["Client"] or files[parent]["gameVersions"]!=[listed] or pack["curseForgeLoaders"]!=["Fabric"]
+                    or set(games)!={files[i]["gameVersions"][0]for i in eligible}
+                    or set(map(tuple,pack["staticPlatforms"]))!={(files[i]["gameVersions"][0],files[i]["loaders"][0])for i in eligible}):
+                raise ValueError(f"Check tools and textures for {n}")
+            extra["hint"] = description + " Enable the ZIP in Resource Packs. CurseForge lists Fabric " + listed + ". Files checked offline. In-game appearance is untested."
+            extra["toolRoutes"] = {key:url for key,url in routes.items() if int(key) in data["builds"]}
+        if n in (9975968,9975969):
+            extra["previousFieldTools"] = True
         if group := pack.get("grainGlaze"):
             known = {"1.19.2":10707256,"1.20.1-26.3":10717761}
             eligible = {i for i,f in files.items() if f["role"]=="Primary" and owners.get(i)==WORKSHOP
@@ -538,7 +567,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != 'de5394e9b37ea8834cefcf1f0f16d8885d48f2f0507cf2d2718d3e4d00368540':
+    if hashlib.sha256(version).hexdigest() != '0f7efa98b5cee91e2ee13b3f53543fdc734cd5ed5976ac198ca0106caff6606c':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
@@ -783,7 +812,7 @@ def build(projects, site):
     data = manifest(projects, site)
     data["dataPacks"] = data_packs(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "a31093ad709611f115db0fad4446c4b0b0115631c5ae89d4995ca2bb690d5a6c":
+    if hashlib.sha256(pins).hexdigest() != "8fcd55e21ef1e8f7cf3e3910be62b328bb9be6a8a1139d25afdb407ae1980dff":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):

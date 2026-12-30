@@ -103,6 +103,7 @@
       if (file.grainGuide) {
         details.append(linkList([['Compare 16 Grain & Glaze finishes',file.grainGuide]], 'pick-grain'));
       }
+      if (file.toolGuides) details.append(linkList(file.toolGuides,'pick-tools'));
       files.append(details);
     }
   }

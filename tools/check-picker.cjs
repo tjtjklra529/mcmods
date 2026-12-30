@@ -44,7 +44,7 @@ function checkExtras(file, game, loader) {
   const expected = [];
   if (install.builds[file.id]) {
     for (const [slot,key] of Object.entries(file)) {
-      if (!slot.endsWith('PackId') || slot === 'optionalDataPackId') continue;
+      if (!slot.endsWith('PackId') || slot === 'optionalDataPackId' || [9975968,9975969].includes(key)) continue;
       const pack = files.get(key), extra = install.extras[key];
       assert.equal(pack.role,'Resource pack');
       assert.equal(pack.channel,'Release');
@@ -68,6 +68,11 @@ function checkExtras(file, game, loader) {
     details.querySelector('summary').click();
     assert(details.open);
     const shown = [...details.querySelectorAll('a')];
+    for (const i of [file.fieldToolsPackId,file.toolJointsPackId].filter(Boolean)) {
+      const guide = shown.pop();
+      assert.equal(guide.href,install.extras[i].toolRoutes[file.id]);
+      assert.equal(guide.target,'_blank');
+    }
     if (file.grainGlazePackId) {
       const guide = shown.pop();
       assert.equal(guide.href,install.extras[file.grainGlazePackId].grainRoutes[file.id]);
@@ -201,7 +206,7 @@ for (const project of catalog) {
 }
 assert.equal(pairs,jars.size);
 assert.equal(serverChoices,pins.filter(p=>p.server).length);
-assert.deepEqual([optionalChoices,optionalLinks,packs.size],[136,199,32]);
+assert.deepEqual([optionalChoices,optionalLinks,packs.size],[149,282,34]);
 const setFilters = detail => d.querySelector('[data-filters]').dispatchEvent(new w.CustomEvent('releasefilter',{detail}));
 setFilters({game:'1.21.1',loader:'Fabric'});
 show('cinder-tyrant');

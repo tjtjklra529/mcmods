@@ -204,7 +204,7 @@ def natural(value):
 
 def version_pairs(file):
     if "staticPlatforms" in file:
-        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("storageBlocks") or file.get("grainGlaze")))) or "testedPlatforms" in file:
+        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup")))) or "testedPlatforms" in file:
             raise ValueError(f'Check static platform evidence on {file["id"]}')
         return file["staticPlatforms"]
     if file.get("waterNames"):
@@ -1759,7 +1759,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             if artwork_owner["id"] == 1822077:
                 pack_link += f' · <a href="{local_route(artwork_owner)}#file-{pack["id"]}">ZIP details</a>'
             pack_link += '</p>'
-    elif "optionalPackId" in f:
+    elif "optionalPackId" in f and not f.get("fieldToolsPackId"):
         _, pack = file_index[f["optionalPackId"]]
         link_label = "Download optional artwork"
         if pack["id"] == 10019478:
@@ -1947,6 +1947,38 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                       f'<a href="{LIMESTONE_GUIDE}">Setup and recipe amounts</a></p>')
         if "26.3" in games:
             pack_link += '<p>Skip the 26.3 mod file #9025143. It lacks both smelting recipes.</p>'
+    for tag, label in (("toolJointsPackId","Workshop Tool Joints"), ("fieldToolsPackId","Cultivation Field Tools 0.0.2")):
+        if pack_id := f.get(tag):
+            owner, art = file_index[pack_id]
+            assert art["role"]=="Resource pack" and [games[0],loaders[0]] in art["staticPlatforms"]
+            assert f["id"] in {art["parentId"], *art["compatibleModFileIds"]}
+            guide = art["toolRoutes"][str(f["id"])]
+            pack_link += (f'<p><a href="{url(art["downloadUrl"])}">{label}</a> · Optional client resource pack. '
+                          f'<a href="{h(guide)}">Models and setup</a></p>')
+    if f.get("fieldToolsPackId"):
+        pack_link += '<p>Disable Field Tools 0.0.1. Put Field Tools 0.0.2 above Tool Joints if you use both.</p>'
+    if family := f.get("toolFamily"):
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        listed, = f["curseForgeGameVersions"]
+        peer_ids = [f["parentId"],*f["compatibleModFileIds"]]
+        ordered = sorted(peer_ids, key=lambda n: (
+            natural(file_index[n][1]["gameVersions"][0]),file_index[n][1]["loaders"][0],n), reverse=True)
+        choices = []
+        for n in ordered:
+            peer, mod = file_index[n]
+            label = mod["loaders"][0]+" "+mod["gameVersions"][0]+" · "+mod.get("edition","Cultivation" if peer["id"]==1700318 else "Earlier file")+" #"+str(n)
+            choices.append(f'<li><a href="{local_route(peer)}#file-{n}">{h(label)}</a></li>')
+        compatibility = (f'<details><summary>Matching mod files ({len(choices)})</summary><ul>'+''.join(choices)+'</ul></details>')
+        if family=="field":
+            content="Give the watering can and seed planter copper and carved oak finishes. Use Complete or Cultivation with its matching Core. Disable Field Tools 0.0.1 first."
+            target="/mods/grand-workshop-cultivation/#cultivation-field-tools"
+        else:
+            content="Update the mallet and rod joints and the original watering can when Cultivation is installed. Keeps your current textures."
+            target="/mods/grand-workshop/#tool-joints"
+        pack_link += (f'<p>{content} Put the ZIP in <code>resourcepacks/</code> and enable it above the mod in Resource Packs. '
+                      'If you use both, put Field Tools 0.0.2 above Tool Joints.</p>'
+                      f'<p>CurseForge lists Fabric {h(listed)}. Other matches come from file checks. Appearance in Minecraft is untested. '
+                      f'<a href="{WIKI}{target}">Models and setup</a></p>')
     if pack_id := f.get("grainGlazePackId"):
         owner, art = file_index[pack_id]
         assert owner["id"] == file_owner["id"] == 1700306 and art["role"] == "Resource pack"
@@ -2155,7 +2187,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                           f'<a href="/projects/cinder-tyrant/#file-10255074">Cinder Tyrant 1.2.2</a> or <a href="/projects/cinder-tyrant/#file-9857751">1.2.1</a>. '
                           f'<a href="{WIKI}/mods/cinder-tyrant/#fabric-on-minecraft-1-21-11">Fabric 1.21.11 setup</a></p>')
     if f.get("cultivationFieldTools"):
-        pack_link = (f'<p>Changes the copper watering can and oak seed planter. Put the ZIP in your client’s '
+        pack_link = (f'<p>Earlier Field Tools version. Disable it if you install 0.0.2. Put the ZIP in your client’s '
                      f'<code>resourcepacks/</code> folder. <a href="{WIKI}/mods/grand-workshop-cultivation/#cultivation-field-tools">'
                      f'Enable Field Tools for {h(games[0])}</a></p>')
     if f["id"] == 9965246 and ["1.21.1", "NeoForge"] in f.get("testedPlatforms", []):

@@ -315,6 +315,18 @@
       if (!pack?.games || !pack.companions) continue;
       const wrongGame = data.games.includes(game) && !pack.games.includes(game);
       const unpaired = mods.length && !pack.companions.some(n => active.has(n));
+      if (pack.previousFieldTools) {
+        const choices = Object.keys(data.extras).map(Number).filter(n => {
+          const other = data.extras[n];
+          return other.slot === 'fieldToolsPackId' && other.games.includes(game) &&
+            other.companions.some(mod => active.has(mod) && index.get(mod)?.pairs.some(pair=>pair.split('|')[0] === game));
+        });
+        if (choices.length === 1 && (active.has(choices[0]) || wrongGame || unpaired)) {
+          const pick=choices[0];
+          warnings.push({id,text:'Disable Field Tools 0.0.1 before enabling 0.0.2. Only one version is needed.',pick,present:active.has(pick)});
+          continue;
+        }
+      }
       if (!wrongGame && !unpaired) continue;
       const text = wrongGame
         ? 'Resource pack #' + id + ' doesn’t list Minecraft ' + game + '.'
@@ -2322,7 +2334,7 @@
         row(n,extra.name,extra.url,'Adds 24 English colored water block names. Checked offline for this file. Enable in Resource Packs and select English (US).',extra.details,null,true);
         continue;
       }
-      const setup = extra.grainRoutes || extra.fireboxRoutes;
+      const setup = extra.toolRoutes || extra.grainRoutes || extra.fireboxRoutes;
       const match = selectedIds.find(i => setup?.[i]);
       row(n,extra.name,extra.url,note,extra.details,match ? setup[match] : null,true);
     }
@@ -3028,8 +3040,11 @@
       if (file.type !== 'hud' || !rule || file.loader !== loader.value || !file.games.includes(game.value)) continue;
       for (const id of [...rule.bad, ...rule.good, ...rule.wrongLoader, ...rule.wrongProvider]) related.add(id);
     }
+    const newFieldTools = expected.find(n => data.extras[n]?.slot === 'fieldToolsPackId');
+    const oldFieldTools = newFieldTools && !host.checked ?
+      Object.keys(data.extras).map(Number).filter(n => data.extras[n].previousFieldTools) : [];
     const candidates = host.checked ? [...expected, ...data.clientOnly, ...Object.keys(data.extras).map(Number)] :
-      [...new Set([...expected, ...related])];
+      [...new Set([...expected, ...related, ...oldFieldTools])];
     const sizes = new Set(candidates.map(n => data.pins[n][0]));
     const found = new Set(), ready = new Set();
     for (const [index,file] of files.entries()) {
@@ -3075,6 +3090,14 @@
       if (current !== revision) return;
       for (const id of matches) {
         if (related.has(id) && !filenameAdvice(file.name, id)) libraries.add(id);
+      }
+      if (matches.some(id => oldFieldTools.includes(id))) {
+        const previous = node(results,'li','','unmatched');
+        node(previous,'bdi',file.name);
+        previous.append(' — Older Field Tools 0.0.1. Disable this ZIP before enabling the optional ');
+        link(previous,'Field Tools 0.0.2 for this setup',data.extras[newFieldTools].details);
+        previous.append('. Keep Field Tools above Tool Joints.');
+        continue;
       }
       if (!host.checked) matches = matches.filter(id => expected.includes(id));
       if (host.checked && matches.some(n => data.clientOnly.includes(n) || data.extras[n])) {

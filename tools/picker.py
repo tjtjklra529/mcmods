@@ -160,6 +160,19 @@ def choices(projects, index, env, install):
                         assert [extra["name"],extra["url"]] in extras
                         item["optionalHint"] = (item.get("optionalHint", "") + " " + extra["hint"]).strip()
                         item["grainGuide"] = extra["grainRoutes"][str(file["id"])]
+                    for tag,label in (("toolJointsPackId","Tool Joints"),("fieldToolsPackId","Field Tools")):
+                        if tools := file.get(tag):
+                            extra = install["extras"][tools]
+                            assert [extra["name"],extra["url"]] in extras
+                            item.setdefault("toolGuides",[]).append([label+" setup",extra["toolRoutes"][str(file["id"])]])
+                    if file.get("fieldToolsPackId"):
+                        note = "Disable Field Tools 0.0.1. Put Field Tools 0.0.2 above Tool Joints if using both."
+                    elif file.get("toolJointsPackId"):
+                        note = "Tool Joints keeps your existing textures. Put it below Field Tools 0.0.2 if you use Cultivation."
+                    else:
+                        note = ""
+                    if note:
+                        item["optionalHint"] = (item.get("optionalHint", "") + " " + note + " Files checked offline. Rendering is untested.").strip()
                     if egg := file.get("emberEggPackId"):
                         info = install["extras"][egg]
                         assert [info["name"], info["url"]] in extras

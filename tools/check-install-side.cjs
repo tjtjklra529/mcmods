@@ -84,7 +84,9 @@ assert.deepEqual(pastPacks,[9969375,9978051]);
 for (const n of pastPacks) assert.deepEqual(data.extras[n].companions,[9969179]);
 assert.deepEqual(data.history[9969179].pairs,['1.19.2|Fabric']);
 assert.equal(data.rows['1.19.2|Fabric']['grand-workshop-complete'],10707256);
-assert.deepEqual(sorted(seenPacks),sorted(packIds.filter(n => !pastPacks.includes(n))));
+const previousTools = packIds.filter(n=>data.extras[n].previousFieldTools);
+assert.deepEqual(previousTools,[9975968,9975969]);
+assert.deepEqual(sorted(seenPacks),sorted(packIds.filter(n => !pastPacks.includes(n)&&!previousTools.includes(n))));
 assert.ok(seen.has(9127858));
 assert.ok(!seenLibs.has(8351962)); // Only required by Praseodymium on 26.2.
 assert.deepEqual(sorted(seenLibs),sorted(Object.keys(libs).map(Number).filter(n => n!==8351962)));
