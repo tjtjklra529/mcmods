@@ -67,7 +67,7 @@ assert.equal(stripCount(0.75, 5), 2);
 assert.equal(stripCount(1.5, 10), 0);
 const sideCases = [
     [0, 0, true], [0, -0.001, false], [0.75, 5, true], [1.5, 10, false],
-    [0, 16, true], [0.9, 16, true], [0.901, 16, false], [0, 16.001, false],
+    [0, 16, true], [0.9, 16, true], [0.903, 16, false], [0, 16.001, false],
     [0, 17, false], [3, 4, false], [2, 6, true], [0.8, -0.2, true],
     [4.5, 11.5, false], [4.49, 11.5, true],
     [5.586, 15.018, true], [5.59, 15.02, false]

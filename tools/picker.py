@@ -199,6 +199,11 @@ def choices(projects, index, env, install):
                         note = ""
                     if note:
                         item["optionalHint"] = (item.get("optionalHint", "") + " " + note + " Files checked offline. Rendering is untested.").strip()
+                    if caps := file.get("chimneyCapsPackId"):
+                        extra = install["extras"][caps]
+                        assert [extra["name"],extra["url"]] in extras
+                        item["optionalHint"] = (item.get("optionalHint", "") + " " + extra["hint"]).strip()
+                        item["chimneyGuide"] = extra["chimneyRoutes"][str(file["id"])]
                     if loft := file.get("climbJoineryPackId"):
                         extra = install["extras"][loft]
                         assert [extra["name"],extra["url"]] in extras

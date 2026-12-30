@@ -201,6 +201,26 @@ function examine(w, game, loader, keys, side) {
       totals.copied++;
       continue;
     }
+    if (url.hash==='#chimney-caps') {
+      const slug='grand-workshop-hearthworks', key=chosen.includes(full)?full:slug, id=row[key];
+      assert(chosen.includes(key));
+      assert.equal(url.pathname,'/mods/grand-workshop/');
+      assert.deepEqual([...q],[['chimneyFile',String(id)]]);
+      assert.equal(side,'player');
+      assert(link.closest('#extra-list'));
+      const pack=data.extras[link.closest('[data-file]').dataset.file];
+      assert.equal(pack.chimneyRoutes[id],url.href);
+      if (wiki) {
+        const text=fs.readFileSync(path.join(wiki,url.pathname,'index.html'),'utf8');
+        const cc=JSON.parse(text.split('id="cc-data">')[1].split('</script>')[0]);
+        assert.equal(cc.files[id].id,id);
+        assert.equal(cc.files[id].pack,+link.closest('[data-file]').dataset.file);
+        assert.equal(cc.packs[cc.files[id].pack].download,pack.url);
+        totals.wiki++;
+      }
+      totals.copied++;
+      continue;
+    }
     if (url.hash==='#appliance-icons') {
       const slug='grand-workshop-hearthworks', key=chosen.includes(full)?full:slug, id=row[key];
       assert(chosen.includes(key));

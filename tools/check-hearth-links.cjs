@@ -81,5 +81,5 @@ for (const [id, kind] of [[1700638,'standalone'],[1700306,'complete'],[1700495,'
 }
 inspect('collections', 'complete', json('tools/collection-builds.json').builds.map(f => f.id));
 assert.deepEqual(seen, expected);
-assert.deepEqual(report, {standalone:40, complete:87, atelier:7, collections:61, overlap:67, renamed:25, unknown:40, excluded:127});
+assert.deepEqual(report, {standalone:40, complete:87, atelier:7, collections:61, overlap:67, renamed:25, unknown:40, excluded:129});
 console.log('Hearthworks recipe links', JSON.stringify(report));

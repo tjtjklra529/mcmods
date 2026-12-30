@@ -204,7 +204,7 @@ def natural(value):
 
 def version_pairs(file):
     if "staticPlatforms" in file:
-        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("hudOutlines") or file.get("porterFieldCase") or file.get("deepClusters") or file.get("toolMarks") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup") or file.get("climbJoinery") or file.get("cinderCalls") or file.get("cinderRelics") or file.get("floorMarkerArrows")))) or "testedPlatforms" in file:
+        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("hudOutlines") or file.get("porterFieldCase") or file.get("deepClusters") or file.get("toolMarks") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup") or file.get("climbJoinery") or file.get("chimneyCaps") or file.get("cinderCalls") or file.get("cinderRelics") or file.get("floorMarkerArrows")))) or "testedPlatforms" in file:
             raise ValueError(f'Check static platform evidence on {file["id"]}')
         return file["staticPlatforms"]
     if file.get("waterNames"):
@@ -1937,6 +1937,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         search += " cactus prickly candle cake return first bite loot world host"
     if f.get("gemSmithing"):
         search += " gem smithing armor armour trims patterns trim materials templates palettes worn colors colours jade amber onyx sapphire ruby world host"
+    if f.get("chimneyCaps"):
+        search += " hearthworks chimney stacks cap caps limestone slate iron fired brick arcade pier stonecutter client"
     if f.get("vesperwoodShelves"):
         search += " vesperwood shelves bookshelf bookshelves bookcase crafting planks books vertical column conflict fix world host"
     if f.get("masonryFixes"):
@@ -2415,6 +2417,32 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                       '<code>resourcepacks/</code> folder and enable it above the mod in Resource Packs. Grain &amp; Glaze can still supply the base materials. Leave the ZIP off your server.</p>'
                       f'<p>CurseForge lists Fabric {h(listed)}. Other matches come from file checks. Appearance in Minecraft is untested. '
                       f'<a href="{WIKI}/mods/grand-workshop/#climbworks-loft">Preview Climbworks Joinery</a></p>')
+    if caps := f.get("chimneyCapsPackId"):
+        parent, art = file_index[caps]
+        assert parent["id"]==1700306 and file_owner["id"] in (1700306,1700638) and art["role"]=="Resource pack"
+        assert f["id"] in {art["parentId"], *art["compatibleModFileIds"]}
+        setup=art["chimneyRoutes"][str(f["id"])]
+        assert [games[0],loaders[0]] in art["staticPlatforms"]
+        pack_link += (f'<p><a href="{url(art["downloadUrl"])}">Chimney Caps</a> · Optional client resource pack for Hearthworks. '
+                      f'<a href="{h(setup)}">See the chimney finishes for this file</a></p>')
+    if f.get("chimneyCaps"):
+        parent_link=parent_link.replace("Parent release ·","Attached on CurseForge to ·")
+        listed,=f["curseForgeGameVersions"]
+        peer_ids = [f["parentId"],*f["compatibleModFileIds"]]
+        ordered = sorted(peer_ids, key=lambda n: (
+            natural(file_index[n][1]["gameVersions"][0]),file_index[n][1]["loaders"][0],file_index[n][0]["id"],n), reverse=True)
+        choices = []
+        for n in ordered:
+            peer, mod = file_index[n]
+            edition_label = "Complete" if peer["id"] == 1700306 else "Hearthworks"
+            mod_title = mod["loaders"][0]+" "+mod["gameVersions"][0]+" · "+edition_label+" #"+str(n)
+            choices.append(f'<li><a href="{local_route(peer)}#file-{n}">{h(mod_title)}</a></li>')
+        compatibility = (f'<details><summary>Matching mod files ({len(choices)})</summary><ul>'+''.join(choices)+'</ul></details>')
+        pack_link += ('<p>Tell a chimney stack from an Arcade Pier by its dark flue texture. Matching rain caps come in limestone, slate, fired brick and iron. '
+                      'Use Grand Workshop Complete or standalone Hearthworks with its matching Core. Put one unopened ZIP in your client’s '
+                      '<code>resourcepacks/</code> folder and enable it above the mod in Resource Packs. Leave the ZIP off your server.</p>'
+                      f'<p>CurseForge lists Fabric {h(listed)}. Other matches come from file checks. Appearance in Minecraft is untested. '
+                      f'<a href="{WIKI}/mods/grand-workshop/#chimney-caps">Preview Chimney Caps</a></p>')
     if door_id := f.get("fireboxDoorsPackId"):
         owner, door = file_index[door_id]
         assert owner["id"] == 1700638 and door["role"] == "Resource pack"

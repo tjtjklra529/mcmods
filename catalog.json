@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T14:15:33+00:00",
+  "checkedAt": "2026-12-30T14:41:23+00:00",
   "counts": {
     "projects": 18,
-    "files": 901,
+    "files": 903,
     "primaryFiles": 613,
-    "additionalFiles": 288
+    "additionalFiles": 290
   },
   "projects": [
     {
@@ -17066,6 +17066,476 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop/",
       "files": [
         {
+          "id": 10739917,
+          "name": "Chimney Caps 0.0.1 · Client resource pack · 1.19.2",
+          "filename": "workshop-chimney-caps-0.0.1-mc1.19.2.zip",
+          "channel": "Release",
+          "date": "2026-12-30T14:41:23+00:00",
+          "bytes": 13719,
+          "sha256": "6a3e8802e79196a838e1f11c326042dc66f0e2c3e5fad084c3f9b9e33764078b",
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 10707256,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10739917",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10739917",
+          "cdnUrl": "https://edge.forgecdn.net/files/10739/917/workshop-chimney-caps-0.0.1-mc1.19.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.19.2"
+          ],
+          "curseForgeGameVersions": [
+            "1.19.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.19.2",
+              "Fabric"
+            ]
+          ],
+          "chimneyCaps": "1.19.2",
+          "chimneyRoutes": {
+            "9127597": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9127597#chimney-caps",
+            "9127641": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9127641#chimney-caps",
+            "9366577": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9366577#chimney-caps",
+            "9366596": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9366596#chimney-caps",
+            "9854571": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9854571#chimney-caps",
+            "9969179": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9969179#chimney-caps",
+            "9972749": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9972749#chimney-caps",
+            "10707256": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10707256#chimney-caps"
+          },
+          "compatibleModFileIds": [
+            9127597,
+            9127641,
+            9366577,
+            9366596,
+            9854571,
+            9969179,
+            9972749
+          ],
+          "checkedAt": "2026-12-30T14:41:23+00:00"
+        },
+        {
+          "id": 10739916,
+          "name": "Chimney Caps 0.0.1 · Client resource pack · 1.20.1 to 26.3",
+          "filename": "workshop-chimney-caps-0.0.1-mc1.20.1-26.3.zip",
+          "channel": "Release",
+          "date": "2026-12-30T14:41:22+00:00",
+          "bytes": 13764,
+          "sha256": "0f908e20ce1b9c8696fdd9e2781d6ed1889a6fab9870463be28eb4582687457f",
+          "gameVersions": [
+            "1.20.1",
+            "1.20.3",
+            "1.20.4",
+            "1.21",
+            "1.21.1",
+            "1.21.4",
+            "1.21.6",
+            "1.21.7",
+            "1.21.8",
+            "1.21.11",
+            "26.1",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric",
+            "Forge",
+            "NeoForge",
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 10717761,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10739916",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10739916",
+          "cdnUrl": "https://edge.forgecdn.net/files/10739/916/workshop-chimney-caps-0.0.1-mc1.20.1-26.3.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 25",
+            "26.3"
+          ],
+          "curseForgeGameVersions": [
+            "26.3"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 25"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.1",
+              "Forge"
+            ],
+            [
+              "1.20.1",
+              "Quilt"
+            ],
+            [
+              "1.20.3",
+              "Fabric"
+            ],
+            [
+              "1.20.4",
+              "Fabric"
+            ],
+            [
+              "1.21",
+              "Fabric"
+            ],
+            [
+              "1.21",
+              "Forge"
+            ],
+            [
+              "1.21",
+              "NeoForge"
+            ],
+            [
+              "1.21",
+              "Quilt"
+            ],
+            [
+              "1.21.1",
+              "Fabric"
+            ],
+            [
+              "1.21.1",
+              "Forge"
+            ],
+            [
+              "1.21.1",
+              "NeoForge"
+            ],
+            [
+              "1.21.1",
+              "Quilt"
+            ],
+            [
+              "1.21.4",
+              "Fabric"
+            ],
+            [
+              "1.21.6",
+              "Fabric"
+            ],
+            [
+              "1.21.7",
+              "Fabric"
+            ],
+            [
+              "1.21.8",
+              "Fabric"
+            ],
+            [
+              "1.21.11",
+              "Fabric"
+            ],
+            [
+              "26.1",
+              "Fabric"
+            ],
+            [
+              "26.1.2",
+              "Fabric"
+            ],
+            [
+              "26.2",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "NeoForge"
+            ]
+          ],
+          "chimneyCaps": "1.20.1-26.3",
+          "chimneyRoutes": {
+            "8909307": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=8909307#chimney-caps",
+            "8909908": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=8909908#chimney-caps",
+            "8910554": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=8910554#chimney-caps",
+            "9061072": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9061072#chimney-caps",
+            "9061324": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9061324#chimney-caps",
+            "9061352": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9061352#chimney-caps",
+            "9061379": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9061379#chimney-caps",
+            "9126899": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9126899#chimney-caps",
+            "9126904": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9126904#chimney-caps",
+            "9126908": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9126908#chimney-caps",
+            "9126913": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9126913#chimney-caps",
+            "9127142": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9127142#chimney-caps",
+            "9127153": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9127153#chimney-caps",
+            "9127183": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9127183#chimney-caps",
+            "9127189": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9127189#chimney-caps",
+            "9127287": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9127287#chimney-caps",
+            "9127298": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9127298#chimney-caps",
+            "9127303": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9127303#chimney-caps",
+            "9127408": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9127408#chimney-caps",
+            "9127425": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9127425#chimney-caps",
+            "9127486": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9127486#chimney-caps",
+            "9127493": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9127493#chimney-caps",
+            "9127722": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9127722#chimney-caps",
+            "9127765": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9127765#chimney-caps",
+            "9127836": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9127836#chimney-caps",
+            "9127878": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9127878#chimney-caps",
+            "9127897": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9127897#chimney-caps",
+            "9127962": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9127962#chimney-caps",
+            "9127979": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9127979#chimney-caps",
+            "9128004": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9128004#chimney-caps",
+            "9355025": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9355025#chimney-caps",
+            "9355072": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9355072#chimney-caps",
+            "9355291": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9355291#chimney-caps",
+            "9364502": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9364502#chimney-caps",
+            "9364749": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9364749#chimney-caps",
+            "9364795": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9364795#chimney-caps",
+            "9364942": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9364942#chimney-caps",
+            "9365490": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9365490#chimney-caps",
+            "9748130": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9748130#chimney-caps",
+            "9854489": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9854489#chimney-caps",
+            "9854534": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9854534#chimney-caps",
+            "9854561": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9854561#chimney-caps",
+            "9854565": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9854565#chimney-caps",
+            "9854600": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9854600#chimney-caps",
+            "9854603": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9854603#chimney-caps",
+            "9854608": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9854608#chimney-caps",
+            "9854610": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9854610#chimney-caps",
+            "9854616": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9854616#chimney-caps",
+            "9854618": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9854618#chimney-caps",
+            "9854621": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9854621#chimney-caps",
+            "9855371": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9855371#chimney-caps",
+            "9855934": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9855934#chimney-caps",
+            "9857558": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9857558#chimney-caps",
+            "9858236": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9858236#chimney-caps",
+            "9858867": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9858867#chimney-caps",
+            "9861462": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9861462#chimney-caps",
+            "9861784": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9861784#chimney-caps",
+            "9861916": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9861916#chimney-caps",
+            "9862211": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9862211#chimney-caps",
+            "9966971": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9966971#chimney-caps",
+            "9967047": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9967047#chimney-caps",
+            "9967528": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9967528#chimney-caps",
+            "9967530": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9967530#chimney-caps",
+            "9968235": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9968235#chimney-caps",
+            "9968410": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9968410#chimney-caps",
+            "9968887": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9968887#chimney-caps",
+            "9968893": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9968893#chimney-caps",
+            "9968896": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9968896#chimney-caps",
+            "9969015": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9969015#chimney-caps",
+            "9969021": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9969021#chimney-caps",
+            "9969126": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9969126#chimney-caps",
+            "9969131": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9969131#chimney-caps",
+            "9969159": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9969159#chimney-caps",
+            "9969171": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9969171#chimney-caps",
+            "9969181": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9969181#chimney-caps",
+            "9969186": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9969186#chimney-caps",
+            "9969187": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9969187#chimney-caps",
+            "9969188": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9969188#chimney-caps",
+            "9969190": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9969190#chimney-caps",
+            "9971143": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9971143#chimney-caps",
+            "9971993": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9971993#chimney-caps",
+            "9972681": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9972681#chimney-caps",
+            "9972697": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9972697#chimney-caps",
+            "9972723": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9972723#chimney-caps",
+            "9972729": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9972729#chimney-caps",
+            "9972751": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9972751#chimney-caps",
+            "9972762": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9972762#chimney-caps",
+            "9972767": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9972767#chimney-caps",
+            "9972813": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9972813#chimney-caps",
+            "9972818": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9972818#chimney-caps",
+            "9972823": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9972823#chimney-caps",
+            "9972830": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9972830#chimney-caps",
+            "9973887": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9973887#chimney-caps",
+            "9973951": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9973951#chimney-caps",
+            "9977827": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=9977827#chimney-caps",
+            "10001303": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10001303#chimney-caps",
+            "10018879": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10018879#chimney-caps",
+            "10023312": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10023312#chimney-caps",
+            "10024511": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10024511#chimney-caps",
+            "10226494": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10226494#chimney-caps",
+            "10245542": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10245542#chimney-caps",
+            "10253738": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10253738#chimney-caps",
+            "10256652": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10256652#chimney-caps",
+            "10258100": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10258100#chimney-caps",
+            "10266772": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10266772#chimney-caps",
+            "10268003": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10268003#chimney-caps",
+            "10268495": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10268495#chimney-caps",
+            "10269135": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10269135#chimney-caps",
+            "10269615": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10269615#chimney-caps",
+            "10705756": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10705756#chimney-caps",
+            "10705772": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10705772#chimney-caps",
+            "10717761": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10717761#chimney-caps",
+            "10717763": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10717763#chimney-caps",
+            "10722646": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10722646#chimney-caps",
+            "10729746": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10729746#chimney-caps",
+            "10729747": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10729747#chimney-caps",
+            "10730380": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10730380#chimney-caps",
+            "10730382": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10730382#chimney-caps",
+            "10730384": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile=10730384#chimney-caps"
+          },
+          "compatibleModFileIds": [
+            8909307,
+            8909908,
+            8910554,
+            9061072,
+            9061324,
+            9061352,
+            9061379,
+            9126899,
+            9126904,
+            9126908,
+            9126913,
+            9127142,
+            9127153,
+            9127183,
+            9127189,
+            9127287,
+            9127298,
+            9127303,
+            9127408,
+            9127425,
+            9127486,
+            9127493,
+            9127722,
+            9127765,
+            9127836,
+            9127878,
+            9127897,
+            9127962,
+            9127979,
+            9128004,
+            9355025,
+            9355072,
+            9355291,
+            9364502,
+            9364749,
+            9364795,
+            9364942,
+            9365490,
+            9748130,
+            9854489,
+            9854534,
+            9854561,
+            9854565,
+            9854600,
+            9854603,
+            9854608,
+            9854610,
+            9854616,
+            9854618,
+            9854621,
+            9855371,
+            9855934,
+            9857558,
+            9858236,
+            9858867,
+            9861462,
+            9861784,
+            9861916,
+            9862211,
+            9966971,
+            9967047,
+            9967528,
+            9967530,
+            9968235,
+            9968410,
+            9968887,
+            9968893,
+            9968896,
+            9969015,
+            9969021,
+            9969126,
+            9969131,
+            9969159,
+            9969171,
+            9969181,
+            9969186,
+            9969187,
+            9969188,
+            9969190,
+            9971143,
+            9971993,
+            9972681,
+            9972697,
+            9972723,
+            9972729,
+            9972751,
+            9972762,
+            9972767,
+            9972813,
+            9972818,
+            9972823,
+            9972830,
+            9973887,
+            9973951,
+            9977827,
+            10001303,
+            10018879,
+            10023312,
+            10024511,
+            10226494,
+            10245542,
+            10253738,
+            10256652,
+            10258100,
+            10266772,
+            10268003,
+            10268495,
+            10269135,
+            10269615,
+            10705756,
+            10705772,
+            10717763,
+            10722646,
+            10729746,
+            10729747,
+            10730380,
+            10730382,
+            10730384
+          ],
+          "checkedAt": "2026-12-30T14:41:22+00:00"
+        },
+        {
           "id": 10734801,
           "name": "Porter Field Case 0.0.1 · Client resource pack · 1.20.1 to 26.3",
           "filename": "grand-workshop-porter-field-case-0.0.1-mc1.20.1-26.3.zip",
@@ -17665,7 +18135,8 @@
           "porterToolboxPackId": 10018637,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10019478,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10730382,
@@ -17753,7 +18224,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10019478,
           "porterToolboxPackId": 10018637,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10730380,
@@ -17841,7 +18313,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10019478,
           "porterToolboxPackId": 10018637,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10729766,
@@ -17975,7 +18448,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10729746,
@@ -18053,7 +18527,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10728785,
@@ -19568,7 +20043,8 @@
           "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21-11",
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10719729,
@@ -20074,7 +20550,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10717761,
@@ -20160,7 +20637,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10707333,
@@ -20273,7 +20751,8 @@
           "optionalPackId": 9969375,
           "germanNamesPackId": 9982455,
           "floorMarkerArrowsPackId": 10733581,
-          "fieldCasePackId": 10734798
+          "fieldCasePackId": 10734798,
+          "chimneyCapsPackId": 10739917
         },
         {
           "id": 10705824,
@@ -20413,7 +20892,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10705756,
@@ -20499,7 +20979,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10269619,
@@ -20613,7 +21094,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10269146,
@@ -20728,7 +21210,8 @@
           "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21",
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10268579,
@@ -20844,7 +21327,8 @@
           "porterToolboxPackId": 10226368,
           "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21",
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10268033,
@@ -20958,7 +21442,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10266826,
@@ -21061,7 +21546,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10256707,
@@ -21169,7 +21655,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10254387,
@@ -21277,7 +21764,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10228927,
@@ -21494,7 +21982,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10226483,
@@ -21889,7 +22378,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10024496,
@@ -22077,7 +22567,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10023252,
@@ -22229,7 +22720,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10018637,
@@ -23709,7 +24201,8 @@
           "climbJoineryPackId": 10728783,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10019478,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9969375,
@@ -24372,7 +24865,8 @@
           "climbJoineryPackId": 10728783,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9969188,
@@ -24429,7 +24923,8 @@
           "climbJoineryPackId": 10728783,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9969187,
@@ -24488,7 +24983,8 @@
           "climbJoineryPackId": 10728783,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9969186,
@@ -24545,7 +25041,8 @@
           "climbJoineryPackId": 10728783,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9969181,
@@ -24602,7 +25099,8 @@
           "climbJoineryPackId": 10728783,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9969179,
@@ -24659,7 +25157,8 @@
           "fieldToolsPackId": 10728272,
           "climbJoineryPackId": 10728785,
           "floorMarkerArrowsPackId": 10733581,
-          "fieldCasePackId": 10734798
+          "fieldCasePackId": 10734798,
+          "chimneyCapsPackId": 10739917
         },
         {
           "id": 9969171,
@@ -24716,7 +25215,8 @@
           "climbJoineryPackId": 10728783,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9969159,
@@ -24773,7 +25273,8 @@
           "climbJoineryPackId": 10728783,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9969131,
@@ -24832,7 +25333,8 @@
           "climbJoineryPackId": 10728783,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9969126,
@@ -24890,7 +25392,8 @@
           "climbJoineryPackId": 10728783,
           "floorMarkerArrowsPackId": 10019478,
           "porterToolboxPackId": 10018637,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9969021,
@@ -24947,7 +25450,8 @@
           "climbJoineryPackId": 10728783,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9969015,
@@ -25006,7 +25510,8 @@
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9968896,
@@ -25063,7 +25568,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9968893,
@@ -25120,7 +25626,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10019478,
           "porterToolboxPackId": 10018637,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9968887,
@@ -25168,7 +25675,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9968410,
@@ -25216,7 +25724,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9968235,
@@ -25264,7 +25773,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10019478,
           "porterToolboxPackId": 10018637,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9967530,
@@ -25311,7 +25821,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9967528,
@@ -25368,7 +25879,8 @@
           "toolJointsPackId": 10728271,
           "climbJoineryPackId": 10728783,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9861917,
@@ -25469,7 +25981,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9861784,
@@ -25514,7 +26027,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9861782,
@@ -25594,7 +26108,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9861459,
@@ -25675,7 +26190,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10019478,
           "porterToolboxPackId": 10018637,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9858853,
@@ -25760,7 +26276,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9858219,
@@ -25883,7 +26400,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9855934,
@@ -25936,7 +26454,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9855933,
@@ -26039,7 +26558,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10019478,
           "porterToolboxPackId": 10018637,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9855369,
@@ -26141,7 +26661,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9854620,
@@ -26242,7 +26763,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9854617,
@@ -26343,7 +26865,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9854613,
@@ -26444,7 +26967,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9854609,
@@ -26545,7 +27069,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9854605,
@@ -26646,7 +27171,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9854602,
@@ -26748,7 +27274,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9854599,
@@ -26849,7 +27376,8 @@
           "optionalPackId": 9969375,
           "germanNamesPackId": 9982455,
           "floorMarkerArrowsPackId": 10733581,
-          "fieldCasePackId": 10734798
+          "fieldCasePackId": 10734798,
+          "chimneyCapsPackId": 10739917
         },
         {
           "id": 9854569,
@@ -26951,7 +27479,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9854564,
@@ -27053,7 +27582,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10019478,
           "porterToolboxPackId": 10018637,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9854559,
@@ -27154,7 +27684,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9854533,
@@ -27256,7 +27787,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10228927,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9854467,
@@ -27354,7 +27886,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9748126,
@@ -27487,7 +28020,8 @@
           "optionalPackId": 9969375,
           "germanNamesPackId": 9982455,
           "floorMarkerArrowsPackId": 10733581,
-          "fieldCasePackId": 10734798
+          "fieldCasePackId": 10734798,
+          "chimneyCapsPackId": 10739917
         },
         {
           "id": 9365497,
@@ -27579,7 +28113,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9364943,
@@ -27671,7 +28206,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9364761,
@@ -27769,7 +28305,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10019478,
           "porterToolboxPackId": 10018637,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9355300,
@@ -27860,7 +28397,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9355054,
@@ -27951,7 +28489,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9127987,
@@ -28042,7 +28581,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9127930,
@@ -28133,7 +28673,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9127843,
@@ -28224,7 +28765,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9127724,
@@ -28315,7 +28857,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9127605,
@@ -28406,7 +28949,8 @@
           "optionalPackId": 9969375,
           "germanNamesPackId": 9982455,
           "floorMarkerArrowsPackId": 10733581,
-          "fieldCasePackId": 10734798
+          "fieldCasePackId": 10734798,
+          "chimneyCapsPackId": 10739917
         },
         {
           "id": 9127436,
@@ -28497,7 +29041,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9127422,
@@ -28588,7 +29133,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9127308,
@@ -28680,7 +29226,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10019478,
           "porterToolboxPackId": 10018637,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9127300,
@@ -28772,7 +29319,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9127296,
@@ -28864,7 +29412,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9127156,
@@ -28955,7 +29504,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9127147,
@@ -29046,7 +29596,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9061532,
@@ -29264,7 +29815,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10019478,
           "porterToolboxPackId": 10018637,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9061352,
@@ -29314,7 +29866,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9061324,
@@ -29364,7 +29917,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10226368,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9061072,
@@ -29414,7 +29968,8 @@
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
           "porterToolboxPackId": 10228927,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 8910554,
@@ -29463,7 +30018,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 8909908,
@@ -29512,7 +30068,8 @@
           "optionalPackId": 9969241,
           "germanNamesPackId": 9982383,
           "floorMarkerArrowsPackId": 10733582,
-          "fieldCasePackId": 10734801
+          "fieldCasePackId": 10734801,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 8909449,
@@ -34314,7 +34871,8 @@
           "sourceFileId": 10258144,
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10245546,
@@ -34403,7 +34961,8 @@
           "installGuide": "/mods/grand-workshop-hearthworks/#quilt-1-21-installation",
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 10001508,
@@ -34486,7 +35045,8 @@
           "sourceFileId": 10001508,
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9973959,
@@ -34573,7 +35133,8 @@
           "optionalPackId": 9969241,
           "sourceFileId": 9973959,
           "fireboxDoorsPackId": 10723723,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9973903,
@@ -34660,7 +35221,8 @@
           "optionalPackId": 9969241,
           "sourceFileId": 9973903,
           "fireboxDoorsPackId": 10723723,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9972901,
@@ -35053,7 +35615,8 @@
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9972823,
@@ -35110,7 +35673,8 @@
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9972818,
@@ -35167,7 +35731,8 @@
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9972813,
@@ -35224,7 +35789,8 @@
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9972767,
@@ -35281,7 +35847,8 @@
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9972762,
@@ -35338,7 +35905,8 @@
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9972751,
@@ -35395,7 +35963,8 @@
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9972749,
@@ -35452,7 +36021,8 @@
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723721,
           "optionalPackId": 9969375,
-          "germanNamesPackId": 9982455
+          "germanNamesPackId": 9982455,
+          "chimneyCapsPackId": 10739917
         },
         {
           "id": 9972729,
@@ -35509,7 +36079,8 @@
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9972723,
@@ -35566,7 +36137,8 @@
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9972697,
@@ -35623,7 +36195,8 @@
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9972681,
@@ -35680,7 +36253,8 @@
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9971999,
@@ -35756,7 +36330,8 @@
           "distinctApplianceRecipes": 16,
           "optionalPackId": 9969241,
           "fireboxDoorsPackId": 10723723,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9971146,
@@ -35832,7 +36407,8 @@
           "distinctApplianceRecipes": 16,
           "optionalPackId": 9969241,
           "fireboxDoorsPackId": 10723723,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9967053,
@@ -35917,7 +36493,8 @@
           "distinctApplianceRecipes": 16,
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9966987,
@@ -35994,7 +36571,8 @@
           "optionalPackId": 9969241,
           "newerHearthworksFileId": 10001303,
           "fireboxDoorsPackId": 10723723,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9862211,
@@ -36041,7 +36619,8 @@
           ],
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9366596,
@@ -36090,7 +36669,8 @@
           ],
           "fireboxDoorsPackId": 10723721,
           "optionalPackId": 9969375,
-          "germanNamesPackId": 9982455
+          "germanNamesPackId": 9982455,
+          "chimneyCapsPackId": 10739917
         },
         {
           "id": 9364795,
@@ -36139,7 +36719,8 @@
           ],
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9364502,
@@ -36188,7 +36769,8 @@
           ],
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9355072,
@@ -36237,7 +36819,8 @@
           ],
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9128004,
@@ -36286,7 +36869,8 @@
           ],
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9127962,
@@ -36335,7 +36919,8 @@
           ],
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9127878,
@@ -36384,7 +36969,8 @@
           ],
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9127765,
@@ -36431,7 +37017,8 @@
           ],
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9127641,
@@ -36478,7 +37065,8 @@
           ],
           "fireboxDoorsPackId": 10723721,
           "optionalPackId": 9969375,
-          "germanNamesPackId": 9982455
+          "germanNamesPackId": 9982455,
+          "chimneyCapsPackId": 10739917
         },
         {
           "id": 9127493,
@@ -36525,7 +37113,8 @@
           ],
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9127486,
@@ -36572,7 +37161,8 @@
           ],
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9127189,
@@ -36621,7 +37211,8 @@
           ],
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9127183,
@@ -36670,7 +37261,8 @@
           ],
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9126913,
@@ -36717,7 +37309,8 @@
           ],
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9126908,
@@ -36766,7 +37359,8 @@
           ],
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9126904,
@@ -36813,7 +37407,8 @@
           ],
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 9126899,
@@ -36862,7 +37457,8 @@
           ],
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         },
         {
           "id": 8909307,
@@ -36909,7 +37505,8 @@
           ],
           "fireboxDoorsPackId": 10723723,
           "optionalPackId": 9969241,
-          "germanNamesPackId": 9982383
+          "germanNamesPackId": 9982383,
+          "chimneyCapsPackId": 10739916
         }
       ]
     },

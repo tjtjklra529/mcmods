@@ -420,10 +420,10 @@ def manifest(projects, site):
 
 
 def client_builds(data, projects):
-    """Keep side decisions tied to the exact 328 mods, 73 libraries and 48 packs reviewed."""
+    """Keep side decisions tied to the exact 328 mods, 73 libraries and 50 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "732f713bb1146c3dfdaa4462b5248a6630a79fe5a7f75d85685085e5439c8eb0":
+    if hashlib.sha256(content).hexdigest() != "c28764b750f2b7210cbd392ac3d2ff6da76841fd3f18a3412438f1861d16d2c6":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -769,6 +769,32 @@ def add_pack_context(data, projects, site):
             active = sorted(eligible & set(data["builds"]))
             extra["applianceRoutes"] = {str(i):routes[str(i)] for i in active}
             extra["applianceHints"] = {str(i):site["appliance_hint"](pack,files[i]) for i in active}
+        if "chimneyCaps" in pack or "chimneyCapsPackId" in slots:
+            group=pack.get("chimneyCaps")
+            legacy=group=="1.19.2"
+            eligible={i for i,f in files.items() if f["role"]=="Primary" and
+                      (owners.get(i)==1700638 or (owners.get(i)==WORKSHOP and f.get("edition")=="Complete")) and
+                      (f["gameVersions"]==["1.19.2"])==legacy}
+            pairs={(files[i]["gameVersions"][0],files[i]["loaders"][0]) for i in eligible}
+            routes={str(i):f"https://wiki.mcmods.esmp.app/mods/grand-workshop/?chimneyFile={i}#chimney-caps" for i in eligible}
+            listed="1.19.2" if legacy else "26.3"
+            if (group not in ("1.19.2","1.20.1-26.3") or owners[n]!=WORKSHOP or parent!=(10707256 if legacy else 10717761)
+                    or slots!=["chimneyCapsPackId"] or "testedPlatforms" in pack or len(eligible)!=(8 if legacy else 119)
+                    or eligible!=linked[n] or eligible!=linked[10723721 if legacy else 10723723]
+                    or pack["compatibleModFileIds"]!=sorted(eligible-{parent}) or pack.get("chimneyRoutes")!=routes
+                    or pack["environments"]!=["Client"] or pack["role"]!="Resource pack" or pack["channel"]!="Release"
+                    or pack["filename"]!=f"workshop-chimney-caps-0.0.1-mc{group}.zip" or pack["dependencies"]
+                    or pack["curseForgeGameVersions"]!=[listed] or pack["curseForgeLoaders"]!=["Fabric"]
+                    or pack["sha256"]!=site["RELEASE_DIGESTS"][str(n)] or pack["bytes"]<1
+                    or set(games)!={g for g,l in pairs} or set(pack["loaders"])!={l for g,l in pairs}
+                    or set(map(tuple,pack["staticPlatforms"]))!=pairs or len(pack["staticPlatforms"])!=len(pairs)
+                    or pack["pageUrl"]!=f"https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/{n}"
+                    or pack["downloadUrl"]!=f"https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/{n}"):
+                raise ValueError(f"Check Chimney Caps coverage on #{n}")
+            extra["hint"]=("Chimney Caps changes Hearthworks stacks and caps in four finishes. Keep Complete or standalone Hearthworks with its matching Core. "
+                           "Put one unopened ZIP in resourcepacks/ and enable it above the mod on your client. "
+                           "CurseForge lists Fabric "+listed+". File checks only. Appearance in Minecraft is untested.")
+            extra["chimneyRoutes"]={key:url for key,url in routes.items() if int(key) in data["builds"]}
         if group := pack.get("fireboxDoors"):
             known = {"1.19.2":9972749,"1.20.1-26.3":9967047}
             eligible = {int(i) for i in pack["fireboxRoutes"]}
@@ -950,7 +976,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != '20710e36ed7d000cd4a9c61180d30461f467309b6ee115570d75f8b997adeff0':
+    if hashlib.sha256(version).hexdigest() != 'ce5de4b7f82b0e4c23ee18bc7c028269369397b1099b9b6ba75f78117650dbe2':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
@@ -1195,7 +1221,7 @@ def build(projects, site):
     data = manifest(projects, site)
     data["dataPacks"] = data_packs(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "c14e476c96c1745f82d503a96905bff7c1f27a58efd08c8e25094e51e1696c0f":
+    if hashlib.sha256(pins).hexdigest() != "c567d66aeab6b8293255394f21e112762ea68827bb7974faba59a56fd657bfed":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):

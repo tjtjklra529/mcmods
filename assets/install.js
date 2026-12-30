@@ -2487,7 +2487,7 @@
         row(n,extra.name,extra.url,'Adds 24 English colored water block names. Checked offline for this file. Enable in Resource Packs and select English (US).',extra.details,null,true);
         continue;
       }
-      const setup = extra.callsRoutes || extra.outlineRoutes || extra.relicRoutes || extra.loftRoutes || extra.toolRoutes || extra.grainRoutes || extra.fireboxRoutes;
+      const setup = extra.chimneyRoutes || extra.callsRoutes || extra.outlineRoutes || extra.relicRoutes || extra.loftRoutes || extra.toolRoutes || extra.grainRoutes || extra.fireboxRoutes;
       const match = selectedIds.find(i => setup?.[i]);
       row(n,extra.name,extra.url,note,extra.details,match ? setup[match] : null,true);
     }
