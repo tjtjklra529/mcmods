@@ -121,7 +121,7 @@ for(const href of [original.replace('grand-workshop','ideas-workshop'),original.
   link(carry,'mineralFile',10748780,'mineral-packing'),
   link(grand+'-signalworks','lampFile',9985136,'lamp-bench','&lampPlans=1&lampCore=10730380&edition=standalone'),
   link(grand+'-signalworks','lampFile',10265931,'lamp-bench','&lampPlans=1')])home.check(href,null);
-A.equal(stats.routes,2040);A.equal(stats.chapters,28);
-A.equal(stats.project,56);A.equal(stats.home,57);
+A.equal(stats.routes,2085);A.equal(stats.chapters,29);
+A.equal(stats.project,58);A.equal(stats.home,59);
 A.deepEqual(requests,[]);A.deepEqual(errors,[]);
 home.close();console.log(JSON.stringify(stats));

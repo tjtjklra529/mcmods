@@ -551,6 +551,12 @@ MASONRY_HINT = ("Craft magnetite, onyx and pyrite slabs, stairs and walls with s
                 "Get two slabs back from 39 kinds of double slab, including Moon Rock. "
                 "The world host backs up the save, puts the closed ZIP in the world’s datapacks/ folder and reopens the world. "
                 "Joining players skip this ZIP. Checked offline. In-game behavior is untested.")
+TRAP_GUIDE = WIKI + "/mods/ideas-workshop/#trapped-chests"
+TRAP_HINT = ("Empty the chest first. Mine a trapped chest to get the matching trapped item back. "
+             "Keep IDEAS installed. The world host backs up the save and puts one unopened ZIP in the world’s datapacks/ folder. "
+             "Joining players skip this ZIP. Hooks lost before installation stay lost. File checks only.")
+def trap_woods(group):
+    return "Dark Oak and Pale Oak" if group in ("1.21.4-26.2","26.3") else "Dark Oak"
 GLAZING_GUIDE = WIKI + "/mods/ideas-workshop/#glass-turning"
 GLAZING_HINT = ("Stack three matching stained glass blocks for six vertical slabs or turn slabs one for one. "
                 "Use the Mo Glass bundled with IDEAS. The host backs up the save, puts one unopened ZIP in the world’s datapacks/ folder "
@@ -700,6 +706,7 @@ def home_file_search(projects):
         owners.append(dict(id=project["id"], name=project["name"], kind=label(project["kind"]), local=local_route(project),
                            url=project_url, files=files))
     data = dict(roles=list(roles), platforms=list(platforms), projects=owners)
+    data["trapFiles"] = {str(n): trap_woods(f["trappedChests"]).lower() for n, (_, f) in file_index.items() if f.get("trappedChests")}
     data["glazingFiles"] = [n for n, (_, f) in file_index.items() if f.get("glassTurning")]
     data["glazingNamesFiles"] = [n for n, (_, f) in file_index.items() if f.get("glassTurningNames")]
     data["paintedFiles"] = [n for n, (_, f) in file_index.items() if f.get("paintedCopper")]
@@ -1996,6 +2003,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         search += " heart sigil item models legacy"
     if f.get("ropeLadderFix"):
         search += " bow bows sticks string ladders"
+    if f.get("trappedChests"):
+        search += " trapped chests tripwire hook mining drops " + trap_woods(f["trappedChests"]).lower()
     if f.get("glassTurning") or f.get("glassTurningNames"):
         search += " vertical horizontal slab slabs stained maroon navy beige mint peach lavender olive aconite"
         if f.get("glassTurningNames"):
@@ -2129,6 +2138,17 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         assert f["id"] in {world_pack["parentId"], *world_pack["compatibleModFileIds"]}
         pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Pyrite Armor</a> · '
                       f'Optional world data pack for the host. <a href="{ARMOR_GUIDE}">Four recipes and host setup</a></p>')
+    if trap_id := f.get("optionalTrapId"):
+        owner, world_pack = file_index[trap_id]
+        assert owner["id"] == file_owner["id"] == 1699936 and world_pack["trappedChests"]
+        assert role == "Primary" and world_pack["role"] == "Data pack"
+        assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
+        assert f["id"] in {world_pack["parentId"], *world_pack["compatibleModFileIds"]}
+        setup = world_pack["trapRoutes"][str(f["id"])]
+        woods = trap_woods(world_pack["trappedChests"])
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Trapped Chest Recovery</a> · '
+                      f'Mine {woods} trapped chests without losing the trap. '
+                      f'<a href="{h(setup)}">Install the optional world data pack</a></p>')
     if glazing_id := f.get("optionalGlazingId"):
         owner, world_pack = file_index[glazing_id]
         _, names = file_index[f["glazingNamesPackId"]]
@@ -2399,15 +2419,16 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         distinct = bool(f.get("distinctRecipes"))
         painted = bool(f.get("paintedCopper"))
         glazing = bool(f.get("glassTurning"))
-        assert sum([glazing,painted,distinct,bool(f.get("inkAndWool"))])==1
+        trap = bool(f.get("trappedChests"))
+        assert sum([trap,glazing,painted,distinct,bool(f.get("inkAndWool"))])==1
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
         compatibility = ""
         listed = " / ".join(f["curseForgeLoaders"]) + " " + ", ".join(f["curseForgeGameVersions"])
         matched = sorted([f["parentId"], *f["compatibleModFileIds"]], key=lambda n: (
             natural(file_index[n][1]["gameVersions"][0]), n), reverse=True)
         jar_links = ", ".join(f'<a href="{local_route(file_owner)}#file-{n}">{h(file_index[n][1]["gameVersions"][0])} #{n}</a>' for n in matched)
-        guide = f["glazingRoutes"][str(f["parentId"])] if glazing else f["paintedRoutes"][str(f["parentId"])] if painted else f["distinctRoutes"][str(f["parentId"])] if distinct else INK_GUIDE.replace("#", f'?file={f["parentId"]}#')
-        pack_link += (f'<p>{h(GLAZING_HINT if glazing else PAINTED_HINT if painted else DISTINCT_HINT if distinct else INK_HINT)}</p><p>Matching Fabric files · {jar_links}. '
+        guide = TRAP_GUIDE if trap else f["glazingRoutes"][str(f["parentId"])] if glazing else f["paintedRoutes"][str(f["parentId"])] if painted else f["distinctRoutes"][str(f["parentId"])] if distinct else INK_GUIDE.replace("#", f'?file={f["parentId"]}#')
+        pack_link += (f'<p>{h("Trapped chests in " + trap_woods(f["trappedChests"]) + ". " + TRAP_HINT if trap else GLAZING_HINT if glazing else PAINTED_HINT if painted else DISTINCT_HINT if distinct else INK_HINT)}</p><p>Matching Fabric files · {jar_links}. '
                       f'CurseForge lists {h(listed)}. <a href="{h(guide)}">Check your JAR and installation steps</a></p>')
     elif role == "Data pack" and f.get("recipeDiscovery"):
         assert file_owner["id"] == 1762839

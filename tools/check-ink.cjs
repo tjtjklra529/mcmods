@@ -18,7 +18,7 @@ const errors=[],requests=[],vc=new VirtualConsole().on('jsdomError',e=>errors.pu
 const archives=process.env.MCMODS_INK_PACKS;
 const counts={ids,matched:0,current:0,player:0,server:0,archived:0,blocked:0,profiles:0,wrong:0,blockedProfiles:0,
               paired:0,carryPicker:0,ideaPicker:0,carriedLinks:0,dye:0,scans:0,verifiedBytes:0,realArchives:!!archives};
-A.equal(all.length,76);A.equal(jars.length,47);A.equal(packs.length,4);
+A.equal(all.length,81);A.equal(jars.length,47);A.equal(packs.length,4);
 const failed=new Set([9030711,9039426]);
 const dye=plan.itemAdvice.find(r=>r.project===project).text;
 const exact=jar=>guide+'?file='+jar.id+anchor;
@@ -204,7 +204,7 @@ async function run(){
     if(game.startsWith('26.'))counts.dye++;
     A.equal(dialog.textContent.includes(plan.shulkerAdvice.pair),game!=='26.3 Snapshot 6');
     A(!dialog.querySelector('.pick-world').open);
-    A.deepEqual([...dialog.querySelectorAll('.pick-world a')].map(a=>a.href),[...(jar.optionalGlazingId?[byID[jar.optionalGlazingId].downloadUrl,guide+'?glazingFile='+jar.id+'#glass-turning']:[]),byID[jar.optionalPaintedId].downloadUrl,guide+'?paintedFile='+jar.id+'#painted-copper',byID[jar.optionalDistinctId].downloadUrl,guide+'?distinctFile='+jar.id+'#distinct-recipes',pack.downloadUrl,exact(jar)]);
+    A.deepEqual([...dialog.querySelectorAll('.pick-world a')].map(a=>a.href),[byID[jar.optionalTrapId].downloadUrl,guide+'?trapFile='+jar.id+'#trapped-chests',...(jar.optionalGlazingId?[byID[jar.optionalGlazingId].downloadUrl,guide+'?glazingFile='+jar.id+'#glass-turning']:[]),byID[jar.optionalPaintedId].downloadUrl,guide+'?paintedFile='+jar.id+'#painted-copper',byID[jar.optionalDistinctId].downloadUrl,guide+'?distinctFile='+jar.id+'#distinct-recipes',pack.downloadUrl,exact(jar)]);
     A.deepEqual(sorted([...dialog.querySelectorAll('.pick-extras a')].map(a=>+a.href.split('/').pop())),sorted(plan.builds[n].optional));
     await lists(jar,pack);counts.current++;counts.ideaPicker++;
   }

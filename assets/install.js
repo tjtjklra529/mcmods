@@ -1156,6 +1156,7 @@
 
   function worldGuideLabel(pack) {
     if (pack.discoveryRoutes) return 'Check recipe unlocks and pack order';
+    if (pack.trapRoutes) return 'Check trapped chest drops and setup';
     if (pack.glazingRoutes) return 'See the eight colors, slab recipes and setup';
     if (pack.paintedRoutes) return 'See panel and corner recipes and setup';
     if (pack.distinctRoutes) return 'See the new recipes and setup';
@@ -2301,6 +2302,8 @@
             lampFile:pair.mod,lampCore:pair.core,lampPlans:1});
         } else if (world.discoveryRoutes) {
           guide.href = world.discoveryRoutes[mod.id];
+        } else if (world.trapRoutes) {
+          guide.href = world.trapRoutes[mod.id];
         } else if (world.glazingRoutes) {
           guide.href = world.glazingRoutes[mod.id];
         } else if (world.paintedRoutes) {
@@ -2706,6 +2709,8 @@
         [...(mods || [])].filter(id => data.cinder[id]).length > 1);
       if (first.discoveryRoutes) {
         if (!ambiguous && matches.length===1) guide.href=first.discoveryRoutes[matches[0]];
+      } else if (first.trapRoutes) {
+        if (!ambiguous && matches.length===1) guide.href=first.trapRoutes[matches[0]];
       } else if (first.glazingRoutes) {
         if (!ambiguous && matches.length===1) guide.href=first.glazingRoutes[matches[0]];
       } else if (first.paintedRoutes) {

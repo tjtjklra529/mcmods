@@ -66,6 +66,7 @@ function visit(q){
 for(const [game,id] of Object.entries({'1.19.2':9366573,...old,...recent})){
   const version=old[game]?legacy:recent[game]?modern:earliest;
   const extras=version?[version]:[];
+  if (game!=='26.3 Snapshot 6') extras.push(id===9366573?10748060:10748059);
   if(overlap.has(game)){extras.push(water);statistics.water++;}
   assert.deepEqual(sort(plan.builds[id].optional),sort(extras));
   assert.deepEqual(warnings(game,id,...extras),[]);

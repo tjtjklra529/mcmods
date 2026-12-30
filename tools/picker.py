@@ -287,7 +287,9 @@ def choices(projects, index, env, install):
                         option["hint"] = fix + " " + option["hint"]
                     if info["project"] in (1699926,1821928):
                         option["setup"] = info["guide"]
-                    if info.get("glazingRoutes"):
+                    if info.get("trapRoutes"):
+                        option["setup"] = info["trapRoutes"][str(file["id"])]
+                    elif info.get("glazingRoutes"):
                         option["setup"] = info["glazingRoutes"][str(file["id"])]
                     elif info.get("paintedRoutes"):
                         option["setup"] = info["paintedRoutes"][str(file["id"])]

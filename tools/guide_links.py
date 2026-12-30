@@ -73,6 +73,7 @@ def recipe_guides(files):
 
     chapter(ideas, 'bottle-and-dye-picker', 'file', 'optionalVanillaItemsPackId', 47)
     chapter(ideas, 'ink-and-wool', 'file', 'optionalDataPackId', 45)
+    chapter(ideas, 'trapped-chests', 'trapFile', 'trapRoutes', 45)
     chapter(ideas, 'glass-turning', 'glazingFile', 'glazingRoutes', 44,
             'glazingColor glazingCount glazingStock glazingCut')
     chapter(ideas, 'distinct-recipes', 'distinctFile', 'distinctRoutes', 45, 'distinctRecipe distinctCrafts')

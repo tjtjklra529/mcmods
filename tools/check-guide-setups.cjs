@@ -380,6 +380,12 @@ function examine(w, game, loader, keys, side) {
       assert(link.closest('#world-list'));
       const pack=data.dataPacks[link.closest('[data-file]').dataset.file];
       assert.equal(pack.paintedRoutes[file],url.href);
+    } else if (url.pathname==='/mods/ideas-workshop/' && url.hash==='#trapped-chests') {
+      const file=row['ideas-workshop'];
+      assert.deepEqual([...q],[['trapFile',String(file)]]);
+      assert(link.closest('#world-list'));
+      const pack=data.dataPacks[link.closest('[data-file]').dataset.file];
+      assert.equal(pack.trapRoutes[file],url.href);
     } else if (url.pathname==='/mods/ideas-workshop/' && url.hash==='#distinct-recipes') {
       const file=row['ideas-workshop'];
       assert.deepEqual([...q],[['distinctFile',String(file)]]);

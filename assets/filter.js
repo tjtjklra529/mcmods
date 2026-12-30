@@ -58,6 +58,7 @@
         primaryKind(project.kind, fileIndex.roles[role]) + (fileIndex.ashesFiles?.[file[0]] ? ' obsidian background' : '') +
         (file[0]===10741988 ? ' inventory icons missing models architectural panel corner' : '') +
         (fileIndex.discoveryFiles?.[file[0]] ? ' recipe book diamond sigil heart unlock' : '') +
+        (fileIndex.trapFiles?.[file[0]] ? ' trapped chests tripwire hook mining drops ' + fileIndex.trapFiles[file[0]] : '') +
         (fileIndex.glazingFiles?.includes(file[0]) || fileIndex.glazingNamesFiles?.includes(file[0]) ?
           ' vertical horizontal slab slabs stained maroon navy beige mint peach lavender olive aconite' : '') +
         (fileIndex.glazingNamesFiles?.includes(file[0]) ? ' english labels' : '') +
@@ -403,6 +404,7 @@
        !words.some(w=>['names','name','english','labels','resource','resourcepack'].includes(w))) ||
       (words.includes('painted') && words.includes('copper') &&
        !words.some(w=>['icons','icon','model','models','inventory','resource','resourcepack'].includes(w))) ||
+      (words.includes('trapped') && (words.includes('chest') || words.includes('chests'))) ||
       (words.includes('distinct') && words.includes('recipes')) ||
       (words.includes('limestone') && words.includes('cuts')) ||
       (words.includes('glass') && words.includes('refining')) ||
