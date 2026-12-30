@@ -58,6 +58,11 @@ def data_packs(projects, site):
                     or not records[armor][1].get("pyriteArmor") or armor in (f.get("optionalDataPackId"),f.get("optionalDaggerId"))):
                 raise ValueError(f"Check the Pyrite Armor pack for #{i}")
             packs[armor].add(i)
+        if discovery := f.get("optionalDiscoveryId"):
+            if (p["id"]!=1762839 or f["role"]!="Primary" or discovery not in packs
+                    or f.get("optionalDataPackId") or not records[discovery][1].get("recipeDiscovery")):
+                raise ValueError(f"Check the Recipe Discovery world pack for #{i}")
+            packs[discovery].add(i)
         if painted := f.get("optionalPaintedId"):
             if (p["id"]!=1699936 or f["role"]!="Primary" or painted not in packs
                     or not records[painted][1].get("paintedCopper")
@@ -247,12 +252,24 @@ def data_packs(projects, site):
                 raise ValueError(f"Check Distinct Recipes files and guide links for #{n}")
         if ink and (ids & {9030711,9039426} or any(records[i][1]["loaders"] != ["Fabric"] for i in ids)):
             raise ValueError(f"Check the supported IDEAS builds for #{n}")
-        ashes = owner["id"] == 1762839
+        discovery = owner["id"] == 1762839 and bool(pack.get("recipeDiscovery"))
+        if discovery:
+            group=pack["recipeDiscovery"]
+            targets={"1.13-1.14.4":[9578258,9578256,9578254,9578190,9578184,9578183,9578181,9578179],
+                     "1.15-1.15.2":[9578176,9578061,9578058],"1.16-1.16.1":[9578054,9578051],
+                     "1.16.2-1.16.5":[9578047,9578010,9577994,9565064]}[group]
+            expected={str(i):f"https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?reward={i}#recipe-discovery" for i in ids}
+            if (pack.get("ashesBackground") or pack["environments"]!=["Server"]
+                    or ids!=set(targets) or parent!=targets[-1] or pack["discoveryRoutes"]!=expected
+                    or pack["filename"]!=f'cinder-tyrant-recipe-discovery-0.0.1-mc{group}.zip'
+                    or any(records[i][1]["loaders"] != ["Legacy Fabric" if i in (9578258,9578256,9578254) else "Fabric"] for i in ids)):
+                raise ValueError(f"Check the Recipe Discovery downloads and guide for #{n}")
+        ashes = owner["id"] == 1762839 and not discovery
         if ashes and any(records[i][1]["loaders"] != ["Fabric"] for i in ids):
             raise ValueError(f"Check the Fabric file list for #{n}")
-        key = ("vesperwoodShelves" if shelves else "pricklyCandleReturn" if candle else "gemSmithing" if gem else "paintedCopper" if painted else "distinctRecipes" if distinct else "pyriteArmor" if armor else "cinnabarDagger" if dagger else "masonryFixes" if masonry else "inkAndWool" if ink else "ashesBackground" if ashes else "signalworksLampPlans" if lamps else "workshopBlueprints" if blueprints
+        key = ("vesperwoodShelves" if shelves else "pricklyCandleReturn" if candle else "gemSmithing" if gem else "paintedCopper" if painted else "distinctRecipes" if distinct else "pyriteArmor" if armor else "cinnabarDagger" if dagger else "masonryFixes" if masonry else "inkAndWool" if ink else "recipeDiscovery" if discovery else "ashesBackground" if ashes else "signalworksLampPlans" if lamps else "workshopBlueprints" if blueprints
                else "limestoneCuts" if cuts else "glassRefining" if glass else "seedNursery" if nursery else "quarryRecovery" if recovery else "ropeLadderFix" if rope else "quarryPigments" if pigments else "limestoneRestoration")
-        slot = "optionalVesperwoodShelvesId" if shelves else "optionalPricklyCandleId" if candle else "optionalGemSmithingId" if gem else "optionalPaintedId" if painted else "optionalDistinctId" if distinct else "optionalPyriteArmorId" if armor else "optionalDaggerId" if dagger else "optionalLimestoneCutsId" if cuts else "optionalGlassRefiningId" if glass else "optionalNurseryPackId" if nursery else "optionalQuarryRecoveryId" if recovery else "optionalRopeLadderId" if rope else "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
+        slot = "optionalDiscoveryId" if discovery else "optionalVesperwoodShelvesId" if shelves else "optionalPricklyCandleId" if candle else "optionalGemSmithingId" if gem else "optionalPaintedId" if painted else "optionalDistinctId" if distinct else "optionalPyriteArmorId" if armor else "optionalDaggerId" if dagger else "optionalLimestoneCutsId" if cuts else "optionalGlassRefiningId" if glass else "optionalNurseryPackId" if nursery else "optionalQuarryRecoveryId" if recovery else "optionalRopeLadderId" if rope else "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
         title, section = {
             "cinnabarDagger": ("Cinnabar Dagger","DAGGER_GUIDE"),
             "pyriteArmor": ("Pyrite Armor","ARMOR_GUIDE"),
@@ -263,6 +280,7 @@ def data_packs(projects, site):
             "paintedCopper": ("Painted Copper","PAINTED_GUIDE"),
             "distinctRecipes": ("Distinct Recipes","DISTINCT_GUIDE"),
             "inkAndWool": ("IDEAS Recipe Fixes","INK_GUIDE"),
+            "recipeDiscovery": ("Recipe Discovery","DISCOVERY_GUIDE"),
             "ashesBackground": ("Ashes to Ashes", "ASHES_GUIDE"),
             "signalworksLampPlans": ("Signalworks Lamp Plans", "LAMP_PACK_GUIDE"),
             "workshopBlueprints": ("Workshop Blueprints", "BLUEPRINT_GUIDE"),
@@ -290,7 +308,7 @@ def data_packs(projects, site):
             platforms=pack["staticPlatforms"], companions=sorted(ids), group=pack[key],
             url=checked(pack["downloadUrl"],n,"download"), details=checked(pack["pageUrl"],n,"files"),
             title=title, guide=site[section], bytes=pack["bytes"], sha256=pack["sha256"],
-            hint=site["SHELVES_HINT"] if shelves else site["CANDLE_HINT"] if candle else site["GEM_HINT"] if gem else site["PAINTED_HINT"] if painted else site["DISTINCT_HINT"] if distinct else site["ARMOR_HINT"] if armor else site["DAGGER_HINT"] if dagger else site["CUTS_HINT"] if cuts else site["GLASS_HINT"] if glass else site["nursery_hint"](pack["seedNursery"]) if nursery else site["RECOVERY_HINT"] if recovery else site["ROPE_HINT"] if rope else site["MASONRY_HINT"] if masonry else site["INK_HINT"] if ink else site["ASHES_HINT"] if ashes else
+            hint=site["SHELVES_HINT"] if shelves else site["CANDLE_HINT"] if candle else site["GEM_HINT"] if gem else site["PAINTED_HINT"] if painted else site["DISTINCT_HINT"] if distinct else site["ARMOR_HINT"] if armor else site["DAGGER_HINT"] if dagger else site["CUTS_HINT"] if cuts else site["GLASS_HINT"] if glass else site["nursery_hint"](pack["seedNursery"]) if nursery else site["RECOVERY_HINT"] if recovery else site["ROPE_HINT"] if rope else site["MASONRY_HINT"] if masonry else site["INK_HINT"] if ink else site["discovery_hint"](pack) if discovery else site["ASHES_HINT"] if ashes else
                  (site["PIGMENTS_RECIPES"] + " The world host puts one matching Quarry Pigments ZIP, still closed, "
                   "in the world’s datapacks/ folder. Joining players skip this ZIP. Limestone Restoration is separate. "
                   "File checks only. In-game recipes are untested.") if pigments else
@@ -307,6 +325,7 @@ def data_packs(projects, site):
             affected = [i for i in site["BLUEPRINT_REPAIRS"] if i in ids]
             if affected:
                 output[n]["recipeRepairs"] = {str(i):site["BLUEPRINT_FIX"] for i in affected}
+        if discovery: output[n]["discoveryRoutes"] = pack["discoveryRoutes"]
         if painted: output[n]["paintedRoutes"] = pack["paintedRoutes"]
         if distinct: output[n]["distinctRoutes"] = pack["distinctRoutes"]
         if cuts: output[n]["cutsRoutes"] = pack["cutsRoutes"]

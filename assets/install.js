@@ -1155,6 +1155,7 @@
   }
 
   function worldGuideLabel(pack) {
+    if (pack.discoveryRoutes) return 'Check recipe unlocks and pack order';
     if (pack.paintedRoutes) return 'See panel and corner recipes and setup';
     if (pack.distinctRoutes) return 'See the new recipes and setup';
     if (pack.title === 'Limestone Cuts') return 'Compare cuts and crafting';
@@ -2294,6 +2295,8 @@
           if (!pair) continue;
           guide.search = new URLSearchParams({mc:game.value,loader:loader.value,edition:'standalone',
             lampFile:pair.mod,lampCore:pair.core,lampPlans:1});
+        } else if (world.discoveryRoutes) {
+          guide.href = world.discoveryRoutes[mod.id];
         } else if (world.paintedRoutes) {
           guide.href = world.paintedRoutes[mod.id];
         } else if (world.distinctRoutes) {
@@ -2691,7 +2694,9 @@
         ? worlds.length > 1 || [...(mods || [])].filter(id => data.ownerByFile[id]===1699936 && !data.extras[id]).length>1
         : first.project === 1762839 && (worlds.length > 1 ||
         [...(mods || [])].filter(id => data.cinder[id]).length > 1);
-      if (first.paintedRoutes) {
+      if (first.discoveryRoutes) {
+        if (!ambiguous && matches.length===1) guide.href=first.discoveryRoutes[matches[0]];
+      } else if (first.paintedRoutes) {
         if (!ambiguous && matches.length===1) guide.href=first.paintedRoutes[matches[0]];
       } else if (first.distinctRoutes) {
         if (!ambiguous && matches.length===1) guide.href=first.distinctRoutes[matches[0]];

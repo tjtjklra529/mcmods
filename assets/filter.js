@@ -57,6 +57,7 @@
       const search = [project.name, title, filename, fileIndex.roles[role], ...editions].join(' ').toLowerCase() +
         primaryKind(project.kind, fileIndex.roles[role]) + (fileIndex.ashesFiles?.[file[0]] ? ' obsidian background' : '') +
         (file[0]===10741988 ? ' inventory icons missing models architectural panel corner' : '') +
+        (fileIndex.discoveryFiles?.[file[0]] ? ' recipe book diamond sigil heart unlock' : '') +
         (fileIndex.paintedFiles?.includes(file[0]) ? ' architectural panels corners copper ingots dye maroon navy beige mint peach lavender olive aconite' : '') +
         (fileIndex.distinctFiles?.includes(file[0]) ? ' oak bookshelf bookshelves spruce barrel chiseled shelves' : '') +
         (fileIndex.inkFiles?.includes(file[0]) ? ' ink wool ink sacs chiseled wood' : '');
@@ -394,6 +395,7 @@
       (fileIndex && (words.includes('ashes') || words.includes('obsidian') ||
         (words.includes('recipe') && words.includes('fixes')) || words.includes('ink') && words.includes('wool'))) ||
       (words.includes('rope') && words.includes('ladder') && words.includes('fix')) ||
+      (words.includes('recipe') && words.includes('discovery')) ||
       (words.includes('painted') && words.includes('copper') &&
        !words.some(w=>['icons','icon','model','models','inventory','resource','resourcepack'].includes(w))) ||
       (words.includes('distinct') && words.includes('recipes')) ||
@@ -493,6 +495,11 @@
       if (role === 'Data pack') {
         const note = document.createElement('p');
         note.textContent = 'Only the world host puts one matching ZIP in the world’s datapacks/ folder. Joining players skip it.';
+        if (fileIndex.discoveryFiles?.[id]) {
+          const jars = fileIndex.discoveryFiles[id].filter(([g]) => platforms.some(([mc]) => mc === g));
+          note.textContent += ' For early recipe unlocks on Cinder Tyrant ' +
+            jars.map(([g, jar]) => g + ' #' + jar).join(', ') + '.';
+        }
         if (fileIndex.ashesFiles?.[id]) {
           const jars = fileIndex.ashesFiles[id].filter(([g]) => platforms.some(([mc]) => mc === g));
           note.textContent += ' Obsidian background only. Use with Cinder Tyrant ' +

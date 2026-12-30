@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T15:56:16+00:00",
+  "checkedAt": "2026-12-30T16:24:08+00:00",
   "counts": {
     "projects": 18,
-    "files": 908,
+    "files": 912,
     "primaryFiles": 613,
-    "additionalFiles": 295
+    "additionalFiles": 299
   },
   "projects": [
     {
@@ -5423,6 +5423,330 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/",
       "files": [
         {
+          "id": 10742585,
+          "name": "Cinder Tyrant Recipe Discovery 0.0.1 · World data pack · 1.16.2 to 1.16.5",
+          "filename": "cinder-tyrant-recipe-discovery-0.0.1-mc1.16.2-1.16.5.zip",
+          "channel": "Release",
+          "date": "2026-12-30T16:24:08+00:00",
+          "bytes": 1350,
+          "sha256": "e9c6e260017f0e2bab915d7c9b4bd5ec6fc90996efce02dccb7c6c852f1cf8e1",
+          "gameVersions": [
+            "1.16.2",
+            "1.16.3",
+            "1.16.4",
+            "1.16.5"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9565064,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10742585",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10742585",
+          "cdnUrl": "https://edge.forgecdn.net/files/10742/585/cinder-tyrant-recipe-discovery-0.0.1-mc1.16.2-1.16.5.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 8",
+            "1.16.5"
+          ],
+          "curseForgeGameVersions": [
+            "1.16.5"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 8"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.16.2",
+              "Fabric"
+            ],
+            [
+              "1.16.3",
+              "Fabric"
+            ],
+            [
+              "1.16.4",
+              "Fabric"
+            ],
+            [
+              "1.16.5",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9577994,
+            9578010,
+            9578047
+          ],
+          "checkedAt": "2026-12-30T16:24:08+00:00",
+          "recipeDiscovery": "1.16.2-1.16.5",
+          "discoveryRoutes": {
+            "9578047": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?reward=9578047#recipe-discovery",
+            "9578010": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?reward=9578010#recipe-discovery",
+            "9577994": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?reward=9577994#recipe-discovery",
+            "9565064": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?reward=9565064#recipe-discovery"
+          }
+        },
+        {
+          "id": 10742584,
+          "name": "Cinder Tyrant Recipe Discovery 0.0.1 · World data pack · 1.16 to 1.16.1",
+          "filename": "cinder-tyrant-recipe-discovery-0.0.1-mc1.16-1.16.1.zip",
+          "channel": "Release",
+          "date": "2026-12-30T16:24:06+00:00",
+          "bytes": 1348,
+          "sha256": "d60ac60154d319e85abfd3e266e0e8d474b96c928cc30e5c16e4d65293e887b1",
+          "gameVersions": [
+            "1.16",
+            "1.16.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9578051,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10742584",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10742584",
+          "cdnUrl": "https://edge.forgecdn.net/files/10742/584/cinder-tyrant-recipe-discovery-0.0.1-mc1.16-1.16.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 8",
+            "1.16.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.16.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 8"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.16",
+              "Fabric"
+            ],
+            [
+              "1.16.1",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9578054
+          ],
+          "checkedAt": "2026-12-30T16:24:06+00:00",
+          "recipeDiscovery": "1.16-1.16.1",
+          "discoveryRoutes": {
+            "9578054": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?reward=9578054#recipe-discovery",
+            "9578051": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?reward=9578051#recipe-discovery"
+          }
+        },
+        {
+          "id": 10742582,
+          "name": "Cinder Tyrant Recipe Discovery 0.0.1 · World data pack · 1.15 to 1.15.2",
+          "filename": "cinder-tyrant-recipe-discovery-0.0.1-mc1.15-1.15.2.zip",
+          "channel": "Release",
+          "date": "2026-12-30T16:24:04+00:00",
+          "bytes": 1366,
+          "sha256": "1ae64d1ce9fb5bae44e5cd850d7939c69562f61433a06df11a59f966f63ec91a",
+          "gameVersions": [
+            "1.15",
+            "1.15.1",
+            "1.15.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9578058,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10742582",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10742582",
+          "cdnUrl": "https://edge.forgecdn.net/files/10742/582/cinder-tyrant-recipe-discovery-0.0.1-mc1.15-1.15.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 8",
+            "1.15.2"
+          ],
+          "curseForgeGameVersions": [
+            "1.15.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 8"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.15",
+              "Fabric"
+            ],
+            [
+              "1.15.1",
+              "Fabric"
+            ],
+            [
+              "1.15.2",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9578061,
+            9578176
+          ],
+          "checkedAt": "2026-12-30T16:24:04+00:00",
+          "recipeDiscovery": "1.15-1.15.2",
+          "discoveryRoutes": {
+            "9578176": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?reward=9578176#recipe-discovery",
+            "9578061": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?reward=9578061#recipe-discovery",
+            "9578058": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?reward=9578058#recipe-discovery"
+          }
+        },
+        {
+          "id": 10742572,
+          "name": "Cinder Tyrant Recipe Discovery 0.0.1 · World data pack · 1.13 to 1.14.4",
+          "filename": "cinder-tyrant-recipe-discovery-0.0.1-mc1.13-1.14.4.zip",
+          "channel": "Release",
+          "date": "2026-12-30T16:23:52+00:00",
+          "bytes": 1366,
+          "sha256": "3014703918a66a3453732e5567d1b836ba148b3b0bf3d3e0c99e64d43654788b",
+          "gameVersions": [
+            "1.13",
+            "1.13.1",
+            "1.13.2",
+            "1.14",
+            "1.14.1",
+            "1.14.2",
+            "1.14.3",
+            "1.14.4"
+          ],
+          "loaders": [
+            "Fabric",
+            "Legacy Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9578179,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10742572",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10742572",
+          "cdnUrl": "https://edge.forgecdn.net/files/10742/572/cinder-tyrant-recipe-discovery-0.0.1-mc1.13-1.14.4.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 8",
+            "1.14.4"
+          ],
+          "curseForgeGameVersions": [
+            "1.14.4"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 8"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.13",
+              "Legacy Fabric"
+            ],
+            [
+              "1.13.1",
+              "Legacy Fabric"
+            ],
+            [
+              "1.13.2",
+              "Legacy Fabric"
+            ],
+            [
+              "1.14",
+              "Fabric"
+            ],
+            [
+              "1.14.1",
+              "Fabric"
+            ],
+            [
+              "1.14.2",
+              "Fabric"
+            ],
+            [
+              "1.14.3",
+              "Fabric"
+            ],
+            [
+              "1.14.4",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9578181,
+            9578183,
+            9578184,
+            9578190,
+            9578254,
+            9578256,
+            9578258
+          ],
+          "checkedAt": "2026-12-30T16:23:52+00:00",
+          "recipeDiscovery": "1.13-1.14.4",
+          "discoveryRoutes": {
+            "9578258": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?reward=9578258#recipe-discovery",
+            "9578256": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?reward=9578256#recipe-discovery",
+            "9578254": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?reward=9578254#recipe-discovery",
+            "9578190": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?reward=9578190#recipe-discovery",
+            "9578184": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?reward=9578184#recipe-discovery",
+            "9578183": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?reward=9578183#recipe-discovery",
+            "9578181": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?reward=9578181#recipe-discovery",
+            "9578179": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?reward=9578179#recipe-discovery"
+          }
+        },
+        {
           "id": 10731233,
           "name": "Cinder Calls 0.0.1 · Client resource pack · 1.20 to 26.3",
           "filename": "cinder-calls-0.0.1-mc1.20-26.3.zip",
@@ -10523,7 +10847,8 @@
             "Server"
           ],
           "runtimeProfile": "Legacy Fabric, generation 2",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalDiscoveryId": 10742572
         },
         {
           "id": 9578256,
@@ -10558,7 +10883,8 @@
             "Server"
           ],
           "runtimeProfile": "Legacy Fabric, generation 2",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalDiscoveryId": 10742572
         },
         {
           "id": 9578254,
@@ -10593,7 +10919,8 @@
             "1.13.2"
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalDiscoveryId": 10742572
         },
         {
           "id": 9578201,
@@ -10730,7 +11057,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalDiscoveryId": 10742572
         },
         {
           "id": 9578184,
@@ -10775,7 +11103,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalDiscoveryId": 10742572
         },
         {
           "id": 9578183,
@@ -10820,7 +11149,8 @@
             "1.14.2"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalDiscoveryId": 10742572
         },
         {
           "id": 9578181,
@@ -10865,7 +11195,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalDiscoveryId": 10742572
         },
         {
           "id": 9578179,
@@ -10910,7 +11241,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalDiscoveryId": 10742572
         },
         {
           "id": 9578176,
@@ -10955,7 +11287,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalDiscoveryId": 10742582
         },
         {
           "id": 9578061,
@@ -11000,7 +11333,8 @@
             "1.15.1"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalDiscoveryId": 10742582
         },
         {
           "id": 9578058,
@@ -11045,7 +11379,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalDiscoveryId": 10742582
         },
         {
           "id": 9578054,
@@ -11090,7 +11425,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalDiscoveryId": 10742584
         },
         {
           "id": 9578051,
@@ -11135,7 +11471,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalDiscoveryId": 10742584
         },
         {
           "id": 9578047,
@@ -11180,7 +11517,8 @@
             "1.16.2"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalDiscoveryId": 10742585
         },
         {
           "id": 9578010,
@@ -11225,7 +11563,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalDiscoveryId": 10742585
         },
         {
           "id": 9577994,
@@ -11270,7 +11609,8 @@
             "1.16.4"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalDiscoveryId": 10742585
         },
         {
           "id": 9565374,
@@ -11491,7 +11831,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalDiscoveryId": 10742585
         },
         {
           "id": 9564570,

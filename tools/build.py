@@ -548,6 +548,19 @@ INK_HINT = ("Keep the compact square for a crafting table. Put four matching pla
             "See the guide for the full list. The world host backs up the save and puts one matching unopened ZIP "
             "in the world’s datapacks/ folder. Joining players skip this ZIP. Keep IDEAS installed. "
             "File checks only. In-game recipes are untested.")
+DISCOVERY_GUIDE = WIKI + "/mods/cinder-tyrant/#recipe-discovery"
+
+
+def discovery_hint(pack):
+    group = pack["recipeDiscovery"]
+    result = "an enchanted golden apple" if group.startswith(("1.13", "1.15")) else "a netherite ingot"
+    return ("A diamond unlocks the Sigil recipe. A Cinder Heart reveals the recipe for " + result + ". "
+            "Recipe costs and learned recipes stay the same. Keep Cinder Tyrant installed. "
+            + ("Use Legacy Fabric for 1.13.x and Fabric for 1.14.x. " if group.startswith("1.13") else "Use Fabric. ")
+            + "The world host backs up the save and puts one unopened ZIP for " + group.replace("-", " through ")
+            + " in the world’s datapacks/ folder. Load it after the mod. Joining players skip this ZIP. Static checks only.")
+
+
 ASHES_GUIDE = WIKI + "/mods/cinder-tyrant/#earn-ashes-to-ashes"
 ASHES_HINT = ("Restore the obsidian background behind Ashes to Ashes. The kill condition and one-time 200 XP reward stay the same. "
               "Keep Cinder Tyrant installed. The world host backs up the save and puts one matching ZIP, still closed, "
@@ -664,6 +677,8 @@ def home_file_search(projects):
     data["paintedFiles"] = [n for n, (_, f) in file_index.items() if f.get("paintedCopper")]
     data["distinctFiles"] = [n for n, (_, f) in file_index.items() if f.get("distinctRecipes")]
     data["inkFiles"] = [n for n, (_, f) in file_index.items() if f.get("inkAndWool")]
+    data["discoveryFiles"] = {n: [[file_index[j][1]["gameVersions"][0], j] for j in [f["parentId"], *f["compatibleModFileIds"]]]
+                              for n, (_, f) in file_index.items() if f.get("recipeDiscovery")}
     data["ashesFiles"] = {n: [[file_index[j][1]["gameVersions"][0], j] for j in [f["parentId"], *f["compatibleModFileIds"]]]
                           for n, (_, f) in file_index.items() if f.get("ashesBackground")}
     encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
@@ -1928,6 +1943,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         search += " Nether End Stone Netherrack ore chips clusters"
     if f.get("toolMarks"):
         search += " mining levels tools pickaxes swords daggers weapons"
+    if f.get("recipeDiscovery"):
+        search += " recipe book diamond sigil heart unlock"
     if f.get("ashesBackground"):
         search += " obsidian background"
     if f.get("limestoneCuts"):
@@ -2210,6 +2227,15 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         setup = INK_GUIDE.replace("#", f'?file={f["id"]}#')
         pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">IDEAS Recipe Fixes</a> · Optional world data pack for the host. '
                       f'<a href="{h(setup)}">Recipes and setup for this file</a></p>')
+    elif discovery_id := f.get("optionalDiscoveryId"):
+        owner, world_pack = file_index[discovery_id]
+        assert owner["id"] == file_owner["id"] == 1762839 and world_pack["recipeDiscovery"]
+        assert role == "Primary" and world_pack["role"] == "Data pack"
+        assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
+        assert f["id"] in {world_pack["parentId"], *world_pack["compatibleModFileIds"]}
+        setup = world_pack["discoveryRoutes"][str(f["id"])]
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Recipe Discovery</a> · '
+                      f'Optional world data pack for the host. <a href="{h(setup)}">Fix early recipe unlocks</a></p>')
     elif file_owner["id"] == 1762839 and (data_id := f.get("optionalDataPackId")):
         owner, world_pack = file_index[data_id]
         assert owner["id"] == 1762839 and world_pack["role"] == "Data pack" and world_pack["ashesBackground"]
@@ -2305,6 +2331,16 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         guide = f["paintedRoutes"][str(f["parentId"])] if painted else f["distinctRoutes"][str(f["parentId"])] if distinct else INK_GUIDE.replace("#", f'?file={f["parentId"]}#')
         pack_link += (f'<p>{h(PAINTED_HINT if painted else DISTINCT_HINT if distinct else INK_HINT)}</p><p>Matching Fabric files · {jar_links}. '
                       f'CurseForge lists {h(listed)}. <a href="{h(guide)}">Check your JAR and installation steps</a></p>')
+    elif role == "Data pack" and f.get("recipeDiscovery"):
+        assert file_owner["id"] == 1762839
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        listed = " / ".join(f["curseForgeLoaders"]) + " " + ", ".join(f["curseForgeGameVersions"])
+        matched = sorted([f["parentId"], *f["compatibleModFileIds"]], key=lambda n: (
+            tuple(map(int,file_index[n][1]["gameVersions"][0].split("."))), -n))
+        jar_links = ", ".join(f'<a href="{local_route(file_owner)}#file-{n}">{h(file_index[n][1]["gameVersions"][0])} #{n}</a>' for n in matched)
+        pack_link += (f'<p>{h(discovery_hint(f))}</p><p>Matching Cinder Tyrant files · {jar_links}. '
+                      f'CurseForge lists {h(listed)}. <a href="{DISCOVERY_GUIDE}">Check recipe unlocks and pack order</a></p>')
     elif role == "Data pack" and file_owner["id"] == 1762839:
         assert f["ashesBackground"]
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")

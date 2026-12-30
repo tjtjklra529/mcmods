@@ -283,7 +283,9 @@ def choices(projects, index, env, install):
                         option["setup"] = info["distinctRoutes"][str(file["id"])]
                     elif info["project"] == 1699936:
                         option["setup"] = info["guide"].replace("#", f'?file={file["id"]}#')
-                    if info["project"] == 1762839 or info["title"] == "Rope Ladder Fix":
+                    if info.get("discoveryRoutes"):
+                        option["setup"] = info["discoveryRoutes"][str(file["id"])]
+                    elif info["project"] == 1762839 or info["title"] == "Rope Ladder Fix":
                         setup = f'?mc={game}&loader={platform}&file={file["id"]}'
                         option["setup"] = info["guide"].replace("#", setup + "#")
                     if info["title"] == "Limestone Cuts":
