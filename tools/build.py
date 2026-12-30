@@ -519,6 +519,11 @@ GEM_HINT = ("Use 18 gems with armor trim templates at a smithing table. Keep Mor
             "Back up the save and put the unopened ZIP in the world’s datapacks/ folder. "
             "Fully reopen the world or restart the server and reconnect. A reload alone cannot refresh trim materials. "
             "Joining players need no client ZIP. File checks only. Crafting and rendering are untested in game.")
+SHELVES_GUIDE = WIKI + "/mods/more-ores-more-fun/#vesperwood-shelves"
+SHELVES_HINT = ("Put three books down the middle column and Vesperwood planks in both outer columns. A row of books still makes a vanilla bookshelf. Keep More Ores More Fun installed. "
+            "Back up the save and put the unopened ZIP in the world’s datapacks/ folder. "
+            "Reopen the world or run /reload on the server. "
+            "Joining players need no client ZIP. File checks only. Crafting is untested in game.")
 MASONRY_GUIDE = WIKI + "/mods/more-ores-more-fun/#storage-blocks"
 MASONRY_HINT = ("Craft magnetite, onyx and pyrite slabs, stairs and walls with storage blocks. "
                 "Get two slabs back from 39 kinds of double slab, including Moon Rock. "
@@ -1120,7 +1125,7 @@ def outfit_guide(project, file):
 
 
 def expedition_guide(project, file):
-    if project["id"] != 1699926 or file["role"] == "Source" or file.get("gemSmithing") or file.get("pyriteArmor") or file.get("cinnabarDagger") or file.get("deepClusters") or file.get("toolMarks") or file.get("storageBlocks") or file.get("masonryFixes"):
+    if project["id"] != 1699926 or file["role"] == "Source" or file.get("vesperwoodShelves") or file.get("gemSmithing") or file.get("pyriteArmor") or file.get("cinnabarDagger") or file.get("deepClusters") or file.get("toolMarks") or file.get("storageBlocks") or file.get("masonryFixes"):
         return ""
     key = str(file["id"])
     pin = {k: file[k] for k in ("role", "loaders", "channel")}
@@ -1932,6 +1937,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         search += " cactus prickly candle cake return first bite loot world host"
     if f.get("gemSmithing"):
         search += " gem smithing armor armour trims patterns trim materials templates palettes worn colors colours jade amber onyx sapphire ruby world host"
+    if f.get("vesperwoodShelves"):
+        search += " vesperwood shelves bookshelf bookshelves bookcase crafting planks books vertical column conflict fix world host"
     if f.get("masonryFixes"):
         search += " storage blocks magnetite pyrite onyx stairs walls double slabs moon rock"
     filter_pairs = download_filter_pairs(f)
@@ -2079,6 +2086,14 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         assert f["id"] in {world_pack["parentId"], *world_pack["compatibleModFileIds"]}
         pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Gem Smithing</a> · '
                       f'Optional world data pack for the host. <a href="{GEM_GUIDE}">Gem colors and host setup</a></p>')
+    if shelves_id := f.get("optionalVesperwoodShelvesId"):
+        owner, world_pack = file_index[shelves_id]
+        assert owner["id"] == file_owner["id"] == 1699926 and world_pack["vesperwoodShelves"]
+        assert role == "Primary" and world_pack["role"] == "Data pack"
+        assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
+        assert f["id"] in {world_pack["parentId"], *world_pack["compatibleModFileIds"]}
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Vesperwood Shelves</a> · '
+                      f'Optional world data pack for the host. <a href="{SHELVES_GUIDE}">Bookshelf layouts and host setup</a></p>')
     if nursery_id := f.get("optionalNurseryPackId"):
         owner, world_pack = file_index[nursery_id]
         assert owner["id"] == file_owner["id"] == 1720494 and world_pack["seedNursery"]
@@ -2218,6 +2233,13 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         pack_link += (f'<p>{h(GEM_HINT)}</p><p>Masonry Fixes, Cinnabar Dagger and Pyrite Armor are separate. '
                       'CurseForge lists Fabric 1.20.1. The files match both Fabric releases and Quilt 1.20.1. '
                       f'<a href="{GEM_GUIDE}">Gem colors and host setup</a></p>')
+    elif role == "Data pack" and f.get("vesperwoodShelves"):
+        assert file_owner["id"] == 1699926
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        pack_link += (f'<p>{h(SHELVES_HINT)}</p><p>Masonry Fixes, Cinnabar Dagger, Pyrite Armor and Gem Smithing are separate. '
+                      'CurseForge lists Fabric 1.20.1. The files match both Fabric releases and Quilt 1.20.1. '
+                      f'<a href="{SHELVES_GUIDE}">Bookshelf layouts and host setup</a></p>')
     elif role == "Data pack" and file_owner["id"] == 1699926:
         assert f["masonryFixes"]
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")

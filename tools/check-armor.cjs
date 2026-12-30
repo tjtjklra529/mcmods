@@ -118,7 +118,7 @@ async function run(){
     counts.current++;
     A(dialog.open);A.equal(get('pick-one').href,jar.downloadUrl);
     const panels=[...dialog.querySelectorAll('.pick-world')];
-    A.equal(panels.length,4);
+    A.equal(panels.length,5);
     const option=panels.find(x=>x.querySelector('summary').textContent.endsWith(data.title));
     A(!option.open);A.deepEqual([...option.querySelectorAll('a')].map(a=>a.href),[armor.downloadUrl,guide]);
     A(!dialog.querySelector('.pick-extras a[href="'+armor.downloadUrl+'"]'));

@@ -1165,6 +1165,7 @@
     if (pack.project === 1699926 && pack.title === 'Pyrite Armor') return 'Armor recipes and host setup';
     if (pack.project === 1699926 && pack.title === 'Gem Smithing') return 'Gem colors and host setup';
     if (pack.project === 1821928) return 'How to recover the candle';
+    if (pack.project === 1699926 && pack.title === 'Vesperwood Shelves') return 'Bookshelf layouts and host setup';
     if (pack.project === 1699926) return 'Storage block guide';
     return pack.project === 1762839 ? 'Advancement and setup' : 'Setup and recipes';
   }
