@@ -10,8 +10,8 @@
 #cargo button:hover { border-color: var(--ink); background: var(--tint); }
 #cargo .c-actions { margin: 1.25rem 0 .75rem; }
 #cargo .c-actions button { background: var(--lime); border: 1px solid var(--lime); }
-#cargo .c-actions #demo { color: var(--card); background: transparent; border-color: #9bab97; }
-#cargo .c-actions button:hover,#cargo .c-actions #demo:hover { color: var(--ink); background: var(--card); }
+#cargo .c-actions #demo, #cargo .c-actions #modern { color: var(--card); background: transparent; border-color: #9bab97; }
+#cargo .c-actions button:hover,#cargo .c-actions #demo:hover, #cargo .c-actions #modern:hover { color: var(--ink); background: var(--card); }
 #cargo .c-actions button:focus-visible { outline-color: white; }
 .c-quiet { font-size: .88rem; color: #d3ddc8; }
 .c-privacy,.c-row { justify-content: space-between; }

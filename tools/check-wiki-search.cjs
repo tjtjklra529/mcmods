@@ -48,6 +48,12 @@ function open(route = '') {
     const query = new URL(href).searchParams;
     for (const [source,key] of [['mc','game'],['loader','loader'],['edition','edition']]) {
       if (!query.has(source)) continue;
+      if(source==='edition' && query.get(source)==='standalone') {
+        assert.equal(p.slug,'grand-workshop-signalworks');
+        assert.equal(query.get('lampFile'),id);
+        assert(!target.searchParams.has('edition'),msg);
+        continue;
+      }
       const expected = source==='mc' && query.get(source)==='1.5' ? '1.5.0' : query.get(source);
       assert.equal(target.searchParams.get(key),expected,msg);
     }
@@ -115,7 +121,7 @@ tools.close();
 const server = open('projects/cinder-tyrant-server-edition/');
 for (const view of [home, server]) {
   const rows = view.enter(wiki+'cinder-tyrant-server-hud-and-resources/?mc=1.21.7#install-on-minecraft-1-21-7',true);
-  assert.deepEqual(rows.map(row=>Number(row.dataset.fileMatch || row.id.slice(5))).sort(),[9979366,9979632]);
+  assert.deepEqual(rows.map(row=>Number(row.dataset.fileMatch || row.id.slice(5))).sort(),[10735311,9979366,9979632]);
   view.check(wiki+'cinder-tyrant-server-edition/?reward=9984337&mc=1.21.7&platform=Spigot#your-rewards','9984337');
 }
 const exact = wiki+'cinder-tyrant-server-edition/?mc=1.21.7&loader=Spigot&file=9984337&reward=9984337#dodge-map';

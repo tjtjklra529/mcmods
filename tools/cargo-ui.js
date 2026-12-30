@@ -71,7 +71,7 @@
     $('report').scrollIntoView({block:'nearest'});
   }
   function busy(running) {
-    $('pick').hidden=$('demo').hidden=running;
+    $('pick').hidden=$('demo').hidden=$('modern').hidden=running;
     $('cancel').hidden=!running;
     if (!running && job) { job.terminate(); job=null; }
   }
@@ -108,21 +108,23 @@
   }
   $('offline').hidden=location.protocol==='file:';
   $('pick').disabled= !('webkitdirectory' in $('folder'));
-  $('demo').disabled=false;
+  $('demo').disabled=$('modern').disabled=false;
   if ($('pick').disabled) $('status').textContent='Open this page in a desktop browser that supports folder selection.';
   $('pick').onclick=()=>$('folder').click();
   $('folder').onchange=()=>{
     const files=Array.from($('folder').files,file=>({file,path:file.webkitRelativePath}));
     if (files.length) run(files,false);
   };
-  $('demo').onclick=()=>{
-    const example=JSON.parse($('example-data').textContent);
+  function loadExample(id){
+    const example=JSON.parse($(id).textContent);
     const files=Object.entries(example).map(([name,data])=>{
       const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
       return {path:'Example/'+name,file:new File([bytes],name.split('/').pop())};
     });
     run(files,true);
-  };
+  }
+  $('demo').onclick=()=>loadExample('example-data');
+  $('modern').onclick=()=>loadExample('component-example');
   $('cancel').onclick=()=>{clear('Check stopped. No files were changed.');$('pick').focus();};
   $('clear').onclick=()=>{clear();$('pick').focus();};
   $('query').oninput=$('filter').onchange=()=>{limit=20;show();};

@@ -1,7 +1,7 @@
-// Read the old ItemStack layout only. A record is a sighting, never a deduplicated item count.
+// Read native stack tags and component inventories independently. A record is a sighting, never a deduplicated item count.
 'use strict';
 globalThis.CarryScan = (() => {
-  const versions = new Map([[3120,'1.19.2'],[3465,'1.20.1'],[3698,'1.20.3'],[3700,'1.20.4']]);
+  const versions = new Map([[3120,'1.19.2'],[3465,'1.20.1'],[3698,'1.20.3'],[3700,'1.20.4'],[3953,"1.21"],[3955,"1.21.1"],[4189,"1.21.4"],[4435,"1.21.6"],[4671,"1.21.11"],[4786,"26.1"],[4788,"26.1.1"],[4790,"26.1.2"],[4903,"26.2"],[5023,"26.3"]]);
   const dyes = 'White Orange Magenta Light-blue Yellow Lime Pink Gray Light-gray Cyan Purple Blue Brown Green Red Black'.split(' ');
   const obj = v => !!v && typeof v === 'object' && !Array.isArray(v);
   const label = v => typeof v === 'string' ? v.replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g, ' ').slice(0,120) : '';
@@ -15,7 +15,96 @@ globalThis.CarryScan = (() => {
   const list = v => globalThis.CarryNBT?.isStackList(v) ?? Array.isArray(v);
   const unusual = v => globalThis.CarryNBT?.unusualStackFields(v);
   const pending = v => obj(v) && (has(v,'LootTable') || has(v,'LootTableSeed'));
+  const colors = new Map(dyes.map(d=>[d.toLowerCase().replace('-','_'),d]));
+  const count = v => has(v,'count')?v.count:1;
+  const itemId = id => typeof id==='string' && /^[a-z0-9_.-]+:[a-z0-9_./-]+$/.test(id)
+    && id!=='minecraft:air' && !id.includes('..') && !id.includes('//') && !id.endsWith('/');
+  const stack = v => obj(v) && itemId(v.id) && Number.isInteger(count(v)) && count(v)>0 && count(v)<=99
+    && !has(v,'Count') && !has(v,'tag') && (!has(v,'components') || obj(v.components)) && !unusual(v);
+  const component = (o,k) => o?.['minecraft:'+k] ?? o?.[k];
+  const nativeItem = v => obj(v) && stack(v) && Object.keys(v).every(k=>['id','count','components'].includes(k));
+  const listPresent = (o,keys)=>obj(o) && keys.some(k=>has(o,k) || has(o,'minecraft:'+k));
+  const modernBag = (node,add,verified) => {
+    const notes=[],items=[],seen=new Set(),c=node.components;
+    const once=s=>{if(!notes.includes(s))notes.push(s);};
+    if(!verified)once('Unexpected item format for this record');
+    if(!stack(node))once('Unusual bindle count or item data');
+    if(has(node,'components') && !obj(c))once('Unreadable components');
+    const storage=component(c,'container'),meta=component(c,'custom_data');
+    const block=component(c,'block_entity_data');
+    const bonus=meta?.carryandquarry_upgraded;
+    const color=component(c,'base_color');
+    if(listPresent(c,['container_loot']) || [node,meta,block,node.tag,meta?.BlockEntityTag].some(pending))
+      once('Loot table or seed present · contents may be pending');
+    if(has(node,'tag') || has(node,'Items') || has(node,'BlockEntityTag') || block!==undefined ||
+      listPresent(meta,['Items','BlockEntityTag','container','bundle_contents','block_entity_data','container_loot']) ||
+      listPresent(c,['bundle_contents','charged_projectiles']) ||
+      (obj(c) && has(c,'container') && has(c,'minecraft:container')))
+      once('Conflicting or converted inventory · check the earlier backup');
+    if(obj(c) && Object.keys(c).some(k=>/^!(minecraft:)?(container|bundle_contents|custom_data|block_entity_data|container_loot)$/.test(k)))
+      once('Storage component marked for removal');
+    if((obj(c) && (has(c,'container') || has(c,'minecraft:container'))) && !list(storage))
+      once('Unreadable container list');
+    if(list(storage)){
+      for(const row of storage){
+        if(!obj(row)||!nativeItem(row.item)){once('Invalid stack');continue;}
+        const n=row.slot;
+        if(!Number.isInteger(n) || n<0 || n>255 || seen.has(n) || unusual(row) ||
+          Object.keys(row).some(k=>k!=='slot'&&k!=='item'))once('Check slot numbers');
+        if(Number.isInteger(n)&&n>=0&&n<=255)seen.add(n);
+        items.push({id:row.item.id,Count:count(row.item),at:Number.isInteger(n)&&n>=0&&n<=255?n+1:0});
+      }
+    }
+    if(items.length && count(node)>1)once('Stacked bindles with cargo');
+    if(meta!==undefined&&!obj(meta))once('Unreadable custom data');
+    if(bonus!==undefined&&bonus!==0&&bonus!==1)once('Unknown upgrade');
+    const dye=colors.get(color);
+    if(color!==undefined&&!dye)once('Unknown color');
+    if(items.length>9)once('More than nine stacks');
+    const review=!!notes.length;
+    if([...seen].some(n=>n>8))once('Check beyond slot 9');
+    const title=[dye||'',bonus===1?'upgraded':'','bindle'].filter(Boolean).join(' ');
+    const n=count(node);
+    add('Bindle',title[0].toUpperCase()+title.slice(1)+(Number.isInteger(n)&&n>1?' × '+n:''),items,notes,review);
+  };
+  function componentBoat(node,add,verified){
+    const inv=node.carryandquarry_cargo,attachment=node.carryandquarry_attachment;
+    const tags=Array.isArray(node.Tags)?node.Tags:[];
+    const marked=tags.includes('cq_cargo'),barrel=tags.includes('cq_barrel'),flag=tags.includes('cq_sail');
+    if(!marked&&!barrel&&!flag&&inv===undefined&&attachment===undefined)return;
+    const notes=[],items=[];
+    const once=s=>{if(!notes.includes(s))notes.push(s);};
+    let sail='',crate='';
+    if(!verified)once('Unexpected storage format for this record');
+    if(inv!==undefined){
+      if(!list(inv)||inv.length!==28)once('Unexpected hold layout');
+      if(list(inv))inv.forEach((v,i)=>{
+        if(obj(v)&&Object.keys(v).length===0)return;
+        if(!nativeItem(v)){once('Unreadable or old hold entry');return;}
+        if(i>27){once('Items beyond the hold');return;}
+        if(i===27){
+          sail=itemName(v.id);
+          if(!/^minecraft:[a-z_]+_banner$/.test(v.id)||count(v)!==1)once('Check the sail slot');
+        }else items.push({id:v.id,Count:count(v),at:i+1});
+      });
+    }
+    if(attachment!==undefined){
+      if(!nativeItem(attachment)||count(attachment)!==1||!['minecraft:chest','minecraft:barrel'].includes(attachment.id))once('Unknown attachment');
+      else crate=itemName(attachment.id);
+    }
+    if(crate&&!marked)once('Missing crate marker');
+    if(barrel&&!marked||marked&&crate&&(crate==='barrel')!==barrel)once('Conflicting crate tags');
+    if(!crate&&(barrel||marked))crate=barrel?'barrel':'chest';
+    if(sail&&!flag)once('Missing sail marker');
+    if(flag&&!sail){sail='sail';once('No readable banner for sail marker');}
+    if(items.length&&!crate)once('No crate marker');
+    if(crate||sail||items.length||notes.length){
+      const title=[crate && crate+' hold',sail].filter(Boolean).join(' + ')||'Boat cargo';
+      add('Boat',title[0].toUpperCase()+title.slice(1),items,notes);
+    }
+  }
   function slot(k,x,i) {
+    if((k==='minecraft:container'||k==='container') && Number.isInteger(x?.slot))return 'Slot '+(x.slot+1);
     const n = Number.isInteger(x?.Slot) ? x.Slot & 255 : i;
     if (k==='Inventory') {
       if (n===150) return 'Offhand';
@@ -28,6 +117,7 @@ globalThis.CarryScan = (() => {
     return (names[k] || label(k))+' '+(n+1);
   }
   function dimension(d) {
+    if(d?.startsWith('dimensions/minecraft/'))d='minecraft:'+d.slice('dimensions/minecraft/'.length);
     return ({__proto__:null,'minecraft:overworld':'Overworld','minecraft:the_nether':'Nether','minecraft:the_end':'End', 'DIM-1':'Nether','DIM1':'End'})[d] || label(d).replace(/^dimensions\//,'') || 'Overworld';
   }
   function where(node,loc) {
@@ -39,6 +129,7 @@ globalThis.CarryScan = (() => {
     const data = path==='level.dat' ? root.Data : root;
     if (!obj(data)) return warn('Missing world data');
     if (!versions.has(data.DataVersion)) warn('Unverified or missing save version');
+    const modern=Number.isInteger(data.DataVersion)&&data.DataVersion>=3837;
     const reg = path.match(region);
     const area = dimension(reg?.[1]);
     const fallback = Number.isInteger(chunk.x) ? 'chunk '+chunk.x+', '+chunk.z : '';
@@ -48,9 +139,11 @@ globalThis.CarryScan = (() => {
       const pos = where(node,location);
       const add = (kind,title,items,notes,review=false) => {
         if (notes.length) warn('Check '+kind.toLowerCase()+' by hand');
-        hit({kind,title,items:items.slice(0,32).map(x=>x.Count+' × '+itemName(x.id)),notes,review,count:items.length,area:zone,loc:pos,trail,path:label(path)});
+        hit({kind,title,items:items.slice(0,32).map(x=>(x.at?'#'+x.at+' · ':'')+x.Count+' × '+itemName(x.id)),notes,review,count:items.length,area:zone,loc:pos,trail,path:label(path)});
       };
-      if (node.id==='carryandquarry:bindle') {
+      if(node.id==='carryandquarry:bindle' && (modern || (!has(node,'Count')&&(has(node,'count')||has(node,'components'))))){
+        modernBag(node,add,modern && versions.has(data.DataVersion));
+      }else if (node.id==='carryandquarry:bindle') {
         const notes=[],items=[],seen=new Set(), t=node.tag, bag=t?.BlockEntityTag;
         if (!valid(node) || unusual(node)) notes.push('Unusual bindle count or slot');
         if (has(node,'components') || has(node,'BlockEntityTag') || (t!==undefined && !obj(t)) ||
@@ -91,7 +184,9 @@ globalThis.CarryScan = (() => {
       const inv=node.carryandquarry_cargo, attachment=node.carryandquarry_attachment;
       const tags=Array.isArray(node.Tags)?node.Tags:[];
       const marked=tags.includes('cq_cargo'), barrel=tags.includes('cq_barrel'), flag=tags.includes('cq_sail');
-      if (marked || barrel || flag || attachment!==undefined || inv!==undefined) {
+      if(modern){
+        componentBoat(node,add,versions.has(data.DataVersion));
+      }else if (marked || barrel || flag || attachment!==undefined || inv!==undefined) {
         const notes=[],items=[];
         let sail='',crate='';
         if (inv!==undefined) {
@@ -119,6 +214,7 @@ globalThis.CarryScan = (() => {
         }
       }
       for (const [k,v] of Object.entries(node)) {
+        if(k==='SelectedItem' && Array.isArray(node.Inventory))continue;
         if (Array.isArray(v)) {
           for (let i=0;i<v.length;i++) if (obj(v[i])) {
             const name=itemName(v[i].id);
@@ -126,7 +222,8 @@ globalThis.CarryScan = (() => {
             walk(v[i],pos,trail+' › '+slot(k,v[i],i)+suffix,depth+1);
           }
         } else if (obj(v)) {
-          const next = ['tag','BlockEntityTag'].includes(k) ? trail : trail+' › '+(itemName(v.id)||label(k));
+          const next = ['tag','BlockEntityTag','components','equipment'].includes(k) ? trail :
+            trail+' › '+(k==='offhand'?'Offhand':itemName(v.id)||label(k));
           walk(v,pos,next,depth+1);
         }
       }
@@ -169,7 +266,7 @@ globalThis.CarryScan = (() => {
     for (const {file:f,path:full} of files) {
       if (!base || !full.startsWith(base+'/') || full.includes('\\') || full.split('/').some(s=>s==='.'||s==='..')) throw Error('Select one world folder.');
       const path=full.slice(base.length+1), m=path.match(region);
-      if (path==='level.dat' || /^playerdata\/[^/]+\.dat$/.test(path) || m && (m[3]==='r')===(m[6]==='mca')) {
+      if (path==='level.dat' || /^(?:playerdata|players\/data)\/[^/]+\.dat$/.test(path) || m && (m[3]==='r')===(m[6]==='mca')) {
         if (paths.has(path)) throw Error('Duplicate save paths. Select a single world copy.');
         paths.set(path,f);
         if (!path.endsWith('.mcc')) selected.push(path);
@@ -189,8 +286,8 @@ globalThis.CarryScan = (() => {
       if (problems.length<40) problems.push(label(path)+' · '+label(message));
     }
     for (const p of ignored) issue(p,'Outside the standard world layout');
-    if (!selected.some(p=>p.startsWith('region/'))) issue('Overworld','No terrain region files');
-    if (!selected.some(p=>p.startsWith('entities/'))) issue('Overworld','No entity files. Check boats in game');
+    if (!selected.some(p=>p.startsWith('region/')||p.startsWith('dimensions/minecraft/overworld/region/'))) issue('Overworld','No terrain region files');
+    if (!selected.some(p=>p.startsWith('entities/')||p.startsWith('dimensions/minecraft/overworld/entities/'))) issue('Overworld','No entity files. Check boats in game');
     const hit = rec=>{
       total++; stacks+=rec.count;
       if (rec.kind==='Boat') boats++; else { bags++; if(rec.review) review++; else if(rec.items.length) loaded++; }
@@ -200,8 +297,8 @@ globalThis.CarryScan = (() => {
     };
     for (const path of selected) {
       const prefix=path.slice(0,path.lastIndexOf('/')+1);
-      if (path.startsWith('playerdata/')) {
-        players++; if (!uid.test(path.slice(11))) issue(path,'Unusual player filename');
+      if (path.startsWith('playerdata/') || path.startsWith('players/data/')) {
+        players++; if (!uid.test(path.split('/').pop())) issue(path,'Unusual player filename');
       }
       let count=0;
       const warn=msg=>issue(path,msg);
@@ -220,6 +317,10 @@ globalThis.CarryScan = (() => {
       progress(processed,selected.length,total);
     }
     for (const path of paths.keys()) if (path.endsWith('.mcc') && !referenced.has(path)) issue(path,'Unreferenced external chunk');
+    if(version.startsWith('26.') && !selected.some(p=>p.startsWith('players/data/')))
+      issue('Players','No players/data records. Check each player before moving this world.');
+    if(selected.some(p=>p.startsWith('players/data/')) && selected.some(p=>p.startsWith('playerdata/')))
+      issue('Players','Both player folders found. A player may appear twice.');
     return {version,total,stacks,issues,read,roots,processed,players,boats,bags,loaded,review,hits,problems};
   }
   return {scan,inspect,select};

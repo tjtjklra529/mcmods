@@ -680,17 +680,24 @@
     const ids = new Set(), params = new Map(), filters = new URLSearchParams();
     const keys = guides.keys[page] || {};
     const bench = guides.benches.includes(page);
+    // A guide can cover more than one project. Scope each saved selection
+    // to the chapter and the exact releases that offer that optional pack.
+    const tool = guides.tools?.[page]?.[heading];
+    const supplied = new URLSearchParams(search);
+    const planner = Array.isArray(tool) && (heading !== 'lamp-bench' || supplied.has('lampplans'));
+    const selector = planner ? tool[0] : null;
     if (guides.fixed[page]) ids.add(String(guides.fixed[page]));
     const allowed = new Set(['mc', 'game', 'loader', 'edition']);
     let coreKey, invalid = false;
     const chapter = guides.anchors[page]?.[heading];
     if (typeof chapter === 'number') ids.add(String(chapter));
     else if (/-\d{6,}$/.test(heading)) invalid = true;
-    for (const [raw, value] of new URLSearchParams(search)) {
+    for (const [raw, value] of supplied) {
       const key = raw.toLowerCase();
       if (!value || params.has(key)) invalid = true;
       params.set(key, value);
-      const choices = key === 'wcfile' && bench ? guides.keys['grand-workshop'].file : keys[key];
+      const choices = key === selector ? guides.groups[tool[1]] :
+        key === 'wcfile' && bench ? guides.keys['grand-workshop'].file : keys[key];
       if (!Array.isArray(choices)) continue;
       if (key === 'porter' && value === 'complete') {
         allowed.add('porter');
@@ -700,6 +707,14 @@
       if (!/^[1-9]\d*$/.test(value) || !choices.includes(Number(value))) invalid = true;
       else ids.add(value);
       allowed.add(key);
+      if (key === selector) {
+        for (const setting of tool[2].split(' ')) if (setting) allowed.add(setting);
+        if (key === 'appliancefile' || key === 'lampfile') {
+          coreKey = key === 'lampfile' ? 'lampcore' : 'core';
+          allowed.add(coreKey);
+        }
+        continue;
+      }
       if (key === 'reward') allowed.add('platform');
       if (coreKeys[key]) {
         coreKey = coreKeys[key];
@@ -708,6 +723,17 @@
       for (const option of toolOptions[key]?.split(' ') || []) allowed.add(option);
     }
     const result = {ids:[...ids]};
+    if (selector && params.has(selector)) {
+      // Ignore only display controls emitted by this guide. A second file
+      // selector must never override the selected mod, even across projects.
+      if (params.has('file') && params.get('file') !== params.get(selector)) invalid = true;
+      if (['grow','hearth','wcfile','porter','gatefile','lampfile'].some(k => k !== selector && params.has(k))) invalid = true;
+      if (selector === 'lampfile' && params.get('lampplans') !== '1') invalid = true;
+      if (selector === 'toolbox' && params.has('style')) {
+        const style = params.get('style');
+        if (style !== 'case' && !(style === 'toolbox' && guides.groups[tool[3]].includes(Number(params.get(selector))))) invalid = true;
+      }
+    }
     if (invalid || ids.size > 1 || [...params.keys()].some(k => !allowed.has(k))) return result;
     const id = result.ids[0];
     const record = id && directory.get(id);
@@ -747,6 +773,8 @@
         edition = 'complete';
       }
     }
+    // Standalone is a guide distinction. Its own project has no edition menu.
+    if (edition === 'standalone' && slug === page && selector === 'lampfile' && id) edition = '';
     if (edition) filters.set('edition', edition);
     if (id) filters.set('q', id);
     result.search = projectBase + slug + '/?' + filters;

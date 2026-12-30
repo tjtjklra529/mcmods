@@ -92,7 +92,7 @@
             if (!inner) return obj;
             const key = text();
             check(!Object.hasOwn(obj, key), 'Duplicate NBT field.');
-            if ((key === 'Slot' || key === 'Count') && inner !== 1) unusualStackFields.add(obj);
+            if (((key === 'Slot' || key === 'Count') && inner !== 1) || ((key === 'count' || key === 'slot') && inner !== 3)) unusualStackFields.add(obj);
             obj[key] = read(inner, depth + 1);
           }
         }
@@ -131,7 +131,97 @@
     return bytes;
   }
 
+
+  const limits = Object.freeze({output:16*MiB,lz4Blocks:4096});
+  const dv = b => new DataView(b.buffer,b.byteOffset,b.byteLength);
+  const fail = code => {throw new Invalid(code==='limit'?'Output limit reached.':'Invalid LZ4 chunk.');};
+  function consume(n,budget,current){
+    if (n>budget.output || n+current>limits.output) fail('limit');
+    budget.output-=n;
+  }
+  function combine(parts,size){
+    if (parts.length===1) return parts[0];
+    const raw = new Uint8Array(size);
+    let at=0;
+    for (const p of parts) { raw.set(p,at); at+=p.length; }
+    return raw;
+  }
+  // Minecraft compression 4 uses lz4-java's LZ4Block framing, not LZ4 frames.
+  // Its non-cryptographic XXH32 check uses seed 0x9747b28c and 28 low bits.
+  function blockCheck(block){
+    const p1=0x9e3779b1,p2=0x85ebca77,p3=0xc2b2ae3d,p4=0x27d4eb2f,p5=0x165667b1;
+    const seed=0x9747b28c;
+    const rot=(v,s)=>(v<<s)|(v>>>(32-s));
+    const input=dv(block),len=block.length;
+    let at=0,h;
+    const next=()=>{ const v=input.getUint32(at,true); at+=4; return v; };
+    const round=x=>Math.imul(rot(x+Math.imul(next(),p2),13),p1);
+    if(len>=16){
+      let a=seed+p1+p2,b=seed+p2,c=seed,d=seed-p1;
+      while(at<=len-16){a=round(a);b=round(b);c=round(c);d=round(d);}
+      h=rot(a,1)+rot(b,7)+rot(c,12)+rot(d,18);
+    } else h=seed+p5;
+    h+=len;
+    while(at<=len-4) h=Math.imul(rot(h+Math.imul(next(),p3),17),p4);
+    while(at<len) h=Math.imul(rot(h+Math.imul(block[at++],p5),11),p1);
+    h=Math.imul(h^(h>>>15),p2);
+    h=Math.imul(h^(h>>>13),p3);
+    return (h^(h>>>16)) & 0x0fffffff;
+  }
+  function decodeBlock(src,n){
+    const out=new Uint8Array(n);
+    let i=0,o=0;
+    function length(initial){
+      if (initial<15) return initial;
+      let extra;
+      do {
+        if (i>=src.length) fail('lz4');
+        extra=src[i++]; initial+=extra;
+      } while(extra===255);
+      return initial;
+    }
+    while(i<src.length){
+      const token=src[i++],literal=length(token>>>4);
+      if (literal>src.length-i || literal>n-o) fail('lz4');
+      out.set(src.subarray(i,i+literal),o);o+=literal;i+=literal;
+      if (i===src.length) break;
+      if (i+2>src.length) fail('lz4');
+      const distance=src[i++] | (src[i++]<<8);
+      if (!distance || distance>o) fail('lz4');
+      const match=length(token&15)+4;
+      if (match>n-o) fail('lz4');
+      // Bytewise copy is required when the source and destination overlap.
+      for (let j=0;j<match;j++,o++) out[o]=out[o-distance];
+    }
+    if(o!==n)fail('lz4');
+    return out;
+  }
+  function lz4(raw,budget){
+    const view=dv(raw),parts=[];
+    let at=0,total=0;
+    while(at+21<=raw.length){
+      if(view.getUint32(at)!==0x4c5a3442 || view.getUint32(at+4)!==0x6c6f636b)fail('lz4');
+      const token=raw[at+8],kind=token&240;
+      const clen=view.getUint32(at+9,true),ulen=view.getUint32(at+13,true),checksum=view.getUint32(at+17,true);
+      at+=21;
+      if((kind!==16&&kind!==32)||clen>raw.length-at||ulen>(1<<(10+(token&15))))fail('lz4');
+      if(!clen || !ulen){
+        if(clen || ulen || checksum || at!==raw.length)fail('lz4');
+        return combine(parts,total);
+      }
+      if(kind===16&&clen!==ulen)fail('lz4');
+      if(parts.length>=limits.lz4Blocks)fail('limit');
+      consume(ulen,budget,total);
+      const data=raw.subarray(at,at+clen);
+      const block=kind===16?data:decodeBlock(data,ulen);
+      if(blockCheck(block)!==checksum)fail('lz4');
+      at+=clen;total+=ulen;parts.push(block);
+    }
+    fail('lz4');
+  }
+
   async function decode(data, type, budget) {
+    if(type===4)return parse(lz4(data,budget),budget);
     check(type >= 1 && type <= 3, 'Unsupported compression.');
     if (type === 3) {
       check((budget.output -= data.length) >= 0, 'Output limit reached.');
