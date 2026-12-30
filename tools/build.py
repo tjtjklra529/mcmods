@@ -488,6 +488,11 @@ ROPE_HINT = ("For eight rope ladders, fill one column with string and the next w
              "Curved sticks still make a bow. Keep Carry & Quarry installed. "
              "The world host backs up the save and puts the unopened ZIP in the world’s datapacks/ folder. "
              "Joining players skip this ZIP. Checked against the files. In-game crafting is untested.")
+DAGGER_GUIDE = WIKI + "/mods/more-ores-more-fun/#cinnabar-dagger"
+DAGGER_HINT = ("Place one Cinnabar gem directly above a stick in either crafting grid. "
+               "Picking up either ingredient unlocks the recipe. "
+               "The world host backs up the save, puts the unopened ZIP in the world’s datapacks/ folder and reloads the world. "
+               "Joining players skip this ZIP. File checks only. The recipe is untested in game.")
 MASONRY_GUIDE = WIKI + "/mods/more-ores-more-fun/#storage-blocks"
 MASONRY_HINT = ("Craft magnetite, onyx and pyrite slabs, stairs and walls with storage blocks. "
                 "Get two slabs back from 39 kinds of double slab, including Moon Rock. "
@@ -1059,7 +1064,7 @@ def outfit_guide(project, file):
 
 
 def expedition_guide(project, file):
-    if project["id"] != 1699926 or file["role"] == "Source" or file.get("toolMarks") or file.get("storageBlocks") or file.get("masonryFixes"):
+    if project["id"] != 1699926 or file["role"] == "Source" or file.get("cinnabarDagger") or file.get("toolMarks") or file.get("storageBlocks") or file.get("masonryFixes"):
         return ""
     key = str(file["id"])
     pin = {k: file[k] for k in ("role", "loaders", "channel")}
@@ -1790,6 +1795,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         search += " ink wool ink sacs chiseled wood"
     if f.get("storageBlocks"):
         search += " storage blocks alloys slabs stairs walls"
+    if f.get("cinnabarDagger"):
+        search += " cinnabar dagger recipe fix gem stick weapon crafting world host"
     if f.get("masonryFixes"):
         search += " storage blocks magnetite pyrite onyx stairs walls double slabs moon rock"
     filter_pairs = download_filter_pairs(f)
@@ -1872,6 +1879,14 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             setup = pack["applianceRoutes"][str(f["id"])]
             pack_link += (f'<p>{h(appliance_hint(pack,f))} '
                           f'<a href="{h(setup)}">How to enable Appliance Icons for this file</a></p>')
+    if dagger_id := f.get("optionalDaggerId"):
+        owner, world_pack = file_index[dagger_id]
+        assert owner["id"] == file_owner["id"] == 1699926 and world_pack["cinnabarDagger"]
+        assert role == "Primary" and world_pack["role"] == "Data pack"
+        assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
+        assert f["id"] in {world_pack["parentId"], *world_pack["compatibleModFileIds"]}
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Cinnabar Dagger</a> · '
+                      f'Optional world data pack for the host. <a href="{DAGGER_GUIDE}">Recipe and host setup</a></p>')
     if nursery_id := f.get("optionalNurseryPackId"):
         owner, world_pack = file_index[nursery_id]
         assert owner["id"] == file_owner["id"] == 1720494 and world_pack["seedNursery"]
@@ -1983,6 +1998,13 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                       '<code>datapacks/</code> folder. Joining players skip this ZIP. '
                       f'CurseForge lists {h(listed)}. We checked the files offline. In-game recipes are untested. '
                       f'<a href="{LAMP_PACK_GUIDE}">Choose a Signalworks file and view layouts</a></p>')
+    elif role == "Data pack" and f.get("cinnabarDagger"):
+        assert file_owner["id"] == 1699926
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        pack_link += (f'<p>{h(DAGGER_HINT)}</p><p>Keep More Ores More Fun installed. Masonry Fixes is separate. '
+                      'CurseForge lists Fabric 1.20.1. The files match both Fabric releases and Quilt 1.20.1. '
+                      f'<a href="{DAGGER_GUIDE}">Dagger recipe and host setup</a></p>')
     elif role == "Data pack" and file_owner["id"] == 1699926:
         assert f["masonryFixes"]
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")

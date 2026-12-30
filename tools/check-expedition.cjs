@@ -19,7 +19,7 @@ async function run(){
    for(const f of published.files){
      const links=[...doc.querySelectorAll('#file-'+f.id+' [data-expedition]')];
      const pack=f.role==='Resource pack';
-     if(f.role==='Source'||f.toolMarks||f.storageBlocks||f.masonryFixes||(slug==='resource-packs'&&!pack)){assert.equal(links.length,0);continue;}
+     if(f.role==='Source'||f.toolMarks||f.storageBlocks||f.masonryFixes||f.cinnabarDagger||(slug==='resource-packs'&&!pack)){assert.equal(links.length,0);continue;}
      if(slug.startsWith('projects/'))ids.push(String(f.id));
      assert.deepEqual(pins[f.id],{project:published.id,games:f.gameVersions,loaders:f.loaders,role:f.role,channel:f.channel,sha256:hashes[f.id]});
      assert.deepEqual(links.map(a=>[a.dataset.expedition,a.href]),[[String(f.id),expected(f.id,'1.20.1',pack?'':f.loaders[0])]]);

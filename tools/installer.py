@@ -48,6 +48,11 @@ def data_packs(projects, site):
     records = {f["id"]:(p, f) for p in projects for f in p["files"]}
     packs = {n:set() for n,(_,f) in records.items() if f["role"]=="Data pack"}
     for i,(p,f) in records.items():
+        if dagger := f.get("optionalDaggerId"):
+            if (p["id"] != 1699926 or f["role"] != "Primary" or dagger not in packs
+                    or not records[dagger][1].get("cinnabarDagger") or dagger == f.get("optionalDataPackId")):
+                raise ValueError(f"Check the Cinnabar Dagger pack for #{i}")
+            packs[dagger].add(i)
         if nursery := f.get("optionalNurseryPackId"):
             if (p["id"] != 1720494 or f["role"] != "Primary" or nursery not in packs
                     or not records[nursery][1].get("seedNursery")
@@ -108,7 +113,14 @@ def data_packs(projects, site):
         if rope and (pigments or pack.get("limestoneRestoration") or pack["environments"] != ["Server"]
                      or pack["filename"] != f'carry-quarry-rope-ladder-fix-0.0.1-mc{pack["ropeLadderFix"]}.zip'):
             raise ValueError(f"Check the Rope Ladder Fix download for #{n}")
-        masonry = owner["id"] == 1699926
+        dagger = owner["id"] == 1699926 and bool(pack.get("cinnabarDagger"))
+        masonry = owner["id"] == 1699926 and not dagger
+        if dagger and (ids!={8904791,8909876,10003144} or parent!=8909876 or pack["role"]!="Data pack"
+                       or pack["environments"]!=["Server"] or pack["curseForgeLoaders"]!=["Fabric"]
+                       or pack.get("masonryFixes") or pack["cinnabarDagger"]!="1.20.1"
+                       or combos!={("1.20.1","Fabric"),("1.20.1","Quilt")}
+                       or pack["filename"]!="more-ores-cinnabar-dagger-0.0.1-mc1.20.1.zip"):
+            raise ValueError(f"Check the supported Cinnabar Dagger builds for #{n}")
         if masonry and (ids!={8904791,8909876,10003144} or parent!=8909876 or pack["role"]!="Data pack"
                         or pack["environments"]!=["Server"] or pack["curseForgeLoaders"]!=["Fabric"]
                         or pack["masonryFixes"]!="1.20.1" or combos!={("1.20.1","Fabric"),("1.20.1","Quilt")}):
@@ -119,10 +131,11 @@ def data_packs(projects, site):
         ashes = owner["id"] == 1762839
         if ashes and any(records[i][1]["loaders"] != ["Fabric"] for i in ids):
             raise ValueError(f"Check the Fabric file list for #{n}")
-        key = ("masonryFixes" if masonry else "inkAndWool" if ink else "ashesBackground" if ashes else "signalworksLampPlans" if lamps else "workshopBlueprints" if blueprints
+        key = ("cinnabarDagger" if dagger else "masonryFixes" if masonry else "inkAndWool" if ink else "ashesBackground" if ashes else "signalworksLampPlans" if lamps else "workshopBlueprints" if blueprints
                else "seedNursery" if nursery else "quarryRecovery" if recovery else "ropeLadderFix" if rope else "quarryPigments" if pigments else "limestoneRestoration")
-        slot = "optionalNurseryPackId" if nursery else "optionalQuarryRecoveryId" if recovery else "optionalRopeLadderId" if rope else "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
+        slot = "optionalDaggerId" if dagger else "optionalNurseryPackId" if nursery else "optionalQuarryRecoveryId" if recovery else "optionalRopeLadderId" if rope else "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
         title, section = {
+            "cinnabarDagger": ("Cinnabar Dagger","DAGGER_GUIDE"),
             "masonryFixes": ("Masonry Fixes","MASONRY_GUIDE"),
             "inkAndWool": ("IDEAS Recipe Fixes","INK_GUIDE"),
             "ashesBackground": ("Ashes to Ashes", "ASHES_GUIDE"),
@@ -150,7 +163,7 @@ def data_packs(projects, site):
             platforms=pack["staticPlatforms"], companions=sorted(ids), group=pack[key],
             url=checked(pack["downloadUrl"],n,"download"), details=checked(pack["pageUrl"],n,"files"),
             title=title, guide=site[section], bytes=pack["bytes"], sha256=pack["sha256"],
-            hint=site["nursery_hint"](pack["seedNursery"]) if nursery else site["RECOVERY_HINT"] if recovery else site["ROPE_HINT"] if rope else site["MASONRY_HINT"] if masonry else site["INK_HINT"] if ink else site["ASHES_HINT"] if ashes else
+            hint=site["DAGGER_HINT"] if dagger else site["nursery_hint"](pack["seedNursery"]) if nursery else site["RECOVERY_HINT"] if recovery else site["ROPE_HINT"] if rope else site["MASONRY_HINT"] if masonry else site["INK_HINT"] if ink else site["ASHES_HINT"] if ashes else
                  (site["PIGMENTS_RECIPES"] + " The world host puts one matching Quarry Pigments ZIP, still closed, "
                   "in the world’s datapacks/ folder. Joining players skip this ZIP. Limestone Restoration is separate. "
                   "File checks only. In-game recipes are untested.") if pigments else

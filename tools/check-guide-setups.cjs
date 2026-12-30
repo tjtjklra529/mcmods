@@ -196,6 +196,11 @@ function examine(w, game, loader, keys, side) {
       assert.equal(loader,'Fabric');
       if(url.hash==='#ink-and-wool') assert(link.closest('#world-list'));
       else { assert(link.closest('#extra-list')); assert.equal(side,'player'); }
+    } else if (url.pathname==='/mods/more-ores-more-fun/' && url.hash==='#cinnabar-dagger') {
+      assert.deepEqual([...q],[]);
+      assert.equal(game,'1.20.1');
+      assert(['Fabric','Quilt'].includes(loader));
+      assert(link.closest('#world-list'));
     } else if (url.pathname==='/mods/more-ores-more-fun/' && url.hash==='#storage-blocks') {
       assert.deepEqual([...q],[]);
       assert.equal(game,'1.20.1');
