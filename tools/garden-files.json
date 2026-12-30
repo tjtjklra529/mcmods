@@ -136,5 +136,25 @@
       "Paper"
     ],
     "sha256": "5c9cdfd4d8e3038475ea6d080785ff79a340cde43a94fe1c7e6936a621fb6f72"
+  },
+  "10727991": {
+    "project": 1821928,
+    "games": [
+      "26.4 Snapshot 4"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "6dc5fb226ef70490a36c5ea2b18b1afbd82cdccffd93e334041e722d4c447839"
+  },
+  "10727993": {
+    "project": 1821928,
+    "games": [
+      "26.4 Snapshot 5"
+    ],
+    "loaders": [
+      "Fabric"
+    ],
+    "sha256": "5bc10da30b6ddf9db7b070a81919b972761def083e29bcd1ab7de2f35f19818e"
   }
 }

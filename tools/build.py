@@ -779,6 +779,8 @@ ITEM_ADVICE = [
          url=WIKI + "/mods/praseodymium/#adaptive-visuals-and-render-controls",
          files=[9976106,9156957,9146023,9145738,9145586,9144928,9130501,9129684,9129395,9129177,9129004,9128615,9127014,8918322],
          text="This build turns off VSync, sets the frame limit to Unlimited and saves both settings each time you launch Minecraft. To use your preferred settings for this session, change them in Video Settings after startup."),
+    {'project': 1821928, 'title': 'Before harvesting', 'label': 'Prickly care', 'url': 'https://wiki.mcmods.esmp.app/mods/heedless-horticulture/#start-a-prickly-patch', 'files': [9751439, 9751498, 9751606, 9751654, 9751655, 9751664, 9751666, 9751669, 9751679, 9751680, 9751682, 10727991, 10727993], 'text': 'Use plain bottles so you keep any named ones. Shear only intact plants. Scrape painted iron with an axe before mining the block.'},
+    {'project': 1821928, 'title': 'Check the API filename', 'label': 'Snapshot setup', 'url': 'https://wiki.mcmods.esmp.app/mods/heedless-horticulture/#choose-your-files', 'files': [10727991, 10727993], 'text': 'Keep the API matched to the snapshot, even if a newer one is offered. The API page can show a 26.1-snapshot tag. For 26.4 Snapshot 4 choose fabric-api-0.163.0+26.4.jar. Snapshot 5 needs fabric-api-0.164.1+26.4.jar.'},
 ]
 
 

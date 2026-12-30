@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T02:21:54.872906+00:00",
+  "checkedAt": "2026-12-30T03:18:00.000Z",
   "counts": {
     "projects": 18,
-    "files": 834,
-    "primaryFiles": 591,
+    "files": 836,
+    "primaryFiles": 593,
     "additionalFiles": 243
   },
   "projects": [
@@ -32270,6 +32270,94 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2293/557/639326591082188736.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/heedless-horticulture/",
       "files": [
+        {
+          "id": 10727993,
+          "name": "Heedless Horticulture 0.0.3 (Fabric 26.4 snapshot 5)",
+          "filename": "heedless-horticulture-0.0.3-fabric-26.4-snapshot-5.jar",
+          "channel": "Release",
+          "date": "2026-12-30T03:18:00.000Z",
+          "bytes": 730199,
+          "sha256": "5bc10da30b6ddf9db7b070a81919b972761def083e29bcd1ab7de2f35f19818e",
+          "gameVersions": [
+            "26.4 Snapshot 5"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 25"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/heedless-horticulture/files/10727993",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/heedless-horticulture/download/10727993",
+          "cdnUrl": "https://edge.forgecdn.net/files/10727/993/heedless-horticulture-0.0.3-fabric-26.4-snapshot-5.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 9268649,
+              "fileLabel": "Fabric API 0.164.1+26.4",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/9268649"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.4-snapshot"
+          ]
+        },
+        {
+          "id": 10727991,
+          "name": "Heedless Horticulture 0.0.3 (Fabric 26.4 snapshot 4)",
+          "filename": "heedless-horticulture-0.0.3-fabric-26.4-snapshot-4.jar",
+          "channel": "Release",
+          "date": "2026-12-30T03:18:00.000Z",
+          "bytes": 730274,
+          "sha256": "6dc5fb226ef70490a36c5ea2b18b1afbd82cdccffd93e334041e722d4c447839",
+          "gameVersions": [
+            "26.4 Snapshot 4"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 25"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/heedless-horticulture/files/10727991",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/heedless-horticulture/download/10727991",
+          "cdnUrl": "https://edge.forgecdn.net/files/10727/991/heedless-horticulture-0.0.3-fabric-26.4-snapshot-4.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileId": 9171702,
+              "fileLabel": "Fabric API 0.163.0+26.4",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/9171702"
+            }
+          ],
+          "gameVersionTags": [
+            "Client",
+            "Fabric",
+            "Server",
+            "26.4-snapshot"
+          ]
+        },
         {
           "id": 9751682,
           "name": "Heedless Horticulture 0.0.3 (Fabric 26.4 snapshot 7)",

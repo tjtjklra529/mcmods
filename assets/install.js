@@ -3,7 +3,11 @@
   'use strict';
   const core = 'grand-workshop-core';
   const complete = 'grand-workshop-complete';
-  const normalizeGame = value => value === '1.5' ? '1.5.0' : value;
+  const normalizeGame = value => {
+    // Fabric profiles can use either the launcher ID or the exact alpha ID in fabric.mod.json.
+    const snapshot = /^26\.4(?:-snapshot-|[-]alpha\.)(10|[1-9])$/.exec(value);
+    return snapshot ? '26.4 Snapshot '+snapshot[1] : value === '1.5' ? '1.5.0' : value;
+  };
   const isAddon = key => key.startsWith('grand-workshop-') && key !== complete && key !== core;
 
   // A separate server HUD can raise the API floor even when the mod accepts either file.
@@ -363,7 +367,7 @@
     9981852, 9982076, 9982079, 9987264, 9987370, 10004233, 10009303, 10010255, 10018450, 10018497,
     10018794, 10226097, 10227275, 10230723, 10231014, 10231250, 10241370, 10242073, 10242738, 10242790,
     10244759, 10244764, 10253738, 10255074, 10256652, 10268495, 10269135,
-    10705756, 10705772, 10707256, 10717761, 10722646
+    10705756, 10705772, 10707256, 10717761, 10722646, 10727991, 10727993
   ]);
   function providerWarning(data, index, found, pair, plan, id) {
     const [game, loader] = pair?.split('|') || [];
@@ -421,15 +425,21 @@
       for (const mod of clients) {
         const rule = data.apiRules[mod];
         const reason = rule.bad.includes(id) ? 'version' : rule.wrongLoader.includes(id) ? 'loader' :
-          rule.wrongProvider.includes(id) ? 'provider' : null;
+          rule.wrongProvider.includes(id) ? 'provider' :
+          rule.snapshotApi && library.project === 306612 && id !== rule.snapshotApi &&
+            data.libraryGames[id]?.some(x => x.startsWith('26.4 Snapshot ')) ? 'snapshot' : null;
         if (!reason) continue;
         const key = index.get(mod)?.key;
         const name = data.projects[key]?.name || index.get(mod)?.title || 'Cinder Heart HUD';
         const subject = name + ' #' + mod;
         const range = rule.requires.startsWith('>=') ? rule.requires.slice(2) + ' or later' :
           rule.requires.replace(/^=/, '') + ' exactly';
-        const needs = rule.requires === '*' ? rule.name : rule.name + ' ' + range;
-        const text = reason === 'version' ? subject + ' requires ' + needs + '. ' +
+        const needs = rule.snapshotApi ? data.libraries[rule.snapshotApi].name + ' for the tested snapshot' :
+          rule.requires === '*' ? rule.name : rule.name + ' ' + range;
+        const text = reason === 'snapshot' ?
+          label + ' differs from the tested build for ' + subject + '. Keep the snapshot matched to ' +
+            data.libraries[rule.snapshotApi].name + ' (#' + rule.snapshotApi + '). Newer API files can change required methods.' :
+          reason === 'version' ? subject + ' requires ' + needs + '. ' +
           (rule.requires.startsWith('>=') ? 'File #' + id + ' is too old (' + library.name + ').' : label + ' has a different API version.') :
           reason === 'loader' ? label + ' is for Quilt. ' + subject + ' needs ' + needs + ' on Fabric.' :
           label + ' does not provide the ' + rule.name + ' module required by ' + subject + '.';

@@ -50,7 +50,7 @@ for (const [pair, choices] of Object.entries(data.rows)) {
     if (rules.end) assert.equal(compareExport(rules, rules.end + '.0'), 'newer');
   }
 }
-assert.deepEqual([all,valid,overlap,exact,bounded,unknown],[32647,16638,16009,453,477,2]);
+assert.deepEqual([all,valid,overlap,exact,bounded,unknown],[32649,16640,16009,453,477,2]);
 const rule = (pair, ...mods) => requirements(data, pair, resolve(data, pair, mods));
 const fabric = '1.20.1|Fabric', cinder = 'cinder-tyrant', carry = 'carry-quarry';
 const workshop = 'grand-workshop-complete', bush = 'heedless-horticulture';

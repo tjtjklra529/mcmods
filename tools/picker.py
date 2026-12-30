@@ -94,7 +94,7 @@ def choices(projects, index, env, install):
             for game, platform, address, _, _ in env['card_downloads'](p, edition):
                 file = by_url[address]
                 item = include(file)
-                if p["id"] in (1699936,1720494):
+                if p["id"] in (1699936,1720494,1821928):
                     notes = []
                     n = file["id"]
                     if p["id"] == 1720494:

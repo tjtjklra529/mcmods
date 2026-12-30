@@ -18,12 +18,15 @@ const carry = projects.find(p => p.id === 1720494);
 const protectedTransfer = [10265204,9974261];
 const workshop = projects.find(p => p.id === 1700306);
 const forgeLoot = [10226483,10226494], lootURL = 'https://mcmods.esmp.app/launch/#forge-loot';
-const builds = [ideas, tools, pr, carry, workshop].flatMap(p => p.files);
+const garden = projects.find(p=>p.id===1821928), care=[9751439, 9751498, 9751606, 9751654, 9751655, 9751664, 9751666, 9751669, 9751679, 9751680, 9751682, 10727991, 10727993], gap=[10727991, 10727993];
+const builds = [ideas, tools, pr, carry, workshop, garden].flatMap(p => p.files);
 const byId = new Map(builds.map(f => [f.id, f]));
 const dye = [9859149,9858754,9858587,9425462,9425450,9425261,9425244,9319150,9319128,9319112,
              9319105,9306658,9306605,9306512,9306448,9206160,9130209,9129820,9039426,9030711];
 const ammo = [9740687,9740320,9738575];
 const rules = [
+  [garden, care, 'Before harvesting', 'Prickly care', 'heedless-horticulture/#start-a-prickly-patch', /plain bottles.*named ones.*intact plants.*Scrape painted iron/],
+  [garden, gap, 'Check the API filename', 'Snapshot setup', 'heedless-horticulture/#choose-your-files', /26\.1-snapshot.*Snapshot 4.*fabric-api-0\.163\.0\+26\.4\.jar.*Snapshot 5.*fabric-api-0\.164\.1\+26\.4\.jar/],
   [workshop, forgeLoot, 'Singleplayer on Forge 51.0.33', 'See the loot error in Launch Help', lootURL, /If you used Quick Play.*loot error.*mob dies.*break a block.*quit.*back up.*Try opening a copy.*title screen/],
   [carry, protectedTransfer, 'Transfers on protected servers', 'Bindle controls', 'carry-quarry/#pack-and-unload-a-bindle', /spare block.*refused.*inventory.*ground.*in air.*overflow/i],
   [pr, startup, 'Before you launch', 'Graphics guide', 'praseodymium/#adaptive-visuals-and-render-controls', /turns off VSync.*Unlimited.*saves.*each time.*Video Settings/i],
@@ -47,7 +50,7 @@ const rules = [
   return {...entry, files:ids};
 });
 assert.equal(data.itemAdvice.length, rules.length);
-assert.equal(new Set([...dye, ...ammo, ...startup, ...protectedTransfer, ...forgeLoot]).size, 41);
+assert.equal(new Set([...dye, ...ammo, ...startup, ...protectedTransfer, ...forgeLoot,...care,...gap]).size, 54);
 assert.match(read('launch/index.html'), /location\.hash\s*===\s*['"]#forge-loot['"]\s*\)\s*inspect\(sample\.loot,/);
 for (const id of forgeLoot) {
   const f = byId.get(id);
@@ -88,7 +91,7 @@ function projectPages() {
   for (const p of projects) {
     const page = read('projects/' + p.slug + '/index.html');
     counts.pages++;
-    if (![ideas, tools, pr, carry, workshop].includes(p)) {
+    if (![ideas, tools, pr, carry, workshop, garden].includes(p)) {
       assert(!page.includes('data-item-advice'), p.slug);
       continue;
     }
@@ -139,7 +142,7 @@ function open(game, loader, mods, local=false) {
 function plans() {
   const tested = new Set();
   for (const [pair, available] of Object.entries(data.rows)) {
-    for (const key of ['ideas-workshop', 'useful-stuff-survival-tools', 'praseodymium', 'carry-quarry',
+    for (const key of ['heedless-horticulture', 'ideas-workshop', 'useful-stuff-survival-tools', 'praseodymium', 'carry-quarry',
                        'grand-workshop-core', 'grand-workshop-complete']) {
       const id = available[key];
       if (!id) continue;
@@ -174,7 +177,7 @@ function plans() {
     }
   }
   assert.deepEqual([...tested].filter(id => wanted([id]).length).sort(),
-                   [...startup,...ammo,...protectedTransfer,...forgeLoot,9859149,9858754,9858587,9425261,9425244].sort());
+                   [...startup,...ammo,...protectedTransfer,...forgeLoot,...care,9859149,9858754,9858587,9425261,9425244].sort());
   assert(tested.has(9859202) && tested.has(9425380));
 }
 async function select(w, input, files, busy) {

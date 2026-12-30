@@ -19,7 +19,7 @@ for (const game of data.games) {
   assert(issues.every(i => !i.pick && i.text.includes('Minecraft ' + game + '.')));
   excluded += issues.length;
 }
-assert.equal(excluded, 5845);
+assert.equal(excluded, 6147);
 for (const [pair, choices] of Object.entries(data.rows)) {
   for (const key of Object.keys(choices)) {
     const plan = resolve(data, pair, [key]);

@@ -17,7 +17,7 @@ function inspectLog(text, data) {
   let total=0, long=0, dedicated=false, started=false, pending=null, args=null, omitted=false, boots=0;
   function environment(game,loader) {
     if (game) {
-      const match = game.toLowerCase().replace(/-snapshot-/g,' snapshot ');
+      const match = game.toLowerCase().replace(/^26\.4-alpha\.(10|[1-9])$/, '26.4 snapshot $1').replace(/-snapshot-/g,' snapshot ');
       // The launcher and the published file can use different names for these two releases.
       const alias=match==='1.0.0'?'1.0':match==='1.5'?'1.5.0':'';
       games.add(data.games.find(g=>g.toLowerCase()===match) || (alias && data.games.includes(alias) ? alias : 'unlisted'));

@@ -84,7 +84,7 @@ for (const hud of sharedHuds) {
   const games = Object.keys(pins);
   const extraIds = Object.keys(plan.libraries).map(Number).filter(id =>
     plan.libraryGames[id]?.length && !games.some(g => plan.libraryGames[id].includes(g)));
-  assert.equal(extraIds.length, 51);
+  assert.equal(extraIds.length, 53);
   const bare = check([hud], []);
   assert.deepEqual(bare.targets.slice().sort(), games.map(g => g+"|Fabric").sort());
   assert.deepEqual(bare.rows.review.map(r => [r.reason,r.repair]), [["missing",undefined]]);
@@ -115,5 +115,5 @@ for (const hud of sharedHuds) {
     }
   }
 }
-assert.deepEqual(stats, {dualLoader:4, libraryRepairs:6, hudControls:4, split:408, narrowed:408});
+assert.deepEqual(stats, {dualLoader:4, libraryRepairs:6, hudControls:4, split:424, narrowed:424});
 console.log(JSON.stringify(stats));

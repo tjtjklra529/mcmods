@@ -15,7 +15,7 @@ const sorted = ids => Array.from(ids).sort((a,b) => a-b);
 const choices = Object.values(data.rows);
 const gameCount = choices.length;
 const clients = new Set(choices.map(o => o[pr]).filter(Boolean));
-assert.equal(gameCount,127);
+assert.equal(gameCount,129);
 assert.equal(clients.size,14);
 assert.deepEqual(sorted(data.clientOnly),sorted(clients));
 assert.ok(!clients.has(9127858)); // Companions 26.2 supplies the player texture and the server recipe.
@@ -75,7 +75,7 @@ for (const [pair, available] of Object.entries(data.rows)) {
     }
   }
 }
-assert.deepEqual([totals.resolved,totals.overlap,totals.clientOnly],[16638,16009,14]);
+assert.deepEqual([totals.resolved,totals.overlap,totals.clientOnly],[16640,16009,14]);
 assert.deepEqual(sorted(seen),sorted(Object.keys(builds).map(Number).filter(n => !clients.has(n))));
 // Two packs accompany the superseded Fabric 1.19.2 Complete release only.
 const packIds = Object.keys(data.extras).map(Number);

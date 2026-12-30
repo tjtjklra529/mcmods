@@ -129,6 +129,6 @@ for (const project of modPages) {
   w.close();
 }
 assert.deepEqual(errors, []);
-assert.deepEqual([stats.projects,stats.releases,stats.versionGuides,stats.shared],[13,527,87,2]);
-if (wiki) assert.deepEqual([stats.wiki,stats.defaultMismatch],[527,65]);
+assert.deepEqual([stats.projects,stats.releases,stats.versionGuides,stats.shared],[13,529,87,2]);
+if (wiki) assert.deepEqual([stats.wiki,stats.defaultMismatch],[529,65]);
 console.log(JSON.stringify(stats));
