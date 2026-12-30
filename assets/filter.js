@@ -535,7 +535,7 @@
       platformNames.set(alias, {key: 'loader', value});
     }
   }
-  // Old game numbers can double as mod releases (e.g. Cinder Tyrant 1.2.1).
+  // Older game versions can also be mod release numbers.
   // Preserve free-text release lookup unless the player asks for a platform.
   if (!fileIndex) {
     for (const row of rows) {

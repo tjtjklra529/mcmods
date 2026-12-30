@@ -6,28 +6,27 @@ def cover(slug, alt):
     return f"/assets/covers/{slug}.png", alt
 
 
-QUARRY = cover("carry-quarry", "A red bindle on a stone-laden boat in a flooded quarry.")
-TYRANT = cover("cinder-tyrant", "The Cinder Tyrant in black and gold armor with a blazing furnace in its chest.")
+QUARRY = cover("carry-quarry", "A red bindle tied to a wooden stick.")
+TYRANT = cover("cinder-tyrant", "The Cinder Tyrant in black and gold armor against a fiery red background.")
 SERVER = cover("cinder-tyrant-server-edition", "The Cinder Tyrant typing on a laptop beside a server rack.")
-WORKSHOP = cover("grand-workshop", "A mallet and square on a workbench with rolled blueprints underneath.")
+WORKSHOP = cover("grand-workshop", "A workshop mallet and a wooden offcut.")
 
 # These public tools share the approved project artwork. File choices and local
 # player data stay out of the preview, including on the four offline pages.
 PREVIEWS = {
-    "/projects/make-n-partake/": cover("make-n-partake", "Make ’n Partake test kitchen artwork"),
     "/cargo/": QUARRY,
     "/dodge/": TYRANT,
-    "/fletching/": cover("useful-stuff-survival-tools", "A leather pouch holding two torches beside an obsidian hammer."),
+    "/fletching/": cover("useful-stuff-survival-tools", "Two torches in a leather pouch beside a dark hammer."),
     "/hotbars/": cover("praseodymium", "The white Praseodymium monogram on green."),
     "/hunt/": TYRANT,
-    "/ideas/": cover("ideas-workshop", "A giant red mushroom beside a glass bottle filled with glowing liquid."),
+    "/ideas/": cover("ideas-workshop", "A red mushroom behind a bottle of blue liquid."),
     "/inlays/": cover("more-ores-more-fun", "More Ores More Fun cover art"),
     "/install/": WORKSHOP,
     "/launch/": SERVER,
     "/pair/": SERVER,
     "/quarry/": QUARRY,
     "/quarry/trip/": QUARRY,
-    "/resource-packs/": cover("useful-stuff-server-resources", "An open box of material samples and a paintbrush."),
+    "/resource-packs/": cover("useful-stuff-server-resources", "A hammer and paintbrush in a supply crate."),
     "/server-plugins/": SERVER,
     "/workshop/": WORKSHOP,
     "/workshop/room/": WORKSHOP,
@@ -50,7 +49,7 @@ def build(projects, site):
             raise ValueError(f"Check the canonical address for {route}")
         if route in PREVIEWS:
             image, alt = PREVIEWS[route]
-            if not (root / image.lstrip("/")).is_file() or not alt or f'content="{origin}{image}"' not in head:
+            if not (root / image.lstrip("/")).is_file() or not alt or f'content="{origin}{site["cover_url"](image)}"' not in head:
                 raise ValueError(f"Check the link preview for {route}")
         ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = address
     ET.indent(sitemap)

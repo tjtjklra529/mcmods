@@ -8,11 +8,7 @@
   // Size can exclude an unrelated file. Only a digest identifies a release.
   const bySize = new Map(), byId = new Map();
   if (canCheck && Array.isArray(window.PixistoneReleases)) {
-    // The homepage can identify the opt-in Alpha without advertising it as
-    // a regular release to the installer, project filters or quick picker.
-    const preview = document.getElementById('preview-identity');
-    const entries = preview ? window.PixistoneReleases.concat(JSON.parse(preview.textContent)) : window.PixistoneReleases;
-    for (const file of entries) {
+    for (const file of window.PixistoneReleases) {
       if (!Number.isSafeInteger(file.id) || !/^[a-z0-9-]+$/.test(file.slug) ||
           !Number.isSafeInteger(file.bytes) || file.bytes < 1 || !/^[0-9a-f]{64}$/.test(file.sha256)) continue;
       if (!bySize.has(file.bytes)) bySize.set(file.bytes, []);

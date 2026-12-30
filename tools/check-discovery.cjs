@@ -33,7 +33,6 @@ for (const [slug, routes] of Object.entries({
   for (const route of routes) expectCover('/' + route + '/', slug);
 }
 
-expectCover('/projects/make-n-partake/', 'make-n-partake');
 const robots = read('robots.txt').split(/\r?\n/).filter(Boolean);
 assert.deepEqual(robots, ['User-agent: *', 'Disallow: /tools/', 'Sitemap: ' + site + '/sitemap.xml']);
 const xml = new JSDOM(read('sitemap.xml'), { contentType: 'application/xml' });
@@ -69,9 +68,16 @@ for (const [route, art] of pages) {
   assert.equal(one('link[rel="canonical"]', 'href'), site + route);
   assert.equal(og('url'), site + route);
   assert.equal(og('title'), dom.window.document.title);
+  if (route === '/') {
+    assert.equal(og('title'), 'Pixistone’s mods & packs');
+    assert.match(og('description'), /Pixistone \(TurtleThePro820\)/);
+  }
   assert.equal(og('description'), one('meta[name="description"]'));
   assert.equal(og('type'), 'website');
-  assert.equal(og('image'), site + art);
+  const fresh = art.startsWith('/assets/covers/') && !art.endsWith('/praseodymium.png');
+  const bytes = fs.readFileSync(path.join(root, art.slice(1)));
+  const revision = require('node:crypto').createHash('sha256').update(bytes).digest('hex').slice(0,12);
+  assert.equal(og('image'), site + art + (fresh ? '?v=' + revision : ''));
   assert(og('image:alt').trim().length > 5);
   for (const tag of head.querySelectorAll('meta[name="robots"]')) {
     assert.doesNotMatch(tag.content, /\b(noindex|none)\b/i, route);
@@ -82,11 +88,7 @@ for (const [route, art] of pages) {
   if (!images.has(art)) {
     const bytes = fs.readFileSync(path.join(root, art.slice(1)));
     assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', art);
-    if (art === '/assets/covers/make-n-partake.png') {
-      // Reuse the official project thumbnail at its actual size.
-      assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [256, 256]);
-      assert.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'), '1b026eca802da59f639a791d48c2e81cfd8e32b7217097967a29756b83d4a3dd');
-    } else assert(bytes.readUInt32BE(16) >= 400 && bytes.readUInt32BE(20) >= 400, art);
+    assert(bytes.readUInt32BE(16) >= 400 && bytes.readUInt32BE(20) >= 400, art);
     images.add(art);
   }
 }
