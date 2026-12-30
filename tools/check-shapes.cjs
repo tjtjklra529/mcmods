@@ -64,7 +64,7 @@ async function choices(pair,keys,p,n){
 }
 
 async function run(){
-  A.equal(all.length,886);A.equal(picks.length,10);
+  A.equal(all.length,890);A.equal(picks.length,10);
   const rp=open('resource-packs/',''), page=open('projects/'+slug+'/','');
   for(const id of picks){
     const p=byID[id],extra=plan.extras[id];

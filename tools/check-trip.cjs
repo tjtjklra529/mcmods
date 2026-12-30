@@ -5,6 +5,12 @@ const {JSDOM,VirtualConsole}=require('jsdom');
 const api=require('../assets/trip-core.js');
 const read=f=>fs.readFileSync(path.resolve(__dirname,'..',f),'utf8');
 const book=JSON.parse(read('tools/quarry.json'));
+for(const recipes of Object.values(book.sets)){
+  const g='carryandquarry:glass_shard', r='carryandquarry:oxidizer_reagent';
+  assert(!recipes.glass_refining);
+  recipes.glass_refining={kind:'crafting_shaped',out:'carryandquarry:amorphous_impurity',
+    yieldCount:1,optional:'Glass Refining',slots:[g,g,g,g,r,g,g,g,g]};
+}
 const html=read('quarry/trip/index.html');
 const data=JSON.parse(html.split('id="trip-data">')[1].split('</script>')[0]);
 const single=JSON.parse(read('quarry/index.html').split('id="q-data">')[1].split('</script>')[0]);
@@ -86,7 +92,7 @@ for (const f of data.files) {
   w.close();
   report.files++;
 }
-assert.equal(report.recipes,2936);
+assert.equal(report.recipes,2976);
 const f=data.files.find(f=>f.id===9856531);
 const calc=(orders,inputs={})=>api.plan(data.sets[f.book],new Map(Object.entries(orders)),new Map(Object.entries(inputs).map(([k,n])=>[cd(k),n])));
 const shared=calc({limestone_powder:1,steel_ingot:1},{limestone_powder:3});

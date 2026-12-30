@@ -5,6 +5,12 @@ const {JSDOM,VirtualConsole}=require('jsdom');
 const {plan}=require('../assets/quarry.js');
 const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 const book=JSON.parse(read('tools/quarry.json'));
+for(const recipes of Object.values(book.sets)){
+  const g='carryandquarry:glass_shard', r='carryandquarry:oxidizer_reagent';
+  assert(!recipes.glass_refining);
+  recipes.glass_refining={kind:'crafting_shaped',out:'carryandquarry:amorphous_impurity',
+    yieldCount:1,optional:'Glass Refining',slots:[g,g,g,g,r,g,g,g,g]};
+}
 const Html=read('quarry/index.html');
 const base='https://mcmods.esmp.app';
 const records=JSON.parse(Html.split('id="q-data">')[1].split('</script>')[0]);
@@ -109,7 +115,7 @@ for (const f of primary) {
     win.close();
   }
 }
-assert.deepEqual(totals,{sets:5,files:40,recipes:2936,plans:38168,current:19,shaped:178,leaves:20,templates:38,chance:40});
+assert.deepEqual(totals,{sets:5,files:40,recipes:2976,plans:38688,current:19,shaped:218,leaves:20,templates:38,chance:40});
 set('file','9856531'); set('item','stainless_steel_block'); set('amount','1');
 assert.match($('list').textContent,/8Limestone/);
 assert.match($('waste').textContent,/3 × Limestone Powder/);

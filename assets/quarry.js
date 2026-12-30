@@ -82,6 +82,8 @@
   }
   function selected() { return files.find(f=>String(f.id) === file.value); }
   function title(r) {
+    if (r.optional) return name(r.out)+' · optional '+r.optional;
+    if (r.kind==='chance') return name(r.out)+' · furnace attempts';
     return name(r.out)+(r.kind === 'smelting' ? ' · from '+name(r.slots[0]) : '');
   }
   function clean(s) { return s.toLowerCase().replaceAll(/[_:./-]+/g,' ').trim(); }
@@ -126,7 +128,7 @@
       const id = slots[i];
       const slot = put(grid,'span');
       if (!id) continue;
-      if (key===impurity && picture(slot,id)) {
+      if ((key===impurity||r.optional) && picture(slot,id)) {
         slot.title=name(id);
         continue;
       }
@@ -139,7 +141,8 @@
       const row = put($('cost'),'li');
       const badge=put(row,'span',String.fromCharCode(65+i));
       badge.dataset.swatch = i;
-      if (key===impurity && grid.querySelector('img')) badge.hidden=true;
+      if (r.optional) { badge.textContent=''; picture(badge,id); }
+      else if (key===impurity && grid.querySelector('img')) badge.hidden=true;
       badge.setAttribute('aria-hidden','true');
       put(row,'b',costs.get(id)+' × '); row.append(name(id));
     });
@@ -150,6 +153,7 @@
     if (kind === 'crafting_shaped') {
       hint = {
         bundle:'Put string directly above leather.',
+        glass_refining:'Place an Oxidizer Reagent in the center and fill the other eight slots with Glass Shards.',
         shulker_camouflage_helmet:'Fill the top row, then put a shaving at each end of the middle row.',
         shulker_camouflage_boots:'Place two shavings down the left column and two down the right. Leave the middle empty.',
         shulker_camouflage_chestplate:'Fill every slot except the top center.',
@@ -177,7 +181,10 @@
     if (key === 'copper_ingot_from_nuggets') note='Check the item ID on the nuggets. This recipe requires carryandquarry:copper_nugget.';
     if (key === 'bindle') note='Start with a Minecraft Bundle. Its name, color and contents carry over. Check the storage guide before moving a loaded bindle between versions.';
     if (key === 'bindle_dyeing') note='Use one existing bindle per dye. Check the color in the result slot before taking it.';
-    if (key === 'shulker_disguise') note='Use an ordinary full block with no stored items or custom data. Check the result before taking it.';
+    if (key === 'shulker_disguise') note='A disguise consumes the full block. Use a plain spare with no stored items or custom data. A saved jukebox item can lose the disc inside. Shulker Camouflage armor gives no protection.';
+    if (key.startsWith('shulker_camouflage_')) note='The suit costs 24 Shulker Shavings and gives no armor points. Disguising all four pieces consumes four additional full blocks.';
+    if (key === impurity) note='The optional Glass Refining pack gives you one impurity for eight shards and one Oxidizer Reagent.';
+    if (r.optional) note='Requires the optional Glass Refining pack in the world’s datapacks folder. The host installs it. The original furnace still has a 0.1% chance per shard.';
     if (key.endsWith('_hardened_concrete')) note='Start with already hardened concrete from this mod. The plain block and all sixteen colors are in the recipe group.';
     if (key === 'sediment_sieve') note='This recipe specifically calls for Oak Planks.';
     if (key === 'petrified_steel_block') note='Choose the placement carefully. The finished block is unbreakable in ordinary Survival play.';
@@ -192,6 +199,18 @@
     const params=new URLSearchParams({mc:f.game,loader:f.loader,file:f.id});
     if (key==='bindle' && qty) params.set('bindles',qty);
     $('guide').href = 'https://wiki.mcmods.esmp.app/mods/carry-quarry/?'+params+'#'+anchor;
+    text('guide','Read the field guide');
+    if ((r.optional || key===impurity) && qty) {
+      const guide = new URL(f.glassGuide);
+      guide.searchParams.set('batch',r.optional?qty:goal);
+      guide.searchParams.set('method',r.optional?'table':'furnace');
+      if(!r.optional)guide.searchParams.set('shards',qty);
+      $('guide').href=guide.href;
+      text('guide','Compare smelting and crafting');
+      $('note').append(' ');
+      if (r.optional) put($('note'),'a','Get Glass Refining for '+f.game).href=f.glassPack;
+      else put($('note'),'a','Plan the crafting recipe').href=url('glass_refining',goal);
+    }
     if (key==='rope_ladder' && kind==='crafting_shapeless') {
       if (qty) {
         params.set('grid','ST-ST-ST-');
@@ -239,7 +258,7 @@
     }
     amount.max=limit(key);
     const qty = amount.valueAsNumber, p=plan(book,key,qty);
-    text('station',names[r.kind]); text('name',name(r.out));
+    text('station',r.optional?'Optional · '+r.optional:names[r.kind]); text('name',name(r.out));
     $('icon').replaceChildren();
     if (!picture($('icon'),r.out)) {
       const image=put($('icon'),'img'); image.src='/assets/covers/carry-quarry.png'; image.alt=''; image.className='q-cover';

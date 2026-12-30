@@ -46,6 +46,7 @@
   }
   function title(key,source=book) {
     const r=source[key];
+    if (r.optional) return name(r.out)+' · optional '+r.optional;
     return name(r.out)+(r.kind==='smelting'?' from '+name(r.slots[0]):r.kind==='chance'?' attempts':'');
   }
   function put(parent,tag,content,cls) {
@@ -181,7 +182,7 @@
         const r=book[k], want=orders.get(k);
         const size=r.yieldCount;
         note.textContent=r.kind==='chance'?'One roll per shard. No guaranteed drop.':
-          size>1?'Makes '+size+' per batch':names[r.kind];
+          r.optional?'Requires the Glass Refining world pack':size>1?'Makes '+size+' per batch':names[r.kind];
         a.href=recipeLink(k,want);
       }
       input.addEventListener('input',()=>{
@@ -341,13 +342,32 @@
       const fix=put($('tips'),'p','The optional Rope Ladder Fix requires those two columns, in either order. ');
       put(fix,'a','Compare ladders and bows').href='https://wiki.mcmods.esmp.app/mods/carry-quarry/?'+params+'#rope-ladder-fix';
     }
+    function refiningGuide(method,batch) {
+      const guide=new URL(file.glassGuide);
+      guide.searchParams.set('batch',batch);
+      guide.searchParams.set('method',method);
+      if(method==='furnace')guide.searchParams.set('shards',attempts);
+      return guide.href;
+    }
+    if (attempts) {
+      const row=put($('tips'),'p','Each furnace attempt costs a shard, even when it fails. ');
+      put(row,'a','Compare with optional crafting').href=refiningGuide('furnace',goal);
+    }
+    if (orders.has('glass_refining')) {
+      const row=put($('tips'),'p','For the crafting recipe, the host puts the optional ZIP in the world’s datapacks folder. ');
+      put(row,'a','Get Glass Refining for '+file.game).href=file.glassPack;
+      const instruction=put($('tips'),'p','Place one Oxidizer Reagent in the center and eight Glass Shards around it. ');
+      put(instruction,'a','Check the crafting batch').href=refiningGuide('table',orders.get('glass_refining'));
+      tip(attempts,'The furnace attempts and table recipes in this list spend separate shards. Remove either order to plan just one route.');
+    }
     if (estimate) lines.push(estimate,'One independent 1 in 1,000 roll per shard. You may get none.');
     tip(keys.has('ceramic_cream'),book.ceramic_cream.slots.includes('#minecraft:leaves')?
       'Use leaf blocks for Ceramic Cream in this file.':'Use Leaf Litter for Ceramic Cream in this file.');
     tip(keys.has('petrified_steel_block'),'Place Petrified Steel carefully. It is unbreakable in ordinary Survival play.');
     tip(keys.has('bindle')||keys.has('bindle_dyeing')||keys.has('shulker_disguise')||keys.has('copper_ingot_from_nuggets')||keys.has('bundle'),
       'Supply bundles, bindles, armor and copper separately when listed as ingredients. The items you asked to keep are reserved.');
-    tip(keys.has('shulker_disguise'),'Choose a plain full block with no stored items or custom data. Check the result before crafting.');
+    tip(keys.has('shulker_disguise'),'A disguise consumes the full block. Use a plain spare with no stored items or custom data. A saved jukebox item can lose the disc inside. Shulker Camouflage armor gives no protection.');
+    tip([...keys].some(k=>k.startsWith('shulker_camouflage_')),'The suit costs 24 Shulker Shavings and gives no armor points. Disguising all four pieces consumes four additional full blocks.');
     tip(keys.has('copper_ingot_from_nuggets'),'Use Copper Nuggets from Carry & Quarry.');
     for (const el of [$('recover'),$('fuel'),...$('tips').children,$('extra')]) {
       const guide=el.querySelector('a');

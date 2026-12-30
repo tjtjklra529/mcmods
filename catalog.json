@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T11:07:23+00:00",
+  "checkedAt": "2026-12-30T11:42:47+00:00",
   "counts": {
     "projects": 18,
-    "files": 886,
+    "files": 890,
     "primaryFiles": 613,
-    "additionalFiles": 273
+    "additionalFiles": 277
   },
   "projects": [
     {
@@ -19,6 +19,384 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2293/587/639326596508138231.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/carry-quarry/",
       "files": [
+        {
+          "id": 10736169,
+          "name": "Glass Refining 0.0.1 · World data pack · 1.21.4 to 26.3",
+          "filename": "carry-quarry-glass-refining-0.0.1-mc1.21.4-26.3.zip",
+          "channel": "Release",
+          "date": "2026-12-30T11:42:47+00:00",
+          "bytes": 1488,
+          "sha256": "5c866da14b2e1c3bd1f0513b4b17bb27dc2faac22b3707b42af95253c6d60179",
+          "gameVersions": [
+            "1.21.4",
+            "1.21.6",
+            "1.21.11",
+            "26.1",
+            "26.1.1",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9856531,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/10736169",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/10736169",
+          "cdnUrl": "https://edge.forgecdn.net/files/10736/169/carry-quarry-glass-refining-0.0.1-mc1.21.4-26.3.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 25",
+            "26.3"
+          ],
+          "curseForgeGameVersions": [
+            "26.3"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 25"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21.4",
+              "Fabric"
+            ],
+            [
+              "1.21.6",
+              "Fabric"
+            ],
+            [
+              "1.21.11",
+              "Fabric"
+            ],
+            [
+              "26.1",
+              "Fabric"
+            ],
+            [
+              "26.1.1",
+              "Fabric"
+            ],
+            [
+              "26.1.2",
+              "Fabric"
+            ],
+            [
+              "26.2",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9025143,
+            9128694,
+            9129328,
+            9129933,
+            9130056,
+            9130117,
+            9130274,
+            9156169,
+            9156177,
+            9156186,
+            9156195,
+            9156206,
+            9156518,
+            9170782,
+            9857299,
+            9979281,
+            9980008,
+            9980010,
+            9980052,
+            9987264,
+            9987370
+          ],
+          "checkedAt": "2026-12-30T11:42:47+00:00",
+          "glassRefining": "1.21.4-26.3",
+          "glassRoutes": {
+            "9025143": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9025143#glass-refining",
+            "9128694": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9128694#glass-refining",
+            "9129328": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9129328#glass-refining",
+            "9129933": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9129933#glass-refining",
+            "9130056": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9130056#glass-refining",
+            "9130117": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9130117#glass-refining",
+            "9130274": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9130274#glass-refining",
+            "9156169": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9156169#glass-refining",
+            "9156177": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9156177#glass-refining",
+            "9156186": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9156186#glass-refining",
+            "9156195": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9156195#glass-refining",
+            "9156206": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9156206#glass-refining",
+            "9156518": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9156518#glass-refining",
+            "9170782": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9170782#glass-refining",
+            "9856531": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9856531#glass-refining",
+            "9857299": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9857299#glass-refining",
+            "9979281": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9979281#glass-refining",
+            "9980008": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9980008#glass-refining",
+            "9980010": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9980010#glass-refining",
+            "9980052": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9980052#glass-refining",
+            "9987264": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9987264#glass-refining",
+            "9987370": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9987370#glass-refining"
+          }
+        },
+        {
+          "id": 10736168,
+          "name": "Glass Refining 0.0.1 · World data pack · 1.21 to 1.21.1",
+          "filename": "carry-quarry-glass-refining-0.0.1-mc1.21-1.21.1.zip",
+          "channel": "Release",
+          "date": "2026-12-30T11:42:45+00:00",
+          "bytes": 1459,
+          "sha256": "4d34e7175cd24f5423c4c952accf6ee79b9cf14bb3ce88769c1faa3ac8dddc69",
+          "gameVersions": [
+            "1.21",
+            "1.21.1"
+          ],
+          "loaders": [
+            "Fabric",
+            "NeoForge",
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9982079,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/10736168",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/10736168",
+          "cdnUrl": "https://edge.forgecdn.net/files/10736/168/carry-quarry-glass-refining-0.0.1-mc1.21-1.21.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 21",
+            "1.21.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.21.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 21"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21",
+              "Fabric"
+            ],
+            [
+              "1.21",
+              "NeoForge"
+            ],
+            [
+              "1.21.1",
+              "Fabric"
+            ],
+            [
+              "1.21.1",
+              "NeoForge"
+            ],
+            [
+              "1.21.1",
+              "Quilt"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9205151,
+            9205319,
+            9856757,
+            9974261,
+            9982076,
+            10023626,
+            10265204
+          ],
+          "checkedAt": "2026-12-30T11:42:45+00:00",
+          "glassRefining": "1.21-1.21.1",
+          "glassRoutes": {
+            "9205151": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9205151#glass-refining",
+            "9205319": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9205319#glass-refining",
+            "9856757": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9856757#glass-refining",
+            "9974261": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9974261#glass-refining",
+            "9982076": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9982076#glass-refining",
+            "9982079": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9982079#glass-refining",
+            "10023626": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=10023626#glass-refining",
+            "10265204": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=10265204#glass-refining"
+          }
+        },
+        {
+          "id": 10736167,
+          "name": "Glass Refining 0.0.1 · World data pack · 1.20.1 to 1.20.4",
+          "filename": "carry-quarry-glass-refining-0.0.1-mc1.20.1-1.20.4.zip",
+          "channel": "Release",
+          "date": "2026-12-30T11:42:41+00:00",
+          "bytes": 1490,
+          "sha256": "c8ecb707b4318771d517bf23df407ec4a8b6127fc820fd390871186354e4c968",
+          "gameVersions": [
+            "1.20.1",
+            "1.20.3",
+            "1.20.4"
+          ],
+          "loaders": [
+            "Fabric",
+            "Forge",
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9860923,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/10736167",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/10736167",
+          "cdnUrl": "https://edge.forgecdn.net/files/10736/167/carry-quarry-glass-refining-0.0.1-mc1.20.1-1.20.4.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.20.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.20.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.1",
+              "Forge"
+            ],
+            [
+              "1.20.1",
+              "Quilt"
+            ],
+            [
+              "1.20.3",
+              "Fabric"
+            ],
+            [
+              "1.20.4",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9237428,
+            9237500,
+            9237631,
+            9966492,
+            9973248,
+            9981839,
+            9981852
+          ],
+          "checkedAt": "2026-12-30T11:42:41+00:00",
+          "glassRefining": "1.20.1-1.20.4",
+          "glassRoutes": {
+            "9237428": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9237428#glass-refining",
+            "9237500": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9237500#glass-refining",
+            "9237631": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9237631#glass-refining",
+            "9860923": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9860923#glass-refining",
+            "9966492": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9966492#glass-refining",
+            "9973248": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9973248#glass-refining",
+            "9981839": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9981839#glass-refining",
+            "9981852": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9981852#glass-refining"
+          }
+        },
+        {
+          "id": 10736164,
+          "name": "Glass Refining 0.0.1 · World data pack · 1.19.2",
+          "filename": "carry-quarry-glass-refining-0.0.1-mc1.19.2.zip",
+          "channel": "Release",
+          "date": "2026-12-30T11:42:37+00:00",
+          "bytes": 1465,
+          "sha256": "a59838b2612dae281b982545ea6cc3be69a1434b1cf34f1ab4181d1aca900321",
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9860852,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/10736164",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/10736164",
+          "cdnUrl": "https://edge.forgecdn.net/files/10736/164/carry-quarry-glass-refining-0.0.1-mc1.19.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.19.2"
+          ],
+          "curseForgeGameVersions": [
+            "1.19.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.19.2",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9306071
+          ],
+          "checkedAt": "2026-12-30T11:42:37+00:00",
+          "glassRefining": "1.19.2",
+          "glassRoutes": {
+            "9306071": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9306071#glass-refining",
+            "9860852": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?glassFile=9860852#glass-refining"
+          }
+        },
         {
           "id": 10730836,
           "name": "Seed Nursery 0.0.1 · World data pack · 1.21 to 1.21.1",
@@ -1750,7 +2128,8 @@
           "optionalRopeLadderId": 10726084,
           "optionalQuarryRecoveryId": 10729166,
           "optionalNurseryPackId": 10730836,
-          "optionalPackId": 9965246
+          "optionalPackId": 9965246,
+          "optionalGlassRefiningId": 10736168
         },
         {
           "id": 10023649,
@@ -1867,7 +2246,8 @@
           "optionalQuarryPigmentsId": 10721966,
           "optionalRopeLadderId": 10726084,
           "optionalQuarryRecoveryId": 10729166,
-          "optionalNurseryPackId": 10730836
+          "optionalNurseryPackId": 10730836,
+          "optionalGlassRefiningId": 10736168
         },
         {
           "id": 9987413,
@@ -1947,7 +2327,8 @@
           "optionalQuarryPigmentsId": 10721967,
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
-          "optionalNurseryPackId": 10730835
+          "optionalNurseryPackId": 10730835,
+          "optionalGlassRefiningId": 10736169
         },
         {
           "id": 9987293,
@@ -2027,7 +2408,8 @@
           "optionalQuarryPigmentsId": 10721967,
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
-          "optionalNurseryPackId": 10730835
+          "optionalNurseryPackId": 10730835,
+          "optionalGlassRefiningId": 10736169
         },
         {
           "id": 9982102,
@@ -2136,7 +2518,8 @@
           "optionalQuarryPigmentsId": 10721966,
           "optionalRopeLadderId": 10726084,
           "optionalQuarryRecoveryId": 10729166,
-          "optionalNurseryPackId": 10730836
+          "optionalNurseryPackId": 10730836,
+          "optionalGlassRefiningId": 10736168
         },
         {
           "id": 9982076,
@@ -2189,7 +2572,8 @@
           "optionalQuarryPigmentsId": 10721966,
           "optionalRopeLadderId": 10726084,
           "optionalQuarryRecoveryId": 10729166,
-          "optionalNurseryPackId": 10730836
+          "optionalNurseryPackId": 10730836,
+          "optionalGlassRefiningId": 10736168
         },
         {
           "id": 9981873,
@@ -2298,7 +2682,8 @@
           "optionalQuarryPigmentsId": 10721964,
           "optionalRopeLadderId": 10726086,
           "optionalQuarryRecoveryId": 10729163,
-          "optionalNurseryPackId": 10730833
+          "optionalNurseryPackId": 10730833,
+          "optionalGlassRefiningId": 10736167
         },
         {
           "id": 9981839,
@@ -2351,7 +2736,8 @@
           "optionalQuarryPigmentsId": 10721964,
           "optionalRopeLadderId": 10726086,
           "optionalQuarryRecoveryId": 10729163,
-          "optionalNurseryPackId": 10730833
+          "optionalNurseryPackId": 10730833,
+          "optionalGlassRefiningId": 10736167
         },
         {
           "id": 9980067,
@@ -2431,7 +2817,8 @@
           "optionalQuarryPigmentsId": 10721967,
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
-          "optionalNurseryPackId": 10730835
+          "optionalNurseryPackId": 10730835,
+          "optionalGlassRefiningId": 10736169
         },
         {
           "id": 9980026,
@@ -2539,7 +2926,8 @@
           "optionalQuarryPigmentsId": 10721967,
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
-          "optionalNurseryPackId": 10730835
+          "optionalNurseryPackId": 10730835,
+          "optionalGlassRefiningId": 10736169
         },
         {
           "id": 9980008,
@@ -2591,7 +2979,8 @@
           "optionalQuarryPigmentsId": 10721967,
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
-          "optionalNurseryPackId": 10730835
+          "optionalNurseryPackId": 10730835,
+          "optionalGlassRefiningId": 10736169
         },
         {
           "id": 9979317,
@@ -2671,7 +3060,8 @@
           "optionalQuarryPigmentsId": 10721967,
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
-          "optionalNurseryPackId": 10730835
+          "optionalNurseryPackId": 10730835,
+          "optionalGlassRefiningId": 10736169
         },
         {
           "id": 9974275,
@@ -2740,7 +3130,8 @@
           "optionalQuarryPigmentsId": 10721966,
           "optionalRopeLadderId": 10726084,
           "optionalQuarryRecoveryId": 10729166,
-          "optionalNurseryPackId": 10730836
+          "optionalNurseryPackId": 10730836,
+          "optionalGlassRefiningId": 10736168
         },
         {
           "id": 9973412,
@@ -2809,7 +3200,8 @@
           "optionalQuarryPigmentsId": 10721964,
           "optionalRopeLadderId": 10726086,
           "optionalQuarryRecoveryId": 10729163,
-          "optionalNurseryPackId": 10730833
+          "optionalNurseryPackId": 10730833,
+          "optionalGlassRefiningId": 10736167
         },
         {
           "id": 9966500,
@@ -2887,7 +3279,8 @@
           "optionalQuarryPigmentsId": 10721964,
           "optionalRopeLadderId": 10726086,
           "optionalQuarryRecoveryId": 10729163,
-          "optionalNurseryPackId": 10730833
+          "optionalNurseryPackId": 10730833,
+          "optionalGlassRefiningId": 10736167
         },
         {
           "id": 9965649,
@@ -3489,7 +3882,8 @@
           "optionalQuarryPigmentsId": 10721964,
           "optionalRopeLadderId": 10726086,
           "optionalQuarryRecoveryId": 10729163,
-          "optionalNurseryPackId": 10730833
+          "optionalNurseryPackId": 10730833,
+          "optionalGlassRefiningId": 10736167
         },
         {
           "id": 9860852,
@@ -3538,7 +3932,8 @@
           "optionalQuarryPigmentsId": 10721956,
           "optionalRopeLadderId": 10726087,
           "optionalQuarryRecoveryId": 10729167,
-          "optionalNurseryPackId": 10730834
+          "optionalNurseryPackId": 10730834,
+          "optionalGlassRefiningId": 10736164
         },
         {
           "id": 9857299,
@@ -3587,7 +3982,8 @@
           "optionalQuarryPigmentsId": 10721967,
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
-          "optionalNurseryPackId": 10730835
+          "optionalNurseryPackId": 10730835,
+          "optionalGlassRefiningId": 10736169
         },
         {
           "id": 9856757,
@@ -3631,7 +4027,8 @@
           "optionalQuarryPigmentsId": 10721966,
           "optionalRopeLadderId": 10726084,
           "optionalQuarryRecoveryId": 10729166,
-          "optionalNurseryPackId": 10730836
+          "optionalNurseryPackId": 10730836,
+          "optionalGlassRefiningId": 10736168
         },
         {
           "id": 9856531,
@@ -3680,7 +4077,8 @@
           "optionalQuarryPigmentsId": 10721967,
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
-          "optionalNurseryPackId": 10730835
+          "optionalNurseryPackId": 10730835,
+          "optionalGlassRefiningId": 10736169
         },
         {
           "id": 9306071,
@@ -3724,7 +4122,8 @@
           "optionalRopeLadderId": 10726087,
           "optionalQuarryRecoveryId": 10729167,
           "optionalNurseryPackId": 10730834,
-          "optionalPackId": 9965545
+          "optionalPackId": 9965545,
+          "optionalGlassRefiningId": 10736164
         },
         {
           "id": 9237631,
@@ -3768,7 +4167,8 @@
           "optionalRopeLadderId": 10726086,
           "optionalQuarryRecoveryId": 10729163,
           "optionalNurseryPackId": 10730833,
-          "optionalPackId": 9965245
+          "optionalPackId": 9965245,
+          "optionalGlassRefiningId": 10736167
         },
         {
           "id": 9237500,
@@ -3818,7 +4218,8 @@
           "optionalQuarryPigmentsId": 10721964,
           "optionalRopeLadderId": 10726086,
           "optionalQuarryRecoveryId": 10729163,
-          "optionalNurseryPackId": 10730833
+          "optionalNurseryPackId": 10730833,
+          "optionalGlassRefiningId": 10736167
         },
         {
           "id": 9237428,
@@ -3868,7 +4269,8 @@
           "optionalQuarryPigmentsId": 10721964,
           "optionalRopeLadderId": 10726086,
           "optionalQuarryRecoveryId": 10729163,
-          "optionalNurseryPackId": 10730833
+          "optionalNurseryPackId": 10730833,
+          "optionalGlassRefiningId": 10736167
         },
         {
           "id": 9205319,
@@ -3912,7 +4314,8 @@
           "optionalQuarryPigmentsId": 10721966,
           "optionalRopeLadderId": 10726084,
           "optionalQuarryRecoveryId": 10729166,
-          "optionalNurseryPackId": 10730836
+          "optionalNurseryPackId": 10730836,
+          "optionalGlassRefiningId": 10736168
         },
         {
           "id": 9205151,
@@ -3956,7 +4359,8 @@
           "optionalRopeLadderId": 10726084,
           "optionalQuarryRecoveryId": 10729166,
           "optionalNurseryPackId": 10730836,
-          "optionalPackId": 9965246
+          "optionalPackId": 9965246,
+          "optionalGlassRefiningId": 10736168
         },
         {
           "id": 9170782,
@@ -4000,7 +4404,8 @@
           "optionalQuarryPigmentsId": 10721967,
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
-          "optionalNurseryPackId": 10730835
+          "optionalNurseryPackId": 10730835,
+          "optionalGlassRefiningId": 10736169
         },
         {
           "id": 9156518,
@@ -4044,7 +4449,8 @@
           "optionalQuarryPigmentsId": 10721967,
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
-          "optionalNurseryPackId": 10730835
+          "optionalNurseryPackId": 10730835,
+          "optionalGlassRefiningId": 10736169
         },
         {
           "id": 9156206,
@@ -4088,7 +4494,8 @@
           "optionalQuarryPigmentsId": 10721967,
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
-          "optionalNurseryPackId": 10730835
+          "optionalNurseryPackId": 10730835,
+          "optionalGlassRefiningId": 10736169
         },
         {
           "id": 9156195,
@@ -4132,7 +4539,8 @@
           "optionalQuarryPigmentsId": 10721967,
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
-          "optionalNurseryPackId": 10730835
+          "optionalNurseryPackId": 10730835,
+          "optionalGlassRefiningId": 10736169
         },
         {
           "id": 9156186,
@@ -4176,7 +4584,8 @@
           "optionalQuarryPigmentsId": 10721967,
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
-          "optionalNurseryPackId": 10730835
+          "optionalNurseryPackId": 10730835,
+          "optionalGlassRefiningId": 10736169
         },
         {
           "id": 9156177,
@@ -4220,7 +4629,8 @@
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
           "optionalNurseryPackId": 10730835,
-          "optionalPackId": 9965649
+          "optionalPackId": 9965649,
+          "optionalGlassRefiningId": 10736169
         },
         {
           "id": 9156169,
@@ -4264,7 +4674,8 @@
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
           "optionalNurseryPackId": 10730835,
-          "optionalPackId": 9965247
+          "optionalPackId": 9965247,
+          "optionalGlassRefiningId": 10736169
         },
         {
           "id": 9130274,
@@ -4308,7 +4719,8 @@
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
           "optionalNurseryPackId": 10730835,
-          "optionalPackId": 9965247
+          "optionalPackId": 9965247,
+          "optionalGlassRefiningId": 10736169
         },
         {
           "id": 9130117,
@@ -4352,7 +4764,8 @@
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
           "optionalNurseryPackId": 10730835,
-          "optionalPackId": 9965647
+          "optionalPackId": 9965647,
+          "optionalGlassRefiningId": 10736169
         },
         {
           "id": 9130056,
@@ -4396,7 +4809,8 @@
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
           "optionalNurseryPackId": 10730835,
-          "optionalPackId": 9965647
+          "optionalPackId": 9965647,
+          "optionalGlassRefiningId": 10736169
         },
         {
           "id": 9129933,
@@ -4440,7 +4854,8 @@
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
           "optionalNurseryPackId": 10730835,
-          "optionalPackId": 9965600
+          "optionalPackId": 9965600,
+          "optionalGlassRefiningId": 10736169
         },
         {
           "id": 9129328,
@@ -4484,7 +4899,8 @@
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
           "optionalNurseryPackId": 10730835,
-          "optionalPackId": 9965649
+          "optionalPackId": 9965649,
+          "optionalGlassRefiningId": 10736169
         },
         {
           "id": 9128694,
@@ -4528,7 +4944,8 @@
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
           "optionalNurseryPackId": 10730835,
-          "optionalPackId": 9965247
+          "optionalPackId": 9965247,
+          "optionalGlassRefiningId": 10736169
         },
         {
           "id": 9025143,
@@ -4571,7 +4988,8 @@
           "optionalRopeLadderId": 10726088,
           "optionalQuarryRecoveryId": 10729165,
           "optionalNurseryPackId": 10730835,
-          "optionalPackId": 9965247
+          "optionalPackId": 9965247,
+          "optionalGlassRefiningId": 10736169
         }
       ]
     },

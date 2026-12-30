@@ -77,10 +77,10 @@ async function lists(jar,p,l,wrong){
   for(const server of [false,true]){
     if(server)get('host').click();
     A(!get('world-extras').open&&!get('world-extras').hidden);
-    A.deepEqual(sorted(rows('world-list')),sorted([l.id,p.id,jar.optionalRopeLadderId,jar.optionalQuarryRecoveryId,jar.optionalNurseryPackId]));
+    A.deepEqual(sorted(rows('world-list')),sorted([l.id,p.id,jar.optionalRopeLadderId,jar.optionalQuarryRecoveryId,jar.optionalNurseryPackId,jar.optionalGlassRefiningId]));
     A.deepEqual(rows('extra-list'),server?[]:plan.builds[jar.id].optional);
     A(rows('required').includes(jar.id)&&!rows('required').some(id=>plan.dataPacks[id]));
-    A(get('plan-status').textContent.includes((5+rows('extra-list').length)+' optional.'));
+    A(get('plan-status').textContent.includes((6+rows('extra-list').length)+' optional.'));
     const note=get('world-list').querySelector('[data-file="'+p.id+'"]');
     A(note.textContent.includes('datapacks/')&&note.textContent.includes('untested'));
     A(note.textContent.includes(server?'administrator':'world host'));
@@ -191,10 +191,10 @@ async function run(){
     }
     A(dialog.open&&get('pick-both').hidden&&get('pick-one').href===jar.downloadUrl);
     const details=[...dialog.querySelectorAll('details.pick-world')];
-    A.equal(details.length,5);
+    A.equal(details.length,6);
     A(details.every(el=>!el.open&&el.textContent.includes('world host')&&el.textContent.includes('datapacks/')));
     const links=details.map(el=>el.querySelector('a').href);
-    A.deepEqual(links.sort(),[p.downloadUrl,l.downloadUrl,byID[jar.optionalRopeLadderId].downloadUrl,byID[jar.optionalQuarryRecoveryId].downloadUrl,byID[jar.optionalNurseryPackId].downloadUrl].sort());
+    A.deepEqual(links.sort(),[p.downloadUrl,l.downloadUrl,byID[jar.optionalRopeLadderId].downloadUrl,byID[jar.optionalQuarryRecoveryId].downloadUrl,byID[jar.optionalNurseryPackId].downloadUrl,byID[jar.optionalGlassRefiningId].downloadUrl].sort());
     A.deepEqual(sorted([...dialog.querySelectorAll('.pick-extras a')].map(a=>+a.href.split('/').pop())),sorted(plan.builds[n].optional));
     visit(p.id,game,loader);
     A(!dialog.open&&!jump.hidden&&button.disabled&&jump.hash==='#file-'+p.id&&!get('file-'+p.id).hidden);

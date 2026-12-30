@@ -237,19 +237,25 @@ function examine(w, game, loader, keys, side) {
       totals.copied++;
       continue;
     }
-    if (['#seed-nursery','#quarry-recovery','#cinder-relics'].includes(url.hash)) {
-      const nursery=url.hash==='#seed-nursery', world=nursery||url.hash==='#quarry-recovery', key=world?'carry-quarry':'cinder-tyrant';
+    if (['#glass-refining','#seed-nursery','#quarry-recovery','#cinder-relics'].includes(url.hash)) {
+      const glass=url.hash==='#glass-refining', nursery=url.hash==='#seed-nursery', world=glass||nursery||url.hash==='#quarry-recovery', key=world?'carry-quarry':'cinder-tyrant';
       const file=row[key];
       assert(chosen.includes(key));
       assert.equal(url.pathname,'/mods/'+key+'/');
-      assert.deepEqual([...q],[[nursery?'nurseryFile':world?'recoveryFile':'relicFile',String(file)]]);
+      assert.deepEqual([...q],[[glass?'glassFile':nursery?'nurseryFile':world?'recoveryFile':'relicFile',String(file)]]);
       if (!world) assert.equal(side,'player');
       assert(link.closest(world?'#world-list':'#extra-list'));
       const pack=(world?data.dataPacks:data.extras)[link.closest('[data-file]').dataset.file];
-      assert.equal((nursery?pack.nurseryRoutes:world?pack.recoveryRoutes:pack.relicRoutes)[file],url.href);
+      assert.equal((glass?pack.glassRoutes:nursery?pack.nurseryRoutes:world?pack.recoveryRoutes:pack.relicRoutes)[file],url.href);
       if (wiki) {
         const text=fs.readFileSync(path.join(wiki,url.pathname,'index.html'),'utf8');
         assert(text.includes('id="'+url.hash.slice(1)+'"'),url.href);
+        if (glass) {
+          const info=JSON.parse(text.split('id="gf-data">')[1].split('</script>')[0]);
+          assert.equal(info.files[file].pack,pack.id);
+          assert.equal(info.packs[pack.id].download,pack.url);
+          totals.wiki++;totals.copied++;continue;
+        }
         const info=JSON.parse(fs.readFileSync(path.join(wiki,'assets',nursery?'nursery-files.json':world?'recovery-files.json':'relics-files.json')));
         assert(info.files.some(f=>f.id===file),url.href);
         totals.wiki++;

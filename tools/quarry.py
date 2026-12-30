@@ -29,19 +29,31 @@ def build(plan, index, site):
             if plan['rows'][game+'|'+loader]['carry-quarry']!=n:
                 raise ValueError('Check Carry & Quarry platform for '+str(n))
             install='/install/?'+site['urlencode'](dict(game=game,loader=loader,mods='carry-quarry'))+'#downloads'
-        files.append(dict(id=n,game=game,loader=loader,channel=f['channel'],current=n in current,
+        # Keep the optional world recipe separate from the published JAR data.
+        glass=plan['dataPacks'][f['optionalGlassRefiningId']]
+        if glass['title']!='Glass Refining' or n not in glass['companions']:
+            raise ValueError(f'Check Glass Refining for #{n}')
+        route=glass['glassRoutes'][str(n)]
+        files.append(dict(id=n,glassPack=glass['url'],glassGuide=route,game=game,loader=loader,channel=f['channel'],current=n in current,
                           name=f['filename'],url=f['pageUrl'],install=install,book=book['books'][str(n)]))
         notes[n]=(f'<p class="requirements"><a data-quarry-book="{n}" href="{ROUTE}?file={n}">'
                   'Find recipes and count materials for this file</a> · '
                   f'<a data-quarry-trip="{n}" href="{ROUTE}trip/?file={n}">Packing list</a></p>')
     document={k:book[k]for k in ('names','sets','icons')}
     document['files']=files
-    data=json.dumps(document,separators=(',',':'),ensure_ascii=False)
+
     # Restrict the smelting estimates to the reviewed recipe and release set.
     for recipes in book['sets'].values():
         if recipes.get('amorphous_impurity')!=dict(kind='chance',out='carryandquarry:amorphous_impurity',
                                                  slots=['carryandquarry:glass_shard'],yieldCount=0):
             raise ValueError('Recheck the Glass Shard recipe before enabling estimates.')
+        if 'glass_refining' in recipes or any('carryandquarry:amorphous_impurity' in r['slots'] for r in recipes.values()):
+            raise ValueError('Review optional Amorphous Impurity crafting before changing its dependencies.')
+        ring=['carryandquarry:glass_shard']*9
+        ring[4]='carryandquarry:oxidizer_reagent'
+        recipes['glass_refining']=dict(kind='crafting_shaped',out='carryandquarry:amorphous_impurity',
+                                       slots=ring,yieldCount=1,optional='Glass Refining')
+    data=json.dumps(document,separators=(',',':'),ensure_ascii=False)
     odds=(ROOT/'tools/shard-plan.html').read_text(encoding='utf-8')
     extras=(f'<link rel="stylesheet" href="/assets/shard-plan.css?v={digest("assets/shard-plan.css")[:12]}">'
             f'<script defer src="/assets/shard-odds.js?v={digest("assets/shard-odds.js")[:12]}"></script>'

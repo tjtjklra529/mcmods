@@ -467,6 +467,12 @@ BLUEPRINT_GUIDE = WIKI + "/mods/grand-workshop/#workshop-blueprints"
 LIMESTONE_GUIDE = WIKI + "/mods/carry-quarry/#limestone-restoration"
 PIGMENTS_GUIDE = WIKI + "/mods/carry-quarry/#quarry-pigments"
 ROPE_GUIDE = WIKI + "/mods/carry-quarry/#rope-ladder-fix"
+GLASS_GUIDE = WIKI + "/mods/carry-quarry/#glass-refining"
+GLASS_HINT = ("Surround one Oxidizer Reagent with eight Glass Shards in a crafting table for one Amorphous Impurity. "
+              "The furnace still rolls at 0.1% per shard. The world host backs up the save and puts one matching ZIP, "
+              "still closed, in the world’s datapacks/ folder. Joining players skip this ZIP. Checked offline. In-game crafting is untested.")
+
+
 NURSERY_GUIDE = WIKI + "/mods/carry-quarry/#seed-nursery"
 
 
@@ -1875,6 +1881,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         search += " mining levels tools pickaxes swords daggers weapons"
     if f.get("ashesBackground"):
         search += " obsidian background"
+    if f.get("glassRefining"):
+        search += " amorphous impurity glass shards oxidizer reagent furnace concrete"
     if f.get("seedNursery"):
         search += " ancient seed bone meal spore blossom small dripleaf lily pad"
         if f["seedNursery"] != "1.19.2":
@@ -2000,6 +2008,14 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         assert f["id"] in {world_pack["parentId"], *world_pack["compatibleModFileIds"]}
         pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Pyrite Armor</a> · '
                       f'Optional world data pack for the host. <a href="{ARMOR_GUIDE}">Four recipes and host setup</a></p>')
+    if glass_id := f.get("optionalGlassRefiningId"):
+        owner, world_pack = file_index[glass_id]
+        assert owner["id"] == file_owner["id"] == 1720494 and world_pack["glassRefining"]
+        assert role == "Primary" and world_pack["role"] == "Data pack"
+        assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
+        setup = world_pack["glassRoutes"][str(f["id"])]
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Glass Refining</a> · '
+                      f'Optional data pack for the world host. <a href="{h(setup)}">Compare crafting and smelting</a></p>')
     if nursery_id := f.get("optionalNurseryPackId"):
         owner, world_pack = file_index[nursery_id]
         assert owner["id"] == file_owner["id"] == 1720494 and world_pack["seedNursery"]
@@ -2154,6 +2170,14 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         jar_links = ", ".join(f'<a href="{local_route(file_owner)}#file-{n}">{h(file_index[n][1]["gameVersions"][0])} #{n}</a>' for n in matched)
         pack_link += (f'<p>{h(ASHES_HINT)}</p><p>Use only with these Fabric files · {jar_links}. '
                       f'CurseForge lists {h(listed)}. <a href="{ASHES_GUIDE}">Check your JAR and installation steps</a></p>')
+    elif role == "Data pack" and f.get("glassRefining"):
+        assert file_owner["id"] == 1720494
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        listed = " / ".join(f["curseForgeLoaders"]) + " " + ", ".join(f["curseForgeGameVersions"])
+        pack_link += (f'<p>{h(GLASS_HINT)}</p><p>Keep Carry &amp; Quarry installed. CurseForge lists {h(listed)}. '
+                      'Use the game and loader combinations above to choose a file. '
+                      f'<a href="{GLASS_GUIDE}">Compare crafting and smelting</a></p>')
     elif role == "Data pack" and f.get("seedNursery"):
         assert file_owner["id"] == 1720494
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
