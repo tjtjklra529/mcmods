@@ -210,7 +210,7 @@ def natural(value):
 
 def version_pairs(file):
     if "staticPlatforms" in file:
-        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("hudOutlines") or file.get("porterFieldCase") or file.get("deepClusters") or file.get("toolMarks") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup") or file.get("climbJoinery") or file.get("glassTurningNames") or file.get("paintedIcons") or file.get("chimneyCaps") or file.get("workshopLabels") or file.get("cinderCalls") or file.get("cinderRelics") or file.get("floorMarkerArrows")))) or "testedPlatforms" in file:
+        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("hudOutlines") or file.get("porterFieldCase") or file.get("deepClusters") or file.get("toolMarks") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup") or file.get("climbJoinery") or file.get("glassTurningNames") or file.get("waterRepair") or file.get("paintedIcons") or file.get("chimneyCaps") or file.get("workshopLabels") or file.get("cinderCalls") or file.get("cinderRelics") or file.get("floorMarkerArrows")))) or "testedPlatforms" in file:
             raise ValueError(f'Check static platform evidence on {file["id"]}')
         return file["staticPlatforms"]
     if file.get("waterNames"):
@@ -713,6 +713,8 @@ def home_file_search(projects):
     data = dict(roles=list(roles), platforms=list(platforms), projects=owners)
     data["trapFiles"] = {str(n): trap_woods(f["trappedChests"]).lower() for n, (_, f) in file_index.items() if f.get("trappedChests")}
     data["glazingFiles"] = [n for n, (_, f) in file_index.items() if f.get("glassTurning")]
+    data["waterRepairFiles"] = {n: [f["parentId"], *f["compatibleModFileIds"]]
+                                 for n, (_, f) in file_index.items() if f.get("waterRepair")}
     data["glazingNamesFiles"] = [n for n, (_, f) in file_index.items() if f.get("glassTurningNames")]
     data["paintedFiles"] = [n for n, (_, f) in file_index.items() if f.get("paintedCopper")]
     data["distinctFiles"] = [n for n, (_, f) in file_index.items() if f.get("distinctRecipes")]
@@ -738,6 +740,10 @@ def home_pack_search(projects):
             names.append(title)
         water_notice = ("<p>For 1.21.1, only older files #9350471, #9364937 and #9424218 need this ZIP. "
                         "File #9859202 already includes the names.</p>") if file.get("waterNames") else ""
+        if file.get("waterRepair"):
+            names.append("colored water repair buckets missing models English names particles earlier files")
+            water_notice = ('<p>For 16 earlier IDEAS files only. Skip this ZIP with current builds. '
+                            f'<a href="{WIKI}/mods/ideas-workshop/#bottle-and-dye-picker">Check your JAR number</a></p>')
         if file.get("workshopLabels"):
             names.append("Garden Courts Shutters English names translations Complete client pergola post trellis panel twin rails window frame box capped tall open")
         if file.get("workshopGermanNames"):
@@ -2016,6 +2022,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         search += " vertical horizontal slab slabs stained maroon navy beige mint peach lavender olive aconite"
         if f.get("glassTurningNames"):
             search += " english labels"
+    if f.get("waterRepair"):
+        search += " colored water repair buckets missing models English names particles earlier files".lower()
     if f.get("paintedIcons"):
         search += " inventory icons missing models architectural panel corner"
     if f.get("paintedCopper"):
@@ -2638,6 +2646,31 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         pack_link += (f'<p>{h(GLAZING_NAMES_HINT)} Keep it in <code>resourcepacks/</code> and off the server.</p>'
                       f'<p>CurseForge lists Fabric {h(listed)}. Other matches come from file checks. Appearance in Minecraft is untested. '
                       f'<a href="{GLAZING_GUIDE}">See the eight names and setup</a></p>')
+    if water_zip := f.get("optionalWaterRepairPackId"):
+        parent, art=file_index[water_zip]
+        assert parent["id"]==file_owner["id"]==1699936 and art["role"]=="Resource pack"
+        route=art["waterRepairRoutes"][str(f["id"])]
+        pack_link += (f'<p><a href="{url(art["downloadUrl"])}">Colored Water Repair</a> · Optional client ZIP for this earlier JAR. '
+                      f'Keep the mod installed. Use this instead of Colored Water Names. '
+                      f'<a href="{h(route)}">Check water fixes for #{f["id"]}</a></p>')
+        replacement={9425450:9859149,9425462:9858754}.get(f["id"])
+        if replacement:
+            _, newer=file_index[replacement]
+            assert newer["gameVersions"]==games and newer["role"]=="Primary"
+            pack_link += (f'<p>Prefer to update? <a href="{local_route(file_owner)}#file-{replacement}">#{replacement} for {games[0]}</a> '
+                          'already includes these fixes with the same code and data. Back up the world and test a copy first. '
+                          'Replace the old JAR on both sides and skip the repair ZIP.</p>')
+    if f.get("waterRepair"):
+        parent_link=parent_link.replace("Parent release ·","Attached on CurseForge to ·")
+        ids=[f["parentId"], *f["compatibleModFileIds"]]
+        links=", ".join(f'<a href="{local_route(file_owner)}#file-{n}">{h(file_index[n][1]["gameVersions"][0])} #{n}</a>'
+                       for n in sorted(ids,key=lambda i:(natural(file_index[i][1]["gameVersions"][0]),i)))
+        compatibility=f'<p>Earlier Fabric files only · {links}</p>'
+        pack_link += ('<p>Restores 48 English names and fills missing bucket and water models on the affected files. '
+                      'Keep your matching IDEAS JAR installed. Put this unopened ZIP in your client’s <code>resourcepacks/</code> folder. '
+                      'Enable it above IDEAS. Disable Colored Water Names. Leave this ZIP off the server.</p>'
+                      '<p>Skip this repair on current releases. CurseForge lists Fabric 26.3. Other matches come from file checks. '
+                      f'In-game appearance is untested. <a href="{WIKI}/mods/ideas-workshop/#bottle-and-dye-picker">Check your JAR number</a></p>')
     if icons := f.get("paintedIconsPackId"):
         parent, art=file_index[icons]
         assert parent["id"]==file_owner["id"]==1699936 and art["role"]=="Resource pack"

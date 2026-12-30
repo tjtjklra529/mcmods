@@ -169,6 +169,10 @@
     if (!f.blocked) nav.append(link('CurseForge',f.url));
     if (!f.older) nav.append(link('Planner',browse(f)));
     else nav.append(link('See #'+f.latest,cardID(files.get(String(f.latest)))));
+    if (f.waterRepair) {
+      nav.append(link('Colored Water Repair ZIP',f.waterRepairURL),link('Water fixes for #'+f.id,f.waterRepairGuide));
+      summary.append(el('p','Keep your JAR installed. Enable the optional repair ZIP above IDEAS on your client. Disable Colored Water Names.'));
+    }
     if (f.distinctGuide) {
       const label=preview.checked?'Distinct Recipes · '+info.distinct.games[f.game].length+' changes':'Distinct Recipes setup';
       nav.append(link(label,f.distinctGuide));

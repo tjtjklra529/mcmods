@@ -64,6 +64,10 @@ def build(plan,index,site):
         addon=plan['dataPacks'][pack]
         assert n in addon['companions'] and f['game'] in addon['games']
         f.update(paintedGuide=addon['paintedRoutes'][str(n)],paintedPack=pack,paintedURL=addon['url'])
+        if repair:=records[n].get('optionalWaterRepairPackId'):
+            extra=plan['extras'][repair]
+            assert f['older'] and n in extra['companions'] and not f.get('waterPack')
+            f.update(waterRepair=repair,waterRepairGuide=extra['waterRepairRoutes'][str(n)],waterRepairURL=extra['url'])
         if icon:=records[n].get('paintedIconsPackId'):
             extra=plan['extras'][icon]
             f.update(paintedIcon=icon,paintedIconGuide=extra['paintedIconRoutes'][str(n)],paintedIconURL=extra['url'])

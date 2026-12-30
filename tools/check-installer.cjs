@@ -16,7 +16,7 @@ const sorted = a => [...new Set(a)].sort((a,b) => a-b);
 const all = Object.entries(data.rows);
 assert.equal(all.length,143);
 assert.equal(data.games.length,129);
-assert.equal(Object.keys(data.pins).length,456);
+assert.equal(Object.keys(data.pins).length,457);
 const shared = {'1.20.1':8784061,'1.21.1':8786256,'26.2':8913446,'26.3':9078180};
 let passed = 0, overlap = 0, merged = 0, missing = 0;
 for (const [platform,options] of all) {
@@ -193,6 +193,6 @@ async function exercise() {
   assert.equal(t.one('#progress').textContent+t.one('#results').textContent,'');
   t.close();
   browse();
-  console.log(JSON.stringify({passed,overlap,merged,missing,pins:456,dom:true}));
+  console.log(JSON.stringify({passed,overlap,merged,missing,pins:457,dom:true}));
 }
 exercise().catch(error => {console.error(error);process.exitCode=1;});

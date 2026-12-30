@@ -80,7 +80,7 @@ for (const [id, file] of index) {
     }
   }
 }
-assert.deepEqual([index.size,pairs,legacy],[677,550,9]);
+assert.deepEqual([index.size,pairs,legacy],[678,550,9]);
 const forge = analyze(exportFor([9975843],'1.21.1|Forge'));
 assert(forge.plan.english && forge.plan.autoCore);
 assert.deepEqual(forge.plan.mods.map(f => f.id),[10018941,9975843]);

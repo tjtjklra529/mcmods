@@ -533,6 +533,19 @@
         description.append(note);
       }
       description.append(details);
+      if (project.id === 1699936 && fileIndex.waterRepairFiles) {
+        const repair = fileIndex.waterRepairFiles[id];
+        const older = Object.values(fileIndex.waterRepairFiles).some(ids => ids.includes(id));
+        if (repair || older) {
+          const note = document.createElement('p');
+          const link = document.createElement('a');
+          const chapter = 'https://wiki.mcmods.esmp.app/mods/ideas-workshop/';
+          link.href = chapter + (older ? '?file=' + id : '') + '#bottle-and-dye-picker';
+          link.textContent = older ? 'Water fixes for this JAR' : 'Check your JAR number';
+          note.append(older ? 'Optional client repair available. ' : 'Only for 16 earlier IDEAS files. Skip on current builds. ',link);
+          description.append(note);
+        }
+      }
       row.append(description, download);
       list.append(row);
       shown.add(String(id));

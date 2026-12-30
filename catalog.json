@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T22:53:06+00:00",
+  "checkedAt": "2026-12-30T23:32:36+00:00",
   "counts": {
     "projects": 18,
-    "files": 936,
+    "files": 937,
     "primaryFiles": 613,
-    "additionalFiles": 323
+    "additionalFiles": 324
   },
   "projects": [
     {
@@ -45272,6 +45272,124 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/",
       "files": [
         {
+          "id": 10753637,
+          "name": "IDEAS Colored Water Repair 0.0.1 · Client resource pack for older builds",
+          "filename": "ideas-colored-water-repair-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-30T23:32:36+00:00",
+          "bytes": 36717,
+          "sha256": "b91b50e7642ed9b6dc5416f23da74ef84f0a0d71af3426dd2dbb2770e969187c",
+          "gameVersions": [
+            "1.21.4",
+            "1.21.6",
+            "1.21.11",
+            "26.1",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9425462,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10753637",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10753637",
+          "cdnUrl": "https://edge.forgecdn.net/files/10753/637/ideas-colored-water-repair-0.0.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 25",
+            "26.3"
+          ],
+          "curseForgeGameVersions": [
+            "26.3"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 25"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21.4",
+              "Fabric"
+            ],
+            [
+              "1.21.6",
+              "Fabric"
+            ],
+            [
+              "1.21.11",
+              "Fabric"
+            ],
+            [
+              "26.1",
+              "Fabric"
+            ],
+            [
+              "26.1.2",
+              "Fabric"
+            ],
+            [
+              "26.2",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9129820,
+            9130209,
+            9206160,
+            9306448,
+            9306512,
+            9306605,
+            9306658,
+            9319090,
+            9319105,
+            9319112,
+            9319128,
+            9319150,
+            9346881,
+            9347322,
+            9425450
+          ],
+          "checkedAt": "2026-12-30T23:32:36+00:00",
+          "waterRepair": "1.21.4-26.3",
+          "waterRepairRoutes": {
+            "9129820": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?file=9129820#bottle-and-dye-picker",
+            "9130209": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?file=9130209#bottle-and-dye-picker",
+            "9206160": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?file=9206160#bottle-and-dye-picker",
+            "9306448": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?file=9306448#bottle-and-dye-picker",
+            "9306512": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?file=9306512#bottle-and-dye-picker",
+            "9306605": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?file=9306605#bottle-and-dye-picker",
+            "9306658": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?file=9306658#bottle-and-dye-picker",
+            "9319090": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?file=9319090#bottle-and-dye-picker",
+            "9319105": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?file=9319105#bottle-and-dye-picker",
+            "9319112": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?file=9319112#bottle-and-dye-picker",
+            "9319128": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?file=9319128#bottle-and-dye-picker",
+            "9319150": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?file=9319150#bottle-and-dye-picker",
+            "9346881": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?file=9346881#bottle-and-dye-picker",
+            "9347322": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?file=9347322#bottle-and-dye-picker",
+            "9425450": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?file=9425450#bottle-and-dye-picker",
+            "9425462": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?file=9425462#bottle-and-dye-picker"
+          }
+        },
+        {
           "id": 10751154,
           "name": "IDEAS Trapped Chest Recovery 0.0.1 · World data pack · 1.21-1.21.1",
           "filename": "ideas-trapped-chest-recovery-0.0.1-mc1.21-1.21.1.zip",
@@ -48693,7 +48811,8 @@
           "optionalPaintedId": 10741930,
           "glazingNamesPackId": 10748059,
           "optionalGlazingId": 10748056,
-          "optionalTrapId": 10751153
+          "optionalTrapId": 10751153,
+          "optionalWaterRepairPackId": 10753637
         },
         {
           "id": 9425450,
@@ -48738,7 +48857,8 @@
           "optionalPaintedId": 10741930,
           "glazingNamesPackId": 10748059,
           "optionalGlazingId": 10748056,
-          "optionalTrapId": 10751152
+          "optionalTrapId": 10751152,
+          "optionalWaterRepairPackId": 10753637
         },
         {
           "id": 9425380,
@@ -49816,7 +49936,8 @@
           "optionalPaintedId": 10741930,
           "glazingNamesPackId": 10748059,
           "optionalGlazingId": 10748056,
-          "optionalTrapId": 10751152
+          "optionalTrapId": 10751152,
+          "optionalWaterRepairPackId": 10753637
         },
         {
           "id": 9346881,
@@ -49861,7 +49982,8 @@
           "optionalPaintedId": 10741930,
           "glazingNamesPackId": 10748059,
           "optionalGlazingId": 10748056,
-          "optionalTrapId": 10751152
+          "optionalTrapId": 10751152,
+          "optionalWaterRepairPackId": 10753637
         },
         {
           "id": 9319150,
@@ -49906,7 +50028,8 @@
           "optionalPaintedId": 10741930,
           "glazingNamesPackId": 10748059,
           "optionalGlazingId": 10748056,
-          "optionalTrapId": 10751153
+          "optionalTrapId": 10751153,
+          "optionalWaterRepairPackId": 10753637
         },
         {
           "id": 9319128,
@@ -49951,7 +50074,8 @@
           "optionalPaintedId": 10741930,
           "glazingNamesPackId": 10748059,
           "optionalGlazingId": 10748056,
-          "optionalTrapId": 10751152
+          "optionalTrapId": 10751152,
+          "optionalWaterRepairPackId": 10753637
         },
         {
           "id": 9319112,
@@ -49996,7 +50120,8 @@
           "optionalPaintedId": 10741930,
           "glazingNamesPackId": 10748059,
           "optionalGlazingId": 10748056,
-          "optionalTrapId": 10751152
+          "optionalTrapId": 10751152,
+          "optionalWaterRepairPackId": 10753637
         },
         {
           "id": 9319105,
@@ -50041,7 +50166,8 @@
           "optionalPaintedId": 10741930,
           "glazingNamesPackId": 10748059,
           "optionalGlazingId": 10748056,
-          "optionalTrapId": 10751152
+          "optionalTrapId": 10751152,
+          "optionalWaterRepairPackId": 10753637
         },
         {
           "id": 9319090,
@@ -50086,7 +50212,8 @@
           "optionalPaintedId": 10741930,
           "glazingNamesPackId": 10748059,
           "optionalGlazingId": 10748056,
-          "optionalTrapId": 10751152
+          "optionalTrapId": 10751152,
+          "optionalWaterRepairPackId": 10753637
         },
         {
           "id": 9306658,
@@ -50131,7 +50258,8 @@
           "optionalPaintedId": 10741930,
           "glazingNamesPackId": 10748059,
           "optionalGlazingId": 10748056,
-          "optionalTrapId": 10751152
+          "optionalTrapId": 10751152,
+          "optionalWaterRepairPackId": 10753637
         },
         {
           "id": 9306605,
@@ -50176,7 +50304,8 @@
           "optionalPaintedId": 10741930,
           "glazingNamesPackId": 10748059,
           "optionalGlazingId": 10748056,
-          "optionalTrapId": 10751153
+          "optionalTrapId": 10751153,
+          "optionalWaterRepairPackId": 10753637
         },
         {
           "id": 9306512,
@@ -50221,7 +50350,8 @@
           "optionalPaintedId": 10741930,
           "glazingNamesPackId": 10748059,
           "optionalGlazingId": 10748056,
-          "optionalTrapId": 10751152
+          "optionalTrapId": 10751152,
+          "optionalWaterRepairPackId": 10753637
         },
         {
           "id": 9306448,
@@ -50266,7 +50396,8 @@
           "optionalPaintedId": 10741930,
           "glazingNamesPackId": 10748059,
           "optionalGlazingId": 10748056,
-          "optionalTrapId": 10751152
+          "optionalTrapId": 10751152,
+          "optionalWaterRepairPackId": 10753637
         },
         {
           "id": 9206160,
@@ -50312,7 +50443,8 @@
           "paintedIconsPackId": 10741988,
           "glazingNamesPackId": 10748059,
           "optionalGlazingId": 10748056,
-          "optionalTrapId": 10751152
+          "optionalTrapId": 10751152,
+          "optionalWaterRepairPackId": 10753637
         },
         {
           "id": 9130209,
@@ -50358,7 +50490,8 @@
           "paintedIconsPackId": 10741988,
           "glazingNamesPackId": 10748059,
           "optionalGlazingId": 10748056,
-          "optionalTrapId": 10751153
+          "optionalTrapId": 10751153,
+          "optionalWaterRepairPackId": 10753637
         },
         {
           "id": 9129820,
@@ -50404,7 +50537,8 @@
           "paintedIconsPackId": 10741988,
           "glazingNamesPackId": 10748059,
           "optionalGlazingId": 10748056,
-          "optionalTrapId": 10751153
+          "optionalTrapId": 10751153,
+          "optionalWaterRepairPackId": 10753637
         },
         {
           "id": 9039426,

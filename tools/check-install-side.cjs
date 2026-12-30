@@ -88,7 +88,10 @@ assert.deepEqual(sorted(seen),sorted(Object.keys(builds).map(Number).filter(n =>
 // Historical-only packs stay outside every current player and server plan.
 const packIds = Object.keys(data.extras).map(Number);
 const pastPacks = packIds.filter(n => !data.extras[n].companions.some(i => data.builds[i]));
-assert.deepEqual(sorted(pastPacks),[9978051,10741988]);
+const repairs = packIds.filter(n=>data.extras[n].waterRepairRoutes);
+assert.equal(repairs.length,1);
+assert.deepEqual(sorted(pastPacks),sorted([9978051,10741988,repairs[0]]));
+assert.deepEqual(data.extras[repairs[0]].companions,[9129820,9130209,9206160,9306448,9306512,9306605,9306658,9319090,9319105,9319112,9319128,9319150,9346881,9347322,9425450,9425462]);
 assert.deepEqual(data.extras[9978051].companions,[9969179]);
 assert.deepEqual(data.extras[10741988].companions,[9129820,9130209,9206160]);
 for(const id of data.extras[10741988].companions) {

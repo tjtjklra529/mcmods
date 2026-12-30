@@ -559,10 +559,10 @@ def manifest(projects, site):
 
 
 def client_builds(data, projects):
-    """Keep side decisions tied to the exact 328 mods, 73 libraries and 55 packs reviewed."""
+    """Keep side decisions tied to the exact 328 mods, 73 libraries and 56 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "670e1fa79629b022ee6fa5dabbe6df7c3eca8f410dacb32dad3ecfaea704bf70":
+    if hashlib.sha256(content).hexdigest() != "90a90535b86eb447e30ad0430ae35219c056fa2c875f0b1efdd9ef051efa6926":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -924,6 +924,23 @@ def add_pack_context(data, projects, site):
                 raise ValueError(f"Check Glass Turning Names links for #{n}")
             extra["hint"]=site["GLAZING_NAMES_HINT"]
             extra["glazingNamesRoutes"]=routes
+        if "waterRepair" in pack or "optionalWaterRepairPackId" in slots:
+            eligible={9129820,9130209,9206160,9306448,9306512,9306605,9306658,9319090,
+                      9319105,9319112,9319128,9319150,9346881,9347322,9425450,9425462}
+            routes={str(i):f"https://wiki.mcmods.esmp.app/mods/ideas-workshop/?file={i}#bottle-and-dye-picker" for i in eligible}
+            if (pack.get("waterRepair")!="1.21.4-26.3" or owners[n]!=1699936 or parent!=9425462
+                    or slots!=["optionalWaterRepairPackId"] or eligible!=linked[n] or eligible.intersection(data["builds"])
+                    or pack["compatibleModFileIds"]!=sorted(eligible-{parent}) or pack.get("waterRepairRoutes")!=routes
+                    or pack["environments"]!=["Client"] or pack["role"]!="Resource pack" or pack["channel"]!="Release"
+                    or pack["filename"]!="ideas-colored-water-repair-0.0.1.zip" or pack["dependencies"]
+                    or pack["curseForgeGameVersions"]!=["26.3"] or pack["curseForgeLoaders"]!=["Fabric"]
+                    or pack["sha256"]!=site["RELEASE_DIGESTS"][str(n)] or pack["bytes"]<1 or "testedPlatforms" in pack
+                    or games!=["1.21.4","1.21.6","1.21.11","26.1","26.1.2","26.2","26.3"] or pack["loaders"]!=["Fabric"]
+                    or pack["staticPlatforms"]!=[[g,"Fabric"]for g in games]
+                    or any(owners[i]!=1699936 or files[i]["loaders"]!=["Fabric"] or files[i].get("optionalWaterNamesPackId") for i in eligible)):
+                raise ValueError(f"Check earlier IDEAS water links for #{n}")
+            extra["hint"]="For 16 earlier IDEAS files only. Keep the mod installed and enable the ZIP above IDEAS on your client. Disable Colored Water Names. Skip this repair with current releases."
+            extra["waterRepairRoutes"]=routes
         if "paintedIcons" in pack or "paintedIconsPackId" in slots:
             eligible={9129820,9130209,9206160}
             routes={str(i):f"https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile={i}#painted-copper-icons" for i in eligible}
@@ -1173,7 +1190,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != 'ea18b7d5a9a09446c681115f216ada123bdd5d23fbbb648650ffda899588e56c':
+    if hashlib.sha256(version).hexdigest() != '600f17efad20e269edd8fc9899991c22493d01d292ecef90ac4a859161ca502d':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
@@ -1418,7 +1435,7 @@ def build(projects, site):
     data = manifest(projects, site)
     data["dataPacks"] = data_packs(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "650e427494de1d76c61f66d3375c595bcc73bd65c743287e2d90edb918b68045":
+    if hashlib.sha256(pins).hexdigest() != "e101434a2d7dc1494a43bc828a984c5abd33f7f88cd3dd0c882759e8bef46a7e":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):
