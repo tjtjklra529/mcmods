@@ -16,7 +16,8 @@
   const packRows = packResults ? [...packResults.querySelectorAll('[data-pack-match]')] : [];
   const fileResults = document.querySelector('[data-file-results]');
   const fileIndex = fileResults && JSON.parse(document.querySelector('[data-file-index]').textContent);
-  const projectKind = document.querySelector('.project-head .kind')?.textContent.trim();
+  const projectKind = document.querySelector('.project-head .kind')?.textContent.trim() ||
+    (document.querySelector('[data-server-plan]') ? 'Server plugin' : '');
   // Match the same kind labels as the homepage cards, only for the main files.
   function primaryKind(kind, role) {
     return role === 'Primary' && kind ? ' ' + kind.toLowerCase() : '';
@@ -587,6 +588,22 @@
     const terms = [];
     for (let i = 0; i < tokens.length;) {
       const token = tokens[i].replace(/^[(\[]+|[)\],:]+$/g, '');
+      // A category label can be singular or plural. Only expand whole search
+      // terms so file names, URLs and version numbers keep their exact meaning.
+      if (['mods','modpacks','plugins','datapacks'].includes(token) ||
+          (token === 'packs' && ['resource','data'].includes(words.at(-1)))) tokens[i] = token.slice(0,-1);
+      if (token === 'resourcepack' || token === 'resourcepacks') {
+        words.push('resource');
+        tokens[i] = 'pack';
+      }
+      // Use the edition on both "Grand Workshop: Core" and "Grand Workshop (Core)".
+      // Keep the colon in standalone titles such as Grand Workshop: Hearthworks.
+      if (fileIndex || form.elements.namedItem('edition')) {
+        if (['core','complete'].includes(token)) {
+          tokens[i] = token;
+          if (['workshop:', 'grand-workshop:'].includes(words.at(-1))) words[words.length-1] = words.at(-1).slice(0,-1);
+        }
+      }
       // Some players use a colon before Server Edition instead of an en dash.
       if (tokens[i] === 'tyrant:' && words.at(-1) === 'cinder') tokens[i] = 'tyrant';
       // An explicit version prefix can disambiguate a release from an old game.
@@ -1306,9 +1323,10 @@
     const completeOnly = words.includes('complete') && !words.includes('core');
     // "Hearthworks" also mentions Core, and Atelier includes Complete. Only treat a
     // request for the edition itself as a filter on the main Workshop downloads.
-    const editionSearch = fileIndex && (coreOnly || completeOnly) && words.every(word =>
+    const workshopEdition = fileIndex && (coreOnly || completeOnly) ? (coreOnly ? 'Core' : 'Complete') : '';
+    const editionSearch = workshopEdition && words.every(word =>
       ['grand', 'workshop', 'grand-workshop', 'mod', 'core', 'complete', 'edition'].includes(word));
-    const edition = editionSearch ? (coreOnly ? 'Core' : 'Complete') : '';
+    const edition = editionSearch ? workshopEdition : '';
     if (edition) {
       const index = words.indexOf('edition');
       if (index >= 0) words.splice(index, 1);
@@ -1324,9 +1342,14 @@
       const value = typed[control.name] || control.value;
       return control.name === 'q' || !value || (facets[control.name] || '').split('|').includes(value);
     });
+    let matchedWorkshopEdition = '';
     for (const row of rows) {
       const downloads = cardDownloads.get(row);
-      const hasEdition = !edition || (downloads?.some(({link}) => link.hasAttribute('data-core-download')) &&
+      // A mixed search like "Core add-ons" can also find standalone projects.
+      // On the main Workshop card, still require a real JAR of that edition.
+      const workshop = downloads?.some(({link}) => link.hasAttribute('data-core-download'));
+      const rowEdition = workshop ? workshopEdition : edition;
+      const hasEdition = !rowEdition || (workshop &&
         downloads.some(({link, choices}) => link.hasAttribute('data-core-download') === coreOnly &&
           choices.some(pair => matchesPlatform(...pair))));
       const shared = selectedEdition && row.dataset.edition?.includes('|');
@@ -1336,7 +1359,7 @@
         row.dataset.pairs.split('|').includes(selectedGame + '~' + selectedLoader);
       const bundles = [...row.querySelectorAll('[data-collections]')];
       for (const bundle of bundles) {
-        bundle.hidden = Boolean(route) || edition === 'Core' || !bundle.dataset.builds.split('|').some(pair => matchesPlatform(...pair.split('~')));
+        bundle.hidden = Boolean(route) || rowEdition === 'Core' || !bundle.dataset.builds.split('|').some(pair => matchesPlatform(...pair.split('~')));
         showRequirements(bundle, selectedGame, selectedLoader);
       }
       const compatibleBundle = bundles.find(bundle => !bundle.hidden);
@@ -1355,6 +1378,7 @@
           releaseNumbers(row.querySelector('h3')?.textContent || '', row.dataset.game.split('|')).includes(request.version)) &&
         matchesFilters(row.dataset, searchable);
       row.hidden = !matches;
+      if (matches && workshop) matchedWorkshopEdition = rowEdition;
       for (const companion of row.querySelectorAll('[data-companion]')) {
         companion.hidden = !companion.dataset.companion.split('|').some(pair => matchesPlatform(...pair.split('~')));
         for (const link of companion.querySelectorAll('a[href^="/projects/"][href*="#file-"]')) {
@@ -1392,9 +1416,9 @@
           }
         }
         for (const link of row.querySelectorAll('a[href^="/projects/"], a[href^="/collections/"]')) {
-          carryPlatform(link, selectedGame, selectedLoader, edition);
+          carryPlatform(link, selectedGame, selectedLoader, rowEdition);
           if (link.dataset.projectFiles) {
-            const filtered = selectedGame || selectedLoader || edition;
+            const filtered = selectedGame || selectedLoader || rowEdition;
             const label = filtered ? 'matching files' : 'all ' + link.dataset.projectFiles;
             link.textContent = filtered ? 'Matching files' : 'All ' + link.dataset.projectFiles;
             link.setAttribute('aria-label', 'Browse ' + label + ' for ' + row.querySelector('h3').textContent);
@@ -1417,7 +1441,7 @@
       link.hidden = Boolean(conflict || isPlugin || (selectedKind && selectedKind !== 'Mod'));
       carryPlatform(link, selectedGame, selectedLoader);
       if (fileIndex || location.pathname === '/projects/grand-workshop/') {
-        const choice = edition || typed.edition || form.elements.namedItem('edition')?.value;
+        const choice = edition || typed.edition || form.elements.namedItem('edition')?.value || matchedWorkshopEdition;
         const dest = new URL(link.href);
         if (choice === 'Core' || choice === 'Complete') dest.searchParams.set('mods', 'grand-workshop-' + choice.toLowerCase());
         else dest.searchParams.delete('mods');
@@ -1605,7 +1629,7 @@
         [row.dataset.id, filesByNumber.get(row.dataset.id)?.project.id]);
     }
     form.dispatchEvent(new CustomEvent('releasefilter', {detail: {
-      game: selectedGame, loader: selectedLoader, edition: selectedEdition || request.edition,
+      game: selectedGame, loader: selectedLoader, edition: selectedEdition || request.edition || matchedWorkshopEdition || undefined,
       conflict, quickFiles, quickProjects, quickPacks
     }}));
     fileActions(selectedGame, selectedLoader, selectedEdition, conflict,
