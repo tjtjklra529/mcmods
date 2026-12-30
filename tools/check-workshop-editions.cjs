@@ -89,7 +89,9 @@ for (const [game, loader] of pairs.values()) {
   }
   for (const edition of Object.keys(installers)) {
     select(project, {game, loader, edition});
-    assert.deepEqual(visibleFiles(), matches.filter(f => hasEdition(f,edition)).map(f => f.id).sort((a,b) => a-b));
+    assert.deepEqual(visibleFiles(), matches.filter(f => hasEdition(f,edition) &&
+      (!f.workshopTimber || matches.some(mod => mod.role==='Primary' && mod.edition===edition &&
+        [f.parentId,...f.compatibleModFileIds].includes(mod.id)))).map(f => f.id).sort((a,b) => a-b));
     assert.equal(new URL(project.window.location).searchParams.get('edition'), edition);
     filterChecks++;
   }

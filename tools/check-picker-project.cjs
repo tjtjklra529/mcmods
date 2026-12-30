@@ -40,6 +40,10 @@ const expect=(p,slug,setup)=>{
  A(v.open&&v.game===game&&v.loader===loader&&v.edition===edition,key);
  A.deepEqual(v.files,(pack?[n,pack]:[n]).map(String),key);
  A.equal(p.id('both').hidden,!pack);
+ const nameplate=files.get(files.get(n).optionalNameplatesId);
+ const links=p.all('#download-picker .pick-world a[href]').map(a=>a.href).filter(
+   url=>url.includes('nameplateFile=') || files.get(Number(url.split('/').pop()))?.nameplates);
+ A.deepEqual(links,nameplate?[nameplate.downloadUrl,nameplate.nameplateRoutes[n]]:[],key);
  if(pack){
    A.deepEqual(p.all('.pick-link a[href]').map(a=>a.href),[files.get(n).downloadUrl,files.get(pack).downloadUrl],key);
    A(p.id('one').hidden&&!p.id('one').hasAttribute('href'));

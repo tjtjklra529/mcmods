@@ -475,6 +475,11 @@ LAMP_PACK_GUIDE = WIKI + "/mods/grand-workshop-signalworks/#lamp-bench"
 BLUEPRINT_REPAIRS = (10256652,10253738,10226494,9969190,9969188,9969186,9969159,9969021)
 BLUEPRINT_FIX = ("On this release, 80 Cabinetry, Gallery and Signalworks recipes share ingredients. "
                  "Blueprints gives each result a distinct crafting layout at the same cost.")
+NAMEPLATE_GUIDE = WIKI + "/mods/grand-workshop/#workshop-nameplates"
+NAMEPLATE_HINT = ("Keep a custom name when mining a named Storage, Gallery or Hearthworks block in Complete. "
+                  "Empty the block first, including displays and furnace slots. Only the name carries over if the block drops. "
+                  "The world host backs up the save and puts one matching ZIP, still closed, in the world’s datapacks/ folder. "
+                  "Joining players skip this ZIP. Files checked offline. Test on a copy first.")
 TIMBER_GUIDE = WIKI + "/mods/grand-workshop/#workshop-timber"
 TIMBER_HINT = ("Craft the Carpenter Worktable with three matching acacia, birch or dark oak planks across the top. "
                "Place a crafting table in the center and any planks in the four remaining side slots. Leave the bottom center empty. "
@@ -1991,6 +1996,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         search += " ancient seed bone meal spore blossom small dripleaf lily pad"
         if f["seedNursery"] != "1.19.2":
             search += " torchflower seeds pitcher pod"
+    if f.get("nameplates"):
+        search += " workshop nameplates custom names storage gallery hearthworks anvil"
     if f.get("workshopTimber"):
         search += " workshop timber carpenter worktable acacia birch dark oak planks"
     if f.get("mineralPacking"):
@@ -2270,6 +2277,15 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         recipe_link = PIGMENTS_GUIDE.replace("#", setup + "#")
         pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Quarry Pigments</a> · '
                       f'Optional data pack for the world host. <a href="{h(recipe_link)}">Dyes and concrete recipes</a></p>')
+    if nameplate_id := f.get("optionalNameplatesId"):
+        owner, world_pack = file_index[nameplate_id]
+        assert owner["id"] == file_owner["id"] == 1700306 and world_pack["nameplates"]
+        assert role == "Primary" and f["edition"] == "Complete" and world_pack["role"] == "Data pack"
+        assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
+        assert f["id"] in {world_pack["parentId"], *world_pack["compatibleModFileIds"]}
+        setup = world_pack["nameplateRoutes"][str(f["id"])]
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Workshop Nameplates</a> · '
+                      f'Optional world data pack. <a href="{h(setup)}">Keep custom names when mining</a>.</p>')
     if timber_id := f.get("optionalTimberId"):
         owner, world_pack = file_index[timber_id]
         assert owner["id"] == file_owner["id"] == 1700306 and world_pack["workshopTimber"]
@@ -2340,7 +2356,16 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
         pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Limestone Restoration</a> · '
                       f'Optional data pack for the world host. <a href="{LIMESTONE_GUIDE}">How to install</a></p>')
-    if role == "Data pack" and f.get("workshopTimber"):
+    if role == "Data pack" and f.get("nameplates"):
+        assert file_owner["id"] == 1700306 and f["edition"] == "Complete"
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        listed = " / ".join(f["curseForgeLoaders"]) + " " + ", ".join(f["curseForgeGameVersions"])
+        excluded = (" Skip files #8909908, #8910554, #9127722, #9748130 and #9861462." if f["nameplates"] == "26.3" else "")
+        pack_link += (f'<p>{h(NAMEPLATE_HINT)}</p><p>Requires a matching Grand Workshop Complete JAR.{excluded} '
+                      f'CurseForge lists {h(listed)}. See the game and loader combinations above. '
+                      f'<a href="{NAMEPLATE_GUIDE}">Check your file number and see the 64 blocks</a></p>')
+    elif role == "Data pack" and f.get("workshopTimber"):
         assert file_owner["id"] == 1700306
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
         compatibility = ""

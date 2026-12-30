@@ -416,6 +416,7 @@
       (words.includes('limestone') && words.includes('cuts')) ||
       (words.includes('glass') && words.includes('refining')) ||
       (words.includes('seed') && words.includes('nursery')) ||
+      words.includes('nameplates') ||
       words.includes('timber') ||
       (words.includes('mineral') && words.includes('packing')) ||
       (words.includes('quarry') && words.includes('recovery')) ||
