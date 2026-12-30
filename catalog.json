@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T14:41:23+00:00",
+  "checkedAt": "2026-12-30T15:56:16+00:00",
   "counts": {
     "projects": 18,
-    "files": 903,
+    "files": 908,
     "primaryFiles": 613,
-    "additionalFiles": 290
+    "additionalFiles": 295
   },
   "projects": [
     {
@@ -42862,6 +42862,436 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/",
       "files": [
         {
+          "id": 10741988,
+          "name": "IDEAS Painted Copper Icons 0.0.1 · Client resource pack · 26.2 and 26.3",
+          "filename": "ideas-painted-copper-icons-0.0.1-mc26.2-26.3.zip",
+          "channel": "Release",
+          "date": "2026-12-30T15:56:16+00:00",
+          "bytes": 4076,
+          "sha256": "85c1e678515c8710b69e3ab0946008c0d7798b606b01071f93a03a5b5a1af3c8",
+          "gameVersions": [
+            "26.2",
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9130209,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10741988",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10741988",
+          "cdnUrl": "https://edge.forgecdn.net/files/10741/988/ideas-painted-copper-icons-0.0.1-mc26.2-26.3.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 25",
+            "26.3"
+          ],
+          "curseForgeGameVersions": [
+            "26.3"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 25"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "26.2",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9129820,
+            9206160
+          ],
+          "paintedIcons": "26.2-26.3",
+          "paintedIconRoutes": {
+            "9129820": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9129820#painted-copper-icons",
+            "9130209": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9130209#painted-copper-icons",
+            "9206160": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9206160#painted-copper-icons"
+          },
+          "checkedAt": "2026-12-30T15:56:16+00:00"
+        },
+        {
+          "id": 10741930,
+          "name": "IDEAS Painted Copper 0.0.1 · World data pack · 1.21.4 to 26.3",
+          "filename": "ideas-painted-copper-0.0.1-mc1.21.4-26.3.zip",
+          "channel": "Release",
+          "date": "2026-12-30T15:53:24+00:00",
+          "bytes": 25048,
+          "sha256": "74b5865a82c2789a82742301156d1fcc8d7b4743169b0cbffac3d63716603120",
+          "gameVersions": [
+            "1.21.4",
+            "1.21.6",
+            "1.21.11",
+            "26.1",
+            "26.1.2",
+            "26.2",
+            "26.3 Snapshot 6",
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9858754,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10741930",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10741930",
+          "cdnUrl": "https://edge.forgecdn.net/files/10741/930/ideas-painted-copper-0.0.1-mc1.21.4-26.3.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 25",
+            "26.3"
+          ],
+          "curseForgeGameVersions": [
+            "26.3"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 25"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21.4",
+              "Fabric"
+            ],
+            [
+              "1.21.6",
+              "Fabric"
+            ],
+            [
+              "1.21.11",
+              "Fabric"
+            ],
+            [
+              "26.1",
+              "Fabric"
+            ],
+            [
+              "26.1.2",
+              "Fabric"
+            ],
+            [
+              "26.2",
+              "Fabric"
+            ],
+            [
+              "26.3 Snapshot 6",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9129820,
+            9130209,
+            9206160,
+            9306448,
+            9306512,
+            9306605,
+            9306658,
+            9319090,
+            9319105,
+            9319112,
+            9319128,
+            9319150,
+            9346881,
+            9347322,
+            9424560,
+            9424882,
+            9425244,
+            9425261,
+            9425380,
+            9425450,
+            9425462,
+            9858587,
+            9859149
+          ],
+          "checkedAt": "2026-12-30T15:53:24+00:00",
+          "paintedCopper": "1.21.4-26.3",
+          "paintedRoutes": {
+            "9129820": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9129820#painted-copper",
+            "9130209": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9130209#painted-copper",
+            "9206160": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9206160#painted-copper",
+            "9306448": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9306448#painted-copper",
+            "9306512": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9306512#painted-copper",
+            "9306605": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9306605#painted-copper",
+            "9306658": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9306658#painted-copper",
+            "9319090": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9319090#painted-copper",
+            "9319105": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9319105#painted-copper",
+            "9319112": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9319112#painted-copper",
+            "9319128": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9319128#painted-copper",
+            "9319150": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9319150#painted-copper",
+            "9346881": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9346881#painted-copper",
+            "9347322": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9347322#painted-copper",
+            "9424560": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9424560#painted-copper",
+            "9424882": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9424882#painted-copper",
+            "9425244": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9425244#painted-copper",
+            "9425261": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9425261#painted-copper",
+            "9425380": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9425380#painted-copper",
+            "9425450": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9425450#painted-copper",
+            "9425462": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9425462#painted-copper",
+            "9858587": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9858587#painted-copper",
+            "9858754": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9858754#painted-copper",
+            "9859149": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9859149#painted-copper"
+          }
+        },
+        {
+          "id": 10741927,
+          "name": "IDEAS Painted Copper 0.0.1 · World data pack · 1.21 to 1.21.1",
+          "filename": "ideas-painted-copper-0.0.1-mc1.21-1.21.1.zip",
+          "channel": "Release",
+          "date": "2026-12-30T15:53:19+00:00",
+          "bytes": 18982,
+          "sha256": "734a778090a40ff8896d9b14968104ccc67075b3ba900e1c481af856b7e369ef",
+          "gameVersions": [
+            "1.21",
+            "1.21.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9859202,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10741927",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10741927",
+          "cdnUrl": "https://edge.forgecdn.net/files/10741/927/ideas-painted-copper-0.0.1-mc1.21-1.21.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 21",
+            "1.21.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.21.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 21"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21",
+              "Fabric"
+            ],
+            [
+              "1.21.1",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9350471,
+            9350603,
+            9364937,
+            9365501,
+            9424192,
+            9424218,
+            10018497
+          ],
+          "checkedAt": "2026-12-30T15:53:19+00:00",
+          "paintedCopper": "1.21-1.21.1",
+          "paintedRoutes": {
+            "9350471": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9350471#painted-copper",
+            "9350603": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9350603#painted-copper",
+            "9364937": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9364937#painted-copper",
+            "9365501": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9365501#painted-copper",
+            "9424192": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9424192#painted-copper",
+            "9424218": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9424218#painted-copper",
+            "9859202": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9859202#painted-copper",
+            "10018497": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=10018497#painted-copper"
+          }
+        },
+        {
+          "id": 10741925,
+          "name": "IDEAS Painted Copper 0.0.1 · World data pack · 1.20.1 to 1.20.4",
+          "filename": "ideas-painted-copper-0.0.1-mc1.20.1-1.20.4.zip",
+          "channel": "Release",
+          "date": "2026-12-30T15:53:17+00:00",
+          "bytes": 19160,
+          "sha256": "96562dd96ed4bbc24ce646d7735e2139117a7014019365610a4cdd4e6370e00d",
+          "gameVersions": [
+            "1.20.1",
+            "1.20.3",
+            "1.20.4"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 10018450,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10741925",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10741925",
+          "cdnUrl": "https://edge.forgecdn.net/files/10741/925/ideas-painted-copper-0.0.1-mc1.20.1-1.20.4.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.20.4"
+          ],
+          "curseForgeGameVersions": [
+            "1.20.4"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.3",
+              "Fabric"
+            ],
+            [
+              "1.20.4",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9353723,
+            9354031,
+            9355002,
+            9355282,
+            9364743,
+            9365118,
+            9365200,
+            9424046,
+            9424088,
+            9424138,
+            10010255
+          ],
+          "checkedAt": "2026-12-30T15:53:17+00:00",
+          "paintedCopper": "1.20.1-1.20.4",
+          "paintedRoutes": {
+            "9353723": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9353723#painted-copper",
+            "9354031": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9354031#painted-copper",
+            "9355002": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9355002#painted-copper",
+            "9355282": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9355282#painted-copper",
+            "9364743": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9364743#painted-copper",
+            "9365118": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9365118#painted-copper",
+            "9365200": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9365200#painted-copper",
+            "9424046": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9424046#painted-copper",
+            "9424088": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9424088#painted-copper",
+            "9424138": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9424138#painted-copper",
+            "10010255": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=10010255#painted-copper",
+            "10018450": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=10018450#painted-copper"
+          }
+        },
+        {
+          "id": 10741923,
+          "name": "IDEAS Painted Copper 0.0.1 · World data pack · 1.19.2",
+          "filename": "ideas-painted-copper-0.0.1-mc1.19.2.zip",
+          "channel": "Release",
+          "date": "2026-12-30T15:53:03+00:00",
+          "bytes": 18918,
+          "sha256": "ef4292b7cd70cfe3321209b023e026a2144e833a311c40ced9bef990d19a0c00",
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9366573,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10741923",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10741923",
+          "cdnUrl": "https://edge.forgecdn.net/files/10741/923/ideas-painted-copper-0.0.1-mc1.19.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.19.2"
+          ],
+          "curseForgeGameVersions": [
+            "1.19.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.19.2",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [],
+          "checkedAt": "2026-12-30T15:53:03+00:00",
+          "paintedCopper": "1.19.2",
+          "paintedRoutes": {
+            "9366573": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile=9366573#painted-copper"
+          }
+        },
+        {
           "id": 10737054,
           "name": "IDEAS Distinct Recipes 0.0.1 · World data pack · 1.21.4 to 26.3",
           "filename": "ideas-distinct-recipes-0.0.1-mc1.21.4-26.3.zip",
@@ -43981,7 +44411,8 @@
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724838,
-          "optionalDistinctId": 10737053
+          "optionalDistinctId": 10737053,
+          "optionalPaintedId": 10741927
         },
         {
           "id": 10018450,
@@ -44032,7 +44463,8 @@
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724836,
-          "optionalDistinctId": 10737052
+          "optionalDistinctId": 10737052,
+          "optionalPaintedId": 10741925
         },
         {
           "id": 10010374,
@@ -44113,7 +44545,8 @@
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724836,
-          "optionalDistinctId": 10737052
+          "optionalDistinctId": 10737052,
+          "optionalPaintedId": 10741925
         },
         {
           "id": 9985697,
@@ -44549,7 +44982,8 @@
           ],
           "optionalVanillaItemsPackId": 10716734,
           "optionalDataPackId": 10724838,
-          "optionalDistinctId": 10737053
+          "optionalDistinctId": 10737053,
+          "optionalPaintedId": 10741927
         },
         {
           "id": 9859155,
@@ -44627,7 +45061,8 @@
           ],
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930
         },
         {
           "id": 9859106,
@@ -44705,7 +45140,8 @@
           ],
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930
         },
         {
           "id": 9858587,
@@ -44758,7 +45194,8 @@
           ],
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930
         },
         {
           "id": 9425462,
@@ -44799,7 +45236,8 @@
           ],
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930
         },
         {
           "id": 9425450,
@@ -44840,7 +45278,8 @@
           ],
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930
         },
         {
           "id": 9425380,
@@ -44885,7 +45324,8 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930
         },
         {
           "id": 9425261,
@@ -44930,7 +45370,8 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930
         },
         {
           "id": 9425244,
@@ -44975,7 +45416,8 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930
         },
         {
           "id": 9424882,
@@ -45020,7 +45462,8 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930
         },
         {
           "id": 9424560,
@@ -45065,7 +45508,8 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930
         },
         {
           "id": 9424218,
@@ -45107,7 +45551,8 @@
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724838,
-          "optionalDistinctId": 10737053
+          "optionalDistinctId": 10737053,
+          "optionalPaintedId": 10741927
         },
         {
           "id": 9424192,
@@ -45149,7 +45594,8 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalVanillaItemsPackId": 10716734,
           "optionalDataPackId": 10724838,
-          "optionalDistinctId": 10737053
+          "optionalDistinctId": 10737053,
+          "optionalPaintedId": 10741927
         },
         {
           "id": 9424138,
@@ -45191,7 +45637,8 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalVanillaItemsPackId": 10716734,
           "optionalDataPackId": 10724836,
-          "optionalDistinctId": 10737052
+          "optionalDistinctId": 10737052,
+          "optionalPaintedId": 10741925
         },
         {
           "id": 9424088,
@@ -45234,7 +45681,8 @@
           "newerIdeasEnglishFileId": 10010255,
           "optionalVanillaItemsPackId": 10716734,
           "optionalDataPackId": 10724836,
-          "optionalDistinctId": 10737052
+          "optionalDistinctId": 10737052,
+          "optionalPaintedId": 10741925
         },
         {
           "id": 9424046,
@@ -45279,7 +45727,8 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalVanillaItemsPackId": 10716734,
           "optionalDataPackId": 10724836,
-          "optionalDistinctId": 10737052
+          "optionalDistinctId": 10737052,
+          "optionalPaintedId": 10741925
         },
         {
           "id": 9366573,
@@ -45323,7 +45772,8 @@
           ],
           "optionalVanillaItemsPackId": 10724189,
           "optionalDataPackId": 10724834,
-          "optionalDistinctId": 10737051
+          "optionalDistinctId": 10737051,
+          "optionalPaintedId": 10741923
         },
         {
           "id": 9365501,
@@ -45365,7 +45815,8 @@
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724838,
-          "optionalDistinctId": 10737053
+          "optionalDistinctId": 10737053,
+          "optionalPaintedId": 10741927
         },
         {
           "id": 9365200,
@@ -45407,7 +45858,8 @@
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724836,
-          "optionalDistinctId": 10737052
+          "optionalDistinctId": 10737052,
+          "optionalPaintedId": 10741925
         },
         {
           "id": 9365118,
@@ -45449,7 +45901,8 @@
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724836,
-          "optionalDistinctId": 10737052
+          "optionalDistinctId": 10737052,
+          "optionalPaintedId": 10741925
         },
         {
           "id": 9364937,
@@ -45491,7 +45944,8 @@
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724838,
-          "optionalDistinctId": 10737053
+          "optionalDistinctId": 10737053,
+          "optionalPaintedId": 10741927
         },
         {
           "id": 9364743,
@@ -45533,7 +45987,8 @@
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724836,
-          "optionalDistinctId": 10737052
+          "optionalDistinctId": 10737052,
+          "optionalPaintedId": 10741925
         },
         {
           "id": 9355282,
@@ -45575,7 +46030,8 @@
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724836,
-          "optionalDistinctId": 10737052
+          "optionalDistinctId": 10737052,
+          "optionalPaintedId": 10741925
         },
         {
           "id": 9355002,
@@ -45617,7 +46073,8 @@
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724836,
-          "optionalDistinctId": 10737052
+          "optionalDistinctId": 10737052,
+          "optionalPaintedId": 10741925
         },
         {
           "id": 9354031,
@@ -45659,7 +46116,8 @@
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724836,
-          "optionalDistinctId": 10737052
+          "optionalDistinctId": 10737052,
+          "optionalPaintedId": 10741925
         },
         {
           "id": 9353723,
@@ -45701,7 +46159,8 @@
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724836,
-          "optionalDistinctId": 10737052
+          "optionalDistinctId": 10737052,
+          "optionalPaintedId": 10741925
         },
         {
           "id": 9350603,
@@ -45743,7 +46202,8 @@
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724838,
-          "optionalDistinctId": 10737053
+          "optionalDistinctId": 10737053,
+          "optionalPaintedId": 10741927
         },
         {
           "id": 9350471,
@@ -45785,7 +46245,8 @@
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724838,
-          "optionalDistinctId": 10737053
+          "optionalDistinctId": 10737053,
+          "optionalPaintedId": 10741927
         },
         {
           "id": 9347322,
@@ -45826,7 +46287,8 @@
           ],
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930
         },
         {
           "id": 9346881,
@@ -45867,7 +46329,8 @@
           ],
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930
         },
         {
           "id": 9319150,
@@ -45908,7 +46371,8 @@
           ],
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930
         },
         {
           "id": 9319128,
@@ -45949,7 +46413,8 @@
           ],
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930
         },
         {
           "id": 9319112,
@@ -45990,7 +46455,8 @@
           ],
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930
         },
         {
           "id": 9319105,
@@ -46031,7 +46497,8 @@
           ],
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930
         },
         {
           "id": 9319090,
@@ -46072,7 +46539,8 @@
           ],
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930
         },
         {
           "id": 9306658,
@@ -46113,7 +46581,8 @@
           ],
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930
         },
         {
           "id": 9306605,
@@ -46154,7 +46623,8 @@
           ],
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930
         },
         {
           "id": 9306512,
@@ -46195,7 +46665,8 @@
           ],
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930
         },
         {
           "id": 9306448,
@@ -46236,7 +46707,8 @@
           ],
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930
         },
         {
           "id": 9206160,
@@ -46277,7 +46749,9 @@
           ],
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930,
+          "paintedIconsPackId": 10741988
         },
         {
           "id": 9130209,
@@ -46318,7 +46792,9 @@
           ],
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930,
+          "paintedIconsPackId": 10741988
         },
         {
           "id": 9129820,
@@ -46359,7 +46835,9 @@
           ],
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
-          "optionalDistinctId": 10737054
+          "optionalDistinctId": 10737054,
+          "optionalPaintedId": 10741930,
+          "paintedIconsPackId": 10741988
         },
         {
           "id": 9039426,

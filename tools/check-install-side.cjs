@@ -85,11 +85,16 @@ for (const [pair, available] of Object.entries(data.rows)) {
 }
 assert.deepEqual([totals.resolved,totals.overlap,totals.clientOnly],[16656,16009,14]);
 assert.deepEqual(sorted(seen),sorted(Object.keys(builds).map(Number).filter(n => !clients.has(n))));
-// Two packs accompany the superseded Fabric 1.19.2 Complete release only.
+// Historical-only packs stay outside every current player and server plan.
 const packIds = Object.keys(data.extras).map(Number);
 const pastPacks = packIds.filter(n => !data.extras[n].companions.some(i => data.builds[i]));
-assert.deepEqual(pastPacks,[9978051]);
-for (const n of pastPacks) assert.deepEqual(data.extras[n].companions,[9969179]);
+assert.deepEqual(sorted(pastPacks),[9978051,10741988]);
+assert.deepEqual(data.extras[9978051].companions,[9969179]);
+assert.deepEqual(data.extras[10741988].companions,[9129820,9130209,9206160]);
+for(const id of data.extras[10741988].companions) {
+  assert.deepEqual(data.history[id].pairs,[id===9206160?'26.2|Fabric':'26.3|Fabric']);
+  assert(!data.builds[id]);
+}
 assert.deepEqual(data.history[9969179].pairs,['1.19.2|Fabric']);
 assert.equal(data.rows['1.19.2|Fabric']['grand-workshop-complete'],10707256);
 const previousTools = packIds.filter(n=>data.extras[n].previousFieldTools);

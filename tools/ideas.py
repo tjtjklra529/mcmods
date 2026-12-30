@@ -52,6 +52,22 @@ def build(plan,index,site):
         assert n in addon['companions'] and f['game'] in addon['games']
         f.update(distinctGuide=addon['distinctRoutes'][str(n)],distinctPack=pack)
     data['distinct']=distinct
+    if digest('tools/painted.json')!='3e1a727bd76f858ff02a46c18bf8efd460c2a88caabd2fc98410c1c5a0d98051':
+        raise ValueError('Verify the optional Painted Copper recipe grids.')
+    painted=json.loads((ROOT/'tools/painted.json').read_bytes())
+    for f in files:
+        n=f['id']
+        pack=records[n].get('optionalPaintedId')
+        if f['blocked']:
+            assert not pack
+            continue
+        addon=plan['dataPacks'][pack]
+        assert n in addon['companions'] and f['game'] in addon['games']
+        f.update(paintedGuide=addon['paintedRoutes'][str(n)],paintedPack=pack,paintedURL=addon['url'])
+        if icon:=records[n].get('paintedIconsPackId'):
+            extra=plan['extras'][icon]
+            f.update(paintedIcon=icon,paintedIconGuide=extra['paintedIconRoutes'][str(n)],paintedIconURL=extra['url'])
+    data['painted']=painted
     data['files']=files
     data['source']='/assets/ideas-book.json?v='+digest('assets/ideas-book.json')[:12]
     body=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('&','\\u0026')

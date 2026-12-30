@@ -100,12 +100,27 @@
     p.hidden=false;
     p.replaceChildren(document.createTextNode(message+' '),link('Start over','/ideas/'));
   }
-  const preview=get('distinct');
+  const preview=get('distinct'), painted=get('painted');
+  const paintedIds=Object.keys(info.painted.recipes);
+  function paintedRow(id) {
+    return [id,{...info.painted.recipes[id],type:'minecraft:crafting_shaped'},'ideas'];
+  }
+  function copperGuide(f,id,n) {
+    const [color,part]=id.split(':')[1].split('_architectural_');
+    const url=new URL(f.paintedGuide);
+    url.searchParams.set('color',color);
+    url.searchParams.set('paintedPart',part);
+    url.searchParams.set('paintedCrafts',n);
+    return url.href;
+  }
   function activeRows(f) {
     const rows=select(catalog,f.id);
-    if (!preview.checked || !f.distinctPack) return rows;
+    if (!(preview.checked && f.distinctPack) && !(painted.checked && f.paintedPack)) return rows;
     const updated=new Map(rows);
-    for (const id of info.distinct.games[f.game]) {
+    if (painted.checked && f.paintedPack) {
+      for (const id of paintedIds) updated.set(id,paintedRow(id));
+    }
+    if (preview.checked && f.distinctPack) for (const id of info.distinct.games[f.game]) {
       const row=rows.get(id);
       updated.set(id,[id,{...info.distinct.recipes[id],type:'minecraft:crafting_shaped'},row[2]]);
     }
@@ -117,6 +132,7 @@
     if (id) q.set('recipe',id);
     if (fixed && crafts.valueAsNumber>1 && crafts.validity.valid) q.set('crafts',String(crafts.valueAsNumber));
     if (preview.checked && (A.distinctPack || other?.distinctPack)) q.set('distinct','1');
+    if (painted.checked && (A.paintedPack || other?.paintedPack)) q.set('painted','1');
     return '/ideas/?'+q;
   }
   function writeURL() {
@@ -128,7 +144,7 @@
     const box=el('div',undefined,'i-file');
     if (f.blocked) box.append(el('p',f.notes[0],'i-risk'));
     const summary=el('details');
-    summary.append(el('summary',(f===A?'A':'B')+' · '+number(select(catalog,f.id).size)+' recipes · File notes'));
+    summary.append(el('summary',(f===A?'A':'B')+' · '+number((f===A?left:right).size)+' recipes · File notes'));
     summary.append(el('code',f.name));
     for (const note of f.notes.slice(f.blocked?1:0)) summary.append(el('p',note));
     if (f.waterPack) summary.append(link('English water labels',wiki+'#colored-water-names'));
@@ -140,14 +156,23 @@
     if (f.distinctGuide) {
       const label=preview.checked?'Distinct Recipes · '+info.distinct.games[f.game].length+' changes':'Distinct Recipes setup';
       nav.append(link(label,f.distinctGuide));
-    } else if (preview.checked) box.append(el('p','Original recipes only for this file.','i-risk'));
+    } else if (preview.checked || painted.checked) box.append(el('p','Original recipes only for this file.','i-risk'));
+    if (f.paintedGuide) {
+      if (painted.checked && f.paintedIcon) {
+        const warning=el('p','This file lacks 16 inventory icons. Recipes and drops are separate. Back up your save before upgrading to ','i-risk');
+        warning.append(link('#'+f.latest+' for '+f.game,cardID(files.get(String(f.latest)))),' to restore the icons.');
+        warning.append(' Staying on this release? ',link('Use the optional client icon pack',f.paintedIconGuide),'.');
+        box.append(warning);
+      }
+      nav.append(link(painted.checked?'Painted Copper · 16 additions':'Painted Copper setup',f.paintedGuide));
+    }
     box.append(summary,nav);
     return box;
   }
   function describe(row,f) {
     const [key,r,owner]=row;
     const items=slots(r);
-    const hint=r.color ? 'dye bindle carry quarry' : r.type==='ideas:colored_water' ?
+    const hint=paintedIds.includes(key)?'painted copper world pack':r.color ? 'dye bindle carry quarry' : r.type==='ideas:colored_water' ?
       'water bucket dye glowstone dust black water' : key.endsWith('_map_cloning')?'blank map copy':'';
     return fold([key,name(row,f),r.result?.[0],owner,owners[owner],station(r),hint,...items,...items.map(s=>label(s,f))].join(' '));
   }
@@ -161,6 +186,12 @@
     get('mode-note').textContent=preview.disabled?'This pack is unavailable for the selected files.':
       preview.checked?'Showing the optional world pack on compatible files. Turn it off to see the original recipes.':
       'Showing the original files. The optional world pack separates recipes that share a pattern.';
+    painted.disabled=!(A.paintedPack || B?.paintedPack);
+    if (painted.disabled) painted.checked=false;
+    get('painted-note').textContent=painted.disabled?'Painted Copper is unavailable for these files.':
+      painted.checked?'Showing 16 added recipes. Use the Painted Copper filter to see only these panels and corners.':
+      'Add 16 panel and corner recipes to compatible files. The world host installs this optional pack.';
+    if (painted.checked && !preview.checked) get('mode-note').textContent='Turn on Distinct Recipes to preview its bookshelf, barrel and dye changes too.';
     left=activeRows(A);right=B?activeRows(B):new Map();
     get('notices').replaceChildren(fileNotes(A));
     if (B) get('notices').append(fileNotes(B));
@@ -181,6 +212,7 @@
       for (const item of list) item.custom=overrides.has(item.id);
       options.push(['distinct','Pack recipes',overrides.size]);
     }
+    if (painted.checked) options.push(['painted','Painted Copper',paintedIds.length]);
     if (B) options.push(['left','Only in A',sums.left],['right','Only in B',sums.right],
       ['changed','Changed',sums.changed],['same','Same',sums.same]);
     get('summary').replaceChildren();
@@ -198,6 +230,10 @@
       if(info.icons[id]) btn.prepend(image(id));
       get('shortcuts').append(btn);
     }
+    if (!ids.has(request) && paintedIds.includes(request)) {
+      request='';
+      find.value='';
+    }
     if (!ids.has(request) && request) {
       if (!catalog.rows.some(row=>row[0]===request)) {
         warn('That recipe ID is missing from this catalog.');request='';
@@ -211,7 +247,7 @@
     const raw=find.value.trim(),term=fold(raw), words=term.split(' ');
     // Keep an exact, known recipe when neither selected file supplies it.
     const absent=request && !left.has(request) && !right.has(request);
-    const rows=absent?[]:list.filter(e=>(filter==='all'||e.s===filter||(filter==='distinct'&&e.custom)) &&
+    const rows=absent?[]:list.filter(e=>(filter==='all'||e.s===filter||(filter==='distinct'&&e.custom)||(filter==='painted'&&paintedIds.includes(e.id))) &&
       (raw===e.id||words.every(word=>e.terms.includes(word))));
     if (term) {
       const rank=e=>e.id===raw?0:(fold(e.title)===term?1:(fold(e.title).startsWith(term)?2:3));
@@ -283,6 +319,12 @@
   function recipeDetails(card,row,f,n) {
     const [key,r]=row;
     const changed=preview.checked && f.distinctPack && info.distinct.games[f.game].includes(key);
+    const copper=painted.checked && f.paintedPack && paintedIds.includes(key);
+    if (copper) {
+      card.append(el('p','Painted Copper · world pack','i-special'));
+      if (key.startsWith('ideas:aconite_')) card.append(el('p','Aconite dye is hidden. You must already have it to craft this piece.','i-risk'));
+      card.append(el('p','Use a pickaxe to recover the matching piece.','i-muted'));
+    }
     if (changed) card.append(el('p','Distinct Recipes · world pack','i-special'));
     if (r.requires) card.append(el('p','Requires Carry & Quarry.','i-risk'));
     if (dynamic(row)) {
@@ -350,7 +392,9 @@
     const foot=el('div',undefined,'i-foot');
     if (r.result) foot.append(el('code',r.result[0]));
     foot.append(el('span',owners[row[2]]));
-    if (changed) foot.append(link('Pack recipes and setup',f.distinctGuide));
+    if (copper) {
+      foot.append(link('Download Painted Copper',f.paintedURL),link('Plan this craft',copperGuide(f,key,n)));
+    } else if (changed) foot.append(link('Pack recipes and setup',f.distinctGuide));
     else if (!f.older) {
       const args=new URLSearchParams({mc:f.mc,recipe:key});
       foot.append(link('Wiki recipe',wiki+'?'+args+'#recipe-finder'));
@@ -405,13 +449,16 @@
       }
       return;
     }
-    const got=info.files.filter(f=>select(catalog,f.id).has(focus));
+    const copper=painted.checked && paintedIds.includes(focus);
+    const got=info.files.filter(f=>copper ? f.paintedPack : select(catalog,f.id).has(focus));
     const details=el('details');
     details.open=!left.has(focus) && !right.has(focus);
-    details.append(el('summary','Recipe ID found in '+got.length+' of '+info.files.length+' files'));
-    details.append(el('p','Includes previous files. Ingredients and requirements can differ.'));
+    details.append(el('summary',copper?'Painted Copper supports '+got.length+' of '+info.files.length+' files':
+      'Recipe ID found in '+got.length+' of '+info.files.length+' files'));
+    if (copper) details.append(el('p','These recipes require the matching world data pack.'));
+    else details.append(el('p','Includes previous files. Ingredients and requirements can differ.'));
     for (const f of got) {
-      const url=recipeURL(f,focus,!dynamic(select(catalog,f.id).get(focus)));
+      const url=recipeURL(f,focus,copper || !dynamic(select(catalog,f.id).get(focus)));
       details.append(f.id===A.id || f.blocked ? el('span',display(f)) : link(display(f),url));
     }
     box.append(details);
@@ -458,6 +505,10 @@
     if (args.has('distinct') && (args.get('distinct')!=='1' || args.getAll('distinct').length!==1)) {
       warn('Use distinct=1 to preview the optional pack or remove that option.');get('loading').hidden=true;return;
     }
+    if (args.has('painted') && (args.get('painted')!=='1' || args.getAll('painted').length!==1)) {
+      warn('Use painted=1 to preview Painted Copper or remove that option.');get('loading').hidden=true;return;
+    }
+    painted.checked=args.has('painted');
     preview.checked=args.has('distinct');
     if (['file','with','recipe','crafts'].some(k=>args.getAll(k).length>1) ||
         ['file','with'].some(k=>args.has(k)&&!files.has(args.get(k)))) {
@@ -476,6 +527,14 @@
       for(const o of second.options)o.disabled=false;
       first.value=B.id; second.value=A.id; changeFiles();
     };
+    painted.onchange=()=>{
+      if (!painted.checked && paintedIds.includes(focus)) {
+        const color=focus.split(':')[1].split('_')[0];
+        focus='moredyes:'+color+'_dye';
+        if (!select(catalog,A.id).has(focus)) focus='ideas:builders_wand';
+      }
+      changeFiles();
+    };
     preview.onchange=first.onchange=second.onchange=changeFiles;
     find.oninput=()=>search();crafts.oninput=render;
     get('copy').onclick=async()=>{
@@ -487,6 +546,9 @@
       }
     };
     get('main').hidden=false;get('loading').hidden=true;
+    if (paintedIds.includes(args.get('recipe')) && !painted.checked) {
+      warn('This recipe needs the optional Painted Copper world pack. Turn on its preview to see the grid.');
+    }
     rebuild(args.get('recipe') || (demo?'ideas:dye_vial':'ideas:builders_wand'));
   }
   fetch(info.source).then(r=>{if(!r.ok)throw Error('Network response');return r.json();}).then(start)

@@ -27,8 +27,8 @@ for (const [file, pack] of Object.entries(data.extras)) {
     links++;
   }
 }
-assert.equal(Object.keys(data.extras).length, 50);
-assert.equal(links, 1680);
+assert.equal(Object.keys(data.extras).length, 51);
+assert.equal(links, 1683);
 for (const pack of [9969375,9978051,9982455]) {
   assert.deepEqual(data.extras[pack].companions, pack===9982455 ? files.filter(f=>f.germanNamesPackId===9982455).map(f=>f.id).sort((a,b)=>a-b) : pack===9978051 ? [9969179] : data.extras[10723721].companions);
   assert.deepEqual(warnings([9969179,pack], '1.19.2'), []);

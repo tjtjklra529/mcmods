@@ -1,0 +1,562 @@
+{
+  "games": {
+    "1.19.2": [
+      "ideas:aconite_architectural_corner",
+      "ideas:aconite_architectural_panel",
+      "ideas:beige_architectural_corner",
+      "ideas:beige_architectural_panel",
+      "ideas:lavender_architectural_corner",
+      "ideas:lavender_architectural_panel",
+      "ideas:maroon_architectural_corner",
+      "ideas:maroon_architectural_panel",
+      "ideas:mint_architectural_corner",
+      "ideas:mint_architectural_panel",
+      "ideas:navy_architectural_corner",
+      "ideas:navy_architectural_panel",
+      "ideas:olive_architectural_corner",
+      "ideas:olive_architectural_panel",
+      "ideas:peach_architectural_corner",
+      "ideas:peach_architectural_panel"
+    ],
+    "1.20.1": [
+      "ideas:aconite_architectural_corner",
+      "ideas:aconite_architectural_panel",
+      "ideas:beige_architectural_corner",
+      "ideas:beige_architectural_panel",
+      "ideas:lavender_architectural_corner",
+      "ideas:lavender_architectural_panel",
+      "ideas:maroon_architectural_corner",
+      "ideas:maroon_architectural_panel",
+      "ideas:mint_architectural_corner",
+      "ideas:mint_architectural_panel",
+      "ideas:navy_architectural_corner",
+      "ideas:navy_architectural_panel",
+      "ideas:olive_architectural_corner",
+      "ideas:olive_architectural_panel",
+      "ideas:peach_architectural_corner",
+      "ideas:peach_architectural_panel"
+    ],
+    "1.20.3": [
+      "ideas:aconite_architectural_corner",
+      "ideas:aconite_architectural_panel",
+      "ideas:beige_architectural_corner",
+      "ideas:beige_architectural_panel",
+      "ideas:lavender_architectural_corner",
+      "ideas:lavender_architectural_panel",
+      "ideas:maroon_architectural_corner",
+      "ideas:maroon_architectural_panel",
+      "ideas:mint_architectural_corner",
+      "ideas:mint_architectural_panel",
+      "ideas:navy_architectural_corner",
+      "ideas:navy_architectural_panel",
+      "ideas:olive_architectural_corner",
+      "ideas:olive_architectural_panel",
+      "ideas:peach_architectural_corner",
+      "ideas:peach_architectural_panel"
+    ],
+    "1.20.4": [
+      "ideas:aconite_architectural_corner",
+      "ideas:aconite_architectural_panel",
+      "ideas:beige_architectural_corner",
+      "ideas:beige_architectural_panel",
+      "ideas:lavender_architectural_corner",
+      "ideas:lavender_architectural_panel",
+      "ideas:maroon_architectural_corner",
+      "ideas:maroon_architectural_panel",
+      "ideas:mint_architectural_corner",
+      "ideas:mint_architectural_panel",
+      "ideas:navy_architectural_corner",
+      "ideas:navy_architectural_panel",
+      "ideas:olive_architectural_corner",
+      "ideas:olive_architectural_panel",
+      "ideas:peach_architectural_corner",
+      "ideas:peach_architectural_panel"
+    ],
+    "1.21": [
+      "ideas:aconite_architectural_corner",
+      "ideas:aconite_architectural_panel",
+      "ideas:beige_architectural_corner",
+      "ideas:beige_architectural_panel",
+      "ideas:lavender_architectural_corner",
+      "ideas:lavender_architectural_panel",
+      "ideas:maroon_architectural_corner",
+      "ideas:maroon_architectural_panel",
+      "ideas:mint_architectural_corner",
+      "ideas:mint_architectural_panel",
+      "ideas:navy_architectural_corner",
+      "ideas:navy_architectural_panel",
+      "ideas:olive_architectural_corner",
+      "ideas:olive_architectural_panel",
+      "ideas:peach_architectural_corner",
+      "ideas:peach_architectural_panel"
+    ],
+    "1.21.1": [
+      "ideas:aconite_architectural_corner",
+      "ideas:aconite_architectural_panel",
+      "ideas:beige_architectural_corner",
+      "ideas:beige_architectural_panel",
+      "ideas:lavender_architectural_corner",
+      "ideas:lavender_architectural_panel",
+      "ideas:maroon_architectural_corner",
+      "ideas:maroon_architectural_panel",
+      "ideas:mint_architectural_corner",
+      "ideas:mint_architectural_panel",
+      "ideas:navy_architectural_corner",
+      "ideas:navy_architectural_panel",
+      "ideas:olive_architectural_corner",
+      "ideas:olive_architectural_panel",
+      "ideas:peach_architectural_corner",
+      "ideas:peach_architectural_panel"
+    ],
+    "1.21.4": [
+      "ideas:aconite_architectural_corner",
+      "ideas:aconite_architectural_panel",
+      "ideas:beige_architectural_corner",
+      "ideas:beige_architectural_panel",
+      "ideas:lavender_architectural_corner",
+      "ideas:lavender_architectural_panel",
+      "ideas:maroon_architectural_corner",
+      "ideas:maroon_architectural_panel",
+      "ideas:mint_architectural_corner",
+      "ideas:mint_architectural_panel",
+      "ideas:navy_architectural_corner",
+      "ideas:navy_architectural_panel",
+      "ideas:olive_architectural_corner",
+      "ideas:olive_architectural_panel",
+      "ideas:peach_architectural_corner",
+      "ideas:peach_architectural_panel"
+    ],
+    "1.21.6": [
+      "ideas:aconite_architectural_corner",
+      "ideas:aconite_architectural_panel",
+      "ideas:beige_architectural_corner",
+      "ideas:beige_architectural_panel",
+      "ideas:lavender_architectural_corner",
+      "ideas:lavender_architectural_panel",
+      "ideas:maroon_architectural_corner",
+      "ideas:maroon_architectural_panel",
+      "ideas:mint_architectural_corner",
+      "ideas:mint_architectural_panel",
+      "ideas:navy_architectural_corner",
+      "ideas:navy_architectural_panel",
+      "ideas:olive_architectural_corner",
+      "ideas:olive_architectural_panel",
+      "ideas:peach_architectural_corner",
+      "ideas:peach_architectural_panel"
+    ],
+    "1.21.11": [
+      "ideas:aconite_architectural_corner",
+      "ideas:aconite_architectural_panel",
+      "ideas:beige_architectural_corner",
+      "ideas:beige_architectural_panel",
+      "ideas:lavender_architectural_corner",
+      "ideas:lavender_architectural_panel",
+      "ideas:maroon_architectural_corner",
+      "ideas:maroon_architectural_panel",
+      "ideas:mint_architectural_corner",
+      "ideas:mint_architectural_panel",
+      "ideas:navy_architectural_corner",
+      "ideas:navy_architectural_panel",
+      "ideas:olive_architectural_corner",
+      "ideas:olive_architectural_panel",
+      "ideas:peach_architectural_corner",
+      "ideas:peach_architectural_panel"
+    ],
+    "26.1": [
+      "ideas:aconite_architectural_corner",
+      "ideas:aconite_architectural_panel",
+      "ideas:beige_architectural_corner",
+      "ideas:beige_architectural_panel",
+      "ideas:lavender_architectural_corner",
+      "ideas:lavender_architectural_panel",
+      "ideas:maroon_architectural_corner",
+      "ideas:maroon_architectural_panel",
+      "ideas:mint_architectural_corner",
+      "ideas:mint_architectural_panel",
+      "ideas:navy_architectural_corner",
+      "ideas:navy_architectural_panel",
+      "ideas:olive_architectural_corner",
+      "ideas:olive_architectural_panel",
+      "ideas:peach_architectural_corner",
+      "ideas:peach_architectural_panel"
+    ],
+    "26.1.2": [
+      "ideas:aconite_architectural_corner",
+      "ideas:aconite_architectural_panel",
+      "ideas:beige_architectural_corner",
+      "ideas:beige_architectural_panel",
+      "ideas:lavender_architectural_corner",
+      "ideas:lavender_architectural_panel",
+      "ideas:maroon_architectural_corner",
+      "ideas:maroon_architectural_panel",
+      "ideas:mint_architectural_corner",
+      "ideas:mint_architectural_panel",
+      "ideas:navy_architectural_corner",
+      "ideas:navy_architectural_panel",
+      "ideas:olive_architectural_corner",
+      "ideas:olive_architectural_panel",
+      "ideas:peach_architectural_corner",
+      "ideas:peach_architectural_panel"
+    ],
+    "26.2": [
+      "ideas:aconite_architectural_corner",
+      "ideas:aconite_architectural_panel",
+      "ideas:beige_architectural_corner",
+      "ideas:beige_architectural_panel",
+      "ideas:lavender_architectural_corner",
+      "ideas:lavender_architectural_panel",
+      "ideas:maroon_architectural_corner",
+      "ideas:maroon_architectural_panel",
+      "ideas:mint_architectural_corner",
+      "ideas:mint_architectural_panel",
+      "ideas:navy_architectural_corner",
+      "ideas:navy_architectural_panel",
+      "ideas:olive_architectural_corner",
+      "ideas:olive_architectural_panel",
+      "ideas:peach_architectural_corner",
+      "ideas:peach_architectural_panel"
+    ],
+    "26.3 Snapshot 6": [
+      "ideas:aconite_architectural_corner",
+      "ideas:aconite_architectural_panel",
+      "ideas:beige_architectural_corner",
+      "ideas:beige_architectural_panel",
+      "ideas:lavender_architectural_corner",
+      "ideas:lavender_architectural_panel",
+      "ideas:maroon_architectural_corner",
+      "ideas:maroon_architectural_panel",
+      "ideas:mint_architectural_corner",
+      "ideas:mint_architectural_panel",
+      "ideas:navy_architectural_corner",
+      "ideas:navy_architectural_panel",
+      "ideas:olive_architectural_corner",
+      "ideas:olive_architectural_panel",
+      "ideas:peach_architectural_corner",
+      "ideas:peach_architectural_panel"
+    ],
+    "26.3": [
+      "ideas:aconite_architectural_corner",
+      "ideas:aconite_architectural_panel",
+      "ideas:beige_architectural_corner",
+      "ideas:beige_architectural_panel",
+      "ideas:lavender_architectural_corner",
+      "ideas:lavender_architectural_panel",
+      "ideas:maroon_architectural_corner",
+      "ideas:maroon_architectural_panel",
+      "ideas:mint_architectural_corner",
+      "ideas:mint_architectural_panel",
+      "ideas:navy_architectural_corner",
+      "ideas:navy_architectural_panel",
+      "ideas:olive_architectural_corner",
+      "ideas:olive_architectural_panel",
+      "ideas:peach_architectural_corner",
+      "ideas:peach_architectural_panel"
+    ]
+  },
+  "recipes": {
+    "ideas:aconite_architectural_corner": {
+      "grid": [
+        [
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot"
+        ],
+        [
+          "minecraft:copper_ingot",
+          null
+        ],
+        [
+          "moredyes:aconite_dye",
+          null
+        ]
+      ],
+      "result": [
+        "ideas:aconite_architectural_corner",
+        8
+      ]
+    },
+    "ideas:aconite_architectural_panel": {
+      "grid": [
+        [
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot"
+        ],
+        [
+          null,
+          "moredyes:aconite_dye",
+          null
+        ]
+      ],
+      "result": [
+        "ideas:aconite_architectural_panel",
+        12
+      ]
+    },
+    "ideas:beige_architectural_corner": {
+      "grid": [
+        [
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot"
+        ],
+        [
+          "minecraft:copper_ingot",
+          null
+        ],
+        [
+          "moredyes:beige_dye",
+          null
+        ]
+      ],
+      "result": [
+        "ideas:beige_architectural_corner",
+        8
+      ]
+    },
+    "ideas:beige_architectural_panel": {
+      "grid": [
+        [
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot"
+        ],
+        [
+          null,
+          "moredyes:beige_dye",
+          null
+        ]
+      ],
+      "result": [
+        "ideas:beige_architectural_panel",
+        12
+      ]
+    },
+    "ideas:lavender_architectural_corner": {
+      "grid": [
+        [
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot"
+        ],
+        [
+          "minecraft:copper_ingot",
+          null
+        ],
+        [
+          "moredyes:lavender_dye",
+          null
+        ]
+      ],
+      "result": [
+        "ideas:lavender_architectural_corner",
+        8
+      ]
+    },
+    "ideas:lavender_architectural_panel": {
+      "grid": [
+        [
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot"
+        ],
+        [
+          null,
+          "moredyes:lavender_dye",
+          null
+        ]
+      ],
+      "result": [
+        "ideas:lavender_architectural_panel",
+        12
+      ]
+    },
+    "ideas:maroon_architectural_corner": {
+      "grid": [
+        [
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot"
+        ],
+        [
+          "minecraft:copper_ingot",
+          null
+        ],
+        [
+          "moredyes:maroon_dye",
+          null
+        ]
+      ],
+      "result": [
+        "ideas:maroon_architectural_corner",
+        8
+      ]
+    },
+    "ideas:maroon_architectural_panel": {
+      "grid": [
+        [
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot"
+        ],
+        [
+          null,
+          "moredyes:maroon_dye",
+          null
+        ]
+      ],
+      "result": [
+        "ideas:maroon_architectural_panel",
+        12
+      ]
+    },
+    "ideas:mint_architectural_corner": {
+      "grid": [
+        [
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot"
+        ],
+        [
+          "minecraft:copper_ingot",
+          null
+        ],
+        [
+          "moredyes:mint_dye",
+          null
+        ]
+      ],
+      "result": [
+        "ideas:mint_architectural_corner",
+        8
+      ]
+    },
+    "ideas:mint_architectural_panel": {
+      "grid": [
+        [
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot"
+        ],
+        [
+          null,
+          "moredyes:mint_dye",
+          null
+        ]
+      ],
+      "result": [
+        "ideas:mint_architectural_panel",
+        12
+      ]
+    },
+    "ideas:navy_architectural_corner": {
+      "grid": [
+        [
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot"
+        ],
+        [
+          "minecraft:copper_ingot",
+          null
+        ],
+        [
+          "moredyes:navy_dye",
+          null
+        ]
+      ],
+      "result": [
+        "ideas:navy_architectural_corner",
+        8
+      ]
+    },
+    "ideas:navy_architectural_panel": {
+      "grid": [
+        [
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot"
+        ],
+        [
+          null,
+          "moredyes:navy_dye",
+          null
+        ]
+      ],
+      "result": [
+        "ideas:navy_architectural_panel",
+        12
+      ]
+    },
+    "ideas:olive_architectural_corner": {
+      "grid": [
+        [
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot"
+        ],
+        [
+          "minecraft:copper_ingot",
+          null
+        ],
+        [
+          "moredyes:olive_dye",
+          null
+        ]
+      ],
+      "result": [
+        "ideas:olive_architectural_corner",
+        8
+      ]
+    },
+    "ideas:olive_architectural_panel": {
+      "grid": [
+        [
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot"
+        ],
+        [
+          null,
+          "moredyes:olive_dye",
+          null
+        ]
+      ],
+      "result": [
+        "ideas:olive_architectural_panel",
+        12
+      ]
+    },
+    "ideas:peach_architectural_corner": {
+      "grid": [
+        [
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot"
+        ],
+        [
+          "minecraft:copper_ingot",
+          null
+        ],
+        [
+          "moredyes:peach_dye",
+          null
+        ]
+      ],
+      "result": [
+        "ideas:peach_architectural_corner",
+        8
+      ]
+    },
+    "ideas:peach_architectural_panel": {
+      "grid": [
+        [
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot",
+          "minecraft:copper_ingot"
+        ],
+        [
+          null,
+          "moredyes:peach_dye",
+          null
+        ]
+      ],
+      "result": [
+        "ideas:peach_architectural_panel",
+        12
+      ]
+    }
+  }
+}

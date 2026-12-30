@@ -277,7 +277,9 @@ def choices(projects, index, env, install):
                         option["hint"] = fix + " " + option["hint"]
                     if info["project"] in (1699926,1821928):
                         option["setup"] = info["guide"]
-                    if info.get("distinctRoutes"):
+                    if info.get("paintedRoutes"):
+                        option["setup"] = info["paintedRoutes"][str(file["id"])]
+                    elif info.get("distinctRoutes"):
                         option["setup"] = info["distinctRoutes"][str(file["id"])]
                     elif info["project"] == 1699936:
                         option["setup"] = info["guide"].replace("#", f'?file={file["id"]}#')

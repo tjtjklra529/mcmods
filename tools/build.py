@@ -207,7 +207,7 @@ def natural(value):
 
 def version_pairs(file):
     if "staticPlatforms" in file:
-        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("hudOutlines") or file.get("porterFieldCase") or file.get("deepClusters") or file.get("toolMarks") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup") or file.get("climbJoinery") or file.get("chimneyCaps") or file.get("cinderCalls") or file.get("cinderRelics") or file.get("floorMarkerArrows")))) or "testedPlatforms" in file:
+        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("hudOutlines") or file.get("porterFieldCase") or file.get("deepClusters") or file.get("toolMarks") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup") or file.get("climbJoinery") or file.get("paintedIcons") or file.get("chimneyCaps") or file.get("cinderCalls") or file.get("cinderRelics") or file.get("floorMarkerArrows")))) or "testedPlatforms" in file:
             raise ValueError(f'Check static platform evidence on {file["id"]}')
         return file["staticPlatforms"]
     if file.get("waterNames"):
@@ -532,6 +532,11 @@ MASONRY_HINT = ("Craft magnetite, onyx and pyrite slabs, stairs and walls with s
                 "Get two slabs back from 39 kinds of double slab, including Moon Rock. "
                 "The world host backs up the save, puts the closed ZIP in the world’s datapacks/ folder and reopens the world. "
                 "Joining players skip this ZIP. Checked offline. In-game behavior is untested.")
+PAINTED_GUIDE = WIKI + "/mods/ideas-workshop/#painted-copper"
+PAINTED_HINT = ("Three copper ingots and one loose dye make 12 architectural panels or 8 corners. "
+                "Use a pickaxe to get the matching piece back. Aconite requires the hidden dye. Keep IDEAS installed. "
+                "The world host backs up the save, puts one unopened ZIP in the world’s datapacks/ folder "
+                "and reopens the world or runs /reload. Joining players skip this ZIP. Static checks only.")
 DISTINCT_GUIDE = WIKI + "/mods/ideas-workshop/#distinct-recipes"
 DISTINCT_HINT = ("Craft the IDEAS oak bookshelf and spruce barrel without taking over the vanilla patterns. "
                  "The pack also separates chiseled shelves where available and peach dye from copper nuggets on 1.21.11 and later. "
@@ -656,6 +661,7 @@ def home_file_search(projects):
         owners.append(dict(id=project["id"], name=project["name"], kind=label(project["kind"]), local=local_route(project),
                            url=project_url, files=files))
     data = dict(roles=list(roles), platforms=list(platforms), projects=owners)
+    data["paintedFiles"] = [n for n, (_, f) in file_index.items() if f.get("paintedCopper")]
     data["distinctFiles"] = [n for n, (_, f) in file_index.items() if f.get("distinctRecipes")]
     data["inkFiles"] = [n for n, (_, f) in file_index.items() if f.get("inkAndWool")]
     data["ashesFiles"] = {n: [[file_index[j][1]["gameVersions"][0], j] for j in [f["parentId"], *f["compatibleModFileIds"]]]
@@ -1940,6 +1946,10 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         search += " heart sigil item models legacy"
     if f.get("ropeLadderFix"):
         search += " bow bows sticks string ladders"
+    if f.get("paintedIcons"):
+        search += " inventory icons missing models architectural panel corner"
+    if f.get("paintedCopper"):
+        search += " architectural panels corners copper ingots dye maroon navy beige mint peach lavender olive aconite"
     if f.get("distinctRecipes"):
         search += " oak bookshelf bookshelves spruce barrel chiseled shelves"
     if f.get("inkAndWool"):
@@ -2063,6 +2073,21 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         assert f["id"] in {world_pack["parentId"], *world_pack["compatibleModFileIds"]}
         pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Pyrite Armor</a> · '
                       f'Optional world data pack for the host. <a href="{ARMOR_GUIDE}">Four recipes and host setup</a></p>')
+    if painted_id := f.get("optionalPaintedId"):
+        owner, world_pack = file_index[painted_id]
+        assert owner["id"] == file_owner["id"] == 1699936 and world_pack["paintedCopper"]
+        assert role == "Primary" and world_pack["role"] == "Data pack"
+        assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
+        assert f["id"] in {world_pack["parentId"], *world_pack["compatibleModFileIds"]}
+        setup = world_pack["paintedRoutes"][str(f["id"])]
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Painted Copper</a> · Optional world data pack for the host. '
+                      f'<a href="{h(setup)}">See the eight colors and setup</a> · '
+                      f'<a href="/ideas/?file={f["id"]}&amp;recipe=ideas%3Anavy_architectural_panel&amp;painted=1">Preview the recipes</a></p>')
+        restored = {9129820:9858754,9130209:9858754,9206160:9859149}.get(f["id"])
+        if restored:
+            pack_link += (f'<p class="requirements" data-painted-icons="{restored}">This file lacks 16 inventory icons. '
+                          f'Painted Copper adds recipes and drops separately. Back up your save before updating to '
+                          f'<a href="/projects/ideas-workshop/#file-{restored}">#{restored} for {games[0]}</a> to restore the icons.</p>')
     if distinct_id := f.get("optionalDistinctId"):
         owner, world_pack = file_index[distinct_id]
         assert owner["id"] == file_owner["id"] == 1699936 and world_pack["distinctRecipes"]
@@ -2269,15 +2294,16 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                       f'<a href="{MASONRY_GUIDE}">Recipes, drops and host setup</a></p>')
     elif role == "Data pack" and file_owner["id"] == 1699936:
         distinct = bool(f.get("distinctRecipes"))
-        assert distinct != bool(f.get("inkAndWool"))
+        painted = bool(f.get("paintedCopper"))
+        assert sum([painted,distinct,bool(f.get("inkAndWool"))])==1
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
         compatibility = ""
         listed = " / ".join(f["curseForgeLoaders"]) + " " + ", ".join(f["curseForgeGameVersions"])
         matched = sorted([f["parentId"], *f["compatibleModFileIds"]], key=lambda n: (
             natural(file_index[n][1]["gameVersions"][0]), n), reverse=True)
         jar_links = ", ".join(f'<a href="{local_route(file_owner)}#file-{n}">{h(file_index[n][1]["gameVersions"][0])} #{n}</a>' for n in matched)
-        guide = f["distinctRoutes"][str(f["parentId"])] if distinct else INK_GUIDE.replace("#", f'?file={f["parentId"]}#')
-        pack_link += (f'<p>{h(DISTINCT_HINT if distinct else INK_HINT)}</p><p>Matching Fabric files · {jar_links}. '
+        guide = f["paintedRoutes"][str(f["parentId"])] if painted else f["distinctRoutes"][str(f["parentId"])] if distinct else INK_GUIDE.replace("#", f'?file={f["parentId"]}#')
+        pack_link += (f'<p>{h(PAINTED_HINT if painted else DISTINCT_HINT if distinct else INK_HINT)}</p><p>Matching Fabric files · {jar_links}. '
                       f'CurseForge lists {h(listed)}. <a href="{h(guide)}">Check your JAR and installation steps</a></p>')
     elif role == "Data pack" and file_owner["id"] == 1762839:
         assert f["ashesBackground"]
@@ -2434,6 +2460,22 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                       '<code>resourcepacks/</code> folder and enable it above the mod in Resource Packs. Grain &amp; Glaze can still supply the base materials. Leave the ZIP off your server.</p>'
                       f'<p>CurseForge lists Fabric {h(listed)}. Other matches come from file checks. Appearance in Minecraft is untested. '
                       f'<a href="{WIKI}/mods/grand-workshop/#climbworks-loft">Preview Climbworks Joinery</a></p>')
+    if icons := f.get("paintedIconsPackId"):
+        parent, art=file_index[icons]
+        assert parent["id"]==file_owner["id"]==1699936 and art["role"]=="Resource pack"
+        route=art["paintedIconRoutes"][str(f["id"])]
+        pack_link += (f'<p><a href="{url(art["downloadUrl"])}">Painted Copper Icons</a> · Staying on this older file? '
+                      f'Enable the optional client resource pack for its missing icons. <a href="{h(route)}">Icon setup for this file</a></p>')
+    if f.get("paintedIcons"):
+        parent_link=parent_link.replace("Parent release ·","Attached on CurseForge to ·")
+        ids=[f["parentId"], *f["compatibleModFileIds"]]
+        links=", ".join(f'<a href="{local_route(file_owner)}#file-{n}">{h(file_index[n][1]["gameVersions"][0])} #{n}</a>' for n in sorted(ids))
+        compatibility=f'<p>Earlier Fabric files only · {links}</p>'
+        pack_link += ('<p>Restores 16 inventory models for eight colors of architectural panels and corners. '
+                      'Keep your matching IDEAS mod. Put the unopened ZIP in your client’s <code>resourcepacks/</code> folder '
+                      'and enable it above IDEAS in Resource Packs. Leave it off your server. Current releases already include the models.</p>'
+                      f'<p>CurseForge lists Fabric 26.3. The 26.2 match comes from file checks. Appearance in Minecraft is untested. '
+                      f'<a href="{WIKI}/mods/ideas-workshop/#painted-copper-icons">Icon setup and supported files</a></p>')
     if caps := f.get("chimneyCapsPackId"):
         parent, art = file_index[caps]
         assert parent["id"]==1700306 and file_owner["id"] in (1700306,1700638) and art["role"]=="Resource pack"
