@@ -219,6 +219,17 @@ def choices(projects, index, env, install):
                     item["germanGuide"] = extra["germanRoutes"][str(file["id"])]
                     hint = extra["hint"] + (env["GERMAN_SEAT"] if file["id"] in extra["seatFallback"] else "")
                     item["optionalHint"] = (item.get("optionalHint", "") + " " + hint).strip()
+                if arrows := file.get("floorMarkerArrowsPackId") or file.get("arrowClientPack"):
+                    extra = install["extras"][arrows]
+                    target = file.get("arrowComplete",file["id"])
+                    if file.get("arrowClientPack"):
+                        profile = next(a for a in install["atelier"] if a["id"]==file["id"])
+                        assert p["id"]==1700495 and item["server"] and target in profile["files"]
+                        item.setdefault("optional",[]).append([extra["name"],extra["url"]])
+                    assert target in extra["companions"] and item["optional"].count([extra["name"],extra["url"]])==1
+                    item["arrowsGuide"]=extra["arrowRoutes"][str(file["id"])]
+                    status = "" if target in (9364813,9984923) else extra["arrowChecked"]
+                    item["optionalHint"]=(item.get("optionalHint","")+" "+extra["hint"]+status).strip()
                 for info in install["dataPacks"].values():
                     if file["id"] not in info["companions"]:
                         continue

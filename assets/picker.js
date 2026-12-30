@@ -117,6 +117,9 @@
       if (file.germanGuide) {
         details.append(linkList([['German names for this file',file.germanGuide]], 'pick-german'));
       }
+      if (file.arrowsGuide) {
+        details.append(linkList([['Floor marker directions and setup',file.arrowsGuide]], 'pick-arrows'));
+      }
       if (file.callsGuide) {
         details.append(linkList([['See Cinder Calls for this file',file.callsGuide]], 'pick-calls'));
       }

@@ -27,8 +27,8 @@ for (const [file, pack] of Object.entries(data.extras)) {
     links++;
   }
 }
-assert.equal(Object.keys(data.extras).length, 43);
-assert.equal(links, 1282);
+assert.equal(Object.keys(data.extras).length, 45);
+assert.equal(links, 1389);
 for (const pack of [9969375,9978051,9982455]) {
   assert.deepEqual(data.extras[pack].companions, pack===9982455 ? files.filter(f=>f.germanNamesPackId===9982455).map(f=>f.id).sort((a,b)=>a-b) : pack===9978051 ? [9969179] : data.extras[10723721].companions);
   assert.deepEqual(warnings([9969179,pack], '1.19.2'), []);
@@ -40,7 +40,7 @@ const grain = files.find(f=>f.grainGlaze === '1.19.2').id;
 const legacyTools = files.filter(f=>f.toolGroup?.endsWith('-1.19.2')).map(f=>f.id).sort((a,b)=>a-b);
 assert.equal(legacyTools.length,2);
 const loft = files.find(f=>f.climbJoinery==='1.19.2').id;
-assert.deepEqual(data.builds[10707256].optional, [9969375,9982455,doors,grain,...legacyTools,loft]);
+assert.deepEqual(data.builds[10707256].optional, [9969375,9982455,doors,grain,...legacyTools,loft,files.find(f=>f.floorMarkerArrows==="1.19.2").id]);
 assert.equal(data.extras[grain].slot,'grainGlazePackId');
 assert.equal(data.extras[doors].slot,'fireboxDoorsPackId');
 const entry = (fileID, required = true) => ({

@@ -146,7 +146,7 @@ async function checklists() {
     }
   }
   assert.deepEqual(errors,[]);
-  assert.deepEqual(report,{links:116,duplicate:61,skipped:111,paired:51,rejected:1005,
+  assert.deepEqual(report,{links:116,duplicate:61,skipped:113,paired:51,rejected:1005,
     lone:22,bundled:87,packs:7,players:41,servers:41});
   console.log(JSON.stringify(report));
 }

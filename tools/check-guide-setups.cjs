@@ -92,6 +92,29 @@ function examine(w, game, loader, keys, side) {
       totals.copied++;
       continue;
     }
+    if (url.hash==='#floor-marker-arrows') {
+      const id=Number(q.get('arrows')), key=chosen.find(k=>row[k]===id);
+      assert(['grand-workshop-complete','grand-workshop-signalworks'].includes(key));
+      assert.equal(url.pathname,key==='grand-workshop-complete'?'/mods/grand-workshop/':'/mods/grand-workshop-signalworks/');
+      assert.deepEqual([...q],[['arrows',String(id)]]);
+      assert.equal(side,'player');
+      assert(link.closest('#extra-list'));
+      const pack=data.extras[link.closest('[data-file]').dataset.file];
+      assert.equal(pack.arrowRoutes[id],url.href);
+      if (wiki) {
+        const text=fs.readFileSync(path.join(wiki,url.pathname,'index.html'),'utf8');
+        assert(text.includes('id="floor-marker-arrows"') && text.includes('id="fa-file"'),url.href);
+        const catalog=JSON.parse(text.split('id="fa-data">')[1].split('</script>')[0]);
+        const match=catalog.files[id];
+        assert.equal(Number(match.id),id);
+        assert.equal(match.game,game);
+        assert.equal(match.loader,loader);
+        assert.equal(catalog.packs[match.pack].download,pack.url);
+        totals.wiki++;
+      }
+      totals.copied++;
+      continue;
+    }
     if (url.hash==='#use-german-names') {
       const id=Number(q.get('germanFile')), key=chosen.find(k=>row[k]===id);
       assert(key && key.startsWith('grand-workshop-'));

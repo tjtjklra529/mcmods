@@ -315,10 +315,10 @@ def manifest(projects, site):
 
 
 def client_builds(data, projects):
-    """Keep side decisions tied to the exact 328 mods, 73 libraries and 43 packs reviewed."""
+    """Keep side decisions tied to the exact 328 mods, 73 libraries and 45 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "4de1e8c58792c52c3014d7b680c5af92e3e44fc9113a5e779ac27cb2222519d1":
+    if hashlib.sha256(content).hexdigest() != "c1be5fa253f61a2e0732e226f63c32059ed2fad16eb1f8e7d1afaef303b7ca9b":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -393,6 +393,9 @@ def add_pack_context(data, projects, site):
         parent = pack["parentId"]
         # One project can ship distinct packs, e.g. German names and appliance icons.
         slots = [k for k, v in files[parent].items() if k.endswith("PackId") and v == n]
+        if n == 10019478 and set(slots)=={"optionalPackId","floorMarkerArrowsPackId"}:
+            # The original standalone releases retain their old catalog pointer.
+            slots=["floorMarkerArrowsPackId"]
         games = pack["gameVersions"]
         if (len(slots) != 1 or owners.get(parent) != owners[n] or not games
                 or not set(pack.get("compatibleModFileIds", [])) <= linked[n]
@@ -529,6 +532,36 @@ def add_pack_context(data, projects, site):
             extra["loftRoutes"] = {key:url for key,url in routes.items() if int(key) in data["builds"]}
 
 
+        if group := pack.get("floorMarkerArrows"):
+            known = {"1.19.2":9366598, "1.20.1":9364813, "1.20.3-26.3":9862213}
+            def marker_group(f):
+                g=f["gameVersions"][0]
+                return g if g in ("1.19.2","1.20.1") else "1.20.3-26.3"
+            eligible = {i for i,f in files.items() if f["role"]=="Primary" and
+                        (owners.get(i)==1700328 or owners.get(i)==WORKSHOP and f.get("edition")=="Complete") and marker_group(f)==group}
+            profiles = {i:f["arrowComplete"] for i,f in files.items() if f.get("arrowClientPack")==n}
+            options = {(files[i]["gameVersions"][0],files[i]["loaders"][0]) for i in eligible}
+            routes = {}
+            for i in eligible:
+                slug="grand-workshop-signalworks" if owners[i]==1700328 else "grand-workshop"
+                routes[str(i)]=f"https://wiki.mcmods.esmp.app/mods/{slug}/?arrows={i}#floor-marker-arrows"
+            for i,jar in profiles.items():
+                if jar not in eligible or i not in {f["id"] for p in projects if p["id"]==1700495 for f in p["files"]} or files[jar].get("edition")!="Complete":
+                    raise ValueError(f"Check the pinned Complete file in Atelier #{i}")
+                routes[str(i)]=routes[str(jar)]
+            if (known.get(group)!=parent or slots!=["floorMarkerArrowsPackId"] or owners[n]!=1700328 or pack["arrowRoutes"]!=routes
+                    or eligible!=linked[n] or eligible!={parent,*pack["compatibleModFileIds"]}
+                    or pack["environments"]!=["Client"] or set(map(tuple,site["version_pairs"](pack)))!=options
+                    or len(eligible)!={"1.19.2":7,"1.20.1":16,"1.20.3-26.3":86}[group]
+                    or len(profiles)!={"1.19.2":0,"1.20.1":1,"1.20.3-26.3":6}[group]
+                    or any(files[i].get("floorMarkerArrowsPackId")!=n for i in eligible)
+                    or (n!=10019478 and "testedPlatforms" in pack)
+                    or (n==10019478 and (pack["testedPlatforms"]!=[["1.20.1","Fabric"],["1.20.1","Quilt"]]
+                        or set(pack["checkedCompanions"])!=eligible-{9364813,9984923}))):
+                raise ValueError(f"Check Floor Marker Arrows on #{n}")
+            extra["arrowRoutes"]=routes
+            extra["hint"]=site["ARROWS_HINT"]
+            extra["arrowChecked"]=site["ARROWS_CHECKED"]
         if pack.get("workshopGermanNames"):
             eligible = linked[n]
             profiles = {i for i,f in files.items() if f.get("germanClientPack")==n}
@@ -741,7 +774,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != 'd799f08eca471ae811306c2f75f9efc3d2a73ab0d70ec0d4931cbb4609bc52bf':
+    if hashlib.sha256(version).hexdigest() != '12ab29cc4a6572e218cf4ac067124d65813806062b1ebede5ddfc017e3bf2a2f':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
@@ -986,7 +1019,7 @@ def build(projects, site):
     data = manifest(projects, site)
     data["dataPacks"] = data_packs(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "a241829a18c1202c22d29dfb90bf84cefcbe31bea21ed1a538f3dc06af2c1936":
+    if hashlib.sha256(pins).hexdigest() != "b3dbd255b48c6f7eff8b958bdfc986bc67e1040441ff9f99c34f340fd2c7b095":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):

@@ -117,10 +117,14 @@ for (const route of routes) {
     reopened.w.close();
   }
   if (route === 'projects/grand-workshop-signalworks/') {
-    assert(!loaders.includes('Forge'));
-    assert.deepEqual(select('Forge'), []);
-    assert.deepEqual(select('Forge 1.21'), []);
-    assert.deepEqual(select('Neo Forge 1.21'), ['10265931','10265948']);
+    const additions=projects.find(p=>p.slug==='grand-workshop-signalworks').files;
+    const newer=String(additions.find(f=>f.floorMarkerArrows==='1.20.3-26.3').id);
+    assert(loaders.includes('Forge'));
+    assert.deepEqual(select('Forge').sort(),['10019478',newer].sort());
+    assert.deepEqual(select('Forge 1.21'), [newer]);
+    assert.deepEqual(select('Forge 1.20.1'), ['10019478']);
+    assert.deepEqual(select('Neo Forge 1.21').sort(), ['10265931','10265948',newer].sort());
+    assert(!additions.some(f=>f.role==='Primary' && f.loaders.includes('Forge')));
     assert.deepEqual(select('1.19'), []);
   }
   if (route === 'projects/grand-workshop/') {

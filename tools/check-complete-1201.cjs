@@ -72,10 +72,10 @@ for (const [loader,previous,core,version,runtime,extra,required,oldPacks] of [
   const tools=[jar.toolJointsPackId,jar.fieldToolsPackId,jar.climbJoineryPackId].sort((a,b)=>a-b);
   assert.equal(plan.ownerByFile[jar.toolJointsPackId],1700306);
   assert.equal(plan.ownerByFile[jar.fieldToolsPackId],1700318);
-  assert.deepEqual(plan.builds[n].optional,[...oldPacks,doors,grain,...tools]);
+  assert.deepEqual(plan.builds[n].optional,[...oldPacks,doors,grain,...tools,jar.floorMarkerArrowsPackId].sort((a,b)=>a-b));
   assert(plan.extras[grain].companions.includes(n));
   assert(plan.extras[doors].companions.includes(n));
-  assert.deepEqual(Object.keys(jar).filter(k=>k.endsWith('PackId')).sort(),[...oldPacks.map(k=>plan.extras[k].slot),'optionalDataPackId','fireboxDoorsPackId','grainGlazePackId','fieldToolsPackId','toolJointsPackId','climbJoineryPackId'].sort());
+  assert.deepEqual(Object.keys(jar).filter(k=>k.endsWith('PackId')).sort(),[...oldPacks.map(k=>plan.extras[k].slot),'optionalDataPackId','fireboxDoorsPackId','grainGlazePackId','fieldToolsPackId','toolJointsPackId','climbJoineryPackId','floorMarkerArrowsPackId'].sort());
   assert(plan.dataPacks[jar.optionalDataPackId].companions.includes(n));
   assert.equal(plan.dataPacks[jar.optionalDataPackId].project,1700306);
   assert.equal(plan.history[previous].key,complete);
@@ -90,7 +90,7 @@ for (const [loader,previous,core,version,runtime,extra,required,oldPacks] of [
                    [['1.20.1',loader,'Complete',n,null]]);
   assert(!select.files[previous] && !select.files[src.id]);
   assert.equal(select.files[n].url,jar.downloadUrl);
-  assert.deepEqual(select.files[n].optional,[...oldPacks,doors,grain,...tools].map(k=>[plan.extras[k].name,plan.extras[k].url]));
+  assert.deepEqual(select.files[n].optional,[...oldPacks,doors,grain,...tools,jar.floorMarkerArrowsPackId].sort((a,b)=>a-b).map(k=>[plan.extras[k].name,plan.extras[k].url]));
   assert.equal(bundles.find(f=>f.id===n).version,version);
   for (const [id,current] of [[n,true],[previous,false]]) {
     const piece = recipes.files.find(f=>f.id===id);

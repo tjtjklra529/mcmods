@@ -2379,6 +2379,12 @@
         row(n,extra.name,extra.url,extra.applianceHints[appliance],extra.details,extra.applianceRoutes[appliance],true);
         continue;
       }
+      if (extra.arrowRoutes) {
+        const match = mods.find(m => extra.arrowRoutes[m.id]);
+        const status = [9364813,9984923].includes(match.id) ? '' : extra.arrowChecked;
+        row(n,extra.name,extra.url,extra.hint+status,extra.details,extra.arrowRoutes[match.id],true);
+        continue;
+      }
       if (extra.germanRoutes) {
         const match = mods.find(m => m.key !== core && extra.germanRoutes[m.id]) ||
           mods.find(m => extra.germanRoutes[m.id]);
@@ -2916,6 +2922,11 @@
         link(note, 'Choose a worktable recipe', 'https://wiki.mcmods.esmp.app/mods/grand-workshop-atelier/?pack=' + atelier + '#pick-a-piece');
         note.append(' · ');
         link(note, 'Check the original pack', 'https://wiki.mcmods.esmp.app/mods/grand-workshop-atelier/?pack=' + atelier + '#match-your-pack');
+        const arrows = Object.values(data.extras).find(item => item.arrowRoutes?.[atelier]);
+        if (arrows && !host.checked) {
+          note.append(' · ');
+          link(note, 'Floor Marker Arrows for this client pack', arrows.arrowRoutes[atelier]);
+        }
         const language = Object.values(data.extras).find(item => item.germanRoutes?.[atelier]);
         if (language && !host.checked) {
           note.append(' · ');

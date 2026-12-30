@@ -45,6 +45,9 @@ function checkExtras(file, game, loader) {
   if (install.builds[file.id]) {
     for (const [slot,key] of Object.entries(file)) {
       if (!slot.endsWith('PackId') || ['optionalDataPackId','optionalNurseryPackId'].includes(slot) || [9975968,9975969].includes(key)) continue;
+      if(slot==='optionalPackId' && key===10019478){
+        assert.equal(file.floorMarkerArrowsPackId,key);continue;
+      }
       const pack = files.get(key), extra = install.extras[key];
       assert.equal(pack.role,'Resource pack');
       assert.equal(pack.channel,'Release');
@@ -65,6 +68,11 @@ function checkExtras(file, game, loader) {
     assert(pin.server && !install.builds[file.id]);
     expected.push([zip.name,zip.downloadUrl]);
     packs.add(zip.id);
+  }
+  if (file.arrowClientPack) {
+    const zip = files.get(file.arrowClientPack);
+    assert(pin.server && !install.builds[file.id]);
+    expected.push([zip.name,zip.downloadUrl]);packs.add(zip.id);
   }
   const details = dialog.querySelector('details.pick-optional');
   assert.equal(!!details,expected.length>0);
@@ -92,6 +100,11 @@ function checkExtras(file, game, loader) {
     if (file.climbJoineryPackId) {
       const guide = shown.pop();
       assert.equal(guide.href,install.extras[file.climbJoineryPackId].loftRoutes[file.id]);
+      assert.equal(guide.target,'_blank');
+    }
+    if (file.floorMarkerArrowsPackId || file.arrowClientPack) {
+      const guide = shown.pop();
+      assert.equal(guide.href,install.extras[file.floorMarkerArrowsPackId || file.arrowClientPack].arrowRoutes[file.id]);
       assert.equal(guide.target,'_blank');
     }
     if (file.germanNamesPackId || file.germanClientPack) {
@@ -245,7 +258,7 @@ for (const project of catalog) {
 }
 assert.equal(pairs,jars.size);
 assert.equal(serverChoices,pins.filter(p=>p.server).length);
-assert.deepEqual([optionalChoices,optionalLinks,packs.size],[216,529,40]);
+assert.deepEqual([optionalChoices,optionalLinks,packs.size],[216,572,42]);
 const setFilters = detail => d.querySelector('[data-filters]').dispatchEvent(new w.CustomEvent('releasefilter',{detail}));
 setFilters({game:'1.21.1',loader:'Fabric'});
 show('cinder-tyrant');

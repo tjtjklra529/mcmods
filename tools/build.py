@@ -204,7 +204,7 @@ def natural(value):
 
 def version_pairs(file):
     if "staticPlatforms" in file:
-        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("toolMarks") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup") or file.get("climbJoinery") or file.get("cinderCalls") or file.get("cinderRelics")))) or "testedPlatforms" in file:
+        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("toolMarks") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup") or file.get("climbJoinery") or file.get("cinderCalls") or file.get("cinderRelics") or file.get("floorMarkerArrows")))) or "testedPlatforms" in file:
             raise ValueError(f'Check static platform evidence on {file["id"]}')
         return file["staticPlatforms"]
     if file.get("waterNames"):
@@ -519,6 +519,9 @@ PIGMENTS_RECIPES = ("Verdigris Powder makes cyan dye, Rusty Powder makes brown d
                     "to recolor all eight. Plain blocks and mixed colors work together.")
 APPLIANCE_ICONS_GUIDE = WIKI + "/mods/grand-workshop-hearthworks/#appliance-icons"
 
+ARROWS_HINT = ("Floor Marker Arrows shows a chevron when the marker is idle and a solid arrow when powered. "
+               "Enable one matching ZIP above the mods in Resource Packs.")
+ARROWS_CHECKED = " These assets were checked offline. In-game rendering on this file is untested."
 GERMAN_HINT = ("For German names, enable one copy of Grand Workshop auf Deutsch above the mods and "
                "choose Deutsch (Deutschland). The same ZIP covers Core and its add-ons.")
 GERMAN_SEAT = " The seat label stays in English on this release."
@@ -1858,11 +1861,9 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             if artwork_owner["id"] == 1822077:
                 pack_link += f' · <a href="{local_route(artwork_owner)}#file-{pack["id"]}">ZIP details</a>'
             pack_link += '</p>'
-    elif "optionalPackId" in f and (not f.get("fieldToolsPackId") or file_index[f["optionalPackId"]][1].get("hearthworksIcons")):
+    elif "optionalPackId" in f and f["optionalPackId"]!=10019478 and (not f.get("fieldToolsPackId") or file_index[f["optionalPackId"]][1].get("hearthworksIcons")):
         _, pack = file_index[f["optionalPackId"]]
         link_label = "Download optional artwork"
-        if pack["id"] == 10019478:
-            link_label += " · Floor Marker Arrows"
         if pack.get("porterToolbox"):
             link_label += " · Porter Toolbox"
         if pack.get("hearthworksIcons"):
@@ -2304,10 +2305,33 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         assert ["1.20.1",edition] in artwork["testedPlatforms"]
         pack_link += (f'<p><a href="{url(artwork["downloadUrl"])}">Download Ore Shapes for {h(edition)} 1.20.1</a> · '
                       f'<a href="{WIKI}/mods/more-ores-more-fun/#ore-shapes">Compare the ore textures</a></p>')
-    if f["id"] == 10019478:
-        pack_link += ('<p>Put the ZIP in your client’s <code>resourcepacks/</code> folder. Open Resource Packs '
-                      'and move Floor Marker Arrows above Fabric Mods on Fabric or to the top of the selected packs '
-                      'on Quilt. Choose Done.</p>')
+    if arrows := f.get("floorMarkerArrowsPackId") or f.get("arrowClientPack"):
+        _, artwork = file_index[arrows]
+        target = f.get("arrowComplete", f["id"])
+        setup = artwork["arrowRoutes"][str(f["id"])]
+        assert target in {artwork["parentId"], *artwork["compatibleModFileIds"]}
+        scope = f'For the Atelier client with Complete #{target}.' if f.get("arrowClientPack") else "Optional client pack."
+        status = "" if target in (9364813,9984923) else ARROWS_CHECKED
+        pack_link += (f'<p><a href="{url(artwork["downloadUrl"])}">Download Floor Marker Arrows</a> · {scope}{status} '
+                      f'<a href="{h(setup)}">Directions and setup for this file</a></p>')
+    if f.get("floorMarkerArrows"):
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        listed = file_index[f["parentId"]][1]["gameVersions"][0]
+        matched = sorted([f["parentId"], *f["compatibleModFileIds"]], key=lambda n: (
+            natural(file_index[n][1]["gameVersions"][0]),file_index[n][1]["loaders"][0],file_index[n][0]["id"],n), reverse=True)
+        choices = []
+        for n in matched:
+            peer, mod = file_index[n]
+            label = "Complete" if peer["id"]==1700306 else "Signalworks"
+            title = mod["loaders"][0]+" "+mod["gameVersions"][0]+" · "+label+" #"+str(n)
+            choices.append(f'<li><a href="{local_route(peer)}#file-{n}">{h(title)}</a></li>')
+        compatibility = (f'<details><summary>Matching mod files ({len(choices)})</summary><ul>{"".join(choices)}</ul></details>')
+        tested = (" The original standalone Fabric #9364813 and Quilt #9984923 were tested in game. "
+                  "Other files were checked offline." if f["id"]==10019478 else ARROWS_CHECKED)
+        setup = f["arrowRoutes"][str(f["parentId"])]
+        pack_link += (f'<p>Put the unopened ZIP in your client’s <code>resourcepacks/</code> folder. {ARROWS_HINT} '
+                      f'Use Complete or standalone Signalworks with Core. CurseForge lists Fabric {h(listed)}.{tested} '
+                      f'<a href="{h(setup)}">Floor marker directions and setup</a></p>')
     if f["id"] == 10022425:
         pack_link += (f'<p>Stop your Minecraft server, place <code>{h(f["filename"])}</code> in its <code>plugins/</code> folder, '
                       f'then start it with Java 21. Players can join with the matching vanilla client. '
