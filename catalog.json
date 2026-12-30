@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-29T23:47:03.197959+00:00",
+  "checkedAt": "2026-12-30T00:18:07.067010+00:00",
   "counts": {
     "projects": 18,
-    "files": 819,
+    "files": 821,
     "primaryFiles": 591,
-    "additionalFiles": 228
+    "additionalFiles": 230
   },
   "projects": [
     {
@@ -13990,7 +13990,8 @@
           ],
           "sourceFileId": 10722658,
           "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-1-21-11",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 10719729,
@@ -14482,7 +14483,8 @@
           ],
           "sourceFileId": 10717855,
           "installGuide": "/mods/grand-workshop/#neoforge-on-minecraft-26-3",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 10717761,
@@ -14559,7 +14561,8 @@
           ],
           "sourceFileId": 10717854,
           "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-26-3",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 10707333,
@@ -14663,7 +14666,8 @@
           ],
           "sourceFileId": 10707333,
           "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-1-19-2",
-          "optionalDataPackId": 10719722
+          "optionalDataPackId": 10719722,
+          "fireboxDoorsPackId": 10723721
         },
         {
           "id": 10705824,
@@ -14794,7 +14798,8 @@
           ],
           "sourceFileId": 10705824,
           "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-1-20-3",
-          "optionalDataPackId": 10719724
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 10705756,
@@ -14871,7 +14876,8 @@
           ],
           "sourceFileId": 10705818,
           "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-1-20-4",
-          "optionalDataPackId": 10719724
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 10269619,
@@ -14975,7 +14981,8 @@
           ],
           "installGuide": "/mods/grand-workshop/#quilt-on-minecraft-1-21",
           "sourceFileId": 10269619,
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 10269146,
@@ -15079,7 +15086,8 @@
           ],
           "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-1-21",
           "sourceFileId": 10269146,
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 10268579,
@@ -15184,7 +15192,8 @@
           "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-1-21-1",
           "sourceFileId": 10268579,
           "worktableNamesPackId": 9978055,
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 10268033,
@@ -15288,7 +15297,8 @@
           ],
           "installGuide": "/mods/grand-workshop/#quilt-on-minecraft-1-21-1",
           "sourceFileId": 10268033,
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 10266826,
@@ -15381,7 +15391,8 @@
           ],
           "installGuide": "/mods/grand-workshop/#neoforge-on-minecraft-1-21",
           "sourceFileId": 10266826,
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 10256707,
@@ -15480,7 +15491,8 @@
             "gw_storage",
             "gw_terraces"
           ],
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 10254387,
@@ -15579,7 +15591,8 @@
             "gw_storage",
             "gw_terraces"
           ],
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 10228927,
@@ -15766,7 +15779,8 @@
           "sharedWorkshopSourceId": 10226519,
           "sourceFileId": 10226519,
           "signedEditableSourceId": 10226519,
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 10226483,
@@ -16022,7 +16036,8 @@
           "sharedWorkshopSourceId": 10225937,
           "sourceFileId": 10225937,
           "signedEditableSourceId": 10225937,
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 10024496,
@@ -16197,7 +16212,8 @@
               "relationType": 3
             }
           ],
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 10023252,
@@ -16333,7 +16349,8 @@
           "runtimeVersion": "Forge 52.1.20",
           "distinctApplianceRecipes": 16,
           "sha256": "d841cff2703d5393dd61030313b045e5dd90d204074cbc27145fd7af62ab4489",
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 10018637,
@@ -16810,7 +16827,8 @@
           "distinctApplianceRecipes": 16,
           "porterToolboxPackId": 10018637,
           "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-forge-1-20-1",
-          "optionalDataPackId": 10719724
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9969375,
@@ -17034,7 +17052,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9969188,
@@ -17083,7 +17102,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9969187,
@@ -17134,7 +17154,8 @@
           "distinctApplianceRecipes": 16,
           "porterToolboxPackId": 10228927,
           "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21-11",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9969186,
@@ -17183,7 +17204,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9969181,
@@ -17232,7 +17254,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
-          "optionalDataPackId": 10719724
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9969179,
@@ -17282,7 +17305,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
-          "optionalDataPackId": 10719722
+          "optionalDataPackId": 10719722,
+          "fireboxDoorsPackId": 10723721
         },
         {
           "id": 9969171,
@@ -17331,7 +17355,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
-          "optionalDataPackId": 10719724
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9969159,
@@ -17380,7 +17405,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9969131,
@@ -17431,7 +17457,8 @@
           "distinctApplianceRecipes": 16,
           "porterToolboxPackId": 10226368,
           "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21",
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9969126,
@@ -17481,7 +17508,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
-          "optionalDataPackId": 10719724
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9969021,
@@ -17530,7 +17558,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9969015,
@@ -17582,7 +17611,8 @@
           "distinctApplianceRecipes": 16,
           "porterToolboxPackId": 10226368,
           "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-1-21",
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9968896,
@@ -17629,7 +17659,8 @@
           "edition": "Complete",
           "runtimeVersion": "Quilt Loader 0.30.2",
           "distinctApplianceRecipes": 16,
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9968893,
@@ -17676,7 +17707,8 @@
           "edition": "Complete",
           "runtimeVersion": "Quilt Loader 0.30.2",
           "distinctApplianceRecipes": 16,
-          "optionalDataPackId": 10719724
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9968887,
@@ -17714,7 +17746,8 @@
           "edition": "Complete",
           "runtimeVersion": "NeoForge 21.1.267",
           "distinctApplianceRecipes": 16,
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9968410,
@@ -17752,7 +17785,8 @@
           "edition": "Complete",
           "runtimeVersion": "Forge 52.1.20",
           "distinctApplianceRecipes": 16,
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9968235,
@@ -17790,7 +17824,8 @@
           "edition": "Complete",
           "runtimeVersion": "Forge 47.4.28",
           "distinctApplianceRecipes": 16,
-          "optionalDataPackId": 10719724
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9967530,
@@ -17828,7 +17863,8 @@
           "edition": "Complete",
           "runtimeVersion": "NeoForge 26.3.0.118",
           "distinctApplianceRecipes": 16,
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9967528,
@@ -17878,7 +17914,8 @@
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
           "distinctApplianceRecipes": 16,
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9861917,
@@ -17968,7 +18005,8 @@
           ],
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9861784,
@@ -18004,7 +18042,8 @@
           ],
           "edition": "Complete",
           "runtimeVersion": "NeoForge 26.3.0.118",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9861782,
@@ -18072,7 +18111,8 @@
             "26.3"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9861459,
@@ -18140,7 +18180,8 @@
           ],
           "edition": "Complete",
           "runtimeVersion": "Forge 47.4.28",
-          "optionalDataPackId": 10719724
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9858853,
@@ -18212,7 +18253,8 @@
           ],
           "edition": "Complete",
           "runtimeVersion": "Forge 52.1.20",
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9858219,
@@ -18319,7 +18361,8 @@
           ],
           "edition": "Complete",
           "runtimeVersion": "NeoForge 21.1.267",
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9855934,
@@ -18362,7 +18405,8 @@
           ],
           "edition": "Complete",
           "runtimeVersion": "Quilt Loader 0.30.2",
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9855933,
@@ -18452,7 +18496,8 @@
           ],
           "edition": "Complete",
           "runtimeVersion": "Quilt Loader 0.30.2",
-          "optionalDataPackId": 10719724
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9855369,
@@ -18542,7 +18587,8 @@
           ],
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9854620,
@@ -18631,7 +18677,8 @@
           ],
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9854617,
@@ -18720,7 +18767,8 @@
           ],
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10719724
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9854613,
@@ -18809,7 +18857,8 @@
           ],
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9854609,
@@ -18898,7 +18947,8 @@
           ],
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10719724
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9854605,
@@ -18987,7 +19037,8 @@
           ],
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9854602,
@@ -19076,7 +19127,8 @@
           ],
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9854599,
@@ -19165,7 +19217,8 @@
           ],
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10719722
+          "optionalDataPackId": 10719722,
+          "fireboxDoorsPackId": 10723721
         },
         {
           "id": 9854569,
@@ -19255,7 +19308,8 @@
           ],
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9854564,
@@ -19345,7 +19399,8 @@
           ],
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10719724
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9854559,
@@ -19435,7 +19490,8 @@
           ],
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9854533,
@@ -19524,7 +19580,8 @@
           ],
           "edition": "Complete",
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9854467,
@@ -19610,7 +19667,8 @@
             "26.3"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9748126,
@@ -19728,7 +19786,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719722
+          "optionalDataPackId": 10719722,
+          "fireboxDoorsPackId": 10723721
         },
         {
           "id": 9365497,
@@ -19807,7 +19866,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9364943,
@@ -19886,7 +19946,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9364761,
@@ -19971,7 +20032,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719724
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9355300,
@@ -20050,7 +20112,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719724
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9355054,
@@ -20129,7 +20192,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719724
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9127987,
@@ -20208,7 +20272,8 @@
             "26.1"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9127930,
@@ -20287,7 +20352,8 @@
             "26.1.2"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9127843,
@@ -20366,7 +20432,8 @@
             "26.2"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9127724,
@@ -20445,7 +20512,8 @@
             "26.3"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9127605,
@@ -20524,7 +20592,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719722
+          "optionalDataPackId": 10719722,
+          "fireboxDoorsPackId": 10723721
         },
         {
           "id": 9127436,
@@ -20603,7 +20672,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719724
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9127422,
@@ -20682,7 +20752,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719724
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9127308,
@@ -20761,7 +20832,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719724
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9127300,
@@ -20840,7 +20912,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9127296,
@@ -20919,7 +20992,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9127156,
@@ -20998,7 +21072,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9127147,
@@ -21077,7 +21152,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9061532,
@@ -21273,7 +21349,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719724
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9061352,
@@ -21313,7 +21390,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9061324,
@@ -21353,7 +21431,8 @@
             "Server"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719727
+          "optionalDataPackId": 10719727,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9061072,
@@ -21393,7 +21472,8 @@
             "1.21.11"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 8910554,
@@ -21433,7 +21513,8 @@
             "26.3"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 8909908,
@@ -21473,7 +21554,8 @@
             "26.3"
           ],
           "edition": "Complete",
-          "optionalDataPackId": 10719729
+          "optionalDataPackId": 10719729,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 8909449,
@@ -25124,6 +25206,466 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/",
       "files": [
         {
+          "id": 10723723,
+          "name": "Firebox Doors 0.0.1 · Client resource pack · 1.20.1 to 26.3",
+          "filename": "hearthworks-firebox-doors-0.0.1-mc1.20.1-26.3.zip",
+          "channel": "Release",
+          "date": "2026-12-30T00:10:31+00:00",
+          "bytes": 36414,
+          "sha256": "d955bab5e5a2f92d02e239a14c148e7de643f1a5cae84cf27b791cf6b8953218",
+          "gameVersions": [
+            "1.20.1",
+            "1.20.3",
+            "1.20.4",
+            "1.21",
+            "1.21.1",
+            "1.21.4",
+            "1.21.6",
+            "1.21.7",
+            "1.21.8",
+            "1.21.11",
+            "26.1",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric",
+            "Forge",
+            "NeoForge",
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9967047,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/10723723",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/10723723",
+          "cdnUrl": "https://edge.forgecdn.net/files/10723/723/hearthworks-firebox-doors-0.0.1-mc1.20.1-26.3.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 25",
+            "26.3"
+          ],
+          "curseForgeGameVersions": [
+            "26.3"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 25"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.1",
+              "Forge"
+            ],
+            [
+              "1.20.1",
+              "Quilt"
+            ],
+            [
+              "1.20.3",
+              "Fabric"
+            ],
+            [
+              "1.20.4",
+              "Fabric"
+            ],
+            [
+              "1.21",
+              "Fabric"
+            ],
+            [
+              "1.21",
+              "Forge"
+            ],
+            [
+              "1.21",
+              "NeoForge"
+            ],
+            [
+              "1.21",
+              "Quilt"
+            ],
+            [
+              "1.21.1",
+              "Fabric"
+            ],
+            [
+              "1.21.1",
+              "Forge"
+            ],
+            [
+              "1.21.1",
+              "NeoForge"
+            ],
+            [
+              "1.21.1",
+              "Quilt"
+            ],
+            [
+              "1.21.4",
+              "Fabric"
+            ],
+            [
+              "1.21.6",
+              "Fabric"
+            ],
+            [
+              "1.21.7",
+              "Fabric"
+            ],
+            [
+              "1.21.8",
+              "Fabric"
+            ],
+            [
+              "1.21.11",
+              "Fabric"
+            ],
+            [
+              "26.1",
+              "Fabric"
+            ],
+            [
+              "26.1.2",
+              "Fabric"
+            ],
+            [
+              "26.2",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "NeoForge"
+            ]
+          ],
+          "fireboxDoors": "1.20.1-26.3",
+          "fireboxRoutes": {
+            "8909307": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.3&loader=Fabric&hearth=8909307&core=9861917#firebox-doors",
+            "8909908": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.3&loader=Fabric&hearth=8909908&edition=Complete&wcFile=8909908#firebox-doors",
+            "8910554": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.3&loader=Fabric&hearth=8910554&edition=Complete&wcFile=8910554#firebox-doors",
+            "9061072": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.11&loader=Fabric&hearth=9061072&edition=Complete&wcFile=9061072#firebox-doors",
+            "9061324": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.1&loader=Fabric&hearth=9061324&edition=Complete&wcFile=9061324#firebox-doors",
+            "9061352": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21&loader=Fabric&hearth=9061352&edition=Complete&wcFile=9061352#firebox-doors",
+            "9061379": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.1&loader=Fabric&hearth=9061379&edition=Complete&wcFile=9061379#firebox-doors",
+            "9126899": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.11&loader=Fabric&hearth=9126899&core=9854467#firebox-doors",
+            "9126904": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.1&loader=Fabric&hearth=9126904&core=9854564#firebox-doors",
+            "9126908": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21&loader=Fabric&hearth=9126908&core=9854599#firebox-doors",
+            "9126913": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.1&loader=Fabric&hearth=9126913&core=9854559#firebox-doors",
+            "9127142": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.4&loader=Fabric&hearth=9127142&edition=Complete&wcFile=9127142#firebox-doors",
+            "9127153": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.6&loader=Fabric&hearth=9127153&edition=Complete&wcFile=9127153#firebox-doors",
+            "9127183": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.4&loader=Fabric&hearth=9127183&core=9854617#firebox-doors",
+            "9127189": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.6&loader=Fabric&hearth=9127189&core=9854620#firebox-doors",
+            "9127287": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21&loader=Fabric&hearth=9127287&edition=Complete&wcFile=9127287#firebox-doors",
+            "9127298": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.1&loader=Fabric&hearth=9127298&edition=Complete&wcFile=9127298#firebox-doors",
+            "9127303": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.1&loader=Fabric&hearth=9127303&edition=Complete&wcFile=9127303#firebox-doors",
+            "9127408": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.3&loader=Fabric&hearth=9127408&edition=Complete&wcFile=9127408#firebox-doors",
+            "9127425": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.4&loader=Fabric&hearth=9127425&edition=Complete&wcFile=9127425#firebox-doors",
+            "9127486": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.3&loader=Fabric&hearth=9127486&core=9854613#firebox-doors",
+            "9127493": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.4&loader=Fabric&hearth=9127493&core=9854605#firebox-doors",
+            "9127722": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.3&loader=Fabric&hearth=9127722&edition=Complete&wcFile=9127722#firebox-doors",
+            "9127765": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.3&loader=Fabric&hearth=9127765&core=9861917#firebox-doors",
+            "9127836": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.2&loader=Fabric&hearth=9127836&edition=Complete&wcFile=9127836#firebox-doors",
+            "9127878": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.2&loader=Fabric&hearth=9127878&core=9854533#firebox-doors",
+            "9127897": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.1.2&loader=Fabric&hearth=9127897&edition=Complete&wcFile=9127897#firebox-doors",
+            "9127962": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.1.2&loader=Fabric&hearth=9127962&core=9854602#firebox-doors",
+            "9127979": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.1&loader=Fabric&hearth=9127979&edition=Complete&wcFile=9127979#firebox-doors",
+            "9128004": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.1&loader=Fabric&hearth=9128004&core=9854609#firebox-doors",
+            "9355025": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.4&loader=Fabric&hearth=9355025&edition=Complete&wcFile=9355025#firebox-doors",
+            "9355072": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.4&loader=Fabric&hearth=9355072&core=9854605#firebox-doors",
+            "9355291": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.3&loader=Fabric&hearth=9355291&edition=Complete&wcFile=9355291#firebox-doors",
+            "9364502": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.3&loader=Fabric&hearth=9364502&core=9854613#firebox-doors",
+            "9364749": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.1&loader=Fabric&hearth=9364749&edition=Complete&wcFile=9364749#firebox-doors",
+            "9364795": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.1&loader=Fabric&hearth=9364795&core=9854559#firebox-doors",
+            "9364942": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.1&loader=Fabric&hearth=9364942&edition=Complete&wcFile=9364942#firebox-doors",
+            "9365490": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21&loader=Fabric&hearth=9365490&edition=Complete&wcFile=9365490#firebox-doors",
+            "9748130": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.3&loader=Fabric&hearth=9748130&edition=Complete&wcFile=9748130#firebox-doors",
+            "9854489": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.11&loader=Fabric&hearth=9854489&edition=Complete&wcFile=9854489#firebox-doors",
+            "9854534": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.2&loader=Fabric&hearth=9854534&edition=Complete&wcFile=9854534#firebox-doors",
+            "9854561": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.1&loader=Fabric&hearth=9854561&edition=Complete&wcFile=9854561#firebox-doors",
+            "9854565": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.1&loader=Fabric&hearth=9854565&edition=Complete&wcFile=9854565#firebox-doors",
+            "9854600": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21&loader=Fabric&hearth=9854600&edition=Complete&wcFile=9854600#firebox-doors",
+            "9854603": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.1.2&loader=Fabric&hearth=9854603&edition=Complete&wcFile=9854603#firebox-doors",
+            "9854608": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.4&loader=Fabric&hearth=9854608&edition=Complete&wcFile=9854608#firebox-doors",
+            "9854610": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.1&loader=Fabric&hearth=9854610&edition=Complete&wcFile=9854610#firebox-doors",
+            "9854616": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.3&loader=Fabric&hearth=9854616&edition=Complete&wcFile=9854616#firebox-doors",
+            "9854618": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.4&loader=Fabric&hearth=9854618&edition=Complete&wcFile=9854618#firebox-doors",
+            "9854621": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.6&loader=Fabric&hearth=9854621&edition=Complete&wcFile=9854621#firebox-doors",
+            "9855371": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.1&loader=Quilt&hearth=9855371&edition=Complete&wcFile=9855371#firebox-doors",
+            "9855934": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.1&loader=Quilt&hearth=9855934&edition=Complete&wcFile=9855934#firebox-doors",
+            "9857558": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.1&loader=NeoForge&hearth=9857558&edition=Complete&wcFile=9857558#firebox-doors",
+            "9858236": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.1&loader=Forge&hearth=9858236&edition=Complete&wcFile=9858236#firebox-doors",
+            "9858867": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.1&loader=Forge&hearth=9858867&edition=Complete&wcFile=9858867#firebox-doors",
+            "9861462": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.3&loader=NeoForge&hearth=9861462&edition=Complete&wcFile=9861462#firebox-doors",
+            "9861784": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.3&loader=NeoForge&hearth=9861784&edition=Complete&wcFile=9861784#firebox-doors",
+            "9861916": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.3&loader=Fabric&hearth=9861916&edition=Complete&wcFile=9861916#firebox-doors",
+            "9862211": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.3&loader=Fabric&hearth=9862211&core=9861917#firebox-doors",
+            "9966971": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.1&loader=Forge&hearth=9966971&core=9858853#firebox-doors",
+            "9967047": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.3&loader=Fabric&hearth=9967047&core=9861917#firebox-doors",
+            "9967528": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.3&loader=Fabric&hearth=9967528&edition=Complete&wcFile=9967528#firebox-doors",
+            "9967530": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.3&loader=NeoForge&hearth=9967530&edition=Complete&wcFile=9967530#firebox-doors",
+            "9968235": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.1&loader=Forge&hearth=9968235&edition=Complete&wcFile=9968235#firebox-doors",
+            "9968410": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.1&loader=Forge&hearth=9968410&edition=Complete&wcFile=9968410#firebox-doors",
+            "9968887": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.1&loader=NeoForge&hearth=9968887&edition=Complete&wcFile=9968887#firebox-doors",
+            "9968893": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.1&loader=Quilt&hearth=9968893&edition=Complete&wcFile=9968893#firebox-doors",
+            "9968896": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.1&loader=Quilt&hearth=9968896&edition=Complete&wcFile=9968896#firebox-doors",
+            "9969015": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.1&loader=Fabric&hearth=9969015&edition=Complete&wcFile=9969015#firebox-doors",
+            "9969021": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.1.2&loader=Fabric&hearth=9969021&edition=Complete&wcFile=9969021#firebox-doors",
+            "9969126": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.1&loader=Fabric&hearth=9969126&edition=Complete&wcFile=9969126#firebox-doors",
+            "9969131": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21&loader=Fabric&hearth=9969131&edition=Complete&wcFile=9969131#firebox-doors",
+            "9969159": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.4&loader=Fabric&hearth=9969159&edition=Complete&wcFile=9969159#firebox-doors",
+            "9969171": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.4&loader=Fabric&hearth=9969171&edition=Complete&wcFile=9969171#firebox-doors",
+            "9969181": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.3&loader=Fabric&hearth=9969181&edition=Complete&wcFile=9969181#firebox-doors",
+            "9969186": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.6&loader=Fabric&hearth=9969186&edition=Complete&wcFile=9969186#firebox-doors",
+            "9969187": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.11&loader=Fabric&hearth=9969187&edition=Complete&wcFile=9969187#firebox-doors",
+            "9969188": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.1&loader=Fabric&hearth=9969188&edition=Complete&wcFile=9969188#firebox-doors",
+            "9969190": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.2&loader=Fabric&hearth=9969190&edition=Complete&wcFile=9969190#firebox-doors",
+            "9971143": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.1&loader=NeoForge&hearth=9971143&core=9857577#firebox-doors",
+            "9971993": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.1&loader=Forge&hearth=9971993&core=10018941#firebox-doors",
+            "9972681": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.1&loader=Fabric&hearth=9972681&core=9854564#firebox-doors",
+            "9972697": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.1&loader=Fabric&hearth=9972697&core=9854559#firebox-doors",
+            "9972723": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21&loader=Fabric&hearth=9972723&core=9854599#firebox-doors",
+            "9972729": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.1.2&loader=Fabric&hearth=9972729&core=9854602#firebox-doors",
+            "9972751": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.3&loader=Fabric&hearth=9972751&core=9854613#firebox-doors",
+            "9972762": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.4&loader=Fabric&hearth=9972762&core=9854605#firebox-doors",
+            "9972767": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.4&loader=Fabric&hearth=9972767&core=9854617#firebox-doors",
+            "9972813": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.6&loader=Fabric&hearth=9972813&core=9854620#firebox-doors",
+            "9972818": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.11&loader=Fabric&hearth=9972818&core=9854467#firebox-doors",
+            "9972823": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.1&loader=Fabric&hearth=9972823&core=9854609#firebox-doors",
+            "9972830": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.2&loader=Fabric&hearth=9972830&core=9854533#firebox-doors",
+            "9973887": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.1&loader=Quilt&hearth=9973887&core=9855369#firebox-doors",
+            "9973951": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.1&loader=Quilt&hearth=9973951&core=9855933#firebox-doors",
+            "9977827": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.1&loader=Forge&hearth=9977827&edition=Complete&wcFile=9977827#firebox-doors",
+            "10001303": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.1&loader=Forge&hearth=10001303&core=9983898#firebox-doors",
+            "10018879": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.1&loader=Forge&hearth=10018879&edition=Complete&wcFile=10018879#firebox-doors",
+            "10023312": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21&loader=Quilt&hearth=10023312&edition=Complete&wcFile=10023312#firebox-doors",
+            "10024511": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21&loader=NeoForge&hearth=10024511&edition=Complete&wcFile=10024511#firebox-doors",
+            "10226494": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21&loader=Forge&hearth=10226494&edition=Complete&wcFile=10226494#firebox-doors",
+            "10245542": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21&loader=Quilt&hearth=10245542&core=10023252#firebox-doors",
+            "10253738": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.8&loader=Fabric&hearth=10253738&edition=Complete&wcFile=10253738#firebox-doors",
+            "10256652": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.7&loader=Fabric&hearth=10256652&edition=Complete&wcFile=10256652#firebox-doors",
+            "10258100": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21&loader=NeoForge&hearth=10258100&core=10024496#firebox-doors",
+            "10266772": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21&loader=NeoForge&hearth=10266772&edition=Complete&wcFile=10266772#firebox-doors",
+            "10268003": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.1&loader=Quilt&hearth=10268003&edition=Complete&wcFile=10268003#firebox-doors",
+            "10268495": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.1&loader=Fabric&hearth=10268495&edition=Complete&wcFile=10268495#firebox-doors",
+            "10269135": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21&loader=Fabric&hearth=10269135&edition=Complete&wcFile=10269135#firebox-doors",
+            "10269615": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21&loader=Quilt&hearth=10269615&edition=Complete&wcFile=10269615#firebox-doors",
+            "10705756": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.4&loader=Fabric&hearth=10705756&edition=Complete&wcFile=10705756#firebox-doors",
+            "10705772": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.3&loader=Fabric&hearth=10705772&edition=Complete&wcFile=10705772#firebox-doors",
+            "10717761": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.3&loader=Fabric&hearth=10717761&edition=Complete&wcFile=10717761#firebox-doors",
+            "10717763": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.3&loader=NeoForge&hearth=10717763&edition=Complete&wcFile=10717763#firebox-doors",
+            "10722646": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.11&loader=Fabric&hearth=10722646&edition=Complete&wcFile=10722646#firebox-doors"
+          },
+          "compatibleModFileIds": [
+            8909307,
+            8909908,
+            8910554,
+            9061072,
+            9061324,
+            9061352,
+            9061379,
+            9126899,
+            9126904,
+            9126908,
+            9126913,
+            9127142,
+            9127153,
+            9127183,
+            9127189,
+            9127287,
+            9127298,
+            9127303,
+            9127408,
+            9127425,
+            9127486,
+            9127493,
+            9127722,
+            9127765,
+            9127836,
+            9127878,
+            9127897,
+            9127962,
+            9127979,
+            9128004,
+            9355025,
+            9355072,
+            9355291,
+            9364502,
+            9364749,
+            9364795,
+            9364942,
+            9365490,
+            9748130,
+            9854489,
+            9854534,
+            9854561,
+            9854565,
+            9854600,
+            9854603,
+            9854608,
+            9854610,
+            9854616,
+            9854618,
+            9854621,
+            9855371,
+            9855934,
+            9857558,
+            9858236,
+            9858867,
+            9861462,
+            9861784,
+            9861916,
+            9862211,
+            9966971,
+            9967528,
+            9967530,
+            9968235,
+            9968410,
+            9968887,
+            9968893,
+            9968896,
+            9969015,
+            9969021,
+            9969126,
+            9969131,
+            9969159,
+            9969171,
+            9969181,
+            9969186,
+            9969187,
+            9969188,
+            9969190,
+            9971143,
+            9971993,
+            9972681,
+            9972697,
+            9972723,
+            9972729,
+            9972751,
+            9972762,
+            9972767,
+            9972813,
+            9972818,
+            9972823,
+            9972830,
+            9973887,
+            9973951,
+            9977827,
+            10001303,
+            10018879,
+            10023312,
+            10024511,
+            10226494,
+            10245542,
+            10253738,
+            10256652,
+            10258100,
+            10266772,
+            10268003,
+            10268495,
+            10269135,
+            10269615,
+            10705756,
+            10705772,
+            10717761,
+            10717763,
+            10722646
+          ],
+          "checkedAt": "2026-12-30T00:18:07.067010+00:00"
+        },
+        {
+          "id": 10723721,
+          "name": "Firebox Doors 0.0.1 · Client resource pack · 1.19.2",
+          "filename": "hearthworks-firebox-doors-0.0.1-mc1.19.2.zip",
+          "channel": "Release",
+          "date": "2026-12-30T00:10:24+00:00",
+          "bytes": 36364,
+          "sha256": "849ed0adf747010e97cf5eeb427b8b0a848f801b854eea2e30a514b8be738ce2",
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9972749,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/files/10723721",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop-hearthworks/download/10723721",
+          "cdnUrl": "https://edge.forgecdn.net/files/10723/721/hearthworks-firebox-doors-0.0.1-mc1.19.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.19.2"
+          ],
+          "curseForgeGameVersions": [
+            "1.19.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.19.2",
+              "Fabric"
+            ]
+          ],
+          "fireboxDoors": "1.19.2",
+          "fireboxRoutes": {
+            "9127597": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.19.2&loader=Fabric&hearth=9127597&edition=Complete&wcFile=9127597#firebox-doors",
+            "9127641": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.19.2&loader=Fabric&hearth=9127641&core=9854569#firebox-doors",
+            "9366577": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.19.2&loader=Fabric&hearth=9366577&edition=Complete&wcFile=9366577#firebox-doors",
+            "9366596": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.19.2&loader=Fabric&hearth=9366596&core=9854569#firebox-doors",
+            "9854571": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.19.2&loader=Fabric&hearth=9854571&edition=Complete&wcFile=9854571#firebox-doors",
+            "9969179": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.19.2&loader=Fabric&hearth=9969179&edition=Complete&wcFile=9969179#firebox-doors",
+            "9972749": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.19.2&loader=Fabric&hearth=9972749&core=9854569#firebox-doors",
+            "10707256": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.19.2&loader=Fabric&hearth=10707256&edition=Complete&wcFile=10707256#firebox-doors"
+          },
+          "compatibleModFileIds": [
+            9127597,
+            9127641,
+            9366577,
+            9366596,
+            9854571,
+            9969179,
+            10707256
+          ],
+          "checkedAt": "2026-12-30T00:18:07.067010+00:00"
+        },
+        {
           "id": 10258144,
           "name": "Editable source for Hearthworks 0.0.1 on NeoForge 1.21",
           "filename": "gw-hearthworks-neoforge-mc1.21-0.0.1-sources.zip",
@@ -25199,7 +25741,8 @@
           "distinctApplianceRecipes": 16,
           "installGuide": "/mods/grand-workshop-hearthworks/#neoforge-1-21-installation",
           "hearthworksNeo121": true,
-          "sourceFileId": 10258144
+          "sourceFileId": 10258144,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 10245546,
@@ -25285,7 +25828,8 @@
           "quiltWorkshop121": "hearthworks",
           "sourceFileId": 10245546,
           "runtimeVersion": "Quilt Loader 0.30.2",
-          "installGuide": "/mods/grand-workshop-hearthworks/#quilt-1-21-installation"
+          "installGuide": "/mods/grand-workshop-hearthworks/#quilt-1-21-installation",
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 10001508,
@@ -25365,7 +25909,8 @@
           "previousCompatibleCoreFileId": 9858853,
           "distinctApplianceRecipes": 16,
           "runtimeVersion": "Forge 47.4.28",
-          "sourceFileId": 10001508
+          "sourceFileId": 10001508,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9973959,
@@ -25450,7 +25995,8 @@
           "distinctApplianceRecipes": 16,
           "standaloneQuiltCore": 9855933,
           "optionalPackId": 9969241,
-          "sourceFileId": 9973959
+          "sourceFileId": 9973959,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9973903,
@@ -25535,7 +26081,8 @@
           "distinctApplianceRecipes": 16,
           "standaloneQuiltCore": 9855369,
           "optionalPackId": 9969241,
-          "sourceFileId": 9973903
+          "sourceFileId": 9973903,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9972901,
@@ -25925,7 +26472,8 @@
             "26.2"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9972823,
@@ -25979,7 +26527,8 @@
             "26.1"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9972818,
@@ -26033,7 +26582,8 @@
             "1.21.11"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9972813,
@@ -26087,7 +26637,8 @@
             "Server"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9972767,
@@ -26141,7 +26692,8 @@
             "Server"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9972762,
@@ -26195,7 +26747,8 @@
             "Server"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9972751,
@@ -26249,7 +26802,8 @@
             "Server"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9972749,
@@ -26303,7 +26857,8 @@
             "Server"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "fireboxDoorsPackId": 10723721
         },
         {
           "id": 9972729,
@@ -26357,7 +26912,8 @@
             "26.1.2"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9972723,
@@ -26411,7 +26967,8 @@
             "Server"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9972697,
@@ -26465,7 +27022,8 @@
             "Server"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9972681,
@@ -26519,7 +27077,8 @@
             "Server"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9971999,
@@ -26593,7 +27152,8 @@
           ],
           "runtimeVersion": "Forge 52.1.20",
           "distinctApplianceRecipes": 16,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9971146,
@@ -26667,7 +27227,8 @@
           ],
           "runtimeVersion": "NeoForge 21.1.267",
           "distinctApplianceRecipes": 16,
-          "optionalPackId": 9969241
+          "optionalPackId": 9969241,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9967053,
@@ -26749,7 +27310,8 @@
             "26.3"
           ],
           "runtimeVersion": "Fabric Loader 0.19.5+",
-          "distinctApplianceRecipes": 16
+          "distinctApplianceRecipes": 16,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9966987,
@@ -26824,7 +27386,8 @@
           "runtimeVersion": "Forge 47.4.28",
           "distinctApplianceRecipes": 16,
           "optionalPackId": 9969241,
-          "newerHearthworksFileId": 10001303
+          "newerHearthworksFileId": 10001303,
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9862211,
@@ -26868,7 +27431,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9366596,
@@ -26914,7 +27478,8 @@
             "Fabric",
             "1.19.2",
             "Server"
-          ]
+          ],
+          "fireboxDoorsPackId": 10723721
         },
         {
           "id": 9364795,
@@ -26960,7 +27525,8 @@
             "Fabric",
             "1.20.1",
             "Server"
-          ]
+          ],
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9364502,
@@ -27006,7 +27572,8 @@
             "Fabric",
             "1.20.3",
             "Server"
-          ]
+          ],
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9355072,
@@ -27052,7 +27619,8 @@
             "Fabric",
             "1.20.4",
             "Server"
-          ]
+          ],
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9128004,
@@ -27098,7 +27666,8 @@
             "Fabric",
             "Server",
             "26.1"
-          ]
+          ],
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9127962,
@@ -27144,7 +27713,8 @@
             "Fabric",
             "Server",
             "26.1.2"
-          ]
+          ],
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9127878,
@@ -27190,7 +27760,8 @@
             "Fabric",
             "Server",
             "26.2"
-          ]
+          ],
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9127765,
@@ -27234,7 +27805,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9127641,
@@ -27278,7 +27850,8 @@
             "Fabric",
             "1.19.2",
             "Server"
-          ]
+          ],
+          "fireboxDoorsPackId": 10723721
         },
         {
           "id": 9127493,
@@ -27322,7 +27895,8 @@
             "Fabric",
             "1.20.4",
             "Server"
-          ]
+          ],
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9127486,
@@ -27366,7 +27940,8 @@
             "Fabric",
             "1.20.3",
             "Server"
-          ]
+          ],
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9127189,
@@ -27412,7 +27987,8 @@
             "Fabric",
             "1.21.6",
             "Server"
-          ]
+          ],
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9127183,
@@ -27458,7 +28034,8 @@
             "Fabric",
             "1.21.4",
             "Server"
-          ]
+          ],
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9126913,
@@ -27502,7 +28079,8 @@
             "Fabric",
             "1.20.1",
             "Server"
-          ]
+          ],
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9126908,
@@ -27548,7 +28126,8 @@
             "Client",
             "Fabric",
             "Server"
-          ]
+          ],
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9126904,
@@ -27592,7 +28171,8 @@
             "Client",
             "Fabric",
             "1.21.1"
-          ]
+          ],
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 9126899,
@@ -27638,7 +28218,8 @@
             "Fabric",
             "Server",
             "1.21.11"
-          ]
+          ],
+          "fireboxDoorsPackId": 10723723
         },
         {
           "id": 8909307,
@@ -27682,7 +28263,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "fireboxDoorsPackId": 10723723
         }
       ]
     },

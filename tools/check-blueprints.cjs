@@ -94,7 +94,7 @@ async function checkList(n,pack,query){
     assert.equal(text.split(pack.downloadUrl).length,2);
     assert(text.includes(setup.href) && text.includes('datapacks/') && text.includes('untested'));
     assert.equal(text.split(/\r?\n/).includes('Optional resource packs'),!server && !!plan.builds[n].optional.length);
-    for (const id of plan.builds[n].optional) assert.equal(text.includes(file(id).downloadUrl),!server);
+    for (const id of plan.builds[n].optional) assert.equal(text.includes(all.get(id).f.downloadUrl),!server);
     assert(!packs.some(p=>p!==pack && text.includes(p.downloadUrl)));
     if(server)counts.serverLists++;else counts.playerLists++;
     get('world-extras').open=true;

@@ -204,7 +204,7 @@ def natural(value):
 
 def version_pairs(file):
     if "staticPlatforms" in file:
-        if file["role"] != "Data pack" or "testedPlatforms" in file:
+        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and file.get("fireboxDoors"))) or "testedPlatforms" in file:
             raise ValueError(f'Check static platform evidence on {file["id"]}')
         return file["staticPlatforms"]
     if "testedPlatforms" in file:
@@ -1862,6 +1862,31 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                       f'<a href="{LIMESTONE_GUIDE}">Setup and recipe amounts</a></p>')
         if "26.3" in games:
             pack_link += '<p>Skip the 26.3 mod file #9025143. It lacks both smelting recipes.</p>'
+    if door_id := f.get("fireboxDoorsPackId"):
+        owner, door = file_index[door_id]
+        assert owner["id"] == 1700638 and door["role"] == "Resource pack"
+        assert f["id"] in {door["parentId"], *door["compatibleModFileIds"]}
+        setup = door["fireboxRoutes"][str(f["id"])]
+        assert [games[0], loaders[0]] in door["staticPlatforms"]
+        pack_link += (f'<p><a href="{url(door["downloadUrl"])}">Firebox Doors</a> · Optional client resource pack for Hearthworks. '
+                      f'<a href="{h(setup)}">See the doors for this file</a></p>')
+    if f.get("fireboxDoors"):
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        listed, = f["curseForgeGameVersions"]
+        peer_ids = [f["parentId"],*f["compatibleModFileIds"]]
+        ordered = sorted(peer_ids, key=lambda n: (
+            natural(file_index[n][1]["gameVersions"][0]),file_index[n][1]["loaders"][0],file_index[n][0]["id"],n), reverse=True)
+        choices = []
+        for n in ordered:
+            peer, mod = file_index[n]
+            edition_label = "Complete" if peer["id"] == 1700306 else "Standalone"
+            mod_title = mod["loaders"][0]+" "+mod["gameVersions"][0]+" · "+edition_label+" #"+str(n)
+            choices.append(f'<li><a href="{local_route(peer)}#file-{n}">{h(mod_title)}</a></li>')
+        compatibility = (f'<details><summary>Matching mod files ({len(choices)})</summary><ul>'+''.join(choices)+'</ul></details>')
+        pack_link += ('<p>Install one unopened ZIP in your client’s <code>resourcepacks/</code> folder. Enable it above the mod in Resource Packs. '
+                      'The server needs no artwork. Keep your matching mod installed.</p>'
+                      f'<p>CurseForge lists Fabric {h(listed)}. Other matches are based on file checks. Appearance in Minecraft is untested. '
+                      f'<a href="{WIKI}/mods/grand-workshop-hearthworks/#firebox-doors">Preview Firebox Doors</a></p>')
     if egg_id := f.get("emberEggPackId"):
         owner, egg = file_index[egg_id]
         assert owner["id"] == 1762839 and egg["role"] == "Resource pack"

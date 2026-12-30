@@ -2289,7 +2289,9 @@
       const extra = data.extras[n];
       const pairedEgg = extra.slot === 'emberEggPackId' && optional.includes(9972876);
       const note = (extra.hint || '') + (pairedEgg ? ' Cinder Relic Outlines can go above or below it.' : '');
-      row(n,extra.name,extra.url,note,extra.details,null,true);
+      const doorFile = selectedIds.find(i => extra.fireboxRoutes?.[i]);
+      const doorGuide = doorFile ? extra.fireboxRoutes[doorFile] : null;
+      row(n,extra.name,extra.url,note,extra.details,doorGuide,true);
     }
     if (!server) lines.push(...showCinderStart(notice, selectedIds, mods));
     $('utils').hidden = false;

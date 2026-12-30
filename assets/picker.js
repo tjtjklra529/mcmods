@@ -91,6 +91,9 @@
       help.textContent = 'Put the ZIP in your client’s resourcepacks folder and enable it in Options.';
       if (file.optionalHint) help.textContent += ' ' + file.optionalHint;
       details.append(summary, linkList(file.optional, 'pick-extras'), help);
+      if (file.fireboxGuide) {
+        details.append(linkList([['Firebox Doors setup for this file',file.fireboxGuide]], 'pick-firebox'));
+      }
       files.append(details);
     }
   }

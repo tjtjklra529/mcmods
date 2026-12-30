@@ -27,7 +27,7 @@ async function run(file) {
     Object.defineProperty(w.crypto,'subtle',{value:webcrypto.subtle});
     w.File.prototype.arrayBuffer = async function(){throw Error('Missing fixture');};
     w.eval(code);
-    const all = d.querySelectorAll('.file details');
+    const all = d.querySelectorAll('.file details:has(.release-check)');
     assert(all.length);
     assert.equal(d.querySelectorAll('.release-check').length,all.length);
     assert.equal(d.querySelectorAll('script[src^="/assets/release-check.js?v="]').length,1);

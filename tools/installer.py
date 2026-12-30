@@ -221,10 +221,10 @@ def manifest(projects, site):
 
 
 def client_builds(data, projects):
-    """Keep side decisions tied to the exact 311 mods, 58 libraries and 28 packs reviewed."""
+    """Keep side decisions tied to the exact 311 mods, 58 libraries and 30 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "b898acf23daad29189be2582cc64a5ed8dd307dffd7d04e52fe93fb68672ea8d":
+    if hashlib.sha256(content).hexdigest() != "e334bf49cd5bbf434f98098945c3ebfb538acbfe8e9f8646106403d74527911a":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -306,6 +306,21 @@ def add_pack_context(data, projects):
                        or not set(games).intersection(files[mod]["gameVersions"]) for mod in linked[n])):
             raise ValueError(f"Check companion mod links and Minecraft versions for resource pack {n}")
         extra.update(games=games, companions=sorted(linked[n]), slot=slots[0])
+        if group := pack.get("fireboxDoors"):
+            known = {"1.19.2":9972749,"1.20.1-26.3":9967047}
+            eligible = {int(i) for i in pack["fireboxRoutes"]}
+            listed, = pack["curseForgeGameVersions"]
+            if (known.get(group) != parent or slots != ["fireboxDoorsPackId"] or "testedPlatforms" in pack
+                    or eligible != {parent,*pack["compatibleModFileIds"]} or eligible != linked[n]
+                    or pack["environments"] != ["Client"] or owners[n] != 1700638
+                    or files[parent]["gameVersions"] != [listed] or pack["curseForgeLoaders"] != ["Fabric"]
+                    or set(games) != {files[i]["gameVersions"][0] for i in eligible}
+                    or set(map(tuple,pack["staticPlatforms"])) != {(files[i]["gameVersions"][0],files[i]["loaders"][0]) for i in eligible}
+                    or any(owners[i] != 1700638 and (owners[i] != WORKSHOP or files[i].get("edition") != "Complete") for i in eligible)):
+                raise ValueError(f"Check Firebox Doors releases for {n}")
+            extra["hint"] = ("Firebox Doors changes the four Hearthworks appliances. Enable this ZIP above the mod in Resource Packs. "
+                             "Use one Firebox Doors ZIP. CurseForge lists Fabric " + listed + ". Artwork checked offline. In-game appearance is untested.")
+            extra["fireboxRoutes"] = {key:url for key,url in pack["fireboxRoutes"].items() if int(key) in data["builds"]}
         if groups := pack.get("emberEggProfiles"):
             ids = {i for group in groups.values() for i in group["fileIds"]}
             listed = pack["curseForgeGameVersions"]
@@ -454,7 +469,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != '179d0860e91126b06458bb8a0f803304549a7da73bcb336f1ba220e14fac3c38':
+    if hashlib.sha256(version).hexdigest() != '882b9bb5988e25cc544085285c66537a75f331cb62c9f2f8bb88a9d93b7c25d3':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
@@ -556,7 +571,7 @@ def hearth_notes(data):
     if hashlib.sha256(raw).hexdigest() != "a13d6446ac4b3fb85e1e2b77e7e429354f31780ed007e252d774dda96c3f5e15":
         raise ValueError("Check Hearthworks recipes, Core ranges and worktable guards")
     notes = json.loads(raw)
-    ids = {str(k) for k, owner in data["ownerByFile"].items() if owner == 1700638}
+    ids = {str(k) for k, owner in data["ownerByFile"].items() if owner == 1700638 and k not in data["extras"]}
     pins = {k: data["pins"].get(k) or data["history"][k]["pin"] for k in ids}
     frozen = json.dumps([pins, data["atelier"]], sort_keys=True, separators=(",", ":")).encode()
     if hashlib.sha256(frozen).hexdigest() != "7de9ffaf979b85bb9fb5eca5b03135eddb301079a223d726b8fb02c3a12d6070":
@@ -699,7 +714,7 @@ def build(projects, site):
     data = manifest(projects, site)
     data["dataPacks"] = data_packs(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "2a83594b7a91ec36e2c6e2c8c2072c41947f4793ce366ad809fd1e47f18e47e5":
+    if hashlib.sha256(pins).hexdigest() != "a198d8f27e1c6a48009b1430f8ee01cf41e2756b593b6138f368bd2fada87837":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):

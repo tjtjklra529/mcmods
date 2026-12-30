@@ -113,6 +113,11 @@ def choices(projects, index, env, install):
                     item["server"] = server_id
                 elif extras := optional_packs(file, game, platform, index, install):
                     item["optional"] = extras
+                    if doors := file.get("fireboxDoorsPackId"):
+                        extra = install["extras"][doors]
+                        assert [extra["name"],extra["url"]] in extras
+                        item["optionalHint"] = extra["hint"]
+                        item["fireboxGuide"] = extra["fireboxRoutes"][str(file["id"])]
                     if egg := file.get("emberEggPackId"):
                         info = install["extras"][egg]
                         assert [info["name"], info["url"]] in extras
