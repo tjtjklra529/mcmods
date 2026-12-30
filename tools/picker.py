@@ -111,7 +111,17 @@ def choices(projects, index, env, install):
                 pack = None
                 if p["kind"] == "Server plugin":
                     pack = pairs.pop((file["id"], game, platform))
-                    include(index[pack][1])
+                    artwork = include(index[pack][1])
+                    if p["id"] == 1823067:
+                        # Some versions share a HUD JAR but need different Fabric API files.
+                        huds = env["SERVER_PLAN"]["heart_displays"](file["id"],game,index)
+                        clients = project.setdefault("heartClients", {})
+                        if clients.setdefault(game, huds) != huds:
+                            raise ValueError(f'Check client HUDs for {game} on {platform}')
+                        item["blankPack"] = file["id"] in env["SERVER_PLAN"]["BLANK_CINDER_OFFER"]
+                        if pack in (9747793,9747796):
+                            artwork["sharedName"] = {9747793:"1.20.4",9747796:"1.21.1"}[pack]
+                            assert artwork["name"].endswith("-mc"+artwork["sharedName"]+".zip")
                 elif p["id"] == 1700495 and file.get("serverPackIds"):
                     # The hosting ZIP is an alternative, never a two-tab plugin download.
                     server_id, = file["serverPackIds"]

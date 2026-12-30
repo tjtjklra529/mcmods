@@ -63,6 +63,9 @@ def pack_offer(pack, project, wiki):
     return dict(name=name, url=link(pack, ".zip"), direct=direct, sha1=info["sha1"])
 
 
+BLANK_CINDER_OFFER = (10018358,10018380,9982849,9983452,9983457,9983605,9982866)
+
+
 def details(project, file, game, engine):
     notes = []
     if file["id"] in (9751674, 10018331):
@@ -71,7 +74,7 @@ def details(project, file, game, engine):
         notes.append(f'The filename says 1.20.1. This JAR is also listed for {game}. Use the matching artwork shown here.')
     if project["id"] == 1823067:
         notes.append("Empty both hands of Hearts and Kiln Shards before opening chests or doors. A right-click can spend them.")
-    if file["id"] in (10018358,10018380,9982849,9983452,9983457,9983605,9982866):
+    if file["id"] in BLANK_CINDER_OFFER:
         notes.append("Set the pack URL and SHA-1 before using /cindertyrant pack.")
     if file["id"] == 9740555:
         notes.append("Choose the file marked Bukkit for CraftBukkit 26.1.2.")

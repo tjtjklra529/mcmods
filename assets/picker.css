@@ -77,3 +77,18 @@ body:has(#download-picker[open]) { overflow:hidden; }
   .pick-head h2 { font-size:1.09rem; }
   .pick-body { gap:.8rem; }
 }
+
+/* Keep the two matched server files separate from the optional player HUD. */
+.pick-ct-pack, .pick-ct-heart, .pick-ct-players { font-size:.88rem; line-height:1.45; }
+.pick-ct-pack { margin:.6rem 0 0; color:var(--muted); }
+.pick-ct-links { display:flex; flex-wrap:wrap; gap:.3rem 1rem; margin:.6rem 0; font-size:.91rem; }
+.pick-ct-players { border-block:1px solid var(--rule); padding:.55rem 0; }
+.pick-ct-players summary { font-weight:700; cursor:pointer; }
+.pick-ct-players p { margin:.5rem 0 0; }
+.pick-ct-client span { display:block; font-size:.84rem; color:var(--muted); }
+.pick-ct-pack a, .pick-ct-links a, .pick-ct-client a { color:var(--forest); font-weight:700; text-underline-offset:.18em; }
+#download-picker .pick-ct-heart { margin:.65rem 0 0; border-left:.19rem solid var(--copper); padding-left:.6rem; }
+@media (max-width:480px) {
+  .pick-ct-links a, .pick-ct-client a, .pick-ct-pack a { display:inline-block; padding-block:.25rem; max-width:100%; }
+}
+

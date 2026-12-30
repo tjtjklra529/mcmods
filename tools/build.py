@@ -1586,6 +1586,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         requires += (f'<p><a href="{WIKI}/mods/heedless-horticulture-server-edition/#install-and-configure-the-archived-build">'
                      f'Install Heedless Horticulture and choose the matching server artwork</a></p>')
     if file_index[f["id"]][0]["id"] == 1823067 and role == "Primary":
+        requires += (f'<p class="requirements ct-site"><a href="{WIKI}/mods/cinder-tyrant-server-edition/'
+                     f'?ctFile={f["id"]}#summon-site">Check your summon site</a></p>')
         setup_links = [f'<a href="{WIKI}/mods/cinder-tyrant-server-edition/?mc={h(game)}#cinder-server-{h(game.replace(".","-"))}">'
                        f'Minecraft {h(game)}</a>' for game in games]
         if setup_links:

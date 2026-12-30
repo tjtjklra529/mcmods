@@ -106,6 +106,56 @@
       files.append(details);
     }
   }
+  function showCinder(game, server, jar, file, pack) {
+    const site = 'https://wiki.mcmods.esmp.app/mods/';
+    const guide = site + 'cinder-tyrant-server-edition/';
+    const support = site + 'cinder-tyrant-server-hud-and-resources/?mc=' + game;
+    const plan = '/server-plugins/?' + new URLSearchParams({game,loader:server,plugins:'cinder-tyrant-server-edition'}) + '#setup';
+    const huds = project.heartClients[game];
+    const intro = note('', 'pick-ct-pack');
+    if (pack.sharedName && pack.sharedName !== game) {
+      intro.textContent = 'The ZIP marked ' + pack.sharedName + ' also covers ' + game + '. ';
+    }
+    const a = (label,url) => {
+      const link = document.createElement('a');
+      link.textContent=label; link.href=url; link.target='_blank'; link.rel='noopener noreferrer';
+      return link;
+    };
+    if (file.blankPack) {
+      intro.append('New server? Set the pack URL and SHA-1 in config.yml before using /cindertyrant pack. ',
+        a('Set up the pack', support + '#troubleshoot-the-server-pack'));
+    } else {
+      intro.append('Use /cindertyrant pack in game. ',
+        a('Check the pack offer', support + '#troubleshoot-the-server-pack'));
+    }
+    const actions = note('', 'pick-ct-links');
+    actions.append(a('Server checklist', plan), a('Check your summon site', guide+'?ctFile='+jar+'#summon-site'));
+    const panel=document.createElement('details'), summary=document.createElement('summary');
+    panel.className='pick-ct-players';
+    summary.textContent=huds.length ? 'Players · Optional Heart HUD' : 'Players · Vanilla client';
+    panel.append(summary);
+    const line = text => {
+      const p=document.createElement('p'); p.textContent=text; panel.append(p); return p;
+    };
+    line('For the custom boss model, everyone in the world needs to accept the server’s pack and let it load.');
+    if (huds.length) {
+      line('Vanilla players can skip this. For a Heart counter, put one HUD and its dependencies in your client’s mods folder.');
+      for (const hud of huds) {
+        const option = line('');
+        option.className='pick-ct-client';
+        option.append(a(hud.loader+' HUD',hud.url));
+        if (hud.api) option.append(' + ',a(hud.api.name,hud.api.url));
+        const runtime=document.createElement('span');
+        runtime.textContent=hud.runtime;
+        option.append(runtime);
+      }
+      if (huds.some(h=>[9979170,9979172].includes(h.id))) line('Remove the earlier 0.0.1 HUD before installing 0.0.2.');
+    } else line('No matching Heart HUD is published for '+game+'. You can still equip Hearts.');
+    files.append(panel);
+    note('After respawning, wait for your health bar to settle before equipping a Heart or you could lose the item.', 'pick-ct-heart');
+    tip.textContent='Opens the plugin and artwork on CurseForge. Put only the plugin JAR in the server’s plugins folder.';
+  }
+
   function clearFile() {
     files.replaceChildren();
     pack = null;
@@ -149,6 +199,7 @@
       fileLink('Resource pack', pack);
       both.hidden = false;
       tip.textContent = 'Opens two CurseForge downloads. The JAR goes on the server. Players can use the optional ZIP.';
+      if (project.heartClients) showCinder(game, loader, id, file, pack);
     } else {
       note(file.name, 'pick-name');
       one.href = file.url;
