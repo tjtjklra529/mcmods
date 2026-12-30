@@ -310,6 +310,10 @@ function examine(w, game, loader, keys, side) {
       assert.equal(game,'1.20.1');
       assert(['Fabric','Quilt'].includes(loader));
       assert(link.closest('#world-list'));
+    } else if (url.pathname==='/mods/heedless-horticulture/' && url.hash==='#prickly-candle-return') {
+      assert.deepEqual([...q],[]);
+      assert(game==='26.3' || (loader==='Fabric' && game!=='26.3 Snapshot 3'));
+      assert(link.closest('#world-list'));
     } else if (url.pathname==='/mods/more-ores-more-fun/' && url.hash==='#storage-blocks') {
       assert.deepEqual([...q],[]);
       assert.equal(game,'1.20.1');

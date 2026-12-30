@@ -1163,10 +1163,12 @@
     if (pack.project === 1699926 && pack.title === 'Cinnabar Dagger') return 'Dagger recipe and host setup';
     if (pack.project === 1699926 && pack.title === 'Pyrite Armor') return 'Armor recipes and host setup';
     if (pack.project === 1699926 && pack.title === 'Gem Smithing') return 'Gem colors and host setup';
+    if (pack.project === 1821928) return 'How to recover the candle';
     if (pack.project === 1699926) return 'Storage block guide';
     return pack.project === 1762839 ? 'Advancement and setup' : 'Setup and recipes';
   }
   function worldMod(pack) {
+    if (pack.project === 1821928) return 'Heedless Horticulture';
     if (pack.project === 1699926) return 'More Ores More Fun';
     if (pack.project === 1699936) return 'IDEAS Workshop';
     if (pack.project === 1762839) return 'Cinder Tyrant';
@@ -2244,7 +2246,7 @@
     for (const mod of mods) {
       const packs = Object.values(data.dataPacks).filter(pack => pack.companions.includes(mod.id));
       for (const world of packs) {
-        const guide = new URL(world.project===1699936 || world.project===1699926 ? world.guide : planGuide(world.guide,mods));
+        const guide = new URL(world.project===1699936 || world.project===1699926 || world.project===1821928 ? world.guide : planGuide(world.guide,mods));
         if (world.project === 1700328) {
           const pair = lampPair(data,world,new Set(mods.map(m => m.id)));
           if (!pair) continue;
@@ -2258,7 +2260,7 @@
           guide.href = world.nurseryRoutes[mod.id];
         } else if (world.recoveryRoutes) {
           guide.href = world.recoveryRoutes[mod.id];
-        } else if (world.project!==1699926) guide.searchParams.set('file',mod.id);
+        } else if (world.project!==1699926 && world.project!==1821928) guide.searchParams.set('file',mod.id);
         showWorldPack(world, guide, server, world.recipeRepairs?.[mod.id]);
         count++;
       }
@@ -2653,7 +2655,7 @@
         if (worlds.length===1 && matches.length===1) guide.href=first.recoveryRoutes[matches[0]];
       } else if (first.project===1699936 && !ambiguous && matches.length===1) {
         guide.searchParams.set('file',matches[0]);
-      } else if (first.project!==1699926 && pairs?.length === 1 && !ambiguous) {
+      } else if (first.project!==1699926 && first.project!==1821928 && pairs?.length === 1 && !ambiguous) {
         const [game,loader] = pairs[0].split('|');
         guide.searchParams.set('mc',game);
         guide.searchParams.set('loader',loader);

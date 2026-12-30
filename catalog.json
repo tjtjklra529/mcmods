@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T12:51:37+00:00",
+  "checkedAt": "2026-12-30T13:33:01+00:00",
   "counts": {
     "projects": 18,
-    "files": 895,
+    "files": 896,
     "primaryFiles": 613,
-    "additionalFiles": 282
+    "additionalFiles": 283
   },
   "projects": [
     {
@@ -40014,6 +40014,230 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/heedless-horticulture/",
       "files": [
         {
+          "id": 10738594,
+          "name": "Prickly Candle Return 0.0.1 · World data pack · 26.3 and previews",
+          "filename": "prickly-candle-return-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-30T13:33:01+00:00",
+          "bytes": 1052,
+          "sha256": "7653543270d05ed5476e35d1dcc9b1450955d08dfe2b0cb85b0e380aef80e274",
+          "gameVersions": [
+            "26.3",
+            "26.3 Snapshot 1",
+            "26.3 Snapshot 2",
+            "26.3 Snapshot 4",
+            "26.3 Snapshot 5",
+            "26.3 Snapshot 6",
+            "26.3 Snapshot 7",
+            "26.3 Snapshot 8",
+            "26.3 Snapshot 9",
+            "26.3 Snapshot 10",
+            "26.3 Pre-Release 1",
+            "26.3 Pre-Release 2",
+            "26.3 Pre-Release 3",
+            "26.3 Release Candidate 1",
+            "26.3 Release Candidate 2",
+            "26.3 Release Candidate 3",
+            "26.4 Snapshot 1",
+            "26.4 Snapshot 2",
+            "26.4 Snapshot 3",
+            "26.4 Snapshot 4",
+            "26.4 Snapshot 5",
+            "26.4 Snapshot 6",
+            "26.4 Snapshot 7",
+            "26.4 Snapshot 8",
+            "26.4 Snapshot 9",
+            "26.4 Snapshot 10"
+          ],
+          "loaders": [
+            "Fabric",
+            "Forge",
+            "NeoForge",
+            "Quilt"
+          ],
+          "java": [],
+          "role": "Data pack",
+          "parentId": 9751439,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/heedless-horticulture/files/10738594",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/heedless-horticulture/download/10738594",
+          "cdnUrl": "https://edge.forgecdn.net/files/10738/594/prickly-candle-return-0.0.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "26.3",
+            "Java 25",
+            "Client",
+            "Server",
+            "Fabric",
+            "Quilt"
+          ],
+          "curseForgeGameVersions": [
+            "26.3"
+          ],
+          "curseForgeLoaders": [
+            "Fabric",
+            "Quilt"
+          ],
+          "curseForgeJava": [
+            "Java 25"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "26.3",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Quilt"
+            ],
+            [
+              "26.3",
+              "Forge"
+            ],
+            [
+              "26.3",
+              "NeoForge"
+            ],
+            [
+              "26.3 Snapshot 1",
+              "Fabric"
+            ],
+            [
+              "26.3 Snapshot 2",
+              "Fabric"
+            ],
+            [
+              "26.3 Snapshot 4",
+              "Fabric"
+            ],
+            [
+              "26.3 Snapshot 5",
+              "Fabric"
+            ],
+            [
+              "26.3 Snapshot 6",
+              "Fabric"
+            ],
+            [
+              "26.3 Snapshot 7",
+              "Fabric"
+            ],
+            [
+              "26.3 Snapshot 8",
+              "Fabric"
+            ],
+            [
+              "26.3 Snapshot 9",
+              "Fabric"
+            ],
+            [
+              "26.3 Snapshot 10",
+              "Fabric"
+            ],
+            [
+              "26.3 Pre-Release 1",
+              "Fabric"
+            ],
+            [
+              "26.3 Pre-Release 2",
+              "Fabric"
+            ],
+            [
+              "26.3 Pre-Release 3",
+              "Fabric"
+            ],
+            [
+              "26.3 Release Candidate 1",
+              "Fabric"
+            ],
+            [
+              "26.3 Release Candidate 2",
+              "Fabric"
+            ],
+            [
+              "26.3 Release Candidate 3",
+              "Fabric"
+            ],
+            [
+              "26.4 Snapshot 1",
+              "Fabric"
+            ],
+            [
+              "26.4 Snapshot 2",
+              "Fabric"
+            ],
+            [
+              "26.4 Snapshot 3",
+              "Fabric"
+            ],
+            [
+              "26.4 Snapshot 4",
+              "Fabric"
+            ],
+            [
+              "26.4 Snapshot 5",
+              "Fabric"
+            ],
+            [
+              "26.4 Snapshot 6",
+              "Fabric"
+            ],
+            [
+              "26.4 Snapshot 7",
+              "Fabric"
+            ],
+            [
+              "26.4 Snapshot 8",
+              "Fabric"
+            ],
+            [
+              "26.4 Snapshot 9",
+              "Fabric"
+            ],
+            [
+              "26.4 Snapshot 10",
+              "Fabric"
+            ]
+          ],
+          "environments": [
+            "Server"
+          ],
+          "pricklyCandleReturn": "candle",
+          "compatibleModFileIds": [
+            9751498,
+            9751606,
+            9751654,
+            9751655,
+            9751664,
+            9751666,
+            9751669,
+            9751679,
+            9751680,
+            9751682,
+            10727991,
+            10727993,
+            10730097,
+            10730104,
+            10730107,
+            10730112,
+            10730117,
+            10730123,
+            10730124,
+            10730126,
+            10730132,
+            10730135,
+            10730145,
+            10730146,
+            10730148,
+            10730149,
+            10730150
+          ],
+          "checkedAt": "2026-12-30T13:33:01+00:00"
+        },
+        {
           "id": 10730150,
           "name": "Heedless Horticulture 0.0.3 (Fabric 26.3 Release Candidate 3)",
           "filename": "heedless-horticulture-0.0.3-fabric-26.3-rc-3.jar",
@@ -40056,7 +40280,8 @@
             "Fabric",
             "Java 25",
             "26.3-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 10730149,
@@ -40101,7 +40326,8 @@
             "Fabric",
             "Java 25",
             "26.3-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 10730148,
@@ -40146,7 +40372,8 @@
             "Fabric",
             "Java 25",
             "26.3-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 10730146,
@@ -40191,7 +40418,8 @@
             "Fabric",
             "Java 25",
             "26.3-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 10730145,
@@ -40236,7 +40464,8 @@
             "Fabric",
             "Java 25",
             "26.3-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 10730135,
@@ -40281,7 +40510,8 @@
             "Fabric",
             "Java 25",
             "26.3-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 10730132,
@@ -40326,7 +40556,8 @@
             "Fabric",
             "Java 25",
             "26.3-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 10730126,
@@ -40371,7 +40602,8 @@
             "Fabric",
             "Java 25",
             "26.3-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 10730124,
@@ -40416,7 +40648,8 @@
             "Fabric",
             "Java 25",
             "26.3-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 10730123,
@@ -40461,7 +40694,8 @@
             "Fabric",
             "Java 25",
             "26.3-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 10730117,
@@ -40506,7 +40740,8 @@
             "Fabric",
             "Java 25",
             "26.3-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 10730112,
@@ -40551,7 +40786,8 @@
             "Fabric",
             "Java 25",
             "26.3-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 10730107,
@@ -40596,7 +40832,8 @@
             "Fabric",
             "Java 25",
             "26.3-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 10730104,
@@ -40641,7 +40878,8 @@
             "Fabric",
             "Java 25",
             "26.3-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 10730097,
@@ -40686,7 +40924,8 @@
             "Fabric",
             "Java 25",
             "26.3-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 10727993,
@@ -40730,7 +40969,8 @@
             "Fabric",
             "Server",
             "26.4-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 10727991,
@@ -40774,7 +41014,8 @@
             "Fabric",
             "Server",
             "26.4-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 9751682,
@@ -40815,7 +41056,8 @@
             "Fabric",
             "Server",
             "26.4-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 9751680,
@@ -40856,7 +41098,8 @@
             "Fabric",
             "Server",
             "26.4-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 9751679,
@@ -40897,7 +41140,8 @@
             "Fabric",
             "Server",
             "26.4-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 9751669,
@@ -40938,7 +41182,8 @@
             "Fabric",
             "Server",
             "26.4-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 9751666,
@@ -40979,7 +41224,8 @@
             "Fabric",
             "Server",
             "26.4-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 9751664,
@@ -41020,7 +41266,8 @@
             "Fabric",
             "Server",
             "26.4-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 9751655,
@@ -41061,7 +41308,8 @@
             "Fabric",
             "Server",
             "26.4-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 9751654,
@@ -41102,7 +41350,8 @@
             "Fabric",
             "Server",
             "26.4-snapshot"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 9751606,
@@ -41133,7 +41382,8 @@
             "Forge",
             "Server",
             "26.3"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 9751498,
@@ -41164,7 +41414,8 @@
             "NeoForge",
             "Server",
             "26.3"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         },
         {
           "id": 9751439,
@@ -41207,7 +41458,8 @@
             "Server",
             "Quilt",
             "26.3"
-          ]
+          ],
+          "optionalPricklyCandleId": 10738594
         }
       ]
     },

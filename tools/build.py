@@ -504,6 +504,10 @@ ARMOR_HINT = ("Craft a helmet, chestplate, leggings and boots at a crafting tabl
                "Pick up a Pyrite ingot to unlock all four recipes. "
                "The world host backs up the save, puts the unopened ZIP in the world’s datapacks/ folder and reloads the world. "
                "Joining players skip this ZIP. File checks only. The recipes are untested in game.")
+CANDLE_GUIDE = WIKI + "/mods/heedless-horticulture/#prickly-candle-return"
+CANDLE_HINT = ("With block drops on, the first bite of a cake topped with a Prickly Candle drops that candle. Keep Heedless Horticulture installed. "
+               "The host should back up the world, put the unopened ZIP in its datapacks/ folder, then run /reload or reopen the world. "
+               "Joining players skip this ZIP. Server Edition plugins are excluded. Checked against the files only. Gameplay is untested.")
 GEM_GUIDE = WIKI + "/mods/more-ores-more-fun/#gem-smithing"
 GEM_HINT = ("Use 18 gems with armor trim templates at a smithing table. Keep More Ores More Fun installed. "
             "Back up the save and put the unopened ZIP in the world’s datapacks/ folder. "
@@ -1916,6 +1920,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         search += " cinnabar dagger recipe fix gem stick weapon crafting world host"
     if f.get("pyriteArmor"):
         search += " pyrite armor armour helmet chestplate leggings boots recipe ingot crafting world host"
+    if f.get("pricklyCandleReturn"):
+        search += " cactus prickly candle cake return first bite loot world host"
     if f.get("gemSmithing"):
         search += " gem smithing armor armour trims patterns trim materials templates palettes worn colors colours jade amber onyx sapphire ruby world host"
     if f.get("masonryFixes"):
@@ -2041,6 +2047,14 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         setup = world_pack["glassRoutes"][str(f["id"])]
         pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Glass Refining</a> · '
                       f'Optional data pack for the world host. <a href="{h(setup)}">Compare crafting and smelting</a></p>')
+    if candle_id := f.get("optionalPricklyCandleId"):
+        owner, world_pack = file_index[candle_id]
+        assert owner["id"] == file_owner["id"] == 1821928 and world_pack["pricklyCandleReturn"]=="candle"
+        assert role == "Primary" and world_pack["role"] == "Data pack"
+        assert all(list(pair) in world_pack["staticPlatforms"] for pair in version_pairs(f))
+        assert f["id"] in {world_pack["parentId"], *world_pack["compatibleModFileIds"]}
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Prickly Candle Return</a> · '
+                      f'Optional world data pack for the host. <a href="{CANDLE_GUIDE}">How to recover the candle</a></p>')
     if gem_id := f.get("optionalGemSmithingId"):
         owner, world_pack = file_index[gem_id]
         assert owner["id"] == file_owner["id"] == 1699926 and world_pack["gemSmithing"]
@@ -2174,6 +2188,13 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         pack_link += (f'<p>{h(ARMOR_HINT)}</p><p>Keep More Ores More Fun installed. Masonry Fixes and Cinnabar Dagger are separate. '
                       'CurseForge lists Fabric 1.20.1. The files match both Fabric releases and Quilt 1.20.1. '
                       f'<a href="{ARMOR_GUIDE}">Armor recipes and host setup</a></p>')
+    elif role == "Data pack" and f.get("pricklyCandleReturn"):
+        assert file_owner["id"] == 1821928
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        pack_link += (f'<p>{h(CANDLE_HINT)}</p><p>CurseForge lists Fabric and Quilt 26.3. The loot table also fits the Forge and NeoForge 26.3 mods '
+                      'and the listed Fabric previews. Match the exact preview number. '
+                      f'<a href="{CANDLE_GUIDE}">How to recover the candle</a></p>')
     elif role == "Data pack" and f.get("gemSmithing"):
         assert file_owner["id"] == 1699926
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")

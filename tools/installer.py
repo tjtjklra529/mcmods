@@ -75,6 +75,11 @@ def data_packs(projects, site):
                     or not records[gem][1].get("gemSmithing") or gem in (f.get("optionalDataPackId"),f.get("optionalDaggerId"),f.get("optionalPyriteArmorId"))):
                 raise ValueError(f"Check the Gem Smithing pack for #{i}")
             packs[gem].add(i)
+        if candle := f.get("optionalPricklyCandleId"):
+            if (p["id"] != 1821928 or f["role"] != "Primary" or candle not in packs
+                    or records[candle][0]["id"] != 1821928 or not records[candle][1].get("pricklyCandleReturn")):
+                raise ValueError(f"Check the Prickly Candle Return pack for #{i}")
+            packs[candle].add(i)
         if nursery := f.get("optionalNurseryPackId"):
             if (p["id"] != 1720494 or f["role"] != "Primary" or nursery not in packs
                     or not records[nursery][1].get("seedNursery")
@@ -147,6 +152,19 @@ def data_packs(projects, site):
             raise ValueError(f"Check the Rope Ladder Fix download for #{n}")
         dagger = owner["id"] == 1699926 and bool(pack.get("cinnabarDagger"))
         armor = owner["id"] == 1699926 and bool(pack.get("pyriteArmor"))
+        candle = owner["id"] == 1821928
+        if candle:
+            stable = {("26.3",loader) for loader in ("Fabric","Quilt","Forge","NeoForge")}
+            previews = {(f"26.3 Snapshot {x}","Fabric") for x in range(1,11) if x!=3}
+            previews.update((f"26.3 {kind} {x}","Fabric") for kind in ("Pre-Release","Release Candidate") for x in range(1,4))
+            previews.update((f"26.4 Snapshot {x}","Fabric") for x in range(1,11))
+            if (ids!={9751439,9751498,9751606,9751654,9751655,9751664,9751666,9751669,9751679,9751680,9751682,10727991,10727993,10730097,10730104,10730107,10730112,10730117,10730123,10730124,10730126,10730132,10730135,10730145,10730146,10730148,10730149,10730150} or parent!=9751439
+                    or pack["role"]!="Data pack" or pack["environments"]!=["Server"]
+                    or pack["curseForgeLoaders"]!=["Fabric","Quilt"] or pack["curseForgeJava"]!=["Java 25"]
+                    or pack["filename"]!="prickly-candle-return-0.0.1.zip" or pack.get("pricklyCandleReturn")!="candle"
+                    or combos!=stable|previews or len(pack["staticPlatforms"])!=29
+                    or len(pack["compatibleModFileIds"])!=27 or parent in pack["compatibleModFileIds"]):
+                raise ValueError(f"Check exact Prickly Candle Return versions for #{n}")
         gem = owner["id"] == 1699926 and bool(pack.get("gemSmithing"))
         masonry = owner["id"] == 1699926 and not dagger and not armor and not gem
         if gem and (ids!={8904791,8909876,10003144} or parent!=8909876 or pack["role"]!="Data pack"
@@ -187,12 +205,13 @@ def data_packs(projects, site):
         ashes = owner["id"] == 1762839
         if ashes and any(records[i][1]["loaders"] != ["Fabric"] for i in ids):
             raise ValueError(f"Check the Fabric file list for #{n}")
-        key = ("gemSmithing" if gem else "distinctRecipes" if distinct else "pyriteArmor" if armor else "cinnabarDagger" if dagger else "masonryFixes" if masonry else "inkAndWool" if ink else "ashesBackground" if ashes else "signalworksLampPlans" if lamps else "workshopBlueprints" if blueprints
+        key = ("pricklyCandleReturn" if candle else "gemSmithing" if gem else "distinctRecipes" if distinct else "pyriteArmor" if armor else "cinnabarDagger" if dagger else "masonryFixes" if masonry else "inkAndWool" if ink else "ashesBackground" if ashes else "signalworksLampPlans" if lamps else "workshopBlueprints" if blueprints
                else "glassRefining" if glass else "seedNursery" if nursery else "quarryRecovery" if recovery else "ropeLadderFix" if rope else "quarryPigments" if pigments else "limestoneRestoration")
-        slot = "optionalGemSmithingId" if gem else "optionalDistinctId" if distinct else "optionalPyriteArmorId" if armor else "optionalDaggerId" if dagger else "optionalGlassRefiningId" if glass else "optionalNurseryPackId" if nursery else "optionalQuarryRecoveryId" if recovery else "optionalRopeLadderId" if rope else "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
+        slot = "optionalPricklyCandleId" if candle else "optionalGemSmithingId" if gem else "optionalDistinctId" if distinct else "optionalPyriteArmorId" if armor else "optionalDaggerId" if dagger else "optionalGlassRefiningId" if glass else "optionalNurseryPackId" if nursery else "optionalQuarryRecoveryId" if recovery else "optionalRopeLadderId" if rope else "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
         title, section = {
             "cinnabarDagger": ("Cinnabar Dagger","DAGGER_GUIDE"),
             "pyriteArmor": ("Pyrite Armor","ARMOR_GUIDE"),
+            "pricklyCandleReturn": ("Prickly Candle Return","CANDLE_GUIDE"),
             "gemSmithing": ("Gem Smithing","GEM_GUIDE"),
             "masonryFixes": ("Masonry Fixes","MASONRY_GUIDE"),
             "distinctRecipes": ("Distinct Recipes","DISTINCT_GUIDE"),
@@ -209,7 +228,7 @@ def data_packs(projects, site):
         }[key]
         if any(records[i][1].get(slot) != n for i in ids):
             raise ValueError(f"Check the exact {title} file IDs")
-        if (owner["id"] not in (1720494,WORKSHOP,1700328,1762839,1699936,1699926) or pack["channel"] != "Release" or not pack.get(key)
+        if (owner["id"] not in (1720494,WORKSHOP,1700328,1762839,1699936,1699926,1821928) or pack["channel"] != "Release" or not pack.get(key)
                 or any(records[i][0]["id"] != owner["id"] for i in ids)
                 or (blueprints and pack.get("edition") != "Complete")
                 or ids != {parent, *pack["compatibleModFileIds"]} or pack["dependencies"]
@@ -223,7 +242,7 @@ def data_packs(projects, site):
             platforms=pack["staticPlatforms"], companions=sorted(ids), group=pack[key],
             url=checked(pack["downloadUrl"],n,"download"), details=checked(pack["pageUrl"],n,"files"),
             title=title, guide=site[section], bytes=pack["bytes"], sha256=pack["sha256"],
-            hint=site["GEM_HINT"] if gem else site["DISTINCT_HINT"] if distinct else site["ARMOR_HINT"] if armor else site["DAGGER_HINT"] if dagger else site["GLASS_HINT"] if glass else site["nursery_hint"](pack["seedNursery"]) if nursery else site["RECOVERY_HINT"] if recovery else site["ROPE_HINT"] if rope else site["MASONRY_HINT"] if masonry else site["INK_HINT"] if ink else site["ASHES_HINT"] if ashes else
+            hint=site["CANDLE_HINT"] if candle else site["GEM_HINT"] if gem else site["DISTINCT_HINT"] if distinct else site["ARMOR_HINT"] if armor else site["DAGGER_HINT"] if dagger else site["GLASS_HINT"] if glass else site["nursery_hint"](pack["seedNursery"]) if nursery else site["RECOVERY_HINT"] if recovery else site["ROPE_HINT"] if rope else site["MASONRY_HINT"] if masonry else site["INK_HINT"] if ink else site["ASHES_HINT"] if ashes else
                  (site["PIGMENTS_RECIPES"] + " The world host puts one matching Quarry Pigments ZIP, still closed, "
                   "in the world’s datapacks/ folder. Joining players skip this ZIP. Limestone Restoration is separate. "
                   "File checks only. In-game recipes are untested.") if pigments else
