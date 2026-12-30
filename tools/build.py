@@ -467,6 +467,12 @@ BLUEPRINT_GUIDE = WIKI + "/mods/grand-workshop/#workshop-blueprints"
 LIMESTONE_GUIDE = WIKI + "/mods/carry-quarry/#limestone-restoration"
 PIGMENTS_GUIDE = WIKI + "/mods/carry-quarry/#quarry-pigments"
 ROPE_GUIDE = WIKI + "/mods/carry-quarry/#rope-ladder-fix"
+CUTS_GUIDE = WIKI + "/mods/carry-quarry/#limestone-cuts"
+CUTS_HINT = ("Use the stonecutter on one of five limestone blocks for two slabs, one stair or one wall. "
+             "Limestone Restoration handles cracked bricks. Use both packs together when both are listed for your mod file. Keep Carry & Quarry installed. "
+             "The world host backs up the save, puts one matching unopened ZIP in the world’s datapacks/ folder, "
+             "then runs /reload or reopens the world. Joining players skip this ZIP. Checked offline. In-game recipes are untested.")
+
 GLASS_GUIDE = WIKI + "/mods/carry-quarry/#glass-refining"
 GLASS_HINT = ("Surround one Oxidizer Reagent with eight Glass Shards in a crafting table for one Amorphous Impurity. "
               "The furnace still rolls at 0.1% per shard. The world host backs up the save and puts one matching ZIP, "
@@ -1896,6 +1902,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         search += " mining levels tools pickaxes swords daggers weapons"
     if f.get("ashesBackground"):
         search += " obsidian background"
+    if f.get("limestoneCuts"):
+        search += " limestone cuts stonecutter stonecutting slabs stairs walls polished smooth bricks"
     if f.get("glassRefining"):
         search += " amorphous impurity glass shards oxidizer reagent furnace concrete"
     if f.get("seedNursery"):
@@ -2039,6 +2047,14 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Distinct Recipes</a> · Optional world data pack for the host. '
                       f'<a href="{h(setup)}">See the new layouts and setup</a> · '
                       f'<a href="/ideas/?file={f["id"]}&amp;recipe=lolmbv%3Aoak_bookshelf&amp;distinct=1">Preview the recipes</a></p>')
+    if cuts_id := f.get("optionalLimestoneCutsId"):
+        owner, world_pack = file_index[cuts_id]
+        assert owner["id"] == file_owner["id"] == 1720494 and world_pack["limestoneCuts"]
+        assert role == "Primary" and world_pack["role"] == "Data pack"
+        assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
+        setup = world_pack["cutsRoutes"][str(f["id"])]
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Limestone Cuts</a> · '
+                      f'Optional data pack for the world host. <a href="{h(setup)}">Compare cuts and crafting</a></p>')
     if glass_id := f.get("optionalGlassRefiningId"):
         owner, world_pack = file_index[glass_id]
         assert owner["id"] == file_owner["id"] == 1720494 and world_pack["glassRefining"]
@@ -2232,6 +2248,14 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         jar_links = ", ".join(f'<a href="{local_route(file_owner)}#file-{n}">{h(file_index[n][1]["gameVersions"][0])} #{n}</a>' for n in matched)
         pack_link += (f'<p>{h(ASHES_HINT)}</p><p>Use only with these Fabric files · {jar_links}. '
                       f'CurseForge lists {h(listed)}. <a href="{ASHES_GUIDE}">Check your JAR and installation steps</a></p>')
+    elif role == "Data pack" and f.get("limestoneCuts"):
+        assert file_owner["id"] == 1720494
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        listed = " / ".join(f["curseForgeLoaders"]) + " " + ", ".join(f["curseForgeGameVersions"])
+        pack_link += (f'<p>{h(CUTS_HINT)}</p><p>CurseForge lists {h(listed)}. '
+                      'Use the game and loader combinations above to choose a file. '
+                      f'<a href="{CUTS_GUIDE}">Compare cuts and crafting</a></p>')
     elif role == "Data pack" and f.get("glassRefining"):
         assert file_owner["id"] == 1720494
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")

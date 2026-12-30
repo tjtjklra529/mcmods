@@ -1156,6 +1156,7 @@
 
   function worldGuideLabel(pack) {
     if (pack.distinctRoutes) return 'See the new recipes and setup';
+    if (pack.title === 'Limestone Cuts') return 'Compare cuts and crafting';
     if (pack.title === 'Glass Refining') return 'Compare crafting and smelting';
     if (pack.title === 'Seed Nursery') return 'See the plant recipes';
     if (pack.title === 'Quarry Recovery') return 'Unpack steel and slag';
@@ -2254,6 +2255,8 @@
             lampFile:pair.mod,lampCore:pair.core,lampPlans:1});
         } else if (world.distinctRoutes) {
           guide.href = world.distinctRoutes[mod.id];
+        } else if (world.cutsRoutes) {
+          guide.href = world.cutsRoutes[mod.id];
         } else if (world.glassRoutes) {
           guide.href = world.glassRoutes[mod.id];
         } else if (world.nurseryRoutes) {
@@ -2268,7 +2271,7 @@
     return count;
   }
   function showWorldPack(world, guide, server, recipeFix) {
-    const details = server && (world.title === 'Glass Refining' || world.title === 'Seed Nursery' || world.title === 'Quarry Recovery' || world.title === 'Rope Ladder Fix' || world.project === 1762839 || world.project === 1699936 || world.project === 1699926)
+    const details = server && (world.title === 'Limestone Cuts' || world.title === 'Glass Refining' || world.title === 'Seed Nursery' || world.title === 'Quarry Recovery' || world.title === 'Rope Ladder Fix' || world.project === 1762839 || world.project === 1699936 || world.project === 1699926)
       ? world.hint.replace('The world host', 'The server administrator')
       : server
       ? 'The administrator puts one matching ZIP, still closed, in the server world’s datapacks/ folder. ' +
@@ -2647,6 +2650,8 @@
         [...(mods || [])].filter(id => data.cinder[id]).length > 1);
       if (first.distinctRoutes) {
         if (!ambiguous && matches.length===1) guide.href=first.distinctRoutes[matches[0]];
+      } else if (first.cutsRoutes) {
+        if (worlds.length===1 && matches.length===1) guide.href=first.cutsRoutes[matches[0]];
       } else if (first.glassRoutes) {
         if (worlds.length===1 && matches.length===1) guide.href=first.glassRoutes[matches[0]];
       } else if (first.nurseryRoutes) {

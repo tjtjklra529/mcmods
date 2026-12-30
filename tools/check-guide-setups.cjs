@@ -237,19 +237,25 @@ function examine(w, game, loader, keys, side) {
       totals.copied++;
       continue;
     }
-    if (['#glass-refining','#seed-nursery','#quarry-recovery','#cinder-relics'].includes(url.hash)) {
-      const glass=url.hash==='#glass-refining', nursery=url.hash==='#seed-nursery', world=glass||nursery||url.hash==='#quarry-recovery', key=world?'carry-quarry':'cinder-tyrant';
+    if (['#limestone-cuts','#glass-refining','#seed-nursery','#quarry-recovery','#cinder-relics'].includes(url.hash)) {
+      const cuts=url.hash==='#limestone-cuts', glass=url.hash==='#glass-refining', nursery=url.hash==='#seed-nursery', world=cuts||glass||nursery||url.hash==='#quarry-recovery', key=world?'carry-quarry':'cinder-tyrant';
       const file=row[key];
       assert(chosen.includes(key));
       assert.equal(url.pathname,'/mods/'+key+'/');
-      assert.deepEqual([...q],[[glass?'glassFile':nursery?'nurseryFile':world?'recoveryFile':'relicFile',String(file)]]);
+      assert.deepEqual([...q],[[cuts?'cutsFile':glass?'glassFile':nursery?'nurseryFile':world?'recoveryFile':'relicFile',String(file)]]);
       if (!world) assert.equal(side,'player');
       assert(link.closest(world?'#world-list':'#extra-list'));
       const pack=(world?data.dataPacks:data.extras)[link.closest('[data-file]').dataset.file];
-      assert.equal((glass?pack.glassRoutes:nursery?pack.nurseryRoutes:world?pack.recoveryRoutes:pack.relicRoutes)[file],url.href);
+      assert.equal((cuts?pack.cutsRoutes:glass?pack.glassRoutes:nursery?pack.nurseryRoutes:world?pack.recoveryRoutes:pack.relicRoutes)[file],url.href);
       if (wiki) {
         const text=fs.readFileSync(path.join(wiki,url.pathname,'index.html'),'utf8');
         assert(text.includes('id="'+url.hash.slice(1)+'"'),url.href);
+        if (cuts) {
+          const info=JSON.parse(text.match(/<script [^>]*id="lc-data"[^>]*>([\s\S]*?)<\/script>/)[1]);
+          assert.equal(info.files[file].pack,pack.id);
+          assert.equal(info.packs[pack.id].download,pack.url);
+          totals.wiki++;totals.copied++;continue;
+        }
         if (glass) {
           const info=JSON.parse(text.split('id="gf-data">')[1].split('</script>')[0]);
           assert.equal(info.files[file].pack,pack.id);

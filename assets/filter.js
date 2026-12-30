@@ -393,6 +393,7 @@
         (words.includes('recipe') && words.includes('fixes')) || words.includes('ink') && words.includes('wool'))) ||
       (words.includes('rope') && words.includes('ladder') && words.includes('fix')) ||
       (words.includes('distinct') && words.includes('recipes')) ||
+      (words.includes('limestone') && words.includes('cuts')) ||
       (words.includes('glass') && words.includes('refining')) ||
       (words.includes('seed') && words.includes('nursery')) ||
       (words.includes('quarry') && words.includes('recovery')) ||

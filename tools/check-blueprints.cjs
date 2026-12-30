@@ -29,9 +29,9 @@ const packs=groups.map(([ids])=>files.find(f=>ids.includes(f.parentId)&&f.role==
 const packIDs=packs.map(f=>f.id), worlds=Object.values(plan.dataPacks);
 assert.equal(new Set(packIDs).size,4);
 assert.deepEqual(sorted(worlds.filter(f=>f.project===owner).map(f=>f.id)),sorted(packIDs));
-assert.equal(worlds.length,49);
+assert.equal(worlds.length,53);
 assert.equal([...all.values()].filter(({f})=>f.optionalDataPackId).length,211);
-assert.equal([...all.values()].filter(({f})=>f.role==='Data pack').length,49);
+assert.equal([...all.values()].filter(({f})=>f.role==='Data pack').length,53);
 for(const {f,projectID} of all.values()){
   if(projectID!==owner||!jars.includes(f))assert(!packIDs.includes(f.optionalDataPackId));
 }
@@ -158,6 +158,8 @@ async function dual(n,pack,query,carry){
   assert.equal(plan.dataPacks[pigmentsId].title,'Quarry Pigments');
   const ropeId=all.get(carry).f.optionalRopeLadderId;
   assert.equal(plan.dataPacks[ropeId].title,'Rope Ladder Fix');
+  const cutsId=all.get(carry).f.optionalLimestoneCutsId;
+  assert.equal(plan.dataPacks[cutsId].title,'Limestone Cuts');
   const glassId=all.get(carry).f.optionalGlassRefiningId;
   assert.equal(plan.dataPacks[glassId].title,'Glass Refining');
   const nurseryId=all.get(carry).f.optionalNurseryPackId;
@@ -173,18 +175,24 @@ async function dual(n,pack,query,carry){
   assert(profile(n,[carry,pack.id]).issues.some(v=>v.includes('matching Grand Workshop Complete')));
   for(const server of [false,true]){
     if(server)get('host').click();
-    assert.deepEqual(sorted(rows('world-list')),sorted([...triple,ropeId,recoveryId,nurseryId,glassId]));
+    assert.deepEqual(sorted(rows('world-list')),sorted([...triple,ropeId,recoveryId,nurseryId,glassId,cutsId]));
     assert([n,carry].every(i=>rows('required').includes(i)));
     assert(!triple.some(i=>rows('required').includes(i)));
-    assert(get('plan-status').textContent.includes((7+rows('extra-list').length)+' optional.'));
+    assert(get('plan-status').textContent.includes((8+rows('extra-list').length)+' optional.'));
     get('copy-list').click();await tick();
     const text=get('copy-fallback').value;
-    for(const id of [...triple,ropeId,recoveryId,nurseryId,glassId]){
+    for(const id of [...triple,ropeId,recoveryId,nurseryId,glassId,cutsId]){
       const world=plan.dataPacks[id];
       assert.equal(text.split(world.url).length,2);
       const li=get('world-list').querySelector('[data-file="'+id+'"]');
       const url=new URL(li.querySelector('a[href^="https://wiki.mcmods.esmp.app/"]').href);
       assert.equal(url.origin+url.pathname+url.hash,world.guide);
+      if(id===cutsId){
+        assert.equal(url.search,'?cutsFile='+carry);
+        assert.equal(url.hash,'#limestone-cuts');
+        assert(text.includes(url.href));
+        continue;
+      }
       if(id===glassId){
         assert.equal(url.search,'?glassFile='+carry);
         assert(text.includes(url.href));

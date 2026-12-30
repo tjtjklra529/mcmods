@@ -15,7 +15,7 @@ const archives=process.env.MCMODS_GLASS_ROOT;
 const sorted=a=>[...a].sort((a,b)=>a-b),packs=glass,ids=sorted(packs.map(p=>p.id));
 const errors=[],requests=[],vc=new VirtualConsole().on('jsdomError',e=>errors.push(String(e)));
 const counts={ids,verifiedBytes:0,realArchives:!!archives,carry:{matched:0,current:0,archived:0,player:0,server:0,wrong:0}};
-A.equal(all.length,896);
+A.equal(all.length,900);
 A.deepEqual(sorted(glass.map(p=>p.parentId)),sorted([9860852,9860923,9982079,9856531]));
 A.equal(new Set(ids).size,4);
 function open(page,query,scripts){
@@ -67,8 +67,8 @@ async function lists(jar,p,mod,link,world,stats){
     const required=rows('required');
     A(required.includes(jar.id)&&!required.some(id=>ids.includes(id)),query);
     A.deepEqual(sorted(rows('extra-list')),server?[]:sorted(plan.builds[jar.id].optional));
-    const choices=[jar.optionalDataPackId,jar.optionalQuarryPigmentsId,jar.optionalRopeLadderId,jar.optionalQuarryRecoveryId,jar.optionalNurseryPackId,p.id];
-    A.equal(new Set(choices).size,6);
+    const choices=[jar.optionalDataPackId,jar.optionalQuarryPigmentsId,jar.optionalRopeLadderId,jar.optionalQuarryRecoveryId,jar.optionalNurseryPackId,jar.optionalLimestoneCutsId,p.id];
+    A.equal(new Set(choices).size,7);
     A.deepEqual(sorted(rows('world-list')),sorted(choices));
     if(world||!server){
       const note=get(world?'world-list':'extra-list').querySelector('[data-file="'+p.id+'"]');
@@ -144,7 +144,7 @@ async function run(){
       A.deepEqual(packs.filter(f=>row.querySelector('a[href="'+f.downloadUrl+'"]')),[p]);
       A(row.querySelector('a[href="'+setup+'"]'));
       {
-        const others=[jar.optionalDataPackId,jar.optionalQuarryPigmentsId,jar.optionalRopeLadderId,jar.optionalQuarryRecoveryId,jar.optionalNurseryPackId].filter(Boolean).map(i=>byID[i]);
+        const others=[jar.optionalDataPackId,jar.optionalQuarryPigmentsId,jar.optionalRopeLadderId,jar.optionalQuarryRecoveryId,jar.optionalNurseryPackId,jar.optionalLimestoneCutsId].filter(Boolean).map(i=>byID[i]);
         const review=profile(jar,[jar,p,...others]);
         A.deepEqual(review.plan,profile(jar,[jar]).plan);
         A(!review.issues.some(v=>/Data pack|Keep only one/.test(v)));
