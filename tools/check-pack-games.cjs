@@ -28,7 +28,7 @@ for (const [file, pack] of Object.entries(data.extras)) {
   }
 }
 assert.equal(Object.keys(data.extras).length, 41);
-assert.equal(links, 801);
+assert.equal(links, 811);
 for (const pack of [9969375,9978051,9982455]) {
   assert.deepEqual(data.extras[pack].companions, pack===9982455 ? [9854569,9969179] : [9969179]);
   assert.deepEqual(warnings([9969179,pack], '1.19.2'), []);

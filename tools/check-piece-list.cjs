@@ -44,13 +44,13 @@ const grid = {'Walnut Block':3,Chest:3,'Brass Block':4,'Glowstone Dust':4,'Redst
 async function run() {
   const {w,$,event,sums,tools} = start(base+'?file=9977827&piece='+first);
   try {
-    assert.equal(data.files.length,82);
+    assert.equal(data.files.length,84);
     assert.equal(data.pieces.length,528);
     const orderHash = n => createHash('sha256').update(data.pieces.slice(0,n).map(p=>p.id).join('\n')).digest('hex');
     assert.equal(orderHash(80),'ff0b9d498433b463243e1e6c885056d5a38ac21189829abc8b5d19f6e683432e');
     assert.equal(orderHash(528),'40d17e50348531365e5c7c8314c90d3fefa0b825f0397f7d708982b562a22f94');
-    assert.equal(data.files.filter(f => f.grid).length,11);
-    assert.equal(data.files.filter(f => f.hearth).length,37);
+    assert.equal(data.files.filter(f => f.grid).length,13);
+    assert.equal(data.files.filter(f => f.hearth).length,39);
     assert.equal(data.files.filter(f => f.legacyCost).length,24);
     assert($('list-plan').hidden && !$('list-empty').hidden);
     $('list-example').click();
@@ -306,6 +306,6 @@ async function run() {
     }finally{v.w.close();}
   }
   assert.deepEqual(errors,[]);
-  console.log('Grand Workshop materials verified for 82 Complete files, 528 designs, both 999-unit list round trips, v1/v2 migration and '+(bad.length+rejected.length)+' invalid links.');
+  console.log('Grand Workshop materials verified for 84 Complete files, 528 designs, both 999-unit list round trips, v1/v2 migration and '+(bad.length+rejected.length)+' invalid links.');
 }
 run().catch(error => {console.error(error);process.exitCode=1;});

@@ -50,7 +50,7 @@ for (const fixture of fixtures) {
       assert.equal(result.issues.length, 1, context + ': ' + result.issues.join(' '));
       assert.ok(result.issues[0].includes('#' + id), context);
       assert.deepEqual(result.plan.libraries, [], context);
-      assert.deepEqual(result.plan.mods.map(m => m.id), [mod===9967530 ? 10717763 : mod], context);
+      assert.deepEqual(result.plan.mods.map(m => m.id), [mod===9967530 ? 10717763 : mod===10018879 ? 10729746 : mod], context);
       if (excluded) {
         assert.match(result.issues[0], /excludes Minecraft/);
         assert.equal(result.dependencyIssues.length,0);

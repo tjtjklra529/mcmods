@@ -1118,5 +1118,19 @@
     false,
     false,
     false
+  ],
+  "10729746": [
+    "complete",
+    "1.21.1|Forge",
+    true,
+    false,
+    false
+  ],
+  "10729747": [
+    "complete",
+    "1.21.1|NeoForge",
+    true,
+    false,
+    false
   ]
 }

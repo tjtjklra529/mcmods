@@ -708,5 +708,17 @@
     "game": "1.21.11",
     "loader": "Fabric",
     "sha256": "90ba564fc8aec2fdbb2edd8e9b39a7b964de86aca984649d37919825dcd23078"
+  },
+  "10729746": {
+    "edition": "complete",
+    "game": "1.21.1",
+    "loader": "Forge",
+    "sha256": "2b7549f98aeb0432f67fed0fd2121d60454962e60b0a21f7909e3ee79de41a98"
+  },
+  "10729747": {
+    "edition": "complete",
+    "game": "1.21.1",
+    "loader": "NeoForge",
+    "sha256": "c11a5bfd0016af67ca044d9e7926e71b407f05f2a38fa48f1b7c8a8b6efec340"
   }
 }

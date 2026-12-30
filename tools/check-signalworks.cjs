@@ -25,9 +25,9 @@ const addon = primary(1700328), complete = primary(1700306,'Complete'), core = p
 const packs = primary(1700495), legacy = primary(1700306);
 const report = {links:0, duplicate:0, skipped:0, paired:0, rejected:0, lone:0, bundled:0, packs:0, players:0, servers:0};
 const errors = [], events = new VirtualConsole().on('jsdomError', e => errors.push(String(e)));
-assert.deepEqual([addon.length,complete.length,core.length,packs.length,legacy.length],[22,82,48,7,9]);
+assert.deepEqual([addon.length,complete.length,core.length,packs.length,legacy.length],[22,84,48,7,9]);
 assert.deepEqual(plan.workshopPairs, matrix);
-assert.deepEqual(plan.lampPatterns,[10249208,10265931,10266772,10268003,10268495,10269135,10269615,10705756,10705772,10707256,10717761,10717763,10722646]);
+assert.deepEqual(plan.lampPatterns,[10249208,10265931,10266772,10268003,10268495,10269135,10269615,10705756,10705772,10707256,10717761,10717763,10722646,10729746,10729747]);
 assert.deepEqual(new Set(Object.keys(pins).map(Number)),new Set([...addon,...complete,...packs]));
 assert.equal(Object.values(pins).filter(p=>p.unprotected).length,25);
 
@@ -146,8 +146,8 @@ async function checklists() {
     }
   }
   assert.deepEqual(errors,[]);
-  assert.deepEqual(report,{links:111,duplicate:56,skipped:106,paired:51,rejected:1005,
-    lone:22,bundled:82,packs:7,players:41,servers:41});
+  assert.deepEqual(report,{links:113,duplicate:58,skipped:108,paired:51,rejected:1005,
+    lone:22,bundled:84,packs:7,players:41,servers:41});
   console.log(JSON.stringify(report));
 }
 checklists().catch(e=>{console.error(e);process.exitCode=1;});

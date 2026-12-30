@@ -24,7 +24,7 @@ const crypto = require('node:crypto');
 const rows = Object.entries(data.workshop);
 const main = rows.filter(([,a])=>a[0] !== 'addon').map(([id])=>Number(id));
 const withLoss = main.filter(id=>data.recycling[id]==='unprotected');
-assert.deepEqual([main.length,withLoss.length],[139,55]);
+assert.deepEqual([main.length,withLoss.length],[141,55]);
 assert.deepEqual(data.recycling, JSON.parse(read('tools/recycling.json')));
 assert.deepEqual(main.map(String).sort(),Object.keys(data.recycling).sort());
 const helper = ids=>recyclingTip(data, ids);

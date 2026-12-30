@@ -11,7 +11,7 @@ w.fetch=w.open=()=>assert.fail('Unexpected outbound request');
 w.drawWorkshopPiece=async()=>true;
 const get=id=>w.document.getElementById(id);
 const {files,pieces}=JSON.parse(get('piece-data').textContent);
-assert.equal(files.length,82);
+assert.equal(files.length,84);
 assert.equal(pieces.length,528);
 const all=new Map(JSON.parse(read('catalog.json')).projects.find(p=>p.id===1700306).files.map(f=>[f.id,f]));
 const digest=JSON.parse(read('tools/release-digests.json'));
@@ -19,9 +19,10 @@ const folder=process.env.MCMODS_BLUEPRINT_ARCHIVES;
 const proof=name=>folder?JSON.parse(fs.readFileSync(path.resolve(folder,'..',name+'.json'),'utf8')):null;
 const collisions=proof('COLLISIONS'), report=proof('CHECKS'), grids=proof('RECIPE_BOOK')?.grids;
 if(report&&process.env.MCMODS_BLUEPRINT_UPDATE){
-  const next=JSON.parse(fs.readFileSync(process.env.MCMODS_BLUEPRINT_UPDATE,'utf8'));
+  for (const next of [JSON.parse(fs.readFileSync(process.env.MCMODS_BLUEPRINT_UPDATE,'utf8'))].flat()) {
   assert(!report.publishedFiles[next.id]);
   report.publishedFiles[next.id]=next;
+  }
 }
 const summary={combinations:0,links:0,lamps:0,shared:0,controls:0,audit:!!report};
 const marker='  render(false);';
@@ -86,7 +87,7 @@ choose('release',10717761);
 assert(get('problem').querySelector('a[data-blueprint]'));
 choose('piece','');
 assert(!get('problem').querySelector('a') && get('recipe').hidden);
-assert.deepEqual([summary.combinations,summary.links,summary.lamps,summary.shared,summary.controls],[43296,9024,2624,6400,328]);
+assert.deepEqual([summary.combinations,summary.links,summary.lamps,summary.shared,summary.controls],[44352,9088,2688,6400,336]);
 assert.deepEqual(errors,[]);
 w.close();
 console.log(JSON.stringify(summary));
