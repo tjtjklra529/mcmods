@@ -15,7 +15,7 @@ const files = JSON.parse(read('catalog.json')).projects.flatMap(p => p.files
   .filter(f => f.paperRevival005 || f.toolboxGuide)
   .map(f => ({...f, slug: p.slug})));
 assert.equal(files.filter(f => f.paperRevival005).length, 5);
-assert.equal(files.filter(f => f.toolboxGuide).length, 11);
+assert.equal(files.filter(f => f.toolboxGuide).length, 12);
 const pages = new Map(), destinations = new Map();
 const totals = {files:files.length, rows:0, links:0, selected:0, typed:0, cleared:0, wiki:0};
 for (const f of files) {
@@ -89,7 +89,7 @@ for (const [route, releases] of pages) {
   }
   w.close();
 }
-assert.deepEqual([pages.size, totals.rows, totals.links], [5,24,30]);
+assert.deepEqual([pages.size, totals.rows, totals.links], [5,25,31]);
 if (wikiRoot) {
   const sessions = new Map();
   const script = read('assets/wiki.js',wikiRoot);

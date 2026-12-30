@@ -74,7 +74,7 @@ function page(route,scripts) {
   // Place floor pieces at B2 and E4. Bearing 2 gives plot 2 / 1–4 / 1–3 / 1.
   for (const i of [7,22]) $('room-grid').children[i].click();
   set('build-bearing',2);
-  for (const f of primary('grand-workshop',84)) {
+  for (const f of primary('grand-workshop',87)) {
     set('room-file',f.id);
     const query=new URLSearchParams({plot:'214131',mc:f.gameVersions[0],loader:f.loaders[0],edition:'Complete',file:f.id});
     assert.equal($('build-fit').href,wiki+'grand-workshop/?'+query+'#survey-a-build');

@@ -10,14 +10,14 @@ const projects=JSON.parse(read('catalog.json')).projects;
 const find=id=>projects.find(p=>p.id===id);
 const site='https://mcmods.esmp.app', slug='grand-workshop';
 const clean=[9977827,9983898,10018879,10018941,10024496,10024511,10226483,10226494,10253738,
-  10256652,10266772,10269135,10269615,10705756,10705772,10707256,10717761,10717763,10722646,10729746,10729747];
+  10256652,10266772,10269135,10269615,10705756,10705772,10707256,10717761,10717763,10722646,10729746,10729747,10730380,10730384,10730382];
 const jar=find(1700306).files.filter(f=>f.role==='Primary');
 const affected=jar.map(f=>f.id).filter(n=>!clean.includes(n)).sort((a,b)=>a-b);
 const zip=n=>n===9969179?9978051:[10268495,9855369,9855933,9858219,9967528,9967530,9968235,9968410,
   9968887,9969015,9969021,9969126,9969131,9969159,9969171,9969181,9969186,9969187,9969188,9969190].includes(n)?9978055:null;
 const guide=n=>'https://wiki.mcmods.esmp.app/mods/grand-workshop/?worktable='+n+'#fix-worktable-names-in-an-older-world';
 const html=read('install/index.html'), plan=JSON.parse(html.split('id="plan-data">')[1].split('</script>')[0]);
-assert.equal(jar.length,141);
+assert.equal(jar.length,144);
 assert.equal(affected.length,120);
 assert.deepEqual(plan.worktableNames.files,affected);
 if(proof) assert.deepEqual(Object.keys(proof.targetFiles).map(Number),affected);
@@ -65,7 +65,7 @@ for(const project of [find(1700306),find(1700495)]) {
   }
   page.window.close();
 }
-assert.deepEqual([stats.diagnostics,stats.tested,stats.correct,stats.atelier],[99,21,21,6]);
+assert.deepEqual([stats.diagnostics,stats.tested,stats.correct,stats.atelier],[99,21,24,6]);
 const errors=[],requests=[],copies=[];
 const dom=new JSDOM(html,{url:site+'/install/#check',runScripts:'outside-only',
   virtualConsole:new VirtualConsole().on('jsdomError',e=>errors.push(String(e)))});

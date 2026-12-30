@@ -1324,6 +1324,18 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                      'This file includes the five corrected English worktable names.</p>'
                      f'<p>For developers · <a href="{url(editable["downloadUrl"])}">Editable source ZIP</a>. '
                      'Keep this ZIP outside the mods folder.</p>')
+    if f.get("installGuide") in ("/mods/grand-workshop/#fabric-on-minecraft-1-20-1",
+                                  "/mods/grand-workshop/#forge-on-minecraft-1-20-1",
+                                  "/mods/grand-workshop/#quilt-on-minecraft-1-20-1") and f.get("sourceFileId"):
+        _, editable = file_index[f["sourceFileId"]]
+        assert editable["role"]=="Source" and editable["parentId"]==f["id"]
+        assert f["edition"]=="Complete" and games==["1.20.1"] and f["java"]==["Java 17"]
+        assert [d["fileId"] for d in f["dependencies"]]=={"Fabric":[8784061],"Forge":[],"Quilt":[5955603]}[loaders[0]]
+        requires += ('<p>Place a Walnut Block above a chest to craft a Cabinet. Put it diagonally above the chest for a Double Drawer. '
+                     'Pick up a chest and redstone dust to unlock all 80 designs. '
+                     'The five English worktable names are included. Remove the Worktable Names pack when updating.</p>'
+                     f'<p>For developers · <a href="{url(editable["downloadUrl"])}">Editable source ZIP</a>. '
+                     'Keep this ZIP outside the mods folder.</p>')
     if f.get("installGuide")=="/mods/grand-workshop/#fabric-on-minecraft-1-21-11":
         _, editable = file_index[f["sourceFileId"]]
         assert editable["role"]=="Source" and editable["parentId"]==f["id"]

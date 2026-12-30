@@ -17,7 +17,7 @@ const matches=Object.keys(plan.hearth.files).map(Number).filter(n=>['complete','
 const errors=[],requests=[],vc=new VirtualConsole().on('jsdomError',e=>errors.push(String(e)));
 const archives=process.env.MCMODS_FIREBOX_ARCHIVES;
 const counts={ids,current:0,archived:0,player:0,server:0,wrong:0,matched:0,multiple:0,verifiedBytes:0,realArchives:!!archives};
-A.equal(all.length,866);A.equal(matches.length,124);A.equal(new Set(ids).size,2);
+A.equal(all.length,872);A.equal(matches.length,127);A.equal(new Set(ids).size,2);
 A.deepEqual(sorted(packs.map(p=>p.parentId)),[9967047,9972749]);
 function open(page,query,scripts){
   const w=new JSDOM(read(page+'index.html'),{url:base+page+query,runScripts:'outside-only',virtualConsole:vc}).window;
@@ -117,7 +117,7 @@ async function run(){
   for(const p of packs){
     const extra=plan.extras[p.id],legacy=p.parentId===9972749;
     const related=matches.filter(i=>(byID[i].gameVersions[0]==='1.19.2')===legacy);
-    A.equal(related.length,legacy?8:116);
+    A.equal(related.length,legacy?8:119);
     A.equal(plan.ownerByFile[p.id],project);
     A.deepEqual(extra.companions,sorted(related));
     A.deepEqual(extra.companions,sorted([p.parentId,...p.compatibleModFileIds]));
@@ -178,7 +178,7 @@ async function run(){
     }
     w.close();
   }
-  A.equal(counts.current,44);A.equal(counts.archived,80);A.equal(counts.matched,124);
+  A.equal(counts.current,44);A.equal(counts.archived,83);A.equal(counts.matched,127);
   A.equal(counts.player,44);A.equal(counts.server,44);A(counts.multiple>0);
   A.deepEqual(errors,[]);A.deepEqual(requests,[]);
   console.log(JSON.stringify(counts));

@@ -77,7 +77,7 @@ for (const [k, mod] of Object.entries(pair.files)) {
   if (!platforms.has("Forge") && !platforms.has("NeoForge")) legacyStats.newlyCovered++;
   legacyStats.warned++;
 }
-assert.deepEqual(legacyStats,{protected:11,warned:511,dual:1,newlyCovered:455});
+assert.deepEqual(legacyStats,{protected:11,warned:514,dual:1,newlyCovered:457});
 stats.legacy = legacyStats;
 assert.deepEqual(rows([legacy],[legacy]).review, []);
 for (const [p,s] of [[[9854907,5955603],[9854907,5955603]],[[9977827],[9977827]],[[5383715],[5383715]],

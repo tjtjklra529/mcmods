@@ -24,13 +24,13 @@ const groups=['1.19.2','1.20.1-1.20.4','1.21-1.21.1','1.21.4-26.3'].map(group=>{
   }).map(f=>f.id);
   return [members.filter(i=>active.has(i)),members.filter(i=>!active.has(i))];
 });
-assert.deepEqual(groups.map(([curr,old])=>[curr.length,old.length]),[[1,4],[5,15],[8,19],[10,22]]);
+assert.deepEqual(groups.map(([curr,old])=>[curr.length,old.length]),[[1,4],[5,18],[8,19],[10,22]]);
 const packs=groups.map(([ids])=>files.find(f=>ids.includes(f.parentId)&&f.role==='Data pack'));
 const packIDs=packs.map(f=>f.id), worlds=Object.values(plan.dataPacks);
 assert.equal(new Set(packIDs).size,4);
 assert.deepEqual(sorted(worlds.filter(f=>f.project===owner).map(f=>f.id)),sorted(packIDs));
 assert.equal(worlds.length,33);
-assert.equal([...all.values()].filter(({f})=>f.optionalDataPackId).length,208);
+assert.equal([...all.values()].filter(({f})=>f.optionalDataPackId).length,211);
 assert.equal([...all.values()].filter(({f})=>f.role==='Data pack').length,33);
 for(const {f,projectID} of all.values()){
   if(projectID!==owner||!jars.includes(f))assert(!packIDs.includes(f.optionalDataPackId));
@@ -317,7 +317,7 @@ async function run(){
     assert(button.disabled && jump.hidden && get('file-'+packs[0].id).hidden);
     counts.conflicts++;
   }
-  assert.equal(counts.current,24);assert.equal(counts.archived,60);
+  assert.equal(counts.current,24);assert.equal(counts.archived,63);
   assert.equal(counts.dualPlans,2*Object.values(plan.rows).filter(row=>row[key]&&row['carry-quarry']).length);
   assert.equal(counts.dualScans,counts.dualPlans/2);assert(counts.dualScans>=12);
   assert.deepEqual(errors,[]);

@@ -96,7 +96,7 @@ for (const [game, loader] of pairs.values()) {
 }
 select(home, {game: '1.20.1', loader: 'Forge', q: 'Cabinetry'});
 assert(installers.Core.hidden && installers.Complete.hidden);
-assert(card.querySelector('[data-complete-download]').href.endsWith('/9977827'));
+assert(card.querySelector('[data-complete-download]').href.endsWith('/10730384'));
 select(home, {game: '1.20.1', loader: 'Paper', q: 'Grand Workshop Core'});
 assert(card.hidden && !installers.Core.hasAttribute('href') && !installers.Complete.hasAttribute('href'));
 select(project, {});

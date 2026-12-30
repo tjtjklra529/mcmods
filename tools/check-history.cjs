@@ -66,11 +66,11 @@ for (const [file, direct] of Object.entries(verified)) {
   assert.deepEqual(links(review(pair,[id,...expected.map(optional)])),[],label);
   assert.deepEqual(links(review(pair,[id,id])),[],label);
 }
-assert.equal(tally.profiles,218);
+assert.equal(tally.profiles,221);
 assert.equal(tally.earlier,9);
 assert.equal(tally.addons,38);
 assert.equal(tally.snapshot,2);
-assert.equal(tally.noExternal,14);
+assert.equal(tally.noExternal,15);
 const legacy = (...items) => review('26.3|Fabric',items);
 assert.deepEqual(links(legacy(8909307,optional(9127724))),[9078180]);
 const low = legacy(8909307,8882089,optional(9127724));

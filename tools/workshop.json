@@ -1132,5 +1132,26 @@
     true,
     false,
     false
+  ],
+  "10730380": [
+    "complete",
+    "1.20.1|Fabric",
+    false,
+    true,
+    false
+  ],
+  "10730384": [
+    "complete",
+    "1.20.1|Forge",
+    false,
+    false,
+    false
+  ],
+  "10730382": [
+    "complete",
+    "1.20.1|Quilt",
+    false,
+    true,
+    false
   ]
 }

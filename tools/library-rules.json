@@ -2366,5 +2366,32 @@
     "wrongLoader": [],
     "wrongProvider": [],
     "snapshotApi": 8882089
+  },
+  "10730380": {
+    "name": "Fabric API",
+    "requires": ">=0.92.12+1.20.1",
+    "bad": [
+      5383715
+    ],
+    "good": [
+      8784061
+    ],
+    "wrongLoader": [
+      5955603
+    ],
+    "wrongProvider": []
+  },
+  "10730382": {
+    "name": "Quilted Fabric API",
+    "requires": "=7.7.0+0.92.2-1.20.1",
+    "bad": [],
+    "good": [
+      5955603
+    ],
+    "wrongLoader": [],
+    "wrongProvider": [
+      5383715,
+      8784061
+    ]
   }
 }

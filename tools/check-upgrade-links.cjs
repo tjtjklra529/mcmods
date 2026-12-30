@@ -149,6 +149,6 @@ for(const route of routes) {
   }
   w.close();
 }
-assert.deepEqual(counts,{archived:218,noEdition:9,existing:19,links:190,Release:174,Beta:16,Alpha:0,
-  newlyEquippable:9,mismatchedCore:16,updateAddons:1,collectionRows:34,visibleTargets:102});
+assert.deepEqual(counts,{archived:221,noEdition:9,existing:19,links:193,Release:177,Beta:16,Alpha:0,
+  newlyEquippable:9,mismatchedCore:16,updateAddons:1,collectionRows:37,visibleTargets:102});
 console.log(JSON.stringify(counts));

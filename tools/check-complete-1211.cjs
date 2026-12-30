@@ -109,8 +109,8 @@ for (const [loader,previous,core,version,runtime,extra] of [
   assert(row(n).querySelector('a[href="'+src.downloadUrl+'"]'));
 }
 assert.deepEqual(plan.atelier.find(f=>f.id===9974900).files,[9968887]);
-assert.equal(recipes.files.length,84);
-assert.equal(recipes.files.filter(f=>f.grid).length,13);
+assert.equal(recipes.files.length,87);
+assert.equal(recipes.files.filter(f=>f.grid).length,16);
 const {loaders,manual,beta}=data('install/index.html','profile-loaders');
 for (const n of Object.values(ids)) assert(!manual.includes(n) && !beta.includes(n));
 assert.equal(loaders['1.21.1|Forge'],'forge-52.1.20');

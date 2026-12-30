@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T05:39:41.000Z",
+  "checkedAt": "2026-12-30T06:04:18.000Z",
   "counts": {
     "projects": 18,
-    "files": 866,
-    "primaryFiles": 610,
-    "additionalFiles": 256
+    "files": 872,
+    "primaryFiles": 613,
+    "additionalFiles": 259
   },
   "projects": [
     {
@@ -14808,6 +14808,334 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/grand-workshop/",
       "files": [
         {
+          "id": 10730402,
+          "name": "Editable source for Grand Workshop Complete 0.0.4 on Forge 1.20.1",
+          "filename": "grand-workshop-complete-forge-mc1.20.1-0.0.4-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-30T06:04:18+00:00",
+          "bytes": 2170223,
+          "sha256": "55f114cf7b3514d019ea3a6e53a8f50707ae51b4620c0bbf53f903c38ff0d094",
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10730384,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10730402",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10730402",
+          "cdnUrl": "https://edge.forgecdn.net/files/10730/402/grand-workshop-complete-forge-mc1.20.1-0.0.4-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.1",
+            "Client",
+            "Forge",
+            "Java 17",
+            "Server"
+          ]
+        },
+        {
+          "id": 10730401,
+          "name": "Editable source for Grand Workshop Complete 0.0.3 on Quilt 1.20.1",
+          "filename": "grand-workshop-complete-quilt-mc1.20.1-0.0.3-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-30T06:04:15+00:00",
+          "bytes": 2199962,
+          "sha256": "2e602d6ba9a9d9b0140cd7039c92070a8f9bfc4c12cd96a7eda3b626dfefc99f",
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10730382,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10730401",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10730401",
+          "cdnUrl": "https://edge.forgecdn.net/files/10730/401/grand-workshop-complete-quilt-mc1.20.1-0.0.3-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.1",
+            "Client",
+            "Java 17",
+            "Quilt",
+            "Server"
+          ]
+        },
+        {
+          "id": 10730399,
+          "name": "Editable source for Grand Workshop Complete 0.9.3 on Fabric 1.20.1",
+          "filename": "grand-workshop-complete-0.9.3-mc1.20.1-sources.zip",
+          "channel": "Release",
+          "date": "2026-12-30T06:04:12+00:00",
+          "bytes": 2186798,
+          "sha256": "f86728ccb710200823cc87c313519ececb2eb8d3924074cb073046fbccedfea6",
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [],
+          "java": [],
+          "environments": [],
+          "role": "Source",
+          "parentId": 10730380,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10730399",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10730399",
+          "cdnUrl": "https://edge.forgecdn.net/files/10730/399/grand-workshop-complete-0.9.3-mc1.20.1-sources.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.1",
+            "Client",
+            "Fabric",
+            "Java 17",
+            "Server"
+          ]
+        },
+        {
+          "id": 10730384,
+          "name": "Grand Workshop Complete 0.0.4 for Minecraft 1.20.1 (Forge)",
+          "filename": "grand-workshop-complete-forge-mc1.20.1-0.0.4.jar",
+          "channel": "Release",
+          "date": "2026-12-30T06:02:48+00:00",
+          "bytes": 1970541,
+          "sha256": "47b87b9fab4252100bebde82142e3d1750432559664a661e86de7d5fc3332230",
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Forge"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10730384",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10730384",
+          "cdnUrl": "https://edge.forgecdn.net/files/10730/384/grand-workshop-complete-forge-mc1.20.1-0.0.4.jar",
+          "dependencies": [],
+          "gameVersionTags": [
+            "1.20.1",
+            "Client",
+            "Forge",
+            "Java 17",
+            "Server"
+          ],
+          "toolboxGuide": "/mods/grand-workshop/#porter-toolbox-forge-1-20-1",
+          "edition": "Complete",
+          "distinctApplianceRecipes": 16,
+          "runtimeVersion": "Forge 47.4.28",
+          "testedPlatforms": [
+            [
+              "1.20.1",
+              "Forge"
+            ]
+          ],
+          "bundledWorkshopModules": [
+            "gw_arcades",
+            "gw_climbworks",
+            "gw_companions",
+            "gw_conservatory",
+            "gw_cultivation",
+            "gw_gallery",
+            "gw_gardens",
+            "gw_hearthworks",
+            "gw_industry",
+            "gw_interiors",
+            "gw_lighting",
+            "gw_passageways",
+            "gw_pergolas",
+            "gw_roofs",
+            "gw_shutters",
+            "gw_signalworks",
+            "gw_stonework",
+            "gw_storage",
+            "gw_terraces"
+          ],
+          "sourceFileId": 10730402,
+          "installGuide": "/mods/grand-workshop/#forge-on-minecraft-1-20-1",
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883,
+          "fieldToolsPackId": 10728274,
+          "toolJointsPackId": 10728271,
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241,
+          "porterToolboxPackId": 10018637
+        },
+        {
+          "id": 10730382,
+          "name": "Grand Workshop Complete 0.0.3 for Minecraft 1.20.1 (Quilt)",
+          "filename": "grand-workshop-complete-quilt-mc1.20.1-0.0.3.jar",
+          "channel": "Release",
+          "date": "2026-12-30T06:02:45+00:00",
+          "bytes": 1307526,
+          "sha256": "fd407897e8ab7d8fa14347898b9976e4199dff9180906bd1a79c6f9b2e435bdd",
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Quilt"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10730382",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10730382",
+          "cdnUrl": "https://edge.forgecdn.net/files/10730/382/grand-workshop-complete-quilt-mc1.20.1-0.0.3.jar",
+          "dependencies": [
+            {
+              "projectId": 634179,
+              "relation": "Required dependency",
+              "fileId": 5955603,
+              "fileLabel": "Quilted Fabric API 7.7.0 / Quilt Standard Libraries 6.3.0",
+              "name": "Quilted Fabric API (QFAPI) / Quilt Standard Libraries (QSL)",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/qsl",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/qsl/files/5955603"
+            }
+          ],
+          "gameVersionTags": [
+            "1.20.1",
+            "Client",
+            "Java 17",
+            "Quilt",
+            "Server"
+          ],
+          "edition": "Complete",
+          "distinctApplianceRecipes": 16,
+          "runtimeVersion": "Quilt Loader 0.30.2",
+          "testedPlatforms": [
+            [
+              "1.20.1",
+              "Quilt"
+            ]
+          ],
+          "bundledWorkshopModules": [
+            "gw_arcades",
+            "gw_climbworks",
+            "gw_companions",
+            "gw_conservatory",
+            "gw_cultivation",
+            "gw_gallery",
+            "gw_gardens",
+            "gw_hearthworks",
+            "gw_industry",
+            "gw_interiors",
+            "gw_lighting",
+            "gw_passageways",
+            "gw_pergolas",
+            "gw_roofs",
+            "gw_shutters",
+            "gw_signalworks",
+            "gw_stonework",
+            "gw_storage",
+            "gw_terraces"
+          ],
+          "sourceFileId": 10730401,
+          "installGuide": "/mods/grand-workshop/#quilt-on-minecraft-1-20-1",
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883,
+          "fieldToolsPackId": 10728274,
+          "toolJointsPackId": 10728271,
+          "climbJoineryPackId": 10728783
+        },
+        {
+          "id": 10730380,
+          "name": "Grand Workshop Complete 0.9.3 for Minecraft 1.20.1 (Fabric)",
+          "filename": "grand-workshop-complete-0.9.3-mc1.20.1.jar",
+          "channel": "Release",
+          "date": "2026-12-30T06:02:41+00:00",
+          "bytes": 1314230,
+          "sha256": "34bf7541666a93e71f5f9cfaaefadfecd0c4dcec6f042609594fe8d7e737a798",
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [
+            "Java 17"
+          ],
+          "environments": [
+            "Client",
+            "Server"
+          ],
+          "role": "Primary",
+          "parentId": null,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/files/10730380",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/grand-workshop/download/10730380",
+          "cdnUrl": "https://edge.forgecdn.net/files/10730/380/grand-workshop-complete-0.9.3-mc1.20.1.jar",
+          "dependencies": [
+            {
+              "projectId": 306612,
+              "relation": "Required dependency",
+              "fileId": 8784061,
+              "fileLabel": "Fabric API 0.92.12+1.20.1",
+              "name": "Fabric API",
+              "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api",
+              "fileUrl": "https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/8784061"
+            }
+          ],
+          "gameVersionTags": [
+            "1.20.1",
+            "Client",
+            "Fabric",
+            "Java 17",
+            "Server"
+          ],
+          "edition": "Complete",
+          "distinctApplianceRecipes": 16,
+          "runtimeVersion": "Fabric Loader 0.19.5+",
+          "testedPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ]
+          ],
+          "bundledWorkshopModules": [
+            "gw_arcades",
+            "gw_climbworks",
+            "gw_companions",
+            "gw_conservatory",
+            "gw_cultivation",
+            "gw_gallery",
+            "gw_gardens",
+            "gw_hearthworks",
+            "gw_industry",
+            "gw_interiors",
+            "gw_lighting",
+            "gw_passageways",
+            "gw_pergolas",
+            "gw_roofs",
+            "gw_shutters",
+            "gw_signalworks",
+            "gw_stonework",
+            "gw_storage",
+            "gw_terraces"
+          ],
+          "sourceFileId": 10730399,
+          "installGuide": "/mods/grand-workshop/#fabric-on-minecraft-1-20-1",
+          "optionalDataPackId": 10719724,
+          "fireboxDoorsPackId": 10723723,
+          "grainGlazePackId": 10726883,
+          "fieldToolsPackId": 10728274,
+          "toolJointsPackId": 10728271,
+          "climbJoineryPackId": 10728783,
+          "optionalPackId": 9969241,
+          "germanNamesPackId": 9982383
+        },
+        {
           "id": 10729766,
           "name": "Editable source for Grand Workshop Complete 0.0.3 on NeoForge 1.21.1",
           "filename": "grand-workshop-complete-neoforge-mc1.21.1-0.0.3-sources.zip",
@@ -15309,7 +15637,10 @@
             "10717763": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?loftFile=10717763#climbworks-loft",
             "10722646": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?loftFile=10722646#climbworks-loft",
             "10729746": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?loftFile=10729746#climbworks-loft",
-            "10729747": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?loftFile=10729747#climbworks-loft"
+            "10729747": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?loftFile=10729747#climbworks-loft",
+            "10730380": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?loftFile=10730380#climbworks-loft",
+            "10730384": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?loftFile=10730384#climbworks-loft",
+            "10730382": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?loftFile=10730382#climbworks-loft"
           },
           "compatibleModFileIds": [
             8909908,
@@ -15389,7 +15720,10 @@
             10717763,
             10722646,
             10729746,
-            10729747
+            10729747,
+            10730380,
+            10730384,
+            10730382
           ],
           "checkedAt": "2026-12-30T04:18:31.464286+00:00"
         },
@@ -15755,7 +16089,10 @@
             "10717763": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?toolFile=10717763#tool-joints",
             "10722646": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?toolFile=10722646#tool-joints",
             "10729746": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?toolFile=10729746#tool-joints",
-            "10729747": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?toolFile=10729747#tool-joints"
+            "10729747": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?toolFile=10729747#tool-joints",
+            "10730380": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?toolFile=10730380#tool-joints",
+            "10730384": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?toolFile=10730384#tool-joints",
+            "10730382": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?toolFile=10730382#tool-joints"
           },
           "compatibleModFileIds": [
             8907285,
@@ -15889,7 +16226,10 @@
             10717763,
             10722646,
             10729746,
-            10729747
+            10729747,
+            10730380,
+            10730384,
+            10730382
           ],
           "checkedAt": "2026-12-30T03:50:35.100690+00:00"
         },
@@ -16181,7 +16521,10 @@
             "10717763": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10717763#grain-and-glaze",
             "10722646": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10722646#grain-and-glaze",
             "10729746": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10729746#grain-and-glaze",
-            "10729747": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10729747#grain-and-glaze"
+            "10729747": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10729747#grain-and-glaze",
+            "10730380": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10730380#grain-and-glaze",
+            "10730384": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10730384#grain-and-glaze",
+            "10730382": "https://wiki.mcmods.esmp.app/mods/grand-workshop/?grainFile=10730382#grain-and-glaze"
           },
           "compatibleModFileIds": [
             8907285,
@@ -16315,7 +16658,10 @@
             10717763,
             10722646,
             10729746,
-            10729747
+            10729747,
+            10730380,
+            10730384,
+            10730382
           ],
           "checkedAt": "2026-12-30T02:21:54.872906+00:00"
         },
@@ -16816,7 +17162,10 @@
             9969171,
             9969181,
             9977827,
-            10705772
+            10705772,
+            10730380,
+            10730384,
+            10730382
           ],
           "checkedAt": "2026-12-29T21:41:33.681825+00:00"
         },
@@ -18981,7 +19330,8 @@
           "porterToolbox": true,
           "toolboxGuide": "/mods/grand-workshop-companions/#porter-toolbox-forge-1-20-1",
           "compatibleModFileIds": [
-            10018428
+            10018428,
+            10730384
           ],
           "testedPlatforms": [
             [
@@ -19159,7 +19509,8 @@
             9969126,
             9854564,
             9969015,
-            9861917
+            9861917,
+            10730380
           ]
         },
         {
@@ -19509,7 +19860,9 @@
             9973887,
             9973951,
             9966971,
-            9977827
+            9977827,
+            10730380,
+            10730384
           ],
           "hearthworksIcons": true,
           "testedPlatforms": [
@@ -26797,7 +27150,10 @@
             "10717763": "https://wiki.mcmods.esmp.app/mods/grand-workshop-cultivation/?toolFile=10717763#cultivation-field-tools",
             "10722646": "https://wiki.mcmods.esmp.app/mods/grand-workshop-cultivation/?toolFile=10722646#cultivation-field-tools",
             "10729746": "https://wiki.mcmods.esmp.app/mods/grand-workshop-cultivation/?toolFile=10729746#cultivation-field-tools",
-            "10729747": "https://wiki.mcmods.esmp.app/mods/grand-workshop-cultivation/?toolFile=10729747#cultivation-field-tools"
+            "10729747": "https://wiki.mcmods.esmp.app/mods/grand-workshop-cultivation/?toolFile=10729747#cultivation-field-tools",
+            "10730380": "https://wiki.mcmods.esmp.app/mods/grand-workshop-cultivation/?toolFile=10730380#cultivation-field-tools",
+            "10730384": "https://wiki.mcmods.esmp.app/mods/grand-workshop-cultivation/?toolFile=10730384#cultivation-field-tools",
+            "10730382": "https://wiki.mcmods.esmp.app/mods/grand-workshop-cultivation/?toolFile=10730382#cultivation-field-tools"
           },
           "compatibleModFileIds": [
             8909908,
@@ -26900,7 +27256,10 @@
             10717763,
             10722646,
             10729746,
-            10729747
+            10729747,
+            10730380,
+            10730384,
+            10730382
           ],
           "checkedAt": "2026-12-30T03:50:35.100690+00:00"
         },
@@ -28884,7 +29243,10 @@
             "10717763": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=26.3&loader=NeoForge&hearth=10717763&edition=Complete&wcFile=10717763#firebox-doors",
             "10722646": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.11&loader=Fabric&hearth=10722646&edition=Complete&wcFile=10722646#firebox-doors",
             "10729746": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.1&loader=Forge&hearth=10729746&edition=Complete&wcFile=10729746#firebox-doors",
-            "10729747": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.1&loader=NeoForge&hearth=10729747&edition=Complete&wcFile=10729747#firebox-doors"
+            "10729747": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.21.1&loader=NeoForge&hearth=10729747&edition=Complete&wcFile=10729747#firebox-doors",
+            "10730380": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.1&loader=Fabric&hearth=10730380&edition=Complete&wcFile=10730380#firebox-doors",
+            "10730384": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.1&loader=Forge&hearth=10730384&edition=Complete&wcFile=10730384#firebox-doors",
+            "10730382": "https://wiki.mcmods.esmp.app/mods/grand-workshop-hearthworks/?mc=1.20.1&loader=Quilt&hearth=10730382&edition=Complete&wcFile=10730382#firebox-doors"
           },
           "compatibleModFileIds": [
             8909307,
@@ -29001,7 +29363,10 @@
             10717763,
             10722646,
             10729746,
-            10729747
+            10729747,
+            10730380,
+            10730384,
+            10730382
           ],
           "checkedAt": "2026-12-30T00:18:07.067010+00:00"
         },
