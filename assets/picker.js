@@ -538,11 +538,21 @@
       view.hidden = hint.hidden = true;
       view.removeAttribute('href');
       hint.textContent = '';
-      if (!slug || !filters.quickFiles) return;
+      // Project choices and matched pack results can coexist. For a pack-only
+      // match, keep its install notes instead of falling back to the mod JAR.
+      const {quickProjects, quickPacks} = filters;
+      const matching = key => quickProjects && !quickProjects.includes(projects[key].route)
+        ? quickPacks : filters.quickFiles;
+      for (const option of projectList.options) {
+        if (!option.value) continue;
+        const hits = matching(option.value);
+        option.disabled = !!hits && !hits.some(([,id]) => owner.get(String(id)) === option.value);
+      }
+      if (!slug || !matching(slug)) return;
 
       // Keep the search result and the Quick download button on the same
       // published file, including shared links and older server releases.
-      const ids = new Set(filters.quickFiles.filter(([,id]) => owner.get(String(id)) === slug)
+      const ids = new Set(matching(slug).filter(([,id]) => owner.get(String(id)) === slug)
         .map(([file]) => Number(file)));
       const {game, loader, edition} = filters;
       const source = projects[slug];
@@ -569,6 +579,7 @@
         const params = new URLSearchParams({q: String(id)});
         if (game) params.set('game',game);
         if (loader) params.set('loader',loader);
+        if (edition && slug === 'grand-workshop') params.set('edition',edition);
         view.href = source.route + '?' + params + '#file-' + id;
         view.textContent = 'View file #' + id;
       } else {

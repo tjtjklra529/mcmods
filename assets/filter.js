@@ -107,6 +107,13 @@
     return pairs.map(pair => [...pair.split('~'), (dataset.edition || '').split('|')]);
   }
   const published = projectGuide ? rows.filter(row => row.dataset.role === 'Primary').flatMap(fileSetups) : [];
+  // A shared Workshop file can support both editions across its full range
+  // even when one game and loader has only a Complete JAR.
+  const workshop = fileIndex?.projects.find(p => p.id === 1700306);
+  const builds = workshop ? workshop.files.filter(row => fileIndex.roles[row[2]] === 'Primary')
+    .flatMap(row => fileIndex.platforms[row[3]].map(pair => [...pair.split('~'), row[6] || []])) : published;
+  const supportsEdition = (game, loader, edition) => builds.some(([g,l,editions]) =>
+    game === g && loader === l && editions.includes(edition));
   const projectGuideLabel = guideHeader?.textContent;
   function updateProjectGuide(game, loader, edition, conflict) {
     if (!projectGuide) return;
@@ -465,6 +472,9 @@
       const platforms = fileIndex.platforms[platformIndex].map(pair => pair.split('~'))
         .filter(pair => matchesPlatform(...pair));
       if (!platforms.length && (game || loader)) continue;
+      const available = editions.length > 1 && (game || loader)
+        ? editions.filter(e => platforms.some(([g,l]) => supportsEdition(g,l,e))) : editions;
+      if (editions.length > 1 && request.sharedEdition && !available.includes(request.sharedEdition)) continue;
       const row = document.createElement('li');
       row.className = 'file';
       row.dataset.fileMatch = id;
@@ -491,7 +501,7 @@
       if (editions.length) {
         const label = document.createElement('p');
         label.className = 'meta file-editions';
-        label.textContent = editions.join(' and ');
+        label.textContent = available.join(' and ');
         description.append(label);
       }
       if (lookup) {
@@ -514,7 +524,7 @@
           note.textContent += ' Obsidian background only. Use with Cinder Tyrant ' +
             jars.map(([g, jar]) => g + ' #' + jar).join(', ') + '.';
         }
-        if (project.id === 1700306) note.textContent += filename.startsWith('grand-workshop-timber-') ?
+        if (project.id === 1700306) note.textContent += filename.startsWith('grand-workshop-timber-') && available.length > 1 ?
           ' Requires Grand Workshop. Works with Complete or Core.' : ' Requires Grand Workshop Complete.';
         if (project.id === 1700328) note.textContent += ' Requires standalone Signalworks and Core. Skip with Complete.';
         if (project.id === 1720494 && filename.startsWith('carry-quarry-limestone-restoration-') && platforms.some(([game]) => game === '26.3')) note.textContent += ' Skip mod file #9025143.';
@@ -1305,6 +1315,8 @@
     const boss = words.includes('boss');
     const extras = query.split(/\s+/).some(word => /^https:\/\/wiki\.mcmods\.esmp\.app\/mods\/cinder-tyrant-server-hud-and-resources(?:[/?#]|$)/.test(word));
     const request = {...fileRequest(words, explicitRelease, extras), route, edition:fileEdition, blocked:conflict};
+    request.sharedEdition = fileEdition || (coreOnly ? 'Core' : completeOnly ? 'Complete' : '');
+    const selectedEdition = typed.edition || form.elements.namedItem('edition')?.value || edition;
     const filesOnly = fileIndex && (pastedTitle || fileEdition || request.version || request.source || request.hud || request.world || extras);
     const exactFiles = showFiles(lookup, selectedKind, selectedGame, selectedLoader, matchesPlatform, request);
     const matchesFilters = (facets, searchable) => !conflict && !filesOnly && request.matches(facets.role, searchable) && controls.every(control => {
@@ -1316,6 +1328,9 @@
       const hasEdition = !edition || (downloads?.some(({link}) => link.hasAttribute('data-core-download')) &&
         downloads.some(({link, choices}) => link.hasAttribute('data-core-download') === coreOnly &&
           choices.some(pair => matchesPlatform(...pair))));
+      const shared = selectedEdition && row.dataset.edition?.includes('|');
+      const sharedMatch = !shared || fileSetups(row).some(([g,l]) =>
+        matchesPlatform(g,l) && supportsEdition(g,l,selectedEdition));
       const correctPair = !row.hasAttribute('data-pairs') || !selectedGame || !selectedLoader ||
         row.dataset.pairs.split('|').includes(selectedGame + '~' + selectedLoader);
       const bundles = [...row.querySelectorAll('[data-collections]')];
@@ -1335,7 +1350,7 @@
         (!sharedProjects || sharedProjects.has(cardRoutes.get(row))) &&
         (!route || !fileIndex || cardRoutes.get(row) === route) &&
         hasEdition && (!requestedRows || requestedRows.has(row.id.slice(5))) &&
-        correctPair && (fileIndex || !request.version ||
+        sharedMatch && correctPair && (fileIndex || !request.version ||
           releaseNumbers(row.querySelector('h3')?.textContent || '', row.dataset.game.split('|')).includes(request.version)) &&
         matchesFilters(row.dataset, searchable);
       row.hidden = !matches;
@@ -1568,7 +1583,6 @@
       if (url.href !== location.href) history.replaceState(history.state, '', url);
     }
     chooseFilter();
-    const selectedEdition = typed.edition || form.elements.namedItem('edition')?.value;
     // Normal browsing still offers a version slider. Only constrain Quick
     // download when the search resolves to specific files or excludes them.
     let quickFiles;
@@ -1581,8 +1595,17 @@
       quickFiles = rows.filter(row => !row.hidden && (!anchor || row.id === 'file-' + anchor))
         .map(row => [row.id.slice(5), row.dataset.owner]);
     }
+    // A project or type search can hide the selected project while leaving
+    // other results. Only those projects should still offer their mod picker.
+    let quickProjects, quickPacks;
+    if (fileIndex && !quickFiles && (query || selectedKind || selectedGame || selectedLoader)) {
+      quickProjects = rows.filter(row => !row.hidden).map(row => cardRoutes.get(row));
+      quickPacks = packRows.filter(row => !row.hidden).map(row =>
+        [row.dataset.id, filesByNumber.get(row.dataset.id)?.project.id]);
+    }
     form.dispatchEvent(new CustomEvent('releasefilter', {detail: {
-      game: selectedGame, loader: selectedLoader, edition: selectedEdition || request.edition, conflict, quickFiles
+      game: selectedGame, loader: selectedLoader, edition: selectedEdition || request.edition,
+      conflict, quickFiles, quickProjects, quickPacks
     }}));
     fileActions(selectedGame, selectedLoader, selectedEdition, conflict,
       Boolean(requestedRows || words.length));
