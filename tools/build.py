@@ -204,13 +204,13 @@ def natural(value):
 
 def version_pairs(file):
     if "staticPlatforms" in file:
-        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("toolMarks") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup") or file.get("climbJoinery") or file.get("cinderRelics")))) or "testedPlatforms" in file:
+        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("toolMarks") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup") or file.get("climbJoinery") or file.get("cinderCalls") or file.get("cinderRelics")))) or "testedPlatforms" in file:
             raise ValueError(f'Check static platform evidence on {file["id"]}')
         return file["staticPlatforms"]
     if file.get("waterNames"):
         return [[g,"Fabric"] for g in file["gameVersions"]]
     if "testedPlatforms" in file:
-        return file["testedPlatforms"]
+        return file["testedPlatforms"] + file.get("checkedPlatforms", [])
     return [(game, loader) for game in file["gameVersions"] for loader in file["loaders"]]
 
 
@@ -460,6 +460,9 @@ PACK_TITLES = {
 }
 
 LAMP_PACK_GUIDE = WIKI + "/mods/grand-workshop-signalworks/#lamp-bench"
+BLUEPRINT_REPAIRS = (10256652,10253738,10226494,9969190,9969188,9969186,9969159,9969021)
+BLUEPRINT_FIX = ("On this release, 80 Cabinetry, Gallery and Signalworks recipes share ingredients. "
+                 "Blueprints gives each result a distinct crafting layout at the same cost.")
 BLUEPRINT_GUIDE = WIKI + "/mods/grand-workshop/#workshop-blueprints"
 LIMESTONE_GUIDE = WIKI + "/mods/carry-quarry/#limestone-restoration"
 PIGMENTS_GUIDE = WIKI + "/mods/carry-quarry/#quarry-pigments"
@@ -1322,7 +1325,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         requires += ('<p>Use Java 21 and NeoForge 21.0.167. Put this JAR in the <code>mods</code> folder '
                      'on each client and the server. MixinExtras is included.</p>')
     if f.get("cinderNeo121"):
-        assert not f["dependencies"] and not f.get("optionalPackId") and "sourceFileId" not in f
+        assert not f["dependencies"] and f.get("optionalPackId")==9972876 and "sourceFileId" not in f
         requires += ('<p>Use Java 21 and NeoForge 21.0.167. Put the boss JAR in the <code>mods</code> folder '
                      'on each client and the server. No other mod is required.</p>')
     if f.get("installGuide") in ("/mods/grand-workshop/#forge-on-minecraft-1-21-1",
@@ -1406,7 +1409,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                      f' · <a href="{url(source["downloadUrl"])}">Editable source ZIP</a></p>')
     if f.get("cinderQuilt1211"):
         _, editable = file_index[f["sourceFileId"]]
-        assert editable["role"]=="Source" and editable["parentId"]==f["id"] and not f.get("optionalPackId")
+        assert editable["role"]=="Source" and editable["parentId"]==f["id"] and f.get("optionalPackId")==9972876
         assert [d["fileId"] for d in f["dependencies"]]==[8786256]
         requires += ('<p>Use Java 21 and Quilt Loader 0.30.2. Put the boss JAR and Fabric API in '
                      '<code>mods</code> on each client and the server. Remove any other edition of Cinder Tyrant.</p>'
@@ -1765,6 +1768,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             search += " torchflower seeds pitcher pod"
     if f.get("quarryRecovery"):
         search += " slag block steel ingot unpack recovery"
+    if f.get("cinderCalls"):
+        search += " translated warnings attacks languages instructions"
     if f.get("cinderRelics"):
         search += " heart sigil item models legacy"
     if f.get("ropeLadderFix"):
@@ -1845,7 +1850,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         pack_link = f'<p><a href="{url(pack["downloadUrl"])}">{link_label}</a></p>'
         if pack.get("relicOutlines"):
             pack_link = (f'<p><a href="{url(pack["downloadUrl"])}">{link_label}</a> · '
-                         f'<a href="{WIKI}/mods/cinder-tyrant/#cinder-relic-outlines">How to enable it</a></p>')
+                         f'<a href="{h(pack["outlineRoutes"][str(f["id"])])}">How to enable it</a></p>')
             if f.get("previousCinderFabricFileId"):
                 pack_link += '<p>Move Relic Outlines above Fabric Mods in the selected resource packs.</p>'
         if pack.get("porterToolbox"):
@@ -1903,6 +1908,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         blueprint_link = BLUEPRINT_GUIDE.replace("#", setup + "#")
         pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Workshop Blueprints</a> · '
                       f'Optional world data pack for Complete. <a href="{h(blueprint_link)}">Setup and recipes</a></p>')
+        if f["id"] in BLUEPRINT_REPAIRS:
+            pack_link += f'<p>{h(BLUEPRINT_FIX)}</p>'
     elif file_owner["id"] == 1700328 and (data_id := f.get("optionalDataPackId")):
         owner, world_pack = file_index[data_id]
         assert owner["id"] == 1700328 and world_pack["role"] == "Data pack" and world_pack["signalworksLampPlans"]
@@ -2152,6 +2159,21 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                       'The server needs no artwork. Keep your matching mod installed.</p>'
                       f'<p>CurseForge lists Fabric {h(listed)}. Other matches are based on file checks. Appearance in Minecraft is untested. '
                       f'<a href="{WIKI}/mods/grand-workshop-hearthworks/#firebox-doors">Preview Firebox Doors</a></p>')
+    if calls_id := f.get("optionalCinderCallsPackId"):
+        owner, calls = file_index[calls_id]
+        assert owner["id"] == file_owner["id"] == 1762839 and calls["role"] == "Resource pack"
+        assert [games[0],loaders[0]] in calls["staticPlatforms"]
+        setup = calls["callsRoutes"][str(f["id"])]
+        pack_link += (f'<p><a href="{url(calls["downloadUrl"])}">Cinder Calls</a> · Shorter warnings in 16 language settings. '
+                      f'<a href="{h(setup)}">See the messages for this file</a></p>')
+    if f.get("cinderCalls"):
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        pack_link += ('<p>Shorter attack warnings tell you when to jump, move or sidestep. Choose from 16 language settings. '
+                      'Older files use 11 messages. Files with the Kiln Shard use 17. '
+                      'Put this optional client ZIP in <code>resourcepacks/</code> and enable it above the mod. '
+                      'CurseForge lists Fabric 26.3. We checked the matching mod files offline. In-game display is untested. '
+                      f'<a href="{WIKI}/mods/cinder-tyrant/#cinder-calls">Compare Cinder Calls</a></p>')
     if relic_id := f.get("cinderRelicsPackId"):
         owner, artwork = file_index[relic_id]
         assert owner["id"] == file_owner["id"] == 1762839 and artwork["role"] == "Resource pack"
@@ -2338,6 +2360,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         pack_link = (f'<p>Add outlines to the Cinder Heart, Kiln Shard and Cinder Sigil. Put the ZIP in your client’s '
                      f'<code>resourcepacks/</code> folder and enable it in Resource Packs. Move it above Fabric Mods if that entry appears. '
                      f'<a href="{WIKI}/mods/cinder-tyrant/#cinder-relic-outlines">See the icons and setup</a></p>')
+        pack_link += '<p>Checked on 35 mod files. The 15 additional matches were checked offline only.</p>' 
         if ["1.21.11","Fabric"] in f["testedPlatforms"]:
             pack_link += (f'<p>CurseForge lists this ZIP under 1.21.1. On Fabric 1.21.11, use '
                           f'<a href="/projects/cinder-tyrant/#file-10255074">Cinder Tyrant 1.2.2</a> or <a href="/projects/cinder-tyrant/#file-9857751">1.2.1</a>. '

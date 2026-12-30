@@ -49,7 +49,7 @@ function checkExtras(file, game, loader) {
       assert.equal(pack.role,'Resource pack');
       assert.equal(pack.channel,'Release');
       assert(pack.gameVersions.includes(game) && pack.loaders.includes(loader));
-      assert(!pack.testedPlatforms || pack.testedPlatforms.some(([g,l])=>g===game && l===loader));
+      assert(!pack.testedPlatforms || [...pack.testedPlatforms,...(pack.checkedPlatforms||[])].some(([g,l])=>g===game && l===loader));
       assert(extra.companions.includes(file.id) && install.builds[file.id].optional.includes(key));
       assert.equal(extra.url,pack.downloadUrl);
       assert(pack.parentId===file.id || pack.compatibleModFileIds?.includes(file.id) ||
@@ -68,6 +68,16 @@ function checkExtras(file, game, loader) {
     details.querySelector('summary').click();
     assert(details.open);
     const shown = [...details.querySelectorAll('a')];
+    if (file.optionalPackId===9972876) {
+      const guide = shown.pop();
+      assert.equal(guide.href,install.extras[9972876].outlineRoutes[file.id]);
+      assert.equal(guide.target,'_blank');
+    }
+    if (file.optionalCinderCallsPackId) {
+      const guide = shown.pop();
+      assert.equal(guide.href,install.extras[file.optionalCinderCallsPackId].callsRoutes[file.id]);
+      assert.equal(guide.target,'_blank');
+    }
     if (file.cinderRelicsPackId) {
       const guide = shown.pop();
       assert.equal(guide.href,install.extras[file.cinderRelicsPackId].relicRoutes[file.id]);
@@ -221,7 +231,7 @@ for (const project of catalog) {
 }
 assert.equal(pairs,jars.size);
 assert.equal(serverChoices,pins.filter(p=>p.server).length);
-assert.deepEqual([optionalChoices,optionalLinks,packs.size],[159,330,39]);
+assert.deepEqual([optionalChoices,optionalLinks,packs.size],[165,369,40]);
 const setFilters = detail => d.querySelector('[data-filters]').dispatchEvent(new w.CustomEvent('releasefilter',{detail}));
 setFilters({game:'1.21.1',loader:'Fabric'});
 show('cinder-tyrant');

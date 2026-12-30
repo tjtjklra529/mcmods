@@ -163,6 +163,10 @@ def data_packs(projects, site):
                  "Adds cracked limestone brick slabs, stairs and walls. The world host puts one matching ZIP, still "
                  "closed, in the world’s datapacks/ folder. Joining a server? Skip this ZIP. Skip it if the cuts "
                  "are already available. File checks only. In-game recipes are untested.")
+        if blueprints:
+            affected = [i for i in site["BLUEPRINT_REPAIRS"] if i in ids]
+            if affected:
+                output[n]["recipeRepairs"] = {str(i):site["BLUEPRINT_FIX"] for i in affected}
         if nursery: output[n]["nurseryRoutes"] = pack["nurseryRoutes"]
         if recovery: output[n]["recoveryRoutes"] = pack["recoveryRoutes"]
     return output
@@ -285,10 +289,10 @@ def manifest(projects, site):
 
 
 def client_builds(data, projects):
-    """Keep side decisions tied to the exact 328 mods, 73 libraries and 42 packs reviewed."""
+    """Keep side decisions tied to the exact 328 mods, 73 libraries and 43 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "e269113c71489ebe01c415a85d0b684040af39c119f80cd337bd608470fa54be":
+    if hashlib.sha256(content).hexdigest() != "4de1e8c58792c52c3014d7b680c5af92e3e44fc9113a5e779ac27cb2222519d1":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -444,6 +448,29 @@ def add_pack_context(data, projects):
             extra["hint"] = ("Grain & Glaze redraws 16 Workshop materials. Enable one ZIP above the mod in Resource Packs. "
                              "Your builds stay the same. CurseForge lists Fabric " + listed + ". Files checked offline. In-game appearance is untested.")
             extra["grainRoutes"] = {key:url for key,url in routes.items() if int(key) in data["builds"]}
+        if pack.get("cinderCalls") or pack.get("relicOutlines"):
+            calls = bool(pack.get("cinderCalls"))
+            slot = "optionalCinderCallsPackId" if calls else "optionalPackId"
+            field, query, anchor = ("callsRoutes","callsFile","cinder-calls") if calls else ("outlineRoutes","outlineFile","cinder-relic-outlines")
+            routes = {str(i):f"https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?{query}={i}#{anchor}" for i in linked[n]}
+            combos = {(files[i]["gameVersions"][0],files[i]["loaders"][0]) for i in linked[n]}
+            if (owners[n]!=1762839 or pack["environments"]!=["Client"] or slots!=[slot] or pack[field]!=routes
+                    or any(owners[i]!=1762839 or files[i]["role"]!="Primary" for i in linked[n])
+                    or {parent,*pack["compatibleModFileIds"]}!=linked[n] or len(combos)!=29
+                    or set(map(tuple,pack["staticPlatforms"] if calls else pack["testedPlatforms"]+pack["checkedPlatforms"]))!=combos
+                    or len(linked[n])!=(59 if calls else 35)
+                    or len(set(data["builds"]) & linked[n])!=29):
+                raise ValueError(f"Check Cinder Tyrant client resource pack #{n}")
+            if calls and (parent!=9862301 or len(set(pack["languageSettings"]))!=16 or pack["cinderCalls"]!="1.20-26.3"):
+                raise ValueError(f"Check Cinder Calls coverage on #{n}")
+            if not calls and (n!=9972876 or len(pack["checkedPlatforms"])!=10 or len(pack["checkedCompanions"])!=15):
+                raise ValueError("Check Relic Outlines compatibility")
+            extra[field] = routes
+            extra["hint"] = (("Cinder Calls puts the action first in attack warnings and supports 16 language settings. "
+                              "Use the unopened ZIP above the mod in Resource Packs. Choose your usual language. "
+                              "File checks only. In-game display is untested.") if calls else
+                             ("Cinder Relic Outlines gives the Heart, Kiln Shard and Sigil distinct borders. "
+                              "Enable the ZIP above the mod in Resource Packs. See the guide for checks on your file."))
         if group := pack.get("cinderRelics"):
             targets = {9578397,9578393,9578392,9578389,9578386,9578382,9578374,9578371,9578365,9578350}
             routes = {str(i):f"https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?relicFile={i}#cinder-relics" for i in targets}
@@ -655,7 +682,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != '457c6186b9e8cdbd79b17b9789b61728a558d5f98a5e2829695c4f16849f62ea':
+    if hashlib.sha256(version).hexdigest() != '70c1ae43fe83e19c1459b5635aeb1910eebf73fd3978b1ffb9b59a0f64665ac2':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
@@ -900,7 +927,7 @@ def build(projects, site):
     data = manifest(projects, site)
     data["dataPacks"] = data_packs(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "6db9ee20568e378174a780fafa152aa4974e7a282ec3062b64254dbc178b4899":
+    if hashlib.sha256(pins).hexdigest() != "a241829a18c1202c22d29dfb90bf84cefcbe31bea21ed1a538f3dc06af2c1936":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):

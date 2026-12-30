@@ -92,6 +92,25 @@ function examine(w, game, loader, keys, side) {
       totals.copied++;
       continue;
     }
+    if (['#cinder-calls','#cinder-relic-outlines'].includes(url.hash)) {
+      const calls=url.hash==='#cinder-calls', key='cinder-tyrant', file=row[key];
+      assert(chosen.includes(key));
+      assert.equal(url.pathname,'/mods/'+key+'/');
+      assert.deepEqual([...q],[[calls?'callsFile':'outlineFile',String(file)]]);
+      assert.equal(side,'player');
+      assert(link.closest('#extra-list'));
+      const pack=data.extras[link.closest('[data-file]').dataset.file];
+      assert.equal((calls?pack.callsRoutes:pack.outlineRoutes)[file],url.href);
+      if (wiki) {
+        const text=fs.readFileSync(path.join(wiki,url.pathname,'index.html'),'utf8');
+        assert(text.includes('id="'+url.hash.slice(1)+'"'),url.href);
+        const info=JSON.parse(fs.readFileSync(path.join(wiki,'assets',calls?'calls-files.json':'outlines-files.json')));
+        assert(info.files.some(f=>f.id===file),url.href);
+        totals.wiki++;
+      }
+      totals.copied++;
+      continue;
+    }
     if (['#seed-nursery','#quarry-recovery','#cinder-relics'].includes(url.hash)) {
       const nursery=url.hash==='#seed-nursery', world=nursery||url.hash==='#quarry-recovery', key=world?'carry-quarry':'cinder-tyrant';
       const file=row[key];

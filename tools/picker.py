@@ -56,7 +56,8 @@ def optional_packs(file, game, loader, index, install):
         if (number not in extra["companions"] or extra["url"] != pack["downloadUrl"]
                 or pack["role"] != "Resource pack" or pack["channel"] != "Release"
                 or game not in pack["gameVersions"] or loader not in pack["loaders"]
-                or ("testedPlatforms" in pack and [game, loader] not in pack["testedPlatforms"])):
+                or ("testedPlatforms" in pack and [game, loader] not in pack["testedPlatforms"]+pack.get("checkedPlatforms",[]))
+                or ("staticPlatforms" in pack and [game, loader] not in pack["staticPlatforms"])):
             raise ValueError(f'Check optional pack {key} for {number}')
         result.append([extra["name"], extra["url"]])
     return result
@@ -194,12 +195,23 @@ def choices(projects, index, env, install):
                         item["optionalHint"] = info["hint"]
                         if file.get("optionalPackId") == 9972876:
                             item["optionalHint"] += " Cinder Relic Outlines can go above or below it."
+                    for slot, field, target in (("optionalCinderCallsPackId","callsRoutes","callsGuide"),
+                                                ("optionalPackId","outlineRoutes","outlineGuide")):
+                        pack_id = file.get(slot)
+                        if not pack_id or field not in install["extras"][pack_id]:
+                            continue
+                        extra = install["extras"][pack_id]
+                        assert [extra["name"],extra["url"]] in extras
+                        item[target] = extra[field][str(file["id"])]
+                        item["optionalHint"] = (item.get("optionalHint", "") + " " + extra["hint"]).strip()
                 for info in install["dataPacks"].values():
                     if file["id"] not in info["companions"]:
                         continue
                     if [game, platform] not in info["platforms"]:
                         raise ValueError(f"Check the data pack on #{file['id']}")
                     option = {key: info[key] for key in ("name", "url", "details", "hint", "title")}
+                    if fix := info.get("recipeRepairs", {}).get(str(file["id"])):
+                        option["hint"] = fix + " " + option["hint"]
                     if info["project"] == 1699926:
                         option["setup"] = info["guide"]
                     if info["project"] == 1699936:

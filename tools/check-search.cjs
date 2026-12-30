@@ -98,7 +98,7 @@ for (const route of routes) {
   if (route === 'projects/cinder-tyrant/') {
     for (const query of unavailable) assert.deepEqual(select(query), [], query);
     assert.deepEqual(select('1.2.0'), rows.filter(r => r.dataset.search.includes('1.2.0')).map(r => r.id.slice(5)));
-    assert.deepEqual(select('fabric 1.21.1'), ['9964750','9854895','9306432','9972876']);
+    assert.deepEqual(select('fabric 1.21.1'), ['9964750','9854895','9306432',String(10731233),'9972876']);
     assert.deepEqual(select('Forge 1.21'), []);
     assert.deepEqual(select('Forge 1.21', {loader:'NeoForge'}), []);
     assert.deepEqual(select('Forge 1.21', {game:'1.21.1'}), []);

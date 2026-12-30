@@ -68,7 +68,7 @@ async function check(){
   library.w.close();
   for(const [game,ids] of Object.entries(matches)){
     const primary=ids[0], query='?game='+game+'&loader=Fabric';
-    const options=sorted(primary===9862301 ? [outlines,n] : [n]);
+    const options=sorted([outlines,n,file(primary).optionalCinderCallsPackId]);
     assert.equal(plan.rows[game+'|Fabric'][slug],primary);
     assert.deepEqual(plan.builds[primary].optional,options);
     for (const number of ids){
@@ -94,10 +94,10 @@ async function check(){
         assert(get('pick-both').hidden);
         const details=dialog.querySelector('.pick-optional');
         assert(details && !details.open);
-        assert.deepEqual(sorted([...details.querySelectorAll('a')].map(a=>Number(a.href.split('/').pop()))),options);
+        assert.deepEqual(sorted([...details.querySelectorAll('.pick-extras a')].map(a=>Number(a.href.split('/').pop()))),options);
         assert.match(details.textContent,/above Fabric Mods/);
         assert.match(details.textContent,/untested/);
-        assert.equal(details.textContent.includes('above or below'),game==='26.3');
+        assert(details.textContent.includes('above or below'));
         totals.current++; totals.picker++;
       }else{
         assert(!dialog.open && button.disabled && jump.hash==='#file-'+number);
@@ -118,8 +118,8 @@ async function check(){
     assert.deepEqual(sorted(rows('extra-list')),options);
     const text=await share();
     assert(text.includes(pack.downloadUrl) && text.includes('above Fabric Mods') && text.includes('untested'));
-    assert.equal(text.includes(file(outlines).downloadUrl),game==='26.3');
-    assert.equal(text.includes('above or below'),game==='26.3');
+    assert(text.includes(file(outlines).downloadUrl));
+    assert(text.includes('above or below'));
     totals.playerLists++;
     list.get('host').click();
     assert.deepEqual(rows('extra-list'),[]);

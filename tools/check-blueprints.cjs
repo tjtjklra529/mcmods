@@ -78,6 +78,9 @@ async function checkList(n,pack,query){
     assert(!rows('required').some(id=>packIDs.includes(id)));
     assert.deepEqual(rows('extra-list'),server?[]:plan.builds[n].optional);
     const list=get('world-list');
+    const repairs=[10256652,10253738,10226494,9969190,9969188,9969186,9969159,9969021];
+    const hint='On this release, 80 Cabinetry, Gallery and Signalworks recipes share ingredients. Blueprints gives each result a distinct crafting layout at the same cost.';
+    assert.equal(list.textContent.includes(hint),repairs.includes(n));
     for(const url of [pack.pageUrl,pack.downloadUrl]) assert(list.querySelector('a[href="'+url+'"]'));
     const setup=new URL(list.querySelector('a[href^="https://wiki.mcmods.esmp.app/"]').href);
     assert.equal(setup.origin+setup.pathname+setup.hash,guide);
@@ -91,6 +94,7 @@ async function checkList(n,pack,query){
     assert(!list.textContent.includes('resourcepacks'));
     get('copy-list').click();await tick();
     const text=get('copy-fallback').value;
+    assert.equal(text.includes(hint),repairs.includes(n));
     assert.equal(text.split(pack.downloadUrl).length,2);
     assert(text.includes(setup.href) && text.includes('datapacks/') && text.includes('untested'));
     assert.equal(text.split(/\r?\n/).includes('Optional resource packs'),!server && !!plan.builds[n].optional.length);

@@ -137,7 +137,7 @@ async function run() {
   const required = [8784061,9966262,9146023], pack = 9972876;
   assert.ok(get('player').checked && get('verify').open);
   assert.deepEqual(rows(),required);
-  assert.deepEqual(rows('extra-list'),[pack]);
+  assert.deepEqual(rows('extra-list'),[pack,10731233]);
   assert.match(get('plan-status').textContent,/Java 21/);
   const playerText = await copy('copy-list');
   for (const id of [...required,pack]) assert.ok(playerText.includes('/download/'+id));
@@ -206,7 +206,7 @@ async function run() {
   assert.doesNotMatch(preview.get('find-files').textContent, /optional/);
   assert.match(preview.get('find-runtime').textContent, /Java 17/);
   preview.get('player').click();
-  assert.match(preview.get('find-files').textContent, /3 required files, 1 optional/);
+  assert.match(preview.get('find-files').textContent, /3 required files, 2 optional/);
   assert.match(preview.get('find-runtime').textContent, /Java 21/);
   assert.deepEqual(only.rows(),[]);
   assert.equal(only.get('location').hidden,false);

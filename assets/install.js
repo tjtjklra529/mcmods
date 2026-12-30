@@ -2214,14 +2214,14 @@
         } else if (world.recoveryRoutes) {
           guide.href = world.recoveryRoutes[mod.id];
         } else if (world.project!==1699926) guide.searchParams.set('file',mod.id);
-        showWorldPack(world, guide, server);
+        showWorldPack(world, guide, server, world.recipeRepairs?.[mod.id]);
         count++;
       }
     }
     return count;
   }
-  function showWorldPack(world, guide, server) {
-    const hint = server && (world.title === 'Seed Nursery' || world.title === 'Quarry Recovery' || world.title === 'Rope Ladder Fix' || world.project === 1762839 || world.project === 1699936 || world.project === 1699926)
+  function showWorldPack(world, guide, server, recipeFix) {
+    const details = server && (world.title === 'Seed Nursery' || world.title === 'Quarry Recovery' || world.title === 'Rope Ladder Fix' || world.project === 1762839 || world.project === 1699936 || world.project === 1699926)
       ? world.hint.replace('The world host', 'The server administrator')
       : server
       ? 'The administrator puts one matching ZIP, still closed, in the server world’s datapacks/ folder. ' +
@@ -2231,6 +2231,7 @@
           world.title === 'Quarry Pigments' ? 'Adds six dye and concrete recipes. Limestone Restoration is separate. ' :
           'Skip it if the cuts are already available. ') + 'File checks only. In-game recipes are untested.'
       : world.hint;
+    const hint = recipeFix ? recipeFix + ' ' + details : details;
     $('world-extras').hidden = false;
     const li = node($('world-list'),'li','','planned-file');
     li.dataset.file = world.id;
@@ -2380,7 +2381,7 @@
         row(n,extra.name,extra.url,'Adds 24 English colored water block names. Checked offline for this file. Enable in Resource Packs and select English (US).',extra.details,null,true);
         continue;
       }
-      const setup = extra.relicRoutes || extra.loftRoutes || extra.toolRoutes || extra.grainRoutes || extra.fireboxRoutes;
+      const setup = extra.callsRoutes || extra.outlineRoutes || extra.relicRoutes || extra.loftRoutes || extra.toolRoutes || extra.grainRoutes || extra.fireboxRoutes;
       const match = selectedIds.find(i => setup?.[i]);
       row(n,extra.name,extra.url,note,extra.details,match ? setup[match] : null,true);
     }
