@@ -104,6 +104,9 @@
       if (file.toolMarksGuide) {
         details.append(linkList([['See tool and weapon icons',file.toolMarksGuide]], 'pick-tool-marks'));
       }
+      if (file.clusterGuide) {
+        details.append(linkList([['Compare Nether and End ores',file.clusterGuide]], 'pick-clusters'));
+      }
       if (file.bottleGuide) {
         details.append(linkList([['Bottles and dyes for this file',file.bottleGuide]], 'pick-bottles'));
       }

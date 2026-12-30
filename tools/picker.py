@@ -154,6 +154,14 @@ def choices(projects, index, env, install):
                         assert [extra["name"],extra["url"]] in extras
                         item["toolMarksGuide"] = extra["toolMarksGuide"]
                         item["optionalHint"] += " Tool Marks adds 133 tool and weapon icons and explains mining levels in English."
+                    if deep := file.get("deepClustersPackId"):
+                        extra=install["extras"][deep]
+                        assert [extra["name"],extra["url"]] in extras
+                        item["clusterGuide"]=extra["clusterRoutes"][str(file["id"])]
+                        item["optionalHint"]=("Cut Blocks changes 49 storage blocks, slabs, stairs and walls. Ore Shapes covers 75 Overworld ores. "
+                                              "Tool Marks adds 133 tool and weapon icons and explains mining levels in English. "
+                                              "Deep Clusters changes four Nether and End ores. Enable any combination above the mod in Resource Packs. "
+                                              "If you also use an exported cluster pack, put the one you prefer higher. In-game appearance is untested.")
                     if bottles := file.get("optionalVanillaItemsPackId"):
                         extra = install["extras"][bottles]
                         assert [extra["name"],extra["url"]] in extras

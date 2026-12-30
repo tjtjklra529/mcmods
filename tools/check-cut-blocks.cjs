@@ -81,7 +81,7 @@ async function lists(jar) {
   const rows=list=>[...get(list).children].map(r=>Number(r.dataset.file));
   for (const server of [false,true]) {
     if(server)get('host').click();
-    const expected=server?[]:sorted([id,ore.id,marks.id]);
+    const expected=server?[]:sorted([id,ore.id,marks.id,all.find(f=>f.deepClusters).id]);
     A.deepEqual(sorted(rows('required')),sorted([jar.id,jar.dependencies[0].fileId]));
     A.deepEqual(sorted(rows('world-list')),sorted([masonry.id,dagger.id,armor.id]));
     const host=get('world-list');
@@ -119,7 +119,7 @@ async function run(){
   const button=d.querySelector('.project-head .pick-open'),jump=d.querySelector('.project-head .pick-result');
   if(archives)counts.verifiedBytes=input(cut).size;
   const extra=plan.extras[id];
-  A.equal(all.length,10);A.equal(all.filter(f=>f.storageBlocks).length,1);
+  A.equal(all.length,11);A.equal(all.filter(f=>f.storageBlocks).length,1);
   if(archives)world.verifiedBytes=input(masonry).size;
   const data=plan.dataPacks[masonry.id];
   A.equal(masonry.parentId,8909876);A.equal(data.guide,guide);
@@ -193,7 +193,7 @@ async function run(){
     A.equal(get('pick-loader').value,loader);A.equal(get('pick-version').textContent,'1.20.1');
     A.equal(dialog.querySelector('.pick-storage a').href,guide);
     A.match(dialog.querySelector('.pick-optional').textContent,/49 storage blocks.*Ore Shapes.*untested/);
-    A.deepEqual(sorted([...dialog.querySelectorAll('.pick-extras a')].map(a=>+a.href.split('/').pop())),sorted([id,ore.id,marks.id]));
+    A.deepEqual(sorted([...dialog.querySelectorAll('.pick-extras a')].map(a=>+a.href.split('/').pop())),sorted([id,ore.id,marks.id,jar.deepClustersPackId]));
     A.deepEqual([...dialog.querySelectorAll('.pick-world a')].map(a=>a.href).sort(),[masonry.downloadUrl,guide,dagger.downloadUrl,plan.dataPacks[dagger.id].guide,armor.downloadUrl,plan.dataPacks[armor.id].guide].sort());
     A(!dialog.querySelector('.pick-world').open);
     await lists(jar);

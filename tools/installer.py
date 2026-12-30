@@ -315,10 +315,10 @@ def manifest(projects, site):
 
 
 def client_builds(data, projects):
-    """Keep side decisions tied to the exact 328 mods, 73 libraries and 45 packs reviewed."""
+    """Keep side decisions tied to the exact 328 mods, 73 libraries and 46 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "c1be5fa253f61a2e0732e226f63c32059ed2fad16eb1f8e7d1afaef303b7ca9b":
+    if hashlib.sha256(content).hexdigest() != "e412dd570061c6d269c4f1c333c3e11714c7e96904e3ef2cc8181ca68426add9":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -403,6 +403,23 @@ def add_pack_context(data, projects, site):
                        or not set(games).intersection(files[mod]["gameVersions"]) for mod in linked[n])):
             raise ValueError(f"Check companion mod links and Minecraft versions for resource pack {n}")
         extra.update(games=games, companions=sorted(linked[n]), slot=slots[0])
+        if art := pack.get("deepClusters"):
+            targets={8904791,8909876,10003144}
+            routes={str(i):f"https://wiki.mcmods.esmp.app/mods/more-ores-more-fun/?clusters={i}#deep-clusters" for i in sorted(targets)}
+            if (parent!=8909876 or owners[n]!=1699926 or slots!=["deepClustersPackId"]
+                    or linked[n]!=targets or targets!={parent,*pack["compatibleModFileIds"]}
+                    or games!=["1.20.1"] or pack["environments"]!=["Client"]
+                    or pack["curseForgeLoaders"]!=["Fabric"] or "testedPlatforms" in pack
+                    or any(files[i]["gameVersions"]!=games or owners[i]!=owners[n] or
+                           files[i]["loaders"]!=(["Quilt"] if i==10003144 else ["Fabric"]) for i in targets)
+                    or pack["staticPlatforms"]!=[["1.20.1","Fabric"],["1.20.1","Quilt"]]
+                    or pack.get("clusterRoutes")!=routes or art!=dict(textures=24,models=4,packFormat=15)):
+                raise ValueError(f"Check Deep Clusters releases for {n}")
+            extra["hint"]=("Deep Clusters scatters chips over four ores in the Nether and End. "
+                           "It uses your active Netherrack and End Stone textures. "
+                           "Enable the ZIP above the mod in Resource Packs. If you also use an exported cluster pack, put the one you want higher. "
+                           "Checked offline. In-game appearance is untested.")
+            extra["clusterRoutes"]=routes
         if art := pack.get("toolMarks"):
             targets = {8904791,8909876,10003144}
             if (parent!=8909876 or owners[n]!=1699926 or slots!=["optionalToolMarksPackId"]
@@ -794,7 +811,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != 'acc6bd72f884aedeb975a0ba9c997ed83eea1e644910525173ffd714afec374e':
+    if hashlib.sha256(version).hexdigest() != '92d1c4daf42846a2e2a3bd416d065e2bbc9e57f6c451925c3dcaf786a0aee6f2':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
@@ -1039,7 +1056,7 @@ def build(projects, site):
     data = manifest(projects, site)
     data["dataPacks"] = data_packs(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "b3dbd255b48c6f7eff8b958bdfc986bc67e1040441ff9f99c34f340fd2c7b095":
+    if hashlib.sha256(pins).hexdigest() != "f42947d2b9cef7c5260eaa4097e915354365b9784ead411fbfc3ceae3304fd41":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):

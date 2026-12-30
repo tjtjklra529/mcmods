@@ -204,7 +204,7 @@ def natural(value):
 
 def version_pairs(file):
     if "staticPlatforms" in file:
-        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("toolMarks") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup") or file.get("climbJoinery") or file.get("cinderCalls") or file.get("cinderRelics") or file.get("floorMarkerArrows")))) or "testedPlatforms" in file:
+        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("deepClusters") or file.get("toolMarks") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup") or file.get("climbJoinery") or file.get("cinderCalls") or file.get("cinderRelics") or file.get("floorMarkerArrows")))) or "testedPlatforms" in file:
             raise ValueError(f'Check static platform evidence on {file["id"]}')
         return file["staticPlatforms"]
     if file.get("waterNames"):
@@ -1082,7 +1082,7 @@ def outfit_guide(project, file):
 
 
 def expedition_guide(project, file):
-    if project["id"] != 1699926 or file["role"] == "Source" or file.get("pyriteArmor") or file.get("cinnabarDagger") or file.get("toolMarks") or file.get("storageBlocks") or file.get("masonryFixes"):
+    if project["id"] != 1699926 or file["role"] == "Source" or file.get("pyriteArmor") or file.get("cinnabarDagger") or file.get("deepClusters") or file.get("toolMarks") or file.get("storageBlocks") or file.get("masonryFixes"):
         return ""
     key = str(file["id"])
     pin = {k: file[k] for k in ("role", "loaders", "channel")}
@@ -1793,6 +1793,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
     compatibility = "<p>Also tested with " + ", ".join(peer_links) + "</p>" if peer_links else ""
     if checked:
         compatibility += "<p>Also checked offline with " + ", ".join(checked) + "</p>"
+    if f.get("deepClusters"):
+        search += " Nether End Stone Netherrack ore chips clusters"
     if f.get("toolMarks"):
         search += " mining levels tools pickaxes swords daggers weapons"
     if f.get("ashesBackground"):
@@ -2287,6 +2289,21 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                       'How to enable the pack</a></p>')
     elif file_owner["id"] == 1700306 and role == "Primary":
         pack_link += worktable_note(f["id"])
+    if deep_id := f.get("deepClustersPackId"):
+        _, art=file_index[deep_id]
+        assert art["deepClusters"] and f["id"] in [art["parentId"], *art["compatibleModFileIds"]]
+        assert [games[0],loaders[0]] in art["staticPlatforms"]
+        setup=art["clusterRoutes"][str(f["id"])]
+        pack_link += (f'<p><a href="{url(art["downloadUrl"])}">Deep Clusters</a> · Optional artwork for four Nether and End ores. '
+                      f'<a href="{h(setup)}">Compare the ore chips for this file</a></p>')
+    if f.get("deepClusters"):
+        compatibility=""
+        setup=f["clusterRoutes"][str(f["parentId"])]
+        pack_link += ('<p>Scattered chips on four ores use the Netherrack and End Stone textures from your active packs. '
+                      'The 24 new 16×16 faces work alongside Ore Shapes for 75 Overworld ores, Cut Blocks and Tool Marks. '
+                      'Enable this client ZIP above the mod. If you exported your own cluster models, give the version you prefer higher priority. '
+                      'Checked offline against the Fabric and Quilt files for 1.20.1. In-game appearance is untested. '
+                      f'<a href="{h(setup)}">Compare the four ores and select your file</a></p>')
     if marks_id := f.get("optionalToolMarksPackId"):
         _, art = file_index[marks_id]
         assert art["toolMarks"] and f["id"] in [art["parentId"], *art["compatibleModFileIds"]]

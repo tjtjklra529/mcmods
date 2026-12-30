@@ -2381,6 +2381,11 @@
       const extra = data.extras[n];
       const pairedEgg = extra.slot === 'emberEggPackId' && optional.includes(9972876);
       const note = (extra.hint || '') + (pairedEgg ? ' Cinder Relic Outlines can go above or below it.' : '');
+      if (extra.clusterRoutes) {
+        const match=mods.find(m=>m.key==='more-ores-more-fun' && extra.clusterRoutes[m.id]);
+        if (!server && match) row(n,extra.name,extra.url,note,extra.details,extra.clusterRoutes[match.id],true);
+        continue;
+      }
       if (extra.toolMarksGuide) {
         row(n,extra.name,extra.url,note,extra.details,planGuide(extra.toolMarksGuide,mods),true);
         continue;

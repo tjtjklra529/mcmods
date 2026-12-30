@@ -18,6 +18,14 @@ async function run(){
    const w=page(slug),doc=w.document;let n=0;
    for(const f of published.files){
      const links=[...doc.querySelectorAll('#file-'+f.id+' [data-expedition]')];
+     if(f.deepClusters){
+       assert.equal(links.length,0);
+       assert.equal(pins[f.id],undefined);
+       assert.equal(f.clusterRoutes[f.parentId],'https://wiki.mcmods.esmp.app/mods/'+mod+'/?clusters=8909876#deep-clusters');
+       const row=doc.getElementById('file-'+f.id);
+       assert.equal(row.querySelectorAll('a[href="'+f.clusterRoutes[f.parentId]+'"]').length,1);
+       continue;
+     }
      const pack=f.role==='Resource pack';
      if(f.role==='Source'||f.toolMarks||f.storageBlocks||f.masonryFixes||f.cinnabarDagger||f.pyriteArmor||(slug==='resource-packs'&&!pack)){assert.equal(links.length,0);continue;}
      if(slug.startsWith('projects/'))ids.push(String(f.id));

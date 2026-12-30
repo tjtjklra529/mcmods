@@ -92,6 +92,29 @@ function examine(w, game, loader, keys, side) {
       totals.copied++;
       continue;
     }
+    if (url.hash==='#deep-clusters') {
+      const id=row['more-ores-more-fun'];
+      assert(chosen.includes('more-ores-more-fun'));
+      assert.equal(url.pathname,'/mods/more-ores-more-fun/');
+      assert.deepEqual([...q],[['clusters',String(id)]]);
+      assert.equal(side,'player');
+      assert(link.closest('#extra-list'));
+      const pack=data.extras[link.closest('[data-file]').dataset.file];
+      assert.equal(pack.clusterRoutes[id],url.href);
+      if (wiki) {
+        const text=fs.readFileSync(path.join(wiki,url.pathname,'index.html'),'utf8');
+        assert(text.includes('id="deep-clusters"') && text.includes('id="dc-file"'),url.href);
+        const catalog=JSON.parse(text.split(/id="dc-data"[^>]*>/)[1].split('</script>')[0]);
+        const match=catalog.files[id];
+        assert.equal(Number(match.id),id);
+        assert.equal(match.game,game);
+        assert.equal(match.loader,loader);
+        assert.equal(catalog.packs[match.pack].download,pack.url);
+        totals.wiki++;
+      }
+      totals.copied++;
+      continue;
+    }
     if (url.hash==='#material-shapes') {
       const id=row['carry-quarry'];
       assert(chosen.includes('carry-quarry'));
