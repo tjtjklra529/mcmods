@@ -147,6 +147,15 @@
       note(file.name, 'pick-name');
       one.href = file.url;
       one.hidden = false;
+      for (const [title,warning,href,label] of file.inventoryNotices || []) {
+        const p = note('', 'pick-warning');
+        p.dataset.inventoryNotice = title;
+        const strong = document.createElement('strong');
+        strong.textContent = title+' ';
+        const a = document.createElement('a');
+        a.href=href; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent=label;
+        p.append(strong,warning+' ',a);
+      }
       showRequirements(file);
       showExtras(file);
     }

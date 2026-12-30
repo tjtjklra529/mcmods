@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T00:39:57.559634+00:00",
+  "checkedAt": "2026-12-30T01:08:27.831571+00:00",
   "counts": {
     "projects": 18,
-    "files": 822,
+    "files": 826,
     "primaryFiles": 591,
-    "additionalFiles": 231
+    "additionalFiles": 235
   },
   "projects": [
     {
@@ -32086,6 +32086,316 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/",
       "files": [
         {
+          "id": 10724840,
+          "name": "IDEAS Recipe Fixes 0.0.1 · World data pack · 1.21.4 to 26.3",
+          "filename": "ideas-recipe-fixes-0.0.1-mc1.21.4-26.3.zip",
+          "channel": "Release",
+          "date": "2026-12-30T00:59:29+00:00",
+          "bytes": 58477,
+          "sha256": "0894c0bd129886578b864bdeb925484c107758a0e5a2737fc2fcadeca3caa0e0",
+          "gameVersions": [
+            "1.21.4",
+            "1.21.6",
+            "1.21.11",
+            "26.1",
+            "26.1.2",
+            "26.2",
+            "26.3 Snapshot 6",
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9858754,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10724840",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10724840",
+          "cdnUrl": "https://edge.forgecdn.net/files/10724/840/ideas-recipe-fixes-0.0.1-mc1.21.4-26.3.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 25",
+            "26.3"
+          ],
+          "curseForgeGameVersions": [
+            "26.3"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 25"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21.4",
+              "Fabric"
+            ],
+            [
+              "1.21.6",
+              "Fabric"
+            ],
+            [
+              "1.21.11",
+              "Fabric"
+            ],
+            [
+              "26.1",
+              "Fabric"
+            ],
+            [
+              "26.1.2",
+              "Fabric"
+            ],
+            [
+              "26.2",
+              "Fabric"
+            ],
+            [
+              "26.3 Snapshot 6",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Fabric"
+            ]
+          ],
+          "inkAndWool": "1.21.4-26.3",
+          "compatibleModFileIds": [
+            9129820,
+            9130209,
+            9206160,
+            9306448,
+            9306512,
+            9306605,
+            9306658,
+            9319090,
+            9319105,
+            9319112,
+            9319128,
+            9319150,
+            9346881,
+            9347322,
+            9424560,
+            9424882,
+            9425244,
+            9425261,
+            9425380,
+            9425450,
+            9425462,
+            9858587,
+            9859149
+          ],
+          "checkedAt": "2026-12-30T01:08:27.831571+00:00"
+        },
+        {
+          "id": 10724838,
+          "name": "IDEAS Recipe Fixes 0.0.1 · World data pack · 1.21 to 1.21.1",
+          "filename": "ideas-recipe-fixes-0.0.1-mc1.21-1.21.1.zip",
+          "channel": "Release",
+          "date": "2026-12-30T00:59:27+00:00",
+          "bytes": 44592,
+          "sha256": "5e5169cad8c37ac2c11216007d9eac5cead04747808b2346f74008e0cf403111",
+          "gameVersions": [
+            "1.21",
+            "1.21.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9859202,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10724838",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10724838",
+          "cdnUrl": "https://edge.forgecdn.net/files/10724/838/ideas-recipe-fixes-0.0.1-mc1.21-1.21.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 21",
+            "1.21.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.21.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 21"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21",
+              "Fabric"
+            ],
+            [
+              "1.21.1",
+              "Fabric"
+            ]
+          ],
+          "inkAndWool": "1.21-1.21.1",
+          "compatibleModFileIds": [
+            9350471,
+            9350603,
+            9364937,
+            9365501,
+            9424192,
+            9424218,
+            10018497
+          ],
+          "checkedAt": "2026-12-30T01:08:27.831571+00:00"
+        },
+        {
+          "id": 10724836,
+          "name": "IDEAS Recipe Fixes 0.0.1 · World data pack · 1.20.1 to 1.20.4",
+          "filename": "ideas-recipe-fixes-0.0.1-mc1.20.1-1.20.4.zip",
+          "channel": "Release",
+          "date": "2026-12-30T00:59:26+00:00",
+          "bytes": 39804,
+          "sha256": "db5465d297bd20070ba72af01c397ea762136189acf1669c2799e9d4a8c6aa0e",
+          "gameVersions": [
+            "1.20.1",
+            "1.20.3",
+            "1.20.4"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 10018450,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10724836",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10724836",
+          "cdnUrl": "https://edge.forgecdn.net/files/10724/836/ideas-recipe-fixes-0.0.1-mc1.20.1-1.20.4.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.20.4"
+          ],
+          "curseForgeGameVersions": [
+            "1.20.4"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.3",
+              "Fabric"
+            ],
+            [
+              "1.20.4",
+              "Fabric"
+            ]
+          ],
+          "inkAndWool": "1.20.1-1.20.4",
+          "compatibleModFileIds": [
+            9353723,
+            9354031,
+            9355002,
+            9355282,
+            9364743,
+            9365118,
+            9365200,
+            9424046,
+            9424088,
+            9424138,
+            10010255
+          ],
+          "checkedAt": "2026-12-30T01:08:27.831571+00:00"
+        },
+        {
+          "id": 10724834,
+          "name": "IDEAS Recipe Fixes 0.0.1 · World data pack · 1.19.2",
+          "filename": "ideas-recipe-fixes-0.0.1-mc1.19.2.zip",
+          "channel": "Release",
+          "date": "2026-12-30T00:59:23+00:00",
+          "bytes": 37184,
+          "sha256": "df1c1497a7f295e979a6bb71413284c213e1ea42d207a4487de3d92bc297d618",
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9366573,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10724834",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10724834",
+          "cdnUrl": "https://edge.forgecdn.net/files/10724/834/ideas-recipe-fixes-0.0.1-mc1.19.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.19.2"
+          ],
+          "curseForgeGameVersions": [
+            "1.19.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.19.2",
+              "Fabric"
+            ]
+          ],
+          "inkAndWool": "1.19.2",
+          "compatibleModFileIds": [],
+          "checkedAt": "2026-12-30T01:08:27.831571+00:00"
+        },
+        {
           "id": 10724189,
           "name": "IDEAS Bottles and Dyes 0.0.1 · Client resource pack · 1.19.2",
           "filename": "ideas-bottles-and-dyes-0.0.1-mc1.19.2.zip",
@@ -32530,7 +32840,8 @@
           "sourceFileId": 10018638,
           "signedEditableSourceId": 10018638,
           "optionalVanillaItemsPackId": 10716734,
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalDataPackId": 10724838
         },
         {
           "id": 10018450,
@@ -32579,7 +32890,8 @@
           "sourceFileId": 10018614,
           "signedEditableSourceId": 10018614,
           "optionalVanillaItemsPackId": 10716734,
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalDataPackId": 10724836
         },
         {
           "id": 10010374,
@@ -32658,7 +32970,8 @@
           "sha256": "2842617ad4c11f01b5f76e90a947cf6dee57dc9455d11e795cb2ac113ce51081",
           "sourceFileId": 10010374,
           "optionalVanillaItemsPackId": 10716734,
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalDataPackId": 10724836
         },
         {
           "id": 9985697,
@@ -33092,7 +33405,8 @@
             "1.21.1",
             "Server"
           ],
-          "optionalVanillaItemsPackId": 10716734
+          "optionalVanillaItemsPackId": 10716734,
+          "optionalDataPackId": 10724838
         },
         {
           "id": 9859155,
@@ -33168,7 +33482,8 @@
             "Server",
             "26.2"
           ],
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9859106,
@@ -33244,7 +33559,8 @@
             "Server",
             "26.3"
           ],
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9858587,
@@ -33295,7 +33611,8 @@
             "Server",
             "26.3-snapshot"
           ],
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9425462,
@@ -33334,7 +33651,8 @@
             "Server",
             "26.3"
           ],
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9425450,
@@ -33373,7 +33691,8 @@
             "Server",
             "26.2"
           ],
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9425380,
@@ -33416,7 +33735,8 @@
             "1.21.11"
           ],
           "optionalWaterNamesPackId": 9985697,
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9425261,
@@ -33459,7 +33779,8 @@
             "26.1.2"
           ],
           "optionalWaterNamesPackId": 9985697,
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9425244,
@@ -33502,7 +33823,8 @@
             "26.1"
           ],
           "optionalWaterNamesPackId": 9985697,
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9424882,
@@ -33545,7 +33867,8 @@
             "Server"
           ],
           "optionalWaterNamesPackId": 9985697,
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9424560,
@@ -33588,7 +33911,8 @@
             "Server"
           ],
           "optionalWaterNamesPackId": 9985697,
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9424218,
@@ -33628,7 +33952,8 @@
             "Server"
           ],
           "optionalVanillaItemsPackId": 10716734,
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalDataPackId": 10724838
         },
         {
           "id": 9424192,
@@ -33668,7 +33993,8 @@
             "Server"
           ],
           "optionalWaterNamesPackId": 9985697,
-          "optionalVanillaItemsPackId": 10716734
+          "optionalVanillaItemsPackId": 10716734,
+          "optionalDataPackId": 10724838
         },
         {
           "id": 9424138,
@@ -33708,7 +34034,8 @@
             "Server"
           ],
           "optionalWaterNamesPackId": 9985697,
-          "optionalVanillaItemsPackId": 10716734
+          "optionalVanillaItemsPackId": 10716734,
+          "optionalDataPackId": 10724836
         },
         {
           "id": 9424088,
@@ -33749,7 +34076,8 @@
           ],
           "optionalWaterNamesPackId": 9985697,
           "newerIdeasEnglishFileId": 10010255,
-          "optionalVanillaItemsPackId": 10716734
+          "optionalVanillaItemsPackId": 10716734,
+          "optionalDataPackId": 10724836
         },
         {
           "id": 9424046,
@@ -33792,7 +34120,8 @@
             "Server"
           ],
           "optionalWaterNamesPackId": 9985697,
-          "optionalVanillaItemsPackId": 10716734
+          "optionalVanillaItemsPackId": 10716734,
+          "optionalDataPackId": 10724836
         },
         {
           "id": 9366573,
@@ -33834,7 +34163,8 @@
             "1.19.2",
             "Server"
           ],
-          "optionalVanillaItemsPackId": 10724189
+          "optionalVanillaItemsPackId": 10724189,
+          "optionalDataPackId": 10724834
         },
         {
           "id": 9365501,
@@ -33874,7 +34204,8 @@
             "Server"
           ],
           "optionalVanillaItemsPackId": 10716734,
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalDataPackId": 10724838
         },
         {
           "id": 9365200,
@@ -33914,7 +34245,8 @@
             "Server"
           ],
           "optionalVanillaItemsPackId": 10716734,
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalDataPackId": 10724836
         },
         {
           "id": 9365118,
@@ -33954,7 +34286,8 @@
             "Server"
           ],
           "optionalVanillaItemsPackId": 10716734,
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalDataPackId": 10724836
         },
         {
           "id": 9364937,
@@ -33994,7 +34327,8 @@
             "Server"
           ],
           "optionalVanillaItemsPackId": 10716734,
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalDataPackId": 10724838
         },
         {
           "id": 9364743,
@@ -34034,7 +34368,8 @@
             "Server"
           ],
           "optionalVanillaItemsPackId": 10716734,
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalDataPackId": 10724836
         },
         {
           "id": 9355282,
@@ -34074,7 +34409,8 @@
             "Server"
           ],
           "optionalVanillaItemsPackId": 10716734,
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalDataPackId": 10724836
         },
         {
           "id": 9355002,
@@ -34114,7 +34450,8 @@
             "Server"
           ],
           "optionalVanillaItemsPackId": 10716734,
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalDataPackId": 10724836
         },
         {
           "id": 9354031,
@@ -34154,7 +34491,8 @@
             "Server"
           ],
           "optionalVanillaItemsPackId": 10716734,
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalDataPackId": 10724836
         },
         {
           "id": 9353723,
@@ -34194,7 +34532,8 @@
             "Server"
           ],
           "optionalVanillaItemsPackId": 10716734,
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalDataPackId": 10724836
         },
         {
           "id": 9350603,
@@ -34234,7 +34573,8 @@
             "Server"
           ],
           "optionalVanillaItemsPackId": 10716734,
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalDataPackId": 10724838
         },
         {
           "id": 9350471,
@@ -34274,7 +34614,8 @@
             "Server"
           ],
           "optionalVanillaItemsPackId": 10716734,
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalDataPackId": 10724838
         },
         {
           "id": 9347322,
@@ -34313,7 +34654,8 @@
             "1.21.4",
             "Server"
           ],
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9346881,
@@ -34352,7 +34694,8 @@
             "1.21.6",
             "Server"
           ],
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9319150,
@@ -34391,7 +34734,8 @@
             "Server",
             "26.3"
           ],
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9319128,
@@ -34430,7 +34774,8 @@
             "Server",
             "26.2"
           ],
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9319112,
@@ -34469,7 +34814,8 @@
             "Server",
             "26.1.2"
           ],
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9319105,
@@ -34508,7 +34854,8 @@
             "Server",
             "26.1"
           ],
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9319090,
@@ -34547,7 +34894,8 @@
             "Server",
             "1.21.11"
           ],
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9306658,
@@ -34586,7 +34934,8 @@
             "Server",
             "26.1"
           ],
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9306605,
@@ -34625,7 +34974,8 @@
             "Server",
             "26.3"
           ],
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9306512,
@@ -34664,7 +35014,8 @@
             "Server",
             "26.2"
           ],
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9306448,
@@ -34703,7 +35054,8 @@
             "Server",
             "26.1.2"
           ],
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9206160,
@@ -34742,7 +35094,8 @@
             "Server",
             "26.2"
           ],
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9130209,
@@ -34781,7 +35134,8 @@
             "Server",
             "26.3"
           ],
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9129820,
@@ -34820,7 +35174,8 @@
             "Server",
             "26.3"
           ],
-          "optionalVanillaItemsPackId": 10715774
+          "optionalVanillaItemsPackId": 10715774,
+          "optionalDataPackId": 10724840
         },
         {
           "id": 9039426,

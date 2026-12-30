@@ -126,6 +126,8 @@ def build(plan, index, site):
             assert byid[p["api"]]["project"] == 306612 and byid[p["api"]]["role"] == "Library"
         assert p["loaderVersion"] and p["loader"] in {"Fabric", "Forge", "NeoForge"}
     data["atelier"] = packs
+    data["inventory"] = dict(shulker=plan["shulkerAdvice"],upgrade=plan["carryUpgrade"],
+                             items=[entry for entry in plan["itemAdvice"] if entry["project"] in (1699936,1720494)])
     encoded = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').replace('&', '\\u0026')
     html = (ROOT / 'tools/pair.html').read_text('utf8').replace('{{DATA}}', encoded)
 

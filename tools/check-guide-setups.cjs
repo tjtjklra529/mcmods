@@ -71,11 +71,11 @@ function examine(w, game, loader, keys, side) {
   assert.deepEqual(copied.sort(),guides.map(a=>a.href).sort(),[game,loader,side].join(' '));
   for (const link of guides) {
     const url = new URL(link.href), q = url.searchParams;
-    if (url.pathname==='/mods/ideas-workshop/' && url.hash==='#bottle-and-dye-picker') {
+    if (url.pathname==='/mods/ideas-workshop/' && ['#ink-and-wool','#bottle-and-dye-picker'].includes(url.hash)) {
       assert.deepEqual([...q],[['file',String(row['ideas-workshop'])]]);
       assert.equal(loader,'Fabric');
-      assert(link.closest('#extra-list'));
-      assert.equal(side,'player');
+      if(url.hash==='#ink-and-wool') assert(link.closest('#world-list'));
+      else { assert(link.closest('#extra-list')); assert.equal(side,'player'); }
     } else {
       assert.deepEqual(q.getAll('mc'),[game],url.href);
       assert.deepEqual(q.getAll('loader'),[loader],url.href);

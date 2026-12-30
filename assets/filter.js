@@ -55,7 +55,8 @@
       const versions = releaseNumbers(title, games);
       for (const version of versions) releases.add(version);
       const search = [project.name, title, filename, fileIndex.roles[role], ...editions].join(' ').toLowerCase() +
-        primaryKind(project.kind, fileIndex.roles[role]) + (fileIndex.ashesFiles?.[file[0]] ? ' obsidian background' : '');
+        primaryKind(project.kind, fileIndex.roles[role]) + (fileIndex.ashesFiles?.[file[0]] ? ' obsidian background' : '') +
+        (fileIndex.inkFiles?.includes(file[0]) ? ' ink wool ink sacs chiseled wood' : '');
       const entry = {project, file, versions, search, editions};
       filesByNumber.set(String(file[0]), entry);
       indexTitle(title, file[0]);
@@ -387,7 +388,8 @@
   function fileRequest(words, explicitRelease, extras) {
     const source = words.some(w => w === 'source' || w === 'sources');
     const world = (words.includes('data') && words.includes('pack')) || words.includes('datapack') ||
-      (fileIndex && (words.includes('ashes') || words.includes('obsidian'))) ||
+      (fileIndex && (words.includes('ashes') || words.includes('obsidian') ||
+        (words.includes('recipe') && words.includes('fixes')) || words.includes('ink') && words.includes('wool'))) ||
       (words.includes('quarry') && words.includes('pigments')) ||
       (words.includes('limestone') && words.includes('restoration')) || words.includes('blueprints') ||
       (words.includes('lamp') && words.includes('plans'));

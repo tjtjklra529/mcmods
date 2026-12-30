@@ -94,6 +94,20 @@ def choices(projects, index, env, install):
             for game, platform, address, _, _ in env['card_downloads'](p, edition):
                 file = by_url[address]
                 item = include(file)
+                if p["id"] in (1699936,1720494):
+                    notes = []
+                    n = file["id"]
+                    if p["id"] == 1720494:
+                        notes.append(["Moving a world", install["carryUpgrade"], "https://mcmods.esmp.app/cargo/", "Check a legacy backup"])
+                    if n in sum(install["shulkerAdvice"]["versions"].get(game,[]),[]):
+                        notes.append(["Using IDEAS with Carry & Quarry?", install["shulkerAdvice"]["pair"],
+                                      "https://wiki.mcmods.esmp.app/mods/"+p["slug"]+"/#shulker-boxes-and-dyes", "Dye guide"])
+                    for rule in install["itemAdvice"]:
+                        if n in rule["files"]:
+                            notes.append([rule["title"],rule["text"],rule["url"],rule["label"]])
+                    if notes:
+                        item["inventoryNotices"]=notes
+
                 pack = None
                 if p["kind"] == "Server plugin":
                     pack = pairs.pop((file["id"], game, platform))
@@ -138,6 +152,8 @@ def choices(projects, index, env, install):
                     if [game, platform] not in info["platforms"]:
                         raise ValueError(f"Check the data pack on #{file['id']}")
                     option = {key: info[key] for key in ("name", "url", "details", "hint", "title")}
+                    if info["project"] == 1699936:
+                        option["setup"] = info["guide"].replace("#", f'?file={file["id"]}#')
                     if info["project"] == 1762839:
                         setup = f'?mc={game}&loader={platform}&file={file["id"]}'
                         option["setup"] = info["guide"].replace("#", setup + "#")

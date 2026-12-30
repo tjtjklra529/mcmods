@@ -463,6 +463,12 @@ LAMP_PACK_GUIDE = WIKI + "/mods/grand-workshop-signalworks/#lamp-bench"
 BLUEPRINT_GUIDE = WIKI + "/mods/grand-workshop/#workshop-blueprints"
 LIMESTONE_GUIDE = WIKI + "/mods/carry-quarry/#limestone-restoration"
 PIGMENTS_GUIDE = WIKI + "/mods/carry-quarry/#quarry-pigments"
+INK_GUIDE = WIKI + "/mods/ideas-workshop/#ink-and-wool"
+INK_HINT = ("Keep the compact square for a crafting table. Put four matching planks in the corners for chiseled wood. "
+            "Use two black dyes and two water buckets for two ink sacs, or one of each for black water. "
+            "See the guide for the full list. The world host backs up the save and puts one matching unopened ZIP "
+            "in the world’s datapacks/ folder. Joining players skip this ZIP. Keep IDEAS installed. "
+            "File checks only. In-game recipes are untested.")
 ASHES_GUIDE = WIKI + "/mods/cinder-tyrant/#earn-ashes-to-ashes"
 ASHES_HINT = ("Restore the obsidian background behind Ashes to Ashes. The kill condition and one-time 200 XP reward stay the same. "
               "Keep Cinder Tyrant installed. The world host backs up the save and puts one matching ZIP, still closed, "
@@ -540,6 +546,7 @@ def home_file_search(projects):
         owners.append(dict(id=project["id"], name=project["name"], kind=label(project["kind"]), local=local_route(project),
                            url=project_url, files=files))
     data = dict(roles=list(roles), platforms=list(platforms), projects=owners)
+    data["inkFiles"] = [n for n, (_, f) in file_index.items() if f.get("inkAndWool")]
     data["ashesFiles"] = {n: [[file_index[j][1]["gameVersions"][0], j] for j in [f["parentId"], *f["compatibleModFileIds"]]]
                           for n, (_, f) in file_index.items() if f.get("ashesBackground")}
     encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
@@ -1678,6 +1685,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
     compatibility = "<p>Also tested with " + ", ".join(peer_links) + "</p>" if peer_links else ""
     if f.get("ashesBackground"):
         search += " obsidian background"
+    if f.get("inkAndWool"):
+        search += " ink wool ink sacs chiseled wood"
     filter_pairs = download_filter_pairs(f)
     if f.get("serverPlugins"):
         loaders = sorted({loader for _, loader in filter_pairs}, key=natural)
@@ -1792,6 +1801,15 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         lamp_link = LAMP_PACK_GUIDE.replace("#","?"+urlencode(params)+"#")
         pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Signalworks Lamp Plans</a> · '
                       f'Optional world data pack for Signalworks with Core. <a href="{h(lamp_link)}">Setup and lamp layouts</a></p>')
+    elif file_owner["id"] == 1699936 and (data_id := f.get("optionalDataPackId")):
+        owner, world_pack = file_index[data_id]
+        assert owner["id"] == 1699936 and world_pack["role"] == "Data pack" and world_pack["inkAndWool"]
+        assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
+        assert f["id"] in {world_pack["parentId"], *world_pack["compatibleModFileIds"]}
+        assert f["id"] not in (9030711,9039426)
+        setup = INK_GUIDE.replace("#", f'?file={f["id"]}#')
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">IDEAS Recipe Fixes</a> · Optional world data pack for the host. '
+                      f'<a href="{h(setup)}">Recipes and setup for this file</a></p>')
     elif file_owner["id"] == 1762839 and (data_id := f.get("optionalDataPackId")):
         owner, world_pack = file_index[data_id]
         assert owner["id"] == 1762839 and world_pack["role"] == "Data pack" and world_pack["ashesBackground"]
@@ -1831,6 +1849,17 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                       '<code>datapacks/</code> folder. Joining players skip this ZIP. '
                       f'CurseForge lists {h(listed)}. We checked the files offline. In-game recipes are untested. '
                       f'<a href="{LAMP_PACK_GUIDE}">Choose a Signalworks file and view layouts</a></p>')
+    elif role == "Data pack" and file_owner["id"] == 1699936:
+        assert f["inkAndWool"]
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        listed = " / ".join(f["curseForgeLoaders"]) + " " + ", ".join(f["curseForgeGameVersions"])
+        matched = sorted([f["parentId"], *f["compatibleModFileIds"]], key=lambda n: (
+            natural(file_index[n][1]["gameVersions"][0]), n), reverse=True)
+        jar_links = ", ".join(f'<a href="{local_route(file_owner)}#file-{n}">{h(file_index[n][1]["gameVersions"][0])} #{n}</a>' for n in matched)
+        guide = INK_GUIDE.replace("#", f'?file={f["parentId"]}#')
+        pack_link += (f'<p>{h(INK_HINT)}</p><p>Matching Fabric files · {jar_links}. '
+                      f'CurseForge lists {h(listed)}. <a href="{h(guide)}">Check your JAR and installation steps</a></p>')
     elif role == "Data pack" and file_owner["id"] == 1762839:
         assert f["ashesBackground"]
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")

@@ -113,6 +113,24 @@
   }
   function showRequirements({setup, startup, unconfirmed, targets}) {
     const host = el("requirements");
+    const safety = data.inventory;
+    if (safety) {
+      const groups=M.sides.map(side=>new Set(selections[side]?.ids || []));
+      const ids=new Set(groups.flatMap(group=>[...group]));
+      const add=(text,label,href)=>{
+        const row=append(host,'p',text+' ','pair-caution');
+        row.dataset.inventoryNotice='';
+        append(row,'a',label).href=href;
+      };
+      if ([...ids].some(n=>data.files[n]?.project===1720494 && data.files[n].targets))
+        add(safety.upgrade,'Check a legacy backup','/cargo/');
+      if (groups.some(group=>Object.values(safety.shulker.versions).some(pair=>pair.every(files=>files.some(n=>group.has(n))))))
+        add(safety.shulker.pair,'Dye guide','https://wiki.mcmods.esmp.app/mods/carry-quarry/#shulker-boxes-and-dyes');
+      if (ids.has(9030711))
+        add(safety.shulker.snapshot,'Dye guide','https://wiki.mcmods.esmp.app/mods/ideas-workshop/#shulker-boxes-and-dyes');
+      for(const rule of safety.items)
+        if(rule.files.some(n=>ids.has(n))) add(rule.text,rule.label,rule.url);
+    }
     if (startup.length) {
       const notice = append(host, "p", "", "pair-caution");
       append(notice, "strong", "Startup failure · ");

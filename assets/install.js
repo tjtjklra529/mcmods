@@ -1116,6 +1116,7 @@
     return pack.project === 1762839 ? 'Advancement and setup' : 'Setup and recipes';
   }
   function worldMod(pack) {
+    if (pack.project === 1699936) return 'IDEAS Workshop';
     if (pack.project === 1762839) return 'Cinder Tyrant';
     if (pack.project === 1700328) return 'standalone Signalworks';
     return pack.project === 1700306 ? 'Grand Workshop Complete' : 'Carry & Quarry';
@@ -1809,6 +1810,11 @@
   function showItemAdvice(parent, ids, server = false, mods) {
     const urls = [];
     const selected = new Set(ids);
+    if (selected.has(9030711) || selected.has(9039426)) {
+      const row = node(parent,'p','Snapshot 6 beta 2 and beta 3 failed startup. Back up the world before replacing either file. ', 'warning');
+      row.dataset.ideasStartup='';
+      link(row,'Use Snapshot 6 beta 4 (#9858587)','/projects/ideas-workshop/#file-9858587');
+    }
     for (const info of data.itemAdvice || []) {
       if (server && info.playerOnly) continue;
       if (!info.files.some(n => selected.has(n))) continue;
@@ -2164,7 +2170,7 @@
     for (const mod of mods) {
       const packs = Object.values(data.dataPacks).filter(pack => pack.companions.includes(mod.id));
       for (const world of packs) {
-        const guide = new URL(planGuide(world.guide,mods));
+        const guide = new URL(world.project===1699936 ? world.guide : planGuide(world.guide,mods));
         if (world.project === 1700328) {
           const pair = lampPair(data,world,new Set(mods.map(m => m.id)));
           if (!pair) continue;
@@ -2178,7 +2184,7 @@
     return count;
   }
   function showWorldPack(world, guide, server) {
-    const hint = server && world.project === 1762839
+    const hint = server && (world.project === 1762839 || world.project === 1699936)
       ? world.hint.replace('The world host', 'The server administrator')
       : server
       ? 'The administrator puts one matching ZIP, still closed, in the server world’s datapacks/ folder. ' +
@@ -2233,6 +2239,7 @@
     if (mods.some(m => m.id === 9146023)) message(notice,'Use Java 21 for this profile. Praseodymium needs it even if another mod lists Java 17.');
     showCarryUpgrade(notice, selectedIds);
     const adviceLinks = showShulkerAdvice(notice, selectedIds, mods);
+    if (notice.querySelector('[data-carry-upgrade]')) adviceLinks.push('https://mcmods.esmp.app/cargo/');
     adviceLinks.push(...showItemAdvice(notice, selectedIds, server, mods));
     if (!server) adviceLinks.push(...showWorktableNames(notice, selectedIds, mods));
     const notes = Array.from(notice.children, el => el.textContent);
@@ -2439,9 +2446,13 @@
       const note = message(host,first.hint + ' ');
       const guide = new URL(first.guide);
       const pairs = matches.length === 1 && lookup.index.get(matches[0])?.pairs;
-      const ambiguous = first.project === 1762839 && (worlds.length > 1 ||
+      const ambiguous = first.project === 1699936
+        ? worlds.length > 1 || [...(mods || [])].filter(id => data.ownerByFile[id]===1699936 && !data.extras[id]).length>1
+        : first.project === 1762839 && (worlds.length > 1 ||
         [...(mods || [])].filter(id => data.cinder[id]).length > 1);
-      if (pairs?.length === 1 && !ambiguous) {
+      if (first.project===1699936 && !ambiguous && matches.length===1) {
+        guide.searchParams.set('file',matches[0]);
+      } else if (pairs?.length === 1 && !ambiguous) {
         const [game,loader] = pairs[0].split('|');
         guide.searchParams.set('mc',game);
         guide.searchParams.set('loader',loader);
