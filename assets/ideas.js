@@ -101,6 +101,18 @@
     p.replaceChildren(document.createTextNode(message+' '),link('Start over','/ideas/'));
   }
   const preview=get('distinct'), painted=get('painted');
+  const glazing=get('glazing'), glazingIds=Object.keys(info.glazing);
+  function glassCut(key) {
+    return key.endsWith('_to_horizontal')?'to_horizontal':key.endsWith('_from_horizontal')?'from_horizontal':'column';
+  }
+  function glassMethod(key) {
+    return ({column:'From three blocks',from_horizontal:'Turn upright',to_horizontal:'Lay flat'})[glassCut(key)];
+  }
+  function glassGuide(f,id) {
+    const url=new URL(f.glazingGuide);
+    url.searchParams.set('glazingColor',id.split(':')[1].split('_')[0]);
+    return url.href;
+  }
   const paintedIds=Object.keys(info.painted.recipes);
   function paintedRow(id) {
     return [id,{...info.painted.recipes[id],type:'minecraft:crafting_shaped'},'ideas'];
@@ -115,8 +127,11 @@
   }
   function activeRows(f) {
     const rows=select(catalog,f.id);
-    if (!(preview.checked && f.distinctPack) && !(painted.checked && f.paintedPack)) return rows;
+    if (!(preview.checked && f.distinctPack) && !(painted.checked && f.paintedPack) && !(glazing.checked && f.glazingPack)) return rows;
     const updated=new Map(rows);
+    if (glazing.checked && f.glazingPack) {
+      for (const id of glazingIds) updated.set(id,[id,info.glazing[id],'ideas']);
+    }
     if (painted.checked && f.paintedPack) {
       for (const id of paintedIds) updated.set(id,paintedRow(id));
     }
@@ -133,6 +148,7 @@
     if (fixed && crafts.valueAsNumber>1 && crafts.validity.valid) q.set('crafts',String(crafts.valueAsNumber));
     if (preview.checked && (A.distinctPack || other?.distinctPack)) q.set('distinct','1');
     if (painted.checked && (A.paintedPack || other?.paintedPack)) q.set('painted','1');
+    if (glazing.checked && (A.glazingPack || other?.glazingPack)) q.set('glazing','1');
     return '/ideas/?'+q;
   }
   function writeURL() {
@@ -166,13 +182,16 @@
       }
       nav.append(link(painted.checked?'Painted Copper · 16 additions':'Painted Copper setup',f.paintedGuide));
     }
+    if (f.glazingGuide) {
+      nav.append(link(glazing.checked?'Glass Turning · 24 additions':'Glass Turning setup',f.glazingGuide));
+    } else if (glazing.checked) box.append(el('p','Glass Turning is unavailable on Snapshot 6.','i-risk'));
     box.append(summary,nav);
     return box;
   }
   function describe(row,f) {
     const [key,r,owner]=row;
     const items=slots(r);
-    const hint=paintedIds.includes(key)?'painted copper world pack':r.color ? 'dye bindle carry quarry' : r.type==='ideas:colored_water' ?
+    const hint=glazingIds.includes(key)?'glass turning vertical horizontal slabs world pack '+glassMethod(key):paintedIds.includes(key)?'painted copper world pack':r.color ? 'dye bindle carry quarry' : r.type==='ideas:colored_water' ?
       'water bucket dye glowstone dust black water' : key.endsWith('_map_cloning')?'blank map copy':'';
     return fold([key,name(row,f),r.result?.[0],owner,owners[owner],station(r),hint,...items,...items.map(s=>label(s,f))].join(' '));
   }
@@ -192,6 +211,11 @@
       painted.checked?'Showing 16 added recipes. Use the Painted Copper filter to see only these panels and corners.':
       'Add 16 panel and corner recipes to compatible files. The world host installs this optional pack.';
     if (painted.checked && !preview.checked) get('mode-note').textContent='Turn on Distinct Recipes to preview its bookshelf, barrel and dye changes too.';
+    glazing.disabled=!(A.glazingPack || B?.glazingPack);
+    if (glazing.disabled) glazing.checked=false;
+    get('glazing-note').textContent=glazing.disabled?'Glass Turning is unavailable on Snapshot 6.':
+      glazing.checked?'Showing 24 added recipes. Use the Glass Turning filter to compare all eight colors.':
+      'Stack three glass blocks for six vertical slabs or turn slabs one for one.';
     left=activeRows(A);right=B?activeRows(B):new Map();
     get('notices').replaceChildren(fileNotes(A));
     if (B) get('notices').append(fileNotes(B));
@@ -202,7 +226,7 @@
       const a=left.get(id), b=right.get(id), row=a||b;
       const title=name(row,a?A:B);
       const terms=describe(row,a?A:B)+(a && b && (a!==b||A.id===9030711||B.id===9030711)?' '+describe(b,B):'');
-      list.push({id,title,terms,s:status(a,b),method:station(row[1]),out:row[1].result?.[0]});
+      list.push({id,title,terms,s:status(a,b),method:glazingIds.includes(id)?glassMethod(id):station(row[1]),out:row[1].result?.[0]});
     }
     list.sort((a,b)=>a.title.localeCompare(b.title,'en')||a.id.localeCompare(b.id,'en'));
     filter='all';
@@ -212,6 +236,7 @@
       for (const item of list) item.custom=overrides.has(item.id);
       options.push(['distinct','Pack recipes',overrides.size]);
     }
+    if (glazing.checked) options.push(['glazing','Glass Turning',glazingIds.length]);
     if (painted.checked) options.push(['painted','Painted Copper',paintedIds.length]);
     if (B) options.push(['left','Only in A',sums.left],['right','Only in B',sums.right],
       ['changed','Changed',sums.changed],['same','Same',sums.same]);
@@ -230,7 +255,7 @@
       if(info.icons[id]) btn.prepend(image(id));
       get('shortcuts').append(btn);
     }
-    if (!ids.has(request) && paintedIds.includes(request)) {
+    if (!ids.has(request) && (paintedIds.includes(request) || glazingIds.includes(request))) {
       request='';
       find.value='';
     }
@@ -247,7 +272,7 @@
     const raw=find.value.trim(),term=fold(raw), words=term.split(' ');
     // Keep an exact, known recipe when neither selected file supplies it.
     const absent=request && !left.has(request) && !right.has(request);
-    const rows=absent?[]:list.filter(e=>(filter==='all'||e.s===filter||(filter==='distinct'&&e.custom)||(filter==='painted'&&paintedIds.includes(e.id))) &&
+    const rows=absent?[]:list.filter(e=>(filter==='all'||e.s===filter||(filter==='distinct'&&e.custom)||(filter==='painted'&&paintedIds.includes(e.id))||(filter==='glazing'&&glazingIds.includes(e.id))) &&
       (raw===e.id||words.every(word=>e.terms.includes(word))));
     if (term) {
       const rank=e=>e.id===raw?0:(fold(e.title)===term?1:(fold(e.title).startsWith(term)?2:3));
@@ -319,6 +344,13 @@
   function recipeDetails(card,row,f,n) {
     const [key,r]=row;
     const changed=preview.checked && f.distinctPack && info.distinct.games[f.game].includes(key);
+    const glass=glazing.checked && f.glazingPack && glazingIds.includes(key);
+    if (glass) {
+      card.append(el('p','Glass Turning · world pack · '+glassMethod(key),'i-special'));
+      card.append(el('p','Use the Mo Glass bundled with IDEAS. Mine the eight colors of vertical slabs before removing the world ZIP.','i-risk'));
+      if (f.game!=='26.3') card.append(el('p','Horizontal slab drops may vary. Use Silk Touch and test doubles on a copy.','i-risk'));
+      if (key.startsWith('ideas:aconite_')) card.append(el('p','Aconite dye is hidden. Bring existing Aconite glass or slabs.','i-risk'));
+    }
     const copper=painted.checked && f.paintedPack && paintedIds.includes(key);
     if (copper) {
       card.append(el('p','Painted Copper · world pack','i-special'));
@@ -392,7 +424,10 @@
     const foot=el('div',undefined,'i-foot');
     if (r.result) foot.append(el('code',r.result[0]));
     foot.append(el('span',owners[row[2]]));
-    if (copper) {
+    if (glass) {
+      foot.append(link('Download Glass Turning',f.glazingURL),link('Plan this color',glassGuide(f,key)),
+        link('Optional English names · client',f.glazingNamesURL));
+    } else if (copper) {
       foot.append(link('Download Painted Copper',f.paintedURL),link('Plan this craft',copperGuide(f,key,n)));
     } else if (changed) foot.append(link('Pack recipes and setup',f.distinctGuide));
     else if (!f.older) {
@@ -450,15 +485,16 @@
       return;
     }
     const copper=painted.checked && paintedIds.includes(focus);
-    const got=info.files.filter(f=>copper ? f.paintedPack : select(catalog,f.id).has(focus));
+    const glass=glazing.checked && glazingIds.includes(focus);
+    const got=info.files.filter(f=>glass ? f.glazingPack : copper ? f.paintedPack : select(catalog,f.id).has(focus));
     const details=el('details');
     details.open=!left.has(focus) && !right.has(focus);
-    details.append(el('summary',copper?'Painted Copper supports '+got.length+' of '+info.files.length+' files':
+    details.append(el('summary',glass?'Glass Turning supports '+got.length+' of '+info.files.length+' files':copper?'Painted Copper supports '+got.length+' of '+info.files.length+' files':
       'Recipe ID found in '+got.length+' of '+info.files.length+' files'));
-    if (copper) details.append(el('p','These recipes require the matching world data pack.'));
+    if (copper || glass) details.append(el('p','These recipes require the matching world data pack.'));
     else details.append(el('p','Includes previous files. Ingredients and requirements can differ.'));
     for (const f of got) {
-      const url=recipeURL(f,focus,copper || !dynamic(select(catalog,f.id).get(focus)));
+      const url=recipeURL(f,focus,glass || copper || !dynamic(select(catalog,f.id).get(focus)));
       details.append(f.id===A.id || f.blocked ? el('span',display(f)) : link(display(f),url));
     }
     box.append(details);
@@ -508,6 +544,10 @@
     if (args.has('painted') && (args.get('painted')!=='1' || args.getAll('painted').length!==1)) {
       warn('Use painted=1 to preview Painted Copper or remove that option.');get('loading').hidden=true;return;
     }
+    if (args.has('glazing') && (args.get('glazing')!=='1' || args.getAll('glazing').length!==1)) {
+      warn('Use glazing=1 to preview Glass Turning or remove that option.');get('loading').hidden=true;return;
+    }
+    glazing.checked=args.has('glazing');
     painted.checked=args.has('painted');
     preview.checked=args.has('distinct');
     if (['file','with','recipe','crafts'].some(k=>args.getAll(k).length>1) ||
@@ -526,6 +566,14 @@
       if(!B)return;
       for(const o of second.options)o.disabled=false;
       first.value=B.id; second.value=A.id; changeFiles();
+    };
+    glazing.onchange=()=>{
+      if (!glazing.checked && glazingIds.includes(focus)) {
+        const color=focus.split(':')[1].split('_')[0];
+        focus='moredyes:'+color+'_stained_glass';
+        if (!select(catalog,A.id).has(focus)) focus='ideas:builders_wand';
+      }
+      changeFiles();
     };
     painted.onchange=()=>{
       if (!painted.checked && paintedIds.includes(focus)) {
@@ -548,6 +596,10 @@
     get('main').hidden=false;get('loading').hidden=true;
     if (paintedIds.includes(args.get('recipe')) && !painted.checked) {
       warn('This recipe needs the optional Painted Copper world pack. Turn on its preview to see the grid.');
+    }
+    if (glazingIds.includes(args.get('recipe'))) {
+      if (!glazing.checked) warn('This recipe needs the optional Glass Turning world pack. Turn on its preview to see the grid.');
+      else if (![files.get(first.value),files.get(second.value)].some(f=>f?.glazingPack)) warn('Glass Turning is unavailable on Snapshot 6. Choose a matching release.');
     }
     rebuild(args.get('recipe') || (demo?'ideas:dye_vial':'ideas:builders_wand'));
   }

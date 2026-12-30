@@ -58,6 +58,9 @@
         primaryKind(project.kind, fileIndex.roles[role]) + (fileIndex.ashesFiles?.[file[0]] ? ' obsidian background' : '') +
         (file[0]===10741988 ? ' inventory icons missing models architectural panel corner' : '') +
         (fileIndex.discoveryFiles?.[file[0]] ? ' recipe book diamond sigil heart unlock' : '') +
+        (fileIndex.glazingFiles?.includes(file[0]) || fileIndex.glazingNamesFiles?.includes(file[0]) ?
+          ' vertical horizontal slab slabs stained maroon navy beige mint peach lavender olive aconite' : '') +
+        (fileIndex.glazingNamesFiles?.includes(file[0]) ? ' english labels' : '') +
         (fileIndex.paintedFiles?.includes(file[0]) ? ' architectural panels corners copper ingots dye maroon navy beige mint peach lavender olive aconite' : '') +
         (fileIndex.distinctFiles?.includes(file[0]) ? ' oak bookshelf bookshelves spruce barrel chiseled shelves' : '') +
         (fileIndex.inkFiles?.includes(file[0]) ? ' ink wool ink sacs chiseled wood' : '');
@@ -396,6 +399,8 @@
         (words.includes('recipe') && words.includes('fixes')) || words.includes('ink') && words.includes('wool'))) ||
       (words.includes('rope') && words.includes('ladder') && words.includes('fix')) ||
       (words.includes('recipe') && words.includes('discovery')) ||
+      (words.includes('glass') && words.includes('turning') &&
+       !words.some(w=>['names','name','english','labels','resource','resourcepack'].includes(w))) ||
       (words.includes('painted') && words.includes('copper') &&
        !words.some(w=>['icons','icon','model','models','inventory','resource','resourcepack'].includes(w))) ||
       (words.includes('distinct') && words.includes('recipes')) ||

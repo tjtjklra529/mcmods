@@ -19,7 +19,7 @@ const errors=[],requests=[],vc=new VirtualConsole().on('jsdomError',e=>errors.pu
 const archives=process.env.MCMODS_IDEAS_PACK;
 const counts={id,matched:0,current:0,player:0,server:0,archived:0,failedSnapshot:0,water:0,staticWater:0,
               waterCurrent:0,incomplete:0,wrong:0,verifiedBytes:0,realArchives:!!archives};
-A.equal(all.length,70);A.equal(jars.length,47);A.equal(packs.length,3);
+A.equal(all.length,76);A.equal(jars.length,47);A.equal(packs.length,3);
 A.equal(first.englishWaterBlocks,24);
 const failed=new Set([9030711,9039426]),incomplete=new Set([9347322,9346881,9319090,9319105,9306658,9319112,9306448]);
 const older=['1.20.1','1.20.3','1.20.4','1.21','1.21.1'];
@@ -62,11 +62,11 @@ async function lists(jar,p,needWater){
   const rows=list=>[...get(list).children].map(r=>Number(r.dataset.file));
   for(const server of [false,true]){
     if(server)get('host').click();
-    const expected=server?[]:sorted(needWater?[water.id,p.id]:[p.id]);
+    const expected=server?[]:sorted([...(needWater?[water.id,p.id]:[p.id]),...(jar.glazingNamesPackId?[jar.glazingNamesPackId]:[])]);
     A(rows('required').includes(jar.id));
     A(!rows('required').some(n=>plan.extras[n]));
     A.deepEqual(sorted(rows('extra-list')),expected);
-    A.deepEqual(rows('world-list'),[jar.optionalDataPackId,jar.optionalDistinctId,jar.optionalPaintedId]);
+    A.deepEqual(rows('world-list'),[jar.optionalDataPackId,jar.optionalDistinctId,jar.optionalPaintedId,...(jar.optionalGlazingId?[jar.optionalGlazingId]:[])]);
     if(!server){
       const note=get('extra-list').querySelector('[data-file="'+p.id+'"]');
       A(note.querySelector('a[href="'+exact(jar)+'"]'));

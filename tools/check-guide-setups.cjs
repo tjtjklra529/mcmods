@@ -336,6 +336,23 @@ function examine(w, game, loader, keys, side) {
       assert(link.closest('#world-list'));
       const pack=data.dataPacks[link.closest('[data-file]').dataset.file];
       assert.equal(pack.discoveryRoutes[file],url.href);
+    } else if (url.pathname==='/mods/ideas-workshop/' && url.hash==='#glass-turning') {
+      const file=row['ideas-workshop'];
+      assert.deepEqual([...q],[['glazingFile',String(file)]]);
+      const n=link.closest('[data-file]').dataset.file;
+      if (link.closest('#world-list')) assert.equal(data.dataPacks[n].glazingRoutes[file],url.href);
+      else {
+        assert.equal(side,'player');
+        assert(link.closest('#extra-list'));
+        assert.equal(data.extras[n].glazingNamesRoutes[file],url.href);
+      }
+      if (wiki) {
+        const page=fs.readFileSync(path.join(wiki,url.pathname,'index.html'),'utf8');
+        assert(page.includes('id="glass-turning"')&&page.includes(String(file)));
+        totals.wiki++;
+      }
+      totals.copied++;
+      continue;
     } else if (url.pathname==='/mods/ideas-workshop/' && url.hash==='#painted-copper') {
       const file=row['ideas-workshop'];
       assert.deepEqual([...q],[['paintedFile',String(file)]]);

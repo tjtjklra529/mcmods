@@ -1156,6 +1156,7 @@
 
   function worldGuideLabel(pack) {
     if (pack.discoveryRoutes) return 'Check recipe unlocks and pack order';
+    if (pack.glazingRoutes) return 'See the eight colors, slab recipes and setup';
     if (pack.paintedRoutes) return 'See panel and corner recipes and setup';
     if (pack.distinctRoutes) return 'See the new recipes and setup';
     if (pack.title === 'Limestone Cuts') return 'Compare cuts and crafting';
@@ -2297,6 +2298,8 @@
             lampFile:pair.mod,lampCore:pair.core,lampPlans:1});
         } else if (world.discoveryRoutes) {
           guide.href = world.discoveryRoutes[mod.id];
+        } else if (world.glazingRoutes) {
+          guide.href = world.glazingRoutes[mod.id];
         } else if (world.paintedRoutes) {
           guide.href = world.paintedRoutes[mod.id];
         } else if (world.distinctRoutes) {
@@ -2532,7 +2535,7 @@
         row(n,extra.name,extra.url,'Adds 24 English colored water block names. Checked offline for this file. Enable in Resource Packs and select English (US).',extra.details,null,true);
         continue;
       }
-      const setup = extra.labelRoutes || extra.chimneyRoutes || extra.callsRoutes || extra.outlineRoutes || extra.relicRoutes || extra.loftRoutes || extra.toolRoutes || extra.grainRoutes || extra.fireboxRoutes;
+      const setup = extra.glazingNamesRoutes || extra.labelRoutes || extra.chimneyRoutes || extra.callsRoutes || extra.outlineRoutes || extra.relicRoutes || extra.loftRoutes || extra.toolRoutes || extra.grainRoutes || extra.fireboxRoutes;
       const match = selectedIds.find(i => setup?.[i]);
       row(n,extra.name,extra.url,note,extra.details,match ? setup[match] : null,true);
     }
@@ -2696,6 +2699,8 @@
         [...(mods || [])].filter(id => data.cinder[id]).length > 1);
       if (first.discoveryRoutes) {
         if (!ambiguous && matches.length===1) guide.href=first.discoveryRoutes[matches[0]];
+      } else if (first.glazingRoutes) {
+        if (!ambiguous && matches.length===1) guide.href=first.glazingRoutes[matches[0]];
       } else if (first.paintedRoutes) {
         if (!ambiguous && matches.length===1) guide.href=first.paintedRoutes[matches[0]];
       } else if (first.distinctRoutes) {

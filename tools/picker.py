@@ -199,6 +199,11 @@ def choices(projects, index, env, install):
                         note = ""
                     if note:
                         item["optionalHint"] = (item.get("optionalHint", "") + " " + note + " Files checked offline. Rendering is untested.").strip()
+                    if names := file.get("glazingNamesPackId"):
+                        extra = install["extras"][names]
+                        assert [extra["name"],extra["url"]] in extras
+                        item["optionalHint"] = (item.get("optionalHint", "") + " " + extra["hint"]).strip()
+                        item["glazingGuide"] = extra["glazingNamesRoutes"][str(file["id"])]
                     if caps := file.get("chimneyCapsPackId"):
                         extra = install["extras"][caps]
                         assert [extra["name"],extra["url"]] in extras
@@ -282,7 +287,9 @@ def choices(projects, index, env, install):
                         option["hint"] = fix + " " + option["hint"]
                     if info["project"] in (1699926,1821928):
                         option["setup"] = info["guide"]
-                    if info.get("paintedRoutes"):
+                    if info.get("glazingRoutes"):
+                        option["setup"] = info["glazingRoutes"][str(file["id"])]
+                    elif info.get("paintedRoutes"):
                         option["setup"] = info["paintedRoutes"][str(file["id"])]
                     elif info.get("distinctRoutes"):
                         option["setup"] = info["distinctRoutes"][str(file["id"])]

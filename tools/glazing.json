@@ -1,0 +1,306 @@
+{
+  "ideas:aconite_stained_glass_vertical_slab": {
+    "grid": [
+      [
+        "moredyes:aconite_stained_glass"
+      ],
+      [
+        "moredyes:aconite_stained_glass"
+      ],
+      [
+        "moredyes:aconite_stained_glass"
+      ]
+    ],
+    "result": [
+      "ideas:aconite_stained_glass_vertical_slab",
+      6
+    ],
+    "type": "minecraft:crafting_shaped"
+  },
+  "ideas:aconite_stained_glass_vertical_slab_from_horizontal": {
+    "ingredients": [
+      "mo_glass:aconite_stained_glass_slab"
+    ],
+    "result": [
+      "ideas:aconite_stained_glass_vertical_slab",
+      1
+    ],
+    "type": "minecraft:crafting_shapeless"
+  },
+  "ideas:aconite_stained_glass_vertical_slab_to_horizontal": {
+    "ingredients": [
+      "ideas:aconite_stained_glass_vertical_slab"
+    ],
+    "result": [
+      "mo_glass:aconite_stained_glass_slab",
+      1
+    ],
+    "type": "minecraft:crafting_shapeless"
+  },
+  "ideas:beige_stained_glass_vertical_slab": {
+    "grid": [
+      [
+        "moredyes:beige_stained_glass"
+      ],
+      [
+        "moredyes:beige_stained_glass"
+      ],
+      [
+        "moredyes:beige_stained_glass"
+      ]
+    ],
+    "result": [
+      "ideas:beige_stained_glass_vertical_slab",
+      6
+    ],
+    "type": "minecraft:crafting_shaped"
+  },
+  "ideas:beige_stained_glass_vertical_slab_from_horizontal": {
+    "ingredients": [
+      "mo_glass:beige_stained_glass_slab"
+    ],
+    "result": [
+      "ideas:beige_stained_glass_vertical_slab",
+      1
+    ],
+    "type": "minecraft:crafting_shapeless"
+  },
+  "ideas:beige_stained_glass_vertical_slab_to_horizontal": {
+    "ingredients": [
+      "ideas:beige_stained_glass_vertical_slab"
+    ],
+    "result": [
+      "mo_glass:beige_stained_glass_slab",
+      1
+    ],
+    "type": "minecraft:crafting_shapeless"
+  },
+  "ideas:lavender_stained_glass_vertical_slab": {
+    "grid": [
+      [
+        "moredyes:lavender_stained_glass"
+      ],
+      [
+        "moredyes:lavender_stained_glass"
+      ],
+      [
+        "moredyes:lavender_stained_glass"
+      ]
+    ],
+    "result": [
+      "ideas:lavender_stained_glass_vertical_slab",
+      6
+    ],
+    "type": "minecraft:crafting_shaped"
+  },
+  "ideas:lavender_stained_glass_vertical_slab_from_horizontal": {
+    "ingredients": [
+      "mo_glass:lavender_stained_glass_slab"
+    ],
+    "result": [
+      "ideas:lavender_stained_glass_vertical_slab",
+      1
+    ],
+    "type": "minecraft:crafting_shapeless"
+  },
+  "ideas:lavender_stained_glass_vertical_slab_to_horizontal": {
+    "ingredients": [
+      "ideas:lavender_stained_glass_vertical_slab"
+    ],
+    "result": [
+      "mo_glass:lavender_stained_glass_slab",
+      1
+    ],
+    "type": "minecraft:crafting_shapeless"
+  },
+  "ideas:maroon_stained_glass_vertical_slab": {
+    "grid": [
+      [
+        "moredyes:maroon_stained_glass"
+      ],
+      [
+        "moredyes:maroon_stained_glass"
+      ],
+      [
+        "moredyes:maroon_stained_glass"
+      ]
+    ],
+    "result": [
+      "ideas:maroon_stained_glass_vertical_slab",
+      6
+    ],
+    "type": "minecraft:crafting_shaped"
+  },
+  "ideas:maroon_stained_glass_vertical_slab_from_horizontal": {
+    "ingredients": [
+      "mo_glass:maroon_stained_glass_slab"
+    ],
+    "result": [
+      "ideas:maroon_stained_glass_vertical_slab",
+      1
+    ],
+    "type": "minecraft:crafting_shapeless"
+  },
+  "ideas:maroon_stained_glass_vertical_slab_to_horizontal": {
+    "ingredients": [
+      "ideas:maroon_stained_glass_vertical_slab"
+    ],
+    "result": [
+      "mo_glass:maroon_stained_glass_slab",
+      1
+    ],
+    "type": "minecraft:crafting_shapeless"
+  },
+  "ideas:mint_stained_glass_vertical_slab": {
+    "grid": [
+      [
+        "moredyes:mint_stained_glass"
+      ],
+      [
+        "moredyes:mint_stained_glass"
+      ],
+      [
+        "moredyes:mint_stained_glass"
+      ]
+    ],
+    "result": [
+      "ideas:mint_stained_glass_vertical_slab",
+      6
+    ],
+    "type": "minecraft:crafting_shaped"
+  },
+  "ideas:mint_stained_glass_vertical_slab_from_horizontal": {
+    "ingredients": [
+      "mo_glass:mint_stained_glass_slab"
+    ],
+    "result": [
+      "ideas:mint_stained_glass_vertical_slab",
+      1
+    ],
+    "type": "minecraft:crafting_shapeless"
+  },
+  "ideas:mint_stained_glass_vertical_slab_to_horizontal": {
+    "ingredients": [
+      "ideas:mint_stained_glass_vertical_slab"
+    ],
+    "result": [
+      "mo_glass:mint_stained_glass_slab",
+      1
+    ],
+    "type": "minecraft:crafting_shapeless"
+  },
+  "ideas:navy_stained_glass_vertical_slab": {
+    "grid": [
+      [
+        "moredyes:navy_stained_glass"
+      ],
+      [
+        "moredyes:navy_stained_glass"
+      ],
+      [
+        "moredyes:navy_stained_glass"
+      ]
+    ],
+    "result": [
+      "ideas:navy_stained_glass_vertical_slab",
+      6
+    ],
+    "type": "minecraft:crafting_shaped"
+  },
+  "ideas:navy_stained_glass_vertical_slab_from_horizontal": {
+    "ingredients": [
+      "mo_glass:navy_stained_glass_slab"
+    ],
+    "result": [
+      "ideas:navy_stained_glass_vertical_slab",
+      1
+    ],
+    "type": "minecraft:crafting_shapeless"
+  },
+  "ideas:navy_stained_glass_vertical_slab_to_horizontal": {
+    "ingredients": [
+      "ideas:navy_stained_glass_vertical_slab"
+    ],
+    "result": [
+      "mo_glass:navy_stained_glass_slab",
+      1
+    ],
+    "type": "minecraft:crafting_shapeless"
+  },
+  "ideas:olive_stained_glass_vertical_slab": {
+    "grid": [
+      [
+        "moredyes:olive_stained_glass"
+      ],
+      [
+        "moredyes:olive_stained_glass"
+      ],
+      [
+        "moredyes:olive_stained_glass"
+      ]
+    ],
+    "result": [
+      "ideas:olive_stained_glass_vertical_slab",
+      6
+    ],
+    "type": "minecraft:crafting_shaped"
+  },
+  "ideas:olive_stained_glass_vertical_slab_from_horizontal": {
+    "ingredients": [
+      "mo_glass:olive_stained_glass_slab"
+    ],
+    "result": [
+      "ideas:olive_stained_glass_vertical_slab",
+      1
+    ],
+    "type": "minecraft:crafting_shapeless"
+  },
+  "ideas:olive_stained_glass_vertical_slab_to_horizontal": {
+    "ingredients": [
+      "ideas:olive_stained_glass_vertical_slab"
+    ],
+    "result": [
+      "mo_glass:olive_stained_glass_slab",
+      1
+    ],
+    "type": "minecraft:crafting_shapeless"
+  },
+  "ideas:peach_stained_glass_vertical_slab": {
+    "grid": [
+      [
+        "moredyes:peach_stained_glass"
+      ],
+      [
+        "moredyes:peach_stained_glass"
+      ],
+      [
+        "moredyes:peach_stained_glass"
+      ]
+    ],
+    "result": [
+      "ideas:peach_stained_glass_vertical_slab",
+      6
+    ],
+    "type": "minecraft:crafting_shaped"
+  },
+  "ideas:peach_stained_glass_vertical_slab_from_horizontal": {
+    "ingredients": [
+      "mo_glass:peach_stained_glass_slab"
+    ],
+    "result": [
+      "ideas:peach_stained_glass_vertical_slab",
+      1
+    ],
+    "type": "minecraft:crafting_shapeless"
+  },
+  "ideas:peach_stained_glass_vertical_slab_to_horizontal": {
+    "ingredients": [
+      "ideas:peach_stained_glass_vertical_slab"
+    ],
+    "result": [
+      "mo_glass:peach_stained_glass_slab",
+      1
+    ],
+    "type": "minecraft:crafting_shapeless"
+  }
+}

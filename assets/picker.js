@@ -218,6 +218,9 @@
       if (file.loftGuide) {
         details.append(linkList([['Climbworks Joinery setup',file.loftGuide]], 'pick-loft'));
       }
+      if (file.glazingGuide) {
+        details.append(linkList([['Glass Turning Names setup for this file',file.glazingGuide]], 'pick-glazing'));
+      }
       if (file.chimneyGuide) {
         details.append(linkList([['Chimney Caps setup for this file',file.chimneyGuide]], 'pick-chimney'));
       }

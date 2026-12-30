@@ -9,7 +9,7 @@ const book=JSON.parse(read('ideas/index.html').split('id="i-data">')[1].split('<
 const files=JSON.parse(read('catalog.json')).projects.find(p=>p.id===1699936).files;
 const id=10741988,targets=[9129820,9130209,9206160];
 const resource=files.find(f=>f.id===id),pack=data.extras[id],{index}=catalog(data);
-A.equal(files.length,70);
+A.equal(files.length,76);
 A.equal(resource.role,'Resource pack');
 A.equal(resource.parentId,9130209);
 A.deepEqual(resource.environments,['Client']);

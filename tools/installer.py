@@ -63,6 +63,12 @@ def data_packs(projects, site):
                     or f.get("optionalDataPackId") or not records[discovery][1].get("recipeDiscovery")):
                 raise ValueError(f"Check the Recipe Discovery world pack for #{i}")
             packs[discovery].add(i)
+        if glazing := f.get("optionalGlazingId"):
+            if (p["id"]!=1699936 or f["role"]!="Primary" or glazing not in packs
+                    or not records[glazing][1].get("glassTurning")
+                    or not f.get("glazingNamesPackId") or i in {9030711,9039426,9858587}):
+                raise ValueError(f"Check the Glass Turning pack for #{i}")
+            packs[glazing].add(i)
         if painted := f.get("optionalPaintedId"):
             if (p["id"]!=1699936 or f["role"]!="Primary" or painted not in packs
                     or not records[painted][1].get("paintedCopper")
@@ -230,6 +236,16 @@ def data_packs(projects, site):
                         or pack["masonryFixes"]!="1.20.1" or combos!={("1.20.1","Fabric"),("1.20.1","Quilt")}):
             raise ValueError(f"Check the supported Masonry Fixes builds for #{n}")
         ink = owner["id"] == 1699936
+        glazing = ink and bool(pack.get("glassTurning"))
+        if glazing:
+            group=pack["glassTurning"]
+            parents={"1.19.2":9366573,"1.20.1-1.20.4":10018450,"1.21-1.21.1":9859202,"1.21.4-26.3":9858754}
+            expected={str(i):f"https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile={i}#glass-turning" for i in ids}
+            if (any(pack.get(k) for k in ("inkAndWool","distinctRecipes","paintedCopper")) or pack["environments"]!=["Server"]
+                    or parents.get(group)!=parent or pack.get("glazingRoutes")!=expected
+                    or pack["filename"]!=f'ideas-glass-turning-0.0.1-mc{group}.zip'
+                    or any(records[records[i][1]["optionalPaintedId"]][1]["paintedCopper"]!=group for i in ids)):
+                raise ValueError(f"Check Glass Turning files and guide links for #{n}")
         painted = ink and bool(pack.get("paintedCopper"))
         if painted:
             group=pack["paintedCopper"]
@@ -267,9 +283,9 @@ def data_packs(projects, site):
         ashes = owner["id"] == 1762839 and not discovery
         if ashes and any(records[i][1]["loaders"] != ["Fabric"] for i in ids):
             raise ValueError(f"Check the Fabric file list for #{n}")
-        key = ("vesperwoodShelves" if shelves else "pricklyCandleReturn" if candle else "gemSmithing" if gem else "paintedCopper" if painted else "distinctRecipes" if distinct else "pyriteArmor" if armor else "cinnabarDagger" if dagger else "masonryFixes" if masonry else "inkAndWool" if ink else "recipeDiscovery" if discovery else "ashesBackground" if ashes else "signalworksLampPlans" if lamps else "workshopBlueprints" if blueprints
+        key = ("vesperwoodShelves" if shelves else "pricklyCandleReturn" if candle else "gemSmithing" if gem else "glassTurning" if glazing else "paintedCopper" if painted else "distinctRecipes" if distinct else "pyriteArmor" if armor else "cinnabarDagger" if dagger else "masonryFixes" if masonry else "inkAndWool" if ink else "recipeDiscovery" if discovery else "ashesBackground" if ashes else "signalworksLampPlans" if lamps else "workshopBlueprints" if blueprints
                else "limestoneCuts" if cuts else "glassRefining" if glass else "seedNursery" if nursery else "quarryRecovery" if recovery else "ropeLadderFix" if rope else "quarryPigments" if pigments else "limestoneRestoration")
-        slot = "optionalDiscoveryId" if discovery else "optionalVesperwoodShelvesId" if shelves else "optionalPricklyCandleId" if candle else "optionalGemSmithingId" if gem else "optionalPaintedId" if painted else "optionalDistinctId" if distinct else "optionalPyriteArmorId" if armor else "optionalDaggerId" if dagger else "optionalLimestoneCutsId" if cuts else "optionalGlassRefiningId" if glass else "optionalNurseryPackId" if nursery else "optionalQuarryRecoveryId" if recovery else "optionalRopeLadderId" if rope else "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
+        slot = "optionalDiscoveryId" if discovery else "optionalVesperwoodShelvesId" if shelves else "optionalPricklyCandleId" if candle else "optionalGemSmithingId" if gem else "optionalGlazingId" if glazing else "optionalPaintedId" if painted else "optionalDistinctId" if distinct else "optionalPyriteArmorId" if armor else "optionalDaggerId" if dagger else "optionalLimestoneCutsId" if cuts else "optionalGlassRefiningId" if glass else "optionalNurseryPackId" if nursery else "optionalQuarryRecoveryId" if recovery else "optionalRopeLadderId" if rope else "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
         title, section = {
             "cinnabarDagger": ("Cinnabar Dagger","DAGGER_GUIDE"),
             "pyriteArmor": ("Pyrite Armor","ARMOR_GUIDE"),
@@ -277,6 +293,7 @@ def data_packs(projects, site):
             "gemSmithing": ("Gem Smithing","GEM_GUIDE"),
             "vesperwoodShelves": ("Vesperwood Shelves","SHELVES_GUIDE"),
             "masonryFixes": ("Masonry Fixes","MASONRY_GUIDE"),
+            "glassTurning": ("Glass Turning","GLAZING_GUIDE"),
             "paintedCopper": ("Painted Copper","PAINTED_GUIDE"),
             "distinctRecipes": ("Distinct Recipes","DISTINCT_GUIDE"),
             "inkAndWool": ("IDEAS Recipe Fixes","INK_GUIDE"),
@@ -308,7 +325,7 @@ def data_packs(projects, site):
             platforms=pack["staticPlatforms"], companions=sorted(ids), group=pack[key],
             url=checked(pack["downloadUrl"],n,"download"), details=checked(pack["pageUrl"],n,"files"),
             title=title, guide=site[section], bytes=pack["bytes"], sha256=pack["sha256"],
-            hint=site["SHELVES_HINT"] if shelves else site["CANDLE_HINT"] if candle else site["GEM_HINT"] if gem else site["PAINTED_HINT"] if painted else site["DISTINCT_HINT"] if distinct else site["ARMOR_HINT"] if armor else site["DAGGER_HINT"] if dagger else site["CUTS_HINT"] if cuts else site["GLASS_HINT"] if glass else site["nursery_hint"](pack["seedNursery"]) if nursery else site["RECOVERY_HINT"] if recovery else site["ROPE_HINT"] if rope else site["MASONRY_HINT"] if masonry else site["INK_HINT"] if ink else site["discovery_hint"](pack) if discovery else site["ASHES_HINT"] if ashes else
+            hint=site["SHELVES_HINT"] if shelves else site["CANDLE_HINT"] if candle else site["GEM_HINT"] if gem else site["GLAZING_HINT"] if glazing else site["PAINTED_HINT"] if painted else site["DISTINCT_HINT"] if distinct else site["ARMOR_HINT"] if armor else site["DAGGER_HINT"] if dagger else site["CUTS_HINT"] if cuts else site["GLASS_HINT"] if glass else site["nursery_hint"](pack["seedNursery"]) if nursery else site["RECOVERY_HINT"] if recovery else site["ROPE_HINT"] if rope else site["MASONRY_HINT"] if masonry else site["INK_HINT"] if ink else site["discovery_hint"](pack) if discovery else site["ASHES_HINT"] if ashes else
                  (site["PIGMENTS_RECIPES"] + " The world host puts one matching Quarry Pigments ZIP, still closed, "
                   "in the world’s datapacks/ folder. Joining players skip this ZIP. Limestone Restoration is separate. "
                   "File checks only. In-game recipes are untested.") if pigments else
@@ -326,6 +343,7 @@ def data_packs(projects, site):
             if affected:
                 output[n]["recipeRepairs"] = {str(i):site["BLUEPRINT_FIX"] for i in affected}
         if discovery: output[n]["discoveryRoutes"] = pack["discoveryRoutes"]
+        if glazing: output[n]["glazingRoutes"] = pack["glazingRoutes"]
         if painted: output[n]["paintedRoutes"] = pack["paintedRoutes"]
         if distinct: output[n]["distinctRoutes"] = pack["distinctRoutes"]
         if cuts: output[n]["cutsRoutes"] = pack["cutsRoutes"]
@@ -458,10 +476,10 @@ def manifest(projects, site):
 
 
 def client_builds(data, projects):
-    """Keep side decisions tied to the exact 328 mods, 73 libraries and 53 packs reviewed."""
+    """Keep side decisions tied to the exact 328 mods, 73 libraries and 55 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "2d17a983e3d119d0797a1eab9f17b7cb64b94019dd120a5babd70918831ef5b3":
+    if hashlib.sha256(content).hexdigest() != "670e1fa79629b022ee6fa5dabbe6df7c3eca8f410dacb32dad3ecfaea704bf70":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -807,6 +825,22 @@ def add_pack_context(data, projects, site):
             active = sorted(eligible & set(data["builds"]))
             extra["applianceRoutes"] = {str(i):routes[str(i)] for i in active}
             extra["applianceHints"] = {str(i):site["appliance_hint"](pack,files[i]) for i in active}
+        if "glassTurningNames" in pack or "glazingNamesPackId" in slots:
+            group=pack.get("glassTurningNames")
+            eligible=linked[n]
+            routes={str(i):f"https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile={i}#glass-turning" for i in eligible}
+            if ({"1.19.2":9366573,"1.20.1-26.3":9858754}.get(group)!=parent or owners[n]!=1699936
+                    or slots!=["glazingNamesPackId"] or len(eligible)!=(1 if parent==9366573 else 43)
+                    or pack["compatibleModFileIds"]!=sorted(eligible-{parent}) or pack.get("glazingNamesRoutes")!=routes
+                    or pack["environments"]!=["Client"] or pack["role"]!="Resource pack" or pack["channel"]!="Release"
+                    or pack["filename"]!=f"ideas-glass-turning-names-0.0.1-mc{group}.zip" or pack["dependencies"]
+                    or pack["curseForgeGameVersions"]!=files[parent]["gameVersions"] or pack["curseForgeLoaders"]!=["Fabric"]
+                    or pack["sha256"]!=site["RELEASE_DIGESTS"][str(n)] or pack["bytes"]<1
+                    or pack["loaders"]!=["Fabric"] or pack["staticPlatforms"]!=[[g,"Fabric"]for g in games]
+                    or any(owners[i]!=1699936 or files[i]["loaders"]!=["Fabric"] or not files[i].get("optionalGlazingId") for i in eligible)):
+                raise ValueError(f"Check Glass Turning Names links for #{n}")
+            extra["hint"]=site["GLAZING_NAMES_HINT"]
+            extra["glazingNamesRoutes"]=routes
         if "paintedIcons" in pack or "paintedIconsPackId" in slots:
             eligible={9129820,9130209,9206160}
             routes={str(i):f"https://wiki.mcmods.esmp.app/mods/ideas-workshop/?paintedFile={i}#painted-copper-icons" for i in eligible}
@@ -1056,7 +1090,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != 'ff2e3b7605e0bc3baebab2f08d50987a8967bd02a62468600e3a43e494411d89':
+    if hashlib.sha256(version).hexdigest() != 'ea18b7d5a9a09446c681115f216ada123bdd5d23fbbb648650ffda899588e56c':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
@@ -1301,7 +1335,7 @@ def build(projects, site):
     data = manifest(projects, site)
     data["dataPacks"] = data_packs(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "8df35ddd55a0de0175760992edcc70a9aa35a72ca10610d071927f79f3c71347":
+    if hashlib.sha256(pins).hexdigest() != "650e427494de1d76c61f66d3375c595bcc73bd65c743287e2d90edb918b68045":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):

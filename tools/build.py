@@ -210,7 +210,7 @@ def natural(value):
 
 def version_pairs(file):
     if "staticPlatforms" in file:
-        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("hudOutlines") or file.get("porterFieldCase") or file.get("deepClusters") or file.get("toolMarks") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup") or file.get("climbJoinery") or file.get("paintedIcons") or file.get("chimneyCaps") or file.get("workshopLabels") or file.get("cinderCalls") or file.get("cinderRelics") or file.get("floorMarkerArrows")))) or "testedPlatforms" in file:
+        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("hudOutlines") or file.get("porterFieldCase") or file.get("deepClusters") or file.get("toolMarks") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup") or file.get("climbJoinery") or file.get("glassTurningNames") or file.get("paintedIcons") or file.get("chimneyCaps") or file.get("workshopLabels") or file.get("cinderCalls") or file.get("cinderRelics") or file.get("floorMarkerArrows")))) or "testedPlatforms" in file:
             raise ValueError(f'Check static platform evidence on {file["id"]}')
         return file["staticPlatforms"]
     if file.get("waterNames"):
@@ -541,6 +541,13 @@ MASONRY_HINT = ("Craft magnetite, onyx and pyrite slabs, stairs and walls with s
                 "Get two slabs back from 39 kinds of double slab, including Moon Rock. "
                 "The world host backs up the save, puts the closed ZIP in the world’s datapacks/ folder and reopens the world. "
                 "Joining players skip this ZIP. Checked offline. In-game behavior is untested.")
+GLAZING_GUIDE = WIKI + "/mods/ideas-workshop/#glass-turning"
+GLAZING_HINT = ("Stack three matching stained glass blocks for six vertical slabs or turn slabs one for one. "
+                "Use the Mo Glass bundled with IDEAS. The host backs up the save, puts one unopened ZIP in the world’s datapacks/ folder "
+                "and runs /reload. Joining players skip this ZIP. Mine the eight colors of vertical slabs before removing it. "
+                "Before 26.3, horizontal slab drops may vary. Use Silk Touch and test doubles on a copy. File checks only.")
+GLAZING_NAMES_HINT = ("Glass Turning Names adds eight English (US) vertical slab names. Enable this optional ZIP above IDEAS in Resource Packs on your client. "
+                      "It works without the recipe pack. File checks only.")
 PAINTED_GUIDE = WIKI + "/mods/ideas-workshop/#painted-copper"
 PAINTED_HINT = ("Three copper ingots and one loose dye make 12 architectural panels or 8 corners. "
                 "Use a pickaxe to get the matching piece back. Aconite requires the hidden dye. Keep IDEAS installed. "
@@ -683,6 +690,8 @@ def home_file_search(projects):
         owners.append(dict(id=project["id"], name=project["name"], kind=label(project["kind"]), local=local_route(project),
                            url=project_url, files=files))
     data = dict(roles=list(roles), platforms=list(platforms), projects=owners)
+    data["glazingFiles"] = [n for n, (_, f) in file_index.items() if f.get("glassTurning")]
+    data["glazingNamesFiles"] = [n for n, (_, f) in file_index.items() if f.get("glassTurningNames")]
     data["paintedFiles"] = [n for n, (_, f) in file_index.items() if f.get("paintedCopper")]
     data["distinctFiles"] = [n for n, (_, f) in file_index.items() if f.get("distinctRecipes")]
     data["inkFiles"] = [n for n, (_, f) in file_index.items() if f.get("inkAndWool")]
@@ -1973,6 +1982,10 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         search += " heart sigil item models legacy"
     if f.get("ropeLadderFix"):
         search += " bow bows sticks string ladders"
+    if f.get("glassTurning") or f.get("glassTurningNames"):
+        search += " vertical horizontal slab slabs stained maroon navy beige mint peach lavender olive aconite"
+        if f.get("glassTurningNames"):
+            search += " english labels"
     if f.get("paintedIcons"):
         search += " inventory icons missing models architectural panel corner"
     if f.get("paintedCopper"):
@@ -2102,6 +2115,19 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         assert f["id"] in {world_pack["parentId"], *world_pack["compatibleModFileIds"]}
         pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Pyrite Armor</a> · '
                       f'Optional world data pack for the host. <a href="{ARMOR_GUIDE}">Four recipes and host setup</a></p>')
+    if glazing_id := f.get("optionalGlazingId"):
+        owner, world_pack = file_index[glazing_id]
+        _, names = file_index[f["glazingNamesPackId"]]
+        assert owner["id"] == file_owner["id"] == 1699936 and world_pack["glassTurning"]
+        assert role == "Primary" and world_pack["role"] == "Data pack" and names["role"] == "Resource pack"
+        assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
+        assert f["id"] in {world_pack["parentId"], *world_pack["compatibleModFileIds"]}
+        setup = world_pack["glazingRoutes"][str(f["id"])]
+        assert names["glazingNamesRoutes"][str(f["id"])] == setup
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Glass Turning</a> · Optional world data pack for the host. '
+                      f'<a href="/ideas/?file={f["id"]}&amp;recipe=ideas%3Amint_stained_glass_vertical_slab&amp;glazing=1">Preview the 24 recipes</a> · '
+                      f'<a href="{url(names["downloadUrl"])}">Glass Turning Names</a> · Optional English labels for your client. '
+                      f'<a href="{h(setup)}">See the eight glass colors and setup</a></p>')
     if painted_id := f.get("optionalPaintedId"):
         owner, world_pack = file_index[painted_id]
         assert owner["id"] == file_owner["id"] == 1699936 and world_pack["paintedCopper"]
@@ -2333,15 +2359,16 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
     elif role == "Data pack" and file_owner["id"] == 1699936:
         distinct = bool(f.get("distinctRecipes"))
         painted = bool(f.get("paintedCopper"))
-        assert sum([painted,distinct,bool(f.get("inkAndWool"))])==1
+        glazing = bool(f.get("glassTurning"))
+        assert sum([glazing,painted,distinct,bool(f.get("inkAndWool"))])==1
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
         compatibility = ""
         listed = " / ".join(f["curseForgeLoaders"]) + " " + ", ".join(f["curseForgeGameVersions"])
         matched = sorted([f["parentId"], *f["compatibleModFileIds"]], key=lambda n: (
             natural(file_index[n][1]["gameVersions"][0]), n), reverse=True)
         jar_links = ", ".join(f'<a href="{local_route(file_owner)}#file-{n}">{h(file_index[n][1]["gameVersions"][0])} #{n}</a>' for n in matched)
-        guide = f["paintedRoutes"][str(f["parentId"])] if painted else f["distinctRoutes"][str(f["parentId"])] if distinct else INK_GUIDE.replace("#", f'?file={f["parentId"]}#')
-        pack_link += (f'<p>{h(PAINTED_HINT if painted else DISTINCT_HINT if distinct else INK_HINT)}</p><p>Matching Fabric files · {jar_links}. '
+        guide = f["glazingRoutes"][str(f["parentId"])] if glazing else f["paintedRoutes"][str(f["parentId"])] if painted else f["distinctRoutes"][str(f["parentId"])] if distinct else INK_GUIDE.replace("#", f'?file={f["parentId"]}#')
+        pack_link += (f'<p>{h(GLAZING_HINT if glazing else PAINTED_HINT if painted else DISTINCT_HINT if distinct else INK_HINT)}</p><p>Matching Fabric files · {jar_links}. '
                       f'CurseForge lists {h(listed)}. <a href="{h(guide)}">Check your JAR and installation steps</a></p>')
     elif role == "Data pack" and f.get("recipeDiscovery"):
         assert file_owner["id"] == 1762839
@@ -2508,6 +2535,16 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                       '<code>resourcepacks/</code> folder and enable it above the mod in Resource Packs. Grain &amp; Glaze can still supply the base materials. Leave the ZIP off your server.</p>'
                       f'<p>CurseForge lists Fabric {h(listed)}. Other matches come from file checks. Appearance in Minecraft is untested. '
                       f'<a href="{WIKI}/mods/grand-workshop/#climbworks-loft">Preview Climbworks Joinery</a></p>')
+    if f.get("glassTurningNames"):
+        parent_link=parent_link.replace("Parent release ·","Attached on CurseForge to ·")
+        listed,=f["curseForgeGameVersions"]
+        ids=[f["parentId"],*f["compatibleModFileIds"]]
+        ordered=sorted(ids, key=lambda n:(natural(file_index[n][1]["gameVersions"][0]),n), reverse=True)
+        choices=[f'<li><a href="{local_route(file_owner)}#file-{n}">Fabric {h(file_index[n][1]["gameVersions"][0])} #{n}</a></li>' for n in ordered]
+        compatibility=f'<details><summary>Matching mod files ({len(choices)})</summary><ul>'+''.join(choices)+'</ul></details>'
+        pack_link += (f'<p>{h(GLAZING_NAMES_HINT)} Keep it in <code>resourcepacks/</code> and off the server.</p>'
+                      f'<p>CurseForge lists Fabric {h(listed)}. Other matches come from file checks. Appearance in Minecraft is untested. '
+                      f'<a href="{GLAZING_GUIDE}">See the eight names and setup</a></p>')
     if icons := f.get("paintedIconsPackId"):
         parent, art=file_index[icons]
         assert parent["id"]==file_owner["id"]==1699936 and art["role"]=="Resource pack"

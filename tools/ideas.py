@@ -68,6 +68,22 @@ def build(plan,index,site):
             extra=plan['extras'][icon]
             f.update(paintedIcon=icon,paintedIconGuide=extra['paintedIconRoutes'][str(n)],paintedIconURL=extra['url'])
     data['painted']=painted
+    if digest('tools/glazing.json')!='d8420f24207f093e7836d1a225849f45cdf031c18af852e1c8c7534f1a49966b':
+        raise ValueError('Verify the optional Glass Turning recipes.')
+    data['glazing']=json.loads((ROOT/'tools/glazing.json').read_bytes())
+    for f in files:
+        n=f['id']
+        pack=records[n].get('optionalGlazingId')
+        names=records[n].get('glazingNamesPackId')
+        if f['blocked'] or n==9858587:
+            assert not pack and not names
+            continue
+        addon=plan['dataPacks'][pack]
+        art=plan['extras'][names]
+        assert n in addon['companions'] and f['game'] in addon['games'] and n in art['companions']
+        assert art['glazingNamesRoutes'][str(n)]==addon['glazingRoutes'][str(n)]
+        f.update(glazingGuide=addon['glazingRoutes'][str(n)],glazingPack=pack,glazingURL=addon['url'],
+                 glazingNames=names,glazingNamesURL=art['url'])
     data['files']=files
     data['source']='/assets/ideas-book.json?v='+digest('assets/ideas-book.json')[:12]
     body=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('&','\\u0026')

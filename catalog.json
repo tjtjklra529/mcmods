@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T19:30:52+00:00",
+  "checkedAt": "2026-12-30T19:55:27+00:00",
   "counts": {
     "projects": 18,
-    "files": 914,
+    "files": 920,
     "primaryFiles": 613,
-    "additionalFiles": 301
+    "additionalFiles": 307
   },
   "projects": [
     {
@@ -43680,6 +43680,616 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/",
       "files": [
         {
+          "id": 10748060,
+          "name": "IDEAS Glass Turning Names 0.0.1 · Client resource pack · 1.19.2",
+          "filename": "ideas-glass-turning-names-0.0.1-mc1.19.2.zip",
+          "channel": "Release",
+          "date": "2026-12-30T19:55:27+00:00",
+          "bytes": 938,
+          "sha256": "f72e7ed865d11797e10e24a27582f935060fdc9d409d5ff37e32243518833893",
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9366573,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10748060",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10748060",
+          "cdnUrl": "https://edge.forgecdn.net/files/10748/60/ideas-glass-turning-names-0.0.1-mc1.19.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.19.2"
+          ],
+          "curseForgeGameVersions": [
+            "1.19.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.19.2",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [],
+          "checkedAt": "2026-12-30T19:55:27+00:00",
+          "glassTurningNames": "1.19.2",
+          "glazingNamesRoutes": {
+            "9366573": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9366573#glass-turning"
+          }
+        },
+        {
+          "id": 10748059,
+          "name": "IDEAS Glass Turning Names 0.0.1 · Client resource pack · 1.20.1 to 26.3",
+          "filename": "ideas-glass-turning-names-0.0.1-mc1.20.1-26.3.zip",
+          "channel": "Release",
+          "date": "2026-12-30T19:55:26+00:00",
+          "bytes": 990,
+          "sha256": "6d6f3aed283084aaed7ea99c904e0a1105accc49b2e549065c69ff47870b713d",
+          "gameVersions": [
+            "1.20.1",
+            "1.20.3",
+            "1.20.4",
+            "1.21",
+            "1.21.1",
+            "1.21.4",
+            "1.21.6",
+            "1.21.11",
+            "26.1",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9858754,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10748059",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10748059",
+          "cdnUrl": "https://edge.forgecdn.net/files/10748/59/ideas-glass-turning-names-0.0.1-mc1.20.1-26.3.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 25",
+            "26.3"
+          ],
+          "curseForgeGameVersions": [
+            "26.3"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 25"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.3",
+              "Fabric"
+            ],
+            [
+              "1.20.4",
+              "Fabric"
+            ],
+            [
+              "1.21",
+              "Fabric"
+            ],
+            [
+              "1.21.1",
+              "Fabric"
+            ],
+            [
+              "1.21.4",
+              "Fabric"
+            ],
+            [
+              "1.21.6",
+              "Fabric"
+            ],
+            [
+              "1.21.11",
+              "Fabric"
+            ],
+            [
+              "26.1",
+              "Fabric"
+            ],
+            [
+              "26.1.2",
+              "Fabric"
+            ],
+            [
+              "26.2",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9129820,
+            9130209,
+            9206160,
+            9306448,
+            9306512,
+            9306605,
+            9306658,
+            9319090,
+            9319105,
+            9319112,
+            9319128,
+            9319150,
+            9346881,
+            9347322,
+            9350471,
+            9350603,
+            9353723,
+            9354031,
+            9355002,
+            9355282,
+            9364743,
+            9364937,
+            9365118,
+            9365200,
+            9365501,
+            9424046,
+            9424088,
+            9424138,
+            9424192,
+            9424218,
+            9424560,
+            9424882,
+            9425244,
+            9425261,
+            9425380,
+            9425450,
+            9425462,
+            9859149,
+            9859202,
+            10010255,
+            10018450,
+            10018497
+          ],
+          "checkedAt": "2026-12-30T19:55:26+00:00",
+          "glassTurningNames": "1.20.1-26.3",
+          "glazingNamesRoutes": {
+            "9129820": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9129820#glass-turning",
+            "9130209": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9130209#glass-turning",
+            "9206160": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9206160#glass-turning",
+            "9306448": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9306448#glass-turning",
+            "9306512": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9306512#glass-turning",
+            "9306605": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9306605#glass-turning",
+            "9306658": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9306658#glass-turning",
+            "9319090": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9319090#glass-turning",
+            "9319105": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9319105#glass-turning",
+            "9319112": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9319112#glass-turning",
+            "9319128": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9319128#glass-turning",
+            "9319150": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9319150#glass-turning",
+            "9346881": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9346881#glass-turning",
+            "9347322": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9347322#glass-turning",
+            "9350471": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9350471#glass-turning",
+            "9350603": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9350603#glass-turning",
+            "9353723": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9353723#glass-turning",
+            "9354031": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9354031#glass-turning",
+            "9355002": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9355002#glass-turning",
+            "9355282": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9355282#glass-turning",
+            "9364743": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9364743#glass-turning",
+            "9364937": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9364937#glass-turning",
+            "9365118": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9365118#glass-turning",
+            "9365200": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9365200#glass-turning",
+            "9365501": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9365501#glass-turning",
+            "9424046": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9424046#glass-turning",
+            "9424088": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9424088#glass-turning",
+            "9424138": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9424138#glass-turning",
+            "9424192": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9424192#glass-turning",
+            "9424218": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9424218#glass-turning",
+            "9424560": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9424560#glass-turning",
+            "9424882": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9424882#glass-turning",
+            "9425244": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9425244#glass-turning",
+            "9425261": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9425261#glass-turning",
+            "9425380": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9425380#glass-turning",
+            "9425450": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9425450#glass-turning",
+            "9425462": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9425462#glass-turning",
+            "9858754": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9858754#glass-turning",
+            "9859149": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9859149#glass-turning",
+            "9859202": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9859202#glass-turning",
+            "10010255": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=10010255#glass-turning",
+            "10018450": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=10018450#glass-turning",
+            "10018497": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=10018497#glass-turning"
+          }
+        },
+        {
+          "id": 10748057,
+          "name": "IDEAS Glass Turning 0.0.1 · World data pack · 1.20.1 to 1.20.4",
+          "filename": "ideas-glass-turning-0.0.1-mc1.20.1-1.20.4.zip",
+          "channel": "Release",
+          "date": "2026-12-30T19:55:21+00:00",
+          "bytes": 24305,
+          "sha256": "3dfde06096118723064824136a156ab769919f5a6b13ac5236175e1191b42750",
+          "gameVersions": [
+            "1.20.1",
+            "1.20.3",
+            "1.20.4"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 10018450,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10748057",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10748057",
+          "cdnUrl": "https://edge.forgecdn.net/files/10748/57/ideas-glass-turning-0.0.1-mc1.20.1-1.20.4.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.20.4"
+          ],
+          "curseForgeGameVersions": [
+            "1.20.4"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.3",
+              "Fabric"
+            ],
+            [
+              "1.20.4",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9353723,
+            9354031,
+            9355002,
+            9355282,
+            9364743,
+            9365118,
+            9365200,
+            9424046,
+            9424088,
+            9424138,
+            10010255
+          ],
+          "checkedAt": "2026-12-30T19:55:21+00:00",
+          "glassTurning": "1.20.1-1.20.4",
+          "glazingRoutes": {
+            "9353723": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9353723#glass-turning",
+            "9354031": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9354031#glass-turning",
+            "9355002": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9355002#glass-turning",
+            "9355282": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9355282#glass-turning",
+            "9364743": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9364743#glass-turning",
+            "9365118": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9365118#glass-turning",
+            "9365200": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9365200#glass-turning",
+            "9424046": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9424046#glass-turning",
+            "9424088": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9424088#glass-turning",
+            "9424138": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9424138#glass-turning",
+            "10010255": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=10010255#glass-turning",
+            "10018450": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=10018450#glass-turning"
+          }
+        },
+        {
+          "id": 10748056,
+          "name": "IDEAS Glass Turning 0.0.1 · World data pack · 1.21.4 to 26.3",
+          "filename": "ideas-glass-turning-0.0.1-mc1.21.4-26.3.zip",
+          "channel": "Release",
+          "date": "2026-12-30T19:55:20+00:00",
+          "bytes": 27824,
+          "sha256": "5f1db31139010016191ddd7a3f8c12bbfc634c92f4337a4f7a9506cb3d5763d6",
+          "gameVersions": [
+            "1.21.4",
+            "1.21.6",
+            "1.21.11",
+            "26.1",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9858754,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10748056",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10748056",
+          "cdnUrl": "https://edge.forgecdn.net/files/10748/56/ideas-glass-turning-0.0.1-mc1.21.4-26.3.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 25",
+            "26.3"
+          ],
+          "curseForgeGameVersions": [
+            "26.3"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 25"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21.4",
+              "Fabric"
+            ],
+            [
+              "1.21.6",
+              "Fabric"
+            ],
+            [
+              "1.21.11",
+              "Fabric"
+            ],
+            [
+              "26.1",
+              "Fabric"
+            ],
+            [
+              "26.1.2",
+              "Fabric"
+            ],
+            [
+              "26.2",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9129820,
+            9130209,
+            9206160,
+            9306448,
+            9306512,
+            9306605,
+            9306658,
+            9319090,
+            9319105,
+            9319112,
+            9319128,
+            9319150,
+            9346881,
+            9347322,
+            9424560,
+            9424882,
+            9425244,
+            9425261,
+            9425380,
+            9425450,
+            9425462,
+            9859149
+          ],
+          "checkedAt": "2026-12-30T19:55:20+00:00",
+          "glassTurning": "1.21.4-26.3",
+          "glazingRoutes": {
+            "9129820": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9129820#glass-turning",
+            "9130209": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9130209#glass-turning",
+            "9206160": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9206160#glass-turning",
+            "9306448": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9306448#glass-turning",
+            "9306512": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9306512#glass-turning",
+            "9306605": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9306605#glass-turning",
+            "9306658": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9306658#glass-turning",
+            "9319090": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9319090#glass-turning",
+            "9319105": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9319105#glass-turning",
+            "9319112": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9319112#glass-turning",
+            "9319128": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9319128#glass-turning",
+            "9319150": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9319150#glass-turning",
+            "9346881": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9346881#glass-turning",
+            "9347322": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9347322#glass-turning",
+            "9424560": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9424560#glass-turning",
+            "9424882": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9424882#glass-turning",
+            "9425244": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9425244#glass-turning",
+            "9425261": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9425261#glass-turning",
+            "9425380": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9425380#glass-turning",
+            "9425450": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9425450#glass-turning",
+            "9425462": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9425462#glass-turning",
+            "9858754": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9858754#glass-turning",
+            "9859149": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9859149#glass-turning"
+          }
+        },
+        {
+          "id": 10748055,
+          "name": "IDEAS Glass Turning 0.0.1 · World data pack · 1.21 to 1.21.1",
+          "filename": "ideas-glass-turning-0.0.1-mc1.21-1.21.1.zip",
+          "channel": "Release",
+          "date": "2026-12-30T19:55:20+00:00",
+          "bytes": 24102,
+          "sha256": "69d1bd297bf0085ae08e7e209488375f7716126c3acb589b5944c1b80eb21432",
+          "gameVersions": [
+            "1.21",
+            "1.21.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9859202,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10748055",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10748055",
+          "cdnUrl": "https://edge.forgecdn.net/files/10748/55/ideas-glass-turning-0.0.1-mc1.21-1.21.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 21",
+            "1.21.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.21.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 21"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21",
+              "Fabric"
+            ],
+            [
+              "1.21.1",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9350471,
+            9350603,
+            9364937,
+            9365501,
+            9424192,
+            9424218,
+            10018497
+          ],
+          "checkedAt": "2026-12-30T19:55:20+00:00",
+          "glassTurning": "1.21-1.21.1",
+          "glazingRoutes": {
+            "9350471": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9350471#glass-turning",
+            "9350603": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9350603#glass-turning",
+            "9364937": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9364937#glass-turning",
+            "9365501": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9365501#glass-turning",
+            "9424192": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9424192#glass-turning",
+            "9424218": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9424218#glass-turning",
+            "9859202": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9859202#glass-turning",
+            "10018497": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=10018497#glass-turning"
+          }
+        },
+        {
+          "id": 10748050,
+          "name": "IDEAS Glass Turning 0.0.1 · World data pack · 1.19.2",
+          "filename": "ideas-glass-turning-0.0.1-mc1.19.2.zip",
+          "channel": "Release",
+          "date": "2026-12-30T19:55:13+00:00",
+          "bytes": 23955,
+          "sha256": "20c4e10740b378a923d221df0c941df2cd1aebb0916ee13c54826e8af7c5feec",
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9366573,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10748050",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10748050",
+          "cdnUrl": "https://edge.forgecdn.net/files/10748/50/ideas-glass-turning-0.0.1-mc1.19.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.19.2"
+          ],
+          "curseForgeGameVersions": [
+            "1.19.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.19.2",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [],
+          "checkedAt": "2026-12-30T19:55:13+00:00",
+          "glassTurning": "1.19.2",
+          "glazingRoutes": {
+            "9366573": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?glazingFile=9366573#glass-turning"
+          }
+        },
+        {
           "id": 10741988,
           "name": "IDEAS Painted Copper Icons 0.0.1 · Client resource pack · 26.2 and 26.3",
           "filename": "ideas-painted-copper-icons-0.0.1-mc26.2-26.3.zip",
@@ -45230,7 +45840,9 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724838,
           "optionalDistinctId": 10737053,
-          "optionalPaintedId": 10741927
+          "optionalPaintedId": 10741927,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748055
         },
         {
           "id": 10018450,
@@ -45282,7 +45894,9 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724836,
           "optionalDistinctId": 10737052,
-          "optionalPaintedId": 10741925
+          "optionalPaintedId": 10741925,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748057
         },
         {
           "id": 10010374,
@@ -45364,7 +45978,9 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724836,
           "optionalDistinctId": 10737052,
-          "optionalPaintedId": 10741925
+          "optionalPaintedId": 10741925,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748057
         },
         {
           "id": 9985697,
@@ -45801,7 +46417,9 @@
           "optionalVanillaItemsPackId": 10716734,
           "optionalDataPackId": 10724838,
           "optionalDistinctId": 10737053,
-          "optionalPaintedId": 10741927
+          "optionalPaintedId": 10741927,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748055
         },
         {
           "id": 9859155,
@@ -45880,7 +46498,9 @@
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
-          "optionalPaintedId": 10741930
+          "optionalPaintedId": 10741930,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9859106,
@@ -45959,7 +46579,9 @@
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
-          "optionalPaintedId": 10741930
+          "optionalPaintedId": 10741930,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9858587,
@@ -46055,7 +46677,9 @@
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
-          "optionalPaintedId": 10741930
+          "optionalPaintedId": 10741930,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9425450,
@@ -46097,7 +46721,9 @@
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
-          "optionalPaintedId": 10741930
+          "optionalPaintedId": 10741930,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9425380,
@@ -46143,7 +46769,9 @@
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
-          "optionalPaintedId": 10741930
+          "optionalPaintedId": 10741930,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9425261,
@@ -46189,7 +46817,9 @@
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
-          "optionalPaintedId": 10741930
+          "optionalPaintedId": 10741930,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9425244,
@@ -46235,7 +46865,9 @@
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
-          "optionalPaintedId": 10741930
+          "optionalPaintedId": 10741930,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9424882,
@@ -46281,7 +46913,9 @@
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
-          "optionalPaintedId": 10741930
+          "optionalPaintedId": 10741930,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9424560,
@@ -46327,7 +46961,9 @@
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
-          "optionalPaintedId": 10741930
+          "optionalPaintedId": 10741930,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9424218,
@@ -46370,7 +47006,9 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724838,
           "optionalDistinctId": 10737053,
-          "optionalPaintedId": 10741927
+          "optionalPaintedId": 10741927,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748055
         },
         {
           "id": 9424192,
@@ -46413,7 +47051,9 @@
           "optionalVanillaItemsPackId": 10716734,
           "optionalDataPackId": 10724838,
           "optionalDistinctId": 10737053,
-          "optionalPaintedId": 10741927
+          "optionalPaintedId": 10741927,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748055
         },
         {
           "id": 9424138,
@@ -46456,7 +47096,9 @@
           "optionalVanillaItemsPackId": 10716734,
           "optionalDataPackId": 10724836,
           "optionalDistinctId": 10737052,
-          "optionalPaintedId": 10741925
+          "optionalPaintedId": 10741925,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748057
         },
         {
           "id": 9424088,
@@ -46500,7 +47142,9 @@
           "optionalVanillaItemsPackId": 10716734,
           "optionalDataPackId": 10724836,
           "optionalDistinctId": 10737052,
-          "optionalPaintedId": 10741925
+          "optionalPaintedId": 10741925,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748057
         },
         {
           "id": 9424046,
@@ -46546,7 +47190,9 @@
           "optionalVanillaItemsPackId": 10716734,
           "optionalDataPackId": 10724836,
           "optionalDistinctId": 10737052,
-          "optionalPaintedId": 10741925
+          "optionalPaintedId": 10741925,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748057
         },
         {
           "id": 9366573,
@@ -46591,7 +47237,9 @@
           "optionalVanillaItemsPackId": 10724189,
           "optionalDataPackId": 10724834,
           "optionalDistinctId": 10737051,
-          "optionalPaintedId": 10741923
+          "optionalPaintedId": 10741923,
+          "glazingNamesPackId": 10748060,
+          "optionalGlazingId": 10748050
         },
         {
           "id": 9365501,
@@ -46634,7 +47282,9 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724838,
           "optionalDistinctId": 10737053,
-          "optionalPaintedId": 10741927
+          "optionalPaintedId": 10741927,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748055
         },
         {
           "id": 9365200,
@@ -46677,7 +47327,9 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724836,
           "optionalDistinctId": 10737052,
-          "optionalPaintedId": 10741925
+          "optionalPaintedId": 10741925,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748057
         },
         {
           "id": 9365118,
@@ -46720,7 +47372,9 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724836,
           "optionalDistinctId": 10737052,
-          "optionalPaintedId": 10741925
+          "optionalPaintedId": 10741925,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748057
         },
         {
           "id": 9364937,
@@ -46763,7 +47417,9 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724838,
           "optionalDistinctId": 10737053,
-          "optionalPaintedId": 10741927
+          "optionalPaintedId": 10741927,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748055
         },
         {
           "id": 9364743,
@@ -46806,7 +47462,9 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724836,
           "optionalDistinctId": 10737052,
-          "optionalPaintedId": 10741925
+          "optionalPaintedId": 10741925,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748057
         },
         {
           "id": 9355282,
@@ -46849,7 +47507,9 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724836,
           "optionalDistinctId": 10737052,
-          "optionalPaintedId": 10741925
+          "optionalPaintedId": 10741925,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748057
         },
         {
           "id": 9355002,
@@ -46892,7 +47552,9 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724836,
           "optionalDistinctId": 10737052,
-          "optionalPaintedId": 10741925
+          "optionalPaintedId": 10741925,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748057
         },
         {
           "id": 9354031,
@@ -46935,7 +47597,9 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724836,
           "optionalDistinctId": 10737052,
-          "optionalPaintedId": 10741925
+          "optionalPaintedId": 10741925,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748057
         },
         {
           "id": 9353723,
@@ -46978,7 +47642,9 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724836,
           "optionalDistinctId": 10737052,
-          "optionalPaintedId": 10741925
+          "optionalPaintedId": 10741925,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748057
         },
         {
           "id": 9350603,
@@ -47021,7 +47687,9 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724838,
           "optionalDistinctId": 10737053,
-          "optionalPaintedId": 10741927
+          "optionalPaintedId": 10741927,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748055
         },
         {
           "id": 9350471,
@@ -47064,7 +47732,9 @@
           "optionalWaterNamesPackId": 9985697,
           "optionalDataPackId": 10724838,
           "optionalDistinctId": 10737053,
-          "optionalPaintedId": 10741927
+          "optionalPaintedId": 10741927,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748055
         },
         {
           "id": 9347322,
@@ -47106,7 +47776,9 @@
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
-          "optionalPaintedId": 10741930
+          "optionalPaintedId": 10741930,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9346881,
@@ -47148,7 +47820,9 @@
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
-          "optionalPaintedId": 10741930
+          "optionalPaintedId": 10741930,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9319150,
@@ -47190,7 +47864,9 @@
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
-          "optionalPaintedId": 10741930
+          "optionalPaintedId": 10741930,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9319128,
@@ -47232,7 +47908,9 @@
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
-          "optionalPaintedId": 10741930
+          "optionalPaintedId": 10741930,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9319112,
@@ -47274,7 +47952,9 @@
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
-          "optionalPaintedId": 10741930
+          "optionalPaintedId": 10741930,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9319105,
@@ -47316,7 +47996,9 @@
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
-          "optionalPaintedId": 10741930
+          "optionalPaintedId": 10741930,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9319090,
@@ -47358,7 +48040,9 @@
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
-          "optionalPaintedId": 10741930
+          "optionalPaintedId": 10741930,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9306658,
@@ -47400,7 +48084,9 @@
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
-          "optionalPaintedId": 10741930
+          "optionalPaintedId": 10741930,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9306605,
@@ -47442,7 +48128,9 @@
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
-          "optionalPaintedId": 10741930
+          "optionalPaintedId": 10741930,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9306512,
@@ -47484,7 +48172,9 @@
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
-          "optionalPaintedId": 10741930
+          "optionalPaintedId": 10741930,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9306448,
@@ -47526,7 +48216,9 @@
           "optionalVanillaItemsPackId": 10715774,
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
-          "optionalPaintedId": 10741930
+          "optionalPaintedId": 10741930,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9206160,
@@ -47569,7 +48261,9 @@
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
           "optionalPaintedId": 10741930,
-          "paintedIconsPackId": 10741988
+          "paintedIconsPackId": 10741988,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9130209,
@@ -47612,7 +48306,9 @@
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
           "optionalPaintedId": 10741930,
-          "paintedIconsPackId": 10741988
+          "paintedIconsPackId": 10741988,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9129820,
@@ -47655,7 +48351,9 @@
           "optionalDataPackId": 10724840,
           "optionalDistinctId": 10737054,
           "optionalPaintedId": 10741930,
-          "paintedIconsPackId": 10741988
+          "paintedIconsPackId": 10741988,
+          "glazingNamesPackId": 10748059,
+          "optionalGlazingId": 10748056
         },
         {
           "id": 9039426,
