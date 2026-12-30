@@ -26,6 +26,47 @@
   window.addEventListener('pageshow', paint);
   paint();
   label.hidden = slider.hidden = false;
+
+  // A game version can have both kinds of Heart. Follow the actual visible JARs.
+  const body = panel.querySelector('.heart-reader-body');
+  const notice = panel.querySelector('[data-heart-context]');
+  const guide = panel.querySelector('.text-link');
+  const base = 'https://wiki.mcmods.esmp.app/mods/cinder-tyrant/';
+  const rows = [...document.querySelectorAll('[data-record][data-heart]')];
+  function context() {
+    const visible = rows.filter(row => !row.hidden);
+    const exact = visible.length === 1 ? visible[0] : null;
+    const id = exact?.id.slice(5);
+    const url = new URL(base);
+    if (exact) {
+      url.search = new URLSearchParams({mc:exact.dataset.game, loader:exact.dataset.loader, file:id});
+    }
+    const equip = visible.some(row => row.dataset.heart === 'equip');
+    body.hidden = !equip;
+    guide.removeAttribute('href');
+    notice.replaceChildren();
+    notice.hidden = false;
+    if (equip) {
+      url.hash = 'heart-odds';
+      guide.href = url.href;
+      notice.hidden = !exact;
+      if (exact) notice.textContent = 'File #' + id + ' supports equipping Hearts.';
+    } else if (visible.length) {
+      notice.append((exact ? 'File #' + id + ' uses' : 'These files use') +
+        ' Hearts for crafting only. Loose Hearts follow ordinary inventory rules when you die.');
+      if (exact) {
+        const link = document.createElement('a');
+        url.hash = 'your-rewards';
+        link.href = url.href;
+        link.textContent = 'Check the recipe for this file';
+        notice.append(' ',link);
+      }
+    } else {
+      notice.textContent = 'Choose a matching mod file to check whether you can equip Hearts.';
+    }
+  }
+  document.querySelector('[data-filters]')?.addEventListener('releasefilter', context);
+  context();
   if (location.hash === '#heart-row') panel.open = true;
   window.addEventListener('hashchange', () => {
     if (location.hash === '#heart-row') panel.open = true;

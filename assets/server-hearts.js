@@ -38,7 +38,7 @@
     end.disabled = keep.checked;
     end.hidden = hint.hidden = keep.checked;
     start.setAttribute('aria-valuetext', n + (n === 1 ? ' Heart' : ' Hearts'));
-    title.textContent = selected + ' kept · ' + (n - selected) + ' dropped';
+    title.textContent = selected + ' kept · ' + (n - selected) + ' removed from your row';
     chance.textContent = keep.checked ? 'All Hearts stay equipped' : label + ' chance';
     end.setAttribute('aria-valuetext', title.textContent + ', ' + chance.textContent);
     plot.replaceChildren(...odds.map((probability, k) => {

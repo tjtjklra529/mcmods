@@ -14,7 +14,7 @@ const files = JSON.parse(read('catalog.json')).projects.find(p=>p.id === 1762839
 const data = JSON.parse(read('install/index.html').split('id="plan-data">')[1].split('</script>')[0]);
 const equip = files.filter(f=>data.cinder[f.id]?.[0]==='equip');
 const legacy = files.filter(f=>data.cinder[f.id] && data.cinder[f.id][0]!=='equip');
-assert.deepEqual([files.length,equip.length,legacy.length],[153,35,104]);
+assert.deepEqual([files.length,equip.length,legacy.length],[164,35,104]);
 assert.equal(digest('assets/cinder-heart.png'),'cf9281f519315a638d15ce8ffb40652d7944a16af71b28fb53613cd9ed1ca0cc');
 for (const p of JSON.parse(read('catalog.json')).projects) {
   if (p.id !== 1762839) assert(!read('projects/'+p.slug+'/index.html').includes('heart-reader.'));
@@ -87,6 +87,14 @@ async function run(){
       check(list.filter(x=>x.gameVersions.includes(game)&&x.loaders.includes(loader)));
       change({q:'#'+f.id});
       check([f]);
+      const notice=one('[data-heart-context]');
+      const equipFile=use==='equip';
+      assert.equal(one('.heart-reader-body').hidden,!equipFile);
+      assert(notice.textContent.includes('#'+f.id));
+      const link=equipFile?one('.heart-reader-body .text-link'):notice.querySelector('a');
+      const target=new URL(link.href);
+      assert.equal(target.hash,equipFile?'#heart-odds':'#your-rewards');
+      assert.deepEqual([...target.searchParams],[['mc',game],['loader',loader],['file',String(f.id)]]);
     }
   }
   change({q:'',game:'1.21.8',loader:'Fabric',heart:'equip'});

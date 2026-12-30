@@ -10,7 +10,7 @@ const plugins = releases.filter(f => f.role === 'Primary');
 const games = [...new Set(plugins.flatMap(f=>f.gameVersions))];
 const sorted = set => [...set].map(Number).sort((a,b)=>a-b);
 const tested = plugins.filter(f=>Object.keys(rules[f.id].paper).length);
-assert.deepEqual([releases.length,plugins.length,games.length,tested.length],[116,45,16,10]);
+assert.deepEqual([releases.length,plugins.length,games.length,tested.length],[117,45,16,10]);
 assert.deepEqual(sorted(Object.keys(rules)),sorted(plugins.map(f=>f.id)));
 assert.deepEqual(sorted(tested.map(f=>f.id)),sorted(plugins.filter(f=>f.filename.includes('-0.0.5-') && f.loaders.includes('Paper')).map(f=>f.id)));
 const url = 'https://mcmods.esmp.app/projects/cinder-tyrant-server-edition/';
@@ -96,7 +96,7 @@ const expected = new Intl.NumberFormat('en',{style:'percent',maximumFractionDigi
 const chance=()=>find('[data-probability]').textContent;
 const result=()=>find('[data-result]').textContent;
 const check=(n,k,p)=>{
-  assert.equal(result(),k+' kept · '+(n-k)+' dropped');
+  assert.equal(result(),k+' kept · '+(n-k)+' removed from your row');
   assert.equal(chance(),(p<0.0001?'Less than 0.01%':expected.format(p))+' chance');
   assert.equal(all('.odds-bars span').length,n+1);
   assert(all('.odds-bars span')[k].hasAttribute('data-selected'));
@@ -123,16 +123,16 @@ for(let n=1;n<=128;n++){
   }
   keep.click();
   assert(end.hidden&&end.disabled);
-  assert.equal(result(),n+' kept · 0 dropped');
+  assert.equal(result(),n+' kept · 0 removed from your row');
   assert.equal(chance(),'All Hearts stay equipped');
   keep.click();
   assert(!end.hidden&&!end.disabled);
 }
 keep.click();
 clickTrial(47);
-assert.equal(result(),'47 kept · 81 dropped');
+assert.equal(result(),'47 kept · 81 removed from your row');
 clickTrial(42);
-assert.equal(result(),'42 kept · 86 dropped');
+assert.equal(result(),'42 kept · 86 removed from your row');
 assert.equal(start.value,'128');
 assert.equal(keep.checked,false);
 w.close();
