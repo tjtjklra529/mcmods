@@ -1,0 +1,17 @@
+/* Show the warning beside the matching file after a shared link or exact search.
+   Leave the existing summary above a long list, without repeating it on every row. */
+.file [data-file-shulker] {
+  display: none;
+  padding: .6rem .8rem;
+  margin: .55rem 0;
+  border-left: .23rem solid var(--copper);
+  background: var(--card);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.file:target [data-file-shulker] { display: block; }
+@supports selector(:has(*)) {
+  .files:not(:has(> .file:not([hidden]) ~ .file:not([hidden]))) > .file:not([hidden]) [data-file-shulker] {
+    display: block;
+  }
+}

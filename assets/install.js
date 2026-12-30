@@ -1732,6 +1732,7 @@
   }
   function previewMatch() {
     const action = $('find-apply'), files = $('find-files'), change = $('find-change');
+    for (const old of $('find-options').querySelectorAll('[data-find-dyes]')) old.remove();
     const match = chosenMatch();
     action.disabled = !match;
     action.textContent = 'Use this setup';
@@ -1755,6 +1756,19 @@
       replaced.map(k => projects[k].name.replace(/^Grand Workshop:? /,'')))+'. You can leave out the separate files.';
     if (removed.length) change.textContent += (replaced.length ? ' ' : '') +
       'This would remove '+removed.map(k => projects[k].name).join(' + ')+' from your plan.';
+    // The setup finder previews a draft. Its version can differ from the
+    // current checklist, so resolve warnings against the preview's own IDs.
+    for (const info of shulkerAdvice(data, mods.map(mod => mod.id))) {
+      const row = document.createElement('p');
+      row.className = 'warning';
+      row.dataset.findDyes = info.kind;
+      row.setAttribute('role','status');
+      node(row, 'strong', info.title + ' · ');
+      row.append(info.message + ' ');
+      const query = new URLSearchParams({mc:version,loader:platform});
+      link(row, 'Dye guide', projects[info.key].guide + '?' + query + '#shulker-boxes-and-dyes');
+      action.before(row);
+    }
     action.textContent = 'Use '+platform+' '+version;
   }
   function planURL() {
@@ -1913,6 +1927,31 @@
       urls.push(guide);
     }
     return urls;
+  }
+  // Optional entries and disabled or renamed JARs are not necessarily active.
+  // Show the conditional case only when the ordinary active-file check missed it.
+  function pendingDyes(parent, all, active, optional) {
+    const shown = new Set(shulkerAdvice(data, active).map(info => info.kind));
+    // Loader mismatches remain incompatible. A warning about files already
+    // present must never turn them into a suggested installation.
+    const risk = data.shulkerAdvice;
+    if (!shown.has('pair') && Object.entries(risk.crossLoader).some(([game, carry]) =>
+        carry.some(id => all.has(id)) && risk.versions[game][1].some(id => all.has(id)))) {
+      const row = node(parent, 'p', '', 'warning');
+      row.dataset.pendingDyes = 'mixed';
+      node(row, 'strong', 'Carry & Quarry with IDEAS Workshop · ');
+      row.append(risk.unsupported + ' ');
+      link(row, 'Dye guide', projects['carry-quarry'].guide + '#shulker-boxes-and-dyes');
+      shown.add('pair');
+    }
+    for (const info of shulkerAdvice(data, all)) {
+      if (shown.has(info.kind)) continue;
+      const row = node(parent, 'p', '', 'warning');
+      row.dataset.pendingDyes = info.kind;
+      node(row, 'strong', optional ? 'If you enable these files · ' : 'Before enabling these files · ');
+      row.append(info.title + '. ' + info.message + ' ');
+      link(row, 'Dye guide', projects[info.key].guide + '#shulker-boxes-and-dyes');
+    }
   }
   function showShulkerAdvice(parent, ids, mods) {
     const urls = [];
@@ -2807,6 +2846,7 @@
     showAshes(host, found);
     showCarryUpgrade(host, found);
     showShulkerAdvice(host, ready);
+    pendingDyes(host, found, ready, false);
     showItemAdvice(host, found);
     showWorktableNames(host, found);
     showWorkshopTips(host, found, 'Workshop tips for your files', !(canPlan && targets.length && !invalid));
@@ -3078,6 +3118,9 @@
       showAshes(results, new Set(found.map(f => f.id)));
       showCarryUpgrade(results, required);
       showShulkerAdvice(results, required);
+      const allIds = new Set(found.map(f => f.id));
+      for (const entry of scan.included || []) if (entry.nameIssue) allIds.add(entry.id);
+      pendingDyes(results, allIds, required, true);
       showItemAdvice(results, required);
       showWorktableNames(results, required);
       warnAboutLibraries(results, required, pair);

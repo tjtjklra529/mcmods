@@ -126,6 +126,9 @@
         add(safety.upgrade,'Check a legacy backup','/cargo/');
       if (groups.some(group=>Object.values(safety.shulker.versions).some(pair=>pair.every(files=>files.some(n=>group.has(n))))))
         add(safety.shulker.pair,'Dye guide','https://wiki.mcmods.esmp.app/mods/carry-quarry/#shulker-boxes-and-dyes');
+      else if (groups.some(group => Object.entries(safety.shulker.crossLoader).some(([game,carry]) =>
+        carry.some(n => group.has(n)) && safety.shulker.versions[game][1].some(n => group.has(n)))))
+        add(safety.shulker.unsupported,'Dye guide','https://wiki.mcmods.esmp.app/mods/carry-quarry/#shulker-boxes-and-dyes');
       if (ids.has(9030711))
         add(safety.shulker.snapshot,'Dye guide','https://wiki.mcmods.esmp.app/mods/ideas-workshop/#shulker-boxes-and-dyes');
       for(const rule of safety.items)

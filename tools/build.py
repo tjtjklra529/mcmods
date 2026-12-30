@@ -149,6 +149,9 @@ def page(title, summary, route, body, home=False, preview=None, extra_head=""):
     if not preview:
         preview = DISCOVERY.get(route)
     share = ""
+    if 'data-file-shulker="' in body:
+        guard = hashlib.sha256((ROOT / "assets/dye-safety.css").read_bytes()).hexdigest()[:12]
+        extra_head += f'<link rel="stylesheet" href="/assets/dye-safety.css?v={guard}">'
     if home or '<li class="file" id="file-' in body:
         share = ('<link rel="stylesheet" href="/assets/share-file.css?v='
                  + hashlib.sha256((ROOT / "assets/share-file.css").read_bytes()).hexdigest()[:12]
@@ -1585,6 +1588,20 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             if (any(r["id"] == 306612 and r["type"] == "RequiredDependency" for r in f["publicOfficialDependencyRelations"])
                     and {"modId":306612, "relationType":3} in f["publicDistributionRelations"]):
                 requires += '<p>CurseForge lists Fabric API as required for Complete.</p>'
+    # File links bypass the project introduction. Use the same ID groups as
+    # the install checker and keep the Snapshot 6 crafting issue separate.
+    if role == "Primary" and file_owner["slug"] in ("carry-quarry", "ideas-workshop"):
+        for version, pair in SHULKER_ADVICE["versions"].items():
+            if any(f["id"] in ids for ids in pair):
+                url_guide = f'{WIKI}/mods/{file_owner["slug"]}/?mc={version}&amp;loader=Fabric#shulker-boxes-and-dyes'
+                requires += (f'<p class="requirements" data-file-shulker="{f["id"]}"><strong>Using Carry &amp; Quarry with IDEAS Workshop?</strong> '
+                             f'{h(SHULKER_ADVICE["pair"])} <a href="{url_guide}">Dye guide</a></p>')
+                break
+            if f["id"] in SHULKER_ADVICE["crossLoader"].get(version, []):
+                assert file_owner["slug"] == "carry-quarry" and "Fabric" not in loaders and games == [version]
+                requires += (f'<p class="requirements" data-file-shulker="{f["id"]}"><strong>Using a Fabric IDEAS Workshop file?</strong> '
+                             f'{h(SHULKER_ADVICE["unsupported"])} <a href="{WIKI}/mods/carry-quarry/#shulker-boxes-and-dyes">Dye guide</a></p>')
+                break
     if f["id"] == 9030711:
         requires += (f'<p class="requirements" data-shulker-advice="snapshot"><strong>Before crafting</strong> · '
                      f'{h(SHULKER_ADVICE["snapshot"])} <a href="{WIKI}/mods/ideas-workshop/#shulker-boxes-and-dyes">Dye guide</a></p>')
@@ -2814,6 +2831,13 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
 
 # Reviewed Fabric downloads only. Recheck replacements before adding their IDs.
 SHULKER_ADVICE = {
+    # Evidence-only matches. Do not feed these IDs to the Fabric setup finder.
+    "crossLoader": {
+        "1.20.1": [9966492, 9973248],
+        "1.21": [10265204],
+        "1.21.1": [9974261, 10023626],
+    },
+    "unsupported": "These files target different loaders. Keep them separate. If both mods are already loaded, use vanilla dyes on placed shulker boxes. Extra IDEAS dyes can put the contents at risk.",
     "pair": "Use vanilla dyes on placed shulker boxes. An extra IDEAS dye can cause an error and put the contents at risk.",
     "snapshot": "Empty a plain shulker box before dyeing it in the crafting grid. This beta’s recipe makes a fresh box without the contents.",
     "versions": {
