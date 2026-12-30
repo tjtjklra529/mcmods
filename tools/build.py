@@ -204,7 +204,7 @@ def natural(value):
 
 def version_pairs(file):
     if "staticPlatforms" in file:
-        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and file.get("fireboxDoors"))) or "testedPlatforms" in file:
+        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("storageBlocks")))) or "testedPlatforms" in file:
             raise ValueError(f'Check static platform evidence on {file["id"]}')
         return file["staticPlatforms"]
     if file.get("waterNames"):
@@ -463,6 +463,11 @@ LAMP_PACK_GUIDE = WIKI + "/mods/grand-workshop-signalworks/#lamp-bench"
 BLUEPRINT_GUIDE = WIKI + "/mods/grand-workshop/#workshop-blueprints"
 LIMESTONE_GUIDE = WIKI + "/mods/carry-quarry/#limestone-restoration"
 PIGMENTS_GUIDE = WIKI + "/mods/carry-quarry/#quarry-pigments"
+MASONRY_GUIDE = WIKI + "/mods/more-ores-more-fun/#storage-blocks"
+MASONRY_HINT = ("Craft magnetite, onyx and pyrite slabs, stairs and walls with storage blocks. "
+                "Get two slabs back from 39 kinds of double slab, including Moon Rock. "
+                "The world host backs up the save, puts the closed ZIP in the world’s datapacks/ folder and reopens the world. "
+                "Joining players skip this ZIP. Checked offline. In-game behavior is untested.")
 INK_GUIDE = WIKI + "/mods/ideas-workshop/#ink-and-wool"
 INK_HINT = ("Keep the compact square for a crafting table. Put four matching planks in the corners for chiseled wood. "
             "Use two black dyes and two water buckets for two ink sacs, or one of each for black water. "
@@ -1000,7 +1005,7 @@ def outfit_guide(project, file):
 
 
 def expedition_guide(project, file):
-    if project["id"] != 1699926 or file["role"] == "Source":
+    if project["id"] != 1699926 or file["role"] == "Source" or file.get("storageBlocks") or file.get("masonryFixes"):
         return ""
     key = str(file["id"])
     pin = {k: file[k] for k in ("role", "loaders", "channel")}
@@ -1687,6 +1692,10 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         search += " obsidian background"
     if f.get("inkAndWool"):
         search += " ink wool ink sacs chiseled wood"
+    if f.get("storageBlocks"):
+        search += " storage blocks alloys slabs stairs walls"
+    if f.get("masonryFixes"):
+        search += " storage blocks magnetite pyrite onyx stairs walls double slabs moon rock"
     filter_pairs = download_filter_pairs(f)
     if f.get("serverPlugins"):
         loaders = sorted({loader for _, loader in filter_pairs}, key=natural)
@@ -1801,6 +1810,13 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         lamp_link = LAMP_PACK_GUIDE.replace("#","?"+urlencode(params)+"#")
         pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Signalworks Lamp Plans</a> · '
                       f'Optional world data pack for Signalworks with Core. <a href="{h(lamp_link)}">Setup and lamp layouts</a></p>')
+    elif file_owner["id"] == 1699926 and (data_id := f.get("optionalDataPackId")):
+        owner, world_pack = file_index[data_id]
+        assert owner["id"] == 1699926 and world_pack["role"] == "Data pack" and world_pack["masonryFixes"]
+        assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
+        assert f["id"] in {world_pack["parentId"], *world_pack["compatibleModFileIds"]}
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Masonry Fixes</a> · Optional world data pack for the host. '
+                      'Corrects nine recipes and 39 double slab drops.</p>')
     elif file_owner["id"] == 1699936 and (data_id := f.get("optionalDataPackId")):
         owner, world_pack = file_index[data_id]
         assert owner["id"] == 1699936 and world_pack["role"] == "Data pack" and world_pack["inkAndWool"]
@@ -1849,6 +1865,14 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                       '<code>datapacks/</code> folder. Joining players skip this ZIP. '
                       f'CurseForge lists {h(listed)}. We checked the files offline. In-game recipes are untested. '
                       f'<a href="{LAMP_PACK_GUIDE}">Choose a Signalworks file and view layouts</a></p>')
+    elif role == "Data pack" and file_owner["id"] == 1699926:
+        assert f["masonryFixes"]
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        pack_link += (f'<p>{h(MASONRY_HINT)}</p><p>Keep More Ores More Fun installed. The stonecutter already uses storage blocks. '
+                      'This ZIP leaves the four stairs to three blocks recipes unchanged. '
+                      'CurseForge lists Fabric 1.20.1. The files match both Fabric releases and Quilt 1.20.1. '
+                      f'<a href="{MASONRY_GUIDE}">Recipes, drops and host setup</a></p>')
     elif role == "Data pack" and file_owner["id"] == 1699936:
         assert f["inkAndWool"]
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
@@ -1945,6 +1969,21 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                       'How to enable the pack</a></p>')
     elif file_owner["id"] == 1700306 and role == "Primary":
         pack_link += worktable_note(f["id"])
+    if storage_id := f.get("optionalStoragePackId"):
+        _, art = file_index[storage_id]
+        assert art["storageBlocks"] and f["id"] in [art["parentId"], *art["compatibleModFileIds"]]
+        assert [games[0],loaders[0]] in art["staticPlatforms"]
+        pack_link += (f'<p><a href="{url(art["downloadUrl"])}">Cut Blocks</a> · Optional artwork for storage blocks, slabs, stairs and walls. '
+                      f'<a href="{WIKI}/mods/more-ores-more-fun/#storage-blocks">Preview and material costs</a></p>')
+    if f.get("storageBlocks"):
+        compatibility = ""
+        pack_link += ('<p>New 16×16 textures for 43 minerals and six alloys, including storage blocks, slabs, stairs and walls. '
+                      'Ore Shapes covers the ores. Use either pack or both.</p>'
+                      '<p>Keep More Ores More Fun installed. Put the intact ZIP in the client’s <code>resourcepacks/</code> folder '
+                      'and enable it above the mod resources in Options → Resource Packs.</p>'
+                      '<p>CurseForge lists Fabric 1.20.1. The files match both published Fabric builds and Quilt 1.20.1. '
+                      'In-game appearance is untested. '
+                      f'<a href="{WIKI}/mods/more-ores-more-fun/#storage-blocks">See the blocks and count materials</a></p>')
     if ore_pack_id := f.get("optionalOreShapesPackId"):
         _, artwork = file_index[ore_pack_id]
         assert f["id"] in [artwork["parentId"], *artwork.get("compatibleModFileIds", [])]

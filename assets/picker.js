@@ -91,6 +91,9 @@
       help.textContent = 'Put the ZIP in your client’s resourcepacks folder and enable it in Options.';
       if (file.optionalHint) help.textContent += ' ' + file.optionalHint;
       details.append(summary, linkList(file.optional, 'pick-extras'), help);
+      if (file.storageGuide) {
+        details.append(linkList([['See the blocks and count materials',file.storageGuide]], 'pick-storage'));
+      }
       if (file.bottleGuide) {
         details.append(linkList([['Bottles and dyes for this file',file.bottleGuide]], 'pick-bottles'));
       }

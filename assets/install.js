@@ -1113,9 +1113,11 @@
   }
 
   function worldGuideLabel(pack) {
+    if (pack.project === 1699926) return 'Storage block guide';
     return pack.project === 1762839 ? 'Advancement and setup' : 'Setup and recipes';
   }
   function worldMod(pack) {
+    if (pack.project === 1699926) return 'More Ores More Fun';
     if (pack.project === 1699936) return 'IDEAS Workshop';
     if (pack.project === 1762839) return 'Cinder Tyrant';
     if (pack.project === 1700328) return 'standalone Signalworks';
@@ -2170,13 +2172,13 @@
     for (const mod of mods) {
       const packs = Object.values(data.dataPacks).filter(pack => pack.companions.includes(mod.id));
       for (const world of packs) {
-        const guide = new URL(world.project===1699936 ? world.guide : planGuide(world.guide,mods));
+        const guide = new URL(world.project===1699936 || world.project===1699926 ? world.guide : planGuide(world.guide,mods));
         if (world.project === 1700328) {
           const pair = lampPair(data,world,new Set(mods.map(m => m.id)));
           if (!pair) continue;
           guide.search = new URLSearchParams({mc:game.value,loader:loader.value,edition:'standalone',
             lampFile:pair.mod,lampCore:pair.core,lampPlans:1});
-        } else guide.searchParams.set('file',mod.id);
+        } else if (world.project!==1699926) guide.searchParams.set('file',mod.id);
         showWorldPack(world, guide, server);
         count++;
       }
@@ -2184,7 +2186,7 @@
     return count;
   }
   function showWorldPack(world, guide, server) {
-    const hint = server && (world.project === 1762839 || world.project === 1699936)
+    const hint = server && (world.project === 1762839 || world.project === 1699936 || world.project === 1699926)
       ? world.hint.replace('The world host', 'The server administrator')
       : server
       ? 'The administrator puts one matching ZIP, still closed, in the server world’s datapacks/ folder. ' +
@@ -2296,6 +2298,10 @@
       const extra = data.extras[n];
       const pairedEgg = extra.slot === 'emberEggPackId' && optional.includes(9972876);
       const note = (extra.hint || '') + (pairedEgg ? ' Cinder Relic Outlines can go above or below it.' : '');
+      if (extra.storageGuide) {
+        row(n,extra.name,extra.url,note,extra.details,extra.storageGuide,true);
+        continue;
+      }
       const bottleFile = selectedIds.find(i => extra.bottleRoutes?.[i]);
       if (bottleFile) {
         row(n,extra.name,extra.url,note,extra.details,extra.bottleRoutes[bottleFile],true);
@@ -2452,7 +2458,7 @@
         [...(mods || [])].filter(id => data.cinder[id]).length > 1);
       if (first.project===1699936 && !ambiguous && matches.length===1) {
         guide.searchParams.set('file',matches[0]);
-      } else if (pairs?.length === 1 && !ambiguous) {
+      } else if (first.project!==1699926 && pairs?.length === 1 && !ambiguous) {
         const [game,loader] = pairs[0].split('|');
         guide.searchParams.set('mc',game);
         guide.searchParams.set('loader',loader);

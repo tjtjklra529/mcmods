@@ -54,7 +54,7 @@ def data_packs(projects, site):
                 raise ValueError(f"Check the pigment pack for #{i}")
             packs[pigment].add(i)
         if target := f.get("optionalDataPackId"):
-            if (p["id"] not in (1720494,WORKSHOP,1700328,1762839,1699936) or f["role"] != "Primary" or i in (9025143,10265931,10249208)
+            if (p["id"] not in (1720494,WORKSHOP,1700328,1762839,1699936,1699926) or f["role"] != "Primary" or i in (9025143,10265931,10249208)
                     or p["id"] == WORKSHOP and f.get("edition") != "Complete"):
                 raise ValueError(f"Check the world pack input for #{i}")
             packs[target].add(i)
@@ -66,16 +66,22 @@ def data_packs(projects, site):
         blueprints = owner["id"] == WORKSHOP
         lamps = owner["id"] == 1700328
         pigments = owner["id"] == 1720494 and bool(pack.get("quarryPigments"))
+        masonry = owner["id"] == 1699926
+        if masonry and (ids!={8904791,8909876,10003144} or parent!=8909876 or pack["role"]!="Data pack"
+                        or pack["environments"]!=["Server"] or pack["curseForgeLoaders"]!=["Fabric"]
+                        or pack["masonryFixes"]!="1.20.1" or combos!={("1.20.1","Fabric"),("1.20.1","Quilt")}):
+            raise ValueError(f"Check the supported Masonry Fixes builds for #{n}")
         ink = owner["id"] == 1699936
         if ink and (ids & {9030711,9039426} or any(records[i][1]["loaders"] != ["Fabric"] for i in ids)):
             raise ValueError(f"Check the supported IDEAS builds for #{n}")
         ashes = owner["id"] == 1762839
         if ashes and any(records[i][1]["loaders"] != ["Fabric"] for i in ids):
             raise ValueError(f"Check the Fabric file list for #{n}")
-        key = ("inkAndWool" if ink else "ashesBackground" if ashes else "signalworksLampPlans" if lamps else "workshopBlueprints" if blueprints
+        key = ("masonryFixes" if masonry else "inkAndWool" if ink else "ashesBackground" if ashes else "signalworksLampPlans" if lamps else "workshopBlueprints" if blueprints
                else "quarryPigments" if pigments else "limestoneRestoration")
         slot = "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
         title, section = {
+            "masonryFixes": ("Masonry Fixes","MASONRY_GUIDE"),
             "inkAndWool": ("IDEAS Recipe Fixes","INK_GUIDE"),
             "ashesBackground": ("Ashes to Ashes", "ASHES_GUIDE"),
             "signalworksLampPlans": ("Signalworks Lamp Plans", "LAMP_PACK_GUIDE"),
@@ -85,7 +91,7 @@ def data_packs(projects, site):
         }[key]
         if any(records[i][1].get(slot) != n for i in ids):
             raise ValueError(f"Check the exact {title} file IDs")
-        if (owner["id"] not in (1720494,WORKSHOP,1700328,1762839,1699936) or pack["channel"] != "Release" or not pack.get(key)
+        if (owner["id"] not in (1720494,WORKSHOP,1700328,1762839,1699936,1699926) or pack["channel"] != "Release" or not pack.get(key)
                 or any(records[i][0]["id"] != owner["id"] for i in ids)
                 or (blueprints and pack.get("edition") != "Complete")
                 or ids != {parent, *pack["compatibleModFileIds"]} or pack["dependencies"]
@@ -99,7 +105,7 @@ def data_packs(projects, site):
             platforms=pack["staticPlatforms"], companions=sorted(ids), group=pack[key],
             url=checked(pack["downloadUrl"],n,"download"), details=checked(pack["pageUrl"],n,"files"),
             title=title, guide=site[section], bytes=pack["bytes"], sha256=pack["sha256"],
-            hint=site["INK_HINT"] if ink else site["ASHES_HINT"] if ashes else
+            hint=site["MASONRY_HINT"] if masonry else site["INK_HINT"] if ink else site["ASHES_HINT"] if ashes else
                  (site["PIGMENTS_RECIPES"] + " The world host puts one matching Quarry Pigments ZIP, still closed, "
                   "in the world’s datapacks/ folder. Joining players skip this ZIP. Limestone Restoration is separate. "
                   "File checks only. In-game recipes are untested.") if pigments else
@@ -225,10 +231,10 @@ def manifest(projects, site):
 
 
 def client_builds(data, projects):
-    """Keep side decisions tied to the exact 311 mods, 58 libraries and 31 packs reviewed."""
+    """Keep side decisions tied to the exact 311 mods, 58 libraries and 32 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "09dc65a8661fd6ad58e8fc436c0944c9710c18a909fe29f13ceef11ddb5256e7":
+    if hashlib.sha256(content).hexdigest() != "14642e843909d6d316bdb8ecf793419d174f6974965461b95a46abfe251f5138":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -310,6 +316,20 @@ def add_pack_context(data, projects):
                        or not set(games).intersection(files[mod]["gameVersions"]) for mod in linked[n])):
             raise ValueError(f"Check companion mod links and Minecraft versions for resource pack {n}")
         extra.update(games=games, companions=sorted(linked[n]), slot=slots[0])
+        if art := pack.get("storageBlocks"):
+            targets = {8904791,8909876,10003144}
+            if (parent!=8909876 or owners[n]!=1699926 or slots!=["optionalStoragePackId"]
+                    or linked[n]!=targets or targets!={parent,*pack["compatibleModFileIds"]}
+                    or games!=["1.20.1"] or pack["environments"]!=["Client"]
+                    or pack["curseForgeLoaders"]!=["Fabric"] or "testedPlatforms" in pack
+                    or any(files[i]["gameVersions"]!=games or owners[i]!=owners[n] for i in targets)
+                    or pack["staticPlatforms"]!=[["1.20.1","Fabric"],["1.20.1","Quilt"]]
+                    or art!=dict(blocks=49,alloys=6,textures=487,models=0,packFormat=15)):
+                raise ValueError(f"Check Cut Blocks releases for {n}")
+            extra["hint"] = ("Cut Blocks changes the 49 storage blocks, slabs, stairs and walls. Ore Shapes changes the ores. "
+                             "Use either or both. Enable your ZIPs above the mod in Resource Packs. "
+                             "Cut Blocks was checked offline. In-game appearance is untested.")
+            extra["storageGuide"] = "https://wiki.mcmods.esmp.app/mods/more-ores-more-fun/#storage-blocks"
         if group := pack.get("fireboxDoors"):
             known = {"1.19.2":9972749,"1.20.1-26.3":9967047}
             eligible = {int(i) for i in pack["fireboxRoutes"]}
@@ -491,7 +511,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != '25581d8e39df2fb7e80957f4f83d516a6a3b2706b2182273bb69b48b402186b0':
+    if hashlib.sha256(version).hexdigest() != '53a0be180faca38fc83bb4e28f6bd6efaea1467e9b32bb0cad8e3bfc69b22d6f':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
@@ -736,7 +756,7 @@ def build(projects, site):
     data = manifest(projects, site)
     data["dataPacks"] = data_packs(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "6ffe6e328348805c4169c61713d4915ae78de06c20f47928d594c16131b0638f":
+    if hashlib.sha256(pins).hexdigest() != "7ad3777929814d7cb5e961c4aa2e2401a031c249b8b81c295a29abf622d29570":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):

@@ -127,6 +127,11 @@ def choices(projects, index, env, install):
                     item["server"] = server_id
                 elif extras := optional_packs(file, game, platform, index, install):
                     item["optional"] = extras
+                    if storage := file.get("optionalStoragePackId"):
+                        extra = install["extras"][storage]
+                        assert [extra["name"],extra["url"]] in extras
+                        item["storageGuide"] = extra["storageGuide"]
+                        item["optionalHint"] = extra["hint"]
                     if bottles := file.get("optionalVanillaItemsPackId"):
                         extra = install["extras"][bottles]
                         assert [extra["name"],extra["url"]] in extras
@@ -152,6 +157,8 @@ def choices(projects, index, env, install):
                     if [game, platform] not in info["platforms"]:
                         raise ValueError(f"Check the data pack on #{file['id']}")
                     option = {key: info[key] for key in ("name", "url", "details", "hint", "title")}
+                    if info["project"] == 1699926:
+                        option["setup"] = info["guide"]
                     if info["project"] == 1699936:
                         option["setup"] = info["guide"].replace("#", f'?file={file["id"]}#')
                     if info["project"] == 1762839:

@@ -27,8 +27,8 @@ for (const [file, pack] of Object.entries(data.extras)) {
     links++;
   }
 }
-assert.equal(Object.keys(data.extras).length, 31);
-assert.equal(links, 321);
+assert.equal(Object.keys(data.extras).length, 32);
+assert.equal(links, 324);
 for (const pack of [9969375,9978051,9982455]) {
   assert.deepEqual(data.extras[pack].companions, pack===9982455 ? [9854569,9969179] : [9969179]);
   assert.deepEqual(warnings([9969179,pack], '1.19.2'), []);
@@ -138,7 +138,7 @@ async function exercise() {
   assert.deepEqual(errors,[]);
   w.close();
 }
-exercise().then(() => console.log('Pack checks passed', {packs:31,links})).catch(e => {
+exercise().then(() => console.log('Pack checks passed', {packs:32,links})).catch(e => {
   console.error(e);
   process.exitCode = 1;
 });
