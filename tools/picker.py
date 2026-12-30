@@ -113,6 +113,14 @@ def choices(projects, index, env, install):
                     item["server"] = server_id
                 elif extras := optional_packs(file, game, platform, index, install):
                     item["optional"] = extras
+                    if bottles := file.get("optionalVanillaItemsPackId"):
+                        extra = install["extras"][bottles]
+                        assert [extra["name"],extra["url"]] in extras
+                        item["bottleGuide"] = extra["bottleRoutes"][str(file["id"])]
+                        item["optionalHint"] = extra["hint"]
+                        if water_id := file.get("optionalWaterNamesPackId"):
+                            if file["id"] in install["extras"][water_id]["staticIds"]:
+                                item["optionalHint"] += " Colored Water Names matches 24 missing English block names in this file. Checked offline."
                     if doors := file.get("fireboxDoorsPackId"):
                         extra = install["extras"][doors]
                         assert [extra["name"],extra["url"]] in extras

@@ -10,7 +10,7 @@ const html = read('install/index.html');
 const data = JSON.parse(html.split('id="plan-data">')[1].split('</script>')[0]);
 const {index, pins, sizes} = catalog(data);
 const report = ids => review(data,index,ids);
-assert.equal(index.size,615);
+assert.equal(index.size,616);
 const primaries = [...index.keys()].filter(id => index.get(id).pairs);
 assert.equal(primaries.length,527);
 for (const id of index.keys()) {

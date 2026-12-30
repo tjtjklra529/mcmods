@@ -2289,6 +2289,15 @@
       const extra = data.extras[n];
       const pairedEgg = extra.slot === 'emberEggPackId' && optional.includes(9972876);
       const note = (extra.hint || '') + (pairedEgg ? ' Cinder Relic Outlines can go above or below it.' : '');
+      const bottleFile = selectedIds.find(i => extra.bottleRoutes?.[i]);
+      if (bottleFile) {
+        row(n,extra.name,extra.url,note,extra.details,extra.bottleRoutes[bottleFile],true);
+        continue;
+      }
+      if (selectedIds.some(i => extra.staticIds?.includes(i))) {
+        row(n,extra.name,extra.url,'Adds 24 English colored water block names. Checked offline for this file. Enable in Resource Packs and select English (US).',extra.details,null,true);
+        continue;
+      }
       const doorFile = selectedIds.find(i => extra.fireboxRoutes?.[i]);
       const doorGuide = doorFile ? extra.fireboxRoutes[doorFile] : null;
       row(n,extra.name,extra.url,note,extra.details,doorGuide,true);

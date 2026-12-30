@@ -221,10 +221,10 @@ def manifest(projects, site):
 
 
 def client_builds(data, projects):
-    """Keep side decisions tied to the exact 311 mods, 58 libraries and 30 packs reviewed."""
+    """Keep side decisions tied to the exact 311 mods, 58 libraries and 31 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "e334bf49cd5bbf434f98098945c3ebfb538acbfe8e9f8646106403d74527911a":
+    if hashlib.sha256(content).hexdigest() != "09dc65a8661fd6ad58e8fc436c0944c9710c18a909fe29f13ceef11ddb5256e7":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -333,14 +333,32 @@ def add_pack_context(data, projects):
             extra["hint"] = ("Cracked Ember Egg gives the spawn egg its own icon. Enable it above Fabric Mods "
                              "and other egg artwork in Resource Packs. CurseForge lists " + ", ".join(listed)
                              + ". File checks only. In-game appearance is untested.")
+        if water := pack.get("waterNames"):
+            static = water["staticProfiles"]
+            tested = water["profiles"]
+            assert set(games)==set(tested)|{v["game"] for v in static.values()}
+            assert linked[n]=={row["fileId"] for row in tested.values()}|set(map(int,static))
+            assert n==9985697 and len(tested)==9 and len(static)==15
+            assert set(map(tuple,pack["testedPlatforms"]))=={(game,"Fabric") for game in tested}
+            assert all(files[int(i)]["gameVersions"]==[row["game"]] and files[int(i)]["loaders"]==["Fabric"]
+                       and row["reference"] in linked[n] and row["missingBlocks"]==24 for i,row in static.items())
+            extra["staticIds"]=sorted(map(int,static))
         if profiles := pack.get("staticItemProfiles"):
             listed, = files[parent]["gameVersions"]
             if ("testedPlatforms" in pack or pack["curseForgeGameVersions"] != [listed]
-                    or set(profiles) != set(games) or {r["fileId"] for r in profiles.values()} != linked[n]
+                    or set(profiles) != set(games) or {i for r in profiles.values() for i in [r["fileId"],*r.get("archiveFileIds",[])]} != linked[n]
+                    or linked[n] != {parent,*pack["compatibleModFileIds"]} or owners[n]!=1699936 or slots!=["optionalVanillaItemsPackId"]
+                    or any(files[i]["gameVersions"] != [game] or files[i]["loaders"] != ["Fabric"] or owners[i]!=owners[n]
+                           for game, r in profiles.items() for i in r.get("archiveFileIds",[]))
                     or any(files[row["fileId"]]["gameVersions"] != [game] for game, row in profiles.items())):
                 raise ValueError(f"Check item artwork for {n}")
             extra["hint"] = (f"CurseForge lists {listed}. We checked the item files for these versions offline. "
                              "In-game appearance is untested. Enable the ZIP above other IDEAS artwork in Resource Packs.")
+            extra["bottleRoutes"]={str(row["fileId"]):"https://wiki.mcmods.esmp.app/mods/ideas-workshop/?file="+str(row["fileId"])+"#bottle-and-dye-picker"
+                                   for row in profiles.values()}
+            if pack.get("bottleAccentLayers"):
+                assert parent==9366573 and pack["englishWaterBlocks"]==24 and linked[n]=={9366573}
+                extra["hint"] += " Includes 24 English colored water block names. Leave the separate Colored Water Names ZIP out of 1.19.2."
             if pack.get("legacyItemPalette"):
                 extra["hint"] += (" Use only one matching bottle and dye ZIP. Custom white dye and potion liquid "
                                   "textures can affect the colors.")
@@ -469,7 +487,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != '882b9bb5988e25cc544085285c66537a75f331cb62c9f2f8bb88a9d93b7c25d3':
+    if hashlib.sha256(version).hexdigest() != '25581d8e39df2fb7e80957f4f83d516a6a3b2706b2182273bb69b48b402186b0':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
@@ -714,7 +732,7 @@ def build(projects, site):
     data = manifest(projects, site)
     data["dataPacks"] = data_packs(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "a198d8f27e1c6a48009b1430f8ee01cf41e2756b593b6138f368bd2fada87837":
+    if hashlib.sha256(pins).hexdigest() != "6ffe6e328348805c4169c61713d4915ae78de06c20f47928d594c16131b0638f":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):

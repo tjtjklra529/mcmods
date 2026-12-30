@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T00:18:07.067010+00:00",
+  "checkedAt": "2026-12-30T00:39:57.559634+00:00",
   "counts": {
     "projects": 18,
-    "files": 821,
+    "files": 822,
     "primaryFiles": 591,
-    "additionalFiles": 230
+    "additionalFiles": 231
   },
   "projects": [
     {
@@ -32086,6 +32086,64 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/",
       "files": [
         {
+          "id": 10724189,
+          "name": "IDEAS Bottles and Dyes 0.0.1 · Client resource pack · 1.19.2",
+          "filename": "ideas-bottles-and-dyes-0.0.1-mc1.19.2.zip",
+          "channel": "Release",
+          "date": "2026-12-30T00:33:49+00:00",
+          "bytes": 13522,
+          "sha256": "0b9f68eba72ca5adde9f78334b4b3bc0af69cf09eca1f5c7afba5d989958c0c6",
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Client"
+          ],
+          "role": "Resource pack",
+          "parentId": 9366573,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10724189",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10724189",
+          "cdnUrl": "https://edge.forgecdn.net/files/10724/189/ideas-bottles-and-dyes-0.0.1-mc1.19.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.19.2"
+          ],
+          "curseForgeGameVersions": [
+            "1.19.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "compatibleModFileIds": [],
+          "staticItemProfiles": {
+            "1.19.2": {
+              "fileId": 9366573,
+              "packFormat": [
+                9,
+                0
+              ]
+            }
+          },
+          "bottleAccentLayers": true,
+          "englishWaterBlocks": 24,
+          "checkedAt": "2026-12-30T00:39:57.559634+00:00"
+        },
+        {
           "id": 10716734,
           "name": "IDEAS Legacy Bottles and Dyes 0.0.1 · Client resource pack",
           "filename": "ideas-legacy-bottles-and-dyes-0.0.1.zip",
@@ -32126,7 +32184,22 @@
             9424046,
             10010255,
             10018450,
-            10018497
+            10018497,
+            9424218,
+            9424192,
+            9424138,
+            9424088,
+            9365501,
+            9365200,
+            9365118,
+            9364937,
+            9364743,
+            9355282,
+            9355002,
+            9354031,
+            9353723,
+            9350603,
+            9350471
           ],
           "staticItemProfiles": {
             "1.20.1": {
@@ -32134,6 +32207,9 @@
               "packFormat": [
                 15,
                 0
+              ],
+              "archiveFileIds": [
+                9364743
               ]
             },
             "1.20.3": {
@@ -32141,6 +32217,12 @@
               "packFormat": [
                 22,
                 0
+              ],
+              "archiveFileIds": [
+                9424088,
+                9365200,
+                9355282,
+                9354031
               ]
             },
             "1.20.4": {
@@ -32148,6 +32230,12 @@
               "packFormat": [
                 22,
                 0
+              ],
+              "archiveFileIds": [
+                9424138,
+                9365118,
+                9355002,
+                9353723
               ]
             },
             "1.21": {
@@ -32155,6 +32243,11 @@
               "packFormat": [
                 34,
                 0
+              ],
+              "archiveFileIds": [
+                9424192,
+                9365501,
+                9350603
               ]
             },
             "1.21.1": {
@@ -32162,6 +32255,11 @@
               "packFormat": [
                 34,
                 0
+              ],
+              "archiveFileIds": [
+                9424218,
+                9364937,
+                9350471
               ]
             }
           },
@@ -32216,7 +32314,25 @@
             9425244,
             9425261,
             9858754,
-            9858587
+            9858587,
+            9425462,
+            9425450,
+            9347322,
+            9346881,
+            9319150,
+            9319128,
+            9319112,
+            9319105,
+            9319090,
+            9306658,
+            9306605,
+            9306512,
+            9306448,
+            9206160,
+            9130209,
+            9129820,
+            9039426,
+            9030711
           ],
           "staticItemProfiles": {
             "1.21.4": {
@@ -32224,6 +32340,9 @@
               "packFormat": [
                 46,
                 0
+              ],
+              "archiveFileIds": [
+                9347322
               ]
             },
             "1.21.6": {
@@ -32231,6 +32350,9 @@
               "packFormat": [
                 63,
                 0
+              ],
+              "archiveFileIds": [
+                9346881
               ]
             },
             "1.21.11": {
@@ -32238,6 +32360,9 @@
               "packFormat": [
                 75,
                 0
+              ],
+              "archiveFileIds": [
+                9319090
               ]
             },
             "26.1": {
@@ -32245,6 +32370,10 @@
               "packFormat": [
                 84,
                 0
+              ],
+              "archiveFileIds": [
+                9319105,
+                9306658
               ]
             },
             "26.1.2": {
@@ -32252,6 +32381,10 @@
               "packFormat": [
                 84,
                 0
+              ],
+              "archiveFileIds": [
+                9319112,
+                9306448
               ]
             },
             "26.2": {
@@ -32259,6 +32392,12 @@
               "packFormat": [
                 88,
                 0
+              ],
+              "archiveFileIds": [
+                9425450,
+                9319128,
+                9306512,
+                9206160
               ]
             },
             "26.3": {
@@ -32266,6 +32405,13 @@
               "packFormat": [
                 97,
                 1
+              ],
+              "archiveFileIds": [
+                9425462,
+                9319150,
+                9306605,
+                9130209,
+                9129820
               ]
             },
             "26.3 Snapshot 6": {
@@ -32273,6 +32419,10 @@
               "packFormat": [
                 94,
                 0
+              ],
+              "archiveFileIds": [
+                9039426,
+                9030711
               ]
             }
           },
@@ -32379,7 +32529,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5",
           "sourceFileId": 10018638,
           "signedEditableSourceId": 10018638,
-          "optionalVanillaItemsPackId": 10716734
+          "optionalVanillaItemsPackId": 10716734,
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 10018450,
@@ -32427,7 +32578,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5",
           "sourceFileId": 10018614,
           "signedEditableSourceId": 10018614,
-          "optionalVanillaItemsPackId": 10716734
+          "optionalVanillaItemsPackId": 10716734,
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 10010374,
@@ -32505,7 +32657,8 @@
           "runtimeVersion": "Fabric Loader 0.19.5",
           "sha256": "2842617ad4c11f01b5f76e90a947cf6dee57dc9455d11e795cb2ac113ce51081",
           "sourceFileId": 10010374,
-          "optionalVanillaItemsPackId": 10716734
+          "optionalVanillaItemsPackId": 10716734,
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 9985697,
@@ -32519,6 +32672,7 @@
             "1.20.3",
             "1.20.4",
             "1.21",
+            "1.21.1",
             "1.21.4",
             "1.21.6",
             "1.21.11",
@@ -32684,8 +32838,185 @@
                 "changedBucketNames": 24,
                 "registryReads": 153
               }
+            },
+            "staticProfiles": {
+              "10018497": {
+                "game": "1.21",
+                "packFormat": [
+                  34,
+                  0
+                ],
+                "reference": 9424192,
+                "missingBlocks": 24,
+                "missingBuckets": 0
+              },
+              "10018450": {
+                "game": "1.20.4",
+                "packFormat": [
+                  22,
+                  0
+                ],
+                "reference": 9424138,
+                "missingBlocks": 24,
+                "missingBuckets": 0
+              },
+              "10010255": {
+                "game": "1.20.3",
+                "packFormat": [
+                  22,
+                  0
+                ],
+                "reference": 9424088,
+                "missingBlocks": 24,
+                "missingBuckets": 0
+              },
+              "9424218": {
+                "game": "1.21.1",
+                "packFormat": [
+                  34,
+                  0
+                ],
+                "reference": 9424192,
+                "missingBlocks": 24,
+                "missingBuckets": 0
+              },
+              "9365501": {
+                "game": "1.21",
+                "packFormat": [
+                  34,
+                  0
+                ],
+                "reference": 9424192,
+                "missingBlocks": 24,
+                "missingBuckets": 0
+              },
+              "9365200": {
+                "game": "1.20.3",
+                "packFormat": [
+                  22,
+                  0
+                ],
+                "reference": 9424088,
+                "missingBlocks": 24,
+                "missingBuckets": 0
+              },
+              "9365118": {
+                "game": "1.20.4",
+                "packFormat": [
+                  22,
+                  0
+                ],
+                "reference": 9424138,
+                "missingBlocks": 24,
+                "missingBuckets": 0
+              },
+              "9364937": {
+                "game": "1.21.1",
+                "packFormat": [
+                  34,
+                  0
+                ],
+                "reference": 9424192,
+                "missingBlocks": 24,
+                "missingBuckets": 0
+              },
+              "9364743": {
+                "game": "1.20.1",
+                "packFormat": [
+                  15,
+                  0
+                ],
+                "reference": 9424046,
+                "missingBlocks": 24,
+                "missingBuckets": 0
+              },
+              "9355282": {
+                "game": "1.20.3",
+                "packFormat": [
+                  22,
+                  0
+                ],
+                "reference": 9424088,
+                "missingBlocks": 24,
+                "missingBuckets": 0
+              },
+              "9355002": {
+                "game": "1.20.4",
+                "packFormat": [
+                  22,
+                  0
+                ],
+                "reference": 9424138,
+                "missingBlocks": 24,
+                "missingBuckets": 0
+              },
+              "9354031": {
+                "game": "1.20.3",
+                "packFormat": [
+                  22,
+                  0
+                ],
+                "reference": 9424088,
+                "missingBlocks": 24,
+                "missingBuckets": 0
+              },
+              "9353723": {
+                "game": "1.20.4",
+                "packFormat": [
+                  22,
+                  0
+                ],
+                "reference": 9424138,
+                "missingBlocks": 24,
+                "missingBuckets": 0
+              },
+              "9350603": {
+                "game": "1.21",
+                "packFormat": [
+                  34,
+                  0
+                ],
+                "reference": 9424192,
+                "missingBlocks": 24,
+                "missingBuckets": 0
+              },
+              "9350471": {
+                "game": "1.21.1",
+                "packFormat": [
+                  34,
+                  0
+                ],
+                "reference": 9424192,
+                "missingBlocks": 24,
+                "missingBuckets": 0
+              }
             }
-          }
+          },
+          "compatibleModFileIds": [
+            9350471,
+            9350603,
+            9353723,
+            9354031,
+            9355002,
+            9355282,
+            9364743,
+            9364937,
+            9365118,
+            9365200,
+            9365501,
+            9424088,
+            9424138,
+            9424192,
+            9424218,
+            9424560,
+            9424882,
+            9425244,
+            9425261,
+            9425380,
+            10010255,
+            10018450,
+            10018497
+          ]
         },
         {
           "id": 9859203,
@@ -33002,7 +33333,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9425450,
@@ -33040,7 +33372,8 @@
             "Fabric",
             "Server",
             "26.2"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9425380,
@@ -33293,7 +33626,9 @@
             "Fabric",
             "1.21.1",
             "Server"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10716734,
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 9424192,
@@ -33332,7 +33667,8 @@
             "Fabric",
             "Server"
           ],
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalVanillaItemsPackId": 10716734
         },
         {
           "id": 9424138,
@@ -33371,7 +33707,8 @@
             "1.20.4",
             "Server"
           ],
-          "optionalWaterNamesPackId": 9985697
+          "optionalWaterNamesPackId": 9985697,
+          "optionalVanillaItemsPackId": 10716734
         },
         {
           "id": 9424088,
@@ -33411,7 +33748,8 @@
             "Server"
           ],
           "optionalWaterNamesPackId": 9985697,
-          "newerIdeasEnglishFileId": 10010255
+          "newerIdeasEnglishFileId": 10010255,
+          "optionalVanillaItemsPackId": 10716734
         },
         {
           "id": 9424046,
@@ -33495,7 +33833,8 @@
             "Fabric",
             "1.19.2",
             "Server"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10724189
         },
         {
           "id": 9365501,
@@ -33533,7 +33872,9 @@
             "Client",
             "Fabric",
             "Server"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10716734,
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 9365200,
@@ -33571,7 +33912,9 @@
             "Fabric",
             "1.20.3",
             "Server"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10716734,
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 9365118,
@@ -33609,7 +33952,9 @@
             "Fabric",
             "1.20.4",
             "Server"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10716734,
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 9364937,
@@ -33647,7 +33992,9 @@
             "Fabric",
             "1.21.1",
             "Server"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10716734,
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 9364743,
@@ -33685,7 +34032,9 @@
             "Fabric",
             "1.20.1",
             "Server"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10716734,
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 9355282,
@@ -33723,7 +34072,9 @@
             "Fabric",
             "1.20.3",
             "Server"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10716734,
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 9355002,
@@ -33761,7 +34112,9 @@
             "Fabric",
             "1.20.4",
             "Server"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10716734,
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 9354031,
@@ -33799,7 +34152,9 @@
             "Fabric",
             "1.20.3",
             "Server"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10716734,
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 9353723,
@@ -33837,7 +34192,9 @@
             "Fabric",
             "1.20.4",
             "Server"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10716734,
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 9350603,
@@ -33875,7 +34232,9 @@
             "Client",
             "Fabric",
             "Server"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10716734,
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 9350471,
@@ -33913,7 +34272,9 @@
             "Fabric",
             "1.21.1",
             "Server"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10716734,
+          "optionalWaterNamesPackId": 9985697
         },
         {
           "id": 9347322,
@@ -33951,7 +34312,8 @@
             "Fabric",
             "1.21.4",
             "Server"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9346881,
@@ -33989,7 +34351,8 @@
             "Fabric",
             "1.21.6",
             "Server"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9319150,
@@ -34027,7 +34390,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9319128,
@@ -34065,7 +34429,8 @@
             "Fabric",
             "Server",
             "26.2"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9319112,
@@ -34103,7 +34468,8 @@
             "Fabric",
             "Server",
             "26.1.2"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9319105,
@@ -34141,7 +34507,8 @@
             "Fabric",
             "Server",
             "26.1"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9319090,
@@ -34179,7 +34546,8 @@
             "Fabric",
             "Server",
             "1.21.11"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9306658,
@@ -34217,7 +34585,8 @@
             "Fabric",
             "Server",
             "26.1"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9306605,
@@ -34255,7 +34624,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9306512,
@@ -34293,7 +34663,8 @@
             "Fabric",
             "Server",
             "26.2"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9306448,
@@ -34331,7 +34702,8 @@
             "Fabric",
             "Server",
             "26.1.2"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9206160,
@@ -34369,7 +34741,8 @@
             "Fabric",
             "Server",
             "26.2"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9130209,
@@ -34407,7 +34780,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9129820,
@@ -34445,7 +34819,8 @@
             "Fabric",
             "Server",
             "26.3"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9039426,
@@ -34489,7 +34864,8 @@
             "Fabric",
             "Server",
             "26.3-snapshot"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10715774
         },
         {
           "id": 9030711,
@@ -34533,7 +34909,8 @@
             "Fabric",
             "Server",
             "26.3-snapshot"
-          ]
+          ],
+          "optionalVanillaItemsPackId": 10715774
         }
       ]
     },

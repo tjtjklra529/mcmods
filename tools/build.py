@@ -207,6 +207,8 @@ def version_pairs(file):
         if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and file.get("fireboxDoors"))) or "testedPlatforms" in file:
             raise ValueError(f'Check static platform evidence on {file["id"]}')
         return file["staticPlatforms"]
+    if file.get("waterNames"):
+        return [[g,"Fabric"] for g in file["gameVersions"]]
     if "testedPlatforms" in file:
         return file["testedPlatforms"]
     return [(game, loader) for game in file["gameVersions"] for loader in file["loaders"]]
@@ -555,12 +557,14 @@ def home_pack_search(projects):
         names = ["resource pack", project["name"], file["name"], file["filename"], *platforms]
         if title != file["name"]:
             names.append(title)
+        water_notice = ("<p>For 1.21.1, only older files #9350471, #9364937 and #9424218 need this ZIP. "
+                        "File #9859202 already includes the names.</p>") if file.get("waterNames") else ""
         if file.get("workshopGermanNames"):
             names.append("German language names Deutsch")
         metadata = attrs(search=" ".join(names).lower(), pairs=[f"{game}~{loader}" for game, loader in pairs],
                          kind=label(project["kind"]), id=file["id"])
         rows.append(f'''<li class="file" data-pack-match {metadata}><div><h3>{h(title)}</h3>
-<p class="meta">{h(words(platforms))}</p><a href="/resource-packs/#file-{file["id"]}">File details</a></div>
+<p class="meta">{h(words(platforms))}</p>{water_notice}<a href="/resource-packs/#file-{file["id"]}">File details</a></div>
 <a class="button" href="{url(file["downloadUrl"])}" aria-label="Download {h(title)}">Download ZIP</a></li>''')
     return f'<section class="library" data-pack-results hidden><h2>Resource pack downloads</h2><ul class="files">{"".join(rows)}</ul></section>'
 
@@ -1938,10 +1942,22 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                       f'<a href="{WIKI}/mods/more-ores-more-fun/#ore-shapes">Setup and in-game screenshots</a></p>')
     if items_id := f.get("optionalVanillaItemsPackId"):
         _, art = file_index[items_id]
-        assert art["staticItemProfiles"][games[0]]["fileId"] == f["id"]
-        pack_label = "Legacy bottles and dyes" if art.get("legacyItemPalette") else "Vanilla bottles and dyes"
-        pack_link += (f'<p><a href="{url(art["downloadUrl"])}">{pack_label}</a> · '
-                      f'<a href="/resource-packs/#file-{items_id}">Client setup and version notes</a></p>')
+        profile = art["staticItemProfiles"][games[0]]
+        assert f["id"] in [profile["fileId"],*profile.get("archiveFileIds",[])]
+        guide = f'{WIKI}/mods/ideas-workshop/?file={f["id"]}#bottle-and-dye-picker'
+        if f["id"] in (9030711,9039426):
+            pack_link += (f'<p><strong>Archive only.</strong> This Snapshot 6 build failed testing. The matching artwork cannot fix it. '
+                          f'Use <a href="/projects/ideas-workshop/#file-9858587">Snapshot 6 file #9858587</a>. '
+                          f'<a href="{guide}">Check this file</a></p>')
+        else:
+            pack_label = ("Bottles and dyes for 1.19.2" if art.get("bottleAccentLayers") else
+                          "Legacy bottles and dyes" if art.get("legacyItemPalette") else "Vanilla bottles and dyes")
+            pack_link += (f'<p><a href="{url(art["downloadUrl"])}">{pack_label}</a> · '
+                          f'<a href="/resource-packs/#file-{items_id}">Client setup and version notes</a> · '
+                          f'<a href="{guide}">Check this file</a></p>')
+        if f["id"] in (9347322,9346881,9319090,9319105,9306658,9319112,9306448):
+            pack_link += (f'<p>This older file is missing colored water bucket models. A language pack cannot replace them. '
+                          f'<a href="/projects/ideas-workshop/#file-{profile["fileId"]}">Use the newer {h(games[0])} file</a>.</p>')
     if profiles := f.get("staticItemProfiles"):
         assert not f.get("testedPlatforms") and f["environments"] == ["Client"]
         compatibility = ""
@@ -1953,24 +1969,36 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             pack_link += ('<p>Use only one bottle and dye ZIP for your game. Legacy recolors the eight dyes '
                           'and Starlight Potion using Minecraft’s white dye and potion liquid. Other packs that '
                           'replace either texture can change the colors.</p>')
+        if f.get("bottleAccentLayers"):
+            pack_link += ('<p>For 1.19.2 only. The dyes and Starlight liquid use 16×16 color layers. '
+                          'This ZIP also adds the 24 missing colored water block names in English (US). '
+                          'Skip the separate Colored Water Names ZIP on 1.19.2.</p>')
         pack_link += ('<p>Uses Minecraft’s glass and potion shapes for 23 bottles and vials. '
                       'The eight extra dyes use the vanilla white dye shape in their own colors.</p>'
                       '<p>Keep IDEAS Workshop installed. Put the unopened ZIP in your client’s '
                       '<code>resourcepacks/</code> folder. In Options → Resource Packs, enable it above other '
-                      'IDEAS artwork. Colored Water Names can stay enabled.</p>'
+                      'IDEAS artwork. Use one bottle and dye ZIP.</p>'
                       f'<p>CurseForge lists this pack under Fabric {h(listed)}. '
                       'We checked the item files for these Fabric builds offline. '
-                      'In-game appearance is untested.</p><p>' + ' · '.join(links) + '</p>')
+                      'In-game appearance is untested.</p><p>' + ' · '.join(links) + '</p>'
+                      f'<p><a href="{WIKI}/mods/ideas-workshop/?file={f["parentId"]}#bottle-and-dye-picker">Find your IDEAS file</a></p>')
     if water_id := f.get("optionalWaterNamesPackId"):
         _, language = file_index[water_id]
         tested = language["waterNames"]["profiles"]
-        assert language["role"] == "Resource pack" and tested[games[0]]["fileId"] == f["id"]
+        static = language["waterNames"]["staticProfiles"].get(str(f["id"]))
+        assert language["role"] == "Resource pack"
+        assert (static and static["game"]==games[0]) or tested[games[0]]["fileId"] == f["id"]
         pack_link += (f'<p><a href="{url(language["downloadUrl"])}">Optional English colored-water names</a> · '
                       f'<a href="{WIKI}/mods/ideas-workshop/#colored-water-names">Pack setup</a></p>')
+        if static:
+            pack_link += '<p>File check only. Adds 24 missing block names. Existing bucket labels stay the same.</p>'
     if f.get("waterNames"):
-        pack_link += (f'<p>One client ZIP for the Fabric versions shown here. Enable it above Mod Resources and choose English (US). '
+        compatibility = ""
+        pack_link += (f'<p>One client ZIP for the matching Fabric files. Enable it above Mod Resources and choose English (US). '
                       f'CurseForge attaches this file to the 1.20.1 release. '
-                      f'<a href="{WIKI}/mods/ideas-workshop/#colored-water-names">Installation and screenshots</a></p>')
+                      'Only the three older 1.21.1 files need it. Current 1.21.1 file #9859202 includes these names. '
+                      'The additional matches, including older 1.21.1 files, are based on file checks.</p>'
+                      f'<p><a href="{WIKI}/mods/ideas-workshop/#colored-water-names">Installation and screenshots</a></p>')
     if f.get("germanNamesPackId"):
         _, language = file_index[f["germanNamesPackId"]]
         pack_link += f'<p><a href="{url(language["downloadUrl"])}">Download German names for Grand Workshop</a></p>'

@@ -9,14 +9,15 @@ const slug='ideas-workshop',owner=1699936,modern=10715774,water=9985697;
 const p=JSON.parse(read('catalog.json')).projects.find(project=>project.id===owner);
 const files=new Map(p.files.map(f=>[f.id,f]));
 const packs=p.files.filter(f=>f.staticItemProfiles);
-assert.equal(packs.length,2);
+assert.equal(packs.length,3);
+const earliest=packs.find(f=>f.parentId===9366573).id;
 const legacy=packs.find(f=>f.parentId===9859202).id;
 assert.equal(files.get(legacy).legacyItemPalette,true);
 assert.equal(files.get(9859203).parentId,9859202);
 const old={'1.20.1':9424046,'1.20.3':10010255,'1.20.4':10018450,'1.21':10018497,'1.21.1':9859202};
 const recent={'1.21.4':9424560,'1.21.6':9424882,'1.21.11':9425380,'26.1':9425244,'26.1.2':9425261,
   '26.2':9859149,'26.3':9858754,'26.3 Snapshot 6':9858587};
-const overlap=new Set(['1.20.1','1.21.4','1.21.6','1.21.11','26.1','26.1.2']);
+const overlap=new Set(['1.20.1','1.20.3','1.20.4','1.21','1.21.4','1.21.6','1.21.11','26.1','26.1.2']);
 const plan=JSON.parse(read('install/index.html').split('id="plan-data">')[1].split('</script>')[0]);
 const {index}=catalog(plan);
 const warnings=(game,...ids)=>packWarnings(plan,ids,game,index);
@@ -31,7 +32,7 @@ for(const [id,mapping] of [[legacy,old],[modern,recent]]){
   assert.deepEqual(file.curseForgeGameVersions,parent.gameVersions);
   assert(!Object.hasOwn(file,'testedPlatforms'));
   assert.deepEqual(new Set(file.gameVersions),new Set(Object.keys(mapping)));
-  assert.deepEqual(sort(extra.companions),sort(Object.values(mapping)));
+  assert.deepEqual(sort(extra.companions),sort(Object.values(mapping).concat(...Object.values(file.staticItemProfiles).map(r=>r.archiveFileIds||[]))));
   assert.equal(extra.slot,'optionalVanillaItemsPackId');
   assert.equal(extra.url,file.downloadUrl);
   assert.equal(extra.details,file.pageUrl);
@@ -63,7 +64,7 @@ function visit(q){
   assert(!dialog.querySelector('#pick-one[href],#pick-details[href],.pick-files a[href]'));
 }
 for(const [game,id] of Object.entries({'1.19.2':9366573,...old,...recent})){
-  const version=old[game]?legacy:recent[game]?modern:null;
+  const version=old[game]?legacy:recent[game]?modern:earliest;
   const extras=version?[version]:[];
   if(overlap.has(game)){extras.push(water);statistics.water++;}
   assert.deepEqual(sort(plan.builds[id].optional),sort(extras));
@@ -90,7 +91,7 @@ for(const [game,id] of Object.entries({'1.19.2':9366573,...old,...recent})){
   statistics.players++;
   ui.get('host').click();
   assert.deepEqual(rows('extra-list'),[]);
-  assert(rows('required').every(n=>![water,legacy,modern].includes(n)));
+  assert(rows('required').every(n=>![water,legacy,modern,earliest].includes(n)));
   statistics.servers++;
   ui.get('player').click();
   assert.deepEqual(sort(rows('extra-list')),sort(extras));
@@ -122,8 +123,8 @@ for(const [game,id] of Object.entries({'1.19.2':9366573,...old,...recent})){
   statistics.conflicts++;
 }
 for(const [game,id] of [['1.19.2',9366573],['1.20.1',9364743],['1.21.1',9424218]]){
-  assert.equal(warnings(game,id,legacy)[0].pick,null);
-  assert.equal(warnings(game,id,modern)[0].pick,null);
+  assert.equal(warnings(game,id,legacy).length,game==="1.19.2"?1:0);
+  assert.equal(warnings(game,id,modern)[0].pick,game==="1.19.2"?earliest:legacy);
 }
 assert.equal(warnings('1.21.1',9859202,water)[0].pick,null);
 project.w.close();

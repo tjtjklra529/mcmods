@@ -71,8 +71,15 @@ function examine(w, game, loader, keys, side) {
   assert.deepEqual(copied.sort(),guides.map(a=>a.href).sort(),[game,loader,side].join(' '));
   for (const link of guides) {
     const url = new URL(link.href), q = url.searchParams;
-    assert.deepEqual(q.getAll('mc'),[game],url.href);
-    assert.deepEqual(q.getAll('loader'),[loader],url.href);
+    if (url.pathname==='/mods/ideas-workshop/' && url.hash==='#bottle-and-dye-picker') {
+      assert.deepEqual([...q],[['file',String(row['ideas-workshop'])]]);
+      assert.equal(loader,'Fabric');
+      assert(link.closest('#extra-list'));
+      assert.equal(side,'player');
+    } else {
+      assert.deepEqual(q.getAll('mc'),[game],url.href);
+      assert.deepEqual(q.getAll('loader'),[loader],url.href);
+    }
     const slug = url.pathname.split('/')[2], module = selectors[slug.replace(/^grand-workshop-/,'')];
     const workshop = slug === 'grand-workshop' || module;
     const key = workshop && chosen.includes(full) ? full : slug === 'grand-workshop' ? core : slug;
