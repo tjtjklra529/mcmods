@@ -182,7 +182,7 @@
         const r=book[k], want=orders.get(k);
         const size=r.yieldCount;
         note.textContent=r.kind==='chance'?'One roll per shard. No guaranteed drop.':
-          r.optional?'Requires the Glass Refining world pack':size>1?'Makes '+size+' per batch':names[r.kind];
+          r.optional?'Requires the '+r.optional+' world pack':size>1?'Makes '+size+' per batch':names[r.kind];
         a.href=recipeLink(k,want);
       }
       input.addEventListener('input',()=>{
@@ -216,7 +216,8 @@
     makeOrders();
     $('goods').replaceChildren(); $('intermediates').replaceChildren();
     $('parts').open=false;
-    const partIDs=new Set([...keep].filter(id=>Object.values(book).filter(r=>r.out===id &&
+    const loose=new Set([...orders.keys()].filter(k=>book[k].optional==='Mineral Packing').map(k=>book[k].slots[0]));
+    const partIDs=new Set([...keep].filter(id=>!loose.has(id) && Object.values(book).filter(r=>r.optional!=='Mineral Packing' && r.out===id &&
       r.out.startsWith('carryandquarry:') && !['chance','special'].includes(r.kind)).length===1));
     for (const id of [...keep].sort((a,b)=>name(a).localeCompare(name(b),'en'))) {
       const isPart=partIDs.has(id);
@@ -315,7 +316,7 @@
       const count=r.kind==='chance'?s.runs:s.output;
       const desc=r.kind==='chance'?count+(count===1?' attempt':' attempts')+' at '+name(r.out):count+' × '+title(s.key);
       recipe(row,s.key,count,desc);
-      const operation=names[r.kind]+' · '+s.runs+(s.runs===1?' run':' runs');
+      const operation=(r.optional==='Mineral Packing'?'2×2 crafting':names[r.kind])+' · '+s.runs+(s.runs===1?' run':' runs');
       put(row,'small',operation);
       lines.push((i+1)+'. '+desc+' · '+operation);
       if (['smelting','chance'].includes(r.kind)) furnace+=s.runs;
@@ -341,6 +342,13 @@
       params.set('bows','0');
       const fix=put($('tips'),'p','The optional Rope Ladder Fix requires those two columns, in either order. ');
       put(fix,'a','Compare ladders and bows').href='https://wiki.mcmods.esmp.app/mods/carry-quarry/?'+params+'#rope-ladder-fix';
+    }
+    if ([...keys].some(k=>book[k].optional==='Mineral Packing')) {
+      const row=put($('tips'),'p','Fill a 2×2 square with four plain Salt or four plain Limestone Powder. Crafting can erase names and custom data. Check recipe book autofill. ');
+      put(row,'a','Plan a mineral batch').href=file.mineralGuide;
+      const pack=put($('tips'),'p','The host installs the optional ZIP in the world’s datapacks folder. ');
+      put(pack,'a','Get Mineral Packing for '+file.game).href=file.mineralPack;
+      tip(keys.has('salt')||keys.has('limestone_powder'),'Packing reserves loose items first. Unpacking uses separate blocks.');
     }
     function refiningGuide(method,batch) {
       const guide=new URL(file.glassGuide);

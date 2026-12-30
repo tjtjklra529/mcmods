@@ -1162,6 +1162,7 @@
     if (pack.title === 'Limestone Cuts') return 'Compare cuts and crafting';
     if (pack.title === 'Glass Refining') return 'Compare crafting and smelting';
     if (pack.title === 'Seed Nursery') return 'See the plant recipes';
+    if (pack.title === 'Mineral Packing') return 'Pack Salt and Limestone Powder';
     if (pack.title === 'Quarry Recovery') return 'Unpack steel and slag';
     if (pack.title === 'Rope Ladder Fix') return 'Compare ladders and bows';
     if (pack.project === 1699926 && pack.title === 'Cinnabar Dagger') return 'Dagger recipe and host setup';
@@ -2310,6 +2311,8 @@
           guide.href = world.glassRoutes[mod.id];
         } else if (world.nurseryRoutes) {
           guide.href = world.nurseryRoutes[mod.id];
+        } else if (world.mineralRoutes) {
+          guide.href = world.mineralRoutes[mod.id];
         } else if (world.recoveryRoutes) {
           guide.href = world.recoveryRoutes[mod.id];
         } else if (world.project!==1699926 && world.project!==1821928) guide.searchParams.set('file',mod.id);
@@ -2320,7 +2323,7 @@
     return count;
   }
   function showWorldPack(world, guide, server, recipeFix) {
-    const details = server && (world.title === 'Limestone Cuts' || world.title === 'Glass Refining' || world.title === 'Seed Nursery' || world.title === 'Quarry Recovery' || world.title === 'Rope Ladder Fix' || world.project === 1762839 || world.project === 1699936 || world.project === 1699926)
+    const details = server && (world.title === 'Limestone Cuts' || world.title === 'Glass Refining' || world.title === 'Seed Nursery' || world.title === 'Mineral Packing' || world.title === 'Quarry Recovery' || world.title === 'Rope Ladder Fix' || world.project === 1762839 || world.project === 1699936 || world.project === 1699926)
       ? world.hint.replace('The world host', 'The server administrator')
       : server
       ? 'The administrator puts one matching ZIP, still closed, in the server world’s datapacks/ folder. ' +
@@ -2711,6 +2714,8 @@
         if (worlds.length===1 && matches.length===1) guide.href=first.glassRoutes[matches[0]];
       } else if (first.nurseryRoutes) {
         if (worlds.length===1 && matches.length===1) guide.href=first.nurseryRoutes[matches[0]];
+      } else if (first.mineralRoutes) {
+        if (worlds.length===1 && matches.length===1) guide.href=first.mineralRoutes[matches[0]];
       } else if (first.recoveryRoutes) {
         if (worlds.length===1 && matches.length===1) guide.href=first.recoveryRoutes[matches[0]];
       } else if (first.project===1699936 && !ambiguous && matches.length===1) {

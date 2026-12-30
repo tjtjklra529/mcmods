@@ -23,7 +23,7 @@ const packIDs=packs.map(f=>f.id), sorted=values=>[...values].sort((a,b)=>a-b);
 assert.equal(new Set(packIDs).size,4);
 assert.deepEqual(sorted(Object.values(plan.dataPacks).filter(f=>f.project===owner && f.guide===guide).map(f=>f.id)),sorted(packIDs));
 assert.equal(files.filter(f=>f.optionalDataPackId).length,39);
-assert.equal(files.filter(f=>f.role==='Data pack').length,28);
+assert.equal(files.filter(f=>f.role==='Data pack').length,32);
 const errors=[], tick=()=>new Promise(resolve=>setImmediate(resolve));
 const counts={ids:packIDs,current:0,archived:0,playerLists:0,serverLists:0,exact:0,conflicts:0,profiles:0,recognized:0,realArchives:!!archives};
 function open(page, query, scripts){
@@ -62,7 +62,7 @@ async function checkList(n,pack,query){
   for (const server of [false,true]){
     if(server)get('host').click();
     assert(!get('world-extras').hidden && !get('world-extras').open);
-    assert.deepEqual(sorted(rows('world-list')),sorted([pack.id,file(n).optionalQuarryPigmentsId,file(n).optionalRopeLadderId,file(n).optionalQuarryRecoveryId,file(n).optionalNurseryPackId,file(n).optionalGlassRefiningId,file(n).optionalLimestoneCutsId]));
+    assert.deepEqual(sorted(rows('world-list')),sorted([pack.id,file(n).optionalQuarryPigmentsId,file(n).optionalRopeLadderId,file(n).optionalQuarryRecoveryId,file(n).optionalNurseryPackId,file(n).optionalGlassRefiningId,file(n).optionalLimestoneCutsId,file(n).optionalMineralId]));
     assert(rows('required').includes(n));
     assert(!rows('required').some(id=>packIDs.includes(id)));
     assert.deepEqual(rows('extra-list'),server?[]:plan.builds[n].optional);

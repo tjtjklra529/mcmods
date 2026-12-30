@@ -13,6 +13,8 @@
     // bundles, tags and custom equipment as supplies the player can already own.
     const options = new Map();
     for (const [k,r] of Object.entries(book)) {
+      // Packing and unpacking are inverse operations. Pack only when explicitly ordered.
+      if (r.optional==='Mineral Packing') continue;
       if (!r.out.startsWith('carryandquarry:') || r.kind === 'special' || r.kind === 'chance') continue;
       options.set(r.out, options.has(r.out) ? null : k);
     }
@@ -22,7 +24,7 @@
       const r = book[k], inputs = new Map();
       for (const id of r.slots) if (id) add(inputs, id, runs);
       for (const [id,n] of inputs) {
-        const part = options.get(id);
+        const part = r.optional==='Mineral Packing' ? null : options.get(id);
         if (!part) { add(goods, id, n); continue; }
         const used = Math.min(n, spares.get(id) || 0);
         add(spares, id, -used);
@@ -151,7 +153,7 @@
     const kind = r.kind;
     let hint = 'Use one slot per ingredient. Any arrangement works.';
     if (kind === 'crafting_shaped') {
-      hint = {
+      hint = r.optional==='Mineral Packing' ? 'Fill the 2×2 inventory grid or any corner of a crafting table. Leave other slots empty.' : {
         bundle:'Put string directly above leather.',
         glass_refining:'Place an Oxidizer Reagent in the center and fill the other eight slots with Glass Shards.',
         shulker_camouflage_helmet:'Fill the top row, then put a shaving at each end of the middle row.',
@@ -184,7 +186,9 @@
     if (key === 'shulker_disguise') note='A disguise consumes the full block. Use a plain spare with no stored items or custom data. A saved jukebox item can lose the disc inside. Shulker Camouflage armor gives no protection.';
     if (key.startsWith('shulker_camouflage_')) note='The suit costs 24 Shulker Shavings and gives no armor points. Disguising all four pieces consumes four additional full blocks.';
     if (key === impurity) note='The optional Glass Refining pack gives you one impurity for eight shards and one Oxidizer Reagent.';
-    if (r.optional) note='Requires the optional Glass Refining pack in the world’s datapacks folder. The host installs it. The original furnace still has a 0.1% chance per shard.';
+    if (r.optional==='Mineral Packing') note='The host installs Mineral Packing in the world’s datapacks folder. Use plain Carry & Quarry items. Crafting can erase names and custom data. Check recipe book autofill.';
+    if (key==='salt'||key==='limestone_powder') note='Use one plain block. Unpacking comes with the mod. Crafting can erase names and custom data.';
+    if (key==='glass_refining') note='Requires the optional Glass Refining pack in the world’s datapacks folder. The host installs it. The original furnace still has a 0.1% chance per shard.';
     if (key.endsWith('_hardened_concrete')) note='Start with already hardened concrete from this mod. The plain block and all sixteen colors are in the recipe group.';
     if (key === 'sediment_sieve') note='This recipe specifically calls for Oak Planks.';
     if (key === 'petrified_steel_block') note='Choose the placement carefully. The finished block is unbreakable in ordinary Survival play.';
@@ -200,7 +204,16 @@
     if (key==='bindle' && qty) params.set('bindles',qty);
     $('guide').href = 'https://wiki.mcmods.esmp.app/mods/carry-quarry/?'+params+'#'+anchor;
     text('guide','Read the field guide');
-    if ((r.optional || key===impurity) && qty) {
+    if (r.optional==='Mineral Packing' || key==='salt' || key==='limestone_powder') {
+      $('guide').href=f.mineralGuide;
+      text('guide','Plan a mineral batch');
+      if (qty) {
+        $('note').append(' ');
+        if (r.optional) put($('note'),'a','Get Mineral Packing for '+f.game).href=f.mineralPack;
+        else put($('note'),'a','Pack loose items with the optional ZIP').href=url(key==='salt'?'pink_salt_block_from_salt':'limestone_from_limestone_powder',Math.ceil(qty/4));
+      }
+    }
+    if ((key==='glass_refining' || key===impurity) && qty) {
       const guide = new URL(f.glassGuide);
       guide.searchParams.set('batch',r.optional?qty:goal);
       guide.searchParams.set('method',r.optional?'table':'furnace');

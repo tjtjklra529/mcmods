@@ -17,7 +17,7 @@ const matches=Object.keys(plan.hearth.files).map(Number).filter(n=>['complete','
 const errors=[],requests=[],vc=new VirtualConsole().on('jsdomError',e=>errors.push(String(e)));
 const archives=process.env.MCMODS_FIREBOX_ARCHIVES;
 const counts={ids,current:0,archived:0,player:0,server:0,wrong:0,matched:0,multiple:0,verifiedBytes:0,realArchives:!!archives};
-A.equal(all.length,920);A.equal(matches.length,127);A.equal(new Set(ids).size,2);
+A.equal(all.length,924);A.equal(matches.length,127);A.equal(new Set(ids).size,2);
 A.deepEqual(sorted(packs.map(p=>p.parentId)),[9967047,9972749]);
 function open(page,query,scripts){
   const w=new JSDOM(read(page+'index.html'),{url:base+page+query,runScripts:'outside-only',virtualConsole:vc}).window;

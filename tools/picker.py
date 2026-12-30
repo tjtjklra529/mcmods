@@ -308,6 +308,9 @@ def choices(projects, index, env, install):
                     if info["title"] == "Seed Nursery":
                         option["setup"] = info["nurseryRoutes"][str(file["id"])]
                         item["nurseryGuide"] = option["setup"]
+                    if info["title"] == "Mineral Packing":
+                        option["setup"] = info["mineralRoutes"][str(file["id"])]
+                        item["mineralGuide"] = option["setup"]
                     if info["title"] == "Quarry Recovery":
                         option["setup"] = info["recoveryRoutes"][str(file["id"])]
                         item["recoveryGuide"] = option["setup"]

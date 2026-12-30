@@ -503,6 +503,11 @@ def nursery_hint(group):
             "in the world’s datapacks/ folder. Joining players skip this ZIP. Checked offline. In-game crafting is untested.")
 
 
+MINERAL_GUIDE = WIKI + "/mods/carry-quarry/#mineral-packing"
+MINERAL_HINT = ("Fill a 2×2 square with four Salt for one Pink Salt Block or four Limestone Powder for one Limestone. "
+                "Use plain Carry & Quarry items. Crafting can erase names and custom data. Check recipe book autofill. "
+                "The world host backs up the save and puts one matching ZIP in the world’s datapacks/ folder while stopped. "
+                "Joining players skip this ZIP. Checked offline. In-game crafting is untested.")
 RECOVERY_GUIDE = WIKI + "/mods/carry-quarry/#quarry-recovery"
 RECOVERY_HINT = ("Unpack one plain Slag Block into nine Slag or one plain Steel Block into nine Steel Ingots. "
                  "Pick up the block to unlock its recipe. Leave treated steel and wet slag out. "
@@ -1974,6 +1979,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         search += " ancient seed bone meal spore blossom small dripleaf lily pad"
         if f["seedNursery"] != "1.19.2":
             search += " torchflower seeds pitcher pod"
+    if f.get("mineralPacking"):
+        search += " pink salt block limestone powder mineral packing"
     if f.get("quarryRecovery"):
         search += " slag block steel ingot unpack recovery"
     if f.get("cinderCalls"):
@@ -2201,6 +2208,15 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         setup = world_pack["nurseryRoutes"][str(f["id"])]
         pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Seed Nursery</a> · '
                       f'Optional data pack for the world host. <a href="{h(setup)}">See how to grow a second plant</a></p>')
+    if mineral_id := f.get("optionalMineralId"):
+        owner, world_pack = file_index[mineral_id]
+        assert owner["id"] == file_owner["id"] == 1720494 and world_pack["mineralPacking"]
+        assert role == "Primary" and world_pack["role"] == "Data pack"
+        assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
+        setup = world_pack["mineralRoutes"][str(f["id"])]
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Mineral Packing</a> · '
+                      f'Optional data pack for the world host. <a href="{h(setup)}">Pack Salt and Limestone Powder</a>. '
+                      'Use plain items. Crafting can erase names and custom data.</p>')
     if recovery_id := f.get("optionalQuarryRecoveryId"):
         owner, world_pack = file_index[recovery_id]
         assert owner["id"] == file_owner["id"] == 1720494 and world_pack["quarryRecovery"]
@@ -2414,6 +2430,14 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         pack_link += (f'<p>{h(nursery_hint(f["seedNursery"]))}</p><p>Keep Carry &amp; Quarry installed. CurseForge lists {h(listed)}. '
                       'Use the game and loader combinations above to choose a file. '
                       f'<a href="{NURSERY_GUIDE}">See the plant recipes</a></p>')
+    elif role == "Data pack" and f.get("mineralPacking"):
+        assert file_owner["id"] == 1720494
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        listed = " / ".join(f["curseForgeLoaders"]) + " " + ", ".join(f["curseForgeGameVersions"])
+        pack_link += (f'<p>{h(MINERAL_HINT)}</p><p>Keep Carry &amp; Quarry installed. CurseForge lists {h(listed)}. '
+                      'Use the game and loader combinations above to choose a file. '
+                      f'<a href="{MINERAL_GUIDE}">See both recipes</a></p>')
     elif role == "Data pack" and f.get("quarryRecovery"):
         assert file_owner["id"] == 1720494
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")

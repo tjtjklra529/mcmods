@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T19:55:27+00:00",
+  "checkedAt": "2026-12-30T20:24:24+00:00",
   "counts": {
     "projects": 18,
-    "files": 920,
+    "files": 924,
     "primaryFiles": 613,
-    "additionalFiles": 307
+    "additionalFiles": 311
   },
   "projects": [
     {
@@ -19,6 +19,384 @@
       "logoUrl": "https://media.forgecdn.net/avatars/2293/587/639326596508138231.png",
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/carry-quarry/",
       "files": [
+        {
+          "id": 10748780,
+          "name": "Mineral Packing 0.0.1 · World data pack · 1.19.2",
+          "filename": "carry-quarry-mineral-packing-0.0.1-mc1.19.2.zip",
+          "channel": "Release",
+          "date": "2026-12-30T20:24:24+00:00",
+          "bytes": 2584,
+          "sha256": "9b772bbe9f32f68e4db78fdb415a12ff63a338f23bef274039c91865f95dd429",
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9860852,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/10748780",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/10748780",
+          "cdnUrl": "https://edge.forgecdn.net/files/10748/780/carry-quarry-mineral-packing-0.0.1-mc1.19.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.19.2"
+          ],
+          "curseForgeGameVersions": [
+            "1.19.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.19.2",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9306071
+          ],
+          "checkedAt": "2026-12-30T20:24:24+00:00",
+          "mineralPacking": "1.19.2",
+          "mineralRoutes": {
+            "9306071": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9306071#mineral-packing",
+            "9860852": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9860852#mineral-packing"
+          }
+        },
+        {
+          "id": 10748778,
+          "name": "Mineral Packing 0.0.1 · World data pack · 1.20.1 to 1.20.4",
+          "filename": "carry-quarry-mineral-packing-0.0.1-mc1.20.1-1.20.4.zip",
+          "channel": "Release",
+          "date": "2026-12-30T20:24:23+00:00",
+          "bytes": 2689,
+          "sha256": "b5967d2ee839d31023d78cefef7dfe1dbc128f2ce419ff3cba6dee4026a1185e",
+          "gameVersions": [
+            "1.20.1",
+            "1.20.3",
+            "1.20.4"
+          ],
+          "loaders": [
+            "Fabric",
+            "Forge",
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9860923,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/10748778",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/10748778",
+          "cdnUrl": "https://edge.forgecdn.net/files/10748/778/carry-quarry-mineral-packing-0.0.1-mc1.20.1-1.20.4.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.20.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.20.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.1",
+              "Forge"
+            ],
+            [
+              "1.20.1",
+              "Quilt"
+            ],
+            [
+              "1.20.3",
+              "Fabric"
+            ],
+            [
+              "1.20.4",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9237428,
+            9237500,
+            9237631,
+            9966492,
+            9973248,
+            9981839,
+            9981852
+          ],
+          "checkedAt": "2026-12-30T20:24:23+00:00",
+          "mineralPacking": "1.20.1-1.20.4",
+          "mineralRoutes": {
+            "9237428": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9237428#mineral-packing",
+            "9237500": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9237500#mineral-packing",
+            "9237631": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9237631#mineral-packing",
+            "9860923": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9860923#mineral-packing",
+            "9966492": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9966492#mineral-packing",
+            "9973248": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9973248#mineral-packing",
+            "9981839": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9981839#mineral-packing",
+            "9981852": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9981852#mineral-packing"
+          }
+        },
+        {
+          "id": 10748777,
+          "name": "Mineral Packing 0.0.1 · World data pack · 1.21.4 to 26.3",
+          "filename": "carry-quarry-mineral-packing-0.0.1-mc1.21.4-26.3.zip",
+          "channel": "Release",
+          "date": "2026-12-30T20:24:22+00:00",
+          "bytes": 2665,
+          "sha256": "c3edbd0cfa57bdf0c975111d13322afb9ea4227bbcf2185613ff35d82b7ec42c",
+          "gameVersions": [
+            "1.21.4",
+            "1.21.6",
+            "1.21.11",
+            "26.1",
+            "26.1.1",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9856531,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/10748777",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/10748777",
+          "cdnUrl": "https://edge.forgecdn.net/files/10748/777/carry-quarry-mineral-packing-0.0.1-mc1.21.4-26.3.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 25",
+            "26.3"
+          ],
+          "curseForgeGameVersions": [
+            "26.3"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 25"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21.4",
+              "Fabric"
+            ],
+            [
+              "1.21.6",
+              "Fabric"
+            ],
+            [
+              "1.21.11",
+              "Fabric"
+            ],
+            [
+              "26.1",
+              "Fabric"
+            ],
+            [
+              "26.1.1",
+              "Fabric"
+            ],
+            [
+              "26.1.2",
+              "Fabric"
+            ],
+            [
+              "26.2",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9025143,
+            9128694,
+            9129328,
+            9129933,
+            9130056,
+            9130117,
+            9130274,
+            9156169,
+            9156177,
+            9156186,
+            9156195,
+            9156206,
+            9156518,
+            9170782,
+            9857299,
+            9979281,
+            9980008,
+            9980010,
+            9980052,
+            9987264,
+            9987370
+          ],
+          "checkedAt": "2026-12-30T20:24:22+00:00",
+          "mineralPacking": "1.21.4-26.3",
+          "mineralRoutes": {
+            "9025143": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9025143#mineral-packing",
+            "9128694": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9128694#mineral-packing",
+            "9129328": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9129328#mineral-packing",
+            "9129933": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9129933#mineral-packing",
+            "9130056": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9130056#mineral-packing",
+            "9130117": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9130117#mineral-packing",
+            "9130274": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9130274#mineral-packing",
+            "9156169": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9156169#mineral-packing",
+            "9156177": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9156177#mineral-packing",
+            "9156186": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9156186#mineral-packing",
+            "9156195": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9156195#mineral-packing",
+            "9156206": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9156206#mineral-packing",
+            "9156518": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9156518#mineral-packing",
+            "9170782": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9170782#mineral-packing",
+            "9856531": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9856531#mineral-packing",
+            "9857299": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9857299#mineral-packing",
+            "9979281": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9979281#mineral-packing",
+            "9980008": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9980008#mineral-packing",
+            "9980010": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9980010#mineral-packing",
+            "9980052": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9980052#mineral-packing",
+            "9987264": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9987264#mineral-packing",
+            "9987370": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9987370#mineral-packing"
+          }
+        },
+        {
+          "id": 10748776,
+          "name": "Mineral Packing 0.0.1 · World data pack · 1.21 to 1.21.1",
+          "filename": "carry-quarry-mineral-packing-0.0.1-mc1.21-1.21.1.zip",
+          "channel": "Release",
+          "date": "2026-12-30T20:24:22+00:00",
+          "bytes": 2564,
+          "sha256": "f5e55829b4984d34c96953d710586216c8a1be188ece05df794ab3a2dc1d7dc9",
+          "gameVersions": [
+            "1.21",
+            "1.21.1"
+          ],
+          "loaders": [
+            "Fabric",
+            "NeoForge",
+            "Quilt"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9982079,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/files/10748776",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/carry-quarry/download/10748776",
+          "cdnUrl": "https://edge.forgecdn.net/files/10748/776/carry-quarry-mineral-packing-0.0.1-mc1.21-1.21.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 21",
+            "1.21.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.21.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 21"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21",
+              "Fabric"
+            ],
+            [
+              "1.21",
+              "NeoForge"
+            ],
+            [
+              "1.21.1",
+              "Fabric"
+            ],
+            [
+              "1.21.1",
+              "NeoForge"
+            ],
+            [
+              "1.21.1",
+              "Quilt"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9205151,
+            9205319,
+            9856757,
+            9974261,
+            9982076,
+            10023626,
+            10265204
+          ],
+          "checkedAt": "2026-12-30T20:24:22+00:00",
+          "mineralPacking": "1.21-1.21.1",
+          "mineralRoutes": {
+            "9205151": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9205151#mineral-packing",
+            "9205319": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9205319#mineral-packing",
+            "9856757": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9856757#mineral-packing",
+            "9974261": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9974261#mineral-packing",
+            "9982076": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9982076#mineral-packing",
+            "9982079": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=9982079#mineral-packing",
+            "10023626": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=10023626#mineral-packing",
+            "10265204": "https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile=10265204#mineral-packing"
+          }
+        },
         {
           "id": 10739002,
           "name": "Limestone Cuts 0.0.1 · World data pack · 1.21 to 1.21.1",
@@ -2508,7 +2886,8 @@
           "optionalNurseryPackId": 10730836,
           "optionalPackId": 9965246,
           "optionalGlassRefiningId": 10736168,
-          "optionalLimestoneCutsId": 10739002
+          "optionalLimestoneCutsId": 10739002,
+          "optionalMineralId": 10748776
         },
         {
           "id": 10023649,
@@ -2627,7 +3006,8 @@
           "optionalQuarryRecoveryId": 10729166,
           "optionalNurseryPackId": 10730836,
           "optionalGlassRefiningId": 10736168,
-          "optionalLimestoneCutsId": 10739002
+          "optionalLimestoneCutsId": 10739002,
+          "optionalMineralId": 10748776
         },
         {
           "id": 9987413,
@@ -2709,7 +3089,8 @@
           "optionalQuarryRecoveryId": 10729165,
           "optionalNurseryPackId": 10730835,
           "optionalGlassRefiningId": 10736169,
-          "optionalLimestoneCutsId": 10739001
+          "optionalLimestoneCutsId": 10739001,
+          "optionalMineralId": 10748777
         },
         {
           "id": 9987293,
@@ -2791,7 +3172,8 @@
           "optionalQuarryRecoveryId": 10729165,
           "optionalNurseryPackId": 10730835,
           "optionalGlassRefiningId": 10736169,
-          "optionalLimestoneCutsId": 10739001
+          "optionalLimestoneCutsId": 10739001,
+          "optionalMineralId": 10748777
         },
         {
           "id": 9982102,
@@ -2902,7 +3284,8 @@
           "optionalQuarryRecoveryId": 10729166,
           "optionalNurseryPackId": 10730836,
           "optionalGlassRefiningId": 10736168,
-          "optionalLimestoneCutsId": 10739002
+          "optionalLimestoneCutsId": 10739002,
+          "optionalMineralId": 10748776
         },
         {
           "id": 9982076,
@@ -2957,7 +3340,8 @@
           "optionalQuarryRecoveryId": 10729166,
           "optionalNurseryPackId": 10730836,
           "optionalGlassRefiningId": 10736168,
-          "optionalLimestoneCutsId": 10739002
+          "optionalLimestoneCutsId": 10739002,
+          "optionalMineralId": 10748776
         },
         {
           "id": 9981873,
@@ -3068,7 +3452,8 @@
           "optionalQuarryRecoveryId": 10729163,
           "optionalNurseryPackId": 10730833,
           "optionalGlassRefiningId": 10736167,
-          "optionalLimestoneCutsId": 10738999
+          "optionalLimestoneCutsId": 10738999,
+          "optionalMineralId": 10748778
         },
         {
           "id": 9981839,
@@ -3123,7 +3508,8 @@
           "optionalQuarryRecoveryId": 10729163,
           "optionalNurseryPackId": 10730833,
           "optionalGlassRefiningId": 10736167,
-          "optionalLimestoneCutsId": 10738999
+          "optionalLimestoneCutsId": 10738999,
+          "optionalMineralId": 10748778
         },
         {
           "id": 9980067,
@@ -3205,7 +3591,8 @@
           "optionalQuarryRecoveryId": 10729165,
           "optionalNurseryPackId": 10730835,
           "optionalGlassRefiningId": 10736169,
-          "optionalLimestoneCutsId": 10739001
+          "optionalLimestoneCutsId": 10739001,
+          "optionalMineralId": 10748777
         },
         {
           "id": 9980026,
@@ -3315,7 +3702,8 @@
           "optionalQuarryRecoveryId": 10729165,
           "optionalNurseryPackId": 10730835,
           "optionalGlassRefiningId": 10736169,
-          "optionalLimestoneCutsId": 10739001
+          "optionalLimestoneCutsId": 10739001,
+          "optionalMineralId": 10748777
         },
         {
           "id": 9980008,
@@ -3369,7 +3757,8 @@
           "optionalQuarryRecoveryId": 10729165,
           "optionalNurseryPackId": 10730835,
           "optionalGlassRefiningId": 10736169,
-          "optionalLimestoneCutsId": 10739001
+          "optionalLimestoneCutsId": 10739001,
+          "optionalMineralId": 10748777
         },
         {
           "id": 9979317,
@@ -3451,7 +3840,8 @@
           "optionalQuarryRecoveryId": 10729165,
           "optionalNurseryPackId": 10730835,
           "optionalGlassRefiningId": 10736169,
-          "optionalLimestoneCutsId": 10739001
+          "optionalLimestoneCutsId": 10739001,
+          "optionalMineralId": 10748777
         },
         {
           "id": 9974275,
@@ -3522,7 +3912,8 @@
           "optionalQuarryRecoveryId": 10729166,
           "optionalNurseryPackId": 10730836,
           "optionalGlassRefiningId": 10736168,
-          "optionalLimestoneCutsId": 10739002
+          "optionalLimestoneCutsId": 10739002,
+          "optionalMineralId": 10748776
         },
         {
           "id": 9973412,
@@ -3593,7 +3984,8 @@
           "optionalQuarryRecoveryId": 10729163,
           "optionalNurseryPackId": 10730833,
           "optionalGlassRefiningId": 10736167,
-          "optionalLimestoneCutsId": 10738999
+          "optionalLimestoneCutsId": 10738999,
+          "optionalMineralId": 10748778
         },
         {
           "id": 9966500,
@@ -3673,7 +4065,8 @@
           "optionalQuarryRecoveryId": 10729163,
           "optionalNurseryPackId": 10730833,
           "optionalGlassRefiningId": 10736167,
-          "optionalLimestoneCutsId": 10738999
+          "optionalLimestoneCutsId": 10738999,
+          "optionalMineralId": 10748778
         },
         {
           "id": 9965649,
@@ -4277,7 +4670,8 @@
           "optionalQuarryRecoveryId": 10729163,
           "optionalNurseryPackId": 10730833,
           "optionalGlassRefiningId": 10736167,
-          "optionalLimestoneCutsId": 10738999
+          "optionalLimestoneCutsId": 10738999,
+          "optionalMineralId": 10748778
         },
         {
           "id": 9860852,
@@ -4328,7 +4722,8 @@
           "optionalQuarryRecoveryId": 10729167,
           "optionalNurseryPackId": 10730834,
           "optionalGlassRefiningId": 10736164,
-          "optionalLimestoneCutsId": 10738998
+          "optionalLimestoneCutsId": 10738998,
+          "optionalMineralId": 10748780
         },
         {
           "id": 9857299,
@@ -4379,7 +4774,8 @@
           "optionalQuarryRecoveryId": 10729165,
           "optionalNurseryPackId": 10730835,
           "optionalGlassRefiningId": 10736169,
-          "optionalLimestoneCutsId": 10739001
+          "optionalLimestoneCutsId": 10739001,
+          "optionalMineralId": 10748777
         },
         {
           "id": 9856757,
@@ -4425,7 +4821,8 @@
           "optionalQuarryRecoveryId": 10729166,
           "optionalNurseryPackId": 10730836,
           "optionalGlassRefiningId": 10736168,
-          "optionalLimestoneCutsId": 10739002
+          "optionalLimestoneCutsId": 10739002,
+          "optionalMineralId": 10748776
         },
         {
           "id": 9856531,
@@ -4476,7 +4873,8 @@
           "optionalQuarryRecoveryId": 10729165,
           "optionalNurseryPackId": 10730835,
           "optionalGlassRefiningId": 10736169,
-          "optionalLimestoneCutsId": 10739001
+          "optionalLimestoneCutsId": 10739001,
+          "optionalMineralId": 10748777
         },
         {
           "id": 9306071,
@@ -4522,7 +4920,8 @@
           "optionalNurseryPackId": 10730834,
           "optionalPackId": 9965545,
           "optionalGlassRefiningId": 10736164,
-          "optionalLimestoneCutsId": 10738998
+          "optionalLimestoneCutsId": 10738998,
+          "optionalMineralId": 10748780
         },
         {
           "id": 9237631,
@@ -4568,7 +4967,8 @@
           "optionalNurseryPackId": 10730833,
           "optionalPackId": 9965245,
           "optionalGlassRefiningId": 10736167,
-          "optionalLimestoneCutsId": 10738999
+          "optionalLimestoneCutsId": 10738999,
+          "optionalMineralId": 10748778
         },
         {
           "id": 9237500,
@@ -4620,7 +5020,8 @@
           "optionalQuarryRecoveryId": 10729163,
           "optionalNurseryPackId": 10730833,
           "optionalGlassRefiningId": 10736167,
-          "optionalLimestoneCutsId": 10738999
+          "optionalLimestoneCutsId": 10738999,
+          "optionalMineralId": 10748778
         },
         {
           "id": 9237428,
@@ -4672,7 +5073,8 @@
           "optionalQuarryRecoveryId": 10729163,
           "optionalNurseryPackId": 10730833,
           "optionalGlassRefiningId": 10736167,
-          "optionalLimestoneCutsId": 10738999
+          "optionalLimestoneCutsId": 10738999,
+          "optionalMineralId": 10748778
         },
         {
           "id": 9205319,
@@ -4718,7 +5120,8 @@
           "optionalQuarryRecoveryId": 10729166,
           "optionalNurseryPackId": 10730836,
           "optionalGlassRefiningId": 10736168,
-          "optionalLimestoneCutsId": 10739002
+          "optionalLimestoneCutsId": 10739002,
+          "optionalMineralId": 10748776
         },
         {
           "id": 9205151,
@@ -4764,7 +5167,8 @@
           "optionalNurseryPackId": 10730836,
           "optionalPackId": 9965246,
           "optionalGlassRefiningId": 10736168,
-          "optionalLimestoneCutsId": 10739002
+          "optionalLimestoneCutsId": 10739002,
+          "optionalMineralId": 10748776
         },
         {
           "id": 9170782,
@@ -4810,7 +5214,8 @@
           "optionalQuarryRecoveryId": 10729165,
           "optionalNurseryPackId": 10730835,
           "optionalGlassRefiningId": 10736169,
-          "optionalLimestoneCutsId": 10739001
+          "optionalLimestoneCutsId": 10739001,
+          "optionalMineralId": 10748777
         },
         {
           "id": 9156518,
@@ -4856,7 +5261,8 @@
           "optionalQuarryRecoveryId": 10729165,
           "optionalNurseryPackId": 10730835,
           "optionalGlassRefiningId": 10736169,
-          "optionalLimestoneCutsId": 10739001
+          "optionalLimestoneCutsId": 10739001,
+          "optionalMineralId": 10748777
         },
         {
           "id": 9156206,
@@ -4902,7 +5308,8 @@
           "optionalQuarryRecoveryId": 10729165,
           "optionalNurseryPackId": 10730835,
           "optionalGlassRefiningId": 10736169,
-          "optionalLimestoneCutsId": 10739001
+          "optionalLimestoneCutsId": 10739001,
+          "optionalMineralId": 10748777
         },
         {
           "id": 9156195,
@@ -4948,7 +5355,8 @@
           "optionalQuarryRecoveryId": 10729165,
           "optionalNurseryPackId": 10730835,
           "optionalGlassRefiningId": 10736169,
-          "optionalLimestoneCutsId": 10739001
+          "optionalLimestoneCutsId": 10739001,
+          "optionalMineralId": 10748777
         },
         {
           "id": 9156186,
@@ -4994,7 +5402,8 @@
           "optionalQuarryRecoveryId": 10729165,
           "optionalNurseryPackId": 10730835,
           "optionalGlassRefiningId": 10736169,
-          "optionalLimestoneCutsId": 10739001
+          "optionalLimestoneCutsId": 10739001,
+          "optionalMineralId": 10748777
         },
         {
           "id": 9156177,
@@ -5040,7 +5449,8 @@
           "optionalNurseryPackId": 10730835,
           "optionalPackId": 9965649,
           "optionalGlassRefiningId": 10736169,
-          "optionalLimestoneCutsId": 10739001
+          "optionalLimestoneCutsId": 10739001,
+          "optionalMineralId": 10748777
         },
         {
           "id": 9156169,
@@ -5086,7 +5496,8 @@
           "optionalNurseryPackId": 10730835,
           "optionalPackId": 9965247,
           "optionalGlassRefiningId": 10736169,
-          "optionalLimestoneCutsId": 10739001
+          "optionalLimestoneCutsId": 10739001,
+          "optionalMineralId": 10748777
         },
         {
           "id": 9130274,
@@ -5132,7 +5543,8 @@
           "optionalNurseryPackId": 10730835,
           "optionalPackId": 9965247,
           "optionalGlassRefiningId": 10736169,
-          "optionalLimestoneCutsId": 10739001
+          "optionalLimestoneCutsId": 10739001,
+          "optionalMineralId": 10748777
         },
         {
           "id": 9130117,
@@ -5178,7 +5590,8 @@
           "optionalNurseryPackId": 10730835,
           "optionalPackId": 9965647,
           "optionalGlassRefiningId": 10736169,
-          "optionalLimestoneCutsId": 10739001
+          "optionalLimestoneCutsId": 10739001,
+          "optionalMineralId": 10748777
         },
         {
           "id": 9130056,
@@ -5224,7 +5637,8 @@
           "optionalNurseryPackId": 10730835,
           "optionalPackId": 9965647,
           "optionalGlassRefiningId": 10736169,
-          "optionalLimestoneCutsId": 10739001
+          "optionalLimestoneCutsId": 10739001,
+          "optionalMineralId": 10748777
         },
         {
           "id": 9129933,
@@ -5270,7 +5684,8 @@
           "optionalNurseryPackId": 10730835,
           "optionalPackId": 9965600,
           "optionalGlassRefiningId": 10736169,
-          "optionalLimestoneCutsId": 10739001
+          "optionalLimestoneCutsId": 10739001,
+          "optionalMineralId": 10748777
         },
         {
           "id": 9129328,
@@ -5316,7 +5731,8 @@
           "optionalNurseryPackId": 10730835,
           "optionalPackId": 9965649,
           "optionalGlassRefiningId": 10736169,
-          "optionalLimestoneCutsId": 10739001
+          "optionalLimestoneCutsId": 10739001,
+          "optionalMineralId": 10748777
         },
         {
           "id": 9128694,
@@ -5362,7 +5778,8 @@
           "optionalNurseryPackId": 10730835,
           "optionalPackId": 9965247,
           "optionalGlassRefiningId": 10736169,
-          "optionalLimestoneCutsId": 10739001
+          "optionalLimestoneCutsId": 10739001,
+          "optionalMineralId": 10748777
         },
         {
           "id": 9025143,
@@ -5407,7 +5824,8 @@
           "optionalNurseryPackId": 10730835,
           "optionalPackId": 9965247,
           "optionalGlassRefiningId": 10736169,
-          "optionalLimestoneCutsId": 10739001
+          "optionalLimestoneCutsId": 10739001,
+          "optionalMineralId": 10748777
         }
       ]
     },

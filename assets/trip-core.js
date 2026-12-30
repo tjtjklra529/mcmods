@@ -13,6 +13,8 @@
   function producers(book) {
     const via = new Map();
     for (const [k,r] of Object.entries(book)) {
+      // Packing and unpacking are inverse operations. Pack only when explicitly ordered.
+      if (r.optional==='Mineral Packing') continue;
       if (!r.out.startsWith('carryandquarry:') || r.kind === 'special' || r.kind === 'chance') continue;
       via.set(r.out, via.has(r.out) ? null : k);
     }
@@ -30,6 +32,7 @@
       for (const id of book[k].slots) {
         if (!id) continue;
         eligible.add(id);
+        if (book[k].optional==='Mineral Packing') continue;
         const child = via.get(id);
         if (child) visit(child);
       }
@@ -47,9 +50,15 @@
     const goods = new Map(), used = new Map(), spare = new Map(), recovered = new Map();
     const demand = new Map(), work = new Map();
     function take(id,n) {
-      const have = Math.min(stock.get(id) || 0, n);
+      const have = Math.min((stock.get(id) || 0) - (used.get(id) || 0), n);
       add(used,id,have);
       return n - have;
+    }
+    // Reserve loose materials before the other recipes spend stock. Never
+    // unpack a block just to pack it again. Other recipes may unpack as usual.
+    for (const [k,n] of orders) if (book[k].optional==='Mineral Packing') {
+      const id = book[k].slots[0];
+      add(goods,id,take(id,n*4));
     }
     for (let i=sorted.length-1; i>=0; i--) {
       const key = sorted[i], r = book[key], target = orders.get(key) || 0;
@@ -68,7 +77,7 @@
       if (!runs) continue;
       add(spare,r.out,extra);
       if (key === 'steel_ingot') add(recovered,slag,runs);
-      for (const id of r.slots) if (id) add(demand,id,runs);
+      if (r.optional!=='Mineral Packing') for (const id of r.slots) if (id) add(demand,id,runs);
       work.set(key,{key,runs,output:runs*size});
     }
     for (const [id,n] of demand) {
@@ -94,6 +103,7 @@
         steps.splice(0,steps.length,...steps.filter(s => chain.has(s.key)),...steps.filter(s => !chain.has(s.key)));
       }
     }
+    for (const [k,n] of orders) if (book[k].optional==='Mineral Packing') add(demand,book[k].slots[0],n*4);
     return {goods,used,spare,recovered,demand,eligible,steps};
   }
 

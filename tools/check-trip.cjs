@@ -7,6 +7,12 @@ const read=f=>fs.readFileSync(path.resolve(__dirname,'..',f),'utf8');
 const book=JSON.parse(read('tools/quarry.json'));
 for(const recipes of Object.values(book.sets)){
   const g='carryandquarry:glass_shard', r='carryandquarry:oxidizer_reagent';
+  for(const [item,block] of [['salt','pink_salt_block'],['limestone_powder','limestone']]) {
+    const key=block+'_from_'+item, loose='carryandquarry:'+item;
+    assert(!recipes[key]);
+    recipes[key]={kind:'crafting_shaped',out:'carryandquarry:'+block,
+      slots:[loose,loose,'',loose,loose,'','','',''],yieldCount:1,optional:'Mineral Packing'};
+  }
   assert(!recipes.glass_refining);
   recipes.glass_refining={kind:'crafting_shaped',out:'carryandquarry:amorphous_impurity',
     yieldCount:1,optional:'Glass Refining',slots:[g,g,g,g,r,g,g,g,g]};
@@ -92,7 +98,7 @@ for (const f of data.files) {
   w.close();
   report.files++;
 }
-assert.equal(report.recipes,2976);
+assert.equal(report.recipes,3056);
 const f=data.files.find(f=>f.id===9856531);
 const calc=(orders,inputs={})=>api.plan(data.sets[f.book],new Map(Object.entries(orders)),new Map(Object.entries(inputs).map(([k,n])=>[cd(k),n])));
 const shared=calc({limestone_powder:1,steel_ingot:1},{limestone_powder:3});

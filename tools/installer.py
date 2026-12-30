@@ -82,6 +82,12 @@ def data_packs(projects, site):
                     or not records.get(f.get("optionalDataPackId"), (None,{}))[1].get("inkAndWool")):
                 raise ValueError(f"Check the Distinct Recipes pack for #{i}")
             packs[distinct].add(i)
+        if mineral := f.get("optionalMineralId"):
+            if (p["id"] != 1720494 or f["role"] != "Primary" or mineral not in packs
+                    or not records[mineral][1].get("mineralPacking")
+                    or any(key!="optionalMineralId" and value==mineral for key,value in f.items())):
+                raise ValueError(f"Check the Mineral Packing pack for #{i}")
+            packs[mineral].add(i)
         if cuts := f.get("optionalLimestoneCutsId"):
             if (p["id"] != 1720494 or f["role"] != "Primary" or cuts not in packs
                     or not records[cuts][1].get("limestoneCuts")
@@ -146,6 +152,17 @@ def data_packs(projects, site):
         lamps = owner["id"] == 1700328
         pigments = owner["id"] == 1720494 and bool(pack.get("quarryPigments"))
         rope = owner["id"] == 1720494 and bool(pack.get("ropeLadderFix"))
+        mineral = owner["id"] == 1720494 and bool(pack.get("mineralPacking"))
+        if mineral:
+            group = pack["mineralPacking"]
+            parent_files = {"1.19.2":9860852,"1.20.1-1.20.4":9860923,"1.21-1.21.1":9982079,"1.21.4-26.3":9856531}
+            expected = {str(i):f"https://wiki.mcmods.esmp.app/mods/carry-quarry/?mineralFile={i}#mineral-packing" for i in ids}
+            if (pack.get("limestoneCuts") or pack.get("glassRefining") or pack.get("seedNursery") or pack.get("quarryRecovery")
+                    or pigments or rope or pack.get("limestoneRestoration") or pack["environments"] != ["Server"]
+                    or parent_files.get(group)!=parent or pack["mineralRoutes"]!=expected
+                    or pack["filename"]!=f'carry-quarry-mineral-packing-0.0.1-mc{group}.zip'
+                    or any(records[records[i][1]["optionalQuarryRecoveryId"]][1]["quarryRecovery"]!=group for i in ids)):
+                raise ValueError(f"Check the Mineral Packing download for #{n}")
         cuts = owner["id"] == 1720494 and bool(pack.get("limestoneCuts"))
         if cuts:
             group = pack["limestoneCuts"]
@@ -284,8 +301,8 @@ def data_packs(projects, site):
         if ashes and any(records[i][1]["loaders"] != ["Fabric"] for i in ids):
             raise ValueError(f"Check the Fabric file list for #{n}")
         key = ("vesperwoodShelves" if shelves else "pricklyCandleReturn" if candle else "gemSmithing" if gem else "glassTurning" if glazing else "paintedCopper" if painted else "distinctRecipes" if distinct else "pyriteArmor" if armor else "cinnabarDagger" if dagger else "masonryFixes" if masonry else "inkAndWool" if ink else "recipeDiscovery" if discovery else "ashesBackground" if ashes else "signalworksLampPlans" if lamps else "workshopBlueprints" if blueprints
-               else "limestoneCuts" if cuts else "glassRefining" if glass else "seedNursery" if nursery else "quarryRecovery" if recovery else "ropeLadderFix" if rope else "quarryPigments" if pigments else "limestoneRestoration")
-        slot = "optionalDiscoveryId" if discovery else "optionalVesperwoodShelvesId" if shelves else "optionalPricklyCandleId" if candle else "optionalGemSmithingId" if gem else "optionalGlazingId" if glazing else "optionalPaintedId" if painted else "optionalDistinctId" if distinct else "optionalPyriteArmorId" if armor else "optionalDaggerId" if dagger else "optionalLimestoneCutsId" if cuts else "optionalGlassRefiningId" if glass else "optionalNurseryPackId" if nursery else "optionalQuarryRecoveryId" if recovery else "optionalRopeLadderId" if rope else "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
+               else "limestoneCuts" if cuts else "glassRefining" if glass else "seedNursery" if nursery else "mineralPacking" if mineral else "quarryRecovery" if recovery else "ropeLadderFix" if rope else "quarryPigments" if pigments else "limestoneRestoration")
+        slot = "optionalDiscoveryId" if discovery else "optionalVesperwoodShelvesId" if shelves else "optionalPricklyCandleId" if candle else "optionalGemSmithingId" if gem else "optionalGlazingId" if glazing else "optionalPaintedId" if painted else "optionalDistinctId" if distinct else "optionalPyriteArmorId" if armor else "optionalDaggerId" if dagger else "optionalLimestoneCutsId" if cuts else "optionalGlassRefiningId" if glass else "optionalNurseryPackId" if nursery else "optionalMineralId" if mineral else "optionalQuarryRecoveryId" if recovery else "optionalRopeLadderId" if rope else "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
         title, section = {
             "cinnabarDagger": ("Cinnabar Dagger","DAGGER_GUIDE"),
             "pyriteArmor": ("Pyrite Armor","ARMOR_GUIDE"),
@@ -304,6 +321,7 @@ def data_packs(projects, site):
             "limestoneCuts": ("Limestone Cuts", "CUTS_GUIDE"),
             "glassRefining": ("Glass Refining", "GLASS_GUIDE"),
             "seedNursery": ("Seed Nursery", "NURSERY_GUIDE"),
+            "mineralPacking": ("Mineral Packing", "MINERAL_GUIDE"),
             "quarryRecovery": ("Quarry Recovery", "RECOVERY_GUIDE"),
             "ropeLadderFix": ("Rope Ladder Fix", "ROPE_GUIDE"),
             "quarryPigments": ("Quarry Pigments", "PIGMENTS_GUIDE"),
@@ -325,7 +343,7 @@ def data_packs(projects, site):
             platforms=pack["staticPlatforms"], companions=sorted(ids), group=pack[key],
             url=checked(pack["downloadUrl"],n,"download"), details=checked(pack["pageUrl"],n,"files"),
             title=title, guide=site[section], bytes=pack["bytes"], sha256=pack["sha256"],
-            hint=site["SHELVES_HINT"] if shelves else site["CANDLE_HINT"] if candle else site["GEM_HINT"] if gem else site["GLAZING_HINT"] if glazing else site["PAINTED_HINT"] if painted else site["DISTINCT_HINT"] if distinct else site["ARMOR_HINT"] if armor else site["DAGGER_HINT"] if dagger else site["CUTS_HINT"] if cuts else site["GLASS_HINT"] if glass else site["nursery_hint"](pack["seedNursery"]) if nursery else site["RECOVERY_HINT"] if recovery else site["ROPE_HINT"] if rope else site["MASONRY_HINT"] if masonry else site["INK_HINT"] if ink else site["discovery_hint"](pack) if discovery else site["ASHES_HINT"] if ashes else
+            hint=site["SHELVES_HINT"] if shelves else site["CANDLE_HINT"] if candle else site["GEM_HINT"] if gem else site["GLAZING_HINT"] if glazing else site["PAINTED_HINT"] if painted else site["DISTINCT_HINT"] if distinct else site["ARMOR_HINT"] if armor else site["DAGGER_HINT"] if dagger else site["CUTS_HINT"] if cuts else site["GLASS_HINT"] if glass else site["nursery_hint"](pack["seedNursery"]) if nursery else site["MINERAL_HINT"] if mineral else site["RECOVERY_HINT"] if recovery else site["ROPE_HINT"] if rope else site["MASONRY_HINT"] if masonry else site["INK_HINT"] if ink else site["discovery_hint"](pack) if discovery else site["ASHES_HINT"] if ashes else
                  (site["PIGMENTS_RECIPES"] + " The world host puts one matching Quarry Pigments ZIP, still closed, "
                   "in the world’s datapacks/ folder. Joining players skip this ZIP. Limestone Restoration is separate. "
                   "File checks only. In-game recipes are untested.") if pigments else
@@ -349,6 +367,7 @@ def data_packs(projects, site):
         if cuts: output[n]["cutsRoutes"] = pack["cutsRoutes"]
         if glass: output[n]["glassRoutes"] = pack["glassRoutes"]
         if nursery: output[n]["nurseryRoutes"] = pack["nurseryRoutes"]
+        if mineral: output[n]["mineralRoutes"] = pack["mineralRoutes"]
         if recovery: output[n]["recoveryRoutes"] = pack["recoveryRoutes"]
     return output
 

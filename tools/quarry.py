@@ -33,8 +33,12 @@ def build(plan, index, site):
         glass=plan['dataPacks'][f['optionalGlassRefiningId']]
         if glass['title']!='Glass Refining' or n not in glass['companions']:
             raise ValueError(f'Check Glass Refining for #{n}')
+        mineral=plan['dataPacks'][f['optionalMineralId']]
+        if mineral['title']!='Mineral Packing' or n not in mineral['companions']:
+            raise ValueError(f'Check Mineral Packing for #{n}')
         route=glass['glassRoutes'][str(n)]
-        files.append(dict(id=n,glassPack=glass['url'],glassGuide=route,game=game,loader=loader,channel=f['channel'],current=n in current,
+        files.append(dict(id=n,mineralPack=mineral['url'],mineralGuide=mineral['mineralRoutes'][str(n)],
+                          glassPack=glass['url'],glassGuide=route,game=game,loader=loader,channel=f['channel'],current=n in current,
                           name=f['filename'],url=f['pageUrl'],install=install,book=book['books'][str(n)]))
         notes[n]=(f'<p class="requirements"><a data-quarry-book="{n}" href="{ROUTE}?file={n}">'
                   'Find recipes and count materials for this file</a> · '
@@ -49,6 +53,14 @@ def build(plan, index, site):
             raise ValueError('Recheck the Glass Shard recipe before enabling estimates.')
         if 'glass_refining' in recipes or any('carryandquarry:amorphous_impurity' in r['slots'] for r in recipes.values()):
             raise ValueError('Review optional Amorphous Impurity crafting before changing its dependencies.')
+        for part,block in [('salt','pink_salt_block'),('limestone_powder','limestone')]:
+            key=block+'_from_'+part
+            loose='carryandquarry:'+part
+            packed='carryandquarry:'+block
+            if key in recipes or recipes.get(part)!=dict(kind='crafting_shapeless',out=loose,slots=[packed],yieldCount=4):
+                raise ValueError('Check Mineral Packing and the mod’s original unpacking recipes.')
+            recipes[key]=dict(kind='crafting_shaped',out=packed,slots=[loose,loose,'',loose,loose,'','','',''],
+                              yieldCount=1,optional='Mineral Packing')
         ring=['carryandquarry:glass_shard']*9
         ring[4]='carryandquarry:oxidizer_reagent'
         recipes['glass_refining']=dict(kind='crafting_shaped',out='carryandquarry:amorphous_impurity',
