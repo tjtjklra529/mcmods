@@ -1523,8 +1523,20 @@
     }
     chooseFilter();
     const selectedEdition = typed.edition || form.elements.namedItem('edition')?.value;
+    // Normal browsing still offers a version slider. Only constrain Quick
+    // download when the search resolves to specific files or excludes them.
+    let quickFiles;
+    if (fileIndex && (conflict || filesOnly || exactFiles.size || isIdentifier(lookup) ||
+        (!visible && (query || packCount || selectedKind)))) {
+      const ids = [...exactFiles, ...packRows.filter(row => !row.hidden).map(row => row.dataset.id)];
+      quickFiles = ids.map(id => [id, filesByNumber.get(id)?.project.id]);
+    } else if (!fileIndex && document.querySelector('.quick-pick') &&
+               (conflict || requestedRows || words.length || owner || namedRoute || explicitRelease || anchor)) {
+      quickFiles = rows.filter(row => !row.hidden && (!anchor || row.id === 'file-' + anchor))
+        .map(row => [row.id.slice(5), row.dataset.owner]);
+    }
     form.dispatchEvent(new CustomEvent('releasefilter', {detail: {
-      game: selectedGame, loader: selectedLoader, edition: selectedEdition || request.edition, conflict
+      game: selectedGame, loader: selectedLoader, edition: selectedEdition || request.edition, conflict, quickFiles
     }}));
     fileActions(selectedGame, selectedLoader, selectedEdition, conflict,
       Boolean(requestedRows || words.length));

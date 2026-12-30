@@ -516,9 +516,75 @@
   const quick = document.querySelector('.quick-pick');
   if (quick) {
     const projectList = quick.querySelector('select'), trigger = quick.querySelector('button');
-    trigger.disabled = !projectList.value;
-    projectList.onchange = () => { trigger.disabled = !projectList.value; };
-    trigger.onclick = () => { if (projectList.value) open(projectList.value); };
+    const owner = new Map(JSON.parse(form?.dataset.projectLabels || '[]')
+      .map(([id,,slug]) => [String(id), slug]));
+    const view = document.createElement('a');
+    view.className = 'button';
+    view.hidden = true;
+    const hint = document.createElement('p');
+    hint.className = 'quick-note';
+    hint.setAttribute('role','status');
+    hint.hidden = true;
+    trigger.after(view, hint);
+    let selection;
+    function refresh() {
+      if (dialog.open) dialog.close();
+      clearFile();
+      const slug = projectList.value;
+      selection = undefined;
+      trigger.disabled = !slug;
+      trigger.hidden = false;
+      trigger.textContent = 'Download';
+      view.hidden = hint.hidden = true;
+      view.removeAttribute('href');
+      hint.textContent = '';
+      if (!slug || !filters.quickFiles) return;
+
+      // Keep the search result and the Quick download button on the same
+      // published file, including shared links and older server releases.
+      const ids = new Set(filters.quickFiles.filter(([,id]) => owner.get(String(id)) === slug)
+        .map(([file]) => Number(file)));
+      const {game, loader, edition} = filters;
+      const source = projects[slug];
+      const available = source.choices.filter(([g,l,e,id]) => ids.has(id) &&
+        (!game || game === g) && (!loader || loader === l) && (!edition || edition === e));
+      if (!ids.size) {
+        trigger.disabled = true;
+        trigger.textContent = 'No matching file';
+        hint.textContent = 'Choose a project from the results or clear the search below.';
+        hint.hidden = false;
+        return;
+      }
+      const [id] = ids;
+      if (available.length) {
+        selection = available;
+        if (ids.size === 1) trigger.textContent = 'Download #' + id;
+        return;
+      }
+      // Archive, source, resource, HUD and data files have their own
+      // installation notes. Opening the parent mod would replace the request.
+      trigger.hidden = trigger.disabled = true;
+      view.hidden = false;
+      if (ids.size === 1) {
+        const params = new URLSearchParams({q: String(id)});
+        if (game) params.set('game',game);
+        if (loader) params.set('loader',loader);
+        view.href = source.route + '?' + params + '#file-' + id;
+        view.textContent = 'View file #' + id;
+      } else {
+        const results = document.querySelector('[data-file-results]:not([hidden]),[data-pack-results]:not([hidden])') ||
+          form.closest('.library');
+        if (results && !results.id) results.id = 'quick-results';
+        view.href = '#' + results.id;
+        view.textContent = 'View matching files';
+      }
+    }
+    form?.addEventListener('releasefilter',refresh);
+    projectList.onchange = refresh;
+    trigger.onclick = () => {
+      if (!trigger.disabled && projectList.value) open(projectList.value, '', selection);
+    };
+    refresh();
     quick.hidden = false;
   }
   function trigger(slug, variant = '') {
@@ -562,7 +628,7 @@
       const {game, loader, edition, conflict} = detail;
       const matches = rows.filter(row => !row.hidden);
       const pinned = matches.find(row => '#' + row.id === location.hash);
-      const search = ['q','channel','role'].some(key => form.elements.namedItem(key)?.value.trim());
+      const search = ['q','channel','role','heart','revival'].some(key => form.elements.namedItem(key)?.value.trim());
       const target = pinned || (matches.length === 1 && matches[0]);
       const ids = new Set((target ? [target] : matches).map(row => Number(row.id.slice(5))));
       const allowed = projects[slug].choices.filter(([g,l,e,id]) =>
@@ -570,7 +636,7 @@
       const blocked = conflict || !matches.length;
       const exact = !!target && !blocked && (pinned || search || !allowed.length);
       // Keep ordinary version browsing unrestricted. File searches and file
-      // type or channel filters must never lead outside their matching rows.
+      // type, channel, Heart use or revival filters must stay within the matching rows.
       selection = exact || search ? allowed : undefined;
       jump.hidden = blocked || !!allowed.length;
       button.hidden = !jump.hidden;
