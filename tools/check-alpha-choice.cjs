@@ -28,7 +28,7 @@ function open(page,query='',noDialog=false) {
     const name=new URL(tag.src).pathname.slice(1);
     w.eval(read(name));
   }
-  assert.equal(w.PixistoneReleases.length,890);
+  assert.equal(w.PixistoneReleases.length,894);
   assert(!w.PixistoneReleases.some(x=>x.id===10574673 || x.slug===slug));
   function visit(q,event='popstate'){
     w.history.replaceState({probe:1},'',site+page+q);

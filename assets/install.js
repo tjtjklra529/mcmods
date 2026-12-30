@@ -1155,6 +1155,7 @@
   }
 
   function worldGuideLabel(pack) {
+    if (pack.distinctRoutes) return 'See the new recipes and setup';
     if (pack.title === 'Glass Refining') return 'Compare crafting and smelting';
     if (pack.title === 'Seed Nursery') return 'See the plant recipes';
     if (pack.title === 'Quarry Recovery') return 'Unpack steel and slag';
@@ -2248,6 +2249,8 @@
           if (!pair) continue;
           guide.search = new URLSearchParams({mc:game.value,loader:loader.value,edition:'standalone',
             lampFile:pair.mod,lampCore:pair.core,lampPlans:1});
+        } else if (world.distinctRoutes) {
+          guide.href = world.distinctRoutes[mod.id];
         } else if (world.glassRoutes) {
           guide.href = world.glassRoutes[mod.id];
         } else if (world.nurseryRoutes) {
@@ -2639,7 +2642,9 @@
         ? worlds.length > 1 || [...(mods || [])].filter(id => data.ownerByFile[id]===1699936 && !data.extras[id]).length>1
         : first.project === 1762839 && (worlds.length > 1 ||
         [...(mods || [])].filter(id => data.cinder[id]).length > 1);
-      if (first.glassRoutes) {
+      if (first.distinctRoutes) {
+        if (!ambiguous && matches.length===1) guide.href=first.distinctRoutes[matches[0]];
+      } else if (first.glassRoutes) {
         if (worlds.length===1 && matches.length===1) guide.href=first.glassRoutes[matches[0]];
       } else if (first.nurseryRoutes) {
         if (worlds.length===1 && matches.length===1) guide.href=first.nurseryRoutes[matches[0]];

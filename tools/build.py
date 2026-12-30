@@ -509,6 +509,11 @@ MASONRY_HINT = ("Craft magnetite, onyx and pyrite slabs, stairs and walls with s
                 "Get two slabs back from 39 kinds of double slab, including Moon Rock. "
                 "The world host backs up the save, puts the closed ZIP in the world’s datapacks/ folder and reopens the world. "
                 "Joining players skip this ZIP. Checked offline. In-game behavior is untested.")
+DISTINCT_GUIDE = WIKI + "/mods/ideas-workshop/#distinct-recipes"
+DISTINCT_HINT = ("Craft the IDEAS oak bookshelf and spruce barrel without taking over the vanilla patterns. "
+                 "The pack also separates chiseled shelves where available and peach dye from copper nuggets on 1.21.11 and later. "
+                 "The world host backs up the save and puts one matching ZIP, still closed, in the world's datapacks/ folder. "
+                 "Joining players skip this ZIP. IDEAS Recipe Fixes works alongside it. Static checks only.")
 INK_GUIDE = WIKI + "/mods/ideas-workshop/#ink-and-wool"
 INK_HINT = ("Keep the compact square for a crafting table. Put four matching planks in the corners for chiseled wood. "
             "Use two black dyes and two water buckets for two ink sacs, or one of each for black water. "
@@ -628,6 +633,7 @@ def home_file_search(projects):
         owners.append(dict(id=project["id"], name=project["name"], kind=label(project["kind"]), local=local_route(project),
                            url=project_url, files=files))
     data = dict(roles=list(roles), platforms=list(platforms), projects=owners)
+    data["distinctFiles"] = [n for n, (_, f) in file_index.items() if f.get("distinctRecipes")]
     data["inkFiles"] = [n for n, (_, f) in file_index.items() if f.get("inkAndWool")]
     data["ashesFiles"] = {n: [[file_index[j][1]["gameVersions"][0], j] for j in [f["parentId"], *f["compatibleModFileIds"]]]
                           for n, (_, f) in file_index.items() if f.get("ashesBackground")}
@@ -1895,6 +1901,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         search += " heart sigil item models legacy"
     if f.get("ropeLadderFix"):
         search += " bow bows sticks string ladders"
+    if f.get("distinctRecipes"):
+        search += " oak bookshelf bookshelves spruce barrel chiseled shelves"
     if f.get("inkAndWool"):
         search += " ink wool ink sacs chiseled wood"
     if f.get("storageBlocks"):
@@ -2008,6 +2016,16 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         assert f["id"] in {world_pack["parentId"], *world_pack["compatibleModFileIds"]}
         pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Pyrite Armor</a> · '
                       f'Optional world data pack for the host. <a href="{ARMOR_GUIDE}">Four recipes and host setup</a></p>')
+    if distinct_id := f.get("optionalDistinctId"):
+        owner, world_pack = file_index[distinct_id]
+        assert owner["id"] == file_owner["id"] == 1699936 and world_pack["distinctRecipes"]
+        assert role == "Primary" and world_pack["role"] == "Data pack"
+        assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
+        assert f["id"] in {world_pack["parentId"], *world_pack["compatibleModFileIds"]}
+        setup = world_pack["distinctRoutes"][str(f["id"])]
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Distinct Recipes</a> · Optional world data pack for the host. '
+                      f'<a href="{h(setup)}">See the new layouts and setup</a> · '
+                      f'<a href="/ideas/?file={f["id"]}&amp;recipe=lolmbv%3Aoak_bookshelf&amp;distinct=1">Preview the recipes</a></p>')
     if glass_id := f.get("optionalGlassRefiningId"):
         owner, world_pack = file_index[glass_id]
         assert owner["id"] == file_owner["id"] == 1720494 and world_pack["glassRefining"]
@@ -2150,15 +2168,16 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                       'CurseForge lists Fabric 1.20.1. The files match both Fabric releases and Quilt 1.20.1. '
                       f'<a href="{MASONRY_GUIDE}">Recipes, drops and host setup</a></p>')
     elif role == "Data pack" and file_owner["id"] == 1699936:
-        assert f["inkAndWool"]
+        distinct = bool(f.get("distinctRecipes"))
+        assert distinct != bool(f.get("inkAndWool"))
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
         compatibility = ""
         listed = " / ".join(f["curseForgeLoaders"]) + " " + ", ".join(f["curseForgeGameVersions"])
         matched = sorted([f["parentId"], *f["compatibleModFileIds"]], key=lambda n: (
             natural(file_index[n][1]["gameVersions"][0]), n), reverse=True)
         jar_links = ", ".join(f'<a href="{local_route(file_owner)}#file-{n}">{h(file_index[n][1]["gameVersions"][0])} #{n}</a>' for n in matched)
-        guide = INK_GUIDE.replace("#", f'?file={f["parentId"]}#')
-        pack_link += (f'<p>{h(INK_HINT)}</p><p>Matching Fabric files · {jar_links}. '
+        guide = f["distinctRoutes"][str(f["parentId"])] if distinct else INK_GUIDE.replace("#", f'?file={f["parentId"]}#')
+        pack_link += (f'<p>{h(DISTINCT_HINT if distinct else INK_HINT)}</p><p>Matching Fabric files · {jar_links}. '
                       f'CurseForge lists {h(listed)}. <a href="{h(guide)}">Check your JAR and installation steps</a></p>')
     elif role == "Data pack" and file_owner["id"] == 1762839:
         assert f["ashesBackground"]

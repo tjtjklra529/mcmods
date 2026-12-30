@@ -289,6 +289,12 @@ function examine(w, game, loader, keys, side) {
       assert(link.closest('#extra-list'));
       const pack = data.extras[link.closest('[data-file]').dataset.file];
       assert.equal(pack.grainRoutes[file],url.href);
+    } else if (url.pathname==='/mods/ideas-workshop/' && url.hash==='#distinct-recipes') {
+      const file=row['ideas-workshop'];
+      assert.deepEqual([...q],[['distinctFile',String(file)]]);
+      assert(link.closest('#world-list'));
+      const pack=data.dataPacks[link.closest('[data-file]').dataset.file];
+      assert.equal(pack.distinctRoutes[file],url.href);
     } else if (url.pathname==='/mods/ideas-workshop/' && ['#ink-and-wool','#bottle-and-dye-picker'].includes(url.hash)) {
       assert.deepEqual([...q],[['file',String(row['ideas-workshop'])]]);
       assert.equal(loader,'Fabric');

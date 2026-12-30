@@ -58,6 +58,12 @@ def data_packs(projects, site):
                     or not records[armor][1].get("pyriteArmor") or armor in (f.get("optionalDataPackId"),f.get("optionalDaggerId"))):
                 raise ValueError(f"Check the Pyrite Armor pack for #{i}")
             packs[armor].add(i)
+        if distinct := f.get("optionalDistinctId"):
+            if (p["id"] != 1699936 or f["role"] != "Primary" or distinct not in packs
+                    or not records[distinct][1].get("distinctRecipes") or distinct == f.get("optionalDataPackId")
+                    or not records.get(f.get("optionalDataPackId"), (None,{}))[1].get("inkAndWool")):
+                raise ValueError(f"Check the Distinct Recipes pack for #{i}")
+            packs[distinct].add(i)
         if glass := f.get("optionalGlassRefiningId"):
             if (p["id"] != 1720494 or f["role"] != "Primary" or glass not in packs
                     or not records[glass][1].get("glassRefining")
@@ -154,18 +160,29 @@ def data_packs(projects, site):
                         or pack["masonryFixes"]!="1.20.1" or combos!={("1.20.1","Fabric"),("1.20.1","Quilt")}):
             raise ValueError(f"Check the supported Masonry Fixes builds for #{n}")
         ink = owner["id"] == 1699936
+        distinct = ink and bool(pack.get("distinctRecipes"))
+        if distinct:
+            group = pack["distinctRecipes"]
+            parents = {"1.19.2":9366573,"1.20.1-1.20.4":10018450,"1.21-1.21.1":9859202,"1.21.4-26.3":9858754}
+            expected = {str(i):f"https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile={i}#distinct-recipes" for i in ids}
+            if (pack.get("inkAndWool") or pack["environments"]!=["Server"]
+                    or parents.get(group)!=parent or pack.get("distinctRoutes")!=expected
+                    or pack["filename"]!=f'ideas-distinct-recipes-0.0.1-mc{group}.zip'
+                    or any(records[records[i][1]["optionalDataPackId"]][1]["inkAndWool"]!=group for i in ids)):
+                raise ValueError(f"Check Distinct Recipes files and guide links for #{n}")
         if ink and (ids & {9030711,9039426} or any(records[i][1]["loaders"] != ["Fabric"] for i in ids)):
             raise ValueError(f"Check the supported IDEAS builds for #{n}")
         ashes = owner["id"] == 1762839
         if ashes and any(records[i][1]["loaders"] != ["Fabric"] for i in ids):
             raise ValueError(f"Check the Fabric file list for #{n}")
-        key = ("pyriteArmor" if armor else "cinnabarDagger" if dagger else "masonryFixes" if masonry else "inkAndWool" if ink else "ashesBackground" if ashes else "signalworksLampPlans" if lamps else "workshopBlueprints" if blueprints
+        key = ("distinctRecipes" if distinct else "pyriteArmor" if armor else "cinnabarDagger" if dagger else "masonryFixes" if masonry else "inkAndWool" if ink else "ashesBackground" if ashes else "signalworksLampPlans" if lamps else "workshopBlueprints" if blueprints
                else "glassRefining" if glass else "seedNursery" if nursery else "quarryRecovery" if recovery else "ropeLadderFix" if rope else "quarryPigments" if pigments else "limestoneRestoration")
-        slot = "optionalPyriteArmorId" if armor else "optionalDaggerId" if dagger else "optionalGlassRefiningId" if glass else "optionalNurseryPackId" if nursery else "optionalQuarryRecoveryId" if recovery else "optionalRopeLadderId" if rope else "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
+        slot = "optionalDistinctId" if distinct else "optionalPyriteArmorId" if armor else "optionalDaggerId" if dagger else "optionalGlassRefiningId" if glass else "optionalNurseryPackId" if nursery else "optionalQuarryRecoveryId" if recovery else "optionalRopeLadderId" if rope else "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
         title, section = {
             "cinnabarDagger": ("Cinnabar Dagger","DAGGER_GUIDE"),
             "pyriteArmor": ("Pyrite Armor","ARMOR_GUIDE"),
             "masonryFixes": ("Masonry Fixes","MASONRY_GUIDE"),
+            "distinctRecipes": ("Distinct Recipes","DISTINCT_GUIDE"),
             "inkAndWool": ("IDEAS Recipe Fixes","INK_GUIDE"),
             "ashesBackground": ("Ashes to Ashes", "ASHES_GUIDE"),
             "signalworksLampPlans": ("Signalworks Lamp Plans", "LAMP_PACK_GUIDE"),
@@ -193,7 +210,7 @@ def data_packs(projects, site):
             platforms=pack["staticPlatforms"], companions=sorted(ids), group=pack[key],
             url=checked(pack["downloadUrl"],n,"download"), details=checked(pack["pageUrl"],n,"files"),
             title=title, guide=site[section], bytes=pack["bytes"], sha256=pack["sha256"],
-            hint=site["ARMOR_HINT"] if armor else site["DAGGER_HINT"] if dagger else site["GLASS_HINT"] if glass else site["nursery_hint"](pack["seedNursery"]) if nursery else site["RECOVERY_HINT"] if recovery else site["ROPE_HINT"] if rope else site["MASONRY_HINT"] if masonry else site["INK_HINT"] if ink else site["ASHES_HINT"] if ashes else
+            hint=site["DISTINCT_HINT"] if distinct else site["ARMOR_HINT"] if armor else site["DAGGER_HINT"] if dagger else site["GLASS_HINT"] if glass else site["nursery_hint"](pack["seedNursery"]) if nursery else site["RECOVERY_HINT"] if recovery else site["ROPE_HINT"] if rope else site["MASONRY_HINT"] if masonry else site["INK_HINT"] if ink else site["ASHES_HINT"] if ashes else
                  (site["PIGMENTS_RECIPES"] + " The world host puts one matching Quarry Pigments ZIP, still closed, "
                   "in the world’s datapacks/ folder. Joining players skip this ZIP. Limestone Restoration is separate. "
                   "File checks only. In-game recipes are untested.") if pigments else
@@ -210,6 +227,7 @@ def data_packs(projects, site):
             affected = [i for i in site["BLUEPRINT_REPAIRS"] if i in ids]
             if affected:
                 output[n]["recipeRepairs"] = {str(i):site["BLUEPRINT_FIX"] for i in affected}
+        if distinct: output[n]["distinctRoutes"] = pack["distinctRoutes"]
         if glass: output[n]["glassRoutes"] = pack["glassRoutes"]
         if nursery: output[n]["nurseryRoutes"] = pack["nurseryRoutes"]
         if recovery: output[n]["recoveryRoutes"] = pack["recoveryRoutes"]

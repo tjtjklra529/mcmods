@@ -39,6 +39,19 @@ def build(plan,index,site):
                    '<a href="/projects/ideas-workshop/#file-9858587">Use Beta 4 instead</a>.</p>')
         notes[n]=(issue+f'<p class="requirements"><a data-ideas-recipe="{n}" href="/ideas/?file={n}">'
                   'Find and compare recipes for this file</a></p>')
+    if digest('tools/distinct.json')!='6930832e4d855feef445fddba835ac4ad8cdd62a8c840e8807d211793f989581':
+        raise ValueError('Verify the optional Distinct Recipes ZIP grids.')
+    distinct=json.loads((ROOT/'tools/distinct.json').read_bytes())
+    for f in files:
+        n=f['id']
+        pack=records[n].get('optionalDistinctId')
+        if f['blocked']:
+            assert not pack
+            continue
+        addon=plan['dataPacks'][pack]
+        assert n in addon['companions'] and f['game'] in addon['games']
+        f.update(distinctGuide=addon['distinctRoutes'][str(n)],distinctPack=pack)
+    data['distinct']=distinct
     data['files']=files
     data['source']='/assets/ideas-book.json?v='+digest('assets/ideas-book.json')[:12]
     body=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('&','\\u0026')

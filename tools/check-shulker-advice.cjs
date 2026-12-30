@@ -22,7 +22,7 @@ for(const a of cq.files){
     if(paired)exact++;
   }
 }
-assert.equal(comparisons,5368);assert.equal(exact,123);
+assert.equal(comparisons,5720);assert.equal(exact,123);
 assert.deepEqual(warnings([]),[]);
 assert.deepEqual(warnings([9982079]),[]);
 assert.deepEqual(warnings([9859202]),[]);

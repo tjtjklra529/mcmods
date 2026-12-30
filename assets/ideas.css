@@ -48,6 +48,10 @@
 .i-name { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
 .i-name code { display:block; margin-top:.3rem; }
 #i-times { flex:0 0 5.2rem; }
+.i-mode { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem 1rem; margin:.8rem 0; }
+.i-mode label { display:flex; align-items:center; gap:.55rem; font-weight:700; cursor:pointer; }
+.ideas #i-distinct { width:1.15rem; height:1.15rem; margin:0; accent-color:var(--ink); cursor:pointer; }
+.i-mode span { flex:1 1 17rem; font-size:.92rem; }
 #i-times input { text-align:center; font-variant-numeric:tabular-nums; }
 #i-hint { color:var(--muted); margin:.38rem 0 .95rem; }
 #i-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:.89rem; }

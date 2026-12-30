@@ -15,7 +15,7 @@ const archives=process.env.MCMODS_GLASS_ROOT;
 const sorted=a=>[...a].sort((a,b)=>a-b),packs=glass,ids=sorted(packs.map(p=>p.id));
 const errors=[],requests=[],vc=new VirtualConsole().on('jsdomError',e=>errors.push(String(e)));
 const counts={ids,verifiedBytes:0,realArchives:!!archives,carry:{matched:0,current:0,archived:0,player:0,server:0,wrong:0}};
-A.equal(all.length,890);
+A.equal(all.length,894);
 A.deepEqual(sorted(glass.map(p=>p.parentId)),sorted([9860852,9860923,9982079,9856531]));
 A.equal(new Set(ids).size,4);
 function open(page,query,scripts){

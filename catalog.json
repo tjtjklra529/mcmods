@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T11:42:47+00:00",
+  "checkedAt": "2026-12-30T12:30:04+00:00",
   "counts": {
     "projects": 18,
-    "files": 890,
+    "files": 894,
     "primaryFiles": 613,
-    "additionalFiles": 277
+    "additionalFiles": 281
   },
   "projects": [
     {
@@ -41595,6 +41595,369 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/",
       "files": [
         {
+          "id": 10737054,
+          "name": "IDEAS Distinct Recipes 0.0.1 · World data pack · 1.21.4 to 26.3",
+          "filename": "ideas-distinct-recipes-0.0.1-mc1.21.4-26.3.zip",
+          "channel": "Release",
+          "date": "2026-12-30T12:30:04+00:00",
+          "bytes": 28161,
+          "sha256": "7d7bbba3717d48885e61641356721012990b19f9f1eb1ea2246bfa3442d0c174",
+          "gameVersions": [
+            "1.21.4",
+            "1.21.6",
+            "1.21.11",
+            "26.1",
+            "26.1.2",
+            "26.2",
+            "26.3 Snapshot 6",
+            "26.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9858754,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10737054",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10737054",
+          "cdnUrl": "https://edge.forgecdn.net/files/10737/54/ideas-distinct-recipes-0.0.1-mc1.21.4-26.3.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 25",
+            "26.3"
+          ],
+          "curseForgeGameVersions": [
+            "26.3"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 25"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21.4",
+              "Fabric"
+            ],
+            [
+              "1.21.6",
+              "Fabric"
+            ],
+            [
+              "1.21.11",
+              "Fabric"
+            ],
+            [
+              "26.1",
+              "Fabric"
+            ],
+            [
+              "26.1.2",
+              "Fabric"
+            ],
+            [
+              "26.2",
+              "Fabric"
+            ],
+            [
+              "26.3 Snapshot 6",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9129820,
+            9130209,
+            9206160,
+            9306448,
+            9306512,
+            9306605,
+            9306658,
+            9319090,
+            9319105,
+            9319112,
+            9319128,
+            9319150,
+            9346881,
+            9347322,
+            9424560,
+            9424882,
+            9425244,
+            9425261,
+            9425380,
+            9425450,
+            9425462,
+            9858587,
+            9859149
+          ],
+          "checkedAt": "2026-12-30T12:30:04+00:00",
+          "distinctRecipes": "1.21.4-26.3",
+          "distinctRoutes": {
+            "9129820": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9129820#distinct-recipes",
+            "9130209": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9130209#distinct-recipes",
+            "9206160": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9206160#distinct-recipes",
+            "9306448": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9306448#distinct-recipes",
+            "9306512": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9306512#distinct-recipes",
+            "9306605": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9306605#distinct-recipes",
+            "9306658": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9306658#distinct-recipes",
+            "9319090": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9319090#distinct-recipes",
+            "9319105": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9319105#distinct-recipes",
+            "9319112": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9319112#distinct-recipes",
+            "9319128": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9319128#distinct-recipes",
+            "9319150": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9319150#distinct-recipes",
+            "9346881": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9346881#distinct-recipes",
+            "9347322": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9347322#distinct-recipes",
+            "9424560": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9424560#distinct-recipes",
+            "9424882": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9424882#distinct-recipes",
+            "9425244": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9425244#distinct-recipes",
+            "9425261": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9425261#distinct-recipes",
+            "9425380": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9425380#distinct-recipes",
+            "9425450": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9425450#distinct-recipes",
+            "9425462": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9425462#distinct-recipes",
+            "9858587": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9858587#distinct-recipes",
+            "9858754": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9858754#distinct-recipes",
+            "9859149": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9859149#distinct-recipes"
+          }
+        },
+        {
+          "id": 10737053,
+          "name": "IDEAS Distinct Recipes 0.0.1 · World data pack · 1.21 to 1.21.1",
+          "filename": "ideas-distinct-recipes-0.0.1-mc1.21-1.21.1.zip",
+          "channel": "Release",
+          "date": "2026-12-30T12:30:02+00:00",
+          "bytes": 25884,
+          "sha256": "3214c56699a4c84040d81e76ae5008b4ecc09c220724509b47996662747d1925",
+          "gameVersions": [
+            "1.21",
+            "1.21.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9859202,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10737053",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10737053",
+          "cdnUrl": "https://edge.forgecdn.net/files/10737/53/ideas-distinct-recipes-0.0.1-mc1.21-1.21.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 21",
+            "1.21.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.21.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 21"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.21",
+              "Fabric"
+            ],
+            [
+              "1.21.1",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9350471,
+            9350603,
+            9364937,
+            9365501,
+            9424192,
+            9424218,
+            10018497
+          ],
+          "checkedAt": "2026-12-30T12:30:02+00:00",
+          "distinctRecipes": "1.21-1.21.1",
+          "distinctRoutes": {
+            "9350471": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9350471#distinct-recipes",
+            "9350603": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9350603#distinct-recipes",
+            "9364937": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9364937#distinct-recipes",
+            "9365501": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9365501#distinct-recipes",
+            "9424192": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9424192#distinct-recipes",
+            "9424218": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9424218#distinct-recipes",
+            "9859202": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9859202#distinct-recipes",
+            "10018497": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=10018497#distinct-recipes"
+          }
+        },
+        {
+          "id": 10737052,
+          "name": "IDEAS Distinct Recipes 0.0.1 · World data pack · 1.20.1 to 1.20.4",
+          "filename": "ideas-distinct-recipes-0.0.1-mc1.20.1-1.20.4.zip",
+          "channel": "Release",
+          "date": "2026-12-30T12:30:00+00:00",
+          "bytes": 26176,
+          "sha256": "7637b4379d76811ec7331a154c54b59971dd4dd62bcbe9e733aad240f6a5dcd2",
+          "gameVersions": [
+            "1.20.1",
+            "1.20.3",
+            "1.20.4"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 10018450,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10737052",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10737052",
+          "cdnUrl": "https://edge.forgecdn.net/files/10737/52/ideas-distinct-recipes-0.0.1-mc1.20.1-1.20.4.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.20.4"
+          ],
+          "curseForgeGameVersions": [
+            "1.20.4"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.3",
+              "Fabric"
+            ],
+            [
+              "1.20.4",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [
+            9353723,
+            9354031,
+            9355002,
+            9355282,
+            9364743,
+            9365118,
+            9365200,
+            9424046,
+            9424088,
+            9424138,
+            10010255
+          ],
+          "checkedAt": "2026-12-30T12:30:00+00:00",
+          "distinctRecipes": "1.20.1-1.20.4",
+          "distinctRoutes": {
+            "9353723": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9353723#distinct-recipes",
+            "9354031": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9354031#distinct-recipes",
+            "9355002": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9355002#distinct-recipes",
+            "9355282": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9355282#distinct-recipes",
+            "9364743": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9364743#distinct-recipes",
+            "9365118": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9365118#distinct-recipes",
+            "9365200": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9365200#distinct-recipes",
+            "9424046": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9424046#distinct-recipes",
+            "9424088": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9424088#distinct-recipes",
+            "9424138": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9424138#distinct-recipes",
+            "10010255": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=10010255#distinct-recipes",
+            "10018450": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=10018450#distinct-recipes"
+          }
+        },
+        {
+          "id": 10737051,
+          "name": "IDEAS Distinct Recipes 0.0.1 · World data pack · 1.19.2",
+          "filename": "ideas-distinct-recipes-0.0.1-mc1.19.2.zip",
+          "channel": "Release",
+          "date": "2026-12-30T12:29:57+00:00",
+          "bytes": 12695,
+          "sha256": "9371f08f59ac8824880d42acbf0c57384b702c4243141b917b1fa2e6f84ab0f1",
+          "gameVersions": [
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "environments": [
+            "Server"
+          ],
+          "role": "Data pack",
+          "parentId": 9366573,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/files/10737051",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/ideas-workshop/download/10737051",
+          "cdnUrl": "https://edge.forgecdn.net/files/10737/51/ideas-distinct-recipes-0.0.1-mc1.19.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.19.2"
+          ],
+          "curseForgeGameVersions": [
+            "1.19.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.19.2",
+              "Fabric"
+            ]
+          ],
+          "compatibleModFileIds": [],
+          "checkedAt": "2026-12-30T12:29:57+00:00",
+          "distinctRecipes": "1.19.2",
+          "distinctRoutes": {
+            "9366573": "https://wiki.mcmods.esmp.app/mods/ideas-workshop/?distinctFile=9366573#distinct-recipes"
+          }
+        },
+        {
           "id": 10724840,
           "name": "IDEAS Recipe Fixes 0.0.1 · World data pack · 1.21.4 to 26.3",
           "filename": "ideas-recipe-fixes-0.0.1-mc1.21.4-26.3.zip",
@@ -42350,7 +42713,8 @@
           "signedEditableSourceId": 10018638,
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
-          "optionalDataPackId": 10724838
+          "optionalDataPackId": 10724838,
+          "optionalDistinctId": 10737053
         },
         {
           "id": 10018450,
@@ -42400,7 +42764,8 @@
           "signedEditableSourceId": 10018614,
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
-          "optionalDataPackId": 10724836
+          "optionalDataPackId": 10724836,
+          "optionalDistinctId": 10737052
         },
         {
           "id": 10010374,
@@ -42480,7 +42845,8 @@
           "sourceFileId": 10010374,
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
-          "optionalDataPackId": 10724836
+          "optionalDataPackId": 10724836,
+          "optionalDistinctId": 10737052
         },
         {
           "id": 9985697,
@@ -42915,7 +43281,8 @@
             "Server"
           ],
           "optionalVanillaItemsPackId": 10716734,
-          "optionalDataPackId": 10724838
+          "optionalDataPackId": 10724838,
+          "optionalDistinctId": 10737053
         },
         {
           "id": 9859155,
@@ -42992,7 +43359,8 @@
             "26.2"
           ],
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9859106,
@@ -43069,7 +43437,8 @@
             "26.3"
           ],
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9858587,
@@ -43121,7 +43490,8 @@
             "26.3-snapshot"
           ],
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9425462,
@@ -43161,7 +43531,8 @@
             "26.3"
           ],
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9425450,
@@ -43201,7 +43572,8 @@
             "26.2"
           ],
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9425380,
@@ -43245,7 +43617,8 @@
           ],
           "optionalWaterNamesPackId": 9985697,
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9425261,
@@ -43289,7 +43662,8 @@
           ],
           "optionalWaterNamesPackId": 9985697,
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9425244,
@@ -43333,7 +43707,8 @@
           ],
           "optionalWaterNamesPackId": 9985697,
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9424882,
@@ -43377,7 +43752,8 @@
           ],
           "optionalWaterNamesPackId": 9985697,
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9424560,
@@ -43421,7 +43797,8 @@
           ],
           "optionalWaterNamesPackId": 9985697,
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9424218,
@@ -43462,7 +43839,8 @@
           ],
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
-          "optionalDataPackId": 10724838
+          "optionalDataPackId": 10724838,
+          "optionalDistinctId": 10737053
         },
         {
           "id": 9424192,
@@ -43503,7 +43881,8 @@
           ],
           "optionalWaterNamesPackId": 9985697,
           "optionalVanillaItemsPackId": 10716734,
-          "optionalDataPackId": 10724838
+          "optionalDataPackId": 10724838,
+          "optionalDistinctId": 10737053
         },
         {
           "id": 9424138,
@@ -43544,7 +43923,8 @@
           ],
           "optionalWaterNamesPackId": 9985697,
           "optionalVanillaItemsPackId": 10716734,
-          "optionalDataPackId": 10724836
+          "optionalDataPackId": 10724836,
+          "optionalDistinctId": 10737052
         },
         {
           "id": 9424088,
@@ -43586,7 +43966,8 @@
           "optionalWaterNamesPackId": 9985697,
           "newerIdeasEnglishFileId": 10010255,
           "optionalVanillaItemsPackId": 10716734,
-          "optionalDataPackId": 10724836
+          "optionalDataPackId": 10724836,
+          "optionalDistinctId": 10737052
         },
         {
           "id": 9424046,
@@ -43630,7 +44011,8 @@
           ],
           "optionalWaterNamesPackId": 9985697,
           "optionalVanillaItemsPackId": 10716734,
-          "optionalDataPackId": 10724836
+          "optionalDataPackId": 10724836,
+          "optionalDistinctId": 10737052
         },
         {
           "id": 9366573,
@@ -43673,7 +44055,8 @@
             "Server"
           ],
           "optionalVanillaItemsPackId": 10724189,
-          "optionalDataPackId": 10724834
+          "optionalDataPackId": 10724834,
+          "optionalDistinctId": 10737051
         },
         {
           "id": 9365501,
@@ -43714,7 +44097,8 @@
           ],
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
-          "optionalDataPackId": 10724838
+          "optionalDataPackId": 10724838,
+          "optionalDistinctId": 10737053
         },
         {
           "id": 9365200,
@@ -43755,7 +44139,8 @@
           ],
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
-          "optionalDataPackId": 10724836
+          "optionalDataPackId": 10724836,
+          "optionalDistinctId": 10737052
         },
         {
           "id": 9365118,
@@ -43796,7 +44181,8 @@
           ],
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
-          "optionalDataPackId": 10724836
+          "optionalDataPackId": 10724836,
+          "optionalDistinctId": 10737052
         },
         {
           "id": 9364937,
@@ -43837,7 +44223,8 @@
           ],
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
-          "optionalDataPackId": 10724838
+          "optionalDataPackId": 10724838,
+          "optionalDistinctId": 10737053
         },
         {
           "id": 9364743,
@@ -43878,7 +44265,8 @@
           ],
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
-          "optionalDataPackId": 10724836
+          "optionalDataPackId": 10724836,
+          "optionalDistinctId": 10737052
         },
         {
           "id": 9355282,
@@ -43919,7 +44307,8 @@
           ],
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
-          "optionalDataPackId": 10724836
+          "optionalDataPackId": 10724836,
+          "optionalDistinctId": 10737052
         },
         {
           "id": 9355002,
@@ -43960,7 +44349,8 @@
           ],
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
-          "optionalDataPackId": 10724836
+          "optionalDataPackId": 10724836,
+          "optionalDistinctId": 10737052
         },
         {
           "id": 9354031,
@@ -44001,7 +44391,8 @@
           ],
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
-          "optionalDataPackId": 10724836
+          "optionalDataPackId": 10724836,
+          "optionalDistinctId": 10737052
         },
         {
           "id": 9353723,
@@ -44042,7 +44433,8 @@
           ],
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
-          "optionalDataPackId": 10724836
+          "optionalDataPackId": 10724836,
+          "optionalDistinctId": 10737052
         },
         {
           "id": 9350603,
@@ -44083,7 +44475,8 @@
           ],
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
-          "optionalDataPackId": 10724838
+          "optionalDataPackId": 10724838,
+          "optionalDistinctId": 10737053
         },
         {
           "id": 9350471,
@@ -44124,7 +44517,8 @@
           ],
           "optionalVanillaItemsPackId": 10716734,
           "optionalWaterNamesPackId": 9985697,
-          "optionalDataPackId": 10724838
+          "optionalDataPackId": 10724838,
+          "optionalDistinctId": 10737053
         },
         {
           "id": 9347322,
@@ -44164,7 +44558,8 @@
             "Server"
           ],
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9346881,
@@ -44204,7 +44599,8 @@
             "Server"
           ],
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9319150,
@@ -44244,7 +44640,8 @@
             "26.3"
           ],
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9319128,
@@ -44284,7 +44681,8 @@
             "26.2"
           ],
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9319112,
@@ -44324,7 +44722,8 @@
             "26.1.2"
           ],
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9319105,
@@ -44364,7 +44763,8 @@
             "26.1"
           ],
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9319090,
@@ -44404,7 +44804,8 @@
             "1.21.11"
           ],
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9306658,
@@ -44444,7 +44845,8 @@
             "26.1"
           ],
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9306605,
@@ -44484,7 +44886,8 @@
             "26.3"
           ],
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9306512,
@@ -44524,7 +44927,8 @@
             "26.2"
           ],
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9306448,
@@ -44564,7 +44968,8 @@
             "26.1.2"
           ],
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9206160,
@@ -44604,7 +45009,8 @@
             "26.2"
           ],
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9130209,
@@ -44644,7 +45050,8 @@
             "26.3"
           ],
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9129820,
@@ -44684,7 +45091,8 @@
             "26.3"
           ],
           "optionalVanillaItemsPackId": 10715774,
-          "optionalDataPackId": 10724840
+          "optionalDataPackId": 10724840,
+          "optionalDistinctId": 10737054
         },
         {
           "id": 9039426,

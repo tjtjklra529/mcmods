@@ -39,7 +39,9 @@
     return cache.get(key);
   }
   function compare(book,first,second) {
-    const a=select(book,first), b=select(book,second);
+    return totalsFor(select(book,first),select(book,second));
+  }
+  function totalsFor(a,b) {
     const totals={left:0,right:0,changed:0,same:0};
     for (const [id,row] of a) totals[status(row,b.get(id))]++;
     totals.right=b.size-totals.same-totals.changed;
@@ -98,11 +100,23 @@
     p.hidden=false;
     p.replaceChildren(document.createTextNode(message+' '),link('Start over','/ideas/'));
   }
+  const preview=get('distinct');
+  function activeRows(f) {
+    const rows=select(catalog,f.id);
+    if (!preview.checked || !f.distinctPack) return rows;
+    const updated=new Map(rows);
+    for (const id of info.distinct.games[f.game]) {
+      const row=rows.get(id);
+      updated.set(id,[id,{...info.distinct.recipes[id],type:'minecraft:crafting_shaped'},row[2]]);
+    }
+    return updated;
+  }
   function recipeURL(other,id,fixed) {
     const q=new URLSearchParams({file:A.id});
     if (other) q.set('with',other.id);
     if (id) q.set('recipe',id);
     if (fixed && crafts.valueAsNumber>1 && crafts.validity.valid) q.set('crafts',String(crafts.valueAsNumber));
+    if (preview.checked && (A.distinctPack || other?.distinctPack)) q.set('distinct','1');
     return '/ideas/?'+q;
   }
   function writeURL() {
@@ -123,6 +137,10 @@
     if (!f.blocked) nav.append(link('CurseForge',f.url));
     if (!f.older) nav.append(link('Planner',browse(f)));
     else nav.append(link('See #'+f.latest,cardID(files.get(String(f.latest)))));
+    if (f.distinctGuide) {
+      const label=preview.checked?'Distinct Recipes · '+info.distinct.games[f.game].length+' changes':'Distinct Recipes setup';
+      nav.append(link(label,f.distinctGuide));
+    } else if (preview.checked) box.append(el('p','Original recipes only for this file.','i-risk'));
     box.append(summary,nav);
     return box;
   }
@@ -138,10 +156,15 @@
     if (A===B) {second.value='';B=undefined;}
     for (const option of second.options) option.disabled=option.value===first.value;
     get('swap').disabled=!B;
-    left=select(catalog,A.id);right=B?select(catalog,B.id):new Map();
+    preview.disabled=!(A.distinctPack || B?.distinctPack);
+    if (preview.disabled) preview.checked=false;
+    get('mode-note').textContent=preview.disabled?'This pack is unavailable for the selected files.':
+      preview.checked?'Showing the optional world pack on compatible files. Turn it off to see the original recipes.':
+      'Showing the original files. The optional world pack separates recipes that share a pattern.';
+    left=activeRows(A);right=B?activeRows(B):new Map();
     get('notices').replaceChildren(fileNotes(A));
     if (B) get('notices').append(fileNotes(B));
-    const sums=B?compare(catalog,A.id,B.id):null;
+    const sums=B?totalsFor(left,right):null;
     const ids=new Set([...left.keys(),...right.keys()]);
     list=[];
     for (const id of ids) {
@@ -153,6 +176,11 @@
     list.sort((a,b)=>a.title.localeCompare(b.title,'en')||a.id.localeCompare(b.id,'en'));
     filter='all';
     const options=[['all','All',ids.size]];
+    const overrides=new Set([A,B].filter(f=>f?.distinctPack).flatMap(f=>info.distinct.games[f.game]));
+    if (preview.checked) {
+      for (const item of list) item.custom=overrides.has(item.id);
+      options.push(['distinct','Pack recipes',overrides.size]);
+    }
     if (B) options.push(['left','Only in A',sums.left],['right','Only in B',sums.right],
       ['changed','Changed',sums.changed],['same','Same',sums.same]);
     get('summary').replaceChildren();
@@ -183,7 +211,7 @@
     const raw=find.value.trim(),term=fold(raw), words=term.split(' ');
     // Keep an exact, known recipe when neither selected file supplies it.
     const absent=request && !left.has(request) && !right.has(request);
-    const rows=absent?[]:list.filter(e=>(filter==='all'||e.s===filter) &&
+    const rows=absent?[]:list.filter(e=>(filter==='all'||e.s===filter||(filter==='distinct'&&e.custom)) &&
       (raw===e.id||words.every(word=>e.terms.includes(word))));
     if (term) {
       const rank=e=>e.id===raw?0:(fold(e.title)===term?1:(fold(e.title).startsWith(term)?2:3));
@@ -254,6 +282,8 @@
   }
   function recipeDetails(card,row,f,n) {
     const [key,r]=row;
+    const changed=preview.checked && f.distinctPack && info.distinct.games[f.game].includes(key);
+    if (changed) card.append(el('p','Distinct Recipes · world pack','i-special'));
     if (r.requires) card.append(el('p','Requires Carry & Quarry.','i-risk'));
     if (dynamic(row)) {
       const message=r.color ? 'Combine a bindle with '+label(r.color,f).toLowerCase()+' dye.' :
@@ -320,7 +350,8 @@
     const foot=el('div',undefined,'i-foot');
     if (r.result) foot.append(el('code',r.result[0]));
     foot.append(el('span',owners[row[2]]));
-    if (!f.older) {
+    if (changed) foot.append(link('Pack recipes and setup',f.distinctGuide));
+    else if (!f.older) {
       const args=new URLSearchParams({mc:f.mc,recipe:key});
       foot.append(link('Wiki recipe',wiki+'?'+args+'#recipe-finder'));
       if(!dynamic(row) && !returnsLadder(row)) {
@@ -424,6 +455,10 @@
       first.add(new Option(display(f),id));second.add(new Option(display(f),id));
     }
     const args=new URLSearchParams(location.search);
+    if (args.has('distinct') && (args.get('distinct')!=='1' || args.getAll('distinct').length!==1)) {
+      warn('Use distinct=1 to preview the optional pack or remove that option.');get('loading').hidden=true;return;
+    }
+    preview.checked=args.has('distinct');
     if (['file','with','recipe','crafts'].some(k=>args.getAll(k).length>1) ||
         ['file','with'].some(k=>args.has(k)&&!files.has(args.get(k)))) {
       warn('Choose one listed IDEAS file for each side.');get('loading').hidden=true;return;
@@ -441,7 +476,7 @@
       for(const o of second.options)o.disabled=false;
       first.value=B.id; second.value=A.id; changeFiles();
     };
-    first.onchange=second.onchange=changeFiles;
+    preview.onchange=first.onchange=second.onchange=changeFiles;
     find.oninput=()=>search();crafts.oninput=render;
     get('copy').onclick=async()=>{
       const text=share();
