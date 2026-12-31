@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-31T06:02:15+00:00",
+  "checkedAt": "2026-12-31T07:09:25.953756+00:00",
   "counts": {
     "projects": 18,
-    "files": 955,
+    "files": 956,
     "primaryFiles": 613,
-    "additionalFiles": 342
+    "additionalFiles": 343
   },
   "projects": [
     {
@@ -45540,6 +45540,230 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/heedless-horticulture/",
       "files": [
         {
+          "id": 10761754,
+          "name": "Prickly Iron Mining 0.0.1 · World data pack · 26.3 and previews",
+          "filename": "prickly-iron-mining-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-31T07:03:48+00:00",
+          "bytes": 1335,
+          "sha256": "186413960d90682f588ed6237b32c7ba8c6fe1b1cec2c067a6d265deb4505110",
+          "gameVersions": [
+            "26.3",
+            "26.3 Snapshot 1",
+            "26.3 Snapshot 2",
+            "26.3 Snapshot 4",
+            "26.3 Snapshot 5",
+            "26.3 Snapshot 6",
+            "26.3 Snapshot 7",
+            "26.3 Snapshot 8",
+            "26.3 Snapshot 9",
+            "26.3 Snapshot 10",
+            "26.3 Pre-Release 1",
+            "26.3 Pre-Release 2",
+            "26.3 Pre-Release 3",
+            "26.3 Release Candidate 1",
+            "26.3 Release Candidate 2",
+            "26.3 Release Candidate 3",
+            "26.4 Snapshot 1",
+            "26.4 Snapshot 2",
+            "26.4 Snapshot 3",
+            "26.4 Snapshot 4",
+            "26.4 Snapshot 5",
+            "26.4 Snapshot 6",
+            "26.4 Snapshot 7",
+            "26.4 Snapshot 8",
+            "26.4 Snapshot 9",
+            "26.4 Snapshot 10"
+          ],
+          "loaders": [
+            "Fabric",
+            "Forge",
+            "NeoForge",
+            "Quilt"
+          ],
+          "java": [],
+          "role": "Data pack",
+          "parentId": 9751439,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/heedless-horticulture/files/10761754",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/heedless-horticulture/download/10761754",
+          "cdnUrl": "https://edge.forgecdn.net/files/10761/754/prickly-iron-mining-0.0.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "26.3",
+            "Java 25",
+            "Client",
+            "Server",
+            "Fabric",
+            "Quilt"
+          ],
+          "curseForgeGameVersions": [
+            "26.3"
+          ],
+          "curseForgeLoaders": [
+            "Fabric",
+            "Quilt"
+          ],
+          "curseForgeJava": [
+            "Java 25"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "26.3",
+              "Fabric"
+            ],
+            [
+              "26.3",
+              "Quilt"
+            ],
+            [
+              "26.3",
+              "Forge"
+            ],
+            [
+              "26.3",
+              "NeoForge"
+            ],
+            [
+              "26.3 Snapshot 1",
+              "Fabric"
+            ],
+            [
+              "26.3 Snapshot 2",
+              "Fabric"
+            ],
+            [
+              "26.3 Snapshot 4",
+              "Fabric"
+            ],
+            [
+              "26.3 Snapshot 5",
+              "Fabric"
+            ],
+            [
+              "26.3 Snapshot 6",
+              "Fabric"
+            ],
+            [
+              "26.3 Snapshot 7",
+              "Fabric"
+            ],
+            [
+              "26.3 Snapshot 8",
+              "Fabric"
+            ],
+            [
+              "26.3 Snapshot 9",
+              "Fabric"
+            ],
+            [
+              "26.3 Snapshot 10",
+              "Fabric"
+            ],
+            [
+              "26.3 Pre-Release 1",
+              "Fabric"
+            ],
+            [
+              "26.3 Pre-Release 2",
+              "Fabric"
+            ],
+            [
+              "26.3 Pre-Release 3",
+              "Fabric"
+            ],
+            [
+              "26.3 Release Candidate 1",
+              "Fabric"
+            ],
+            [
+              "26.3 Release Candidate 2",
+              "Fabric"
+            ],
+            [
+              "26.3 Release Candidate 3",
+              "Fabric"
+            ],
+            [
+              "26.4 Snapshot 1",
+              "Fabric"
+            ],
+            [
+              "26.4 Snapshot 2",
+              "Fabric"
+            ],
+            [
+              "26.4 Snapshot 3",
+              "Fabric"
+            ],
+            [
+              "26.4 Snapshot 4",
+              "Fabric"
+            ],
+            [
+              "26.4 Snapshot 5",
+              "Fabric"
+            ],
+            [
+              "26.4 Snapshot 6",
+              "Fabric"
+            ],
+            [
+              "26.4 Snapshot 7",
+              "Fabric"
+            ],
+            [
+              "26.4 Snapshot 8",
+              "Fabric"
+            ],
+            [
+              "26.4 Snapshot 9",
+              "Fabric"
+            ],
+            [
+              "26.4 Snapshot 10",
+              "Fabric"
+            ]
+          ],
+          "environments": [
+            "Server"
+          ],
+          "compatibleModFileIds": [
+            9751498,
+            9751606,
+            9751654,
+            9751655,
+            9751664,
+            9751666,
+            9751669,
+            9751679,
+            9751680,
+            9751682,
+            10727991,
+            10727993,
+            10730097,
+            10730104,
+            10730107,
+            10730112,
+            10730117,
+            10730123,
+            10730124,
+            10730126,
+            10730132,
+            10730135,
+            10730145,
+            10730146,
+            10730148,
+            10730149,
+            10730150
+          ],
+          "checkedAt": "2026-12-31T07:09:25.953756+00:00",
+          "pricklyIronMining": "iron"
+        },
+        {
           "id": 10738594,
           "name": "Prickly Candle Return 0.0.1 · World data pack · 26.3 and previews",
           "filename": "prickly-candle-return-0.0.1.zip",
@@ -45807,7 +46031,8 @@
             "Java 25",
             "26.3-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 10730149,
@@ -45853,7 +46078,8 @@
             "Java 25",
             "26.3-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 10730148,
@@ -45899,7 +46125,8 @@
             "Java 25",
             "26.3-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 10730146,
@@ -45945,7 +46172,8 @@
             "Java 25",
             "26.3-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 10730145,
@@ -45991,7 +46219,8 @@
             "Java 25",
             "26.3-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 10730135,
@@ -46037,7 +46266,8 @@
             "Java 25",
             "26.3-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 10730132,
@@ -46083,7 +46313,8 @@
             "Java 25",
             "26.3-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 10730126,
@@ -46129,7 +46360,8 @@
             "Java 25",
             "26.3-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 10730124,
@@ -46175,7 +46407,8 @@
             "Java 25",
             "26.3-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 10730123,
@@ -46221,7 +46454,8 @@
             "Java 25",
             "26.3-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 10730117,
@@ -46267,7 +46501,8 @@
             "Java 25",
             "26.3-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 10730112,
@@ -46313,7 +46548,8 @@
             "Java 25",
             "26.3-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 10730107,
@@ -46359,7 +46595,8 @@
             "Java 25",
             "26.3-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 10730104,
@@ -46405,7 +46642,8 @@
             "Java 25",
             "26.3-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 10730097,
@@ -46451,7 +46689,8 @@
             "Java 25",
             "26.3-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 10727993,
@@ -46496,7 +46735,8 @@
             "Server",
             "26.4-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 10727991,
@@ -46541,7 +46781,8 @@
             "Server",
             "26.4-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 9751682,
@@ -46583,7 +46824,8 @@
             "Server",
             "26.4-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 9751680,
@@ -46625,7 +46867,8 @@
             "Server",
             "26.4-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 9751679,
@@ -46667,7 +46910,8 @@
             "Server",
             "26.4-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 9751669,
@@ -46709,7 +46953,8 @@
             "Server",
             "26.4-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 9751666,
@@ -46751,7 +46996,8 @@
             "Server",
             "26.4-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 9751664,
@@ -46793,7 +47039,8 @@
             "Server",
             "26.4-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 9751655,
@@ -46835,7 +47082,8 @@
             "Server",
             "26.4-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 9751654,
@@ -46877,7 +47125,8 @@
             "Server",
             "26.4-snapshot"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 9751606,
@@ -46909,7 +47158,8 @@
             "Server",
             "26.3"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 9751498,
@@ -46941,7 +47191,8 @@
             "Server",
             "26.3"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         },
         {
           "id": 9751439,
@@ -46985,7 +47236,8 @@
             "Quilt",
             "26.3"
           ],
-          "optionalPricklyCandleId": 10738594
+          "optionalPricklyCandleId": 10738594,
+          "optionalPricklyIronId": 10761754
         }
       ]
     },

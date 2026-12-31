@@ -1235,6 +1235,7 @@
     if (pack.project === 1699926 && pack.title === 'Cinnabar Dagger') return 'Dagger recipe and host setup';
     if (pack.project === 1699926 && pack.title === 'Pyrite Armor') return 'Armor recipes and host setup';
     if (pack.project === 1699926 && pack.title === 'Gem Smithing') return 'Gem colors and host setup';
+    if (pack.project === 1821928 && pack.title === 'Prickly Iron Mining') return 'How to recover painted iron';
     if (pack.project === 1821928) return 'How to recover the candle';
     if (pack.project === 1699926 && pack.title === 'Vesperwood Shelves') return 'Bookshelf layouts and host setup';
     if (pack.project === 1699926) return 'Storage block guide';
@@ -2400,7 +2401,7 @@
     return count;
   }
   function showWorldPack(world, guide, server, recipeFix) {
-    const details = server && (world.title === 'Limestone Cuts' || world.title === 'Glass Refining' || world.title === 'Seed Nursery' || world.title === 'Workshop Nameplates' || world.title === 'Workshop Offcuts' || world.title === 'Workshop Timber' || world.title === 'Mineral Packing' || world.title === 'Quarry Recovery' || world.title === 'Rope Ladder Fix' || world.project === 1762839 || world.project === 1699936 || world.project === 1699926)
+    const details = server && (world.title === 'Limestone Cuts' || world.title === 'Glass Refining' || world.title === 'Seed Nursery' || world.title === 'Workshop Nameplates' || world.title === 'Workshop Offcuts' || world.title === 'Workshop Timber' || world.title === 'Mineral Packing' || world.title === 'Quarry Recovery' || world.title === 'Rope Ladder Fix' || world.project === 1762839 || world.project === 1699936 || world.project === 1699926 || world.project === 1821928)
       ? world.hint.replace('The world host', 'The server administrator')
       : server
       ? 'The administrator puts one matching ZIP, still closed, in the server world’s datapacks/ folder. ' +

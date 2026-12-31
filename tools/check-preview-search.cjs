@@ -45,8 +45,8 @@ for(const folder of [route,'']){
     A.equal($('#pick-details').hash,'#file-'+id);
     A.equal(new URL($('#pick-details').href).searchParams.get('game'),game);
     A.deepEqual(all('#download-picker .pick-required a').map(a=>a.href),[api.fileUrl]);
-    A.deepEqual(all('#download-picker .pick-world-links a[href*="/download/"]').map(a=>a.href),
-      [lib.find(f=>f.id===10738594).downloadUrl]);
+    A.deepEqual(all('#download-picker .pick-world-links a[href*="/download/"]').map(a=>a.href).sort(),
+      [lib.find(f=>f.id===10738594).downloadUrl,lib.find(f=>f.pricklyIronMining).downloadUrl].sort());
     if(folder){
       const mods=all('li[data-record][data-role="Primary"]').filter(r=>!r.hidden);
       A.deepEqual(mods.map(m=>m.id),['file-'+id]);

@@ -122,7 +122,8 @@ async function run(){
       button.click();
     A(dialog.open,jar.filename+' '+loader);A.equal(get('pick-one').href,jar.downloadUrl);
     const panels=[...dialog.querySelectorAll('.pick-world')];
-    A.equal(panels.length,1);
+    A.equal(panels.length,2);
+    A.equal(panels.filter(p=>p.querySelector('summary').textContent.endsWith('Prickly Iron Mining')).length,1);
     const option=panels.find(x=>x.querySelector('summary').textContent.endsWith(data.title));
     A(!option.open);A.deepEqual([...option.querySelectorAll('a')].map(a=>a.href),[pack.downloadUrl,guide]);
     A(!dialog.querySelector('.pick-extras a[href="'+pack.downloadUrl+'"]'));
@@ -131,6 +132,8 @@ async function run(){
       if(server)install.get('host').click();
       const host=install.get('world-list').querySelector('[data-file="'+id+'"]');
       A(host);A.match(host.textContent,/datapacks\/.*Joining players.*untested/);
+      A.match(host.textContent,/first bite.*Keep Heedless Horticulture installed/);
+      A(!host.textContent.includes('if the cuts are already available'));
       A(host.querySelector('a[href="'+guide+'"]').textContent.includes('candle'));
       for(const url of [pack.pageUrl,pack.downloadUrl])A(host.querySelector('a[href="'+url+'"]'));
       for(const key of ['required','extra-list'])A(!install.get(key).querySelector('[data-file="'+id+'"]'));

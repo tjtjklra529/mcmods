@@ -91,5 +91,5 @@ for(const prefix of [...projects.map(p=>'projects/'+p.slug+'/'),'resource-packs/
   }
   window.close();
 }
-assert.deepEqual([report.projects,report.files,report.rows,report.crossListed],[18,955,1101,146]);
+assert.deepEqual([report.projects,report.files,report.rows,report.crossListed],[18,956,1102,146]);
 console.log(JSON.stringify(report));
