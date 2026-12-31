@@ -68,7 +68,7 @@ const rows = [...project.window.document.querySelectorAll('.file')];
 function visibleFiles() {
   return rows.filter(r => !r.hidden).map(r => Number(r.id.slice(5))).sort((a, b) => a - b);
 }
-assert.deepEqual(visibleFiles(), workshop.files.filter(f => (f.edition === 'Core'||f.workshopTimber) &&
+assert.deepEqual(visibleFiles(), workshop.files.filter(f => (f.edition === 'Core'||f.workshopTimber||f.workshopOffcuts) &&
   f.gameVersions.includes('1.20.1') && f.loaders.includes('Forge')).map(f => f.id).sort((a,b) => a-b));
 let downloadChecks = 0, filterChecks = 0;
 for (const [game, loader] of pairs.values()) {
@@ -90,7 +90,7 @@ for (const [game, loader] of pairs.values()) {
   for (const edition of Object.keys(installers)) {
     select(project, {game, loader, edition});
     assert.deepEqual(visibleFiles(), matches.filter(f => hasEdition(f,edition) &&
-      (!f.workshopTimber || matches.some(mod => mod.role==='Primary' && mod.edition===edition &&
+      (!(f.workshopTimber || f.workshopOffcuts) || matches.some(mod => mod.role==='Primary' && mod.edition===edition &&
         [f.parentId,...f.compatibleModFileIds].includes(mod.id)))).map(f => f.id).sort((a,b) => a-b));
     assert.equal(new URL(project.window.location).searchParams.get('edition'), edition);
     filterChecks++;

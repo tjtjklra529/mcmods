@@ -348,6 +348,9 @@ def choices(projects, index, env, install):
                         item["nurseryGuide"] = option["setup"]
                     if info["title"] == "Workshop Nameplates":
                         option["setup"] = info["nameplateRoutes"][str(file["id"])]
+                    if info["title"] == "Workshop Offcuts":
+                        option["setup"] = info["offcutsRoutes"][str(file["id"])]
+                        item["offcutsGuide"] = option["setup"]
                     if info["title"] == "Workshop Timber":
                         option["setup"] = info["timberRoutes"][str(file["id"])]
                         item["timberGuide"] = option["setup"]

@@ -29,9 +29,9 @@ const packs=groups.map(([ids])=>files.find(f=>ids.includes(f.parentId)&&f.role==
 const packIDs=packs.map(f=>f.id), worlds=Object.values(plan.dataPacks);
 assert.equal(new Set(packIDs).size,4);
 assert.deepEqual(sorted(worlds.filter(f=>f.project===owner&&f.title==="Workshop Blueprints").map(f=>f.id)),sorted(packIDs));
-assert.equal(worlds.length,82);
+assert.equal(worlds.length,86);
 assert.equal([...all.values()].filter(({f})=>f.optionalDataPackId).length,211);
-assert.equal([...all.values()].filter(({f})=>f.role==='Data pack').length,82);
+assert.equal([...all.values()].filter(({f})=>f.role==='Data pack').length,86);
 for(const {f,projectID} of all.values()){
   if(projectID!==owner||!jars.includes(f))assert(!packIDs.includes(f.optionalDataPackId));
 }
@@ -71,11 +71,13 @@ async function checkList(n,pack,query){
   const {get,w}=open('install/',query+'&mods='+key,['install']);
   const rows=id=>[...get(id).children].map(r=>Number(r.dataset.file));
   const timber=all.get(n).f.optionalTimberId, nameplate=all.get(n).f.optionalNameplatesId;
+  const offcuts=all.get(n).f.optionalOffcutsId;
+  assert.equal(plan.dataPacks[offcuts].title,"Workshop Offcuts");
   assert.equal(plan.dataPacks[timber].title,"Workshop Timber");
   for (const server of [false,true]){
     if(server)get('host').click();
     assert(!get('world-extras').hidden && !get('world-extras').open);
-    assert.deepEqual(sorted(rows('world-list')),sorted([pack.id,timber,nameplate].filter(Boolean)));
+    assert.deepEqual(sorted(rows('world-list')),sorted([pack.id,offcuts,timber,nameplate].filter(Boolean)));
     assert(rows('required').includes(n));
     assert(!rows('required').some(id=>packIDs.includes(id)));
     assert.deepEqual(rows('extra-list'),server?[]:plan.builds[n].optional);
@@ -157,6 +159,8 @@ async function dual(n,pack,query,carry){
   const {w,get}=open('install/',query+'&mods='+key+',carry-quarry',['install']);
   const rows=id=>[...get(id).children].map(r=>Number(r.dataset.file));
   const timber=all.get(n).f.optionalTimberId, nameplate=all.get(n).f.optionalNameplatesId;
+  const offcuts=all.get(n).f.optionalOffcutsId;
+  assert.equal(plan.dataPacks[offcuts].title,"Workshop Offcuts");
   assert.equal(plan.dataPacks[timber].title,"Workshop Timber");
   const pigmentsId=all.get(carry).f.optionalQuarryPigmentsId;
   assert.equal(plan.dataPacks[pigmentsId].title,'Quarry Pigments');
@@ -181,13 +185,13 @@ async function dual(n,pack,query,carry){
   assert(profile(n,[carry,pack.id]).issues.some(v=>v.includes('matching Grand Workshop Complete')));
   for(const server of [false,true]){
     if(server)get('host').click();
-    assert.deepEqual(sorted(rows('world-list')),sorted([...triple,ropeId,recoveryId,nurseryId,glassId,cutsId,mineralId,timber,nameplate].filter(Boolean)));
+    assert.deepEqual(sorted(rows('world-list')),sorted([...triple,ropeId,recoveryId,nurseryId,glassId,cutsId,mineralId,offcuts,timber,nameplate].filter(Boolean)));
     assert([n,carry].every(i=>rows('required').includes(i)));
     assert(!triple.some(i=>rows('required').includes(i)));
-    assert(get('plan-status').textContent.includes((10+Number(!!nameplate)+rows('extra-list').length)+' optional.'));
+    assert(get('plan-status').textContent.includes((11+Number(!!nameplate)+rows('extra-list').length)+' optional.'));
     get('copy-list').click();await tick();
     const text=get('copy-fallback').value;
-    for(const id of [...triple,ropeId,recoveryId,nurseryId,glassId,cutsId,mineralId,timber,nameplate].filter(Boolean)){
+    for(const id of [...triple,ropeId,recoveryId,nurseryId,glassId,cutsId,mineralId,offcuts,timber,nameplate].filter(Boolean)){
       const world=plan.dataPacks[id];
       assert.equal(text.split(world.url).length,2);
       const li=get('world-list').querySelector('[data-file="'+id+'"]');
@@ -196,6 +200,12 @@ async function dual(n,pack,query,carry){
       if(id===nameplate){
         assert.equal(url.search,'?nameplateFile='+n);
         assert.equal(url.hash,'#workshop-nameplates');
+        assert(text.includes(url.href));
+        continue;
+      }
+      if(id===offcuts){
+        assert.equal(url.search,'?offcuts='+n);
+        assert.equal(url.hash,'#workshop-offcuts');
         assert(text.includes(url.href));
         continue;
       }
@@ -351,7 +361,8 @@ async function run(){
       if(core){
         assert(profile(core,[core,id]).issues.some(v=>v.includes('matching Grand Workshop Complete')));
         visit(core,game,loader);button.click();
-        assert(dialog.open && dialog.querySelectorAll('.pick-world').length===1 && dialog.querySelector('.pick-world').textContent.includes('Workshop Timber'));
+        assert(dialog.open && dialog.querySelectorAll('.pick-world').length===2 &&
+          ['Workshop Timber','Workshop Offcuts'].every(title=>[...dialog.querySelectorAll('.pick-world')].some(item=>item.textContent.includes(title))));
         assert.equal(get('pick-one').href,file(core).downloadUrl);
       }
     }

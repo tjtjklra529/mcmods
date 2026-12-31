@@ -54,6 +54,7 @@ def recipe_guides(files):
         return table[anchor]
 
     chapter(workshop, 'workshop-nameplates', 'nameplateFile', 'nameplateRoutes', 54)
+    chapter(workshop, 'workshop-offcuts', 'offcuts', 'offcutsRoutes', 144)
     chapter(workshop, 'workshop-timber', 'timber', 'timberRoutes', 144, 'timberWood timberTables')
     chapter(workshop, 'workshop-labels', 'labelFile', 'labelRoutes', 87, 'labelPair labelView')
     chapter(workshop, 'chimney-caps', 'chimneyFile', 'chimneyRoutes', 127, 'chimneyFinish chimneyPlan')

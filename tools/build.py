@@ -484,6 +484,15 @@ NAMEPLATE_HINT = ("Keep a custom name when mining a named Storage, Gallery or He
                   "Empty the block first, including displays and furnace slots. Only the name carries over if the block drops. "
                   "The world host backs up the save and puts one matching ZIP, still closed, in the world’s datapacks/ folder. "
                   "Joining players skip this ZIP. Files checked offline. Test on a copy first.")
+OFFCUTS_GUIDE = WIKI + "/mods/grand-workshop/#workshop-offcuts"
+def offcuts_hint(group):
+    count = "four" if group == "1.19.2" else "five"
+    return (f"Use leftover Grand Workshop wooden slabs in {count} vanilla crafting layouts. "
+            "Mix Honey Oak, Walnut, Red Cedar and Ivory Birch in any slab slot. Use plain materials. "
+            "Shared tags and fuel rules stay the same. Back up the save first. "
+            "The world host puts the matching ZIP, still closed, in the world’s datapacks/ folder. Joining players skip this ZIP. "
+            "Files checked offline. In-game crafting is untested.")
+
 TIMBER_GUIDE = WIKI + "/mods/grand-workshop/#workshop-timber"
 TIMBER_HINT = ("Craft the Carpenter Worktable with three matching acacia, birch or dark oak planks across the top. "
                "Place a crafting table in the center and any planks in the four remaining side slots. Leave the bottom center empty. "
@@ -2036,6 +2045,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             search += " torchflower seeds pitcher pod"
     if f.get("nameplates"):
         search += " workshop nameplates custom names storage gallery hearthworks anvil"
+    if f.get("workshopOffcuts"):
+        search += " workshop offcuts leftover wooden slab slabs"
     if f.get("workshopTimber"):
         search += " workshop timber carpenter worktable acacia birch dark oak planks"
     if f.get("mineralPacking"):
@@ -2328,6 +2339,14 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         setup = world_pack["nameplateRoutes"][str(f["id"])]
         pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Workshop Nameplates</a> · '
                       f'Optional world data pack. <a href="{h(setup)}">Keep custom names when mining</a>.</p>')
+    if offcuts_id := f.get("optionalOffcutsId"):
+        owner, world_pack = file_index[offcuts_id]
+        assert owner["id"] == file_owner["id"] == 1700306 and world_pack["workshopOffcuts"]
+        assert role == "Primary" and world_pack["role"] == "Data pack"
+        assert [games[0], loaders[0]] in world_pack["staticPlatforms"]
+        setup = world_pack["offcutsRoutes"][str(f["id"])]
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Workshop Offcuts</a> · '
+                      f'Optional world data pack. <a href="{h(setup)}">Craft with leftover wooden slabs</a>.</p>')
     if timber_id := f.get("optionalTimberId"):
         owner, world_pack = file_index[timber_id]
         assert owner["id"] == file_owner["id"] == 1700306 and world_pack["workshopTimber"]
@@ -2407,6 +2426,14 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         pack_link += (f'<p>{h(NAMEPLATE_HINT)}</p><p>Requires a matching Grand Workshop Complete JAR.{excluded} '
                       f'CurseForge lists {h(listed)}. See the game and loader combinations above. '
                       f'<a href="{NAMEPLATE_GUIDE}">Check your file number and see the 64 blocks</a></p>')
+    elif role == "Data pack" and f.get("workshopOffcuts"):
+        assert file_owner["id"] == 1700306
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        listed = " / ".join(f["curseForgeLoaders"]) + " " + ", ".join(f["curseForgeGameVersions"])
+        pack_link += (f'<p>{h(offcuts_hint(f["workshopOffcuts"]))}</p><p>Keep Grand Workshop installed. Use Complete or Core, or check an early file by ID. '
+                      f'CurseForge lists {h(listed)}. See the game and loader combinations above. '
+                      f'<a href="{OFFCUTS_GUIDE}">Check a file and view the slab recipes</a></p>')
     elif role == "Data pack" and f.get("workshopTimber"):
         assert file_owner["id"] == 1700306
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")

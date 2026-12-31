@@ -178,7 +178,7 @@ async function run(){
       assert(rows('required').includes(n));
       assert(!rows('required').some(i=>packIDs.includes(i)));
       assert(!rows('extra-list').some(i=>packIDs.includes(i)));
-      assert.deepEqual(sorted(rows('world-list')),sorted([id,mod.optionalTimberId,mod.optionalDataPackId].filter(Boolean)));
+      assert.deepEqual(sorted(rows('world-list')),sorted([id,mod.optionalTimberId,mod.optionalOffcutsId,mod.optionalDataPackId].filter(Boolean)));
       const li=scene.get('world-list').querySelector('[data-file="'+id+'"]');
       for(const url of [p.pageUrl,p.downloadUrl,setup])assert(li.querySelector('a[href="'+url+'"]'));
       assert.match(li.textContent,side==='player'?/world host/:/administrator/);

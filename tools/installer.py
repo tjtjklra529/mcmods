@@ -90,6 +90,8 @@ def data_packs(projects, site):
                     or not records.get(f.get("optionalDataPackId"), (None,{}))[1].get("inkAndWool")):
                 raise ValueError(f"Check the Distinct Recipes pack for #{i}")
             packs[distinct].add(i)
+        if p["id"] == WORKSHOP and f["role"] == "Primary" and not f.get("optionalOffcutsId"):
+            raise ValueError(f"Missing Workshop Offcuts coverage for #{i}")
         if p["id"] == WORKSHOP and f["role"] == "Primary" and not f.get("optionalTimberId"):
             raise ValueError(f"Missing Workshop Timber coverage for #{i}")
         if p["id"] == WORKSHOP and f["role"] == "Primary":
@@ -104,6 +106,12 @@ def data_packs(projects, site):
                     or any(key!="optionalNameplatesId" and value==nameplate for key,value in f.items())):
                 raise ValueError(f"Check the Workshop Nameplates pack for #{i}")
             packs[nameplate].add(i)
+        if offcuts := f.get("optionalOffcutsId"):
+            if (p["id"] != WORKSHOP or f["role"] != "Primary" or offcuts not in packs
+                    or not records[offcuts][1].get("workshopOffcuts")
+                    or any(key!="optionalOffcutsId" and value==offcuts for key,value in f.items())):
+                raise ValueError(f"Check the Workshop Offcuts pack for #{i}")
+            packs[offcuts].add(i)
         if timber := f.get("optionalTimberId"):
             if (p["id"] != WORKSHOP or f["role"] != "Primary" or timber not in packs
                     or not records[timber][1].get("workshopTimber")
@@ -176,9 +184,10 @@ def data_packs(projects, site):
         owner, pack = records[n]
         combos = {tuple(pair) for mod in ids for pair in site["version_pairs"](records[mod][1])}
         parent = pack["parentId"]
+        offcuts = owner["id"] == WORKSHOP and bool(pack.get("workshopOffcuts"))
         timber = owner["id"] == WORKSHOP and bool(pack.get("workshopTimber"))
         nameplate = owner["id"] == WORKSHOP and bool(pack.get("nameplates"))
-        blueprints = owner["id"] == WORKSHOP and not timber and not nameplate
+        blueprints = owner["id"] == WORKSHOP and not timber and not offcuts and not nameplate
         if nameplate:
             group = pack["nameplates"]
             parent_files = {"1.21-1.21.1":10729746, "1.21.4-26.2":10722646, "26.3":10717761}
@@ -188,6 +197,16 @@ def data_packs(projects, site):
                     or pack.get("sharedWorkshopEditions") or any(records[i][1].get("edition")!="Complete" for i in ids)
                     or pack["filename"]!=f'grand-workshop-nameplates-0.0.1-mc{group}.zip'):
                 raise ValueError(f"Check the Workshop Nameplates download for #{n}")
+        if offcuts:
+            group = pack["workshopOffcuts"]
+            parent_files = {"1.19.2":10707256,"1.20.1-1.20.4":10730380,"1.21-1.21.1":10729746,"1.21.4-26.3":10717761}
+            expected = {str(i):f"https://wiki.mcmods.esmp.app/mods/grand-workshop/?offcuts={i}#workshop-offcuts" for i in ids}
+            if (timber or nameplate or pack.get("workshopBlueprints") or pack.get("edition") or pack["environments"] != ["Server"]
+                    or any(records[records[i][1]["optionalTimberId"]][1].get("workshopTimber") != group for i in ids)
+                    or parent_files.get(group)!=parent or pack["offcutsRoutes"]!=expected
+                    or pack.get("sharedWorkshopEditions")!=["Complete","Core"]
+                    or pack["filename"]!=f'grand-workshop-offcuts-0.0.1-mc{group}.zip'):
+                raise ValueError(f"Check the Workshop Offcuts download for #{n}")
         if timber:
             group = pack["workshopTimber"]
             parent_files = {"1.19.2":10707256,"1.20.1-1.20.4":10730380,"1.21-1.21.1":10729746,"1.21.4-26.3":10717761}
@@ -358,9 +377,9 @@ def data_packs(projects, site):
         ashes = owner["id"] == 1762839 and not discovery
         if ashes and any(records[i][1]["loaders"] != ["Fabric"] for i in ids):
             raise ValueError(f"Check the Fabric file list for #{n}")
-        key = ("vesperwoodShelves" if shelves else "pricklyCandleReturn" if candle else "gemSmithing" if gem else "trappedChests" if trap else "glassTurning" if glazing else "paintedCopper" if painted else "distinctRecipes" if distinct else "pyriteArmor" if armor else "cinnabarDagger" if dagger else "masonryFixes" if masonry else "inkAndWool" if ink else "recipeDiscovery" if discovery else "ashesBackground" if ashes else "signalworksLampPlans" if lamps else "nameplates" if nameplate else "workshopTimber" if timber else "workshopBlueprints" if blueprints
+        key = ("vesperwoodShelves" if shelves else "pricklyCandleReturn" if candle else "gemSmithing" if gem else "trappedChests" if trap else "glassTurning" if glazing else "paintedCopper" if painted else "distinctRecipes" if distinct else "pyriteArmor" if armor else "cinnabarDagger" if dagger else "masonryFixes" if masonry else "inkAndWool" if ink else "recipeDiscovery" if discovery else "ashesBackground" if ashes else "signalworksLampPlans" if lamps else "nameplates" if nameplate else "workshopOffcuts" if offcuts else "workshopTimber" if timber else "workshopBlueprints" if blueprints
                else "limestoneCuts" if cuts else "glassRefining" if glass else "seedNursery" if nursery else "mineralPacking" if mineral else "quarryRecovery" if recovery else "ropeLadderFix" if rope else "quarryPigments" if pigments else "limestoneRestoration")
-        slot = "optionalDiscoveryId" if discovery else "optionalVesperwoodShelvesId" if shelves else "optionalPricklyCandleId" if candle else "optionalGemSmithingId" if gem else "optionalTrapId" if trap else "optionalGlazingId" if glazing else "optionalPaintedId" if painted else "optionalDistinctId" if distinct else "optionalPyriteArmorId" if armor else "optionalDaggerId" if dagger else "optionalLimestoneCutsId" if cuts else "optionalGlassRefiningId" if glass else "optionalNurseryPackId" if nursery else "optionalNameplatesId" if nameplate else "optionalTimberId" if timber else "optionalMineralId" if mineral else "optionalQuarryRecoveryId" if recovery else "optionalRopeLadderId" if rope else "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
+        slot = "optionalDiscoveryId" if discovery else "optionalVesperwoodShelvesId" if shelves else "optionalPricklyCandleId" if candle else "optionalGemSmithingId" if gem else "optionalTrapId" if trap else "optionalGlazingId" if glazing else "optionalPaintedId" if painted else "optionalDistinctId" if distinct else "optionalPyriteArmorId" if armor else "optionalDaggerId" if dagger else "optionalLimestoneCutsId" if cuts else "optionalGlassRefiningId" if glass else "optionalNurseryPackId" if nursery else "optionalNameplatesId" if nameplate else "optionalOffcutsId" if offcuts else "optionalTimberId" if timber else "optionalMineralId" if mineral else "optionalQuarryRecoveryId" if recovery else "optionalRopeLadderId" if rope else "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
         title, section = {
             "cinnabarDagger": ("Cinnabar Dagger","DAGGER_GUIDE"),
             "pyriteArmor": ("Pyrite Armor","ARMOR_GUIDE"),
@@ -377,6 +396,7 @@ def data_packs(projects, site):
             "ashesBackground": ("Ashes to Ashes", "ASHES_GUIDE"),
             "signalworksLampPlans": ("Signalworks Lamp Plans", "LAMP_PACK_GUIDE"),
             "nameplates": ("Workshop Nameplates", "NAMEPLATE_GUIDE"),
+            "workshopOffcuts": ("Workshop Offcuts", "OFFCUTS_GUIDE"),
             "workshopTimber": ("Workshop Timber", "TIMBER_GUIDE"),
             "workshopBlueprints": ("Workshop Blueprints", "BLUEPRINT_GUIDE"),
             "limestoneCuts": ("Limestone Cuts", "CUTS_GUIDE"),
@@ -404,7 +424,7 @@ def data_packs(projects, site):
             platforms=pack["staticPlatforms"], companions=sorted(ids), group=pack[key],
             url=checked(pack["downloadUrl"],n,"download"), details=checked(pack["pageUrl"],n,"files"),
             title=title, guide=site[section], bytes=pack["bytes"], sha256=pack["sha256"],
-            hint=site["SHELVES_HINT"] if shelves else site["CANDLE_HINT"] if candle else site["GEM_HINT"] if gem else "Trapped chests in " + site["trap_woods"](pack["trappedChests"]) + ". " + site["TRAP_HINT"] if trap else site["GLAZING_HINT"] if glazing else site["PAINTED_HINT"] if painted else site["DISTINCT_HINT"] if distinct else site["ARMOR_HINT"] if armor else site["DAGGER_HINT"] if dagger else site["CUTS_HINT"] if cuts else site["GLASS_HINT"] if glass else site["nursery_hint"](pack["seedNursery"]) if nursery else site["NAMEPLATE_HINT"] if nameplate else site["TIMBER_HINT"] if timber else site["MINERAL_HINT"] if mineral else site["RECOVERY_HINT"] if recovery else site["ROPE_HINT"] if rope else site["MASONRY_HINT"] if masonry else site["INK_HINT"] if ink else site["discovery_hint"](pack) if discovery else site["ASHES_HINT"] if ashes else
+            hint=site["SHELVES_HINT"] if shelves else site["CANDLE_HINT"] if candle else site["GEM_HINT"] if gem else "Trapped chests in " + site["trap_woods"](pack["trappedChests"]) + ". " + site["TRAP_HINT"] if trap else site["GLAZING_HINT"] if glazing else site["PAINTED_HINT"] if painted else site["DISTINCT_HINT"] if distinct else site["ARMOR_HINT"] if armor else site["DAGGER_HINT"] if dagger else site["CUTS_HINT"] if cuts else site["GLASS_HINT"] if glass else site["nursery_hint"](pack["seedNursery"]) if nursery else site["NAMEPLATE_HINT"] if nameplate else site["offcuts_hint"](pack["workshopOffcuts"]) if offcuts else site["TIMBER_HINT"] if timber else site["MINERAL_HINT"] if mineral else site["RECOVERY_HINT"] if recovery else site["ROPE_HINT"] if rope else site["MASONRY_HINT"] if masonry else site["INK_HINT"] if ink else site["discovery_hint"](pack) if discovery else site["ASHES_HINT"] if ashes else
                  (site["PIGMENTS_RECIPES"] + " The world host puts one matching Quarry Pigments ZIP, still closed, "
                   "in the world’s datapacks/ folder. Joining players skip this ZIP. Limestone Restoration is separate. "
                   "File checks only. In-game recipes are untested.") if pigments else
@@ -430,6 +450,7 @@ def data_packs(projects, site):
         if glass: output[n]["glassRoutes"] = pack["glassRoutes"]
         if nursery: output[n]["nurseryRoutes"] = pack["nurseryRoutes"]
         if nameplate: output[n]["nameplateRoutes"] = pack["nameplateRoutes"]
+        if offcuts: output[n]["offcutsRoutes"] = pack["offcutsRoutes"]
         if timber: output[n]["timberRoutes"] = pack["timberRoutes"]
         if mineral: output[n]["mineralRoutes"] = pack["mineralRoutes"]
         if recovery: output[n]["recoveryRoutes"] = pack["recoveryRoutes"]

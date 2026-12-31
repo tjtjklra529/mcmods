@@ -444,7 +444,7 @@
       (words.includes('glass') && words.includes('refining')) ||
       (words.includes('seed') && words.includes('nursery')) ||
       words.includes('nameplates') ||
-      words.includes('timber') ||
+      words.includes('offcuts') || words.includes('timber') ||
       (words.includes('mineral') && words.includes('packing')) ||
       (words.includes('quarry') && words.includes('recovery')) ||
       (words.includes('quarry') && words.includes('pigments')) ||
@@ -552,7 +552,7 @@
           note.textContent += ' Obsidian background only. Use with Cinder Tyrant ' +
             jars.map(([g, jar]) => g + ' #' + jar).join(', ') + '.';
         }
-        if (project.id === 1700306) note.textContent += filename.startsWith('grand-workshop-timber-') && available.length > 1 ?
+        if (project.id === 1700306) note.textContent += /^grand-workshop-(?:timber|offcuts)-/.test(filename) && available.length > 1 ?
           ' Requires Grand Workshop. Works with Complete or Core.' : ' Requires Grand Workshop Complete.';
         if (project.id === 1700328) note.textContent += ' Requires standalone Signalworks and Core. Skip with Complete.';
         if (project.id === 1720494 && filename.startsWith('carry-quarry-limestone-restoration-') && platforms.some(([game]) => game === '26.3')) note.textContent += ' Skip mod file #9025143.';

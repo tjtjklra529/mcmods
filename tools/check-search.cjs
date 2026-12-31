@@ -128,7 +128,7 @@ for (const route of routes) {
     assert.deepEqual(select('1.19'), []);
   }
   if (route === 'projects/grand-workshop/') {
-    assert.deepEqual(select('Grand Workshop Complete Neo Forge 1.21'), ['10266772','10024511',String(projects.find(p=>p.id===1700306).files.find(f=>f.nameplates==='1.21-1.21.1').id),String(projects.find(p=>p.id===1700306).files.find(f=>f.workshopTimber==='1.21-1.21.1').id),'10719727','10266826','10225937']);
+    assert.deepEqual(select('Grand Workshop Complete Neo Forge 1.21'), ['10266772','10024511',String(projects.find(p=>p.id===1700306).files.find(f=>f.workshopOffcuts==='1.21-1.21.1').id),String(projects.find(p=>p.id===1700306).files.find(f=>f.nameplates==='1.21-1.21.1').id),String(projects.find(p=>p.id===1700306).files.find(f=>f.workshopTimber==='1.21-1.21.1').id),'10719727','10266826','10225937']);
     assert.deepEqual(select('0.9.3 Complete Fabric 1.21.11'), ['10722646','10722658']);
     assert.deepEqual(select('Core Forge 1.21', {edition:'Complete'}), []);
     assert.deepEqual(select('0.9.3 Complete Fabric 1.21.1'), ['10268495','10268579']);

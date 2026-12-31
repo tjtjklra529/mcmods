@@ -34,9 +34,9 @@ const packs=groups.map(([ids])=>files.find(f=>ids.includes(f.parentId)&&f.role==
 const packIDs=packs.map(f=>f.id), worlds=Object.values(plan.dataPacks);
 assert.equal(new Set(packIDs).size,4);
 assert.deepEqual(sorted(worlds.filter(f=>f.project===owner).map(f=>f.id)),sorted(packIDs));
-assert.equal(worlds.length,82);
+assert.equal(worlds.length,86);
 assert.equal([...all.values()].filter(({f})=>f.optionalDataPackId).length,211);
-assert.equal([...all.values()].filter(({f})=>f.role==='Data pack').length,82);
+assert.equal([...all.values()].filter(({f})=>f.role==='Data pack').length,86);
 for(const {f,projectID} of all.values()){
   if(projectID!==owner||!jars.includes(f))assert(!packIDs.includes(f.optionalDataPackId));
 }
@@ -78,11 +78,13 @@ async function checkList(n,pack,query){
   if(file(n).gameVersions[0]==='1.20.1')assert(art.includes(10019478));
   const rows=id=>[...get(id).children].map(r=>Number(r.dataset.file));
   const timber=all.get(coreFor(n)).f.optionalTimberId;
+  const offcuts=all.get(coreFor(n)).f.optionalOffcutsId;
+  assert.equal(plan.dataPacks[offcuts].title,"Workshop Offcuts");
   assert.equal(plan.dataPacks[timber].title,"Workshop Timber");
   for (const server of [false,true]){
     if(server)get('host').click();
     assert(!get('world-extras').hidden && !get('world-extras').open);
-    assert.deepEqual(sorted(rows('world-list')),sorted([pack.id,timber]));
+    assert.deepEqual(sorted(rows('world-list')),sorted([pack.id,offcuts,timber]));
     assert(rows('required').includes(n) && rows('required').includes(coreFor(n)));
     assert(!rows('required').some(id=>packIDs.includes(id)));
     assert.deepEqual(rows('extra-list'),server?[]:art);
@@ -161,6 +163,8 @@ async function dual(n,pack,query,carry){
   const {w,get}=open('install/',query+'&mods='+key+',carry-quarry',['install']);
   const rows=id=>[...get(id).children].map(r=>Number(r.dataset.file));
   const timber=all.get(coreFor(n)).f.optionalTimberId;
+  const offcuts=all.get(coreFor(n)).f.optionalOffcutsId;
+  assert.equal(plan.dataPacks[offcuts].title,"Workshop Offcuts");
   assert.equal(plan.dataPacks[timber].title,"Workshop Timber");
   const pigmentsId=all.get(carry).f.optionalQuarryPigmentsId;
   assert.equal(plan.dataPacks[pigmentsId].title,'Quarry Pigments');
@@ -185,18 +189,24 @@ async function dual(n,pack,query,carry){
   assert(profile(n,[carry,pack.id]).issues.some(v=>v.includes('matching standalone Signalworks')));
   for(const server of [false,true]){
     if(server)get('host').click();
-    assert.deepEqual(sorted(rows('world-list')),sorted([...triple,ropeId,recoveryId,nurseryId,glassId,cutsId,mineralId,timber]));
+    assert.deepEqual(sorted(rows('world-list')),sorted([...triple,ropeId,recoveryId,nurseryId,glassId,cutsId,mineralId,offcuts,timber]));
     assert([n,carry].every(i=>rows('required').includes(i)));
     assert(!triple.some(i=>rows('required').includes(i)));
-    assert(get('plan-status').textContent.includes((10+rows('extra-list').length)+' optional.'));
+    assert(get('plan-status').textContent.includes((11+rows('extra-list').length)+' optional.'));
     get('copy-list').click();await tick();
     const text=get('copy-fallback').value;
-    for(const id of [...triple,ropeId,recoveryId,nurseryId,glassId,cutsId,mineralId,timber]){
+    for(const id of [...triple,ropeId,recoveryId,nurseryId,glassId,cutsId,mineralId,offcuts,timber]){
       const world=plan.dataPacks[id];
       assert.equal(text.split(world.url).length,2);
       const li=get('world-list').querySelector('[data-file="'+id+'"]');
       const url=new URL(li.querySelector('a[href^="https://wiki.mcmods.esmp.app/"]').href);
       assert.equal(url.origin+url.pathname+url.hash,world.guide);
+      if(id===offcuts){
+        assert.equal(url.search,'?offcuts='+coreFor(n));
+        assert.equal(url.hash,'#workshop-offcuts');
+        assert(text.includes(url.href));
+        continue;
+      }
       if(id===timber){
         assert.equal(url.search,'?timber='+coreFor(n));
         assert.equal(url.hash,'#workshop-timber');
@@ -320,7 +330,7 @@ async function run(){
         assert.deepEqual(analysis.plan,profile(n,[n,baseId]).plan);
         assert(!analysis.issues.some(v=>/Data pack|Lamp Plans/.test(v)));
         const timber=all.get(baseId).f.optionalTimberId;
-        assert(!profile(n,[n,baseId,id,timber]).issues.some(v=>/Data pack|Lamp Plans|Do not mix/.test(v)));
+        assert(!profile(n,[n,baseId,id,timber,all.get(baseId).f.optionalOffcutsId]).issues.some(v=>/Data pack|Lamp Plans|Do not mix/.test(v)));
         counts.corePairs++;
       }
       assert(profile(n,[n,id]).issues.some(v=>v.includes('one compatible Core')));
@@ -372,7 +382,7 @@ async function run(){
     assert(dialog.open && !dialog.querySelector('.pick-world'));
     assert.equal(get('pick-one').href,file(n).downloadUrl);
     const {w,get:control}=open('install/','?game='+game+'&loader='+loader+'&mods='+key,['install']);
-    assert.deepEqual([...control('world-list').children].map(x=>Number(x.dataset.file)),[all.get(coreFor(n)).f.optionalTimberId]);
+    assert.deepEqual(sorted([...control('world-list').children].map(x=>Number(x.dataset.file))),sorted([all.get(coreFor(n)).f.optionalTimberId,all.get(coreFor(n)).f.optionalOffcutsId]));
     assert(profile(n,[n,coreFor(n),packs[2].id]).issues.some(v=>v.includes('matching standalone Signalworks')));
     w.close();
     counts.excluded++;

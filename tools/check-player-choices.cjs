@@ -114,7 +114,7 @@ stats.library=activeIds(resources).length;
 if(!baseline){
  A.equal(stats.edition,90);A.equal(stats.wrong,0);A.equal(stats.blocked,6);
  A.equal(stats.server,148);A.equal(stats.primary,74);A.equal(stats.directory,52);
- A.equal(stats.fabric,11);A.equal(stats.worlds,82);A.equal(stats.packs,94);
+ A.equal(stats.fabric,11);A.equal(stats.worlds,86);A.equal(stats.packs,94);
  A.deepEqual(world,numeric([...files.values()].filter(f=>f.role==='Data pack').map(f=>f.id)));
  for(const alias of ['datapacks','data pack']){
   setQuery(home,alias);

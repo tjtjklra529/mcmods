@@ -217,6 +217,22 @@ function examine(w, game, loader, keys, side) {
       totals.copied++;
       continue;
     }
+    if(url.hash==='#workshop-offcuts') {
+      const key=chosen.includes(full)?full:core, id=row[key];
+      assert(chosen.includes(key));
+      assert.equal(url.pathname,'/mods/grand-workshop/');
+      assert.deepEqual([...q],[['offcuts',String(id)]]);
+      assert(link.closest('#world-list'));
+      const pack=data.dataPacks[link.closest('[data-file]').dataset.file];
+      assert.equal(pack.offcutsRoutes[id],url.href);
+      if (wiki) {
+        const text=fs.readFileSync(path.join(wiki,url.pathname,'index.html'),'utf8');
+        assert(text.includes('id="workshop-offcuts"') && text.includes(String(id)),url.href);
+        totals.wiki++;
+      }
+      totals.copied++;
+      continue;
+    }
     if(url.hash==='#workshop-timber') {
       const key=chosen.includes(full)?full:core, id=row[key];
       assert(chosen.includes(key));
