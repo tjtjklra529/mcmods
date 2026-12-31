@@ -2024,6 +2024,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         search += " slag block steel ingot unpack recovery"
     if f.get("cinderCalls"):
         search += " translated warnings attacks languages instructions"
+        if f["cinderCalls"] == "1.6.1-1.7.10":
+            search += " chat legacy ornithe"
     if f.get("cinderRelics"):
         search += " heart sigil item models legacy"
     if f.get("ropeLadderFix"):
@@ -2781,9 +2783,18 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         assert owner["id"] == file_owner["id"] == 1762839 and calls["role"] == "Resource pack"
         assert [games[0],loaders[0]] in calls["staticPlatforms"]
         setup = calls["callsRoutes"][str(f["id"])]
-        pack_link += (f'<p><a href="{url(calls["downloadUrl"])}">Cinder Calls</a> · Shorter warnings in 16 language settings. '
+        warning = "Shorter chat warnings" if calls["cinderCalls"] == "1.6.1-1.7.10" else "Shorter warnings"
+        pack_link += (f'<p><a href="{url(calls["downloadUrl"])}">Cinder Calls</a> · {warning} in 16 language settings. '
                       f'<a href="{h(setup)}">See the messages for this file</a></p>')
-    if f.get("cinderCalls") and f["cinderCalls"] != "1.20-26.3":
+    if f.get("cinderCalls") == "1.6.1-1.7.10":
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        pack_link += ('<p>Get shorter chat warnings in 16 language settings. Keep chat visible. '
+                      'Enable one matching ZIP above the mod in Resource Packs. '
+                      'Use Ornithe Fabric on 1.7.9 and Legacy Fabric on the other listed versions. '
+                      'CurseForge lists Fabric 1.7.10. Files checked offline. In-game display is untested. '
+                      f'<a href="{WIKI}/mods/cinder-tyrant/#cinder-calls">Compare Cinder Calls</a></p>')
+    elif f.get("cinderCalls") and f["cinderCalls"] != "1.20-26.3":
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
         compatibility = ""
         listed = f["curseForgeGameVersions"][0]

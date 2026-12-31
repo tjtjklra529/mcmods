@@ -77,7 +77,7 @@ async function run(){
   const {id}=calls;
   const older=all.filter(f=>f.cinderCalls&&f!==calls);
   const oldRoot=process.env.MCMODS_CALLS_HISTORICAL_ROOT;
-  A.equal(older.length,11);
+  A.equal(older.length,12);
   const covered=new Set();
   for(const pack of older){
     const extra=plan.extras[pack.id];
@@ -90,8 +90,16 @@ async function run(){
     A.equal(byID[pack.parentId].gameVersions[0],pack.gameVersions.at(-1));
     A.deepEqual(extra.companions,sorted([pack.parentId,...pack.compatibleModFileIds]));
     A(!pack.testedPlatforms&&!plan.dataPacks[pack.id]&&!plan.builds[pack.id]);
-    if(oldRoot){
-      const bytes=fs.readFileSync(path.join(oldRoot,pack.cinderCalls,pack.filename));
+    const chat=pack.cinderCalls==='1.6.1-1.7.10';
+    if(chat){
+      A.equal(pack.parentId,9578413);
+      A.equal(extra.companions.length,12);
+      A.match(extra.hint,/chat warnings in 16 language settings.*Ornithe Fabric on 1\.7\.9/i);
+      A.doesNotMatch(extra.hint,/world border/i);
+    }
+    const local=chat?process.env.MCMODS_CALLS_CHAT_ROOT:oldRoot;
+    if(local){
+      const bytes=fs.readFileSync(path.join(local,chat?'':pack.cinderCalls,pack.filename));
       A.equal(bytes.length,pack.bytes);
       A.equal(crypto.createHash('sha256').update(bytes).digest('hex'),pack.sha256);
     }
@@ -121,10 +129,10 @@ async function run(){
       w.close();
     }
   }
-  A.equal(covered.size,51);
-  A.equal(all.filter(f=>f.optionalCinderCallsPackId).length,110);
+  A.equal(covered.size,63);
+  A.equal(all.filter(f=>f.optionalCinderCallsPackId).length,122);
 
-  A.equal(all.length,950);
+  A.equal(all.length,951);
   A.equal(calls.parentId,9862301);
   A.equal(new Set(calls.languageSettings).size,16);
   A.equal(calls.cinderCalls,'1.20-26.3');

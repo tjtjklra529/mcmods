@@ -365,3 +365,9 @@ Choose the mod's exact game and loader first. On 1.8 through 1.19.4, the picker 
 Cinder Calls changes the text of attack warnings. It can sit alongside Cinder Relics on 1.8 through 1.8.9. Leave both out of server and world data folders. Versions from 1.20 onward still have their original Cinder Calls link. We checked the files offline. In-game display remains untested.
 
 Run `node tools/check-calls.cjs` with jsdom to check current and archived links. Set `MCMODS_CALLS_HISTORICAL_ROOT` to the local group directories to verify the historical ZIPs.
+
+### Cinder Calls in chat
+
+On Minecraft 1.6.1 through 1.7.10, keep chat visible. Pick the exact game and loader, use the matching client ZIP above the mod and choose one of the 16 supported language settings. The 1.7.9 JAR uses Ornithe Fabric. The other eleven use Legacy Fabric. CurseForge attaches the ZIP to the 1.7.10 release. The world and server do not need this ZIP.
+
+Run the Calls suite with MCMODS_CALLS_CHAT_ROOT pointing to the folder containing the 1.6.1–1.7.10 archive. The historical pack root still covers 1.8 through 1.19.4. File compatibility was checked offline. In-game behavior is untested.

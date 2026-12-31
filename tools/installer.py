@@ -559,10 +559,10 @@ def manifest(projects, site):
 
 
 def client_builds(data, projects):
-    """Keep side decisions tied to the exact 328 mods, 73 libraries and 69 packs reviewed."""
+    """Keep side decisions tied to the exact 328 mods, 73 libraries and 70 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "8463bdc8aef5b03dd8c22bd261bb6405e3f9ba3f66a88e193e016aa622d7effc":
+    if hashlib.sha256(content).hexdigest() != "0f3be730e19c41e6d1475957fcbe91ff9f49469e56ef47cf827f3af7733ad854":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -800,6 +800,7 @@ def add_pack_context(data, projects, site):
             extra["grainRoutes"] = {key:url for key,url in routes.items() if int(key) in data["builds"]}
         if pack.get("cinderCalls") and pack["cinderCalls"] != "1.20-26.3":
             reviewed = {
+                '1.6.1-1.7.10': (9578413, (9578413, 9578425, 9578431, 9578433, 9578436, 9578443, 9578445, 9578449, 9578450, 9578457, 9578459, 9578461)),
                 '1.8-1.8.9': (9578350, (9578350, 9578365, 9578371, 9578374, 9578382, 9578386, 9578389, 9578392, 9578393, 9578397)),
                 '1.9-1.10.2': (9578301, (9578301, 9578310, 9578316, 9578320, 9578324, 9578329, 9578335, 9578342)),
                 '1.11-1.12.2': (9578262, (9578262, 9578274, 9578277, 9578281, 9578284, 9578298)),
@@ -830,6 +831,11 @@ def add_pack_context(data, projects, site):
             extra["hint"] = ("Cinder Calls puts the action first in attack warnings in 16 language settings. "
                              "Enable this ZIP above the mod in Resource Packs. CurseForge lists Fabric "
                              + listed + ". Files checked offline. In-game display is untested.")
+            if pack["cinderCalls"] == "1.6.1-1.7.10":
+                extra["hint"] = ("Cinder Calls shortens chat warnings in 16 language settings. Keep chat visible. "
+                                 "Enable this ZIP above the mod in Resource Packs. CurseForge lists Fabric 1.7.10. "
+                                 "Use Ornithe Fabric on 1.7.9 and Legacy Fabric on the other listed versions. "
+                                 "Files checked offline. In-game display is untested.")
         elif pack.get("cinderCalls") or pack.get("relicOutlines"):
             calls = bool(pack.get("cinderCalls"))
             slot = "optionalCinderCallsPackId" if calls else "optionalPackId"
@@ -1255,7 +1261,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != '5096458a5fd0d7f28c32f388e989649a5c7114570a5dd0d426d99680a0ed2fa6':
+    if hashlib.sha256(version).hexdigest() != '4d65af0a8a9cbc23df24394046992a9ee7e9c7d0f244320e53f6c67d55f0ad6a':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
@@ -1530,7 +1536,7 @@ def build(projects, site):
     data = manifest(projects, site)
     data["dataPacks"] = data_packs(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "e7ec949b758e2737a1c2a40371d93d6e4d5078a4170a9647e192c8a3d75de6dc":
+    if hashlib.sha256(pins).hexdigest() != "0c57d7d7f9042461b5b2204375cf5b342213fd0c4e128b4381505bb7b726d668":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):

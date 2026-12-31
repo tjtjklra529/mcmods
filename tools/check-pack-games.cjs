@@ -30,8 +30,8 @@ for (const [file, pack] of Object.entries(data.extras)) {
     links++;
   }
 }
-assert.equal(Object.keys(data.extras).length, 69);
-assert.equal(links, 1886);
+assert.equal(Object.keys(data.extras).length, 70);
+assert.equal(links, 1898);
 assert.deepEqual(data.extras[10009611].companions, [8904791,8909876,10003144]);
 const shapes=files.find(f=>f.id===10009611);
 assert.deepEqual(shapes.checkedCompanions,[8904791]);
