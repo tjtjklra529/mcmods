@@ -122,10 +122,19 @@ for (const view of [home, plugin]) {
   view.check('titles', paper.name + ' 1.21.8', null, [], { game: '1.21.7' });
   view.check('titles', 'Paper ' + paper.name, null, [], { loader: 'Spigot' });
 }
+// The homepage also indexes artwork by the edition it supports. Workshop Labels
+// 0.0.1 matches six Fabric 1.21.1 Complete JARs. It is not a Complete 0.0.1 mod.
+const labels = workshop.files.find(f => f.id === 10747482);
+assert.equal(labels.role, 'Resource pack');
+assert(labels.staticPlatforms.some(([game,loader]) => game === '1.21.1' && loader === 'Fabric'));
+assert(labels.compatibleModFileIds.includes(10268495));
+home.check('releases', 'Workshop Labels v0.0.1 1.21.1 Fabric', null, [labels.id]);
+home.check('releases', 'Grand Workshop Complete mod v0.0.1 1.21.1 Fabric', null, []);
 for (const view of [home, detail]) {
   view.check('releases', 'Grand Workshop Complete v0.9.2 1.21.1 Forge', null, []);
   view.check('releases', 'Grand Workshop Complete v0.9.2 1.21.1 Fabric', null, [9969015]);
-  view.check('releases', 'Grand Workshop Complete v0.0.1 1.21.1 Fabric', null, []);
+  view.check('releases', 'Grand Workshop Complete v0.0.1 1.21.1 Fabric', null, view === home ? [labels.id] : []);
+  view.check('releases', 'Grand Workshop Complete v0.0.2 1.21.1 Fabric', null, []);
   view.check('releases', 'Grand Workshop Complete v0.9.1 1.21.1 Fabric', null, [9854565]);
 }
 for (const view of [home, detail, plugin]) view.close();

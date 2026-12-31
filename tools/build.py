@@ -146,6 +146,10 @@ def page(title, summary, route, body, home=False, preview=None, extra_head=""):
         body += PICKER["markup"](choices)
         extra_head += f'<link rel="stylesheet" href="{PICKER["asset"]("css")}">'
     picker_script = f'<script defer src="{PICKER["asset"]("js")}"></script>' if choices else ""
+    if "data-addon-builds=" in body:
+        # Subscribe after the picker, before filter.js emits its initial result.
+        revision = hashlib.sha256((ROOT / "assets/addon-choice.js").read_bytes()).hexdigest()[:12]
+        picker_script += f'<script defer src="/assets/addon-choice.js?v={revision}"></script>'
     if not preview:
         preview = DISCOVERY.get(route)
         if preview:
@@ -3147,12 +3151,40 @@ CARRY_UPGRADE = (
 EDITION_PANEL = runpy.run_path(str(ROOT / "tools/editions.py"))["panel"]
 
 
-def project_page(p, names, collection_section, file_index, checklists, runtimes, requirements, notes):
+def addon_builds(project, workshop, file_index):
+    """Offer Complete only on platforms with the collection but no standalone JAR."""
+    module = next((key for key, name in workshop["modules"].items() if name == project["name"]), None)
+    if not module:
+        return []
+    standalone = {pair for f in project["files"] if f["role"] == "Primary" for pair in download_filter_pairs(f)}
+    choices = []
+    seen = set()
+    for build in workshop["builds"]:
+        pair = build["game"], build["loader"]
+        if not build["current"] or module not in build["modules"] or pair in standalone:
+            continue
+        number = build["id"]
+        owner, file = file_index[number]
+        if (pair in seen or owner["id"] != 1700306 or file.get("edition") != "Complete"
+                or file["role"] != "Primary" or file["channel"] != "Release"
+                or pair not in download_filter_pairs(file) or RELEASE_DIGESTS[str(number)] != build["sha256"]):
+            raise ValueError(f"Check the Complete build for {module} on {pair}")
+        seen.add(pair)
+        choices.append([*pair, number, not any(game == pair[0] for game, _ in standalone)])
+    return choices
+
+
+def project_page(p, names, collection_section, file_index, checklists, runtimes, requirements, notes, workshop):
     files = sorted(p["files"], key=lambda f: (f["role"] == "Primary", f["role"] != "Source", f["date"], f["id"]), reverse=True)
     channels = [c for c in ("Release", "Beta", "Alpha") if any(f["channel"] == c for f in files)]
     channels += sorted({f["channel"] for f in files} - set(channels))
-    selects = options("game","Minecraft version", facet(files, "gameVersions"), "All versions")
+    games = facet(files, "gameVersions")
     platforms = download_platforms(files)
+    bundled = addon_builds(p, workshop, file_index)
+    if bundled:
+        games = sorted(set(games).union(b[0] for b in bundled), key=natural, reverse=True)
+        platforms = sorted(set(platforms).union(b[1] for b in bundled), key=natural)
+    selects = options("game","Minecraft version", games, "All versions")
     if platforms:
         selects += options("loader","Loader or server", platforms, "All platforms")
     if p["id"] == 1700306:
@@ -3178,6 +3210,13 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
         revision = hashlib.sha256((ROOT / "assets/hunt-links.js").read_text(encoding="utf-8").encode()).hexdigest()[:12]
         extra_head += f'<script defer src="/assets/hunt-links.js?v={revision}"></script>'
     controls = filters("Search files", selects, "Version, ID, file or wiki link", [p])
+    if bundled:
+        data = h(json.dumps(bundled, separators=(",", ":")))
+        title = h(p["name"].split(": ")[-1])
+        controls += (f'<div hidden class="empty" role="status" data-addon-builds="{data}">'
+                     f'<strong>Grand Workshop Complete includes {title} for <span></span>.</strong> '
+                     'Use Complete without Core or separate collection JARs. '
+                     '<a class="text-link"></a></div>')
     guide = WIKI + "/mods/" + guide_slug(p) + "/"
     planner = ""
     if label(p["kind"]) == "Mod":
@@ -3357,7 +3396,7 @@ def main():
         out = ROOT / local_route(p).strip("/")
         out.mkdir(parents=True, exist_ok=True)
         section = collection_section if bundles and p["id"] == bundles[0]["parentProjectId"] else ""
-        (out / "index.html").write_text(project_page(p,names,section,file_index,checklists,runtimes,requirements,notes), encoding="utf-8")
+        (out / "index.html").write_text(project_page(p,names,section,file_index,checklists,runtimes,requirements,notes,workshop), encoding="utf-8")
     for folder, plugins in (("resource-packs", False), ("server-plugins", True)):
         (ROOT / folder).mkdir(exist_ok=True)
         (ROOT / folder / "index.html").write_text(download_library(projects,names,file_index,plugins), encoding="utf-8")
