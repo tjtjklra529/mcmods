@@ -113,3 +113,20 @@
 #hb .hb-jumps button { background:var(--lime); color:var(--forest); border-color:var(--forest); font-size:.92rem; padding:.45rem .72rem; }
 #hb .hb-jumps button:hover { color:var(--card); background:var(--forest); }
 .hb-guide h2:not(:first-child) { margin-top:1.5rem; }
+
+.hb-version { display:grid; grid-template-columns:minmax(13rem,auto) minmax(0,1fr); align-items:center;
+  gap:.85rem 1.5rem; border:1px solid var(--rule); border-radius:.9rem; padding:1rem 1.2rem; margin-bottom:1.2rem; }
+.hb-version h2 { margin:0 0 .4rem; }
+.hb-version label { display:block; font-size:.94rem; font-weight:700; margin-bottom:.35rem; }
+#hb #format-game { width:100%; min-width:0; color:var(--ink); }
+#format-advice { overflow-wrap:anywhere; }
+#format-advice p + p { margin-top:.4rem; }
+#format-advice strong { font-weight:800; }
+.hb-version:has(#format-review:not([hidden])) { border-left:.25rem solid var(--copper); }
+#hb #format-review { margin-top:.65rem; background:var(--lime); color:var(--forest); }
+#hb #format-review:hover { background:var(--forest); color:var(--card); }
+#hb .hb-version-row span::before { content:none; }
+.hb-version, #format-review { scroll-margin-block:5rem; }
+@media (max-width:45rem) {
+  .hb-version { grid-template-columns:minmax(0,1fr); padding:.85rem; }
+}

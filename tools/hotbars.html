@@ -40,6 +40,20 @@
   <noscript>Enable JavaScript to compare local files.</noscript>
   <p id="issue" role="alert" hidden></p>
   <section id="report" hidden aria-label="Saved hotbar report">
+    <section class="hb-version" aria-labelledby="format-title">
+      <div>
+        <h2 id="format-title">Switching versions?</h2>
+        <label for="format-game">Minecraft version for Fabric</label>
+        <select id="format-game" autocomplete="off">
+          <option value="">Compare only</option>
+          @@FORMATS@@
+        </select>
+      </div>
+      <div>
+        <div id="format-advice" role="status" aria-atomic="true"></div>
+        <button id="format-review" hidden>Show affected slots</button>
+      </div>
+    </section>
     <div class="hb-board">
       <div class="hb-overview">
         <h2 id="board-title">Saved rows</h2>
@@ -80,6 +94,7 @@
       <div class="hb-filters">
         <label>Find an item<input type="search" id="find" placeholder="Item name or mod ID" maxlength="160" autocomplete="off"></label>
         <label>Show<select id="show">
+          <option id="format-filter" value="format" disabled>Affected by version</option>
           <option value="changes">All changes</option>
           <option value="unique">One match elsewhere</option>
           <option value="ambiguous">Duplicate matches</option>
@@ -104,6 +119,7 @@
     <p>Choose <strong>Find the lantern</strong> to try a sample. Select the location under the lantern to jump to its match. In row 2, the iron bars in slot 4 already match. Either slot 1 or slot 2 could match row 7, slot 6.</p>
     <p>If there’s no exact match, choose <strong>Occupied on either side</strong> and search by item. A different count or a change to any saved field breaks a match. Open <strong>Inspect saved fields</strong> to check what changed in a slot.</p>
     <h2>Before switching versions</h2>
+    <p>Choose your next Minecraft version under <strong>Switching versions?</strong> to check one or both copies. <strong>Show affected slots</strong> lists the positions to review. A change to the way empty slots are saved can affect an entire row.</p>
     <p>Only saved rows appear here. Base and the live hotbar stay in your session. The game reads the main file. The <code>.bak</code> file may contain an earlier save. Check the names and swap A and B if the order looks wrong.</p>
     <p>With the current Fabric downloads, press Esc and reopen the menu if Clear shows <strong>Sure?</strong> before another edit. Check the active row after Undo. If something is missing, keep both copies and use the slot list to rebuild the row by hand in Creative.</p>
     <details>

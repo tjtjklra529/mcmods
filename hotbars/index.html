@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; font-src data:; img-src data:; worker-src blob:; style-src 'sha256-XzggBCg0hR9cc+PWAP0q4kTEPP9MXZo2Wl0z+s+tXFQ='; script-src 'sha256-HggMPvjTVZZ/xpb7w6rjvparzGK9ncp0KTNelWbbwVY=' 'sha256-qVVL+ywVHIcORj4nW/ypuPJIhS1rONd4Z5rS19GJ+pI='"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; font-src data:; img-src data:; worker-src blob:; style-src 'sha256-QI4bsn/9VJ2bwKEyyl+1vIzasZLamJ8h9ppDjtuLjuo='; script-src 'sha256-HggMPvjTVZZ/xpb7w6rjvparzGK9ncp0KTNelWbbwVY=' 'sha256-UGrFsMmGs7gPaUfQ0nA/GJ9NOrWmCNS4lNeFM6nPn18='"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compare hotbars · Praseodymium · Pixistone</title><meta name="description" content="Check saved Creative rows on your own device. Compare a Praseodymium palette and its backup, then save a list of changes.">
 <link rel="canonical" href="https://mcmods.esmp.app/hotbars/"><meta property="og:title" content="Compare hotbars · Praseodymium · Pixistone"><meta property="og:description" content="Check saved Creative rows on your own device. Compare a Praseodymium palette and its backup, then save a list of changes."><meta property="og:type" content="website"><meta property="og:url" content="https://mcmods.esmp.app/hotbars/"><meta property="og:image" content="https://mcmods.esmp.app/assets/covers/praseodymium.png"><meta property="og:image:alt" content="The white Praseodymium monogram on green.">
 <style>@font-face {
@@ -344,6 +344,23 @@ h2 { font-size: clamp(1.7rem,3.8vw,3rem); letter-spacing: -.035em; line-height: 
 #hb .hb-jumps button { background:var(--lime); color:var(--forest); border-color:var(--forest); font-size:.92rem; padding:.45rem .72rem; }
 #hb .hb-jumps button:hover { color:var(--card); background:var(--forest); }
 .hb-guide h2:not(:first-child) { margin-top:1.5rem; }
+
+.hb-version { display:grid; grid-template-columns:minmax(13rem,auto) minmax(0,1fr); align-items:center;
+  gap:.85rem 1.5rem; border:1px solid var(--rule); border-radius:.9rem; padding:1rem 1.2rem; margin-bottom:1.2rem; }
+.hb-version h2 { margin:0 0 .4rem; }
+.hb-version label { display:block; font-size:.94rem; font-weight:700; margin-bottom:.35rem; }
+#hb #format-game { width:100%; min-width:0; color:var(--ink); }
+#format-advice { overflow-wrap:anywhere; }
+#format-advice p + p { margin-top:.4rem; }
+#format-advice strong { font-weight:800; }
+.hb-version:has(#format-review:not([hidden])) { border-left:.25rem solid var(--copper); }
+#hb #format-review { margin-top:.65rem; background:var(--lime); color:var(--forest); }
+#hb #format-review:hover { background:var(--forest); color:var(--card); }
+#hb .hb-version-row span::before { content:none; }
+.hb-version, #format-review { scroll-margin-block:5rem; }
+@media (max-width:45rem) {
+  .hb-version { grid-template-columns:minmax(0,1fr); padding:.85rem; }
+}
 
 /*
 Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
@@ -805,6 +822,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <noscript>Enable JavaScript to compare local files.</noscript>
   <p id="issue" role="alert" hidden></p>
   <section id="report" hidden aria-label="Saved hotbar report">
+    <section class="hb-version" aria-labelledby="format-title">
+      <div>
+        <h2 id="format-title">Switching versions?</h2>
+        <label for="format-game">Minecraft version for Fabric</label>
+        <select id="format-game" autocomplete="off">
+          <option value="">Compare only</option>
+          <option value="26.3" data-layout="modern">26.3</option><option value="26.2" data-layout="modern">26.2</option><option value="26.1.2" data-layout="modern">26.1.2</option><option value="26.1" data-layout="modern">26.1</option><option value="1.21.11" data-layout="modern">1.21.11</option><option value="1.21.6" data-layout="modern">1.21.6</option><option value="1.21.5" data-layout="modern">1.21.5</option><option value="1.21.4" data-layout="modern">1.21.4</option><option value="1.21.1" data-layout="modern">1.21.1</option><option value="1.21" data-layout="modern">1.21</option><option value="1.20.4" data-layout="legacy">1.20.4</option><option value="1.20.3" data-layout="legacy">1.20.3</option><option value="1.20.1" data-layout="legacy">1.20.1</option><option value="1.19.2" data-layout="legacy">1.19.2</option>
+        </select>
+      </div>
+      <div>
+        <div id="format-advice" role="status" aria-atomic="true"></div>
+        <button id="format-review" hidden>Show affected slots</button>
+      </div>
+    </section>
     <div class="hb-board">
       <div class="hb-overview">
         <h2 id="board-title">Saved rows</h2>
@@ -845,6 +876,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="hb-filters">
         <label>Find an item<input type="search" id="find" placeholder="Item name or mod ID" maxlength="160" autocomplete="off"></label>
         <label>Show<select id="show">
+          <option id="format-filter" value="format" disabled>Affected by version</option>
           <option value="changes">All changes</option>
           <option value="unique">One match elsewhere</option>
           <option value="ambiguous">Duplicate matches</option>
@@ -869,6 +901,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <p>Choose <strong>Find the lantern</strong> to try a sample. Select the location under the lantern to jump to its match. In row 2, the iron bars in slot 4 already match. Either slot 1 or slot 2 could match row 7, slot 6.</p>
     <p>If there’s no exact match, choose <strong>Occupied on either side</strong> and search by item. A different count or a change to any saved field breaks a match. Open <strong>Inspect saved fields</strong> to check what changed in a slot.</p>
     <h2>Before switching versions</h2>
+    <p>Choose your next Minecraft version under <strong>Switching versions?</strong> to check one or both copies. <strong>Show affected slots</strong> lists the positions to review. A change to the way empty slots are saved can affect an entire row.</p>
     <p>Only saved rows appear here. Base and the live hotbar stay in your session. The game reads the main file. The <code>.bak</code> file may contain an earlier save. Check the names and swap A and B if the order looks wrong.</p>
     <p>With the current Fabric downloads, press Esc and reopen the menu if Clear shows <strong>Sure?</strong> before another edit. Check the active row after Undo. If something is missing, keep both copies and use the slot list to rebuild the row by hand in Creative.</p>
     <details>
@@ -1125,6 +1158,23 @@ const Hotbars = (() => {
 })();
 if(typeof module!=='undefined') module.exports=Hotbars;
 
+// Called only on complete, validated slot trees, before shortening any previews.
+// Keep the layout separate from the comparison. Extra or unusual fields still
+// take part in the original comparison but need individual review for a move.
+function savedLayout(copy) {
+  if (!copy) return null;
+  return copy.slots.map(({raw,id,count})=>{
+    const keys=Object.keys(raw);
+    if (!keys.length) return 'modern';
+    const old=Object.hasOwn(raw,'Count');
+    const air=id==='minecraft:air' || id==='air';
+    if (keys.some(k=>!['id',old?'Count':'count',old?'tag':'components'].includes(k))) return 'review';
+    if (air) return old && count===0 && !Object.hasOwn(raw,'tag')?'legacy':'review';
+    if (!count) return 'review';
+    return old?'legacy':'modern';
+  });
+}
+
 self.onmessage=async({data})=>{
   let side='A';
   async function read(file){
@@ -1137,7 +1187,7 @@ self.onmessage=async({data})=>{
     side='B';
     const b=data[1]?await read(data[1]):null;
     side='';
-    postMessage({report:{...Hotbars.compare(a,b),trace:Hotbars.trace(a,b)}});
+    postMessage({report:{...Hotbars.compare(a,b),trace:Hotbars.trace(a,b),layouts:{a:savedLayout(a),b:savedLayout(b)}}});
   } catch(e) {
     const reason=e instanceof Error && e.constructor===Error?e.message:'Could not read the file. Try a fresh copy.';
     postMessage({error:(side?'Copy '+side+' · ':'')+reason});
@@ -1274,6 +1324,69 @@ self.onmessage=async({data})=>{
     const seq=dir===1?changes:changes.slice().reverse();
     select(seq.find(i=>dir*(i-index)>0)??seq[0]);
   }
+  // A format check covers all 81 positions, even when the slot list is filtered.
+  const game=$('format-game'), advice=$('format-advice'), review=$('format-review');
+  const affected=new Set();
+  function checkLayout(){
+    const layout=game.selectedOptions[0]?.dataset.layout;
+    affected.clear();
+    advice.replaceChildren();
+    review.hidden=true;
+    $('format-filter').disabled=true;
+    if(!report) return;
+    if(!layout) {
+      el(advice,'p','Choose the version you plan to use to check each copy’s saved fields. You can compare files without choosing a version.');
+      return;
+    }
+    const modern=layout==='modern';
+    const target='Fabric '+game.value;
+    const prefix=demo?'Example · ':'';
+    el(advice,'strong',prefix+target+(modern?' expects count and components.':' expects Count and tag.'));
+    let foreignStacks=0;
+    for(const key of ['a','b']) {
+      const fields=report.layouts[key];
+      if(!fields) continue;
+      const stacks=[], blanks=[], other=[];
+      fields.forEach((value,i)=>{
+        if(value===layout) return;
+        affected.add(i);
+        if(value==='review') other.push(i);
+        else if(report.slots[i][key].empty) blanks.push(i);
+        else stacks.push(i);
+      });
+      const issues=[];
+      foreignStacks+=stacks.length;
+      if(stacks.length) issues.push(plural(stacks.length,'stack')+' in a different format');
+      if(blanks.length) issues.push(plural(blanks.length,'empty slot')+' in a different format');
+      if(other.length) issues.push(plural(other.length,'unusual slot')+' to review');
+      const first=stacks[0]??other[0]??blanks[0];
+      const message=issues.length?issues.join(' · ')+'. Check '+coordinate(first)+'.':
+        'All 81 slots follow the expected format.';
+      el(advice,'p','Copy '+key.toUpperCase()+' · '+message);
+    }
+    if(foreignStacks) el(advice,'p',modern?
+      'This version looks for lowercase count. An older stack may load as one item and lose details stored in tag.':
+      'Older versions require Count. They may reject newer stacks or miss details stored in components.');
+    if(affected.size) {
+      el(advice,'p','Keep the originals in a separate folder. Use the slot list to rebuild affected rows in Creative.');
+      review.hidden=false;
+      $('format-filter').disabled=false;
+    }
+    el(advice,'p','This checks saved fields only. It cannot convert a file or verify that the game can load your items.');
+  }
+  game.onchange=()=>{
+    checkLayout();
+    if($('show').value==='format' && !affected.size) $('show').value='all';
+    filter();
+  };
+  review.onclick=()=>{
+    $('find').value='';
+    $('row').value='0';
+    $('show').value='format';
+    filter();
+    $('show').focus({preventScroll:true});
+    $('show').scrollIntoView({block:'center'});
+  };
   function render(){
     const {slots,a:left,b:right,notices}=report;
     changes=slots.flatMap((s,i)=>changed(s)?[i]:[]);
@@ -1305,6 +1418,7 @@ self.onmessage=async({data})=>{
     for(const option of $('show').options) option.disabled=!right && !['filled','all'].includes(option.value);
     $('find').value='';
     $('row').value='0';
+    checkLayout();
     $('show').value=changes.length?'changes':left.occupied?'filled':'all';
     select(changes[0]??Math.max(0,slots.findIndex(s=>!s.a.empty)));
     filter();
@@ -1319,6 +1433,7 @@ self.onmessage=async({data})=>{
         return ['a','b'].some(k=>(!side || side===k) && report.trace?.[k][i]?.kind===kind && s[k].id.includes(term));
       }
       if(term && ![s.a,s.b].some(t=>t && t.id.includes(term))) return false;
+      if(mode==='format') return affected.has(i);
       if(mode==='filled') return !s.a.empty || (s.b && !s.b.empty);
       if(mode==='changes') return changed(s);
       if(mode==='data') return s.kind==='fields' || s.kind==='components';
@@ -1329,11 +1444,19 @@ self.onmessage=async({data})=>{
     $('save').disabled=!rows.length;
     for(const s of rows){
       const button=el($('results'),'button','','hb-result');
+      if(mode==='format') button.classList.add('hb-version-row');
       el(button,'b','R'+s.row+' · S'+s.slot);
-      el(button,'span',describe(s.a));
+      const describeCopy=k=>{
+        const text=describe(s[k]);
+        if(mode!=='format') return text;
+        const layout=report.layouts[k][(s.row-1)*9+s.slot-1];
+        const issue=layout!==game.selectedOptions[0]?.dataset.layout;
+        return k.toUpperCase()+' · '+text+(issue?(layout==='review'?' · Review fields':' · Different format'):'');
+      };
+      el(button,'span',describeCopy('a'));
       if(s.b) {
         el(button,'span','→','hb-arrow');
-        el(button,'span',describe(s.b));
+        el(button,'span',describeCopy('b'));
         el(button,'strong',labels[s.kind],'hb-tag '+s.kind);
       }
       button.onclick=()=>{
@@ -1371,6 +1494,7 @@ self.onmessage=async({data})=>{
   function clear(){
     stop();
     a=b=report=null;
+    game.value=''; checkLayout();
     demo=false;
     cells=[]; changes=[]; rows=[];
     for(const id of ['inspect','fields','results','grid','issue','notice','totals','summary','matches','score','clue','legend']) $(id).replaceChildren();

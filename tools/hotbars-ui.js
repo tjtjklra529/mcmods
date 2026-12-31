@@ -129,6 +129,69 @@
     const seq=dir===1?changes:changes.slice().reverse();
     select(seq.find(i=>dir*(i-index)>0)??seq[0]);
   }
+  // A format check covers all 81 positions, even when the slot list is filtered.
+  const game=$('format-game'), advice=$('format-advice'), review=$('format-review');
+  const affected=new Set();
+  function checkLayout(){
+    const layout=game.selectedOptions[0]?.dataset.layout;
+    affected.clear();
+    advice.replaceChildren();
+    review.hidden=true;
+    $('format-filter').disabled=true;
+    if(!report) return;
+    if(!layout) {
+      el(advice,'p','Choose the version you plan to use to check each copy’s saved fields. You can compare files without choosing a version.');
+      return;
+    }
+    const modern=layout==='modern';
+    const target='Fabric '+game.value;
+    const prefix=demo?'Example · ':'';
+    el(advice,'strong',prefix+target+(modern?' expects count and components.':' expects Count and tag.'));
+    let foreignStacks=0;
+    for(const key of ['a','b']) {
+      const fields=report.layouts[key];
+      if(!fields) continue;
+      const stacks=[], blanks=[], other=[];
+      fields.forEach((value,i)=>{
+        if(value===layout) return;
+        affected.add(i);
+        if(value==='review') other.push(i);
+        else if(report.slots[i][key].empty) blanks.push(i);
+        else stacks.push(i);
+      });
+      const issues=[];
+      foreignStacks+=stacks.length;
+      if(stacks.length) issues.push(plural(stacks.length,'stack')+' in a different format');
+      if(blanks.length) issues.push(plural(blanks.length,'empty slot')+' in a different format');
+      if(other.length) issues.push(plural(other.length,'unusual slot')+' to review');
+      const first=stacks[0]??other[0]??blanks[0];
+      const message=issues.length?issues.join(' · ')+'. Check '+coordinate(first)+'.':
+        'All 81 slots follow the expected format.';
+      el(advice,'p','Copy '+key.toUpperCase()+' · '+message);
+    }
+    if(foreignStacks) el(advice,'p',modern?
+      'This version looks for lowercase count. An older stack may load as one item and lose details stored in tag.':
+      'Older versions require Count. They may reject newer stacks or miss details stored in components.');
+    if(affected.size) {
+      el(advice,'p','Keep the originals in a separate folder. Use the slot list to rebuild affected rows in Creative.');
+      review.hidden=false;
+      $('format-filter').disabled=false;
+    }
+    el(advice,'p','This checks saved fields only. It cannot convert a file or verify that the game can load your items.');
+  }
+  game.onchange=()=>{
+    checkLayout();
+    if($('show').value==='format' && !affected.size) $('show').value='all';
+    filter();
+  };
+  review.onclick=()=>{
+    $('find').value='';
+    $('row').value='0';
+    $('show').value='format';
+    filter();
+    $('show').focus({preventScroll:true});
+    $('show').scrollIntoView({block:'center'});
+  };
   function render(){
     const {slots,a:left,b:right,notices}=report;
     changes=slots.flatMap((s,i)=>changed(s)?[i]:[]);
@@ -160,6 +223,7 @@
     for(const option of $('show').options) option.disabled=!right && !['filled','all'].includes(option.value);
     $('find').value='';
     $('row').value='0';
+    checkLayout();
     $('show').value=changes.length?'changes':left.occupied?'filled':'all';
     select(changes[0]??Math.max(0,slots.findIndex(s=>!s.a.empty)));
     filter();
@@ -174,6 +238,7 @@
         return ['a','b'].some(k=>(!side || side===k) && report.trace?.[k][i]?.kind===kind && s[k].id.includes(term));
       }
       if(term && ![s.a,s.b].some(t=>t && t.id.includes(term))) return false;
+      if(mode==='format') return affected.has(i);
       if(mode==='filled') return !s.a.empty || (s.b && !s.b.empty);
       if(mode==='changes') return changed(s);
       if(mode==='data') return s.kind==='fields' || s.kind==='components';
@@ -184,11 +249,19 @@
     $('save').disabled=!rows.length;
     for(const s of rows){
       const button=el($('results'),'button','','hb-result');
+      if(mode==='format') button.classList.add('hb-version-row');
       el(button,'b','R'+s.row+' · S'+s.slot);
-      el(button,'span',describe(s.a));
+      const describeCopy=k=>{
+        const text=describe(s[k]);
+        if(mode!=='format') return text;
+        const layout=report.layouts[k][(s.row-1)*9+s.slot-1];
+        const issue=layout!==game.selectedOptions[0]?.dataset.layout;
+        return k.toUpperCase()+' · '+text+(issue?(layout==='review'?' · Review fields':' · Different format'):'');
+      };
+      el(button,'span',describeCopy('a'));
       if(s.b) {
         el(button,'span','→','hb-arrow');
-        el(button,'span',describe(s.b));
+        el(button,'span',describeCopy('b'));
         el(button,'strong',labels[s.kind],'hb-tag '+s.kind);
       }
       button.onclick=()=>{
@@ -226,6 +299,7 @@
   function clear(){
     stop();
     a=b=report=null;
+    game.value=''; checkLayout();
     demo=false;
     cells=[]; changes=[]; rows=[];
     for(const id of ['inspect','fields','results','grid','issue','notice','totals','summary','matches','score','clue','legend']) $(id).replaceChildren();
