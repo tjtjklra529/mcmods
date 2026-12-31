@@ -101,6 +101,51 @@ async function check(slug) {
     const id = String(file.id);
     choose(id);
     assert(!d.getElementById('file-'+id).hidden,id);
+    if (file.hudOutlines) {
+      // This ZIP changes a HUD sprite. It must not be sent to the server ZIP checker.
+      const row=d.getElementById('file-'+id);
+      const visits=()=>[...row.querySelectorAll('[data-hud-pair]:not([hidden]) a')];
+      const data=JSON.parse(d.querySelector('#download-options').textContent)[cinder];
+      assert.equal(visits().length,file.staticPlatforms.length);
+      assert.equal(header.hash,'#file-'+id);
+      const current=row.querySelector('a[href*="#relic-artwork"]');
+      assert(current.hidden);
+      for(const [mc,loader] of file.staticPlatforms) {
+        choose(id,mc,loader);
+        const match=data.heartClients[mc].find(h=>h.loader===loader);
+        const [a]=visits();
+        assert.equal(visits().length,1);
+        assert.equal(header.href,a.href);
+        assert(!current.hidden);
+        assert.equal(current.href,a.href);
+        const u=new URL(a.href);
+        assert.equal(u.pathname,'/mods/cinder-tyrant-server-hud-and-resources/');
+        assert.equal(u.hash,'#relic-artwork');
+        assert.equal(u.searchParams.get('mc'),mc);
+        assert.equal(u.searchParams.get('heartHud'),String(match.id));
+        assert(!u.searchParams.has('ctFile') && !u.searchParams.has('loader'));
+        if(wiki) {
+          const reader=open(wiki,a.href), doc=reader.document;
+          reader.eval(read('assets/cinder-outlines.js',wiki));
+          assert.equal(doc.getElementById('ro-game').value,mc);
+          assert.equal(doc.getElementById('ro-hud').value,String(match.id));
+          assert.equal(doc.getElementById('ro-jar').href,match.url);
+          assert(doc.getElementById('ro-warning').hidden);
+          reader.close();
+        }
+      }
+      choose(id,'1.21.1');
+      assert.equal(visits().length,2);
+      assert.equal(header.hash,'#file-'+id);
+      assert(current.hidden);
+      assert(!new URL(current.href).searchParams.has('heartHud'));
+      choose(id,'1.21.1','Forge');
+      assert(row.hidden);
+      choose();
+      reset();
+      totals.hudPreviews=file.staticPlatforms.length;
+      continue;
+    }
     const multi = file.gameVersions.length > 1;
     assert.equal(header.hidden,multi,id);
     assert.equal(choices().length,multi?file.gameVersions.length:0,id);
@@ -153,6 +198,7 @@ async function check(slug) {
 (async()=>{
   for (const slug of [art,tools,harvest,cinder]) await check(slug);
   assert.equal(totals.files,43);
+  assert.equal(totals.hudPreviews,13);
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify(totals));
 })().catch(err=>{console.error(err);process.exitCode=1;});

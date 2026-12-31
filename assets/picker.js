@@ -257,8 +257,15 @@
     }
     const actions = note('', 'pick-ct-links');
     actions.append(a('Server checklist', plan), a('Check your summon site', guide+'?ctFile='+jar+'#summon-site'));
-    const relics = file.relicArtworkRoutes[game], outline = project.hudArtwork;
-    if (relics) note('', 'pick-ct-relics').append(a('Customize server item outlines', relics));
+    const artwork = file.relicArtworkRoutes[game], outline = project.hudArtwork;
+    const relics = artwork && new URL(artwork);
+    if (relics) {
+      // The guide filters releases by loader and artwork by engine.
+      relics.searchParams.set('mc', game);
+      relics.searchParams.set('loader', server);
+      relics.searchParams.set('engine', server);
+      note('', 'pick-ct-relics').append(a('Customize server item outlines', relics.href));
+    }
     const panel=document.createElement('details'), summary=document.createElement('summary');
     panel.className='pick-ct-players';
     summary.textContent=huds.length ? 'Players · Optional Heart HUD' : 'Players · Vanilla client';
@@ -285,7 +292,7 @@
         extra.append(a('Heart Outlines ZIP', outline.url), ' · Optional. Enable in Resource Packs above the HUD. Checked from files.');
         for (const hud of matched) {
           const preview = new URL(outline.routes[hud.id]);
-          preview.search = new URL(relics).search;
+          preview.search = relics.search;
           preview.searchParams.set('heartHud', hud.id);
           extra.append(' ', a('Preview on ' + hud.loader, preview.href));
         }

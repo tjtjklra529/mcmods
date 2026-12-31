@@ -16,8 +16,12 @@ for (const project of listed) {
     const row = pageFile.getElementById('file-' + file.id);
     assert.ok(row, file.id);
     assert.equal(row.querySelector('a.button').href, file.downloadUrl);
-    assert.ok(row.querySelector('details').textContent.includes(file.filename));
-    assert.ok([...row.querySelectorAll('details a')].some(a => a.href === file.pageUrl), file.id);
+    // Optional HUD previews can precede the file metadata. Target the actual disclosure.
+    const metadata = [...row.querySelectorAll('details')].filter(n =>
+      n.querySelector('summary')?.textContent.trim() === 'File details');
+    assert.equal(metadata.length, 1, file.id);
+    assert.ok(metadata[0].textContent.includes(file.filename), file.id);
+    assert.ok([...metadata[0].querySelectorAll('a')].some(a => a.href === file.pageUrl), file.id);
     data.set(file.id, file);
     rows.set(file.id, row);
   }

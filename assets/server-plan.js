@@ -119,6 +119,17 @@
     return (requested.length === 1 && choices.find(c => c.loader === requested[0])) || chooseHud;
   }
 
+  function artworkLink(plan, jar) {
+    const original = jar.relicArtworkRoutes[plan.game];
+    if (!original) return null;
+    // Keep the selected server separate from the optional player HUD loader.
+    const target = new URL(original);
+    target.searchParams.set('mc', plan.game);
+    target.searchParams.set('loader', plan.server);
+    target.searchParams.set('engine', plan.server);
+    return target;
+  }
+
   function clientDisplay(plan, choices, jar) {
     const box = item('details');
     box.dataset.clientHud = '';
@@ -174,10 +185,10 @@
         dependency.href = choice.api.url;
         actions.append(dependency);
       }
-      const guide = jar.relicArtworkRoutes[plan.game];
+      const guide = artworkLink(plan, jar);
       if (guide && hudArtwork.pairs[choice.id]?.some(([g,l]) => g === plan.game && l === choice.loader)) {
         const visit = new URL(hudArtwork.routes[choice.id]);
-        visit.search = new URL(guide).search;
+        visit.search = guide.search;
         visit.searchParams.set('heartHud', choice.id);
         const preview = item('a', 'Preview ' + choice.loader + ' icon');
         preview.href = visit.href;
@@ -270,7 +281,7 @@
     if (boss && jar.relicArtworkRoutes[plan.game]) {
       const relics = item('a', 'Customize item outlines');
       relics.dataset.relics = pick.jar;
-      relics.href = jar.relicArtworkRoutes[plan.game];
+      relics.href = artworkLink(plan, jar).href;
       actions.append(relics);
     }
     if (jar.project === 1822067) {

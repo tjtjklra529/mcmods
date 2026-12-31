@@ -34,11 +34,16 @@ const data=JSON.parse(read('install/index.html').split('id="plan-data">')[1].spl
 const display=data.hudArtwork, clients=data.serverFiles.items;
 const {extraCatalog,serverOptions,analyzeProfile}=require('../assets/install.js');
 const all=extraCatalog(data);
-const link=(plugin,game,hud)=>{
+const link=(plugin,game,hud,server)=>{
   const uri=new URL(wiki+(hud?'cinder-tyrant-server-hud-and-resources':slug)+'/');
   if(plugin){
     uri.searchParams.set('relics',plugin.id);
     if(plugin.gameVersions.length>1)uri.searchParams.set('mc',game);
+  }
+  if(server){
+    uri.searchParams.set('mc',game);
+    uri.searchParams.set('loader',server);
+    uri.searchParams.set('engine',server);
   }
   if(hud)uri.searchParams.set('heartHud',hud);
   uri.hash='relic-artwork';
@@ -129,14 +134,14 @@ for(const row of setupRows){
   choose('game',options.get(game));choose('loader',server);counts.choices++;
   assert.equal(archive.plugins[jar].pack,pack);
   assert.deepEqual(links(dialog,'.pick-link a'),[plugin.downloadUrl,official.downloadUrl]);
-  assert.deepEqual(links(dialog,'.pick-ct-relics a'),[link(plugin,game)]);
-  assert.deepEqual(links(dialog,'.pick-ct-outlines a'),clients.length?[art.downloadUrl,...clients.map(c=>link(plugin,game,c.id))]:[]);
+  assert.deepEqual(links(dialog,'.pick-ct-relics a'),[link(plugin,game,null,server)]);
+  assert.deepEqual(links(dialog,'.pick-ct-outlines a'),clients.length?[art.downloadUrl,...clients.map(c=>link(plugin,game,c.id,server))]:[]);
   const path=host+'/server-plugins/?game='+game+'&loader='+server+'&plugins='+slug+'&hud=choose#setup';
   const w=open('server-plugins/index.html',path);
   w.eval(filter);w.eval(setup);
   const el=w.document.querySelector('[data-server-plan] [data-jar="'+jar+'"]');
   assert.equal(el.querySelector('[data-art]').href,official.downloadUrl);
-  assert.equal(el.querySelector('[data-relics]').href,link(plugin,game));
+  assert.equal(el.querySelector('[data-relics]').href,link(plugin,game,null,server));
   assert.deepEqual(links(el,'[data-heart-outlines] a'),[]);
   if(!clients.length)counts.withoutHUD++;
   for(const client of clients){
@@ -144,11 +149,11 @@ for(const row of setupRows){
     assert(archive.plugins[jar].huds.includes(client.id));
     assert(display.pairs[client.id].some(([g,l])=>g===game&&l===client.loader));
     sel.value=client.loader;sel.dispatchEvent(new w.Event('change',{bubbles:true}));
-    assert.deepEqual(links(el,'[data-heart-outlines] a'),[art.downloadUrl,link(plugin,game,client.id)]);
+    assert.deepEqual(links(el,'[data-heart-outlines] a'),[art.downloadUrl,link(plugin,game,client.id,server)]);
     assert.equal(el.querySelector('[data-art]').href,official.downloadUrl);
     const toggle=el.querySelector('[data-hud-toggle]');
     toggle.click();assert.deepEqual(links(el,'[data-heart-outlines] a'),[]);toggle.click();
-    assert.deepEqual(links(el,'[data-heart-outlines] a'),[art.downloadUrl,link(plugin,game,client.id)]);
+    assert.deepEqual(links(el,'[data-heart-outlines] a'),[art.downloadUrl,link(plugin,game,client.id,server)]);
     sel.value='unsupported';sel.dispatchEvent(new w.Event('change',{bubbles:true}));
     assert.deepEqual(links(el,'[data-heart-outlines] a'),[]);
     current.add(client.id);counts.hudChoices++;counts.invalid++;

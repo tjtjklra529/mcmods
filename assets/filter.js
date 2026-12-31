@@ -158,13 +158,33 @@
   }
   const serverPairs = [...document.querySelectorAll('[data-companion]:not([data-source])')]
     .flatMap(el => el.dataset.companion.split('|'));
+  const heartPreviews = [...document.querySelectorAll('[data-hud-previews]')];
+  function updatePreviews(game, loader, conflict) {
+    for (const choices of heartPreviews) {
+      const row = choices.closest('[data-record]');
+      const main = choices.previousElementSibling.querySelector('a');
+      const available = [];
+      for (const entry of choices.querySelectorAll('[data-hud-pair]')) {
+        const [mc, client] = entry.dataset.hudPair.split('~');
+        entry.hidden = conflict || row.hidden || (game && game !== mc) || (loader && loader !== client);
+        if (!entry.hidden) available.push(entry.querySelector('a'));
+      }
+      choices.hidden = available.length < 2;
+      main.hidden = available.length !== 1;
+      if (available.length === 1) main.href = available[0].href;
+    }
+  }
   function updateGuides(game, loader, conflict) {
     for (const {link, original, row} of guides) {
+      // HUD previews already carry their game and client file. Client loaders are not server filters.
+      if (link.closest('[data-hud-previews]')) continue;
       link.href = original;
       if (conflict || row?.hidden || (!game && !loader)) continue;
       const target = new URL(original);
       const pinned = target.searchParams.get('mc');
-      const version = game || pinned;
+      // One artwork link belongs to one game, even when only a server is selected.
+      const relic = link.closest('.ct-relics[data-companion]');
+      const version = game || pinned || relic?.dataset.companion.split('~')[0];
       // The wiki needs a version first. Avoid client HUD loaders and unsupported pairs.
       if (!version || (pinned && pinned !== version) || target.searchParams.has('loader')) continue;
       if (!serverPairs.some(pair => loader ? pair === version + '~' + loader : pair.startsWith(version + '~'))) continue;
@@ -172,7 +192,13 @@
       if (target.hash.startsWith('#install-on-minecraft-') &&
           target.hash !== '#install-on-minecraft-' + version.replaceAll('.', '-')) continue;
       target.searchParams.set('mc', version);
-      if (loader) target.searchParams.set('loader', loader === 'Bukkit' ? 'CraftBukkit' : loader);
+      if (loader) {
+        const server = loader === 'Bukkit' ? 'CraftBukkit' : loader;
+        target.searchParams.set('loader', server);
+        if (relic && relic.dataset.companion.split('|').includes(version + '~' + loader)) {
+          target.searchParams.set('engine', server);
+        }
+      }
       link.href = target.href;
     }
   }
@@ -1148,6 +1174,7 @@
     for (const link of guideChoices) link.remove();
     guideChoices = [];
     serverGuide.hidden = false;
+    serverGuide.textContent = projectGuideLabel;
     if (!row || !/^file-\d+$/.test(row.id)) return;
     const id = row.id.slice(5);
     const slug = serverGuide.pathname.split('/')[2];
@@ -1161,6 +1188,18 @@
     const warning = row.querySelector('a[data-outfit][href*="oldpack="]');
     if (warning && new URL(warning.href).searchParams.get('oldpack') === id) {
       serverGuide.href = warning.href;
+      return;
+    }
+    const previews = cinder && row.querySelector('[data-hud-previews]');
+    if (previews) {
+      const links = previews.querySelectorAll('[data-hud-pair]:not([hidden]) a');
+      if (links.length === 1) {
+        serverGuide.href = links[0].href;
+        serverGuide.textContent = 'Preview ' + links[0].textContent;
+      } else if (links.length > 1) {
+        serverGuide.href = '#' + row.id;
+        serverGuide.textContent = 'Choose a Heart HUD';
+      }
       return;
     }
     const check = cinder && row.querySelector('a[href*="ctFile=' + id + '"][href$="#check-your-pack"]');
@@ -1453,6 +1492,7 @@
       if (matches) visible++;
     }
     updateGuides(selectedGame, selectedLoader, conflict);
+    updatePreviews(selectedGame, selectedLoader, conflict);
     updateProjectGuide(selectedGame, selectedLoader, typed.edition || form.elements.namedItem('edition')?.value, conflict);
     for (const link of document.querySelectorAll('[data-library]')) {
       carryPlatform(link, selectedGame, selectedLoader);

@@ -1326,6 +1326,26 @@ SERVER_HEART_HUDS = {
 }
 
 
+def hud_preview_choices(pack, index):
+    # The two shared JARs need a game even when the file ID is unambiguous.
+    links = []
+    pairs = set()
+    for games, ids in reversed(list(SERVER_HEART_HUDS.items())):
+        for game in reversed(games):
+            for ident in ids:
+                owner, hud = index[ident]
+                loader, = hud["loaders"]
+                if (owner["id"] != 1823067 or hud["role"] != "Optional client HUD"
+                        or game not in hud["gameVersions"] or (game, loader) in pairs):
+                    raise ValueError(f"Check Heart Outlines preview for {game} and {ident}")
+                pairs.add((game, loader))
+                target = pack["hudRoutes"][str(ident)].replace("#relic-artwork", "&mc="+game+"#relic-artwork")
+                links.append(f'<p data-hud-pair="{h(game)}~{h(loader)}"><a href="{h(target)}">{h(game)} · {h(loader)} HUD</a></p>')
+    if pairs != set(map(tuple, pack["staticPlatforms"])):
+        raise ValueError("Check Heart Outlines client choices")
+    return '<details data-hud-previews><summary>Preview the icon by version and client loader</summary>'+''.join(links)+'</details>'
+
+
 def server_hud_options(plugin, file_index):
     if str(plugin["id"]) not in SERVER_PICKER:
         return ""
@@ -3119,6 +3139,7 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                       'and enable it above the HUD to outline the Heart counter. Keep the server’s own artwork enabled for the boss and items. '
                       'Compatibility checked from files. '
                       f'<a href="{WIKI}/mods/cinder-tyrant-server-hud-and-resources/#relic-artwork">Find your HUD and preview the icon</a></p>')
+        pack_link += hud_preview_choices(f, file_index)
     if f.get("materialShapes"):
         assert file_owner["id"]==1720494 and role=="Resource pack"
         parent_link=parent_link.replace("Parent release ·","Attached on CurseForge to ·")
