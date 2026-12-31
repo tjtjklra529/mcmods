@@ -1371,6 +1371,21 @@ def runtime_requirements(data):
             or data["libraries"][8882089]["name"] != "Fabric API 0.160.5+26.3"
             or data["libraries"][8527200]["name"] != "Fabric API 0.156.1+26.3"):
         raise ValueError("Recheck Fabric API versions before publishing")
+    # Examples from dedicated server logs matching the published Fabric-format JARs.
+    # A recorded setup is not a loader bound. Never use these strings to accept an export.
+    runtime["examples"] = {}
+    for pair, number, api, library, digest, loader in (
+        ('26.1.2|Quilt', 9740320, 8831744, 'Fabric API 0.155.3+26.1.2', 'b8dbd4e6fd5147fb090681a4e29d91974a200f5a80e09302f880ed03dcada14a', '0.30.2'),
+        ('26.3|Quilt', 9751439, 8882089, 'Fabric API 0.160.5+26.3', 'd2c44f959a83eec99484b41fdf5847c7e1803a6a8a90242ec77f89c93803a23c', '0.30.2'),
+    ):
+        key = str(number)
+        if (set(data["rows"][pair].values()) != {number}
+                or data["pins"][key][1] != digest
+                or runtime["overrides"][pair][key] != [25, None, None]
+                or data["libraries"][api]["name"] != library
+                or data["builds"][number]["required"] != [api]):
+            raise ValueError("Recheck recorded Quilt setup for " + key)
+        runtime["examples"][pair] = f"{loader} (guide setup)"
     return runtime
 
 

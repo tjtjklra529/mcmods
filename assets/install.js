@@ -178,10 +178,10 @@
     if (!java || (exact && compareVersions(min, exact) > 0) || (end && compareVersions(min, end) >= 0)) {
       throw new Error('Review the current Java and loader requirements');
     }
-    let version = 'Version unspecified';
+    let version = limits.examples?.[pair] || 'Version unspecified';
     if (exact) version = exact + ' only';
     else if (min) version = min + '+' + (end ? ' (below ' + end + ')' : '');
-    const label = name + (min ? ' ' : ' · ') + version;
+    const label = name + ' ' + version;
     const text = label + ' · Java ' + java;
     return {name, min, end, exact, java, version, text};
   }
@@ -2485,8 +2485,12 @@
     if (server && (unified || result.preferredApi)) message(notice,'Use the same Fabric API file on the server and each player’s computer.');
     if (!server && unified) message(notice,'These mods name different Fabric API versions. The single version below meets their declared requirements. Use Fabric Loader 0.19.5.');
     if (loader.value === 'Quilt' && libraries.includes(5955603)) message(notice,'QFAPI and QSL come together in one file.');
-    if (loader.value === 'Quilt' && mods.some(m => [9751439,9740320].includes(m.id))) message(notice,'This selection uses a Fabric-format file on Quilt.');
-    if (mods.some(m => m.id === 9146023)) message(notice,'Use Java 21 for this profile. Praseodymium needs it even if another mod lists Java 17.');
+    if (!rules.min && data.runtime.examples?.[pair()]) {
+      message(notice,'This selection uses a Fabric-format file on Quilt. Install Fabric API. The guide shows one setup because the mod declares no minimum Quilt Loader version.');
+    }
+    if (!server && selectedIds.some(id => [9145586,9145738,9146023,9156957].includes(id))) {
+      message(notice,'Praseodymium requires Java 21. If your launcher selected Java 17, switch this instance to Java 21.');
+    }
     showCarryUpgrade(notice, selectedIds);
     const adviceLinks = showShulkerAdvice(notice, selectedIds, mods);
     if (notice.querySelector('[data-carry-upgrade]')) adviceLinks.push('https://mcmods.esmp.app/cargo/');

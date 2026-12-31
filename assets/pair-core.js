@@ -193,7 +193,7 @@
     }
     if (!java || (exact && order(min, exact) > 0) || (end && order(min, end) >= 0)) return null;
     const name = loader === "Quilt" ? "Quilt Loader" : loader.endsWith("Fabric") ? "Fabric Loader" : loader;
-    const range = exact ? exact + " only" : min ? min + "+" + (end ? " (below " + end + ")" : "") : "version unspecified";
+    const range = exact ? exact + " only" : min ? min + "+" + (end ? " (below " + end + ")" : "") : data.runtime.examples?.[target] || "Version unspecified";
     return {java, min, end, exact, label:name + " " + range};
   }
   function compare(data, selections) {

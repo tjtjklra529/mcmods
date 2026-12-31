@@ -52,8 +52,26 @@ function inspectProject(project) {
       const pending = new Map(current.get(file.id));
       const links = all(card, 'a[data-file-plan]');
       assert.equal(links.length, pending.size, context);
-      // Also reject an untagged link to the installer on an old or unrelated file.
-      assert.equal(all(card, 'a[href]').filter(a => a.pathname === '/install/').length, pending.size, context);
+      // Account for every installer link. Combined plans are separate from single-file plans.
+      const combined = [];
+      for (const {game, loader, key} of pending.values()) {
+        if (loader !== 'Fabric' || !['1.20.1', '1.21.1'].includes(game)) continue;
+        const partners = key === 'cinder-tyrant'
+          ? ['grand-workshop-complete', 'grand-workshop-core']
+          : key.startsWith('grand-workshop-') ? [key] : [];
+        for (const partner of partners) {
+          const mods = 'cinder-tyrant,' + partner;
+          combined.push(base + '/install/?' + new URLSearchParams({game, loader, mods}) + '#downloads');
+        }
+      }
+      const shared = all(card, '[data-shared-fabric="' + file.id + '"] a[href]');
+      assert.deepEqual(shared.map(a => a.href),combined,context);
+      for (const a of shared) {
+        assert.ok(!a.hasAttribute('data-file-plan'),context);
+        assert.ok(!a.closest('[hidden], [inert], [aria-hidden=true], details'),context);
+      }
+      const every = all(card,'a[href]').filter(a => a.pathname === '/install/');
+      assert.deepEqual(every.map(a=>a.href).sort(),[...links.map(a=>a.href),...combined].sort(),context);
       if (!pending.size) continue;
       assert.equal(project.kind, 'Mod', context);
       assert.equal(file.role, 'Primary', context);

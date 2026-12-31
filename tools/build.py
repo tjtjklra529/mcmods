@@ -836,7 +836,7 @@ def file_runtimes(plan):
             java, floor, ceiling = limits["overrides"].get(pair, {}).get(key, limits["mods"][key])
             if not floor:
                 # A Fabric-format mod on Quilt declares no native Quilt Loader floor.
-                label = f"{name} (version unspecified)"
+                label = name + " " + limits["examples"][pair]
             elif floor == ceiling:
                 label = f"{name} {floor} only"
             elif ceiling:
@@ -1065,6 +1065,38 @@ def file_checklists(plan):
                 links.append(f'<a class="text-link" data-bindle-plan href="{h(target)}" '
                              f'aria-label="{h(label)}">Plan bindles</a>')
         result[file_id] = f'<p class="requirements">{words(links)}</p>'
+    # These are the reviewed splits between the single-mod pins. An update
+    # to either pin must never turn this into a link to a different setup.
+    for game, older, common in (("1.20.1", 5383715, 8784061), ("1.21.1", 6941910, 8786256)):
+        pair = game + "|Fabric"
+        row = plan["rows"][pair]
+        cinder = "cinder-tyrant"
+        if (plan["shared"].get(pair) != common
+                or plan["builds"][row[cinder]]["required"] != [older]):
+            raise ValueError(f"Recheck the shared Fabric API for {pair}")
+        api = plan["libraries"][common]
+        if api["project"] != 306612 or not api["name"].endswith("+" + game):
+            raise ValueError(f"Review the Fabric API label for {pair}")
+        for key in (cinder, *(name for name in row if name.startswith("grand-workshop-"))):
+            file_id = row[key]
+            if setups[file_id] != [(game, "Fabric", key)]:
+                raise ValueError(f"Check the shared setup for {file_id}")
+            if key != cinder:
+                build = plan["builds"][file_id]
+                if build["required"] != [common] or (
+                        key not in ("grand-workshop-complete", "grand-workshop-core")
+                        and build["core"] != row["grand-workshop-core"]):
+                    raise ValueError(f"Review Workshop requirements for {file_id}")
+            choices = (("grand-workshop-complete", "With Complete"), ("grand-workshop-core", "With Core")) if key == cinder else ((key, "Combined checklist"),)
+            targets = []
+            for workshop, title in choices:
+                params = urlencode({"game": game, "loader": "Fabric", "mods": cinder + "," + workshop})
+                targets.append(f'<a class="text-link" href="/install/?{h(params)}#downloads">{h(title)}</a>')
+            other = "Grand Workshop" if key == cinder else "Cinder Tyrant"
+            result[file_id] += (
+                f'<p class="requirements" data-shared-fabric="{file_id}"><strong>Playing with {other} too?</strong> '
+                f'Use one copy of {h(api["name"])} for both mods with Fabric Loader 0.19.5 or later. '
+                f'Replace the older API if installed. {words(targets)}</p>')
     for file_id, advice in plan["bindleNotes"].items():
         tip = f'<p class="requirements" data-bindle-note="{file_id}">{h(advice)}</p>'
         result[file_id] = tip + result.get(file_id, "")

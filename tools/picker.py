@@ -72,7 +72,7 @@ def runtime_label(install, file, game, platform):
     java, floor, ceiling = rules["overrides"].get(pair, {}).get(ident, rules["mods"][ident])
     name = "Fabric Loader" if platform.endswith("Fabric") else "Quilt Loader" if platform == "Quilt" else platform
     if not floor:
-        version = " · Version unspecified"
+        version = " " + rules["examples"][pair]
     elif ceiling == floor:
         version = " " + floor + " only"
     else:

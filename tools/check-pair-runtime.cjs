@@ -35,7 +35,7 @@ function check(target, ids, libs) {
   assert(expected);
   const got = runtimeFor(pair, target, [...ids,...libs]);
   for (const key of ["java","min","end","exact"]) assert.equal(got[key],expected[key],target+" "+ids+" "+key);
-  assert.equal(got.label, expected.name+" "+(expected.min ? expected.version : "version unspecified"));
+  assert.equal(got.label, expected.name+" "+expected.version);
 }
 for (const k of Object.keys(pair.runtime.mods)) {
   const file = get(k);
@@ -68,10 +68,10 @@ checkBoth([9861462],undefined,[25,"NeoForge 26.3.0.118+ (below 26.4)"]);
 checkBoth([9751498],undefined,[25,"NeoForge 26.3.0.16-beta+"]);
 checkBoth([9751498,9861462],undefined,[25,"NeoForge 26.3.0.118+ (below 26.4)"]);
 checkBoth([10226494],undefined,[21,"Forge 51.0.33 only"]);
-checkBoth([9740320,8831744],undefined,[25,"Quilt Loader version unspecified"]);
+checkBoth([9740320,8831744],undefined,[25,"Quilt Loader 0.30.2 (guide setup)"]);
 checkBoth([10267477,10268003,8786256],undefined,[21,"Quilt Loader 0.30.2 only"]);
 checkBoth([9751439,9078180],[9751439,8882089],[25,"Fabric Loader 0.19.5+"]);
-assert.deepEqual(result([9751439,8882089]).setup.map(x=>x.label),["Fabric Loader 0.19.5+","Fabric Loader 0.19.5+","Quilt Loader version unspecified","Quilt Loader version unspecified"]);
+assert.deepEqual(result([9751439,8882089]).setup.map(x=>x.label),["Fabric Loader 0.19.5+","Fabric Loader 0.19.5+","Quilt Loader 0.30.2 (guide setup)","Quilt Loader 0.30.2 (guide setup)"]);
 for(const id of [9030711,9039426]){
   const r=result([id,8527200,8528275]);
   assert.deepEqual(r.startup,[id]);

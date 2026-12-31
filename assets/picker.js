@@ -415,6 +415,16 @@
         p.append(strong,warning+' ',a);
       }
       showRequirements(file);
+      // Reuse the exact file card. The homepage has no project file cards.
+      if (location.pathname === project.route) {
+        const shared = document.querySelector('#file-' + id + ' [data-shared-fabric="' + id + '"]');
+        if (shared) {
+          const hint = shared.cloneNode(true);
+          hint.className = 'pick-tip';
+          files.append(hint);
+          tip.textContent = file.addon ? 'Use Core with this add-on. Skip both if you have Complete.' : '';
+        }
+      }
       showExtras(file);
     }
   }
