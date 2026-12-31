@@ -164,6 +164,11 @@ def choices(projects, index, env, install):
                                               "Tool Marks adds 133 tool and weapon icons and explains mining levels in English. "
                                               "Deep Clusters changes four Nether and End ores. Enable any combination above the mod in Resource Packs. "
                                               "If you also use an exported cluster pack, put the one you prefer higher. In-game appearance is untested.")
+                    if lens := file.get("optionalLensReadingsPackId"):
+                        extra = install["extras"][lens]
+                        assert [extra["name"],extra["url"]] in extras
+                        item["lensReadingsGuide"] = extra["lensReadingsGuide"]
+                        item["optionalHint"] += " Lens Readings clarifies scan messages in English (US)."
                     if bottles := file.get("optionalVanillaItemsPackId"):
                         extra = install["extras"][bottles]
                         assert [extra["name"],extra["url"]] in extras

@@ -93,7 +93,7 @@ async function run(){
     A(dialog.open);A.equal(get('pick-one').href,jar.downloadUrl);
     A.equal(dialog.querySelector('.pick-tool-marks a').href,guide);
     A.match(dialog.querySelector('.pick-optional').textContent,/133 tool and weapon icons/);
-    A.deepEqual(sorted([...dialog.querySelectorAll('.pick-extras a')].map(a=>+a.href.split('/').pop())),sorted([id,ore.id,cut.id,jar.deepClustersPackId]));
+    A.deepEqual(sorted([...dialog.querySelectorAll('.pick-extras a')].map(a=>+a.href.split('/').pop())),sorted([id,ore.id,cut.id,jar.deepClustersPackId,jar.optionalLensReadingsPackId]));
     counts.current++;
     const page=open('install/','?game=1.20.1&loader='+loader+'&mods='+slug,['profile-archive','install']);
     const find=()=>page.get('extra-list').querySelector('[data-file="'+id+'"]');

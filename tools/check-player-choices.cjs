@@ -29,6 +29,7 @@ function open(name=''){
 
 const baseline=process.argv.includes('--before');
 const home=open(), server=open('server-plugins/'), project=open('projects/grand-workshop/'), resources=open('resource-packs/');
+A.deepEqual(home.all('.hero .byline').map(n=>n.textContent.trim()),['By TurtleThePro820']);
 const grand='grand-workshop',choices=home.model[grand].choices;
 const files=new Map(JSON.parse(read('catalog.json')).projects.flatMap(p=>p.files.map(f=>[f.id,f])));
 const numeric = list => [...list].map(Number).sort((a,b)=>a-b);
@@ -113,7 +114,7 @@ stats.library=activeIds(resources).length;
 if(!baseline){
  A.equal(stats.edition,90);A.equal(stats.wrong,0);A.equal(stats.blocked,6);
  A.equal(stats.server,148);A.equal(stats.primary,74);A.equal(stats.directory,52);
- A.equal(stats.fabric,11);A.equal(stats.worlds,82);A.equal(stats.packs,80);
+ A.equal(stats.fabric,11);A.equal(stats.worlds,82);A.equal(stats.packs,81);
  A.deepEqual(world,numeric([...files.values()].filter(f=>f.role==='Data pack').map(f=>f.id)));
  for(const alias of ['datapacks','data pack']){
   setQuery(home,alias);

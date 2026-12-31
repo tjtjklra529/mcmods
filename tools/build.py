@@ -214,7 +214,7 @@ def natural(value):
 
 def version_pairs(file):
     if "staticPlatforms" in file:
-        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("hudOutlines") or file.get("porterFieldCase") or file.get("deepClusters") or file.get("toolMarks") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup") or file.get("climbJoinery") or file.get("glassTurningNames") or file.get("waterRepair") or file.get("paintedIcons") or file.get("chimneyCaps") or file.get("workshopLabels") or file.get("cinderCalls") or file.get("cinderRelics") or file.get("floorMarkerArrows")))) or "testedPlatforms" in file:
+        if (file["role"] != "Data pack" and not (file["role"] == "Resource pack" and (file.get("fireboxDoors") or file.get("hudOutlines") or file.get("porterFieldCase") or file.get("deepClusters") or file.get("lensReadings") or file.get("toolMarks") or file.get("storageBlocks") or file.get("grainGlaze") or file.get("toolGroup") or file.get("climbJoinery") or file.get("glassTurningNames") or file.get("waterRepair") or file.get("paintedIcons") or file.get("chimneyCaps") or file.get("workshopLabels") or file.get("cinderCalls") or file.get("cinderRelics") or file.get("floorMarkerArrows")))) or "testedPlatforms" in file:
             raise ValueError(f'Check static platform evidence on {file["id"]}')
         return file["staticPlatforms"]
     if file.get("waterNames"):
@@ -788,7 +788,7 @@ def homepage(projects, collection_section, workshop):
 <img class="cover" width="144" height="144" loading="lazy" src="{h(cover_url('/assets/covers/'+slug+'.png'))}" alt="">
 <h3><a href="{WIKI}/mods/{slug}/">{h(title)}</a></h3></div><p>{h(summary)}</p>
 {"".join(actions)}</article>''')
-    body = f'''<section class="hero"><div><p class="byline">Minecraft downloads by TurtleThePro820</p>
+    body = f'''<section class="hero"><div><p class="byline">By TurtleThePro820</p>
 <h1>Pixistone’s <br><span>mods &amp; packs</span></h1><p class="hero-copy">Pick a project, your Minecraft version and your loader. For server plugins, you can get the matching resource pack too.</p>
 <div class="hero-links"><a class="button" href="#projects">Browse downloads</a><a class="text-link" href="{WIKI}/">Read the mod guides</a></div></div>
 {PICKER["quick"](projects,h)}</section>
@@ -797,7 +797,7 @@ def homepage(projects, collection_section, workshop):
 <div class="projects">{"".join(card(p, workshop) for p in projects)}</div></section>{home_pack_search(projects)}{collection_section}
 <section class="library" data-promo-group><h2>Included in other downloads</h2><div class="projects">{"".join(integrations)}</div></section>'''
     return page("Pixistone’s mods & packs", "Minecraft mods, modpacks, resource packs and server plugins by Pixistone (TurtleThePro820). Choose your Minecraft version and download from CurseForge.", "/", body, home=True,
-                preview=("/assets/downloads-preview.png", "Pixistone’s Minecraft downloads on CurseForge"))
+                preview=("/assets/downloads-preview.png?v=" + hashlib.sha256((ROOT / "assets/downloads-preview.png").read_bytes()).hexdigest()[:12], "Pixistone’s mods and packs by TurtleThePro820"))
 
 
 def file_runtimes(plan):
@@ -1200,7 +1200,7 @@ def outfit_guide(project, file):
 
 
 def expedition_guide(project, file):
-    if project["id"] != 1699926 or file["role"] == "Source" or file.get("vesperwoodShelves") or file.get("gemSmithing") or file.get("pyriteArmor") or file.get("cinnabarDagger") or file.get("deepClusters") or file.get("toolMarks") or file.get("storageBlocks") or file.get("masonryFixes"):
+    if project["id"] != 1699926 or file["role"] == "Source" or file.get("vesperwoodShelves") or file.get("gemSmithing") or file.get("pyriteArmor") or file.get("cinnabarDagger") or file.get("deepClusters") or file.get("lensReadings") or file.get("toolMarks") or file.get("storageBlocks") or file.get("masonryFixes"):
         return ""
     key = str(file["id"])
     pin = {k: file[k] for k in ("role", "loaders", "channel")}
@@ -1992,6 +1992,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         compatibility += "<p>Also checked offline with " + ", ".join(checked) + "</p>"
     if f.get("deepClusters"):
         search += " Nether End Stone Netherrack ore chips clusters"
+    if f.get("lensReadings"):
+        search += " prospectors lens scan signals english readings"
     if f.get("toolMarks"):
         search += " mining levels tools pickaxes swords daggers weapons"
     if f.get("recipeDiscovery"):
@@ -2843,6 +2845,18 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                       'Enable this client ZIP above the mod. If you exported your own cluster models, give the version you prefer higher priority. '
                       'Checked offline against the Fabric and Quilt files for 1.20.1. In-game appearance is untested. '
                       f'<a href="{h(setup)}">Compare the four ores and select your file</a></p>')
+    if lens_id := f.get("optionalLensReadingsPackId"):
+        _, lens = file_index[lens_id]
+        assert lens["lensReadings"] and f["id"] in [lens["parentId"], *lens["compatibleModFileIds"]]
+        assert [games[0],loaders[0]] in lens["staticPlatforms"]
+        pack_link += (f'<p><a href="{url(lens["downloadUrl"])}">Lens Readings</a> · Optional English scan messages. '
+                      f'<a href="{WIKI}/mods/more-ores-more-fun/?mc=1.20.1&amp;loader={loaders[0]}#lens-map">Plot a Lens signal</a></p>')
+    if f.get("lensReadings"):
+        compatibility = ""
+        pack_link += ('<p>Lens Readings clarifies the Prospector’s Lens messages in English (US). '
+                      'Enable this optional client ZIP above the mod in Resource Packs. '
+                      'Checked offline against the Fabric and Quilt files for 1.20.1. In-game display is untested. '
+                      f'<a href="{WIKI}/mods/more-ores-more-fun/#lens-map">Plot a Lens signal</a></p>')
     if marks_id := f.get("optionalToolMarksPackId"):
         _, art = file_index[marks_id]
         assert art["toolMarks"] and f["id"] in [art["parentId"], *art["compatibleModFileIds"]]

@@ -559,10 +559,10 @@ def manifest(projects, site):
 
 
 def client_builds(data, projects):
-    """Keep side decisions tied to the exact 328 mods, 73 libraries and 56 packs reviewed."""
+    """Keep side decisions tied to the exact 328 mods, 73 libraries and 57 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "90a90535b86eb447e30ad0430ae35219c056fa2c875f0b1efdd9ef051efa6926":
+    if hashlib.sha256(content).hexdigest() != "8107de4c107f4139287037d0cc30c0b40b3fdc880caa41b8ad12348795d2a567":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -698,6 +698,20 @@ def add_pack_context(data, projects, site):
                            "Enable the ZIP above the mod in Resource Packs. If you also use an exported cluster pack, put the one you want higher. "
                            "Checked offline. In-game appearance is untested.")
             extra["clusterRoutes"]=routes
+        if art := pack.get("lensReadings"):
+            targets = {8904791,8909876,10003144}
+            if (parent!=8909876 or owners[n]!=1699926 or slots!=["optionalLensReadingsPackId"]
+                    or linked[n]!=targets or targets!={parent,*pack["compatibleModFileIds"]}
+                    or games!=["1.20.1"] or pack["environments"]!=["Client"]
+                    or pack["curseForgeLoaders"]!=["Fabric"] or "testedPlatforms" in pack
+                    or any(files[i]["gameVersions"]!=games or owners[i]!=owners[n] for i in targets)
+                    or pack["staticPlatforms"]!=[["1.20.1","Fabric"],["1.20.1","Quilt"]]
+                    or type(art.get("keys"))!=int or art["keys"]<34
+                    or art!=dict(keys=art["keys"],language="en_us",packFormat=15)):
+                raise ValueError(f"Check Lens Readings releases for {n}")
+            extra["hint"] = ("Lens Readings clarifies the Prospector’s Lens messages in English (US). "
+                             "Enable it above the mod in Resource Packs. Checked offline. In-game display is untested.")
+            extra["lensReadingsGuide"] = "https://wiki.mcmods.esmp.app/mods/more-ores-more-fun/#lens-map"
         if art := pack.get("toolMarks"):
             targets = {8904791,8909876,10003144}
             if (parent!=8909876 or owners[n]!=1699926 or slots!=["optionalToolMarksPackId"]
@@ -1190,7 +1204,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != '600f17efad20e269edd8fc9899991c22493d01d292ecef90ac4a859161ca502d':
+    if hashlib.sha256(version).hexdigest() != 'c725bba2a571b824ee74d7a92cbf16dbce7a9d0428fa62a1dd1d8089c4226825':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
@@ -1465,7 +1479,7 @@ def build(projects, site):
     data = manifest(projects, site)
     data["dataPacks"] = data_packs(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "e101434a2d7dc1494a43bc828a984c5abd33f7f88cd3dd0c882759e8bef46a7e":
+    if hashlib.sha256(pins).hexdigest() != "38b55650aecbc2f584078998a9049b45e673a339d11bc9efaadb2f6ef9a5e561":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):

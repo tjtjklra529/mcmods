@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T23:32:36+00:00",
+  "checkedAt": "2026-12-31T01:50:19+00:00",
   "counts": {
     "projects": 18,
-    "files": 937,
+    "files": 938,
     "primaryFiles": 613,
-    "additionalFiles": 324
+    "additionalFiles": 325
   },
   "projects": [
     {
@@ -50644,6 +50644,72 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/more-ores-more-fun/",
       "files": [
         {
+          "id": 10756169,
+          "name": "Lens Readings 0.0.1 · Client resource pack · 1.20.1",
+          "filename": "more-ores-lens-readings-0.0.1-mc1.20.1.zip",
+          "channel": "Release",
+          "date": "2026-12-31T01:50:19+00:00",
+          "bytes": 2016,
+          "sha256": "93b72c8ae3852d44928e0f13840b3f87ab2bc15ab088ee0887c7447c7d00f9d8",
+          "gameVersions": [
+            "1.20.1"
+          ],
+          "loaders": [
+            "Fabric",
+            "Quilt"
+          ],
+          "java": [],
+          "role": "Resource pack",
+          "parentId": 8909876,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/more-ores-more-fun/files/10756169",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/more-ores-more-fun/download/10756169",
+          "cdnUrl": "https://edge.forgecdn.net/files/10756/169/more-ores-lens-readings-0.0.1-mc1.20.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.20.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.20.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.20.1",
+              "Fabric"
+            ],
+            [
+              "1.20.1",
+              "Quilt"
+            ]
+          ],
+          "environments": [
+            "Client"
+          ],
+          "compatibleModFileIds": [
+            8904791,
+            10003144
+          ],
+          "checkedAt": "2026-12-31T01:50:19+00:00",
+          "lensReadings": {
+            "keys": 35,
+            "language": "en_us",
+            "packFormat": 15
+          }
+        },
+        {
           "id": 10739344,
           "name": "Vesperwood Shelves 0.0.1 · World data pack · 1.20.1",
           "filename": "more-ores-vesperwood-shelves-0.0.1-mc1.20.1.zip",
@@ -51301,7 +51367,8 @@
           "optionalPyriteArmorId": 10733086,
           "deepClustersPackId": 10734383,
           "optionalGemSmithingId": 10737398,
-          "optionalVesperwoodShelvesId": 10739344
+          "optionalVesperwoodShelvesId": 10739344,
+          "optionalLensReadingsPackId": 10756169
         },
         {
           "id": 8909876,
@@ -51354,7 +51421,8 @@
           "optionalPyriteArmorId": 10733086,
           "deepClustersPackId": 10734383,
           "optionalGemSmithingId": 10737398,
-          "optionalVesperwoodShelvesId": 10739344
+          "optionalVesperwoodShelvesId": 10739344,
+          "optionalLensReadingsPackId": 10756169
         },
         {
           "id": 8904791,
@@ -51400,7 +51468,8 @@
           "optionalPyriteArmorId": 10733086,
           "deepClustersPackId": 10734383,
           "optionalGemSmithingId": 10737398,
-          "optionalVesperwoodShelvesId": 10739344
+          "optionalVesperwoodShelvesId": 10739344,
+          "optionalLensReadingsPackId": 10756169
         }
       ]
     },

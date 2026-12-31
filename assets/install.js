@@ -2555,6 +2555,10 @@
         if (!server && match) row(n,extra.name,extra.url,note,extra.details,extra.clusterRoutes[match.id],true);
         continue;
       }
+      if (extra.lensReadingsGuide) {
+        row(n,extra.name,extra.url,note,extra.details,planGuide(extra.lensReadingsGuide,mods),true);
+        continue;
+      }
       if (extra.toolMarksGuide) {
         row(n,extra.name,extra.url,note,extra.details,planGuide(extra.toolMarksGuide,mods),true);
         continue;

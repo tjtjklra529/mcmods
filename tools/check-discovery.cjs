@@ -74,11 +74,12 @@ for (const [route, art] of pages) {
   }
   assert.equal(og('description'), one('meta[name="description"]'));
   assert.equal(og('type'), 'website');
-  const fresh = art.startsWith('/assets/covers/') && !art.endsWith('/praseodymium.png');
+  const fresh = route === '/' || (art.startsWith('/assets/covers/') && !art.endsWith('/praseodymium.png'));
   const bytes = fs.readFileSync(path.join(root, art.slice(1)));
   const revision = require('node:crypto').createHash('sha256').update(bytes).digest('hex').slice(0,12);
   assert.equal(og('image'), site + art + (fresh ? '?v=' + revision : ''));
   assert(og('image:alt').trim().length > 5);
+  if (route === '/') assert.equal(og('image:alt'), 'Pixistone’s mods and packs by TurtleThePro820');
   for (const tag of head.querySelectorAll('meta[name="robots"]')) {
     assert.doesNotMatch(tag.content, /\b(noindex|none)\b/i, route);
   }

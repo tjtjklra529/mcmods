@@ -187,6 +187,9 @@
       if (file.clusterGuide) {
         details.append(linkList([['Compare Nether and End ores',file.clusterGuide]], 'pick-clusters'));
       }
+      if (file.lensReadingsGuide) {
+        details.append(linkList([['Plot a Lens signal',file.lensReadingsGuide]], 'pick-lens-readings'));
+      }
       if (file.bottleGuide) {
         details.append(linkList([['Bottles and dyes for this file',file.bottleGuide]], 'pick-bottles'));
       }
