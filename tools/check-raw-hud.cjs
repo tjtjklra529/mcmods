@@ -12,7 +12,31 @@ const data = JSON.parse(html.split('id="plan-data">')[1].split('</script>')[0]);
 const huds = Object.values(data.serverFiles.items).filter(f => f.type==='hud');
 const pins = catalog(data).pins;
 const api = Object.keys(data.libraries).map(Number).filter(n => data.libraries[n].project===306612 && pins[n]);
+// The published HUD tags and library game table drive coverage. Avoid
+// deriving expected compatibility from the runtime index under test.
+const clients = JSON.parse(read('catalog.json')).projects.flatMap(p=>p.files)
+  .filter(f=>f.role==='Optional client HUD');
+const releases = JSON.parse(read('tools/verified-files.json'));
+const versions = JSON.parse(read('tools/library-games.json'));
+const libraries = Object.keys(JSON.parse(read('tools/runtime.json')).libraries).map(Number);
+const fabric = libraries.filter(id=>releases[id] &&
+  data.libraries[id].details==='https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/'+id);
+assert.deepEqual(new Set(api),new Set(fabric));
+assert.deepEqual(new Set(huds.map(h=>h.id)),new Set(clients.map(f=>f.id)));
 const counts = {huds:0,wrong:0,shared:0,matched:0,manual:0};
+let expectedWrong=0, expectedShared=0, patches=0;
+for (const file of clients) {
+  const hud = data.serverFiles.items[file.id];
+  assert.deepEqual([hud.loader],file.loaders);
+  assert.deepEqual(hud.games,file.gameVersions);
+  if (!file.loaders.includes('Fabric')) continue;
+  patches += file.gameVersions.length;
+  for (const id of fabric) {
+    if (!versions[id]?.length || file.gameVersions.some(g=>versions[id].includes(g))) continue;
+    expectedWrong++;
+    if (file.gameVersions.length>1) expectedShared++;
+  }
+}
 for (const hud of huds) {
   counts.huds++;
   for (const id of api) {
@@ -25,7 +49,8 @@ for (const hud of huds) {
       assert(result.platforms.some(w=>w.id===id) || issues.some(w=>w.id===id));
       continue;
     }
-    const games = data.libraryGames[id];
+    const games = versions[id];
+    assert.deepEqual(data.libraryGames[id],games,'Supported patches for API #'+id);
     const wrong = games?.length && !games.some(g => hud.games.includes(g));
     if (wrong) {
       counts.wrong++;
@@ -35,7 +60,8 @@ for (const hud of huds) {
     assert.deepEqual(result.choices.map(r=>r.game),hud.games);
     for (const choice of result.choices) {
       assert.equal(data.libraries[choice.id].project,306612);
-      assert(data.libraryGames[choice.id].includes(choice.game));
+      assert(versions[choice.id].includes(choice.game));
+      if (id===data.hudLibraries[hud.id][choice.game]) assert.ok(choice.present);
       if (choice.present) {
         counts.matched++;
         assert.equal(choice.id,id);
@@ -43,8 +69,9 @@ for (const hud of huds) {
     }
   }
 }
-assert.deepEqual([counts.huds,counts.wrong,counts.shared],[13,546,98]);
-assert(counts.matched>=13);
+assert.ok(expectedWrong && expectedShared && patches);
+assert.deepEqual([counts.huds,counts.wrong,counts.shared],[clients.length,expectedWrong,expectedShared]);
+assert(counts.matched>=patches);
 assert.equal(rawHud(data,[huds[0],huds[1]],new Set(),[]),undefined);
 assert.equal(rawHud(data,[],new Set(),[]),undefined);
 

@@ -946,8 +946,18 @@
       const art = active.filter(f => f.keys.includes(key) && f.type !== 'plugin');
       if (art.length > 1 || art.some(f => f.type === 'combined' && f.keys !== keys.join(''))) return [];
     }
-    const matches = data.serverFiles.routes.filter(r => keys.every(k => r.files[k]) && active.every(f =>
-      f.type === 'combined' ? f.game === r.game : r.files[f.keys][f.type === 'plugin' ? 0 : 1] === f.id));
+    // A finished ZIP belongs to one game, even when the original artwork
+    // spans multiple patches. Verify the source and the actual server engine.
+    const local = active.find(f => f.local);
+    const matches = data.serverFiles.routes.filter(r => keys.every(k => r.files[k]) && active.every(f => {
+      if (f.type !== 'combined') return r.files[f.keys][f.type === 'plugin' ? 0 : 1] === f.id;
+      if (f.game !== r.game) return false;
+      if (!f.local) return true;
+      if (!f.engines.includes(r.server === 'Bukkit' ? 'CraftBukkit' : r.server)) return false;
+      const source = f.keys === 'c' ? data.serverFiles.items[r.files.c[1]] :
+        data.serverFiles.combined.find(p => p.game === r.game && p.keys === f.keys);
+      return source?.sha256 === f.source;
+    }));
     // Keep incompatible and conflicting HUDs visible until we choose a route.
     // Dropping them here would silently add Fabric and its API to the checklist.
     const clients = [...new Set(files.filter(f => f.type === 'hud'))];
@@ -972,7 +982,9 @@
         else if (suggested.loader !== 'Fabric') query.set('hud', suggested.loader);
       }
       const ids = i => keys.map(k => r.files[k][i]).join(',');
-      const guide = new URLSearchParams({mc:r.game, loader, jars:ids(0), art:ids(1)});
+      // A local export has no hosted ID. Do not preselect the original ZIP.
+      const guide = new URLSearchParams(local ? {mc:r.game, loader} :
+        {mc:r.game, loader, jars:ids(0), art:ids(1)});
       return {game:r.game, loader, path:'/server-plugins/?' + query + '#setup',
         check:'https://wiki.mcmods.esmp.app/mods/' + editions[keys[0]][1] + '/?' + guide + '#server-files'};
     });
@@ -984,6 +996,12 @@
       if (!sizes.has(f.bytes)) sizes.set(f.bytes, new Map());
       sizes.get(f.bytes).set(f.sha256, f);
       if (f.id) pins[f.id] = [f.bytes, f.sha256];
+    }
+    // These are finished ZIPs recognized only by the local file checker.
+    // The exported profile reader uses pins for hosted IDs and never sees them.
+    for (const output of data.serverExports || []) {
+      if (!sizes.has(output.bytes)) sizes.set(output.bytes, new Map());
+      sizes.get(output.bytes).set(output.sha256, {...output, type:'combined', local:true});
     }
     return {sizes, pins};
   }
@@ -2705,6 +2723,14 @@
     }
     const {type, id, keys, games, loader} = file;
     const project = [...keys].map(k => editions[k][0]).join(' + ');
+    if (file.local) {
+      el.dataset.serverExport = file.kind;
+      el.dataset.role = type;
+      link(el, project + (file.kind === 'label' ? ' · corrected label' : ' · outlined server artwork'), wikiCheck);
+      node(el, 'small', 'Locally built ZIP · Minecraft ' + file.game + ' · ' + file.engines.join(' / '));
+      if (target?.game && target.game !== file.game) node(el, 'span', 'Different Minecraft version', 'warning');
+      return;
+    }
     const what = {plugin:'server plugin', art:'server artwork', combined:'combined artwork', hud:'client HUD'}[type];
     const title = type === 'hud' ? 'Cinder Heart' : project;
     const href = id ? file.path + '#file-' + id : wikiCheck;
@@ -2818,21 +2844,36 @@
     if (files.some(f => f.type === 'plugin')) {
       node(host, 'p', 'Server plugin JARs belong in the server’s plugins folder. Keep them out of the player’s mods folder.', 'warning');
     }
-    if (files.some(f => f.type === 'art' || f.type === 'combined')) {
+    const local = files.find(f => f.local);
+    if (!local && files.some(f => f.type === 'art' || f.type === 'combined')) {
       message(host, 'Keep artwork as a ZIP. Use resourcepacks for local artwork or let the server offer it on join.');
     }
     const routes = serverOptions(data, files, profile);
     if (!routes.length) {
+      if (local) {
+        const overlap = files.some(f => f !== local && (f.type === 'art' || f.type === 'combined') &&
+          [...f.keys].some(key => local.keys.includes(key)));
+        const reason = overlap ? 'These artwork ZIPs cover the same plugin. Check one finished ZIP at a time.' :
+          'Check the Minecraft version, server engine and included plugins. For several plugins, combine their original ZIPs first, then add outlines.';
+        node(host, 'p', reason, 'warning').dataset.exportConflict = local.kind;
+      }
       const p = node(host, 'p', 'No current setup uses all these server files together. ', 'warning');
       link(p, 'Compare files in the server guide', wikiCheck);
       return;
     }
+    if (local) {
+      const title = local.kind === 'label' ? 'Corrected label' : 'Outlined artwork';
+      const p = message(host, title + ' for Minecraft ' + local.game + ' · SHA-1 ');
+      node(p, 'code', local.sha1).dataset.exportHash = local.kind;
+      message(host, 'Back up the server settings. Host this exact ZIP at a direct HTTPS address you control. Set that URL and this SHA-1 together in Cinder Tyrant. The original download URL serves a different file.');
+      if (local.keys.length > 1) message(host, 'Only Cinder Tyrant should offer this ZIP. Turn off automatic offers from the other included plugins.');
+    }
     const box = node(host, 'div', '', 'server-matches');
-    const label = node(box, 'label', 'Matching server downloads');
+    const label = node(box, 'label', local ? 'Matching server setups' : 'Matching server downloads');
     const select = node(label, 'select');
     for (const r of routes) select.add(new Option(r.loader + ' · Minecraft ' + r.game, r.path));
     if (routes.some(r => r.path === previous)) select.value = previous;
-    const downloads = link(box, 'Get plugins and artwork', routes[0].path);
+    const downloads = link(box, local ? 'See matching plugins and original packs' : 'Get plugins and artwork', routes[0].path);
     const guide = link(box, 'Check this setup', routes[0].check);
     function update() {
       const route = routes[select.selectedIndex];
@@ -2899,6 +2940,9 @@
     const warn = text => node(host, 'p', text, 'warning');
     const extras = checked.map(f => f.extra).filter(Boolean);
     extraHelp(host, extras, {previous, mods:found});
+    if (extras.some(f => f.local) && checked.some(f => !f.id && !f.extra)) {
+      warn('The setup only covers recognized files. Check each unidentified file separately.');
+    }
     if (ids.length !== found.size || new Set(extras).size < extras.length) warn('Some files are identical. Keep one copy of each.');
     if (repeats.size) warn('You picked different releases of the same mod or library. Check which one belongs in this profile.');
     if (oldEdition) warn('An early Grand Workshop build has no Core or Complete edition. Review it separately before moving a world.');

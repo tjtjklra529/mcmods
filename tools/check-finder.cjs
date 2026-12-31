@@ -62,13 +62,22 @@ function visit(search) {
   set('find-loader','Fabric');
   pick(carry);
   set('find-target','1.21.1|Fabric');
-  assert.match(el('find-files').textContent,/3 required files, 2 optional.*shared Fabric API/);
+  // Only the client packs assigned to these exact JARs belong in this list.
+  // World data packs have a separate installation path.
+  const files = new Map(JSON.parse(read('catalog.json')).projects.flatMap(p => p.files.map(f => [f.id,f])));
+  const packs = new Set([9964750,9982079].flatMap(id => Object.entries(files.get(id))
+    .filter(([key,value]) => /^optional.*Id$/.test(key) && files.get(value)?.role === 'Resource pack')
+    .map(([,value]) => value)));
+  for (const id of [9972876,10731233,9965246]) assert.ok(packs.has(id),'missing pack #'+id);
+  assert.match(el('find-files').textContent,new RegExp('3 required files, '+packs.size+' optional.*shared Fabric API'));
   assert.deepEqual(current(),start);
   click('find-apply');
   assert.equal(d.activeElement,el('downloads'));
   assert.ok(!el('find').open);
   assert.deepEqual(ids(),[8786256,9964750,9982079]);
-  assert.equal(all('#extra-list li').length,2);
+  const extras=all('#extra-list li').map(n=>Number(n.dataset.file));
+  assert.equal(extras.length,packs.size);
+  assert.deepEqual(new Set(extras),packs);
   assert.equal(w.location.hash,'');
   assert.equal(new URL(w.location.href).searchParams.get('mods'),cinder+','+carry);
   const saved=current();

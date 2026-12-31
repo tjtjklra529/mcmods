@@ -132,7 +132,15 @@ for (const [slug,game,loader,jar,pack,hud,api] of [
   const panel = d.querySelector('[data-server-plan]');
   assert.deepEqual(visible(panel,'[data-pick]:checked').map(n=>n.value),[slug]);
   const ids = visible(panel,'a[href*="/download/"]').map(a=>Number(a.pathname.split('/').pop()));
-  assert.deepEqual(ids,[jar,pack,hud,api].filter(Boolean));
+  const files = catalog.find(p=>p.slug===slug).files;
+  const outline = hud && files.find(f=>f.id===hud).heartOutlineId;
+  if (hud) {
+    assert.equal(outline,10735311);
+    const artwork = files.find(f=>f.id===outline);
+    assert.equal(artwork.role,'Resource pack');
+    assert.ok(artwork.gameVersions.includes(game));
+  }
+  assert.deepEqual(ids,[jar,pack,hud,api,outline].filter(Boolean));
   w.close();
 }
 assert.deepEqual(errors,[]);

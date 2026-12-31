@@ -1403,6 +1403,36 @@ def server_files(data, projects, site):
     return dict(items=items, combined=combined, routes=routes)
 
 
+def server_exports(data):
+    """Match exact local artwork exports without assigning any CurseForge file ID."""
+    raw = (ROOT / "tools/cinder-server-exports.json").read_text(encoding="utf-8").encode()
+    if hashlib.sha256(raw).hexdigest() != "0a2b8f63ab3f5439c8af7799516553f29d8ba4516bf83ed5d4ff49026bfa8765":
+        raise ValueError("Recheck Cinder artwork exports against the guide and the generated ZIP files")
+    sources = data["serverFiles"]
+    seen = {f["sha256"] for f in [*sources["items"].values(), *sources["combined"],
+                                 data["hudArtwork"], *data["dataPacks"].values()]}
+    seen.update(digest for _, digest in data["pins"].values())
+    seen.update(old["pin"][1] for old in data["history"].values())
+    outputs = json.loads(raw)
+    for row in outputs:
+        keys, game = row["keys"], row["game"]
+        routes = [r for r in sources["routes"] if r["game"] == game and set(keys) <= r["files"].keys()]
+        engines = ["CraftBukkit" if r["server"] == "Bukkit" else r["server"] for r in routes]
+        if keys == "c":
+            inputs = {sources["items"][r["files"]["c"][1]]["sha256"] for r in routes}
+        else:
+            inputs = {f["sha256"] for f in sources["combined"] if f["game"] == game and f["keys"] == keys}
+        if (set(row) != {"kind", "game", "keys", "engines", "source", "sha1", "sha256", "bytes"}
+                or row["kind"] not in ("label", "outlined") or not keys.startswith("c")
+                or (row["kind"] == "label" and (keys, game) != ("c", "1.21.6"))
+                or row["sha256"] in seen or not re.fullmatch(r"[a-f0-9]{64}", row["sha256"])
+                or not re.fullmatch(r"[a-f0-9]{40}", row["sha1"]) or row["bytes"] < 1
+                or not routes or sorted(row["engines"]) != sorted(engines) or inputs != {row["source"]}):
+            raise ValueError(f"Check the exported ZIP for {game} and {keys}")
+        seen.add(row["sha256"])
+    return outputs
+
+
 def hud_libraries(data, projects):
     """Reuse the HUD release's per-game requirements, including shared JARs."""
     catalog = {f["id"]: f for p in projects for f in p["files"]}
@@ -1453,6 +1483,7 @@ def build(projects, site):
     add_pack_context(data, projects, site)
     data["serverFiles"] = server_files(data, projects, site)
     data["hudArtwork"] = site["hud_artwork"]({f["id"]:(p,f) for p in projects for f in p["files"]})
+    data["serverExports"] = server_exports(data)
     data["carryNotes"] = carry_notes(data, projects)
     data["carryUpgrade"] = site["CARRY_UPGRADE"]
     data["shulkerAdvice"] = site["SHULKER_ADVICE"]

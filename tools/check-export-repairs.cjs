@@ -29,8 +29,30 @@ function inspect(ids, pair, bundled = [], options = {}) {
 const suggestions = result => result.dependencyIssues.flatMap(i => i.pick ? [i.pick] : []);
 const counts = {historicalPins:0, originalPairs:0, repairs:0, pairs:0, hudPairs:0, ui:0};
 
+// Build the expected sets from the public file list, independently of the
+// planner. Replacing a file or moving it to a new loader can preserve counts.
+const projects = JSON.parse(read('catalog.json')).projects;
+const previous = JSON.parse(read('tools/previous-files.json'));
+const releases = projects.filter(p => p.kind === 'Mod').flatMap(p => p.files)
+  .filter(f => f.role === 'Primary');
+const clients = projects.flatMap(p => p.files).filter(f => f.role === 'Optional client HUD');
+const targets = file => file.gameVersions.flatMap(g => file.loaders.map(l => g+'|'+l));
+const released = new Map(), overlays = new Map();
+for (const [files, table] of [[releases,released],[clients,overlays]]) {
+  for (const file of files) for (const target of targets(file)) {
+    if (!table.has(target)) table.set(target, new Set());
+    table.get(target).add(file.id);
+  }
+}
+assert.deepEqual(new Set(Object.keys(data.rows)),new Set(released.keys()));
+assert.deepEqual(new Set(Object.keys(data.history)),new Set(Object.keys(previous)));
+assert.deepEqual(new Set(releases.map(f => f.id)),new Set([...index.keys()].filter(id => index.get(id).pairs)));
+const expectedPins = releases.filter(f => previous[f.id] && f.dependencies.some(d =>
+  d.relation === 'Required dependency' && d.fileId));
+assert.ok(expectedPins.some(f => f.id === 9564570));
+
 // Use original release metadata independently of the embedded upgrade table.
-for (const project of JSON.parse(read('catalog.json')).projects) {
+for (const project of projects) {
   for (const {id, dependencies} of project.files) {
     if (!data.history[id]) continue;
     const pins = dependencies.filter(d => d.relation === 'Required dependency' && d.fileId).map(d => d.fileId);
@@ -44,7 +66,7 @@ for (const project of JSON.parse(read('catalog.json')).projects) {
     counts.historicalPins++;
   }
 }
-assert.equal(counts.historicalPins,23);
+assert.equal(counts.historicalPins,expectedPins.length);
 assert.deepEqual(suggestions(inspect([9126904],'1.21.1|Fabric')),[9854564,8786256]);
 assert.deepEqual(suggestions(inspect([9126904],'1.21.1|Fabric',[],{inspected:false})),[]);
 assert.deepEqual(suggestions(inspect([9564570],'1.21.8|Fabric',[],{skipped:1})),[]);
@@ -134,6 +156,8 @@ for (const pair of Object.keys(data.rows)) {
   const ids = [...index.keys()].filter(id => index.get(id).pairs?.includes(pair));
   const huds = Object.values(data.serverFiles.items).filter(f => f.type === 'hud' &&
     f.games.some(game => game + '|' + f.loader === pair));
+  assert.deepEqual(new Set(ids),released.get(pair),'released mods for '+pair);
+  assert.deepEqual(new Set(huds.map(f => f.id)),overlays.get(pair) || new Set(),'client HUDs for '+pair);
   for (let i=0; i<ids.length; i++) {
     for (let j=i+1; j<ids.length; j++) {
       replay([ids[i],ids[j]],pair);
@@ -145,8 +169,14 @@ for (const pair of Object.keys(data.rows)) {
     }
   }
 }
-assert.equal(counts.pairs,4549);
-assert.equal(counts.hudPairs,170);
+let expectedPairs=0, expectedHuds=0;
+for (const [target,files] of released) {
+  expectedPairs += files.size*(files.size-1)/2;
+  expectedHuds += files.size*(overlays.get(target)?.size || 0);
+}
+assert.ok(expectedPairs && expectedHuds && counts.repairs);
+assert.equal(counts.pairs,expectedPairs);
+assert.equal(counts.hudPairs,expectedHuds);
 
 // Import a real stored ZIP in memory and distinguish the repair link from
 // the separate list of files the player would get by upgrading.

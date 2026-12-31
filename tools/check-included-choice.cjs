@@ -7,6 +7,8 @@ const read = file => fs.readFileSync(path.resolve(__dirname, '..', file), 'utf8'
 const html = read('install/index.html'), script = read('assets/install.js');
 const data = JSON.parse(html.split('id="plan-data">')[1].split('</script>')[0]);
 const builds = JSON.parse(read('tools/collection-builds.json')).builds.filter(b => b.current);
+const files = JSON.parse(read('catalog.json')).projects.find(p=>p.slug==='grand-workshop').files;
+const digests = JSON.parse(read('tools/release-digests.json'));
 const complete = 'grand-workshop-complete', core = 'grand-workshop-core';
 const hearth = 'grand-workshop-hearthworks', signal = 'grand-workshop-signalworks';
 const cinder = 'cinder-tyrant', carry = 'carry-quarry';
@@ -18,6 +20,10 @@ for (const [target,options] of Object.entries(data.rows)) {
   const file = builds.find(b => b.game+'|'+b.loader === target);
   assert.equal(file?.id,options[complete]);
   if (file) {
+    const release = files.find(f=>f.id===file.id);
+    assert.ok(release && release.role==='Primary' && release.gameVersions.includes(file.game)
+      && release.loaders.includes(file.loader),'published Complete release for '+target);
+    assert.equal(file.sha256,digests[file.id]);
     assert.equal(file.sha256,data.pins[file.id][1]);
     assert.equal(new Set(file.modules).size,19);
     for (const key of addons) assert.ok(file.modules.includes(key.replace('grand-workshop-','gw_')));
@@ -114,7 +120,11 @@ for (const [target,key,id] of gaps) {
   const {w,el,ids} = visit('1.20.1|Forge',[carry,cinder,core,hearth,signal,complete]);
   assert.match(el('use-included').textContent,/Keep Complete/);
   el('use-included').click();
-  assert.deepEqual(ids(),[9854596,9973248,9977827]);
+  // A new Complete release can replace an older build on this exact route.
+  const current = builds.filter(b=>b.game==='1.20.1' && b.loader==='Forge');
+  assert.equal(current.length,1);
+  assert.deepEqual(ids(),[9854596,9973248,current[0].id].sort((a,b)=>a-b));
+  assert.ok(el('required').querySelector('a[href="'+files.find(f=>f.id===current[0].id).downloadUrl+'"]'));
   assert.equal(new URL(w.location.href).searchParams.get('mods'),[cinder,complete,carry].join(','));
   w.close();
 }
