@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+pNCPzEAQn+OoIG2TsEDkwURASZwJ32mCRkSDPt+xy0=' 'sha256-xI4nNMj1yFU3zBU5RRjlOGzJBee5BXuJdCqnvpXjVrY=' 'sha256-LdNMf0fWFHjUBctPbk7BKmUl9BrcloK2AmUTYeqHzoo=' 'sha256-8OyCO0eSl8LewVF3UJWny+10uLyG/Mvvjjbvc1a+nxA='; style-src 'sha256-xXU7mZS18Thr/wGPTKkAHEpLtM8HYBz8ZC+79fs/uJ0='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+pNCPzEAQn+OoIG2TsEDkwURASZwJ32mCRkSDPt+xy0=' 'sha256-xI4nNMj1yFU3zBU5RRjlOGzJBee5BXuJdCqnvpXjVrY=' 'sha256-V7BNERx0Fn07MiMsGV6zjaq2971dJq/qhBfV+6TNFAA=' 'sha256-SQ7ZZSuSSRfnW0W1QE06uAs4npYnn9qlJui7/rxFOxI='; style-src 'sha256-KdHyeHiz+BU7Jbs4+NrzXuMd2AweFN10fnmi5x0/WLE='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ore Shapes · More Ores More Fun · Minecraft Java 1.20.1</title>
 <style>:root {
@@ -124,12 +124,40 @@ footer{border-top:1px solid var(--rule);padding-block:1.6rem 2.4rem}
 @media(max-width:34rem){header .wrap{gap:.6rem}header .wrap>span:first-of-type{display:none}.headline{margin-top:1.1rem}.row .state{font-size:.76rem}.scope button{font-size:.92rem}.row .erase{width:2rem}}
 @media(max-width:25rem){.row{grid-template-columns:auto minmax(0,1fr) auto auto}.single .row{grid-template-columns:minmax(0,1fr) auto auto}.row small{font-size:.72rem}.row .state{max-width:3rem}.hint{min-height:2.9rem}}
 @media(forced-colors:active){.scope [aria-pressed=true],.row[data-selected]{outline:2px solid Highlight}}
+
+#choose{margin-bottom:.8rem}
+#gameRock[hidden],#fromFiles[hidden],#gameSet[hidden],#resetSet[hidden]{display:none}
+.fileTitle{margin:1rem 0 0}
+#gameRock .small{margin:.8rem 0;line-height:1.55}
+#gameRock .subhead{margin-top:1.35rem}
+#gameList{line-height:1.5;margin:1.15rem 0 .45rem;overflow-wrap:anywhere}
+#gameList small{display:block;color:#365847;font-size:.95rem;font-weight:500;max-height:6.25rem;overflow:auto}
+#gameSet details{border-bottom:1px solid #c1ccbc}
+#gameSet summary{padding:.75rem .15rem;font-weight:700;cursor:pointer}
+#gameSet label{font-size:.95rem;display:flex;align-items:center;gap:.55rem;min-height:2.55rem;cursor:pointer;line-height:1.3}
+#gameSet input{accent-color:#20483b;width:1.12rem;height:1.12rem;flex-shrink:0}
+#gameSet details>label{font-weight:700;border-bottom:1px solid #d5dacd}
+#gameSet .ore-options{max-height:12.5rem;overflow:auto;padding-right:.3rem;overscroll-behavior:contain}
+#gameSet label:focus-within{outline:2px solid currentColor;outline-offset:-2px}
+#toggleShown,#resetSet{color:#20523f;font-size:.95rem;text-decoration:underline;text-underline-offset:.18em;font-weight:700}
+#toggleShown{margin-top:.75rem;text-align:left;min-height:2.6rem}
+#saveLinked{background:var(--forest);color:#fffef8;border-radius:.48rem;min-height:3.2rem;display:flex;align-items:center;justify-content:space-between;padding:.6rem 1.18rem;gap:.6rem;width:100%;text-align:left;font-weight:750}
+#saveLinked span{font-size:1.35rem}
+#saveLinked:hover:not(:disabled){background:#2b654f}
+#saveLinked:disabled{opacity:.55}
+#gameReady:not(:empty){border-left:3px solid #598732;padding-left:.75rem;font-weight:700;overflow-wrap:anywhere}
+#gameReady:empty{display:none}
+#costNote[data-many]{background:#fff1cf;color:#644810;border-radius:.4rem;padding:.7rem}
+#gameHelp{color:#365847}
+#gameRock .scope button,.tools>.scope button,#toggleShown,#gameSet summary{min-height:2.75rem}
+@media (max-width:28rem){#gameRock .scope button,.tools>.scope button{padding-inline:.25rem;font-size:.89rem}#saveLinked{padding-inline:.85rem}}
+
 </style></head>
 <body>
 <header><div class="wrap"><strong>Pixistone</strong><span>More Ores More Fun</span><span class="badge">Offline edition</span></div></header>
 <main class="wrap" id="main">
   <div class="headline"><h1>Ore Shapes</h1><p class="edition">Fabric &amp; Quilt <b>Java 1.20.1</b></p></div>
-  <p class="lede">Put Pixistone’s mineral patterns on your rock textures. Change a single ore or make a personal resource pack for up to 79 ores.</p>
+  <p class="lede">Choose from 79 ores. Use the rock textures already in Minecraft or supply your own 16×16 PNGs. This experimental client tool runs in your browser.</p>
   <noscript>Enable JavaScript to preview the mineral patterns and save a ZIP on this device.</noscript>
   <div class="bench">
     <section class="viewer" aria-labelledby="sample">
@@ -150,7 +178,30 @@ footer{border-top:1px solid var(--rule);padding-block:1.6rem 2.4rem}
       <p class="hint" id="viewNote"></p>
     </section>
     <section class="tools" aria-labelledby="choose">
-      <h2 id="choose">Add your textures</h2>
+      <h2 id="choose">Rock texture</h2>
+      <div class="scope" role="group" aria-labelledby="choose">
+        <button id="linked" aria-pressed="true" type="button" aria-controls="gameRock">In-game rock</button>
+        <button id="personal" aria-pressed="false" type="button" aria-controls="fromFiles">My textures</button>
+      </div>
+      <section id="gameRock" aria-label="Use in-game rock textures">
+        <p class="small">Minecraft supplies the rock when you play. Switch texture packs and the ore background changes with them. No files needed.</p>
+        <div class="subhead"><h3>Include</h3><button type="button" id="resetSet" hidden>Clear set</button></div>
+        <div class="scope" role="group" aria-label="Ores in this ZIP">
+          <button id="onlyShown" aria-pressed="true" type="button">Just this ore</button>
+          <button id="pickSet" aria-pressed="false" type="button">Pick a set</button>
+        </div>
+        <div id="gameSet" hidden>
+          <button id="toggleShown" type="button"></button>
+          <div id="checkRocks"></div>
+        </div>
+        <div id="gameList" class="summary" role="status" aria-live="polite"></div>
+        <p id="costNote" class="small">Start with a few ores. This option uses more geometry than supplying your own PNGs and may slow loading or rendering.</p>
+        <button type="button" id="saveLinked">Save resource pack <span aria-hidden="true">↓</span></button>
+        <p class="small" id="gameReady" role="status" aria-live="polite"></p>
+        <p id="gameHelp" class="small">Leave the ZIP closed. In Resource Packs, enable it above other packs that change these ores. Disable it to restore their models.</p>
+      </section>
+      <div id="fromFiles" hidden>
+      <h3 class="fileTitle">Add your textures</h3>
       <p class="small">Choose your own still, opaque 16×16 PNGs or a resource pack ZIP you have permission to adapt. Files stay in this tab.</p>
       <div id="dropbox">
         <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h11l3 3h12v15H3z M3 9V5h9l3 4 M16 24v-8m-4 4 4-4 4 4"/></svg>
@@ -168,6 +219,7 @@ footer{border-top:1px solid var(--rule);padding-block:1.6rem 2.4rem}
       <div class="summary" id="summary" role="status" aria-live="polite" aria-atomic="true"></div>
       <button type="button" id="make" disabled>Save resource pack <span aria-hidden="true">↓</span></button>
       <p id="result" role="status" aria-live="polite"></p>
+      </div>
     </section>
   </div>
   <section class="help" aria-labelledby="using">
@@ -176,6 +228,11 @@ footer{border-top:1px solid var(--rule);padding-block:1.6rem 2.4rem}
       <p>Keep More Ores More Fun and its dependencies installed. Put your unopened ZIP in the client’s <code>resourcepacks</code> folder. Open Options → Resource Packs. Place your ZIP above Ore Shapes or any other pack that changes the same ores.</p>
       <p>You can use this ZIP without the separate Ore Shapes pack. Disable it to restore your previous models. You can load several single-ore ZIPs at once. For the same ore, the higher pack wins.</p>
     </details>
+    <details><summary>Which rock option should I use?</summary>
+      <p><strong>In-game rock</strong> follows the active Stone, Deepslate, Netherrack and End Stone textures. Pick a set to combine individual ores in one ZIP. Open a rock to select any combination or check the whole group. Turning the preview changes your view only. Every saved ore includes all its patterns.</p>
+      <p>These models draw the rock around the mineral. They take more work to render. Try one ore first, especially with shaders or a slower device. This changes the models of existing ores only. A Nether cluster on basalt still uses netherrack. A model cannot detect the rock the vein replaced.</p>
+      <p><strong>My textures</strong> makes simpler cubes from the images you supply. Use it for large sets or to keep one particular rock design after switching packs. Drop files anywhere to open this option. Nothing gets uploaded.</p>
+    </details>
     <details><summary>Which textures can I use?</summary>
       <p>Use the exact filenames shown above. A ZIP can supply any of them under <code>assets/minecraft/textures/block/</code>. Use a recent browser with local file downloads and built-in PNG and ZIP decompression. Individual PNGs must be at most 256 KiB. ZIPs can be up to 512 MiB. Encrypted archives and animated or translucent rocks won’t work.</p>
       <p>Drop files anywhere on this page. Add more files to complete the set. Deepslate needs both its side and its top. A new valid file of the same name replaces the previous one. Clear files to start fresh. The plain preview backing is never exported. No Minecraft textures are included.</p>
@@ -183,7 +240,7 @@ footer{border-top:1px solid var(--rule);padding-block:1.6rem 2.4rem}
     <details><summary>Which blocks change?</summary>
       <p>Just this ore includes every weighted pattern of exactly the block shown. Stone Aluminum Ore and Deepslate Aluminum Ore are separate choices. The preview arrows cycle through patterns without changing the export.</p>
       <p>Whole rocks covers every ore on each checked rock. There are 43 on stone, 32 on deepslate, two on netherrack and two on end stone. The mod keeps its own pattern weights. Inventory icons that use the same models follow the block. The ordinary rock texture, other ores, recipes, saves, world generation and server files stay untouched.</p>
-      <p>Your rock pixels are saved in the selected ore sprites. Keep your ZIP for personal use. If you switch textures later, generate a fresh pack.</p>
+      <p>With My textures, your rock pixels are saved in the selected ore sprites. Keep your ZIP for personal use. If you switch textures later, generate a fresh pack.</p>
     </details>
     <details><summary>Which mod files were checked?</summary>
       <p>For Minecraft Java 1.20.1 only. All three files use the same model paths.</p>
@@ -732,7 +789,101 @@ footer{border-top:1px solid var(--rule);padding-block:1.6rem 2.4rem}
     if (!models || (only!==null && models!==groups.get(only).length)) throw Error('Incomplete model set.');
     return {data:zip(output), models, blocks:familiesUsed.size, sprites:output.size-1-models};
   }
-  globalThis.OreInlays={names,hosts,sides,patterns,groups,blocks,families,ready,tile,overlay,build};
+  // Divide each face into a non-overlapping set of mineral and host rectangles.
+  // Minecraft supplies the rock at render time. No vanilla PNG enters the ZIP.
+  function slices(ink) {
+    const n=16, alpha=i=>ink[i*4+3]!==0;
+    let best;
+    // Scan from all four corners, alternating preferred cut direction.
+    for(let flip=0;flip<8;flip++){
+      const flipX=!!(flip&1), flipY=!!(flip&2), axis=!!(flip&4);
+      const coord=(a,b)=>[flipX?15-(axis?b:a):(axis?b:a),flipY?15-(axis?a:b):(axis?a:b)];
+      const marks=new Uint8Array(256), cells=[];
+      for(let y=0;y<n;y++) for(let x=0;x<n;x++){
+        const [u,v]=coord(x,y);marks[y*n+x]=alpha(v*n+u)?1:0;
+      }
+      for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+        const overlay=marks[y*n+x];
+        if(overlay===2)continue;
+        let width=1;
+        while(x+width<n && marks[y*n+x+width]===overlay)width++;
+        let height=1;
+        down:while(y+height<n){
+          for(let j=x;j<x+width;j++)if(marks[(y+height)*n+j]!==overlay)break down;
+          height++;
+        }
+        for(let z=y;z<y+height;z++)marks.fill(2,z*n+x,z*n+x+width);
+        const [x0,y0]=coord(x,y),[x1,y1]=coord(x+width-1,y+height-1);
+        cells.push([Math.min(x0,x1),Math.min(y0,y1),Math.max(x0,x1)+1,Math.max(y0,y1)+1,overlay]);
+      }
+      if(!best||cells.length<best.length)best=cells;
+    }
+    return best;
+  }
+  // Fill the unused texels with their nearest mineral colour to avoid sampling
+  // a black fringe when the client generates mipmaps.
+  function mineral(ink){
+    const rgba=ink.slice(),spots=[];
+    for(let j=0;j<256;j++)if(ink[4*j+3])spots.push(j);
+    if(!spots.length||spots.length===256)throw Error('Missing pigment or rock');
+    for(let j=0;j<256;j++)if(!ink[4*j+3]){
+      let hit=-1,score=1000;
+      for(const k of spots){
+        const d=((j&15)-(k&15))**2+((j>>4)-(k>>4))**2;
+        if(d<score){score=d;hit=k}
+      }
+      rgba.set(ink.subarray(hit*4,hit*4+4),j*4);
+    }
+    return png(rgba);
+  }
+  function shell(side,a,b,c,d){
+    switch(side){
+      case 'north':return [[16-c,16-d,0],[16-a,16-b,16]];
+      case 'south':return [[a,16-d,0],[c,16-b,16]];
+      case 'east':return [[0,16-d,16-c],[16,16-b,16-a]];
+      case 'west':return [[0,16-d,a],[16,16-b,c]];
+      case 'up':return [[a,0,b],[c,16,d]];
+      case 'down':return [[a,0,16-d],[c,16,16-b]];
+      default:throw Error('Unknown cube face');
+    }
+  }
+  function linked(selection){
+    if(!Array.isArray(selection)||!selection.length||selection.length>blocks.length||
+       selection.some(k=>!groups.has(k))||new Set(selection).size!==selection.length)throw Error('Choose a listed ore once.');
+    const chosen=new Set(selection),cuts=new Map(),output=new Map();
+    const put=(key,value)=>output.set(key,utf(JSON.stringify(value)+'\n'));
+    const title=chosen.size===1?patterns.get(selection[0]).name:chosen.size+' ores';
+    put('pack.mcmeta',{pack:{pack_format:15,description:'Ore Shapes · '+title+'\nIn-game rock · More Ores More Fun 1.20.1'}});
+    let models=0,quads=0;
+    for(const [id,p] of patterns){
+      if(!chosen.has(p.block))continue;
+      const textures={rock:'minecraft:block/'+p.host,particle:'#rock'};
+      if(p.top!==p.host)textures.cap='minecraft:block/'+p.top;
+      const shapes=new Map();
+      for(const side of sides){
+        const sprite=faces[id][side],ink=patterns.get(sprite).ink;
+        if(!cuts.has(sprite)){
+          cuts.set(sprite,slices(ink));
+          output.set('assets/moreores_inlays/textures/block/linked/'+sprite+'.png',mineral(ink));
+        }
+        textures[side]='moreores_inlays:block/linked/'+sprite;
+        const rock=tile(id,side)===p.host?'#rock':'#cap';
+        for(const [a,b,c,d,ore] of cuts.get(sprite)){
+          const [from,to]=shell(side,a,b,c,d),key=from.join(',')+':'+to.join(',');
+          if(!shapes.has(key))shapes.set(key,{from,to,faces:{}});
+          const out=shapes.get(key).faces;
+          if(out[side])throw Error('Overlapping face');
+          out[side]={uv:[a,b,c,d],texture:ore?'#'+side:rock,cullface:side};quads++;
+        }
+      }
+      put('assets/moreores/models/block/'+id+'.json',{parent:'minecraft:block/block',textures,elements:[...shapes.values()]});
+      models++;
+    }
+    if(models!==selection.reduce((n,k)=>n+groups.get(k).length,0))throw Error('Model count changed');
+    return {data:zip(output),models,blocks:chosen.size,sprites:cuts.size,quads};
+  }
+
+  globalThis.OreInlays={linked,names,hosts,sides,patterns,groups,blocks,families,ready,tile,overlay,build};
 })();
 </script>
 <script>(() => {
@@ -751,7 +902,7 @@ footer{border-top:1px solid var(--rule);padding-block:1.6rem 2.4rem}
   const cap=s=>s[0].toUpperCase()+s.slice(1);
   function stage() {
     const host=rock.value, list=groups.get(ore.value), id=list[variant], p=O.patterns.get(id);
-    const complete=O.ready(host,tiles), left=spin[rotation], right=spin[(rotation+1)%4];
+    const complete=!inGame&&O.ready(host,tiles), left=spin[rotation], right=spin[(rotation+1)%4];
     $('sample').textContent=p.name;
     $('mode').textContent=complete?'With your rock':'Pattern only';
     $('mode').toggleAttribute('data-filled',complete);
@@ -759,7 +910,7 @@ footer{border-top:1px solid var(--rule);padding-block:1.6rem 2.4rem}
     $('which').textContent=list.length===1?'One pattern':'Pattern '+(variant+1)+' of '+list.length;
     const hint=fileList(host).filter(n=>!tiles[n]).map(n=>n+'.png').join(' and ');
     const weight=list.reduce((sum,k)=>sum+weights[k],0);
-    $('viewNote').textContent=complete?(list.length===1?'This ore has one model.':'Pattern weight '+weights[id]+' of '+weight+' · All '+list.length+' patterns stay together.'):'Add '+hint+' to replace the plain backing.';
+    $('viewNote').textContent=complete?(list.length===1?'This ore has one model.':'Pattern weight '+weights[id]+' of '+weight+' · All '+list.length+' patterns stay together.'):inGame?'The green preview shows the pattern. In game, '+names[host]+' comes from your active textures.':'Add '+hint+' to replace the plain backing.';
     $('angles').replaceChildren(el('span','',cap(left)+' / '+cap(right)),el('span','','16 × 16 pixels'));
     cube.setAttribute('aria-label',p.name+', '+$('which').textContent+', viewed from '+left+' and '+right+', '+$('mode').textContent.toLowerCase());
     // Inverse mapping keeps every 16x16 texel square on the model, with no interpolation.
@@ -896,6 +1047,7 @@ footer{border-top:1px solid var(--rule);padding-block:1.6rem 2.4rem}
     $('make').disabled=!ready||pending;
     $('dropbox').setAttribute('aria-busy',String(pending));
     $('chooseFiles').disabled=pending;
+    updateSet();
     stage();
   }
   function warn(lines){
@@ -903,6 +1055,7 @@ footer{border-top:1px solid var(--rule);padding-block:1.6rem 2.4rem}
     $('warnings').hidden=!lines.length;
   }
   async function accept(files){
+    if(inGame)showSource(false);
     if(!files.length){warn(['Drop PNG files or one ZIP. For folders, choose the texture files directly.']);update();return}
     const job=++generation;
     pending=true;warn([]);message('');update();
@@ -954,7 +1107,7 @@ footer{border-top:1px solid var(--rule);padding-block:1.6rem 2.4rem}
   window.addEventListener('blur',()=>drag(false));
   window.addEventListener('dragend',()=>drag(false));
   $('make').onclick=()=>{
-    if(pending||$('make').disabled)return;
+    if(inGame||pending||$('make').disabled)return;
     const wanted=scope(), item=single?ore.value:null;
     try {
       const built=O.build(tiles,wanted,item);
@@ -966,7 +1119,90 @@ footer{border-top:1px solid var(--rule);padding-block:1.6rem 2.4rem}
       message('Prepared '+link.download+'. Keep the ZIP closed and enable it in Resource Packs.');
     }catch(e){warn(['Could not prepare your ZIP. Clear files and try again.'])}
   };
-  showHost('stone');drag(false);update();
+  let inGame=true, together=false, started=false;
+  const picked=new Set(),boxes=new Map(),masters={};
+  const shown=()=>O.patterns.get(ore.value);
+  const currentIds=()=>together?O.blocks.filter(p=>picked.has(p.id)).map(p=>p.id):[ore.value];
+  function toggleId(k,add){if(add)picked.add(k);else picked.delete(k)}
+  function resetResult(){$('gameReady').textContent=''}
+  function showSource(active){
+    inGame=active;resetResult();message('');
+    $('linked').setAttribute('aria-pressed',String(active));
+    $('personal').setAttribute('aria-pressed',String(!active));
+    $('gameRock').hidden=!active;$('fromFiles').hidden=active;
+    update();
+  }
+  $('personal').onclick=()=>showSource(false);
+  $('linked').onclick=()=>showSource(true);
+  $('onlyShown').onclick=()=>{together=false;updateSet()};
+  $('pickSet').onclick=()=>{
+    together=true;
+    if(!started){picked.add(ore.value);started=true}
+    updateSet();
+  };
+  $('resetSet').onclick=()=>{picked.clear();updateSet();$('toggleShown').focus()};
+  $('toggleShown').onclick=()=>{toggleId(ore.value,!picked.has(ore.value));updateSet()};
+  for(const h of hosts){
+    const row=el('details'),head=el('summary'),master=el('input'),label=el('label'),list=el('div','ore-options');
+    master.type='checkbox';master.id='all-'+h;
+    label.append(master,document.createTextNode('All '+families[h].length+' on '+names[h]));
+    master.onchange=()=>{
+      for(const p of families[h])toggleId(p.id,master.checked);
+      updateSet();
+    };
+    masters[h]={head,master};
+    for(const p of families[h]){
+      const input=el('input'),label=el('label');
+      input.type='checkbox';input.id='select-'+p.id;
+      label.append(input,document.createTextNode(p.name));
+      input.onchange=()=>{toggleId(p.id,input.checked);updateSet()};
+      boxes.set(p.id,input);list.append(label);
+    }
+    row.append(head,label,list);$('checkRocks').append(row);
+  }
+  function updateSet(){
+    resetResult();
+    $('gameSet').hidden=$('resetSet').hidden=!together;
+    $('onlyShown').setAttribute('aria-pressed',String(!together));
+    $('pickSet').setAttribute('aria-pressed',String(together));
+    $('toggleShown').textContent=(picked.has(ore.value)?'Remove ':'Add ')+shown().name;
+    $('toggleShown').setAttribute('aria-pressed',String(picked.has(ore.value)));
+    for(const h of hosts){
+      const {head,master}=masters[h],family=families[h];
+      const count=family.filter(p=>picked.has(p.id)).length;
+      head.textContent=names[h]+' · '+count+' of '+family.length;
+      master.checked=count===family.length;
+      master.indeterminate=count>0&&!master.checked;
+      for(const p of family)boxes.get(p.id).checked=picked.has(p.id);
+    }
+    const ids=currentIds(), models=ids.reduce((sum,id)=>sum+groups.get(id).length,0);
+    const description=ids.length===1?O.patterns.get(ids[0]).name:say(ids.length,'ore');
+    $('gameList').textContent=ids.length?description+' · '+say(models,'model'):'Choose at least one ore.';
+    if(ids.length){
+      const rocks=[...new Set(ids.map(k=>names[O.patterns.get(k).host]))].join(', ');
+      $('gameList').append(el('small','',ids.length>1?ids.map(k=>O.patterns.get(k).name).join(', '):'Uses '+rocks+(O.patterns.get(ids[0]).host==='deepslate'?' sides and top':'')+' in game.'));
+    }
+    $('costNote').toggleAttribute('data-many',models>40);
+    $('saveLinked').disabled=!ids.length||pending;
+  }
+  $('saveLinked').onclick=()=>{
+    if(!inGame||pending||$('saveLinked').disabled)return;
+    const ids=currentIds();
+    try{
+      const data=O.linked(ids).data;
+      const title=ids.length===1?ids[0]:ids.length+'-ores';
+      const url=URL.createObjectURL(new Blob([data],{type:'application/zip'}));
+      const link=el('a');link.href=url;link.download='Ore-Shapes-1.20.1-linked-'+title+'.zip';
+      document.body.append(link);link.click();link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+      $('gameReady').textContent='Prepared '+link.download+' · '+(data.length<1048576?Math.ceil(data.length/1024)+' KB':(data.length/1048576).toFixed(1)+' MB');
+    }catch(error){$('gameReady').textContent='Could not save your ZIP. Try a smaller set or use My textures.'}
+  };
+  const entry=new URLSearchParams(location.search).getAll('ore');
+  if(entry.length===1 && groups.has(entry[0])){
+    const p=O.patterns.get(entry[0]);showHost(p.host,p.id);chosen=true;
+  }else showHost('stone');
+  drag(false);update();
 })();
 </script>
 </body></html>

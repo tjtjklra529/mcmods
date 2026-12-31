@@ -242,7 +242,8 @@ globalThis.CarryScan = (() => {
         const chest=kind==='Boat'?builtInChest(node,data.DataVersion):undefined;
         if(chest?.problem)notes.push(chest.problem);
         if (notes.length) warn('Check '+kind.toLowerCase()+' by hand');
-        hit({kind,title,...(chest?{chest}:{}),items:items.slice(0,32).map(x=>(x.at?'#'+x.at+' · ':'')+x.Count+' × '+itemName(x.id)),notes,review,count:items.length,area:zone,loc:pos,trail,path:label(path)});
+        hit({kind,title,...(chest?{chest}:{}),...(!modern?{slots:items.slice(0,32).map(x=>x.at||0)}:{}),
+          items:items.slice(0,32).map(x=>(modern&&x.at?'#'+x.at+' · ':'')+x.Count+' × '+itemName(x.id)),notes,review,count:items.length,area:zone,loc:pos,trail,path:label(path)});
       };
       const compass=sailingCompass(node,modern,versions.has(data.DataVersion));
       if(compass){
@@ -280,7 +281,9 @@ globalThis.CarryScan = (() => {
             if (!Number.isInteger(x.Slot) || x.Slot < -128 || x.Slot>127 || seen.has(n)) {
               if (!notes.includes('Check slot numbers')) notes.push('Check slot numbers');
             }
-            seen.add(n); items.push(x);
+            seen.add(n);
+            const at=n>=0 && x.Slot>=-128 && x.Slot<=127 && !unusual(x) ? n+1 : 0;
+            items.push({id:x.id,Count:x.Count,at});
           }
         }
         if (items.length && node.Count>1) notes.push('Stacked bindles with cargo');
@@ -306,7 +309,7 @@ globalThis.CarryScan = (() => {
             if (air(v)) return;
             if (!valid(v)) { if (!notes.includes('Invalid entry')) notes.push('Invalid entry'); return; }
             if (i===27) sail=itemName(v.id);
-            else items.push(v);
+            else items.push({id:v.id,Count:v.Count,at:i<27?i+1:0});
           });
         }
         if (attachment!==undefined && !air(attachment)) {
@@ -389,6 +392,7 @@ globalThis.CarryScan = (() => {
   }
   async function scan(files,progress,readFile) {
     const {selected,paths,ignored}=select(files);
+    let worldDataVersion,mixed=0;
     let version='',total=0,stacks=0,issues=0,read=0,roots=0,processed=0,players=0,boats=0,bags=0,loaded=0;
     let builtIn=0,chestStacks=0,checkBuiltIn=0,review=0,compasses=0,uncertainCompass=0;
     const hits=[], problems=[], referenced=new Set();
@@ -420,8 +424,23 @@ globalThis.CarryScan = (() => {
       const before=issues;
       await readFile(paths.get(path),(r,c)=>{
         count++; roots++;
-        if (path==='level.dat') version=versions.get(r?.Data?.DataVersion)||'';
-        inspect(r,path,c,hit,warn);
+        if (path==='level.dat') {
+          worldDataVersion=r?.Data?.DataVersion;
+          version=versions.get(worldDataVersion)||'';
+        }
+        // A version difference alone is normal. Identify only cargo-bearing
+        // records crossing the 1.20.5 item-format boundary, in either direction.
+        const saved=path==='level.dat'?worldDataVersion:r?.DataVersion;
+        const crosses=version && versions.has(saved) && (saved<3837)!==(worldDataVersion<3837);
+        let flagged=false;
+        inspect(r,path,c,rec=>{
+          if(crosses){
+            rec.bridge='Saved in '+versions.get(saved)+' · World '+version+' · Different item storage';
+            mixed++;
+            if(!flagged){warn(rec.bridge);flagged=true;}
+          }
+          hit(rec);
+        },warn);
       },warn,basename=>{
         referenced.add(prefix+basename);
         return paths.get(prefix+basename) || null;
@@ -436,7 +455,7 @@ globalThis.CarryScan = (() => {
       issue('Players','No players/data records. Check each player before moving this world.');
     if(selected.some(p=>p.startsWith('players/data/')) && selected.some(p=>p.startsWith('playerdata/')))
       issue('Players','Both player folders found. A player may appear twice.');
-    return {builtIn,chestStacks,checkBuiltIn,version,total,stacks,issues,read,roots,processed,players,boats,bags,loaded,review,compasses,uncertainCompass,hits,problems};
+    return {mixed,builtIn,chestStacks,checkBuiltIn,version,total,stacks,issues,read,roots,processed,players,boats,bags,loaded,review,compasses,uncertainCompass,hits,problems};
   }
   return {scan,inspect,select};
 })();

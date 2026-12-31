@@ -2979,8 +2979,10 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                           f'<a href="/resource-packs/#file-{items_id}">Client setup and version notes</a> · '
                           f'<a href="{guide}">Check this file</a></p>')
         if f["id"] in (9347322,9346881,9319090,9319105,9306658,9319112,9306448):
-            pack_link += (f'<p>This older file is missing colored water bucket models. A language pack cannot replace them. '
-                          f'<a href="/projects/ideas-workshop/#file-{profile["fileId"]}">Use the newer {h(games[0])} file</a>.</p>')
+            assert f.get("optionalWaterRepairPackId") == 10753637
+            pack_link += (f'<p>Colored Water Repair supplies the missing colored water bucket models for this file. '
+                          f'If you prefer to update the mod, back up your world and test a copy with '
+                          f'<a href="/projects/ideas-workshop/#file-{profile["fileId"]}">the newer {h(games[0])} file</a>.</p>')
     if profiles := f.get("staticItemProfiles"):
         assert not f.get("testedPlatforms") and f["environments"] == ["Client"]
         compatibility = ""
@@ -2996,8 +2998,10 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             pack_link += ('<p>For 1.19.2 only. The dyes and Starlight liquid use 16×16 color layers. '
                           'This ZIP also adds the 24 missing colored water block names in English (US). '
                           'Skip the separate Colored Water Names ZIP on 1.19.2.</p>')
-        pack_link += ('<p>Uses Minecraft’s glass and potion shapes for 23 bottles and vials. '
-                      'The eight extra dyes use the vanilla white dye shape in their own colors.</p>'
+        powder = ("Each of the eight powders uses a different vanilla dye shape. Beige uses white dye."
+                  if f.get("bottleAccentLayers") else
+                  "The eight extra dyes use the vanilla white dye shape in their own colors.")
+        pack_link += (f'<p>Uses Minecraft’s glass and potion shapes for 23 bottles and vials. {powder}</p>'
                       '<p>Keep IDEAS Workshop installed. Put the unopened ZIP in your client’s '
                       '<code>resourcepacks/</code> folder. In Options → Resource Packs, enable it above other '
                       'IDEAS artwork. Use one bottle and dye ZIP.</p>'

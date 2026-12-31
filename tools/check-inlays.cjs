@@ -11,7 +11,7 @@ const sha=(body,encoding='hex')=>crypto.createHash('sha256').update(body).digest
 const site='https://mcmods.esmp.app',slug='more-ores-more-fun',route='/projects/'+slug+'/',projectURL=site+route;
 const guide='https://wiki.mcmods.esmp.app/mods/'+slug+'/';
 const download='Ore-Shapes-Offline-1.20.1.html', live=read('inlays/index.html'),offline=read('inlays/'+download);
-const offlineHash='4cd4e5993376add322cd9fc86c13dba5668003c465ac17b8328f5787f94d882e';
+const offlineHash='ec94361ff7d804fab48dfa8bfefebe6d10b94aa48e2943e0a041693878f23e42';
 assert.equal(sha(offline),offlineHash,'Review the portable artifact before changing its pin');
 const players={Fabric:8909876,Quilt:10003144};
 const checked=[
@@ -199,6 +199,11 @@ async function exercise(w,app,portable){
   w.HTMLCanvasElement.prototype.getContext=()=>new Proxy({createImageData:(width,height)=>({
     width,height,data:new Uint8ClampedArray(width*height*4)})},{get:(target,k)=>target[k]||(()=>{})});
   for(const script of app.scripts)w.eval(script);
+  assert(!get('gameRock').hidden && get('fromFiles').hidden && !get('saveLinked').disabled);
+  assert.equal(get('linked').getAttribute('aria-pressed'),'true');
+  assert.match(get('gameList').textContent,/Aluminum Ore .*4 models/);
+  get('personal').click();
+  assert(get('gameRock').hidden && !get('fromFiles').hidden);
   await tick();
   if(!portable){
     assert(!pane.hidden);

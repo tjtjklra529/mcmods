@@ -9,12 +9,14 @@
   function tally() {
     $('remaining').textContent=records.filter(r=>r.done).length+' of '+records.length+' listed records checked';
   }
+  const contents=rec=>rec.items.map((text,i)=>rec.slots?.[i]?'#'+rec.slots[i]+' · '+text:text);
   function card(rec) {
     const node=document.createElement('article');
     const compass=rec.kind==='Compass';
-    const goods=compass?rec.target:rec.count ? (rec.review?'Readable entries only · ':'')+rec.items.join('  ·  ')+(rec.count>rec.items.length?'  ·  +'+(rec.count-rec.items.length)+' more':'')
+    const goods=compass?rec.target:rec.count ? (rec.review?'Readable entries only · ':'')+contents(rec).join('  ·  ')+(rec.count>rec.items.length?'  ·  +'+(rec.count-rec.items.length)+' more':'')
       : rec.review?'Contents unknown · leave this bindle alone':rec.notes.length ? 'Check contents by hand' : rec.kind==='Boat'?'No hold stacks found':'No stacks found';
     node.append(el('p',trail(rec),'kind'),el('h3',rec.title),el('p',rec.trail,'c-place'),el('p',rec.chest&&rec.title.includes(' hold')?'Attached hold · '+goods:goods,'c-goods'));
+    if(rec.bridge)node.append(el('p',rec.bridge,'c-warn'));
     if(rec.chest)node.append(el('p','Built-in chest · '+rec.chest.text,'c-goods'));
     if(compass) {
       node.classList.add('c-route');
@@ -46,11 +48,12 @@
       if (filter==='pending' && r.done) return false;
       if (filter==='chest' && !r.chest) return false;
       if (filter==='Compass' && r.kind!=='Compass') return false;
-      if (filter==='notes' && !r.notes.length || filter==='Boat' && r.kind!=='Boat') return false;
+      if (filter==='bridge' && !r.bridge) return false;
+      if (filter==='notes' && !r.notes.length && !r.bridge || filter==='Boat' && r.kind!=='Boat') return false;
       if (filter==='review' && !r.review) return false;
       if (filter==='loaded' && (r.kind!=='Bindle' || !r.count || r.review)) return false;
       if (filter==='empty' && (r.kind!=='Bindle' || r.count || r.review)) return false;
-      return !q || [r.chest?'Built-in chest '+r.chest.text:'',r.title,r.trail,r.path,r.loc,r.area,r.target,r.tip,...r.items,...r.notes].join(' ').toLowerCase().includes(q);
+      return !q || [r.chest?'Built-in chest '+r.chest.text:'',r.title,r.trail,r.path,r.loc,r.area,r.target,r.tip,r.bridge,...contents(r),...r.notes].join(' ').toLowerCase().includes(q);
     });
     $('finds').replaceChildren(...matches.slice(0,limit).map(card));
     $('more').hidden=matches.length<=limit;
@@ -63,6 +66,9 @@
     $('heading').textContent=(r.total ? [r.bags && quantity(r.bags,'bindle'),r.boats && quantity(r.boats,'boat'),r.compasses && r.compasses+' sailing compass'+(r.compasses===1?'':'es')].filter(Boolean).join(' · ')+' to check' : partial?'No finds in readable records':'No cargo tags found');
     $('stats').textContent=r.read+' of '+quantity(r.processed,'file')+' with readable data · '+quantity(r.loaded,'loaded bindle')+' · '+quantity(r.stacks,'readable cargo stack')+' · '+quantity(r.players,'player file');
     const caution=[];
+    if (r.mixed) {
+      caution.push(quantity(r.mixed,'record')+(r.mixed===1?' uses':' use')+' a different item format from the world. Select “Different item storage” to find the affected locations. Pause the upgrade. Check a copy of the pre-upgrade backup in its original game. Never downgrade the current world.');
+    }
     if(r.builtIn) {
       $('stats').textContent+=' · '+quantity(r.chestStacks,'stack')+' in built-in chests counted separately';
       caution.push('Check both inventories. A chest boat or raft has a built-in chest separate from any attached hold. Slot numbers start at 1 in each.');
@@ -86,7 +92,7 @@
     $('report').scrollIntoView({block:'nearest'});
   }
   function busy(running) {
-    $('pick').hidden=$('demo').hidden=$('modern').hidden=$('voyage').hidden=$('holds').hidden=running;
+    $('pick').hidden=$('demo').hidden=$('modern').hidden=$('voyage').hidden=$('holds').hidden=$('bridge').hidden=running;
     $('cancel').hidden=!running;
     if (!running && job) { job.terminate(); job=null; }
   }
@@ -123,7 +129,7 @@
   }
   $('offline').hidden=location.protocol==='file:';
   $('pick').disabled= !('webkitdirectory' in $('folder'));
-  $('demo').disabled=$('modern').disabled=$('voyage').disabled=$('holds').disabled=false;
+  $('demo').disabled=$('modern').disabled=$('voyage').disabled=$('holds').disabled=$('bridge').disabled=false;
   if ($('pick').disabled) $('status').textContent='Open this page in a desktop browser that supports folder selection.';
   $('pick').onclick=()=>$('folder').click();
   $('folder').onchange=()=>{
@@ -131,7 +137,9 @@
     if (files.length) run(files,false);
   };
   function loadExample(id){
-    const example=JSON.parse($(id).textContent);
+    const example=JSON.parse($(id==='bridge'?'example-data':id).textContent);
+    // Two built-in synthetic examples only. Never combine user files.
+    if(id==='bridge')example['level.dat']=JSON.parse($('holds-example').textContent)['level.dat'];
     const files=Object.entries(example).map(([name,data])=>{
       const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
       return {path:'Example/'+name,file:new File([bytes],name.split('/').pop())};
@@ -139,6 +147,7 @@
     run(files,true);
   }
   $('demo').onclick=()=>loadExample('example-data');
+  $('bridge').onclick=()=>loadExample('bridge');
   $('holds').onclick=()=>loadExample('holds-example');
   $('voyage').onclick=()=>loadExample('sailing-example');
   $('modern').onclick=()=>loadExample('component-example');

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; font-src data:; img-src data:; worker-src blob:; style-src 'sha256-rB7p50ja2j9MiMU6QITcG87BNuUC665SrFCwhOHEQ5s='; script-src 'sha256-HggMPvjTVZZ/xpb7w6rjvparzGK9ncp0KTNelWbbwVY=' 'sha256-3q152LbD+JoS4pTBN2BOeuL4pJchalstgbM3rNpyJ18='"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; font-src data:; img-src data:; worker-src blob:; style-src 'sha256-rB7p50ja2j9MiMU6QITcG87BNuUC665SrFCwhOHEQ5s='; script-src 'sha256-HggMPvjTVZZ/xpb7w6rjvparzGK9ncp0KTNelWbbwVY=' 'sha256-OXRf9kJUwLIHsjfRnOf1lzs9amEDM4TUr1rKZJtVYRM='"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Find your cargo · Carry &amp; Quarry · Pixistone</title><meta name="description" content="Check bindles, boat gear and sailing compasses in a local Java world backup. Compare older tags and modern component storage before you upgrade.">
 <link rel="canonical" href="https://mcmods.esmp.app/cargo/"><meta property="og:title" content="Find your cargo · Carry &amp; Quarry · Pixistone"><meta property="og:description" content="Check bindles, boat gear and sailing compasses in a local Java world backup. Compare older tags and modern component storage before you upgrade."><meta property="og:type" content="website"><meta property="og:url" content="https://mcmods.esmp.app/cargo/"><meta property="og:image" content="https://mcmods.esmp.app/assets/covers/carry-quarry.png?v=7102386b781c"><meta property="og:image:alt" content="A red bindle tied to a wooden stick.">
 <style>@font-face {
@@ -729,9 +729,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <button id="modern" type="button" disabled>Try 26.3</button>
         <button id="voyage" type="button" disabled>Try sailing compasses</button>
         <button id="holds" type="button" disabled>Try two holds</button>
+        <button id="bridge" type="button" disabled>Try mixed versions</button>
         <button id="cancel" type="button" hidden>Stop check</button>
       </div>
-      <p class="c-quiet">For 14 Java versions from 1.19.2 to 26.3. The 26.3 example includes a bag with two storage formats.</p>
+      <p class="c-quiet">For 14 Java versions from 1.19.2 to 26.3. The 26.3 example includes a bag with two storage formats. Try mixed versions to find 1.20.4 cargo in a 1.21.4 world.</p>
       <noscript>Enable JavaScript in a current desktop browser to read a copy.</noscript>
     </div>
   </header>
@@ -754,7 +755,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <details id="issues" hidden><summary id="issue-title"></summary><ul id="errors"></ul></details>
     <div id="browse" hidden>
       <div class="c-row">
-        <label>Show <select id="filter"><option value="all">All records</option><option value="pending">Still to check</option><option value="review">Uncertain bindles</option><option value="loaded">Loaded bindles</option><option value="empty">Bindles without stacks</option><option value="Boat">Boat gear</option><option value="chest">Built-in chests</option><option value="Compass">Sailing compasses</option><option value="notes">Check by hand</option></select></label>
+        <label>Show <select id="filter"><option value="all">All records</option><option value="pending">Still to check</option><option value="review">Uncertain bindles</option><option value="loaded">Loaded bindles</option><option value="empty">Bindles without stacks</option><option value="Boat">Boat gear</option><option value="chest">Built-in chests</option><option value="Compass">Sailing compasses</option><option value="bridge">Different item storage</option><option value="notes">Check by hand</option></select></label>
         <label>Find <input id="query" type="search" autocomplete="off" placeholder="Item, place or player ID"></label>
       </div>
       <div class="c-row c-progress">
@@ -777,6 +778,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <details>
       <summary>Which backups can I check?</summary>
       <p>For older stacks, use a 1.19.2, 1.20.1, 1.20.3 or 1.20.4 backup. For newer stacks, use 1.21, 1.21.1, 1.21.4, 1.21.6, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2 or 26.3. Each chunk and player record is checked separately. Other versions need a manual check.</p>
+      <p><b>Different item storage</b> compares the version in level.dat with the version saved in each chunk or player file. You’ll see a warning when one predates the 1.20.5 item format change and the other uses the newer format. This can happen when only part of a world has been upgraded. The warning alone doesn’t mean an item was lost. Keep both backups and compare the same slots. Never combine files from different saves.</p>
       <p>If you’re crossing from 1.20.4 or earlier to 1.20.5 or later, unload everything in the older version first. A converted bag can still have an old item list. A second list is a warning, even if it is empty.</p>
     </details>
     <details>
@@ -784,7 +786,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <p>It reads player inventories, block entities and entities in standard Java world folders, including the Nether, End and custom dimensions. It checks the old storage tags and the newer container components, including the offhand and the 26.x players/data folder. Other mods’ private storage, missing chunks, backups and already converted items can escape the check. It cannot restore lost cargo.</p>
       <p>Choose <b>Built-in chests</b> for chest boats and rafts with Carry &amp; Quarry gear. A separate line lists the original chest. Ordinary boats without mod gear are outside this list. Missing entries or a loot table can hide contents. Keep your backup and check both inventories in a copy.</p>
       <p>Only compasses with Carry &amp; Quarry navigation data are listed. The saved target can differ from the route to a shipwreck or monument. An old target can remain in the item even if the needle stopped pointing there. This check can’t tell whether the lodestone still exists. Keep coordinates private on shared worlds.</p>
-      <p>The same player can appear in level.dat and playerdata or in two player folders after an upgrade. Coordinates for a player refer to their last saved location, even for an Ender chest. Slots start at 1. In newer records, #6 means the sixth slot inside a hold or bag. A record counts each stack once, regardless of how many items it holds. Check other players’ gear with them before moving a shared world.</p>
+      <p>The same player can appear in level.dat and playerdata or in two player folders after an upgrade. Coordinates for a player refer to their last saved location, even for an Ender chest. Slots start at 1. In either format, #6 means the sixth slot inside a hold or bag. A record counts each stack once, regardless of how many items it holds. Check other players’ gear with them before moving a shared world.</p>
       <p>Large worlds take longer. The checker processes one file at a time and flags unreadable data. It lists up to 2,000 finds, 32 stacks per record and 40 example warnings. Always check in game.</p>
     </details>
     <p><a href="https://mcmods.esmp.app/projects/carry-quarry/">Find your Carry &amp; Quarry version</a> · <a href="https://mcmods.esmp.app/quarry/">Look up a recipe</a> · <a href="https://wiki.mcmods.esmp.app/mods/carry-quarry/#bindle-calculator">Plan your storage</a></p>
@@ -1402,7 +1404,8 @@ globalThis.CarryScan = (() => {
         const chest=kind==='Boat'?builtInChest(node,data.DataVersion):undefined;
         if(chest?.problem)notes.push(chest.problem);
         if (notes.length) warn('Check '+kind.toLowerCase()+' by hand');
-        hit({kind,title,...(chest?{chest}:{}),items:items.slice(0,32).map(x=>(x.at?'#'+x.at+' · ':'')+x.Count+' × '+itemName(x.id)),notes,review,count:items.length,area:zone,loc:pos,trail,path:label(path)});
+        hit({kind,title,...(chest?{chest}:{}),...(!modern?{slots:items.slice(0,32).map(x=>x.at||0)}:{}),
+          items:items.slice(0,32).map(x=>(modern&&x.at?'#'+x.at+' · ':'')+x.Count+' × '+itemName(x.id)),notes,review,count:items.length,area:zone,loc:pos,trail,path:label(path)});
       };
       const compass=sailingCompass(node,modern,versions.has(data.DataVersion));
       if(compass){
@@ -1440,7 +1443,9 @@ globalThis.CarryScan = (() => {
             if (!Number.isInteger(x.Slot) || x.Slot < -128 || x.Slot>127 || seen.has(n)) {
               if (!notes.includes('Check slot numbers')) notes.push('Check slot numbers');
             }
-            seen.add(n); items.push(x);
+            seen.add(n);
+            const at=n>=0 && x.Slot>=-128 && x.Slot<=127 && !unusual(x) ? n+1 : 0;
+            items.push({id:x.id,Count:x.Count,at});
           }
         }
         if (items.length && node.Count>1) notes.push('Stacked bindles with cargo');
@@ -1466,7 +1471,7 @@ globalThis.CarryScan = (() => {
             if (air(v)) return;
             if (!valid(v)) { if (!notes.includes('Invalid entry')) notes.push('Invalid entry'); return; }
             if (i===27) sail=itemName(v.id);
-            else items.push(v);
+            else items.push({id:v.id,Count:v.Count,at:i<27?i+1:0});
           });
         }
         if (attachment!==undefined && !air(attachment)) {
@@ -1549,6 +1554,7 @@ globalThis.CarryScan = (() => {
   }
   async function scan(files,progress,readFile) {
     const {selected,paths,ignored}=select(files);
+    let worldDataVersion,mixed=0;
     let version='',total=0,stacks=0,issues=0,read=0,roots=0,processed=0,players=0,boats=0,bags=0,loaded=0;
     let builtIn=0,chestStacks=0,checkBuiltIn=0,review=0,compasses=0,uncertainCompass=0;
     const hits=[], problems=[], referenced=new Set();
@@ -1580,8 +1586,23 @@ globalThis.CarryScan = (() => {
       const before=issues;
       await readFile(paths.get(path),(r,c)=>{
         count++; roots++;
-        if (path==='level.dat') version=versions.get(r?.Data?.DataVersion)||'';
-        inspect(r,path,c,hit,warn);
+        if (path==='level.dat') {
+          worldDataVersion=r?.Data?.DataVersion;
+          version=versions.get(worldDataVersion)||'';
+        }
+        // A version difference alone is normal. Identify only cargo-bearing
+        // records crossing the 1.20.5 item-format boundary, in either direction.
+        const saved=path==='level.dat'?worldDataVersion:r?.DataVersion;
+        const crosses=version && versions.has(saved) && (saved<3837)!==(worldDataVersion<3837);
+        let flagged=false;
+        inspect(r,path,c,rec=>{
+          if(crosses){
+            rec.bridge='Saved in '+versions.get(saved)+' · World '+version+' · Different item storage';
+            mixed++;
+            if(!flagged){warn(rec.bridge);flagged=true;}
+          }
+          hit(rec);
+        },warn);
       },warn,basename=>{
         referenced.add(prefix+basename);
         return paths.get(prefix+basename) || null;
@@ -1596,7 +1617,7 @@ globalThis.CarryScan = (() => {
       issue('Players','No players/data records. Check each player before moving this world.');
     if(selected.some(p=>p.startsWith('players/data/')) && selected.some(p=>p.startsWith('playerdata/')))
       issue('Players','Both player folders found. A player may appear twice.');
-    return {builtIn,chestStacks,checkBuiltIn,version,total,stacks,issues,read,roots,processed,players,boats,bags,loaded,review,compasses,uncertainCompass,hits,problems};
+    return {mixed,builtIn,chestStacks,checkBuiltIn,version,total,stacks,issues,read,roots,processed,players,boats,bags,loaded,review,compasses,uncertainCompass,hits,problems};
   }
   return {scan,inspect,select};
 })();
@@ -1631,12 +1652,14 @@ self.onmessage=async({data})=>{
   function tally() {
     $('remaining').textContent=records.filter(r=>r.done).length+' of '+records.length+' listed records checked';
   }
+  const contents=rec=>rec.items.map((text,i)=>rec.slots?.[i]?'#'+rec.slots[i]+' · '+text:text);
   function card(rec) {
     const node=document.createElement('article');
     const compass=rec.kind==='Compass';
-    const goods=compass?rec.target:rec.count ? (rec.review?'Readable entries only · ':'')+rec.items.join('  ·  ')+(rec.count>rec.items.length?'  ·  +'+(rec.count-rec.items.length)+' more':'')
+    const goods=compass?rec.target:rec.count ? (rec.review?'Readable entries only · ':'')+contents(rec).join('  ·  ')+(rec.count>rec.items.length?'  ·  +'+(rec.count-rec.items.length)+' more':'')
       : rec.review?'Contents unknown · leave this bindle alone':rec.notes.length ? 'Check contents by hand' : rec.kind==='Boat'?'No hold stacks found':'No stacks found';
     node.append(el('p',trail(rec),'kind'),el('h3',rec.title),el('p',rec.trail,'c-place'),el('p',rec.chest&&rec.title.includes(' hold')?'Attached hold · '+goods:goods,'c-goods'));
+    if(rec.bridge)node.append(el('p',rec.bridge,'c-warn'));
     if(rec.chest)node.append(el('p','Built-in chest · '+rec.chest.text,'c-goods'));
     if(compass) {
       node.classList.add('c-route');
@@ -1668,11 +1691,12 @@ self.onmessage=async({data})=>{
       if (filter==='pending' && r.done) return false;
       if (filter==='chest' && !r.chest) return false;
       if (filter==='Compass' && r.kind!=='Compass') return false;
-      if (filter==='notes' && !r.notes.length || filter==='Boat' && r.kind!=='Boat') return false;
+      if (filter==='bridge' && !r.bridge) return false;
+      if (filter==='notes' && !r.notes.length && !r.bridge || filter==='Boat' && r.kind!=='Boat') return false;
       if (filter==='review' && !r.review) return false;
       if (filter==='loaded' && (r.kind!=='Bindle' || !r.count || r.review)) return false;
       if (filter==='empty' && (r.kind!=='Bindle' || r.count || r.review)) return false;
-      return !q || [r.chest?'Built-in chest '+r.chest.text:'',r.title,r.trail,r.path,r.loc,r.area,r.target,r.tip,...r.items,...r.notes].join(' ').toLowerCase().includes(q);
+      return !q || [r.chest?'Built-in chest '+r.chest.text:'',r.title,r.trail,r.path,r.loc,r.area,r.target,r.tip,r.bridge,...contents(r),...r.notes].join(' ').toLowerCase().includes(q);
     });
     $('finds').replaceChildren(...matches.slice(0,limit).map(card));
     $('more').hidden=matches.length<=limit;
@@ -1685,6 +1709,9 @@ self.onmessage=async({data})=>{
     $('heading').textContent=(r.total ? [r.bags && quantity(r.bags,'bindle'),r.boats && quantity(r.boats,'boat'),r.compasses && r.compasses+' sailing compass'+(r.compasses===1?'':'es')].filter(Boolean).join(' · ')+' to check' : partial?'No finds in readable records':'No cargo tags found');
     $('stats').textContent=r.read+' of '+quantity(r.processed,'file')+' with readable data · '+quantity(r.loaded,'loaded bindle')+' · '+quantity(r.stacks,'readable cargo stack')+' · '+quantity(r.players,'player file');
     const caution=[];
+    if (r.mixed) {
+      caution.push(quantity(r.mixed,'record')+(r.mixed===1?' uses':' use')+' a different item format from the world. Select “Different item storage” to find the affected locations. Pause the upgrade. Check a copy of the pre-upgrade backup in its original game. Never downgrade the current world.');
+    }
     if(r.builtIn) {
       $('stats').textContent+=' · '+quantity(r.chestStacks,'stack')+' in built-in chests counted separately';
       caution.push('Check both inventories. A chest boat or raft has a built-in chest separate from any attached hold. Slot numbers start at 1 in each.');
@@ -1708,7 +1735,7 @@ self.onmessage=async({data})=>{
     $('report').scrollIntoView({block:'nearest'});
   }
   function busy(running) {
-    $('pick').hidden=$('demo').hidden=$('modern').hidden=$('voyage').hidden=$('holds').hidden=running;
+    $('pick').hidden=$('demo').hidden=$('modern').hidden=$('voyage').hidden=$('holds').hidden=$('bridge').hidden=running;
     $('cancel').hidden=!running;
     if (!running && job) { job.terminate(); job=null; }
   }
@@ -1745,7 +1772,7 @@ self.onmessage=async({data})=>{
   }
   $('offline').hidden=location.protocol==='file:';
   $('pick').disabled= !('webkitdirectory' in $('folder'));
-  $('demo').disabled=$('modern').disabled=$('voyage').disabled=$('holds').disabled=false;
+  $('demo').disabled=$('modern').disabled=$('voyage').disabled=$('holds').disabled=$('bridge').disabled=false;
   if ($('pick').disabled) $('status').textContent='Open this page in a desktop browser that supports folder selection.';
   $('pick').onclick=()=>$('folder').click();
   $('folder').onchange=()=>{
@@ -1753,7 +1780,9 @@ self.onmessage=async({data})=>{
     if (files.length) run(files,false);
   };
   function loadExample(id){
-    const example=JSON.parse($(id).textContent);
+    const example=JSON.parse($(id==='bridge'?'example-data':id).textContent);
+    // Two built-in synthetic examples only. Never combine user files.
+    if(id==='bridge')example['level.dat']=JSON.parse($('holds-example').textContent)['level.dat'];
     const files=Object.entries(example).map(([name,data])=>{
       const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
       return {path:'Example/'+name,file:new File([bytes],name.split('/').pop())};
@@ -1761,6 +1790,7 @@ self.onmessage=async({data})=>{
     run(files,true);
   }
   $('demo').onclick=()=>loadExample('example-data');
+  $('bridge').onclick=()=>loadExample('bridge');
   $('holds').onclick=()=>loadExample('holds-example');
   $('voyage').onclick=()=>loadExample('sailing-example');
   $('modern').onclick=()=>loadExample('component-example');

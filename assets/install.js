@@ -325,6 +325,16 @@
     const active = new Set(ids);
     const mods = [...active].filter(id => index.get(id)?.pairs);
     const warnings = [];
+    // A folder of ZIPs alone has no game or mod to identify the right bottle pack.
+    if (!mods.length && !data.games.includes(game)) {
+      const bottles = [...active].filter(id => data.extras[id]?.bottleRoutes);
+      if (bottles.length > 1) {
+        const names = bottles.map(id => '#' + id).join(', ');
+        warnings.push({id:bottles[0], text:'IDEAS bottle packs ' + names +
+          ' replace the same 31 item models. Enable only one bottle and dye ZIP for your Minecraft version.',
+          pick:null, present:false});
+      }
+    }
     for (const id of active) {
       const pack = data.extras[id];
       if (!pack?.games || !pack.companions) continue;
