@@ -511,6 +511,36 @@
       issues.push({id, loader:true, text:label + ' requires ' + platform + ' Loader ' + limit +
         '. Your export lists ' + loaderVersion + '.'});
     }
+    if (issues.some(w => w.mods)) {
+      // Loose files can identify one common loader even when one JAR lists two.
+      // A manifest's declared loader always takes precedence over that inference.
+      const jars = [...found].filter(id => index.get(id)?.pairs);
+      if (jars.length > 1) {
+        const {targets, choices, canPlan} = review(data, index, jars);
+        const target = pair || (targets.length === 1 ? targets[0] : null);
+        const compatible = canPlan && targets.includes(target);
+        if (!pair && !compatible) {
+          // Keep the diagnostics. No single library can establish a shared setup.
+          for (const warning of issues) {
+            delete warning.pick;
+            warning.present = false;
+          }
+        } else if (compatible && data.shared[target] && jars.every(id => data.builds[id]) &&
+            ![...found].some(id => data.serverFiles.items[id]?.type === 'hud')) {
+          const selected = pair ? plan : resolve(data, target, choices);
+          const shared = data.shared[target];
+          if (selected?.unified && selected.libraries.includes(shared) &&
+              jars.every(id => selected.mods.some(mod => mod.id === id))) {
+            for (const warning of issues) {
+              if (!warning.mods?.every(id => data.apiRules[id]?.name === 'Fabric API')) continue;
+              warning.pick = shared;
+              warning.present = found.has(shared);
+              warning.sharedTarget = target;
+            }
+          }
+        }
+      }
+    }
     return issues;
   }
 
@@ -2100,7 +2130,7 @@
   }
 
   function showApiIssues(parent, issues) {
-    for (const {id, text, pick, present, loader, mods} of issues) {
+    for (const {id, text, pick, present, loader, mods, sharedTarget} of issues) {
       const note = node(parent, 'p', text, 'warning');
       note.dataset.apiConflict = id;
       if (mods?.some(mod => mod === 9127722 || mod === 9127724)) note.dataset.apiWarning = '';
@@ -2110,6 +2140,7 @@
         continue;
       }
       const lib = data.libraries[pick];
+      if (sharedTarget) note.append(' For ' + sharedTarget.split('|').reverse().join(' ') + ', use one shared API file.');
       note.append(present ? ' Keep the matching file you already selected, ' : ' Matching file · ');
       link(note, lib.name + ' · #' + pick, lib.details);
       note.append('.');
