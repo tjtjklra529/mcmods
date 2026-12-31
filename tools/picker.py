@@ -186,25 +186,32 @@ def choices(projects, index, env, install):
                         extra = install["extras"][marks]
                         assert [extra["name"],extra["url"]] in extras
                         item["toolMarksGuide"] = extra["toolMarksGuide"]
-                        item["optionalHint"] += " Tool Marks adds 133 tool and weapon icons and explains mining levels in English."
+                        item["optionalHint"] += " Tool Marks adds 133 tool and weapon icons and shows required mining levels in English."
                     if deep := file.get("deepClustersPackId"):
                         extra=install["extras"][deep]
                         assert [extra["name"],extra["url"]] in extras
                         item["clusterGuide"]=extra["clusterRoutes"][str(file["id"])]
                         item["optionalHint"]=("Cut Blocks changes 49 storage blocks, slabs, stairs and walls. Ore Shapes covers 75 Overworld ores. "
-                                              "Tool Marks adds 133 tool and weapon icons and explains mining levels in English. "
+                                              "Tool Marks adds 133 tool and weapon icons and shows required mining levels in English. "
                                               "Deep Clusters changes four Nether and End ores. Enable any combination above the mod in Resource Packs. "
                                               "If you also use an exported cluster pack, put the one you prefer higher. In-game appearance is untested.")
                     if lens := file.get("optionalLensReadingsPackId"):
                         extra = install["extras"][lens]
                         assert [extra["name"],extra["url"]] in extras
                         item["lensReadingsGuide"] = extra["lensReadingsGuide"]
-                        item["optionalHint"] += " Lens Readings clarifies scan messages in English (US)."
+                        item["optionalHint"] += " Lens Readings adds an English (US) pickaxe tier chart for all 21 materials to the Miner’s Field Guide and shortens scan messages."
                     if bottles := file.get("optionalVanillaItemsPackId"):
                         extra = install["extras"][bottles]
                         assert [extra["name"],extra["url"]] in extras
                         item["bottleGuide"] = extra["bottleRoutes"][str(file["id"])]
-                        item["optionalHint"] = extra["hint"]
+                        item["bottlePack"] = [extra["name"],extra["url"]]
+                        assert extras.count(item["bottlePack"])==1
+                        item["bottleNote"] = {
+                            10758986:"For 1.19.2 use 0.0.2. Disable 0.0.1 and Colored Water Names. In-game appearance is untested.",
+                            10716734:"Use only the Legacy ZIP for these items. CurseForge lists 1.21.1. Checked offline only.",
+                            10715774:"Use one bottle pack. CurseForge lists 26.2. Checked offline only."
+                        }[bottles]
+                        item["optionalHint"] = ""
                         if water_id := file.get("optionalWaterNamesPackId"):
                             if file["id"] in install["extras"][water_id]["staticIds"]:
                                 item["optionalHint"] += " Colored Water Names matches 24 missing English block names in this file. Checked offline."

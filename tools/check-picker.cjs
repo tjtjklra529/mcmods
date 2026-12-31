@@ -86,6 +86,25 @@ function checkExtras(file, game, loader) {
     expected.push([pack.name,pack.downloadUrl]);packs.add(pack.id);
   }
   const details = dialog.querySelector('details.pick-optional');
+  const mainArt = dialog.querySelector('.pick-art');
+  assert.equal(!!mainArt,!!file.optionalVanillaItemsPackId);
+  if (mainArt) {
+    const zip = files.get(file.optionalVanillaItemsPackId);
+    const button = mainArt.querySelector('.pick-extras a');
+    assert(!button.closest('details,[hidden]'));
+    assert.equal(button.href,zip.downloadUrl);
+    assert.equal(button.title,zip.name);
+    assert.match(button.textContent,/Vanilla bottles and dyes.*ZIP/);
+    const guide = mainArt.querySelector('.pick-bottles a');
+    assert.equal(guide.href,install.extras[zip.id].bottleRoutes[file.id]);
+    assert([guide,button].every(a=>a.target==='_blank' && a.relList.contains('noopener') && a.relList.contains('noreferrer')));
+    assert.equal(dialog.querySelectorAll('a[href="'+button.href+'"]').length,1);
+    const at = expected.findIndex(([title,url])=>title===zip.name && url===zip.downloadUrl);
+    assert(at>=0);
+    expected.splice(at,1);
+    optionalLinks++;
+    if (!expected.length) optionalChoices++;
+  }
   assert.equal(!!details,expected.length>0);
   if (details) {
     assert(!details.open);
@@ -171,11 +190,6 @@ function checkExtras(file, game, loader) {
     if (file.optionalStoragePackId) {
       const guide = shown.pop();
       assert.equal(guide.href,install.extras[file.optionalStoragePackId].storageGuide);
-      assert.equal(guide.target,'_blank');
-    }
-    if (file.optionalVanillaItemsPackId) {
-      const guide = shown.pop();
-      assert.equal(guide.href,install.extras[file.optionalVanillaItemsPackId].bottleRoutes[file.id]);
       assert.equal(guide.target,'_blank');
     }
     if (file.fireboxDoorsPackId) {

@@ -118,6 +118,25 @@
       ? 'Install one copy of Core with this add-on. If you have Grand Workshop Complete, skip both.'
       : 'Open the links above for any required files you still need.';
   }
+  function showBottlePack(file) {
+    const row = document.createElement('section');
+    row.className = 'pick-art';
+    row.setAttribute('aria-label', 'Optional IDEAS artwork');
+    const [title, url] = file.bottlePack;
+    const links = linkList([[title,url]], 'pick-extras');
+    const choice = links.querySelector('a');
+    choice.title = title;
+    choice.textContent = 'Vanilla bottles and dyes · ZIP';
+    const guide = linkList([['Setup & colors',file.bottleGuide]], 'pick-bottles');
+    const info = document.createElement('p');
+    info.textContent = 'Optional. Enable the ZIP above IDEAS in Options → Resource Packs.';
+    const scope = document.createElement('p');
+    scope.textContent = file.bottleNote;
+    row.append(links, info, scope, guide);
+    extras.append(row);
+  }
+
+
   function showExtras(file) {
     if (file.server) {
       one.textContent = 'Download client ZIP';
@@ -128,6 +147,7 @@
       one.after(server);
       tip.textContent = 'Choose the client ZIP to import in CurseForge or the server ZIP to host a game.';
     }
+    if (file.bottlePack) showBottlePack(file);
     for (const info of file.dataPacks || []) {
       const details = document.createElement('details'), summary = document.createElement('summary');
       const help = document.createElement('p');
@@ -139,16 +159,19 @@
       details.append(summary, help, linkList(links, 'pick-world-links'));
       extras.append(details);
     }
-    if (file.optional?.length) {
+    const remaining = file.bottlePack
+      ? file.optional.filter(([,url]) => url !== file.bottlePack[1])
+      : file.optional;
+    if (remaining?.length) {
       const details = document.createElement('details');
       details.className = 'pick-optional';
       const summary = document.createElement('summary');
-      summary.textContent = file.optional.length === 1 ? 'Optional resource pack' :
-        'Optional resource packs (' + file.optional.length + ')';
+      summary.textContent = remaining.length === 1 ? 'Optional resource pack' :
+        'Optional resource packs (' + remaining.length + ')';
       const help = document.createElement('p');
       help.textContent = 'Put the ZIP in your client’s resourcepacks folder and enable it in Options.';
       if (file.optionalHint) help.textContent += ' ' + file.optionalHint;
-      const packs=linkList(file.optional, 'pick-extras');
+      const packs=linkList(remaining, 'pick-extras');
       details.append(summary, packs, help);
       if (file.porterGuide) {
         const compare=linkList([['Compare Porter kit artwork',file.porterGuide]],'pick-porter');
@@ -182,16 +205,13 @@
         details.append(linkList([['See the blocks and count materials',file.storageGuide]], 'pick-storage'));
       }
       if (file.toolMarksGuide) {
-        details.append(linkList([['See tool and weapon icons',file.toolMarksGuide]], 'pick-tool-marks'));
+        details.append(linkList([['Compare tool icons and mining requirements',file.toolMarksGuide]], 'pick-tool-marks'));
       }
       if (file.clusterGuide) {
         details.append(linkList([['Compare Nether and End ores',file.clusterGuide]], 'pick-clusters'));
       }
       if (file.lensReadingsGuide) {
         details.append(linkList([['Plot a Lens signal',file.lensReadingsGuide]], 'pick-lens-readings'));
-      }
-      if (file.bottleGuide) {
-        details.append(linkList([['Bottles and dyes for this file',file.bottleGuide]], 'pick-bottles'));
       }
       if (file.fireboxGuide) {
         details.append(linkList([['Firebox Doors setup for this file',file.fireboxGuide]], 'pick-firebox'));

@@ -127,3 +127,22 @@ body:has(#download-picker[open]) { overflow:hidden; }
   #download-picker .pick-files { padding:.65rem; }
   .pick-close,.pick-track button { width:2.75rem; height:2.75rem; }
 }
+
+/* Keep the matched client artwork separate from world data packs. */
+.pick-art {
+  display:grid; grid-template-columns:1fr auto; align-items:center;
+  gap:.22rem .65rem; padding:.7rem .85rem;
+  background:var(--tint); border-left:.23rem solid var(--forest);
+  border-radius:.25rem; overflow-wrap:anywhere;
+}
+.pick-art p { margin:0; grid-column:1/-1; font-size:.86rem; line-height:1.45; }
+.pick-art p + p { color:var(--muted); font-size:.81rem; }
+.pick-art ul { margin:0; padding:0; list-style:none; }
+.pick-art .pick-bottles { grid-column:2; grid-row:1; font-size:.82rem; }
+.pick-art a { display:inline-block; padding:.22rem 0; color:var(--forest); text-underline-offset:.18em; }
+.pick-art .pick-extras a { font-weight:750; font-size:.95rem; }
+@media (max-width:31rem) {
+  .pick-art { grid-template-columns:minmax(0,1fr); }
+  .pick-art .pick-bottles { grid-column:1; grid-row:auto; }
+}
+

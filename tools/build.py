@@ -2922,11 +2922,11 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         _, lens = file_index[lens_id]
         assert lens["lensReadings"] and f["id"] in [lens["parentId"], *lens["compatibleModFileIds"]]
         assert [games[0],loaders[0]] in lens["staticPlatforms"]
-        pack_link += (f'<p><a href="{url(lens["downloadUrl"])}">Lens Readings</a> · Optional English scan messages. '
+        pack_link += (f'<p><a href="{url(lens["downloadUrl"])}">Lens Readings</a> · Optional English scan messages and a pickaxe tier chart for all 21 materials. '
                       f'<a href="{WIKI}/mods/more-ores-more-fun/?mc=1.20.1&amp;loader={loaders[0]}#lens-map">Plot a Lens signal</a></p>')
     if f.get("lensReadings"):
         compatibility = ""
-        pack_link += ('<p>Lens Readings clarifies the Prospector’s Lens messages in English (US). '
+        pack_link += ('<p>Lens Readings shortens the Prospector’s Lens messages in English (US). In the Miner’s Field Guide, open Specialist Tools and turn past the four abilities for a pickaxe tier chart for all 21 materials. '
                       'Enable this optional client ZIP above the mod in Resource Packs. '
                       'Checked offline against the Fabric and Quilt files for 1.20.1. In-game display is untested. '
                       f'<a href="{WIKI}/mods/more-ores-more-fun/#lens-map">Plot a Lens signal</a></p>')
@@ -2934,11 +2934,11 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         _, art = file_index[marks_id]
         assert art["toolMarks"] and f["id"] in [art["parentId"], *art["compatibleModFileIds"]]
         assert [games[0],loaders[0]] in art["staticPlatforms"]
-        pack_link += (f'<p><a href="{url(art["downloadUrl"])}">Tool Marks</a> · Optional icons for 133 tools and weapons. '
+        pack_link += (f'<p><a href="{url(art["downloadUrl"])}">Tool Marks</a> · Optional icons for 133 tools and weapons, plus clearer mining requirements in English. '
                       f'<a href="{WIKI}/mods/more-ores-more-fun/?mc=1.20.1&amp;loader={loaders[0]}#tool-marks">See the icons and mining levels</a></p>')
     if f.get("toolMarks"):
         compatibility = ""
-        pack_link += ('<p>New 16×16 icons for 84 tools, 21 swords and 28 daggers. English tooltips, sample reports and the field guide use mining levels. '
+        pack_link += ('<p>New 16×16 icons for 84 tools, 21 swords and 28 daggers. English tooltips show required mining levels. Sample reports and the field guide use those same levels. '
                       'Enable this optional client ZIP above the mod in Resource Packs. It works alongside Ore Shapes and Cut Blocks. '
                       'Checked offline against the Fabric and Quilt files for 1.20.1. In-game appearance is untested. '
                       f'<a href="{WIKI}/mods/more-ores-more-fun/#tool-marks">See the icons and mining levels</a></p>')
