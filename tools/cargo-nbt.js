@@ -6,6 +6,9 @@
   // Keep the distinction between an empty list of compounds and a numeric
   // array, even when both decode to []. Weak sets live only in this worker.
   const nonStackLists = new WeakSet(), unusualStackFields = new WeakSet();
+  const wrongTypes = new WeakSet();
+  const routeFields={__proto__:null, cq_compass:1,cq_had_tracker:1,cq_tracked:1,cq_position:4,
+    cq_dimension:8,cq_original_lodestone:10,LodestoneDimension:8,LodestoneTracked:1,LodestonePos:10,X:3,Y:3,Z:3};
   const utf8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
   class Invalid extends Error {}
   function check(condition, message = 'Malformed or truncated NBT.') {
@@ -93,7 +96,11 @@
             const key = text();
             check(!Object.hasOwn(obj, key), 'Duplicate NBT field.');
             if (((key === 'Slot' || key === 'Count') && inner !== 1) || ((key === 'count' || key === 'slot') && inner !== 3)) unusualStackFields.add(obj);
-            obj[key] = read(inner, depth + 1);
+            if (routeFields[key] && routeFields[key]!==inner) wrongTypes.add(obj);
+            if (key==='cq_position' && inner===4) {
+              check(depth+1<=128 && --left>=0 && --budget.tags>=0, 'NBT field limit reached.');
+              obj[key] = view.getBigInt64(take(8));
+            } else obj[key] = read(inner, depth + 1);
           }
         }
         case 7:
@@ -351,6 +358,7 @@
   globalThis.CarryNBT = Object.freeze({
     readFile,
     isStackList: value => Array.isArray(value) && !nonStackLists.has(value),
+    badCompassTypes: value => wrongTypes.has(value),
     unusualStackFields: value => unusualStackFields.has(value)
   });
 })();

@@ -35,7 +35,7 @@
 .c-goods { margin: .75rem 0; font-size: 1rem; }
 #more { margin-top: 1rem; }
 .c-tasks { padding-top: 1.35rem; }
-.c-tasks ol { display: grid; gap: 1.6rem; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 1.6rem 0; padding: 0; list-style: none; counter-reset: step; }
+.c-tasks ol { display: grid; gap: 1.6rem; grid-template-columns: repeat(2,minmax(0,1fr)); margin: 1.6rem 0; padding: 0; list-style: none; counter-reset: step; }
 .c-tasks li { padding-top: .9rem; border-top: 1px solid var(--rule); counter-increment: step; }
 .c-tasks b { display: block; font-size: 1.1rem; margin-bottom: .35rem; }
 .c-tasks b::before { content: counter(step,decimal-leading-zero) '  '; color: var(--copper); margin-right: .4rem; }
@@ -58,3 +58,6 @@
 #browse .c-mark { display: inline-flex; align-items: center; cursor: pointer; margin-top: .75rem; min-height: 2.45rem; width: auto; }
 #browse .c-mark input { margin: 0; padding: 0; width: 1.17rem; height: 1.17rem; min-height: 0; accent-color: var(--forest); flex: none; }
 #finds article:has(input:checked) { background: var(--tint); }
+
+#finds .c-route .c-goods { background:var(--tint);padding:.7rem;border-left:3px solid var(--forest);font-variant-numeric:tabular-nums;font-weight:650; }
+#finds .c-route .kind::before { content:"Found in "; }

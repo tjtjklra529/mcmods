@@ -4,7 +4,7 @@
     <div>
       <p class="kind">Carry &amp; Quarry · Java Edition</p>
       <h1>Find your cargo</h1>
-      <p class="c-sub">Find your bindles, boat holds and sails before an upgrade. Check where you left each stack and spot bags that need a closer look.</p>
+      <p class="c-sub">Locate bindles, boat holds and sails before an upgrade. Check uncertain bags and look up saved lodestones on sailing compasses.</p>
     </div>
     <div class="c-choice">
       <h2>Check a backup</h2>
@@ -14,6 +14,7 @@
         <button id="pick" type="button" disabled>Choose world folder</button>
         <button id="demo" type="button" disabled>Try 1.20.4</button>
         <button id="modern" type="button" disabled>Try 26.3</button>
+        <button id="voyage" type="button" disabled>Try sailing compasses</button>
         <button id="cancel" type="button" hidden>Stop check</button>
       </div>
       <p class="c-quiet">For 14 Java versions from 1.19.2 to 26.3. The 26.3 example includes a bag with two storage formats.</p>
@@ -39,7 +40,7 @@
     <details id="issues" hidden><summary id="issue-title"></summary><ul id="errors"></ul></details>
     <div id="browse" hidden>
       <div class="c-row">
-        <label>Show <select id="filter"><option value="all">All records</option><option value="pending">Still to check</option><option value="review">Uncertain bindles</option><option value="loaded">Loaded bindles</option><option value="empty">Bindles without stacks</option><option value="Boat">Boat gear</option><option value="notes">Check by hand</option></select></label>
+        <label>Show <select id="filter"><option value="all">All records</option><option value="pending">Still to check</option><option value="review">Uncertain bindles</option><option value="loaded">Loaded bindles</option><option value="empty">Bindles without stacks</option><option value="Boat">Boat gear</option><option value="Compass">Sailing compasses</option><option value="notes">Check by hand</option></select></label>
         <label>Find <input id="query" type="search" autocomplete="off" placeholder="Item, place or player ID"></label>
       </div>
       <div class="c-row c-progress">
@@ -56,6 +57,7 @@
     <ol>
       <li><b>Unload in the old version</b>Resolve any warnings first. On a copy, move stacks into ordinary chests. Check your offhand, Ender chest and boxes stored inside other boxes.</li>
       <li><b>Bring the boat gear ashore</b>Recover the sail first. Empty the attached hold, then remove the crate. Check a chest boat’s own inventory separately.</li>
+      <li><b>Check your compass</b>On a copy in the original version, leave the boat and keep the compass in your player inventory. Verify the lodestone in its own dimension before you upgrade. <a href="https://wiki.mcmods.esmp.app/mods/carry-quarry/#rig-a-boat-and-work-a-dock">Sailing guide</a></li>
       <li><b>Test a copy</b>Keep your original backup. Upgrade a copy of the unloaded world, restart it and compare chest contents before you keep playing.</li>
     </ol>
     <details>
@@ -66,10 +68,12 @@
     <details>
       <summary>What can the checker miss?</summary>
       <p>It reads player inventories, block entities and entities in standard Java world folders, including the Nether, End and custom dimensions. It checks the old storage tags and the newer container components, including the offhand and the 26.x players/data folder. Other mods’ private storage, missing chunks, backups and already converted items can escape the check. It cannot restore lost cargo.</p>
+      <p>Only compasses with Carry &amp; Quarry navigation data are listed. The saved target can differ from the route to a shipwreck or monument. An old target can remain in the item even if the needle stopped pointing there. This check can’t tell whether the lodestone still exists. Keep coordinates private on shared worlds.</p>
       <p>The same player can appear in level.dat and playerdata or in two player folders after an upgrade. Coordinates for a player refer to their last saved location, even for an Ender chest. Slots start at 1. In newer records, #6 means the sixth slot inside a hold or bag. A record counts each stack once, regardless of how many items it holds. Check other players’ gear with them before moving a shared world.</p>
       <p>Large worlds take longer. The checker processes one file at a time and flags unreadable data. It lists up to 2,000 finds, 32 stacks per record and 40 example warnings. Always check in game.</p>
     </details>
     <p><a href="/projects/carry-quarry/">Find your Carry &amp; Quarry version</a> · <a href="/quarry/">Look up a recipe</a> · <a href="https://wiki.mcmods.esmp.app/mods/carry-quarry/#bindle-calculator">Plan your storage</a></p>
   </section>
 </article>
+<script type="application/json" id="sailing-example">@@VOYAGE@@</script>
 <script type="application/json" id="component-example">@@EXAMPLE@@</script>

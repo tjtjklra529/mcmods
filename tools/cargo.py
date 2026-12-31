@@ -12,6 +12,9 @@ def build(plan, index, site):
     modern=read('tools/cargo-modern.json').strip()
     if hashlib.sha256(modern.encode()).hexdigest()!='e97f49abbce18932cb386c6d55031308688e9c971d6c404b2ab3cd83587a4647':
         raise ValueError('Check the artificial component example.')
+    voyage=read('tools/cargo-voyage.json').strip()
+    if hashlib.sha256(voyage.encode()).hexdigest()!='1e3e5ce8b11e9c0269ea12af63ecd3041d420fa3faa729bb1e4d5f31fa905196':
+        raise ValueError('Check the synthetic sailing example.')
     sample=read('tools/cargo-sample.json')
     if hashlib.sha256(sample.encode()).hexdigest()!='6143e527684f653ad76054bd341018aa7f1333a20eb06df30c5c547be9f612a8':
         raise ValueError('Use only the four synthetic example records.')
@@ -31,5 +34,5 @@ self.onmessage=async({data})=>{
 };
 """
     return offline['build_page'](site,'cargo','Find your cargo · Carry & Quarry',
-        'Check bindles, boat holds and sails in a local Java world backup. Compare older tags and modern component storage before you upgrade.',
-        read('tools/cargo.html').replace('@@EXAMPLE@@',modern),code,read('tools/cargo-ui.js'),sample)
+        'Check bindles, boat gear and sailing compasses in a local Java world backup. Compare older tags and modern component storage before you upgrade.',
+        read('tools/cargo.html').replace('@@EXAMPLE@@',modern).replace('@@VOYAGE@@',voyage),code,read('tools/cargo-ui.js'),sample)

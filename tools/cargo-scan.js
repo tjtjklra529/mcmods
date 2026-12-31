@@ -124,6 +124,74 @@ globalThis.CarryScan = (() => {
     const xyz = Array.isArray(node.Pos) ? node.Pos : [node.x,node.y,node.z];
     return xyz.length===3 && xyz.every(Number.isFinite) ? xyz.map(Math.floor).join(', ') : loc;
   }
+  // A boat route replaces the active lodestone. Read only the original
+  // target saved by Carry & Quarry, never the temporary navigation marker.
+  const cqKeys=['cq_compass','cq_original_lodestone','cq_had_tracker','cq_dimension','cq_position','cq_tracked'];
+  const hasRoute=o=>obj(o) && cqKeys.some(k=>has(o,k));
+  const typed=o=>obj(o) && !globalThis.CarryNBT?.badCompassTypes?.(o);
+  const flag=x=>x===0 || x===1;
+  const dimOK=s=>typeof s==='string' && s.length<=120 && /^[a-z0-9_.-]+:[a-z0-9_./-]+$/.test(s)
+    && !s.includes('..') && !s.includes('//') && !s.endsWith('/');
+  const place=(dim,x,y,z,track)=>{
+    if(!dimOK(dim) || ![x,y,z].every(Number.isInteger) || x < -30000000 || x >= 30000000 ||
+       z < -30000000 || z >= 30000000 || y < -2048 || y > 2047 || !flag(track))return '';
+    return dimension(dim)+' · X '+x+' · Y '+y+' · Z '+z+(track?'':' · tracking off');
+  };
+  function oldPlace(tag){
+    if(!typed(tag) || !typed(tag.LodestonePos))return '';
+    const p=tag.LodestonePos;
+    return place(tag.LodestoneDimension,p.X,p.Y,p.Z,has(tag,'LodestoneTracked')?tag.LodestoneTracked:1);
+  }
+  function newPlace(tag){
+    const p=tag.cq_position;
+    if(tag.cq_had_tracker!==1 || typeof p!=='bigint' || BigInt.asIntN(64,p)!==p)return '';
+    // BlockPos uses 26 signed bits for X, 26 for Z and 12 for Y.
+    return place(tag.cq_dimension,Number(p>>38n),Number(BigInt.asIntN(12,p)),
+      Number(BigInt.asIntN(26,p>>12n)),tag.cq_tracked);
+  }
+  function sailingCompass(node, modern, known){
+    if(node.id!=='minecraft:compass')return;
+    const c=node.components;
+    const tags=[node.tag,c?.['minecraft:custom_data'],c?.custom_data].filter(hasRoute);
+    if(!tags.length)return;
+    const one=tags.length===1,t=tags[0];
+    const old=has(t,'cq_original_lodestone');
+    const fresh=cqKeys.slice(2).some(k=>has(t,k));
+    const marker=has(t,'cq_compass'),active=t.cq_compass===1;
+    const onTag=t===node.tag;
+    const broken=!one || !typed(t) || !known || (marker && !active) ||
+      onTag===modern || (has(node,'tag') && has(node,'components')) ||
+      (obj(c) && has(c,'custom_data') && has(c,'minecraft:custom_data')) ||
+      !(onTag ? valid(node) && !unusual(node) : stack(node));
+    const unknown='No reliable original target. Check an earlier backup.';
+    const verify='Keep an untouched backup. Compare the same slot in the original game before sailing again.';
+    const result=(title,target,tip,problem=false)=>({title,target,tip,problem});
+    if(broken)return result('Sailing compass · Check data',unknown,verify,true);
+    if(old){
+      const backup=t.cq_original_lodestone;
+      const empty=typed(backup) && Object.keys(backup).length===0;
+      const xyz=oldPlace(backup);
+      const what=xyz?'Older lodestone · '+xyz:empty?'The older backup holds no lodestone.':unknown;
+      if(fresh)return result('Sailing compass · Two formats',what,
+        'Two sets of sailing data remain. Compare an earlier copy before trusting either destination.',true);
+      if(!empty && !xyz)return result('Sailing compass · Incomplete backup',unknown,verify,true);
+      if(!onTag || !active)return result('Sailing compass · Older backup',what,
+        'An upgrade can leave this backup behind. Check the original version before moving on.',true);
+      return result('Sailing compass · Before an upgrade',what,
+        'On a copy in the old version, take it ashore in your inventory and check it before upgrading.');
+    }
+    if(!modern || !active)return result('Sailing compass · Incomplete data',unknown,verify,true);
+    if(!fresh)return result('Sailing compass · Ordinary',
+      'No original tracker recorded.','Take it ashore in your inventory and check it in game.');
+    if(t.cq_had_tracker===1 && flag(t.cq_tracked) && !has(t,'cq_dimension') && !has(t,'cq_position'))
+      return result('Sailing compass · No destination','The previous tracker had no saved position.',
+        'Check the compass and lodestone in a world copy.');
+    const xyz=newPlace(t);
+    if(!xyz)return result('Sailing compass · Incomplete backup',unknown,verify,true);
+    return result('Sailing compass · Saved target','Saved lodestone · '+xyz,
+      'Check the lodestone in its own dimension. The coordinates cannot confirm it still exists.');
+  }
+
   function inspect(root, path, chunk, hit, warn) {
     if (!obj(root)) return warn('Missing compound at the root');
     const data = path==='level.dat' ? root.Data : root;
@@ -141,6 +209,14 @@ globalThis.CarryScan = (() => {
         if (notes.length) warn('Check '+kind.toLowerCase()+' by hand');
         hit({kind,title,items:items.slice(0,32).map(x=>(x.at?'#'+x.at+' · ':'')+x.Count+' × '+itemName(x.id)),notes,review,count:items.length,area:zone,loc:pos,trail,path:label(path)});
       };
+      const compass=sailingCompass(node,modern,versions.has(data.DataVersion));
+      if(compass){
+        // Keep navigation sightings separate from boat and bindle stack totals.
+        if(compass.problem)warn('Check sailing compass by hand');
+        hit({kind:'Compass',title:compass.title,target:compass.target,tip:compass.tip,
+          notes:compass.problem?['Compare an older world copy']:[],review:false,count:0,items:[],
+          area:zone,loc:pos,trail,path:label(path)});
+      }
       if(node.id==='carryandquarry:bindle' && (modern || (!has(node,'Count')&&(has(node,'count')||has(node,'components'))))){
         modernBag(node,add,modern && versions.has(data.DataVersion));
       }else if (node.id==='carryandquarry:bindle') {
@@ -279,7 +355,7 @@ globalThis.CarryScan = (() => {
   async function scan(files,progress,readFile) {
     const {selected,paths,ignored}=select(files);
     let version='',total=0,stacks=0,issues=0,read=0,roots=0,processed=0,players=0,boats=0,bags=0,loaded=0;
-    let review=0;
+    let review=0,compasses=0,uncertainCompass=0;
     const hits=[], problems=[], referenced=new Set();
     function issue(path,message) {
       issues++;
@@ -290,7 +366,8 @@ globalThis.CarryScan = (() => {
     if (!selected.some(p=>p.startsWith('entities/')||p.startsWith('dimensions/minecraft/overworld/entities/'))) issue('Overworld','No entity files. Check boats in game');
     const hit = rec=>{
       total++; stacks+=rec.count;
-      if (rec.kind==='Boat') boats++; else { bags++; if(rec.review) review++; else if(rec.items.length) loaded++; }
+      if (rec.kind==='Compass') {compasses++; if (rec.notes.length) uncertainCompass++;}
+      else if (rec.kind==='Boat') boats++; else { bags++; if(rec.review) review++; else if(rec.items.length) loaded++; }
       if (hits.length<2000) {
         rec.trail=rec.trail.slice(0,640); hits.push(rec);
       }
@@ -321,7 +398,7 @@ globalThis.CarryScan = (() => {
       issue('Players','No players/data records. Check each player before moving this world.');
     if(selected.some(p=>p.startsWith('players/data/')) && selected.some(p=>p.startsWith('playerdata/')))
       issue('Players','Both player folders found. A player may appear twice.');
-    return {version,total,stacks,issues,read,roots,processed,players,boats,bags,loaded,review,hits,problems};
+    return {version,total,stacks,issues,read,roots,processed,players,boats,bags,loaded,review,compasses,uncertainCompass,hits,problems};
   }
   return {scan,inspect,select};
 })();

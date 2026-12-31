@@ -11,10 +11,15 @@
   }
   function card(rec) {
     const node=document.createElement('article');
-    const goods=rec.count ? (rec.review?'Readable entries only · ':'')+rec.items.join('  ·  ')+(rec.count>rec.items.length?'  ·  +'+(rec.count-rec.items.length)+' more':'')
+    const compass=rec.kind==='Compass';
+    const goods=compass?rec.target:rec.count ? (rec.review?'Readable entries only · ':'')+rec.items.join('  ·  ')+(rec.count>rec.items.length?'  ·  +'+(rec.count-rec.items.length)+' more':'')
       : rec.review?'Contents unknown · leave this bindle alone':rec.notes.length ? 'Check contents by hand' : rec.kind==='Boat'?'No hold stacks found':'No stacks found';
     node.append(el('p',trail(rec),'kind'),el('h3',rec.title),el('p',rec.trail,'c-place'),el('p',goods,'c-goods'));
-    if (rec.notes.length) node.append(el('p',rec.notes.join(' · '),'c-warn'));
+    if(compass) {
+      node.classList.add('c-route');
+      node.append(el('p',rec.tip,rec.notes.length?'c-warn':'c-hint'));
+    }
+    else if (rec.notes.length) node.append(el('p',rec.notes.join(' · '),'c-warn'));
     node.append(el('p',rec.path,'c-origin'));
     const mark=el('label','','c-mark');
     const box=document.createElement('input');
@@ -38,11 +43,12 @@
     const filter=$('filter').value, q=$('query').value.toLowerCase().trim();
     const matches=records.filter(r=>{
       if (filter==='pending' && r.done) return false;
+      if (filter==='Compass' && r.kind!=='Compass') return false;
       if (filter==='notes' && !r.notes.length || filter==='Boat' && r.kind!=='Boat') return false;
       if (filter==='review' && !r.review) return false;
       if (filter==='loaded' && (r.kind!=='Bindle' || !r.count || r.review)) return false;
       if (filter==='empty' && (r.kind!=='Bindle' || r.count || r.review)) return false;
-      return !q || [r.title,r.trail,r.path,r.loc,r.area,...r.items,...r.notes].join(' ').toLowerCase().includes(q);
+      return !q || [r.title,r.trail,r.path,r.loc,r.area,r.target,r.tip,...r.items,...r.notes].join(' ').toLowerCase().includes(q);
     });
     $('finds').replaceChildren(...matches.slice(0,limit).map(card));
     $('more').hidden=matches.length<=limit;
@@ -52,9 +58,11 @@
     records=r.hits; tally();
     const partial = r.issues>0 || r.total>records.length;
     $('source').textContent=[example?'Example world':'World copy',r.version?'Java '+r.version:'Version unverified',partial?'Partial check':''].filter(Boolean).join(' · ');
-    $('heading').textContent=(r.total ? [r.bags && quantity(r.bags,'bindle'),r.boats && quantity(r.boats,'boat')].filter(Boolean).join(' and ')+' to check' : partial?'No finds in readable records':'No cargo tags found');
+    $('heading').textContent=(r.total ? [r.bags && quantity(r.bags,'bindle'),r.boats && quantity(r.boats,'boat'),r.compasses && r.compasses+' sailing compass'+(r.compasses===1?'':'es')].filter(Boolean).join(' · ')+' to check' : partial?'No finds in readable records':'No cargo tags found');
     $('stats').textContent=r.read+' of '+quantity(r.processed,'file')+' with readable data · '+quantity(r.loaded,'loaded bindle')+' · '+quantity(r.stacks,'readable cargo stack')+' · '+quantity(r.players,'player file');
     const caution=[];
+    if (r.compasses) caution.push('Check the saved destination on each sailing compass. The location above its name is where the record was found.');
+    if (r.uncertainCompass) caution.push('Pause the upgrade. Compare flagged compasses with the same slots in an earlier backup.');
     $('recovery').open=!!r.review;
     if (r.review) caution.push(quantity(r.review,'bindle')+' with uncertain contents. Pause the upgrade and leave these bindles untouched.');
     if (r.issues) caution.push('Some data needs a manual check.');
@@ -71,7 +79,7 @@
     $('report').scrollIntoView({block:'nearest'});
   }
   function busy(running) {
-    $('pick').hidden=$('demo').hidden=$('modern').hidden=running;
+    $('pick').hidden=$('demo').hidden=$('modern').hidden=$('voyage').hidden=running;
     $('cancel').hidden=!running;
     if (!running && job) { job.terminate(); job=null; }
   }
@@ -108,7 +116,7 @@
   }
   $('offline').hidden=location.protocol==='file:';
   $('pick').disabled= !('webkitdirectory' in $('folder'));
-  $('demo').disabled=$('modern').disabled=false;
+  $('demo').disabled=$('modern').disabled=$('voyage').disabled=false;
   if ($('pick').disabled) $('status').textContent='Open this page in a desktop browser that supports folder selection.';
   $('pick').onclick=()=>$('folder').click();
   $('folder').onchange=()=>{
@@ -124,6 +132,7 @@
     run(files,true);
   }
   $('demo').onclick=()=>loadExample('example-data');
+  $('voyage').onclick=()=>loadExample('sailing-example');
   $('modern').onclick=()=>loadExample('component-example');
   $('cancel').onclick=()=>{clear('Check stopped. No files were changed.');$('pick').focus();};
   $('clear').onclick=()=>{clear();$('pick').focus();};
