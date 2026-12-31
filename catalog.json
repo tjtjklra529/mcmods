@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-31T01:50:19+00:00",
+  "checkedAt": "2026-12-31T03:15:42+00:00",
   "counts": {
     "projects": 18,
-    "files": 938,
+    "files": 949,
     "primaryFiles": 613,
-    "additionalFiles": 325
+    "additionalFiles": 336
   },
   "projects": [
     {
@@ -5841,6 +5841,1121 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/",
       "files": [
         {
+          "id": 10757986,
+          "name": "Cinder Calls 0.0.1 · Client resource pack · 1.19.4",
+          "filename": "cinder-calls-0.0.1-mc1.19.4.zip",
+          "channel": "Release",
+          "date": "2026-12-31T03:15:42+00:00",
+          "bytes": 8765,
+          "sha256": "bf7dda59daa46c5a888c552e628bc8a62a365683f388bfa8c5f7e6e09f1d3690",
+          "gameVersions": [
+            "1.19.4"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "role": "Resource pack",
+          "parentId": 9563363,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10757986",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10757986",
+          "cdnUrl": "https://edge.forgecdn.net/files/10757/986/cinder-calls-0.0.1-mc1.19.4.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.19.4"
+          ],
+          "curseForgeGameVersions": [
+            "1.19.4"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.19.4",
+              "Fabric"
+            ]
+          ],
+          "environments": [
+            "Client"
+          ],
+          "cinderCalls": "1.19.4",
+          "languageSettings": [
+            "de_de",
+            "en_us",
+            "es_es",
+            "es_mx",
+            "fr_fr",
+            "it_it",
+            "ja_jp",
+            "ko_kr",
+            "nl_nl",
+            "pl_pl",
+            "pt_br",
+            "ru_ru",
+            "tr_tr",
+            "uk_ua",
+            "zh_cn",
+            "zh_tw"
+          ],
+          "callsRoutes": {
+            "9563363": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9563363#cinder-calls"
+          },
+          "compatibleModFileIds": [],
+          "checkedAt": "2026-12-31T03:15:42+00:00"
+        },
+        {
+          "id": 10757983,
+          "name": "Cinder Calls 0.0.1 · Client resource pack · 1.19.3",
+          "filename": "cinder-calls-0.0.1-mc1.19.3.zip",
+          "channel": "Release",
+          "date": "2026-12-31T03:15:40+00:00",
+          "bytes": 8765,
+          "sha256": "ca112276709d07a019279f4c2d179b1af2f9787480a2330cc3b831d638015d56",
+          "gameVersions": [
+            "1.19.3"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "role": "Resource pack",
+          "parentId": 9563602,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10757983",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10757983",
+          "cdnUrl": "https://edge.forgecdn.net/files/10757/983/cinder-calls-0.0.1-mc1.19.3.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.19.3"
+          ],
+          "curseForgeGameVersions": [
+            "1.19.3"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.19.3",
+              "Fabric"
+            ]
+          ],
+          "environments": [
+            "Client"
+          ],
+          "cinderCalls": "1.19.3",
+          "languageSettings": [
+            "de_de",
+            "en_us",
+            "es_es",
+            "es_mx",
+            "fr_fr",
+            "it_it",
+            "ja_jp",
+            "ko_kr",
+            "nl_nl",
+            "pl_pl",
+            "pt_br",
+            "ru_ru",
+            "tr_tr",
+            "uk_ua",
+            "zh_cn",
+            "zh_tw"
+          ],
+          "callsRoutes": {
+            "9563602": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9563602#cinder-calls"
+          },
+          "compatibleModFileIds": [],
+          "checkedAt": "2026-12-31T03:15:40+00:00"
+        },
+        {
+          "id": 10757981,
+          "name": "Cinder Calls 0.0.1 · Client resource pack · 1.19 to 1.19.2",
+          "filename": "cinder-calls-0.0.1-mc1.19-1.19.2.zip",
+          "channel": "Release",
+          "date": "2026-12-31T03:15:39+00:00",
+          "bytes": 8767,
+          "sha256": "3752b4dc079ddf6ce7c32d673fd7c6a70ae5e79bb9c5181ec7dbf9497d4504b1",
+          "gameVersions": [
+            "1.19",
+            "1.19.1",
+            "1.19.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "role": "Resource pack",
+          "parentId": 9564022,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10757981",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10757981",
+          "cdnUrl": "https://edge.forgecdn.net/files/10757/981/cinder-calls-0.0.1-mc1.19-1.19.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.19.2"
+          ],
+          "curseForgeGameVersions": [
+            "1.19.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.19",
+              "Fabric"
+            ],
+            [
+              "1.19.1",
+              "Fabric"
+            ],
+            [
+              "1.19.2",
+              "Fabric"
+            ]
+          ],
+          "environments": [
+            "Client"
+          ],
+          "cinderCalls": "1.19-1.19.2",
+          "languageSettings": [
+            "de_de",
+            "en_us",
+            "es_es",
+            "es_mx",
+            "fr_fr",
+            "it_it",
+            "ja_jp",
+            "ko_kr",
+            "nl_nl",
+            "pl_pl",
+            "pt_br",
+            "ru_ru",
+            "tr_tr",
+            "uk_ua",
+            "zh_cn",
+            "zh_tw"
+          ],
+          "callsRoutes": {
+            "9563945": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9563945#cinder-calls",
+            "9564022": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9564022#cinder-calls",
+            "9564329": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9564329#cinder-calls"
+          },
+          "compatibleModFileIds": [
+            9563945,
+            9564329
+          ],
+          "checkedAt": "2026-12-31T03:15:39+00:00"
+        },
+        {
+          "id": 10757976,
+          "name": "Cinder Calls 0.0.1 · Client resource pack · 1.17 to 1.17.1",
+          "filename": "cinder-calls-0.0.1-mc1.17-1.17.1.zip",
+          "channel": "Release",
+          "date": "2026-12-31T03:15:36+00:00",
+          "bytes": 8765,
+          "sha256": "bcd07dfc9b2720bf139db79536e2c6bee14e86bc793ecff3406638fcd528621b",
+          "gameVersions": [
+            "1.17",
+            "1.17.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "role": "Resource pack",
+          "parentId": 9565216,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10757976",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10757976",
+          "cdnUrl": "https://edge.forgecdn.net/files/10757/976/cinder-calls-0.0.1-mc1.17-1.17.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 16",
+            "1.17.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.17.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 16"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.17",
+              "Fabric"
+            ],
+            [
+              "1.17.1",
+              "Fabric"
+            ]
+          ],
+          "environments": [
+            "Client"
+          ],
+          "cinderCalls": "1.17-1.17.1",
+          "languageSettings": [
+            "de_de",
+            "en_us",
+            "es_es",
+            "es_mx",
+            "fr_fr",
+            "it_it",
+            "ja_jp",
+            "ko_kr",
+            "nl_nl",
+            "pl_pl",
+            "pt_br",
+            "ru_ru",
+            "tr_tr",
+            "uk_ua",
+            "zh_cn",
+            "zh_tw"
+          ],
+          "callsRoutes": {
+            "9565216": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9565216#cinder-calls",
+            "9578196": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578196#cinder-calls"
+          },
+          "compatibleModFileIds": [
+            9578196
+          ],
+          "checkedAt": "2026-12-31T03:15:36+00:00"
+        },
+        {
+          "id": 10757974,
+          "name": "Cinder Calls 0.0.1 · Client resource pack · 1.18 to 1.18.2",
+          "filename": "cinder-calls-0.0.1-mc1.18-1.18.2.zip",
+          "channel": "Release",
+          "date": "2026-12-31T03:15:35+00:00",
+          "bytes": 8767,
+          "sha256": "b6b6341c3edfbb6c955c9d9eacde080c31a250d0d9a16f11f7a1ed8d1cc3f3ff",
+          "gameVersions": [
+            "1.18",
+            "1.18.1",
+            "1.18.2"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "role": "Resource pack",
+          "parentId": 9564517,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10757974",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10757974",
+          "cdnUrl": "https://edge.forgecdn.net/files/10757/974/cinder-calls-0.0.1-mc1.18-1.18.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 17",
+            "1.18.2"
+          ],
+          "curseForgeGameVersions": [
+            "1.18.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 17"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.18",
+              "Fabric"
+            ],
+            [
+              "1.18.1",
+              "Fabric"
+            ],
+            [
+              "1.18.2",
+              "Fabric"
+            ]
+          ],
+          "environments": [
+            "Client"
+          ],
+          "cinderCalls": "1.18-1.18.2",
+          "languageSettings": [
+            "de_de",
+            "en_us",
+            "es_es",
+            "es_mx",
+            "fr_fr",
+            "it_it",
+            "ja_jp",
+            "ko_kr",
+            "nl_nl",
+            "pl_pl",
+            "pt_br",
+            "ru_ru",
+            "tr_tr",
+            "uk_ua",
+            "zh_cn",
+            "zh_tw"
+          ],
+          "callsRoutes": {
+            "9564512": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9564512#cinder-calls",
+            "9564517": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9564517#cinder-calls",
+            "9565179": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9565179#cinder-calls"
+          },
+          "compatibleModFileIds": [
+            9564512,
+            9565179
+          ],
+          "checkedAt": "2026-12-31T03:15:35+00:00"
+        },
+        {
+          "id": 10757963,
+          "name": "Cinder Calls 0.0.1 · Client resource pack · 1.16.2 to 1.16.5",
+          "filename": "cinder-calls-0.0.1-mc1.16.2-1.16.5.zip",
+          "channel": "Release",
+          "date": "2026-12-31T03:15:27+00:00",
+          "bytes": 8768,
+          "sha256": "2aa7c28d9db94ebf78216683230ef7c0e27c7b458bd7c2006d83591df7872715",
+          "gameVersions": [
+            "1.16.2",
+            "1.16.3",
+            "1.16.4",
+            "1.16.5"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "role": "Resource pack",
+          "parentId": 9565064,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10757963",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10757963",
+          "cdnUrl": "https://edge.forgecdn.net/files/10757/963/cinder-calls-0.0.1-mc1.16.2-1.16.5.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 8",
+            "1.16.5"
+          ],
+          "curseForgeGameVersions": [
+            "1.16.5"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 8"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.16.2",
+              "Fabric"
+            ],
+            [
+              "1.16.3",
+              "Fabric"
+            ],
+            [
+              "1.16.4",
+              "Fabric"
+            ],
+            [
+              "1.16.5",
+              "Fabric"
+            ]
+          ],
+          "environments": [
+            "Client"
+          ],
+          "cinderCalls": "1.16.2-1.16.5",
+          "languageSettings": [
+            "de_de",
+            "en_us",
+            "es_es",
+            "es_mx",
+            "fr_fr",
+            "it_it",
+            "ja_jp",
+            "ko_kr",
+            "nl_nl",
+            "pl_pl",
+            "pt_br",
+            "ru_ru",
+            "tr_tr",
+            "uk_ua",
+            "zh_cn",
+            "zh_tw"
+          ],
+          "callsRoutes": {
+            "9565064": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9565064#cinder-calls",
+            "9577994": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9577994#cinder-calls",
+            "9578010": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578010#cinder-calls",
+            "9578047": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578047#cinder-calls"
+          },
+          "compatibleModFileIds": [
+            9577994,
+            9578010,
+            9578047
+          ],
+          "checkedAt": "2026-12-31T03:15:27+00:00"
+        },
+        {
+          "id": 10757959,
+          "name": "Cinder Calls 0.0.1 · Client resource pack · 1.15 to 1.16.1",
+          "filename": "cinder-calls-0.0.1-mc1.15-1.16.1.zip",
+          "channel": "Release",
+          "date": "2026-12-31T03:15:24+00:00",
+          "bytes": 8766,
+          "sha256": "d1fe117bcf27c94d01e886c1fd7b7850923d3e784bee02eaa25359ab12654706",
+          "gameVersions": [
+            "1.15",
+            "1.15.1",
+            "1.15.2",
+            "1.16",
+            "1.16.1"
+          ],
+          "loaders": [
+            "Fabric"
+          ],
+          "java": [],
+          "role": "Resource pack",
+          "parentId": 9578051,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10757959",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10757959",
+          "cdnUrl": "https://edge.forgecdn.net/files/10757/959/cinder-calls-0.0.1-mc1.15-1.16.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 8",
+            "1.16.1"
+          ],
+          "curseForgeGameVersions": [
+            "1.16.1"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 8"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.15",
+              "Fabric"
+            ],
+            [
+              "1.15.1",
+              "Fabric"
+            ],
+            [
+              "1.15.2",
+              "Fabric"
+            ],
+            [
+              "1.16",
+              "Fabric"
+            ],
+            [
+              "1.16.1",
+              "Fabric"
+            ]
+          ],
+          "environments": [
+            "Client"
+          ],
+          "cinderCalls": "1.15-1.16.1",
+          "languageSettings": [
+            "de_de",
+            "en_us",
+            "es_es",
+            "es_mx",
+            "fr_fr",
+            "it_it",
+            "ja_jp",
+            "ko_kr",
+            "nl_nl",
+            "pl_pl",
+            "pt_br",
+            "ru_ru",
+            "tr_tr",
+            "uk_ua",
+            "zh_cn",
+            "zh_tw"
+          ],
+          "callsRoutes": {
+            "9578051": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578051#cinder-calls",
+            "9578054": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578054#cinder-calls",
+            "9578058": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578058#cinder-calls",
+            "9578061": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578061#cinder-calls",
+            "9578176": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578176#cinder-calls"
+          },
+          "compatibleModFileIds": [
+            9578054,
+            9578058,
+            9578061,
+            9578176
+          ],
+          "checkedAt": "2026-12-31T03:15:24+00:00"
+        },
+        {
+          "id": 10757957,
+          "name": "Cinder Calls 0.0.1 · Client resource pack · 1.13 to 1.14.4",
+          "filename": "cinder-calls-0.0.1-mc1.13-1.14.4.zip",
+          "channel": "Release",
+          "date": "2026-12-31T03:15:24+00:00",
+          "bytes": 8768,
+          "sha256": "c4505604b63a5499fb7944828ba7e163ac52acf60e310075ba36436e72d24de9",
+          "gameVersions": [
+            "1.13",
+            "1.13.1",
+            "1.13.2",
+            "1.14",
+            "1.14.1",
+            "1.14.2",
+            "1.14.3",
+            "1.14.4"
+          ],
+          "loaders": [
+            "Fabric",
+            "Legacy Fabric"
+          ],
+          "java": [],
+          "role": "Resource pack",
+          "parentId": 9578179,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10757957",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10757957",
+          "cdnUrl": "https://edge.forgecdn.net/files/10757/957/cinder-calls-0.0.1-mc1.13-1.14.4.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 8",
+            "1.14.4"
+          ],
+          "curseForgeGameVersions": [
+            "1.14.4"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 8"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.13",
+              "Legacy Fabric"
+            ],
+            [
+              "1.13.1",
+              "Legacy Fabric"
+            ],
+            [
+              "1.13.2",
+              "Legacy Fabric"
+            ],
+            [
+              "1.14",
+              "Fabric"
+            ],
+            [
+              "1.14.1",
+              "Fabric"
+            ],
+            [
+              "1.14.2",
+              "Fabric"
+            ],
+            [
+              "1.14.3",
+              "Fabric"
+            ],
+            [
+              "1.14.4",
+              "Fabric"
+            ]
+          ],
+          "environments": [
+            "Client"
+          ],
+          "cinderCalls": "1.13-1.14.4",
+          "languageSettings": [
+            "de_de",
+            "en_us",
+            "es_es",
+            "es_mx",
+            "fr_fr",
+            "it_it",
+            "ja_jp",
+            "ko_kr",
+            "nl_nl",
+            "pl_pl",
+            "pt_br",
+            "ru_ru",
+            "tr_tr",
+            "uk_ua",
+            "zh_cn",
+            "zh_tw"
+          ],
+          "callsRoutes": {
+            "9578179": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578179#cinder-calls",
+            "9578181": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578181#cinder-calls",
+            "9578183": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578183#cinder-calls",
+            "9578184": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578184#cinder-calls",
+            "9578190": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578190#cinder-calls",
+            "9578254": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578254#cinder-calls",
+            "9578256": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578256#cinder-calls",
+            "9578258": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578258#cinder-calls"
+          },
+          "compatibleModFileIds": [
+            9578181,
+            9578183,
+            9578184,
+            9578190,
+            9578254,
+            9578256,
+            9578258
+          ],
+          "checkedAt": "2026-12-31T03:15:24+00:00"
+        },
+        {
+          "id": 10757952,
+          "name": "Cinder Calls 0.0.1 · Client resource pack · 1.9 to 1.10.2",
+          "filename": "cinder-calls-0.0.1-mc1.9-1.10.2.zip",
+          "channel": "Release",
+          "date": "2026-12-31T03:15:20+00:00",
+          "bytes": 8835,
+          "sha256": "d9fd773a05590f161df9971ff9254629c06ffacb71f753d6a6ca409339ef9b33",
+          "gameVersions": [
+            "1.9",
+            "1.9.1",
+            "1.9.2",
+            "1.9.3",
+            "1.9.4",
+            "1.10",
+            "1.10.1",
+            "1.10.2"
+          ],
+          "loaders": [
+            "Legacy Fabric"
+          ],
+          "java": [],
+          "role": "Resource pack",
+          "parentId": 9578301,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10757952",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10757952",
+          "cdnUrl": "https://edge.forgecdn.net/files/10757/952/cinder-calls-0.0.1-mc1.9-1.10.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 8",
+            "1.10.2"
+          ],
+          "curseForgeGameVersions": [
+            "1.10.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 8"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.9",
+              "Legacy Fabric"
+            ],
+            [
+              "1.9.1",
+              "Legacy Fabric"
+            ],
+            [
+              "1.9.2",
+              "Legacy Fabric"
+            ],
+            [
+              "1.9.3",
+              "Legacy Fabric"
+            ],
+            [
+              "1.9.4",
+              "Legacy Fabric"
+            ],
+            [
+              "1.10",
+              "Legacy Fabric"
+            ],
+            [
+              "1.10.1",
+              "Legacy Fabric"
+            ],
+            [
+              "1.10.2",
+              "Legacy Fabric"
+            ]
+          ],
+          "environments": [
+            "Client"
+          ],
+          "cinderCalls": "1.9-1.10.2",
+          "languageSettings": [
+            "de_de",
+            "en_us",
+            "es_es",
+            "es_mx",
+            "fr_fr",
+            "it_it",
+            "ja_jp",
+            "ko_kr",
+            "nl_nl",
+            "pl_pl",
+            "pt_br",
+            "ru_ru",
+            "tr_tr",
+            "uk_ua",
+            "zh_cn",
+            "zh_tw"
+          ],
+          "callsRoutes": {
+            "9578301": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578301#cinder-calls",
+            "9578310": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578310#cinder-calls",
+            "9578316": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578316#cinder-calls",
+            "9578320": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578320#cinder-calls",
+            "9578324": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578324#cinder-calls",
+            "9578329": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578329#cinder-calls",
+            "9578335": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578335#cinder-calls",
+            "9578342": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578342#cinder-calls"
+          },
+          "compatibleModFileIds": [
+            9578310,
+            9578316,
+            9578320,
+            9578324,
+            9578329,
+            9578335,
+            9578342
+          ],
+          "checkedAt": "2026-12-31T03:15:20+00:00"
+        },
+        {
+          "id": 10757950,
+          "name": "Cinder Calls 0.0.1 · Client resource pack · 1.11 to 1.12.2",
+          "filename": "cinder-calls-0.0.1-mc1.11-1.12.2.zip",
+          "channel": "Release",
+          "date": "2026-12-31T03:15:20+00:00",
+          "bytes": 8835,
+          "sha256": "e705fa2c6b0ffd992a89257359924f73e83d66daab72d382e7361c8a34379df7",
+          "gameVersions": [
+            "1.11",
+            "1.11.1",
+            "1.11.2",
+            "1.12",
+            "1.12.1",
+            "1.12.2"
+          ],
+          "loaders": [
+            "Legacy Fabric"
+          ],
+          "java": [],
+          "role": "Resource pack",
+          "parentId": 9578262,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10757950",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10757950",
+          "cdnUrl": "https://edge.forgecdn.net/files/10757/950/cinder-calls-0.0.1-mc1.11-1.12.2.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 8",
+            "1.12.2"
+          ],
+          "curseForgeGameVersions": [
+            "1.12.2"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 8"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.11",
+              "Legacy Fabric"
+            ],
+            [
+              "1.11.1",
+              "Legacy Fabric"
+            ],
+            [
+              "1.11.2",
+              "Legacy Fabric"
+            ],
+            [
+              "1.12",
+              "Legacy Fabric"
+            ],
+            [
+              "1.12.1",
+              "Legacy Fabric"
+            ],
+            [
+              "1.12.2",
+              "Legacy Fabric"
+            ]
+          ],
+          "environments": [
+            "Client"
+          ],
+          "cinderCalls": "1.11-1.12.2",
+          "languageSettings": [
+            "de_de",
+            "en_us",
+            "es_es",
+            "es_mx",
+            "fr_fr",
+            "it_it",
+            "ja_jp",
+            "ko_kr",
+            "nl_nl",
+            "pl_pl",
+            "pt_br",
+            "ru_ru",
+            "tr_tr",
+            "uk_ua",
+            "zh_cn",
+            "zh_tw"
+          ],
+          "callsRoutes": {
+            "9578262": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578262#cinder-calls",
+            "9578274": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578274#cinder-calls",
+            "9578277": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578277#cinder-calls",
+            "9578281": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578281#cinder-calls",
+            "9578284": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578284#cinder-calls",
+            "9578298": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578298#cinder-calls"
+          },
+          "compatibleModFileIds": [
+            9578274,
+            9578277,
+            9578281,
+            9578284,
+            9578298
+          ],
+          "checkedAt": "2026-12-31T03:15:20+00:00"
+        },
+        {
+          "id": 10757922,
+          "name": "Cinder Calls 0.0.1 · Client resource pack · 1.8 to 1.8.9",
+          "filename": "cinder-calls-0.0.1-mc1.8-1.8.9.zip",
+          "channel": "Release",
+          "date": "2026-12-31T03:14:45+00:00",
+          "bytes": 8831,
+          "sha256": "8f485e51f0fe58b849d882f3d1d21f54afbfe25df1f3a823d933fc4b807603e9",
+          "gameVersions": [
+            "1.8",
+            "1.8.1",
+            "1.8.2",
+            "1.8.3",
+            "1.8.4",
+            "1.8.5",
+            "1.8.6",
+            "1.8.7",
+            "1.8.8",
+            "1.8.9"
+          ],
+          "loaders": [
+            "Legacy Fabric"
+          ],
+          "java": [],
+          "role": "Resource pack",
+          "parentId": 9578350,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/files/10757922",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/cinder-tyrant/download/10757922",
+          "cdnUrl": "https://edge.forgecdn.net/files/10757/922/cinder-calls-0.0.1-mc1.8-1.8.9.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "Client",
+            "Server",
+            "Fabric",
+            "Java 8",
+            "1.8.9"
+          ],
+          "curseForgeGameVersions": [
+            "1.8.9"
+          ],
+          "curseForgeLoaders": [
+            "Fabric"
+          ],
+          "curseForgeJava": [
+            "Java 8"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "1.8",
+              "Legacy Fabric"
+            ],
+            [
+              "1.8.1",
+              "Legacy Fabric"
+            ],
+            [
+              "1.8.2",
+              "Legacy Fabric"
+            ],
+            [
+              "1.8.3",
+              "Legacy Fabric"
+            ],
+            [
+              "1.8.4",
+              "Legacy Fabric"
+            ],
+            [
+              "1.8.5",
+              "Legacy Fabric"
+            ],
+            [
+              "1.8.6",
+              "Legacy Fabric"
+            ],
+            [
+              "1.8.7",
+              "Legacy Fabric"
+            ],
+            [
+              "1.8.8",
+              "Legacy Fabric"
+            ],
+            [
+              "1.8.9",
+              "Legacy Fabric"
+            ]
+          ],
+          "environments": [
+            "Client"
+          ],
+          "cinderCalls": "1.8-1.8.9",
+          "languageSettings": [
+            "de_de",
+            "en_us",
+            "es_es",
+            "es_mx",
+            "fr_fr",
+            "it_it",
+            "ja_jp",
+            "ko_kr",
+            "nl_nl",
+            "pl_pl",
+            "pt_br",
+            "ru_ru",
+            "tr_tr",
+            "uk_ua",
+            "zh_cn",
+            "zh_tw"
+          ],
+          "callsRoutes": {
+            "9578350": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578350#cinder-calls",
+            "9578365": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578365#cinder-calls",
+            "9578371": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578371#cinder-calls",
+            "9578374": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578374#cinder-calls",
+            "9578382": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578382#cinder-calls",
+            "9578386": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578386#cinder-calls",
+            "9578389": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578389#cinder-calls",
+            "9578392": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578392#cinder-calls",
+            "9578393": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578393#cinder-calls",
+            "9578397": "https://wiki.mcmods.esmp.app/mods/cinder-tyrant/?callsFile=9578397#cinder-calls"
+          },
+          "compatibleModFileIds": [
+            9578365,
+            9578371,
+            9578374,
+            9578382,
+            9578386,
+            9578389,
+            9578392,
+            9578393,
+            9578397
+          ],
+          "checkedAt": "2026-12-31T03:14:45+00:00"
+        },
+        {
           "id": 10742585,
           "name": "Cinder Tyrant Recipe Discovery 0.0.1 · World data pack · 1.16.2 to 1.16.5",
           "filename": "cinder-tyrant-recipe-discovery-0.0.1-mc1.16.2-1.16.5.zip",
@@ -10366,7 +11481,8 @@
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "cinderRelicsPackId": 10729164
+          "cinderRelicsPackId": 10729164,
+          "optionalCinderCallsPackId": 10757922
         },
         {
           "id": 9578393,
@@ -10402,7 +11518,8 @@
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "cinderRelicsPackId": 10729164
+          "cinderRelicsPackId": 10729164,
+          "optionalCinderCallsPackId": 10757922
         },
         {
           "id": 9578392,
@@ -10438,7 +11555,8 @@
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "cinderRelicsPackId": 10729164
+          "cinderRelicsPackId": 10729164,
+          "optionalCinderCallsPackId": 10757922
         },
         {
           "id": 9578389,
@@ -10474,7 +11592,8 @@
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "cinderRelicsPackId": 10729164
+          "cinderRelicsPackId": 10729164,
+          "optionalCinderCallsPackId": 10757922
         },
         {
           "id": 9578386,
@@ -10510,7 +11629,8 @@
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "cinderRelicsPackId": 10729164
+          "cinderRelicsPackId": 10729164,
+          "optionalCinderCallsPackId": 10757922
         },
         {
           "id": 9578382,
@@ -10546,7 +11666,8 @@
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "cinderRelicsPackId": 10729164
+          "cinderRelicsPackId": 10729164,
+          "optionalCinderCallsPackId": 10757922
         },
         {
           "id": 9578374,
@@ -10582,7 +11703,8 @@
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "cinderRelicsPackId": 10729164
+          "cinderRelicsPackId": 10729164,
+          "optionalCinderCallsPackId": 10757922
         },
         {
           "id": 9578371,
@@ -10618,7 +11740,8 @@
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "cinderRelicsPackId": 10729164
+          "cinderRelicsPackId": 10729164,
+          "optionalCinderCallsPackId": 10757922
         },
         {
           "id": 9578365,
@@ -10654,7 +11777,8 @@
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "cinderRelicsPackId": 10729164
+          "cinderRelicsPackId": 10729164,
+          "optionalCinderCallsPackId": 10757922
         },
         {
           "id": 9578350,
@@ -10700,7 +11824,8 @@
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "cinderRelicsPackId": 10729164
+          "cinderRelicsPackId": 10729164,
+          "optionalCinderCallsPackId": 10757922
         },
         {
           "id": 9578342,
@@ -10735,7 +11860,8 @@
             "1.9"
           ],
           "runtimeProfile": "Legacy Fabric, generation 2",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757952
         },
         {
           "id": 9578335,
@@ -10770,7 +11896,8 @@
             "Server"
           ],
           "runtimeProfile": "Legacy Fabric, generation 2",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757952
         },
         {
           "id": 9578329,
@@ -10805,7 +11932,8 @@
             "Server"
           ],
           "runtimeProfile": "Legacy Fabric, generation 2",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757952
         },
         {
           "id": 9578324,
@@ -10840,7 +11968,8 @@
             "Server"
           ],
           "runtimeProfile": "Legacy Fabric, generation 2",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757952
         },
         {
           "id": 9578320,
@@ -10885,7 +12014,8 @@
             "Server"
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757952
         },
         {
           "id": 9578316,
@@ -10920,7 +12050,8 @@
             "Server"
           ],
           "runtimeProfile": "Legacy Fabric, generation 2",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757952
         },
         {
           "id": 9578310,
@@ -10955,7 +12086,8 @@
             "Server"
           ],
           "runtimeProfile": "Legacy Fabric, generation 2",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757952
         },
         {
           "id": 9578301,
@@ -11000,7 +12132,8 @@
             "Server"
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757952
         },
         {
           "id": 9578298,
@@ -11035,7 +12168,8 @@
             "Server"
           ],
           "runtimeProfile": "Legacy Fabric, generation 2",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757950
         },
         {
           "id": 9578284,
@@ -11070,7 +12204,8 @@
             "1.11.1"
           ],
           "runtimeProfile": "Legacy Fabric, generation 2",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757950
         },
         {
           "id": 9578281,
@@ -11115,7 +12250,8 @@
             "1.11.2"
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757950
         },
         {
           "id": 9578277,
@@ -11150,7 +12286,8 @@
             "Server"
           ],
           "runtimeProfile": "Legacy Fabric, generation 2",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757950
         },
         {
           "id": 9578274,
@@ -11185,7 +12322,8 @@
             "Server"
           ],
           "runtimeProfile": "Legacy Fabric, generation 2",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757950
         },
         {
           "id": 9578262,
@@ -11230,7 +12368,8 @@
             "1.12.2"
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757950
         },
         {
           "id": 9578258,
@@ -11266,7 +12405,8 @@
           ],
           "runtimeProfile": "Legacy Fabric, generation 2",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "optionalDiscoveryId": 10742572
+          "optionalDiscoveryId": 10742572,
+          "optionalCinderCallsPackId": 10757957
         },
         {
           "id": 9578256,
@@ -11302,7 +12442,8 @@
           ],
           "runtimeProfile": "Legacy Fabric, generation 2",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "optionalDiscoveryId": 10742572
+          "optionalDiscoveryId": 10742572,
+          "optionalCinderCallsPackId": 10757957
         },
         {
           "id": 9578254,
@@ -11338,7 +12479,8 @@
           ],
           "runtimeProfile": "Legacy Fabric, generation 1",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "optionalDiscoveryId": 10742572
+          "optionalDiscoveryId": 10742572,
+          "optionalCinderCallsPackId": 10757957
         },
         {
           "id": 9578201,
@@ -11430,7 +12572,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757976
         },
         {
           "id": 9578190,
@@ -11476,7 +12619,8 @@
           ],
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "optionalDiscoveryId": 10742572
+          "optionalDiscoveryId": 10742572,
+          "optionalCinderCallsPackId": 10757957
         },
         {
           "id": 9578184,
@@ -11522,7 +12666,8 @@
           ],
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "optionalDiscoveryId": 10742572
+          "optionalDiscoveryId": 10742572,
+          "optionalCinderCallsPackId": 10757957
         },
         {
           "id": 9578183,
@@ -11568,7 +12713,8 @@
           ],
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "optionalDiscoveryId": 10742572
+          "optionalDiscoveryId": 10742572,
+          "optionalCinderCallsPackId": 10757957
         },
         {
           "id": 9578181,
@@ -11614,7 +12760,8 @@
           ],
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "optionalDiscoveryId": 10742572
+          "optionalDiscoveryId": 10742572,
+          "optionalCinderCallsPackId": 10757957
         },
         {
           "id": 9578179,
@@ -11660,7 +12807,8 @@
           ],
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "optionalDiscoveryId": 10742572
+          "optionalDiscoveryId": 10742572,
+          "optionalCinderCallsPackId": 10757957
         },
         {
           "id": 9578176,
@@ -11706,7 +12854,8 @@
           ],
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "optionalDiscoveryId": 10742582
+          "optionalDiscoveryId": 10742582,
+          "optionalCinderCallsPackId": 10757959
         },
         {
           "id": 9578061,
@@ -11752,7 +12901,8 @@
           ],
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "optionalDiscoveryId": 10742582
+          "optionalDiscoveryId": 10742582,
+          "optionalCinderCallsPackId": 10757959
         },
         {
           "id": 9578058,
@@ -11798,7 +12948,8 @@
           ],
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "optionalDiscoveryId": 10742582
+          "optionalDiscoveryId": 10742582,
+          "optionalCinderCallsPackId": 10757959
         },
         {
           "id": 9578054,
@@ -11844,7 +12995,8 @@
           ],
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "optionalDiscoveryId": 10742584
+          "optionalDiscoveryId": 10742584,
+          "optionalCinderCallsPackId": 10757959
         },
         {
           "id": 9578051,
@@ -11890,7 +13042,8 @@
           ],
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "optionalDiscoveryId": 10742584
+          "optionalDiscoveryId": 10742584,
+          "optionalCinderCallsPackId": 10757959
         },
         {
           "id": 9578047,
@@ -11936,7 +13089,8 @@
           ],
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "optionalDiscoveryId": 10742585
+          "optionalDiscoveryId": 10742585,
+          "optionalCinderCallsPackId": 10757963
         },
         {
           "id": 9578010,
@@ -11982,7 +13136,8 @@
           ],
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "optionalDiscoveryId": 10742585
+          "optionalDiscoveryId": 10742585,
+          "optionalCinderCallsPackId": 10757963
         },
         {
           "id": 9577994,
@@ -12028,7 +13183,8 @@
           ],
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "optionalDiscoveryId": 10742585
+          "optionalDiscoveryId": 10742585,
+          "optionalCinderCallsPackId": 10757963
         },
         {
           "id": 9565374,
@@ -12159,7 +13315,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757976
         },
         {
           "id": 9565179,
@@ -12204,7 +13361,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757974
         },
         {
           "id": 9565064,
@@ -12250,7 +13408,8 @@
           ],
           "runtimeProfile": "Fabric",
           "runtimeVersion": "Fabric Loader 0.16.14+",
-          "optionalDiscoveryId": 10742585
+          "optionalDiscoveryId": 10742585,
+          "optionalCinderCallsPackId": 10757963
         },
         {
           "id": 9564570,
@@ -12389,7 +13548,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757974
         },
         {
           "id": 9564512,
@@ -12434,7 +13594,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757974
         },
         {
           "id": 9564400,
@@ -12565,7 +13726,8 @@
             "1.19"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757981
         },
         {
           "id": 9564282,
@@ -12649,7 +13811,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757981
         },
         {
           "id": 9563945,
@@ -12694,7 +13857,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757981
         },
         {
           "id": 9563811,
@@ -12880,7 +14044,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757983
         },
         {
           "id": 9563534,
@@ -13105,7 +14270,8 @@
             "Server"
           ],
           "runtimeProfile": "Fabric",
-          "runtimeVersion": "Fabric Loader 0.16.14+"
+          "runtimeVersion": "Fabric Loader 0.16.14+",
+          "optionalCinderCallsPackId": 10757986
         },
         {
           "id": 9563281,

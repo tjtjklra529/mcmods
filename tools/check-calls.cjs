@@ -11,7 +11,7 @@ const {index}=catalog(plan);
 const projects=JSON.parse(read('catalog.json')).projects;
 const all=projects.flatMap(p=>p.files),byID=Object.fromEntries(all.map(f=>[f.id,f]));
 
-const calls=all.find(f=>f.cinderCalls),outlines=byID[9972876],egg=byID[10718205];
+const calls=all.find(f=>f.cinderCalls==='1.20-26.3'),outlines=byID[9972876],egg=byID[10718205];
 const root=process.env.MCMODS_CALLS_ROOT, slug='cinder-tyrant', guide=wiki+slug+'/';
 const sorted=a=>[...a].sort((a,b)=>a-b);
 const errors=[],requests=[],vc=new VirtualConsole().on('jsdomError',e=>errors.push(String(e)));
@@ -75,7 +75,56 @@ async function install(file,options) {
 }
 async function run(){
   const {id}=calls;
-  A.equal(all.length,938);
+  const older=all.filter(f=>f.cinderCalls&&f!==calls);
+  const oldRoot=process.env.MCMODS_CALLS_HISTORICAL_ROOT;
+  A.equal(older.length,11);
+  const covered=new Set();
+  for(const pack of older){
+    const extra=plan.extras[pack.id];
+    A.deepEqual(plan.pins[pack.id],[pack.bytes,pack.sha256]);
+    A.deepEqual(pack.environments,['Client']);
+    A.deepEqual(pack.languageSettings,calls.languageSettings);
+    A.equal(extra.slot,'optionalCinderCallsPackId');
+    A.equal(extra.url,pack.downloadUrl);
+    A.equal(pack.gameVersions.at(-1),pack.cinderCalls.split('-').at(-1));
+    A.equal(byID[pack.parentId].gameVersions[0],pack.gameVersions.at(-1));
+    A.deepEqual(extra.companions,sorted([pack.parentId,...pack.compatibleModFileIds]));
+    A(!pack.testedPlatforms&&!plan.dataPacks[pack.id]&&!plan.builds[pack.id]);
+    if(oldRoot){
+      const bytes=fs.readFileSync(path.join(oldRoot,pack.cinderCalls,pack.filename));
+      A.equal(bytes.length,pack.bytes);
+      A.equal(crypto.createHash('sha256').update(bytes).digest('hex'),pack.sha256);
+    }
+    for(const n of extra.companions){
+      A(!covered.has(n));covered.add(n);
+      const source=byID[n], game=source.gameVersions[0], loader=source.loaders[0];
+      A.equal(source.optionalCinderCallsPackId,pack.id);
+      A.equal(plan.rows[game+'|'+loader][slug],n);
+      A.equal(pack.callsRoutes[n],callURL(n));
+      A.equal(extra.callsRoutes[n],callURL(n));
+      A.deepEqual(plan.builds[n].optional,sorted([pack.id,source.cinderRelicsPackId].filter(Boolean)));
+      A.deepEqual(packWarnings(plan,[pack.id,n],game,index),[]);
+      for(const other of older.filter(o=>o!==pack))
+        A(packWarnings(plan,[other.id,n],game,index).some(msg=>msg.id===other.id));
+      const q='?'+new URLSearchParams({game,loader,mods:slug});
+      const {w,get}=open('install/',q,['install']);
+      const rows=list=>sorted([...get(list).children].map(r=>Number(r.dataset.file)));
+      A.deepEqual(rows('extra-list'),plan.builds[n].optional);
+      A(get('extra-list').querySelector('a[href="'+callURL(n)+'"]'));
+      A(!rows('required').includes(pack.id));
+      get('copy-list').click();await new Promise(r=>setImmediate(r));
+      A(get('copy-fallback').value.includes(pack.downloadUrl));
+      get('host').click();
+      A.deepEqual(rows('extra-list'),[]);
+      get('copy-list').click();await new Promise(r=>setImmediate(r));
+      A(!get('copy-fallback').value.includes(pack.downloadUrl));
+      w.close();
+    }
+  }
+  A.equal(covered.size,51);
+  A.equal(all.filter(f=>f.optionalCinderCallsPackId).length,110);
+
+  A.equal(all.length,949);
   A.equal(calls.parentId,9862301);
   A.equal(new Set(calls.languageSettings).size,16);
   A.equal(calls.cinderCalls,'1.20-26.3');

@@ -357,3 +357,11 @@ The [multiplayer checker](https://mcmods.esmp.app/pair/) reads selected files lo
 A matching Minecraft version and loader carry into the install planner. Earlier Cinder releases also keep their own hunt and dodge practice links. A file with several server versions can require a second choice before opening its guide.
 
 After rebuilding, run `node tools/check-pair-libraries.cjs`, `node tools/check-pair-guidance.cjs`, `node tools/check-hunt-links.cjs` and `node tools/check-server-guide-file.cjs` with jsdom.
+
+### Cinder Calls on older versions
+
+Choose the mod's exact game and loader first. On 1.8 through 1.19.4, the picker links one of eleven client ZIPs for 51 Cinder Tyrant releases. Enable the matching ZIP above the mod in Resource Packs. The version on the CurseForge attachment is the last one in its group. The download picker checks the individual mod file, including the switch from Legacy Fabric to Fabric at 1.14.
+
+Cinder Calls changes the text of attack warnings. It can sit alongside Cinder Relics on 1.8 through 1.8.9. Leave both out of server and world data folders. Versions from 1.20 onward still have their original Cinder Calls link. We checked the files offline. In-game display remains untested.
+
+Run `node tools/check-calls.cjs` with jsdom to check current and archived links. Set `MCMODS_CALLS_HISTORICAL_ROOT` to the local group directories to verify the historical ZIPs.

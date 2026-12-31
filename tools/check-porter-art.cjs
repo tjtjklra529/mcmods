@@ -66,7 +66,7 @@ async function choices(pair,key,n,pack,other) {
   w.close();
 }
 async function run(){
-  A.equal(all.length,938);A.equal(picks.length,5);
+  A.equal(all.length,949);A.equal(picks.length,5);
   const rp=open('resource-packs/','');
   for(const id of picks){
     const p=byID[id],extra=plan.extras[id],old=!!p.porterToolbox;

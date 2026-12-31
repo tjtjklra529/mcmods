@@ -2777,7 +2777,16 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         setup = calls["callsRoutes"][str(f["id"])]
         pack_link += (f'<p><a href="{url(calls["downloadUrl"])}">Cinder Calls</a> · Shorter warnings in 16 language settings. '
                       f'<a href="{h(setup)}">See the messages for this file</a></p>')
-    if f.get("cinderCalls"):
+    if f.get("cinderCalls") and f["cinderCalls"] != "1.20-26.3":
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        listed = f["curseForgeGameVersions"][0]
+        pack_link += ('<p>Get shorter attack warnings in 16 language settings. '
+                      'Enable one matching ZIP above the mod in Resource Packs. '
+                      f'CurseForge lists Fabric {h(listed)}. We checked the matching files offline. '
+                      'In-game display is untested. '
+                      f'<a href="{WIKI}/mods/cinder-tyrant/#cinder-calls">Compare Cinder Calls</a></p>')
+    elif f.get("cinderCalls"):
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
         compatibility = ""
         pack_link += ('<p>Shorter attack warnings tell you when to jump, move or sidestep. Choose from 16 language settings. '
