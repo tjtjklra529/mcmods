@@ -75,7 +75,11 @@ assert.throws(()=>CarryScan.select([...files,{path:'Other/level.dat'}]),/one wor
   assert.equal(r.hits.find(x=>x.items.includes('14 × emerald')).loc,'-21, 71, 50');
   assert.match(r.hits.find(x=>x.items.includes('9 × gold ingot')).trail,/Ender chest 13/);
   // Vanilla chest stacks stay separate from the attached hold and bindle totals.
-  assert(!JSON.stringify(r.hits.map(({chest,...other})=>other)).includes('coal'));
+  const noChest=r.hits.map(({chest,manifest,...other})=>({...other,manifest:manifest.filter(x=>x.store!=='chest')}));
+  assert(!JSON.stringify(noChest).includes('coal'));
+  const chestLines=r.hits.flatMap(rec=>rec.manifest.filter(x=>x.store==='chest'));
+  assert.deepEqual(chestLines,[{id:'minecraft:coal',qty:19,slot:5,store:'chest'}]);
+  assert(r.hits.every(rec=>!rec.incomplete && (rec.kind==='Boat'||!rec.manifest.some(x=>x.store==='chest'))));
   assert.equal(r.hits.find(x=>x.kind==='Boat').chest.text,'#5 · 19 × coal');
   assert.deepEqual([r.builtIn,r.chestStacks,r.checkBuiltIn],[1,1,0]);
   assert(!JSON.stringify(r).includes('fixture-only'));

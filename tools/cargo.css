@@ -71,3 +71,63 @@
 .c-drop-info { margin:.7rem 0; padding:.7rem .8rem; border-radius:.45rem; background:var(--tint); color:var(--ink); }
 .c-drop-info strong { color:var(--copper); }
 .c-drop-info p { margin:.2rem 0 0; font-size:.94rem; font-variant-numeric:tabular-nums; }
+
+#compare{background:var(--card);border-radius:1rem;border:1px solid var(--rule);margin:1.75rem 0 1rem;scroll-margin-top:1rem}
+#compare>summary{padding:1.1rem 1.4rem;color:var(--forest);font-size:1.2rem;line-height:1.35}
+#compare>summary small{font-weight:500;display:inline-block;font-size:.95rem;margin-left:.75rem;color:var(--muted)}
+#compare .cp-body{padding:0 1.4rem 1.3rem}
+#compare .cp-intro,#compare .cp-tools,#compare .cp-nav,#compare .cp-bar{display:flex;align-items:center;gap:.65rem 1rem;flex-wrap:wrap}
+#compare .cp-intro{justify-content:space-between}
+#compare .cp-intro p,#compare .cp-bar p{flex:1 1 24rem;margin:0}
+#compare .cp-bar p{font-weight:650}
+#compare .cp-bar{margin-top:.7rem}
+#compare #cp-demo,#compare #cp-second:enabled{color:var(--card);background:var(--forest);border-color:var(--forest)}
+#compare #cp-demo:enabled:hover,#compare #cp-second:enabled:hover{color:var(--forest);background:var(--lime)}
+#compare button:disabled{opacity:.55;cursor:not-allowed}
+#compare .cp-sides,#compare .cp-locations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
+#compare .cp-sides section{background:var(--tint);padding:1rem 1.25rem;border-radius:.72rem}
+#compare h3{font-size:1.08rem;line-height:1.35}
+#compare .cp-sides p{margin:.35rem 0 .7rem}
+#compare #cp-use{margin-top:.25rem}
+#compare #cp-output{border-top:1px solid var(--rule);margin-top:1rem;padding-top:1.25rem}
+#compare #cp-title{scroll-margin:1.4rem}
+#compare #cp-totals{font-weight:700;color:var(--forest);font-variant-numeric:tabular-nums}
+#compare #cp-lesson,#compare .cp-notice,#compare #cp-partial{background:var(--tint);padding:.8rem 1rem;border-radius:.55rem;max-width:none}
+#compare #cp-partial{border-left:.25rem solid var(--copper)}
+#compare .cp-tools{margin:1rem 0 .5rem}
+#compare label{display:grid;gap:.35rem;font-size:.92rem;font-weight:650;min-width:0}
+#compare .cp-tools label:last-child{flex:1 1 15rem}
+#compare input,#compare select{width:100%;min-width:0;font:inherit;font-weight:500;font-size:1rem}
+#compare #cp-page{color:var(--muted);font-size:.92rem}
+#compare .cp-item{margin:0;border-bottom:1px solid var(--rule)}
+#compare .cp-item summary{display:grid;align-items:center;grid-template-columns:1rem minmax(0,1fr) minmax(7rem,auto) 9rem;gap:.5rem;padding:.92rem .2rem;list-style:none}
+#compare .cp-item summary::-webkit-details-marker{display:none}
+#compare .cp-item summary::before{content:"";width:.44rem;height:.44rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
+#compare .cp-item[open] summary::before{transform:rotate(45deg)}
+#compare .cp-item summary:hover{background:var(--tint)}
+#compare .cp-item small{display:block;color:var(--muted);font-size:.84rem;font-weight:500;line-height:1.5}
+#compare .cp-num,#compare .cp-delta{font-variant-numeric:tabular-nums;text-align:right}
+#compare .cp-delta{font-size:.92rem;font-weight:650;color:var(--forest);padding:.32rem .55rem;border-radius:.45rem;background:var(--tint);text-align:center}
+#compare .cp-item[data-state=fewer] .cp-delta{color:#883314;background:#fce5d2}
+#compare .cp-locations{margin:.1rem 0 1rem;align-items:start}
+#compare .cp-locations>div{border-left:2px solid var(--rule);padding:0 .9rem}
+#compare .cp-locations p{margin:.35rem 0;font-size:.95rem}
+#compare .cp-locations small{font-size:.82rem}
+#compare .cp-nav{margin-top:.8rem}
+#compare .cp-nav:has(>button:only-child[hidden]){display:none}
+#compare .cp-read{font-size:.88rem;color:var(--muted)}
+#compare-jump{display:inline-block;margin-top:.85rem;font-weight:700}
+#cargo [hidden]{display:none!important}
+@media(max-width:43rem){
+ #compare .cp-sides,#compare .cp-locations{grid-template-columns:minmax(0,1fr);gap:.65rem}
+ #compare>summary{padding:1rem}
+ #compare>summary small{display:block;margin:.2rem 0 0 1.2rem}
+ #compare .cp-body{padding:0 .85rem 1rem}
+ #compare .cp-sides section{padding:.8rem}
+ #compare .cp-tools label{width:100%}
+ #compare .cp-item summary{grid-template-columns:.75rem minmax(0,1fr) auto;gap:.4rem}
+ #compare .cp-item .cp-id{grid-column:2/-1}
+ #compare .cp-item .cp-num{grid-column:2;text-align:left}
+ #compare .cp-delta{font-size:.84rem}
+ #compare .cp-nav button{flex:1}
+}

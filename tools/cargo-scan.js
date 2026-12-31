@@ -201,7 +201,7 @@ globalThis.CarryScan = (() => {
       /^minecraft:(acacia|birch|cherry|dark_oak|jungle|mangrove|oak|pale_oak|poplar|spruce)_chest_boat$/.test(id));
     return early||split;
   }
-  function builtInChest(node, version) {
+  function builtInChest(node, version, rows) {
     const id=node.id;
     if(!builtInChestId(id))return;
     const early=id==='minecraft:chest_boat';
@@ -221,6 +221,8 @@ globalThis.CarryScan = (() => {
         return result('Contents unknown · check by hand','Check built-in chest items and slot numbers');
       slots.set(s,'#'+(s+1)+' · '+(modern?count(x):x.Count)+' × '+itemName(x.id));
     }
+    for(const x of node.Items)rows.push({id:x.id,qty:modern?count(x):x.Count,slot:x.Slot+1});
+    rows.sort((a,b)=>a.slot-b.slot);
     const cells=[...slots].sort(([a],[b])=>a-b).map(([,cell])=>cell);
     return result(cells.join('  ·  ')||'No stacks recorded · verify in game','',cells.length);
   }
@@ -258,6 +260,85 @@ globalThis.CarryScan = (() => {
             uncertain:!standard || age===null || delay===null || delay<0};
   }
 
+  // Direct inventory entries for comparing two sightings. Never use the
+  // shortened display labels as keys or include arbitrary stack metadata.
+  function inventoryLines(node,kind,items,notes,chestRows,version) {
+    const hold=kind==='Boat', modern=version>=3837;
+    const manifest=[];
+    let incomplete=notes.length>0 || !versions.has(version) || items.length>32;
+    const append=(store,id,qty,slot)=>{
+      if(typeof id!=='string' || id.length>256 || !itemId(id) ||
+         id.includes(':/') || !Number.isInteger(qty) || qty<1 || qty>(modern?99:127)) {
+        incomplete=true;
+        return;
+      }
+      if(!Number.isInteger(slot) || slot<1 || slot>256){slot=0;incomplete=true;}
+      manifest.push({id,qty,slot,store});
+    };
+    for(let i=0;i<Math.min(items.length,32);i++){
+      const x=items[i];
+      if(x.untrusted){incomplete=true;continue;}
+      append(hold?'hold':'bindle',x.id,x.Count,x.at);
+    }
+    if(hold){
+      // The 28th positional cell is reserved for the sail.
+      const cargo=node.carryandquarry_cargo;
+      if(!list(cargo) || cargo.length!==28 ||
+         (!builtInChestId(node.id) && (has(node,'Items') || pending(node))))incomplete=true;
+      if(!modern && list(cargo)){
+        const sail=cargo[27];
+        if((air(sail) || !sail) && Array.isArray(node.Tags) && node.Tags.includes('cq_sail'))incomplete=true;
+        if(sail && !air(sail) && (typeof sail.id!=='string' || !/^minecraft:[a-z_]+_banner$/.test(sail.id) || sail.Count!==1))incomplete=true;
+      }
+      for(const row of chestRows)append('chest',row.id,row.qty,row.slot);
+    }else if(!modern && has(node,'count'))incomplete=true;
+    return {manifest,incomplete};
+  }
+
+  // Sparse inventory slots belong to a single list. Never compare two
+  // records claiming the same slot as independent stacks. Keep unrelated
+  // sibling slots available even if a different slot has a duplicate.
+  function disputedRows(key,rows,player,modern){
+    const components=key==='minecraft:container'||key==='container';
+    const inventory=player && key==='Inventory';
+    if(!components && !inventory && key!=='EnderItems' && key!=='Items')return;
+    if(!list(rows) || (components && !modern))return ()=>true;
+    const index=row=>{
+      if(!obj(row))return -1;
+      const n=components?row.slot:row.Slot;
+      if(!Number.isInteger(n) || (components ? n<0||n>255 : n< -128||n>127))return -1;
+      return n&255;
+    };
+    const seen=new Set(),repeated=new Set();
+    for(const row of rows){
+      const i=index(row);
+      if(seen.has(i))repeated.add(i);
+      seen.add(i);
+    }
+    return row=>{
+      const i=index(row);
+      if(i<0 || repeated.has(i) || unusual(row))return true;
+      if(inventory && i>=36 && (i<100 || i>103) && i!==150)return true;
+      if(key==='EnderItems' && i>=27)return true;
+      if(components)return !nativeItem(row.item) || Object.keys(row).some(k=>k!=='slot'&&k!=='item');
+      return modern ? !stack(row) : !valid(row)||!itemId(row.id)||has(row,'components')||
+        has(row,'count')||(has(row,'tag')&&!obj(row.tag));
+    };
+  }
+  function conflictingAncestor(node,modern){
+    if(pending(node) || listPresent(node,['container_loot']))return true;
+    if(has(node,'minecraft:container') && has(node,'container'))return true;
+    if(has(node,'minecraft:custom_data') && has(node,'custom_data'))return true;
+    if(listPresent(node,['container']) && (listPresent(node,['block_entity_data','bundle_contents']) ||
+       has(node,'Items') || has(node,'BlockEntityTag') || has(node,'!minecraft:container') ||
+       has(node,'!container')))return true;
+    if(has(node,'Items') && has(node,'BlockEntityTag'))return true;
+    if(typeof node.id!=='string')return false;
+    if(has(node,'components') && (has(node,'tag') || has(node,'Count') || !modern))return true;
+    if(modern && (has(node,'Count') || has(node,'tag')))return true;
+    return false;
+  }
+
   function inspect(root, path, chunk, hit, warn) {
     if (!obj(root)) return warn('Missing compound at the root');
     const data = path==='level.dat' ? root.Data : root;
@@ -279,15 +360,20 @@ globalThis.CarryScan = (() => {
       }
       hit(rec);
     }
-    function walk(node, location, trail, depth, entity=false, drop=null) {
+    function walk(node, location, trail, depth, entity=false, drop=null, inherited=false) {
       if (!obj(node)) return;
       if (depth>80) return warn('Container nesting too deep');
       const pos = where(node,location);
+      let disputed=inherited;
+      const inheritance=inherited ? {incomplete:true,uncertainParent:true} : {};
       const add = (kind,title,items,notes,review=false) => {
-        const chest=kind==='Boat'?builtInChest(node,data.DataVersion):undefined;
+        const chestRows=[];
+        const chest=kind==='Boat'?builtInChest(node,data.DataVersion,chestRows):undefined;
         if(chest?.problem)notes.push(chest.problem);
         if (notes.length) warn('Check '+kind.toLowerCase()+' by hand');
-        report({kind,title,...(chest?{chest}:{}),...(!modern?{slots:items.slice(0,32).map(x=>x.at||0)}:{}),
+        const lines=inventoryLines(node,kind,items,notes,chestRows,data.DataVersion);
+        disputed=disputed||lines.incomplete;
+        report({kind,title,...lines,...inheritance,...(chest?{chest}:{}),...(!modern?{slots:items.slice(0,32).map(x=>x.at||0)}:{}),
           items:items.slice(0,32).map(x=>(modern&&x.at?'#'+x.at+' · ':'')+x.Count+' × '+itemName(x.id)),notes,review,count:items.length,area:zone,loc:pos,trail,path:label(path)},drop);
       };
       const compass=sailingCompass(node,modern,versions.has(data.DataVersion));
@@ -295,6 +381,7 @@ globalThis.CarryScan = (() => {
         // Keep navigation sightings separate from boat and bindle stack totals.
         if(compass.problem)warn('Check sailing compass by hand');
         report({kind:'Compass',title:compass.title,target:compass.target,tip:compass.tip,
+          manifest:[],incomplete:!!compass.problem,...inheritance,
           notes:compass.problem?['Compare an older world copy']:[],review:false,count:0,items:[],
           area:zone,loc:pos,trail,path:label(path)},drop);
       }
@@ -328,7 +415,8 @@ globalThis.CarryScan = (() => {
             }
             seen.add(n);
             const at=n>=0 && x.Slot>=-128 && x.Slot<=127 && !unusual(x) ? n+1 : 0;
-            items.push({id:x.id,Count:x.Count,at});
+            items.push({id:x.id,Count:x.Count,at,
+              untrusted:unusual(x)||has(x,'count')||has(x,'components')});
           }
         }
         if (items.length && node.Count>1) notes.push('Stacked bindles with cargo');
@@ -354,7 +442,8 @@ globalThis.CarryScan = (() => {
             if (air(v)) return;
             if (!valid(v)) { if (!notes.includes('Invalid entry')) notes.push('Invalid entry'); return; }
             if (i===27) sail=itemName(v.id);
-            else items.push({id:v.id,Count:v.Count,at:i<27?i+1:0});
+            else items.push({id:v.id,Count:v.Count,at:i<27?i+1:0,
+              untrusted:unusual(v)||has(v,'count')||has(v,'components')||(has(v,'tag')&&!obj(v.tag))});
           });
         }
         if (attachment!==undefined && !air(attachment)) {
@@ -374,22 +463,28 @@ globalThis.CarryScan = (() => {
       }
       // Entity lists and real passengers establish an entity context. Stored
       // item frames, spawn eggs and EntityTag data never create dropped items.
+      // Preserve list sightings and counts even when a parent is unreliable.
+      // Passenger entities are separate and do not inherit an invalid hold.
+      disputed=disputed||!!compass?.problem||conflictingAncestor(node,modern);
       const loose=entity && node.id==='minecraft:item';
       if(loose && !obj(node.Item))warn('Unreadable dropped item stack');
       for (const [k,v] of Object.entries(node)) {
         if(k==='SelectedItem' && Array.isArray(node.Inventory))continue;
         if (Array.isArray(v)) {
+          const passenger=entity && k==='Passengers';
+          const ambiguous=disputed ? null : disputedRows(k,v,!reg && !depth,modern);
           for (let i=0;i<v.length;i++) if (obj(v[i])) {
             const name=itemName(v[i].id);
             const suffix = name && v[i].id!=='carryandquarry:bindle' ? ' · '+name : '';
             walk(v[i],pos,trail+' › '+(k==='Items'&&builtInChestId(node.id)?'Built-in chest · ':'')+slot(k,v[i],i)+suffix,depth+1,
-                 entity && k==='Passengers',drop);
+                 passenger,drop,passenger?inherited:disputed||!!ambiguous?.(v[i]));
           }
         } else if (obj(v)) {
           const next = ['tag','BlockEntityTag','components','equipment'].includes(k) ? trail :
             trail+' › '+(k==='offhand'?'Offhand':itemName(v.id)||label(k));
           const carrier=loose && k==='Item' ? looseItem(node,pos,versions.has(data.DataVersion)) : drop;
-          walk(v,pos,next,depth+1,false,carrier);
+          const malformed=['Inventory','Items','EnderItems','minecraft:container','container'].includes(k);
+          walk(v,pos,next,depth+1,false,carrier,disputed||malformed);
         }
       }
     }
@@ -446,7 +541,7 @@ globalThis.CarryScan = (() => {
     let worldDataVersion,mixed=0;
     let version='',total=0,stacks=0,issues=0,read=0,roots=0,processed=0,players=0,boats=0,bags=0,loaded=0;
     let builtIn=0,chestStacks=0,checkBuiltIn=0,review=0,compasses=0,uncertainCompass=0;
-    const hits=[], problems=[], referenced=new Set();
+    const hits=[], problems=[], playerPaths=[], referenced=new Set();
     function issue(path,message) {
       issues++;
       if (problems.length<40) problems.push(label(path)+' · '+label(message));
@@ -479,7 +574,9 @@ globalThis.CarryScan = (() => {
     for (const path of selected) {
       const prefix=path.slice(0,path.lastIndexOf('/')+1);
       if (path.startsWith('playerdata/') || path.startsWith('players/data/')) {
-        players++; if (!uid.test(path.split('/').pop())) issue(path,'Unusual player filename');
+        players++;
+        if (!uid.test(path.split('/').pop())) issue(path,'Unusual player filename');
+        else if(playerPaths.length<2000)playerPaths.push(path);
       }
       let count=0;
       const warn=msg=>issue(path,msg);
@@ -517,7 +614,7 @@ globalThis.CarryScan = (() => {
       issue('Players','No players/data records. Check each player before moving this world.');
     if(selected.some(p=>p.startsWith('players/data/')) && selected.some(p=>p.startsWith('playerdata/')))
       issue('Players','Both player folders found. A player may appear twice.');
-    return {drops,dropRecords,nearExpiry,unknownDrops,mixed,builtIn,chestStacks,checkBuiltIn,version,total,stacks,issues,read,roots,processed,players,boats,bags,loaded,review,compasses,uncertainCompass,hits,problems};
+    return {drops,dropRecords,nearExpiry,unknownDrops,mixed,builtIn,chestStacks,checkBuiltIn,version,total,stacks,issues,read,roots,processed,players,playerPaths,boats,bags,loaded,review,compasses,uncertainCompass,hits,problems};
   }
   return {scan,inspect,select};
 })();

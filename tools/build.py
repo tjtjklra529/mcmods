@@ -3334,7 +3334,7 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
         extra_head += plugin_head
         checklists = {**checklists, **plugin_rows}
     upgrade = ('<p class="intro" data-carry-upgrade><strong>Before moving a world</strong> · '
-               + h(CARRY_UPGRADE) + ' <a href="/cargo/">Find bindles and boats in a backup</a>' + '</p>') if p["id"] == 1720494 else ""
+               + h(CARRY_UPGRADE) + ' <a href="/cargo/">Find bindles and boats in a backup</a> · <a href="/cargo/#compare">Compare cargo in two backups</a>' + '</p>') if p["id"] == 1720494 else ""
     if p["id"] == 1823067:
         upgrade = '<p class="intro"><strong>Equipping Hearts</strong> · ' + h(SERVER_HEARTS["RECOVERY"]) + '</p>'
     if p["id"] == 1700306:

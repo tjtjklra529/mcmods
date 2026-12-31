@@ -35,4 +35,4 @@ self.onmessage=async({data})=>{
 """
     return offline['build_page'](site,'cargo','Find your cargo · Carry & Quarry',
         'Check bindles, boat gear and sailing compasses in a local Java world backup. Compare older tags and modern component storage before you upgrade.',
-        read('tools/cargo.html').replace('@@EXAMPLE@@',modern).replace('@@VOYAGE@@',voyage),code,read('tools/cargo-ui.js'),sample)
+        read('tools/cargo.html').replace('@@EXAMPLE@@',modern).replace('@@VOYAGE@@',voyage),code,read('tools/cargo-compare.js')+'\n'+read('tools/cargo-ui.js'),sample)
