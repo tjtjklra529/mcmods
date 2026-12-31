@@ -28,7 +28,13 @@ for (const [file, pack] of Object.entries(data.extras)) {
   }
 }
 assert.equal(Object.keys(data.extras).length, 57);
-assert.equal(links, 1833);
+assert.equal(links, 1834);
+assert.deepEqual(data.extras[10009611].companions, [8904791,8909876,10003144]);
+const shapes=files.find(f=>f.id===10009611);
+assert.deepEqual(shapes.checkedCompanions,[8904791]);
+assert.deepEqual(shapes.runtimeCompanions,[8909876,10003144]);
+assert.deepEqual(warnings([10009611,8904791],'1.20.1'),[]);
+assert.equal(warnings([10009611,8904791],'1.20.2').length,1);
 for (const pack of [9969375,9978051,9982455]) {
   assert.deepEqual(data.extras[pack].companions, pack===9982455 ? files.filter(f=>f.germanNamesPackId===9982455).map(f=>f.id).sort((a,b)=>a-b) : pack===9978051 ? [9969179] : data.extras[10723721].companions);
   assert.deepEqual(warnings([9969179,pack], '1.19.2'), []);

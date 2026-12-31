@@ -71,6 +71,10 @@ function handoffs(d){
     w.history.replaceState({},'',route+'?q='+id+'#file-'+id);
     w.dispatchEvent(new w.Event('popstate'));
     const button=doc.querySelector('.project-head .pick-open');
+    assert.equal(f.optionalOreShapesPackId,10009611);
+    const oreLink=doc.querySelector('#file-'+id+' a[href="'+project.projectUrl+'/download/10009611"]');
+    assert(oreLink);
+    assert.equal(oreLink.closest('p').textContent.includes('Files checked offline for this earlier build'),id===8904791);
     if(id===8904791){
       assert(!choices.choices.some(c=>c[3]===id));
       assert(button.disabled&&button.hidden);

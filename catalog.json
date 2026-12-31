@@ -51273,6 +51273,14 @@
             "packFormat": 15
           },
           "compatibleModFileIds": [
+            8904791,
+            10003144
+          ],
+          "checkedCompanions": [
+            8904791
+          ],
+          "runtimeCompanions": [
+            8909876,
             10003144
           ]
         },
@@ -51469,7 +51477,8 @@
           "deepClustersPackId": 10734383,
           "optionalGemSmithingId": 10737398,
           "optionalVesperwoodShelvesId": 10739344,
-          "optionalLensReadingsPackId": 10756169
+          "optionalLensReadingsPackId": 10756169,
+          "optionalOreShapesPackId": 10009611
         }
       ]
     },

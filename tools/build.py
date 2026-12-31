@@ -2888,8 +2888,13 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         _, artwork = file_index[ore_pack_id]
         assert f["id"] in [artwork["parentId"], *artwork.get("compatibleModFileIds", [])]
         edition, = f["loaders"]
-        assert ["1.20.1",edition] in artwork["testedPlatforms"]
-        pack_link += (f'<p><a href="{url(artwork["downloadUrl"])}">Download Ore Shapes for {h(edition)} 1.20.1</a> · '
+        checked_offline = f["id"] in artwork.get("checkedCompanions", [])
+        if checked_offline:
+            assert f["id"] not in artwork.get("runtimeCompanions", [])
+        else:
+            assert f["id"] in artwork["runtimeCompanions"] and ["1.20.1",edition] in artwork["testedPlatforms"]
+        ore_fit = ' · Files checked offline for this earlier build' if checked_offline else ''
+        pack_link += (f'<p><a href="{url(artwork["downloadUrl"])}">Download Ore Shapes for {h(edition)} 1.20.1</a>{ore_fit} · '
                       f'<a href="{WIKI}/mods/more-ores-more-fun/#ore-shapes">Compare the ore textures</a></p>')
     if field_id := f.get("fieldCasePackId") or f.get("fieldCaseClientPack"):
         _, case=file_index[field_id]

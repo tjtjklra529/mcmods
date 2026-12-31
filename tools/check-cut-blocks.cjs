@@ -137,7 +137,11 @@ async function run(){
   A.equal(cut.parentId,8909876);
   A.deepEqual(cut.compatibleModFileIds,[8904791,10003144]);
   A.deepEqual(extra.companions,[8904791,8909876,10003144]);
-  A.deepEqual(plan.extras[ore.id].companions,[8909876,10003144]);
+  A.deepEqual(plan.extras[ore.id].companions,[8904791,8909876,10003144]);
+  A.deepEqual(ore.compatibleModFileIds,[8904791,10003144]);
+  A.deepEqual(ore.runtimeCompanions,[8909876,10003144]);
+  A.deepEqual(ore.checkedCompanions,[8904791]);
+  A.equal(plan.extras[ore.id].slot,'optionalOreShapesPackId');
   A.deepEqual(cut.staticPlatforms,[['1.20.1','Fabric'],['1.20.1','Quilt']]);
   A.equal(plan.ownerByFile[id],project);A.equal(extra.slot,'optionalStoragePackId');
   A.equal(extra.storageGuide,guide);A(!cut.testedPlatforms&&!plan.dataPacks[id]&&!plan.builds[id]);
@@ -153,7 +157,11 @@ async function run(){
     A(!/Also tested with|datapacks\/|Check Ore Shapes coverage/.test(row.textContent));
     A.equal(row.querySelector('.release-check code').textContent,cut.sha256);
     A(view('file-'+ore.id).querySelector('a[href*="#ore-shapes"]'));
-    A(view('file-'+ore.id).querySelector('[data-expedition]'));
+    const art=view('file-'+ore.id);
+    A(art.querySelector('[data-expedition]'));
+    const proof=art.querySelector('a[href$="#file-8904791"]');
+    A(proof);A.match(proof.closest('p').textContent,/^Also checked offline with /);
+    A.match(art.querySelector('a[href$="#file-10003144"]').closest('p').textContent,/^Also tested with /);
   }
   load(home.w,'/?q='+cut.filename);
   const shown=[...home.d.querySelectorAll('[data-pack-match]:not([hidden])')];
@@ -171,7 +179,10 @@ async function run(){
     world[current?'current':'archived']++;
     A.equal(plan.rows['1.20.1|'+loader][slug]===n,current);
     A(row.querySelector('a[href="'+cut.downloadUrl+'"]'));A(row.querySelector('a[href="'+guide+'"]'));
-    A.equal(!!row.querySelector('a[href="'+ore.downloadUrl+'"]'),current);
+    A.equal(jar.optionalOreShapesPackId,ore.id);
+    const art=row.querySelector('a[href="'+ore.downloadUrl+'"]');
+    A(art);
+    A.equal(art.closest('p').textContent.includes('Files checked offline for this earlier build'),!current);
     A.equal(row.querySelector('a.button').href,jar.downloadUrl);
     A.deepEqual(packWarnings(plan,[n,id],'1.20.1',index),[]);
     for(const [ids,game] of [[[n,id],'1.20.4'],[[9982079,id],'1.20.1']]){
@@ -179,8 +190,13 @@ async function run(){
       A.equal(warn.length,1);A.equal(warn[0].id,id);A.equal(warn[0].pick,null);counts.wrong++;
     }
     const warnings=packWarnings(plan,[n,id,ore.id],'1.20.1',index);
-    if(current)A.deepEqual(warnings,[]);
-    else {A.equal(warnings.length,1);A.equal(warnings[0].id,ore.id);A.equal(warnings[0].pick,null);}
+    A.deepEqual(warnings,[]);
+    // A standalone ZIP supplies no evidence about installed mods.
+    A.deepEqual(packWarnings(plan,[ore.id],'1.20.1',index),[]);
+    for (const [ids,game] of [[[n,ore.id],'1.20.4'],[[9982079,ore.id],'1.20.1'],[[ore.id],'1.20.4']]) {
+      const bad=packWarnings(plan,ids,game,index);
+      A.equal(bad.length,1);A.equal(bad[0].id,ore.id);A.equal(bad[0].pick,null);
+    }
     counts.matched++;
     load(w,'/'+route+'?game=1.20.1&loader='+loader+'&q='+n+'#file-'+n);
     A(!dialog.open&&!dialog.querySelector('.pick-files a[href],#pick-one[href]'));

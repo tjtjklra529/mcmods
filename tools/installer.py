@@ -681,6 +681,18 @@ def add_pack_context(data, projects, site):
             extra[kind+"Pairs"]=pairs
             extra[kind+"Hints"]={str(i):site["porter_art_hint"](pack,i) for i in targets}
             extra[kind+"Hints"].update({str(i):extra[kind+"Hints"][str(t)] for i,t in profiles.items()})
+        if n==10009611 or pack.get("oreShapes"):
+            # Mount the same 555 textures on the earlier release without offering a downgrade.
+            targets={8904791,8909876,10003144}
+            if (n!=10009611 or parent!=8909876 or owners[n]!=1699926 or slots!=["optionalOreShapesPackId"]
+                or linked[n]!=targets or pack["compatibleModFileIds"]!=[8904791,10003144]
+                or pack["role"]!="Resource pack" or pack["environments"]!=["Client"]
+                or pack.get("runtimeCompanions")!=[8909876,10003144] or pack.get("checkedCompanions")!=[8904791]
+                or games!=["1.20.1"] or pack["testedPlatforms"]!=[["1.20.1","Fabric"],["1.20.1","Quilt"]]
+                or any(owners[i]!=owners[n] or files[i]["gameVersions"]!=games or
+                       files[i]["loaders"]!=(["Quilt"] if i==10003144 else ["Fabric"]) for i in targets)
+                or pack.get("oreShapes")!=dict(families=43,stoneBlocks=43,deepslateBlocks=32,packFormat=15)):
+                raise ValueError(f"Check Ore Shapes releases for {n}")
         if art := pack.get("deepClusters"):
             targets={8904791,8909876,10003144}
             routes={str(i):f"https://wiki.mcmods.esmp.app/mods/more-ores-more-fun/?clusters={i}#deep-clusters" for i in sorted(targets)}
