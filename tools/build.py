@@ -748,6 +748,12 @@ def home_pack_search(projects):
             names.append("colored water repair buckets missing models English names particles earlier files")
             water_notice = ('<p>For 16 earlier IDEAS files only. Skip this ZIP with current builds. '
                             f'<a href="{WIKI}/mods/ideas-workshop/#bottle-and-dye-picker">Check your JAR number</a></p>')
+        if update := file.get("bottleUpdate"):
+            water_notice = (f'<p><strong>Archived 0.0.1.</strong> Four pixels are missing from the Starlight Potion liquid. '
+                            f'<a href="/resource-packs/#file-{update}">Use 0.0.2 instead</a>. Enable only one ZIP.</p>')
+        if file.get("replacesBottle"):
+            names.append("Starlight Potion 1.19.2 fixed")
+            water_notice = '<p>Fixes four missing pixels in the Starlight Potion liquid. Disable 0.0.1 before enabling 0.0.2.</p>'
         if file.get("workshopLabels"):
             names.append("Garden Courts Shutters English names translations Complete client pergola post trellis panel twin rails window frame box capped tall open")
         if file.get("workshopGermanNames"):
@@ -756,7 +762,7 @@ def home_pack_search(projects):
                          kind=label(project["kind"]), id=file["id"])
         rows.append(f'''<li class="file" data-pack-match {metadata}><div><h3>{h(title)}</h3>
 <p class="meta">{h(words(platforms))}</p>{water_notice}<a href="/resource-packs/#file-{file["id"]}">File details</a></div>
-<a class="button" href="{url(file["downloadUrl"])}" aria-label="Download {h(title)}">Download ZIP</a></li>''')
+<a class="button" href="{url(file["downloadUrl"])}" aria-label="{"Archived ZIP" if file.get("bottleUpdate") else "Download"} {h(title)}">{"Archived ZIP" if file.get("bottleUpdate") else "Download ZIP"}</a></li>''')
     return f'<section class="library" data-pack-results hidden><h2>Resource pack downloads</h2><ul class="files">{"".join(rows)}</ul></section>'
 
 
@@ -2983,7 +2989,12 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
             pack_link += (f'<p>Colored Water Repair supplies the missing colored water bucket models for this file. '
                           f'If you prefer to update the mod, back up your world and test a copy with '
                           f'<a href="/projects/ideas-workshop/#file-{profile["fileId"]}">the newer {h(games[0])} file</a>.</p>')
-    if profiles := f.get("staticItemProfiles"):
+    if update := f.get("bottleUpdate"):
+        compatibility = ""
+        pack_link += (f'<p><strong>Archived 0.0.1.</strong> Four pixels are missing from the Starlight Potion liquid. '
+                      f'<a href="/resource-packs/#file-{update}">Use 0.0.2 for Fabric 1.19.2</a>. '
+                      'Disable 0.0.1 before switching. Keep your existing IDEAS Workshop JAR.</p>')
+    elif profiles := f.get("staticItemProfiles"):
         assert not f.get("testedPlatforms") and f["environments"] == ["Client"]
         compatibility = ""
         links = [f'<a href="{local_route(file_index[row["fileId"]][0])}#file-{row["fileId"]}">{h(game)}</a>'
@@ -2995,10 +3006,12 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
                           'and Starlight Potion using Minecraft’s white dye and potion liquid. Other packs that '
                           'replace either texture can change the colors.</p>')
         if f.get("bottleAccentLayers"):
+            pack_link += ('<p>Version 0.0.2 fills four missing pixels in the Starlight Potion liquid. '
+                          'Disable 0.0.1 before enabling 0.0.2. Keep the same IDEAS Workshop JAR.</p>')
             pack_link += ('<p>For 1.19.2 only. The dyes and Starlight liquid use 16×16 color layers. '
                           'This ZIP also adds the 24 missing colored water block names in English (US). '
                           'Skip the separate Colored Water Names ZIP on 1.19.2.</p>')
-        powder = ("Each of the eight powders uses a different vanilla dye shape. Beige uses white dye."
+        powder = ("The powders use eight vanilla dye sprites. Beige uses white dye."
                   if f.get("bottleAccentLayers") else
                   "The eight extra dyes use the vanilla white dye shape in their own colors.")
         pack_link += (f'<p>Uses Minecraft’s glass and potion shapes for 23 bottles and vials. {powder}</p>'
@@ -3131,6 +3144,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
     server_ids = f.get("serverPackIds", [])
     is_atelier_client = file_index[f["id"]][0]["id"] == 1700495 and role == "Primary"
     download_text = "Download server pack" if role == "Server pack" else "Download client pack" if server_ids or is_atelier_client else "Download"
+    if f.get("bottleUpdate"):
+        download_text = "Archived ZIP"
     actions = f'<a class="button" href="{url(f["downloadUrl"])}" aria-label="{download_text} {h(title)}">{download_text}</a>'
     if server_ids:
         links = [actions]

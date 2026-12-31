@@ -18,7 +18,7 @@ const errors=[],requests=[],vc=new VirtualConsole().on('jsdomError',e=>errors.pu
 const archives=process.env.MCMODS_DISTINCT_ROOT;
 const counts={ids,matched:0,current:0,player:0,server:0,archived:0,blocked:0,profiles:0,wrong:0,blockedProfiles:0,
               paired:0,carryPicker:0,ideaPicker:0,carriedLinks:0,dye:0,scans:0,verifiedBytes:0,realArchives:!!archives};
-A.equal(all.length,82);A.equal(jars.length,47);A.equal(packs.length,4);
+A.equal(all.length,83);A.equal(jars.length,47);A.equal(packs.length,4);
 const failed=new Set([9030711,9039426]);
 const dye=plan.itemAdvice.find(r=>r.project===project).text;
 const exact=jar=>guide+'?distinctFile='+jar.id+anchor;

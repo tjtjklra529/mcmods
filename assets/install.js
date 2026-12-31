@@ -345,6 +345,11 @@
       const wrongGame = data.games.includes(game) && !pack.games.includes(game);
       const unpaired = mods.length && !pack.companions.some(n => active.has(n) &&
         (!pack.shapesPairs || !data.games.includes(game) || pack.shapesPairs[n]?.split('|')[0] === game));
+      if (pack.bottleUpdate && !wrongGame && !unpaired) {
+        const pick = pack.bottleUpdate;
+        warnings.push({id,text:'Archived Bottles and Dyes 0.0.1. Use 0.0.2 for IDEAS Workshop on Fabric 1.19.2. Disable 0.0.1 first. Enable only one ZIP.',pick,present:active.has(pick)});
+        continue;
+      }
       if (pack.previousFieldTools) {
         const choices = Object.keys(data.extras).map(Number).filter(n => {
           const other = data.extras[n];
@@ -365,7 +370,7 @@
       // mod file in this selection. The replacement is always optional.
       const options = Object.keys(data.extras).map(Number).filter(n => {
         const other = data.extras[n];
-        return n !== id && data.ownerByFile[n] === data.ownerByFile[id] && other.slot === pack.slot &&
+        return n !== id && data.ownerByFile[n] === data.ownerByFile[id] && other.slot === (pack.bottleUpdate ? 'optionalVanillaItemsPackId' : pack.slot) &&
           other.games?.includes(game) && other.companions?.some(mod =>
             active.has(mod) && index.get(mod)?.pairs.some(pair => pair.split('|')[0] === game));
       });
@@ -3415,10 +3420,12 @@
       for (const id of [...rule.bad, ...rule.good, ...rule.wrongLoader, ...rule.wrongProvider]) related.add(id);
     }
     const newFieldTools = expected.find(n => data.extras[n]?.slot === 'fieldToolsPackId');
+    const oldBottles = host.checked ? [] : Object.keys(data.extras).map(Number)
+      .filter(n => data.extras[n].bottleUpdate && expected.includes(data.extras[n].bottleUpdate));
     const oldFieldTools = newFieldTools && !host.checked ?
       Object.keys(data.extras).map(Number).filter(n => data.extras[n].previousFieldTools) : [];
     const candidates = host.checked ? [...expected, ...data.clientOnly, ...Object.keys(data.extras).map(Number)] :
-      [...new Set([...expected, ...related, ...oldFieldTools])];
+      [...new Set([...expected, ...related, ...oldFieldTools, ...oldBottles])];
     const sizes = new Set(candidates.map(n => data.pins[n][0]));
     const found = new Set(), ready = new Set();
     for (const [index,file] of files.entries()) {
@@ -3468,6 +3475,15 @@
       if (current !== revision) return;
       for (const id of matches) {
         if (related.has(id) && !filenameAdvice(file.name, id)) libraries.add(id);
+      }
+      const oldBottle = matches.find(id => oldBottles.includes(id));
+      if (oldBottle) {
+        const previous = node(results,'li','','unmatched');
+        node(previous,'bdi',file.name);
+        previous.append(' — Archived Bottles and Dyes 0.0.1. Disable this ZIP. Only enable ');
+        link(previous,'Bottles and Dyes 0.0.2',data.extras[data.extras[oldBottle].bottleUpdate].details);
+        previous.append(' for Fabric 1.19.2 to fix the Starlight Potion liquid.');
+        continue;
       }
       if (matches.some(id => oldFieldTools.includes(id))) {
         const previous = node(results,'li','','unmatched');

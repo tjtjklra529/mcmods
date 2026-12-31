@@ -8,7 +8,7 @@ const {catalog,packWarnings}=require(path.join(root,'assets/install.js'));
 const slug='ideas-workshop',owner=1699936,modern=10715774,water=9985697;
 const p=JSON.parse(read('catalog.json')).projects.find(project=>project.id===owner);
 const files=new Map(p.files.map(f=>[f.id,f]));
-const packs=p.files.filter(f=>f.staticItemProfiles);
+const packs=p.files.filter(f=>f.staticItemProfiles&&!f.bottleUpdate);
 assert.equal(packs.length,3);
 const earliest=packs.find(f=>f.parentId===9366573).id;
 const legacy=packs.find(f=>f.parentId===9859202).id;

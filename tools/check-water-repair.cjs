@@ -9,7 +9,7 @@ const book=JSON.parse(read('ideas/index.html').split('id="i-data">')[1].split('<
 const files=JSON.parse(read('catalog.json')).projects.find(p=>p.id===1699936).files;
 const id=files.find(f=>f.waterRepair).id,targets=[9129820, 9130209, 9206160, 9306448, 9306512, 9306605, 9306658, 9319090, 9319105, 9319112, 9319128, 9319150, 9346881, 9347322, 9425450, 9425462];
 const resource=files.find(f=>f.id===id),pack=data.extras[id],{index}=catalog(data);
-A.equal(files.length,82);
+A.equal(files.length,83);
 A.equal(resource.role,'Resource pack');
 A.equal(resource.parentId,9425462);
 A.deepEqual(resource.environments,['Client']);

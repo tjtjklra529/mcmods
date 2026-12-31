@@ -44,7 +44,7 @@ function checkExtras(file, game, loader) {
   const expected = [];
   if (install.builds[file.id]) {
     for (const [slot,key] of Object.entries(file)) {
-      if (!slot.endsWith('PackId') || ['optionalDataPackId','optionalNurseryPackId'].includes(slot) || [9975968,9975969].includes(key)) continue;
+      if (!slot.endsWith('PackId') || ['optionalDataPackId','optionalNurseryPackId','archivedBottlePackId'].includes(slot) || [9975968,9975969].includes(key)) continue;
       if(slot==='optionalPackId' && key===10019478){
         assert.equal(file.floorMarkerArrowsPackId,key);continue;
       }

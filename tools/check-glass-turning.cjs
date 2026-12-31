@@ -19,7 +19,7 @@ const archives=process.env.MCMODS_GLAZING_ROOT;
 const counts={ids,matched:0,current:0,archived:0,excluded:0,player:0,server:0,profiles:0,scans:0,wrong:0,wrongClient:0,multiple:0,grids:0,verifiedBytes:0,realArchives:!!archives};
 const failed=new Set([9030711,9039426,9858587]);
 const clients=all.filter(f=>f.glassTurningNames);
-A.equal(all.length,82);A.equal(jars.length,47);A.equal(packs.length,4);A.equal(clients.length,2);
+A.equal(all.length,83);A.equal(jars.length,47);A.equal(packs.length,4);A.equal(clients.length,2);
 const exact=jar=>guide+'?glazingFile='+jar.id+anchor;
 const groupFor=g=>g==='1.19.2'?'1.19.2':g.startsWith('1.20.')?'1.20.1-1.20.4':['1.21','1.21.1'].includes(g)?'1.21-1.21.1':'1.21.4-26.3';
 const expected={'1.19.2':[9366573,1],'1.20.1-1.20.4':[10018450,12],'1.21-1.21.1':[9859202,8],'1.21.4-26.3':[9858754,23]};

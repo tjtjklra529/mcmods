@@ -22,13 +22,16 @@ for (const [file, pack] of Object.entries(data.extras)) {
   assert.equal(files.find(f => f.id === primary.parentId)[pack.slot], id);
   for (const mod of linked) {
     for (const game of mod.gameVersions.filter(g => pack.games.includes(g))) {
-      assert.deepEqual(warnings([id, mod.id], game), []);
+      if (pack.bottleUpdate) {
+        assert.equal(id,10724189);
+        assert.equal(warnings([id, mod.id], game)[0].pick,mod.optionalVanillaItemsPackId);
+      } else assert.deepEqual(warnings([id, mod.id], game), []);
     }
     links++;
   }
 }
-assert.equal(Object.keys(data.extras).length, 68);
-assert.equal(links, 1885);
+assert.equal(Object.keys(data.extras).length, 69);
+assert.equal(links, 1886);
 assert.deepEqual(data.extras[10009611].companions, [8904791,8909876,10003144]);
 const shapes=files.find(f=>f.id===10009611);
 assert.deepEqual(shapes.checkedCompanions,[8904791]);

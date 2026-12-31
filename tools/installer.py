@@ -481,7 +481,7 @@ def manifest(projects, site):
                     required.append(target)
                 if bool(core) != (slug.startswith("grand-workshop-") and not edition):
                     raise ValueError(f"Review standalone collections on {i}")
-                optional = sorted({v for k, v in f.items() if k.endswith("PackId") and k not in ("optionalDataPackId","optionalNurseryPackId") and v not in (9975968,9975969)})
+                optional = sorted({v for k, v in f.items() if k.endswith("PackId") and k not in ("optionalDataPackId","optionalNurseryPackId","archivedBottlePackId") and v not in (9975968,9975969)})
                 for pack in optional:
                     extra = files[pack]
                     if extra["role"] != "Resource pack" or (game, loader) not in map(tuple, site["version_pairs"](extra)):
@@ -559,10 +559,10 @@ def manifest(projects, site):
 
 
 def client_builds(data, projects):
-    """Keep side decisions tied to the exact 328 mods, 73 libraries and 68 packs reviewed."""
+    """Keep side decisions tied to the exact 328 mods, 73 libraries and 69 packs reviewed."""
     snapshot = {k: data[k] for k in ("pins", "rows")}
     content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(content).hexdigest() != "06dced676cc1c5b266e27082ca5b56f8e3887ce8501b0d40f0ae86e6815c67d5":
+    if hashlib.sha256(content).hexdigest() != "8463bdc8aef5b03dd8c22bd261bb6405e3f9ba3f66a88e193e016aa622d7effc":
         raise ValueError("Check mod and library entrypoints for both install locations")
     releases = {f["id"]: f for p in projects for f in p["files"]}
     client = {r["praseodymium"] for r in data["rows"].values() if "praseodymium" in r}
@@ -1108,7 +1108,7 @@ def add_pack_context(data, projects, site):
             listed, = files[parent]["gameVersions"]
             if ("testedPlatforms" in pack or pack["curseForgeGameVersions"] != [listed]
                     or set(profiles) != set(games) or {i for r in profiles.values() for i in [r["fileId"],*r.get("archiveFileIds",[])]} != linked[n]
-                    or linked[n] != {parent,*pack["compatibleModFileIds"]} or owners[n]!=1699936 or slots!=["optionalVanillaItemsPackId"]
+                    or linked[n] != {parent,*pack["compatibleModFileIds"]} or owners[n]!=1699936 or slots!=["archivedBottlePackId" if pack.get("bottleUpdate") else "optionalVanillaItemsPackId"]
                     or any(files[i]["gameVersions"] != [game] or files[i]["loaders"] != ["Fabric"] or owners[i]!=owners[n]
                            for game, r in profiles.items() for i in r.get("archiveFileIds",[]))
                     or any(files[row["fileId"]]["gameVersions"] != [game] for game, row in profiles.items())):
@@ -1120,6 +1120,13 @@ def add_pack_context(data, projects, site):
             if pack.get("bottleAccentLayers"):
                 assert parent==9366573 and pack["englishWaterBlocks"]==24 and linked[n]=={9366573}
                 extra["hint"] += " Includes 24 English colored water block names. Leave the separate Colored Water Names ZIP out of 1.19.2."
+                if update := pack.get("bottleUpdate"):
+                    assert n==10724189 and files[parent]["optionalVanillaItemsPackId"]==update
+                    extra["bottleUpdate"]=update
+                    extra["hint"]="Archived 0.0.1. Switch to 0.0.2 for the Starlight Potion fix. Enable only one version."
+                else:
+                    assert files[parent]["archivedBottlePackId"]==pack["replacesBottle"]==10724189
+                    extra["hint"] += " Version 0.0.2 fills four missing Starlight Potion pixels. Disable 0.0.1 before enabling it."
             if pack.get("legacyItemPalette"):
                 extra["hint"] += (" Use only one matching bottle and dye ZIP. Custom white dye and potion liquid "
                                   "textures can affect the colors.")
@@ -1248,7 +1255,7 @@ def api_rules(data):
     keys = ('builds', 'pins', 'rows', 'history', 'libraryGames', 'libraries', 'serverFiles')
     snapshot = json.loads(json.dumps({k: data[k] for k in keys}))
     version = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
-    if hashlib.sha256(version).hexdigest() != 'b869d87ef554873fde286018e85d1575fa47eadddcd697937ee1b77a7900ed7c':
+    if hashlib.sha256(version).hexdigest() != '5096458a5fd0d7f28c32f388e989649a5c7114570a5dd0d426d99680a0ed2fa6':
         raise ValueError("Recheck API requirements after catalog changes")
     table = {}
     for filename, digest in (
@@ -1523,7 +1530,7 @@ def build(projects, site):
     data = manifest(projects, site)
     data["dataPacks"] = data_packs(projects, site)
     pins = (ROOT / "tools/verified-files.json").read_text(encoding="utf-8").encode()
-    if hashlib.sha256(pins).hexdigest() != "5c4f1c60539d8735c5f8d4d8bf1226cd0d6ef0930bf126fc13549573f6e713fd":
+    if hashlib.sha256(pins).hexdigest() != "e7ec949b758e2737a1c2a40371d93d6e4d5078a4170a9647e192c8a3d75de6dc":
         raise ValueError("Review updated files and shared libraries before publishing")
     data["pins"] = json.loads(pins)
     if set(map(int, data["pins"])) != set(data["builds"]) | set(data["libraries"]) | set(data["extras"]):

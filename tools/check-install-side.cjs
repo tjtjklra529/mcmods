@@ -102,7 +102,9 @@ assert.deepEqual(data.history[9969179].pairs,['1.19.2|Fabric']);
 assert.equal(data.rows['1.19.2|Fabric']['grand-workshop-complete'],10707256);
 const previousTools = packIds.filter(n=>data.extras[n].previousFieldTools);
 assert.deepEqual(previousTools,[9975968,9975969]);
-assert.deepEqual(sorted(seenPacks),sorted(packIds.filter(n => !pastPacks.includes(n)&&!previousTools.includes(n))));
+const previousBottles=packIds.filter(n=>data.extras[n].bottleUpdate);
+assert.deepEqual(previousBottles,[10724189]);
+assert.deepEqual(sorted(seenPacks),sorted(packIds.filter(n => !pastPacks.includes(n)&&!previousTools.includes(n)&&!previousBottles.includes(n))));
 assert.ok(seen.has(9127858));
 assert.ok(!seenLibs.has(8351962)); // Only required by Praseodymium on 26.2.
 assert.deepEqual(sorted(seenLibs),sorted(Object.keys(libs).map(Number).filter(n => n!==8351962)));
@@ -182,7 +184,7 @@ async function run() {
   assert.equal(await round.copy('copy-list'),hostText);
   round.close();
   // Player-only matches never count as host files, nor do they hide a missing host file.
-  const excluded = [...clients,...seenPacks];
+  const excluded = [...clients,...seenPacks,...previousBottles];
   verify([8784061,...excluded]);
   await tick();
   const results = [...get('results').children];
