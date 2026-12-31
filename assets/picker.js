@@ -521,6 +521,8 @@
     const projectList = quick.querySelector('select'), trigger = quick.querySelector('button');
     const owner = new Map(JSON.parse(form?.dataset.projectLabels || '[]')
       .map(([id,,slug]) => [String(id), slug]));
+    const pluginRows = document.querySelector('[data-server-plan]')
+      ? document.querySelectorAll('li.file[data-owner]') : [];
     const view = document.createElement('a');
     view.className = 'button';
     view.hidden = true;
@@ -543,22 +545,41 @@
       hint.textContent = '';
       // Project choices and matched pack results can coexist. For a pack-only
       // match, keep its install notes instead of falling back to the mod JAR.
-      const {quickProjects, quickPacks} = filters;
+      const {quickProjects, quickPacks, game, loader, edition} = filters;
+      // The server page has a file list instead of project cards. Plain version
+      // and server menus must exclude projects whose plugin rows are all hidden.
+      const plugins = pluginRows.length && !filters.quickFiles && (game || loader)
+        ? new Set(Array.from(pluginRows).filter(r => !r.hidden).map(r => owner.get(r.dataset.owner))) : null;
       const matching = key => quickProjects && !quickProjects.includes(projects[key].route)
-        ? quickPacks : filters.quickFiles;
+        ? quickPacks : plugins && !plugins.has(key) ? [] : filters.quickFiles;
       for (const option of projectList.options) {
         if (!option.value) continue;
         const hits = matching(option.value);
         option.disabled = !!hits && !hits.some(([,id]) => owner.get(String(id)) === option.value);
       }
-      if (!slug || !matching(slug)) return;
+      if (!slug) return;
+      const source = projects[slug];
+      if (!matching(slug)) {
+        // A visible card can match only through a resource pack. Keep the
+        // requested platform on the project page where included builds and
+        // optional files are explained, without suggesting a different JAR.
+        if (quickProjects && (game || loader) && !source.choices.some(([g,l]) =>
+            (!game || game === g) && (!loader || loader === l))) {
+          const params = new URLSearchParams();
+          if (game) params.set('game',game);
+          if (loader) params.set('loader',loader);
+          trigger.hidden = trigger.disabled = true;
+          view.href = source.route + '?' + params;
+          view.textContent = 'View matching files';
+          view.hidden = false;
+        }
+        return;
+      }
 
       // Keep the search result and the Quick download button on the same
       // published file, including shared links and older server releases.
       const ids = new Set(matching(slug).filter(([,id]) => owner.get(String(id)) === slug)
         .map(([file]) => Number(file)));
-      const {game, loader, edition} = filters;
-      const source = projects[slug];
       const available = source.choices.filter(([g,l,e,id]) => ids.has(id) &&
         (!game || game === g) && (!loader || loader === l) && (!edition || edition === e));
       if (!ids.size) {
