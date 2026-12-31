@@ -589,7 +589,19 @@
     if (late) return '26.3 ' + (late[1].toLowerCase() === 'pre' ? 'Pre-Release ' : 'Release Candidate ') + late[2];
     return '';
   }
+  // Match a whole version and one known loader in either order. Never split
+  // a URL, a filename, an exact file title or an arbitrary slash-separated list.
+  const gamePart = '(?:mc|v)?(?:1|2[6-9])\\.\\d+(?:\\.\\d+)?' +
+    '(?: (?:snapshot|release candidate|pre-release) \\d+|-(?:snapshot-|alpha\\.|(?:pre|rc)[.-])\\d+)?';
+  const loaderPart = [...platformNames].filter(([,term]) => term.key === 'loader')
+    .map(([alias]) => alias.replace(/[.*+?^$|[\]{}()\\]/g, '\\$&')).join('|');
+  const pairPattern = (left, right) => new RegExp(
+    '(^|\\s)([\\[(]?(?:' + left + '))\\s*[/|–—-]\\s*((?:' + right + ')[)\\],:]?)(?=\\s|$)', 'g'
+  );
+  const gameFirst = pairPattern(gamePart, loaderPart);
+  const loaderFirst = pairPattern(loaderPart, gamePart);
   function parseSearch(query) {
+    query = query.replace(gameFirst, '$1$2 $3').replace(loaderFirst, '$1$2 $3');
     // Keep an explicit game marker for numbers that are also mod releases.
     // Only collapse edition labels immediately before a whole game version.
     const gamePrefix = /(^|\s)(?:(?:minecraft|mc)(?::?\s+java(?:\s+edition)?)?|java\s+edition)(?:\s+version)?(?::\s*|\s+)(?=v?(?:1|2[6-9])\.\d+(?:\.\d+)?(?:-(?:snapshot-|alpha\.|(?:pre|rc)[.-])\d+)?[)\],:]*(?:\s|$))/g;

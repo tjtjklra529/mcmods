@@ -201,6 +201,33 @@ function checkExtras(file, game, loader) {
 const plans = JSON.parse(read('server-plugins/index.html').split('data-server-data>')[1].split('</script>')[0]);
 const jars = new Map(plans.plans.flatMap(plan => plan.picks.map(p =>
   [[plans.jars[p.jar].project,plan.game,plan.server].join('/'),p])));
+const planner = require(path.resolve(root,'assets/install.js'));
+const profileCounts = {mods:0,plugins:0,modpacks:0,packs:0,java21:0};
+function checkProfile(project, file, game, loader) {
+  const pair = game + '|' + loader;
+  let expected;
+  if (project.kind === 'Mod') {
+    const [slug] = Object.keys(install.rows[pair]).filter(k=>install.rows[pair][k]===file.id);
+    // Compare with the complete install plan, including Core and API dependencies.
+    expected = planner.requirements(install,pair,planner.resolve(install,pair,[slug])).text;
+    profileCounts.mods++;
+  } else if (project.kind === 'Server plugin') {
+    const setup = plans.plans.find(p=>p.server===loader && p.game===game);
+    assert(setup.picks.some(p=>p.jar===file.id));
+    expected = 'Server Java ' + setup.java;
+    profileCounts.plugins++;
+  } else if (project.kind === 'Modpack') {
+    const pin = install.atelier.find(p=>p.id===file.id && p.pair===pair);
+    assert(file.runtimeVersion.endsWith(' '+pin.loaderId.slice(pin.loaderId.indexOf('-')+1)));
+    expected = file.runtimeVersion+' · '+file.java[0];
+    profileCounts.modpacks++;
+  } else profileCounts.packs++;
+  const notes=[...dialog.querySelectorAll('.pick-profile')].map(e=>e.textContent);
+  assert.deepEqual(notes, expected ? [expected] : [], pair+' file '+file.id);
+  const warning = dialog.textContent.includes('If your launcher uses Java 17');
+  assert.equal(warning,[9145586,9145738,9146023,9156957].includes(file.id));
+  if (warning) profileCounts.java21++;
+}
 w.eval(read('assets/picker.js'));
 const choose = (key,value,action='change') => {
   const field = id(key);
@@ -248,7 +275,7 @@ for (const project of catalog) {
       if(loaders.length>1) {
         choose('loader','');
         assert(id('one').hidden&&id('both').hidden&&!id('one').hasAttribute('href'));
-        assert(!dialog.querySelector('.pick-files a[href]'));
+        assert(!dialog.querySelector('.pick-profile, .pick-files a[href]'));
       }
       for (const loader of loaders) {
         choose('loader',loader);
@@ -257,6 +284,7 @@ for (const project of catalog) {
         const [, , ,fileId,pack] = options.choices.find(([g,l,e])=>g===game&&l===loader&&e===edition);
         const file=project.files.find(f=>f.id===fileId);
         assert.equal(file.role,'Primary');
+        checkProfile(project,file,game,loader);
         checkExtras(file,game,loader);
         assert.equal(id('details').hash,'#file-'+fileId);
         assert.equal(id('details').pathname,options.route);
@@ -326,6 +354,7 @@ dialog.querySelector('.pick-use').click();
 assert(!id('one').hidden && id('one').href.includes('/download/'));
 assert(dialog.querySelector('.pick-required a[href]'));
 dialog.close();
+assert.deepEqual(profileCounts,{mods:329,plugins:74,modpacks:4,packs:7,java21:4});
 w.close();
 console.log(JSON.stringify({projects:catalog.length,checked,pairs,singles,withRequirements,requiredLinks,
-  serverChoices,optionalChoices,optionalLinks,uniquePacks:packs.size}));
+  serverChoices,optionalChoices,optionalLinks,uniquePacks:packs.size,profileCounts}));

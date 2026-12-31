@@ -55,6 +55,7 @@ body:has(#download-picker[open]) { overflow:hidden; }
 #download-picker .pick-snap { font-weight:500; cursor:pointer; }
 #pick-snap { accent-color:var(--forest); width:1.1rem; height:1.1rem; vertical-align:middle; margin:0 .4rem 0 0; }
 .pick-files { font-size:.94rem; overflow-wrap:anywhere; background:var(--paper); border:1px solid var(--rule); padding:.75rem; border-radius:.3rem; }
+.pick-profile { font-weight:700; color:var(--forest); line-height:1.45; }
 .pick-name, .pick-link { font-size:.88rem; line-height:1.45; }
 .pick-required-title { border-top:1px solid var(--rule); padding-top:.55rem; margin-top:.6rem; font-weight:750; }
 .pick-required, .pick-extras, .pick-world-links { margin:.12rem 0 0; padding-left:1.15rem; color:var(--forest); }

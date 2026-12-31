@@ -360,6 +360,14 @@
     details.textContent = file.needs ? 'Install requirements' : 'File details';
     if (file.channel !== 'Release') note(file.channel + ' build', 'pick-warning');
     if (!stable(game)) note(game.includes(' Snapshot ') ? 'Minecraft snapshot' : 'Minecraft preview', 'pick-warning');
+    const profile = project.profiles?.[[id, game, loader].join('|')];
+    if (profile) {
+      note(profile, 'pick-profile');
+      if (project.route === '/projects/praseodymium/' &&
+          ['1.19.2','1.20.1','1.20.3','1.20.4'].includes(game) && profile.endsWith('Java 21')) {
+        note('If your launcher uses Java 17, choose Java 21 for this instance.', 'pick-warning');
+      }
+    }
     if (pack) {
       fileLink('Plugin', file);
       fileLink('Resource pack', pack);

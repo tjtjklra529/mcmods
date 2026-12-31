@@ -63,10 +63,29 @@ def optional_packs(file, game, loader, index, install):
     return result
 
 
+def runtime_label(install, file, game, platform):
+    """Match the planner for one mod. Check every choice against its full dependency plan in tests."""
+    pair, ident = game + "|" + platform, str(file["id"])
+    if file["id"] not in install["rows"][pair].values():
+        raise ValueError(f'No install plan for {ident} on {pair}')
+    rules = install["runtime"]
+    java, floor, ceiling = rules["overrides"].get(pair, {}).get(ident, rules["mods"][ident])
+    name = "Fabric Loader" if platform.endswith("Fabric") else "Quilt Loader" if platform == "Quilt" else platform
+    if not floor:
+        version = " · Version unspecified"
+    elif ceiling == floor:
+        version = " " + floor + " only"
+    else:
+        version = " " + floor + "+" + (" (below " + ceiling + ")" if ceiling else "")
+    return f"{name}{version} · Java {java}"
+
+
 def choices(projects, index, env, install):
     plan = env['SERVER_PLAN']['selections']([f for _, f in index.values()], index, env)
     pairs = {}
+    servers = {}
     for setup in plan["plans"]:
+        servers[(setup["game"], setup["server"])] = setup["java"]
         for pick in setup["picks"]:
             key = (pick['jar'], setup['game'], setup['server'])
             assert key not in pairs
@@ -95,6 +114,18 @@ def choices(projects, index, env, install):
             for game, platform, address, _, _ in env['card_downloads'](p, edition):
                 file = by_url[address]
                 item = include(file)
+                key = f'{file["id"]}|{game}|{platform}'
+                if p["kind"] == "Mod":
+                    label = runtime_label(install, file, game, platform)
+                elif p["kind"] == "Server plugin":
+                    label = f'Server Java {servers[(game, platform)]}'
+                elif p["kind"] == "Modpack":
+                    java, = file["java"]
+                    label = file["runtimeVersion"] + " · " + java
+                else:
+                    label = None
+                if label:
+                    project.setdefault("profiles", {})[key] = label
                 if p["id"] in (1699936,1720494,1821928):
                     notes = []
                     n = file["id"]
