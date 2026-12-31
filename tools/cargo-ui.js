@@ -16,6 +16,14 @@
     const goods=compass?rec.target:rec.count ? (rec.review?'Readable entries only · ':'')+contents(rec).join('  ·  ')+(rec.count>rec.items.length?'  ·  +'+(rec.count-rec.items.length)+' more':'')
       : rec.review?'Contents unknown · leave this bindle alone':rec.notes.length ? 'Check contents by hand' : rec.kind==='Boat'?'No hold stacks found':'No stacks found';
     node.append(el('p',trail(rec),'kind'),el('h3',rec.title),el('p',rec.trail,'c-place'),el('p',rec.chest&&rec.title.includes(' hold')?'Attached hold · '+goods:goods,'c-goods'));
+    if(rec.drop){
+      node.classList.add('c-dropped');
+      const badge=el('div','','c-drop-info');
+      badge.append(el('strong',rec.drop.urgency?'Dropped item · Check first':'Dropped item'),
+                   el('p',rec.drop.line));
+      if(rec.drop.status)badge.append(el('p',rec.drop.status));
+      node.insertBefore(badge,node.querySelector('.c-place'));
+    }
     if(rec.bridge)node.append(el('p',rec.bridge,'c-warn'));
     if(rec.chest)node.append(el('p','Built-in chest · '+rec.chest.text,'c-goods'));
     if(compass) {
@@ -49,12 +57,14 @@
       if (filter==='chest' && !r.chest) return false;
       if (filter==='Compass' && r.kind!=='Compass') return false;
       if (filter==='bridge' && !r.bridge) return false;
-      if (filter==='notes' && !r.notes.length && !r.bridge || filter==='Boat' && r.kind!=='Boat') return false;
+      if (filter==='dropped' && !r.drop) return false;
+      if (filter==='notes' && !r.notes.length && !r.bridge && !r.drop || filter==='Boat' && r.kind!=='Boat') return false;
       if (filter==='review' && !r.review) return false;
       if (filter==='loaded' && (r.kind!=='Bindle' || !r.count || r.review)) return false;
       if (filter==='empty' && (r.kind!=='Bindle' || r.count || r.review)) return false;
-      return !q || [r.chest?'Built-in chest '+r.chest.text:'',r.title,r.trail,r.path,r.loc,r.area,r.target,r.tip,r.bridge,...contents(r),...r.notes].join(' ').toLowerCase().includes(q);
+      return !q || [r.chest?'Built-in chest '+r.chest.text:'',r.title,r.trail,r.path,r.loc,r.area,r.target,r.tip,r.bridge,r.drop && (r.drop.urgency?"Dropped item · Check first":"Dropped item"),r.drop?.line,r.drop?.status,...contents(r),...r.notes].join(' ').toLowerCase().includes(q);
     });
+    if(filter==='dropped')matches.sort((a,b)=>b.drop.urgency-a.drop.urgency);
     $('finds').replaceChildren(...matches.slice(0,limit).map(card));
     $('more').hidden=matches.length<=limit;
     $('count').textContent=matches.length ? 'Showing '+Math.min(matches.length,limit)+' of '+quantity(matches.length,'matching record') : filter==='pending' && !q ? 'All listed records checked. Resolve any warnings before upgrading.' : 'No matches. Change the filter or search.';
@@ -66,6 +76,16 @@
     $('heading').textContent=(r.total ? [r.bags && quantity(r.bags,'bindle'),r.boats && quantity(r.boats,'boat'),r.compasses && r.compasses+' sailing compass'+(r.compasses===1?'':'es')].filter(Boolean).join(' · ')+' to check' : partial?'No finds in readable records':'No cargo tags found');
     $('stats').textContent=r.read+' of '+quantity(r.processed,'file')+' with readable data · '+quantity(r.loaded,'loaded bindle')+' · '+quantity(r.stacks,'readable cargo stack')+' · '+quantity(r.players,'player file');
     const caution=[];
+    if(r.drops){
+      $('stats').textContent+=' · '+quantity(r.dropRecords,'record')+' in '+quantity(r.drops,'dropped item');
+      $('drop-alert').hidden=false;
+      $('drop-lead').textContent=r.nearExpiry?
+        quantity(r.nearExpiry,'dropped item')+(r.nearExpiry===1?' is':' are')+' near or past the normal expiry age.':
+        'Dropped items can disappear when their chunk starts ticking again.';
+      $('drop-unknown').hidden=!r.unknownDrops;
+      $('drop-jump').hidden=!records.some(rec=>rec.drop);
+      if(r.dropRecords>records.filter(rec=>rec.drop).length)caution.push('Some dropped items fall outside this list. Check the original backup before reopening.');
+    }
     if (r.mixed) {
       caution.push(quantity(r.mixed,'record')+(r.mixed===1?' uses':' use')+' a different item format from the world. Select “Different item storage” to find the affected locations. Pause the upgrade. Check a copy of the pre-upgrade backup in its original game. Never downgrade the current world.');
     }
@@ -89,10 +109,10 @@
     $('browse').hidden=!records.length;
     show(); $('report').hidden=false;
     $('heading').focus({preventScroll:true});
-    $('report').scrollIntoView({block:'nearest'});
+    $('report').scrollIntoView?.({block:'nearest'});
   }
   function busy(running) {
-    $('pick').hidden=$('demo').hidden=$('modern').hidden=$('voyage').hidden=$('holds').hidden=$('bridge').hidden=running;
+    $('pick').hidden=$('demo').hidden=$('modern').hidden=$('voyage').hidden=$('holds').hidden=$('bridge').hidden=$('drops').hidden=running;
     $('cancel').hidden=!running;
     if (!running && job) { job.terminate(); job=null; }
   }
@@ -101,6 +121,9 @@
     records=[]; limit=20;
     $('folder').value=$('query').value=''; $('filter').value='all';
     $('report').hidden=true; $('recovery').open=false;
+    $('drop-alert').hidden=true;
+    $('drop-lead').textContent='';
+    $('drop-unknown').hidden=$('drop-jump').hidden=true;
     for (const id of ['source','heading','stats','caution','issue-title','remaining','count','finds','errors']) $(id).replaceChildren();
     $('status').textContent=message;
   }
@@ -129,7 +152,7 @@
   }
   $('offline').hidden=location.protocol==='file:';
   $('pick').disabled= !('webkitdirectory' in $('folder'));
-  $('demo').disabled=$('modern').disabled=$('voyage').disabled=$('holds').disabled=$('bridge').disabled=false;
+  $('demo').disabled=$('modern').disabled=$('voyage').disabled=$('holds').disabled=$('bridge').disabled=$('drops').disabled=false;
   if ($('pick').disabled) $('status').textContent='Open this page in a desktop browser that supports folder selection.';
   $('pick').onclick=()=>$('folder').click();
   $('folder').onchange=()=>{
@@ -148,6 +171,12 @@
   }
   $('demo').onclick=()=>loadExample('example-data');
   $('bridge').onclick=()=>loadExample('bridge');
+  $('drops').onclick=()=>loadExample('drop-example');
+  $('drop-jump').onclick=()=>{
+    $('filter').value='dropped'; $('query').value=''; limit=20;
+    show(); $('filter').focus();
+    $('filter').scrollIntoView?.({block:'nearest'});
+  };
   $('holds').onclick=()=>loadExample('holds-example');
   $('voyage').onclick=()=>loadExample('sailing-example');
   $('modern').onclick=()=>loadExample('component-example');

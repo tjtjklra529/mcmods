@@ -225,6 +225,39 @@ globalThis.CarryScan = (() => {
     return result(cells.join('  ·  ')||'No stacks recorded · verify in game','',cells.length);
   }
 
+// A true item entity can contain cargo directly or inside a dropped container.
+  // Read only the enclosing entity's shorts. Custom tags on the stack are not timers.
+  function looseItem(entity, position, known) {
+    const saved = key => {
+      const n = entity[key];
+      return Number.isInteger(n) && n>=-32768 && n<=32767 &&
+        !globalThis.CarryNBT?.badDropType(entity,key) ? n : null;
+    };
+    const age=saved('Age'), delay=saved('PickupDelay');
+    const custom=['Lifespan','lifespan','LifeSpan','DespawnTime','despawn_time'].some(k=>has(entity,k));
+    const standard=known && !custom;
+    let urgency=0, status='';
+    if(!known)status='Unverified version. Check the original save.';
+    else if(custom)status='Custom lifetime data. Check server rules.';
+    else if(age===null)status='Expiry unknown. Compare an earlier backup.';
+    else if(age===-32768)status='Normal ageing is paused at this value.';
+    else if(age<0)status='Negative saved age. Check the original setup.';
+    else if(age>=5999){
+      urgency=2;
+      status=age===5999?'One tick below the normal expiry age.':'At or past the normal expiry age.';
+    }else if(age>=5900){
+      urgency=1;
+      status='Within 100 ticks of the normal expiry age.';
+    }
+    const ageLine=age===null?'Age unknown':'Saved age '+age+' ticks';
+    const delayLine=delay===null?'Pickup delay unknown':
+      delay<0?'Unusual pickup delay '+delay+' ticks':
+      standard && delay===32767?'Pickup delay 32767 · normal pickup blocked':
+      'Pickup delay '+delay+' tick'+(delay===1?'':'s');
+    return {age,delay,position,urgency,status,line:ageLine+' · '+delayLine,
+            uncertain:!standard || age===null || delay===null || delay<0};
+  }
+
   function inspect(root, path, chunk, hit, warn) {
     if (!obj(root)) return warn('Missing compound at the root');
     const data = path==='level.dat' ? root.Data : root;
@@ -234,7 +267,19 @@ globalThis.CarryScan = (() => {
     const reg = path.match(region);
     const area = dimension(reg?.[1]);
     const fallback = Number.isInteger(chunk.x) ? 'chunk '+chunk.x+', '+chunk.z : '';
-    function walk(node, location, trail, depth) {
+    const markedDrops=new WeakSet();
+    function report(rec,drop){
+      if(drop && rec.kind!=='Boat'){
+        rec.drop=drop;
+        rec.loc=drop.position;
+        if(!markedDrops.has(drop)){
+          markedDrops.add(drop);
+          warn('Dropped cargo at '+(drop.position||'unknown position')+' · check a backup before loading');
+        }
+      }
+      hit(rec);
+    }
+    function walk(node, location, trail, depth, entity=false, drop=null) {
       if (!obj(node)) return;
       if (depth>80) return warn('Container nesting too deep');
       const pos = where(node,location);
@@ -242,16 +287,16 @@ globalThis.CarryScan = (() => {
         const chest=kind==='Boat'?builtInChest(node,data.DataVersion):undefined;
         if(chest?.problem)notes.push(chest.problem);
         if (notes.length) warn('Check '+kind.toLowerCase()+' by hand');
-        hit({kind,title,...(chest?{chest}:{}),...(!modern?{slots:items.slice(0,32).map(x=>x.at||0)}:{}),
-          items:items.slice(0,32).map(x=>(modern&&x.at?'#'+x.at+' · ':'')+x.Count+' × '+itemName(x.id)),notes,review,count:items.length,area:zone,loc:pos,trail,path:label(path)});
+        report({kind,title,...(chest?{chest}:{}),...(!modern?{slots:items.slice(0,32).map(x=>x.at||0)}:{}),
+          items:items.slice(0,32).map(x=>(modern&&x.at?'#'+x.at+' · ':'')+x.Count+' × '+itemName(x.id)),notes,review,count:items.length,area:zone,loc:pos,trail,path:label(path)},drop);
       };
       const compass=sailingCompass(node,modern,versions.has(data.DataVersion));
       if(compass){
         // Keep navigation sightings separate from boat and bindle stack totals.
         if(compass.problem)warn('Check sailing compass by hand');
-        hit({kind:'Compass',title:compass.title,target:compass.target,tip:compass.tip,
+        report({kind:'Compass',title:compass.title,target:compass.target,tip:compass.tip,
           notes:compass.problem?['Compare an older world copy']:[],review:false,count:0,items:[],
-          area:zone,loc:pos,trail,path:label(path)});
+          area:zone,loc:pos,trail,path:label(path)},drop);
       }
       if(node.id==='carryandquarry:bindle' && (modern || (!has(node,'Count')&&(has(node,'count')||has(node,'components'))))){
         modernBag(node,add,modern && versions.has(data.DataVersion));
@@ -327,18 +372,24 @@ globalThis.CarryScan = (() => {
           add('Boat',title[0].toUpperCase()+title.slice(1),items,notes);
         }
       }
+      // Entity lists and real passengers establish an entity context. Stored
+      // item frames, spawn eggs and EntityTag data never create dropped items.
+      const loose=entity && node.id==='minecraft:item';
+      if(loose && !obj(node.Item))warn('Unreadable dropped item stack');
       for (const [k,v] of Object.entries(node)) {
         if(k==='SelectedItem' && Array.isArray(node.Inventory))continue;
         if (Array.isArray(v)) {
           for (let i=0;i<v.length;i++) if (obj(v[i])) {
             const name=itemName(v[i].id);
             const suffix = name && v[i].id!=='carryandquarry:bindle' ? ' · '+name : '';
-            walk(v[i],pos,trail+' › '+(k==='Items'&&builtInChestId(node.id)?'Built-in chest · ':'')+slot(k,v[i],i)+suffix,depth+1);
+            walk(v[i],pos,trail+' › '+(k==='Items'&&builtInChestId(node.id)?'Built-in chest · ':'')+slot(k,v[i],i)+suffix,depth+1,
+                 entity && k==='Passengers',drop);
           }
         } else if (obj(v)) {
           const next = ['tag','BlockEntityTag','components','equipment'].includes(k) ? trail :
             trail+' › '+(k==='offhand'?'Offhand':itemName(v.id)||label(k));
-          walk(v,pos,next,depth+1);
+          const carrier=loose && k==='Item' ? looseItem(node,pos,versions.has(data.DataVersion)) : drop;
+          walk(v,pos,next,depth+1,false,carrier);
         }
       }
     }
@@ -357,7 +408,7 @@ globalThis.CarryScan = (() => {
           continue;
         }
         for (const node of data[key]) {
-          if (obj(node)) walk(node,fallback,itemName(node.id)||'Container',0);
+          if (obj(node)) walk(node,fallback,itemName(node.id)||'Container',0,key==='Entities'||key==='entities');
           else warn('Unexpected entry in '+key);
         }
       }
@@ -403,7 +454,18 @@ globalThis.CarryScan = (() => {
     for (const p of ignored) issue(p,'Outside the standard world layout');
     if (!selected.some(p=>p.startsWith('region/')||p.startsWith('dimensions/minecraft/overworld/region/'))) issue('Overworld','No terrain region files');
     if (!selected.some(p=>p.startsWith('entities/')||p.startsWith('dimensions/minecraft/overworld/entities/'))) issue('Overworld','No entity files. Check boats in game');
+    const dropsSeen=new WeakSet();
+    let drops=0,dropRecords=0,nearExpiry=0,unknownDrops=0;
     const hit = rec=>{
+      if(rec.drop){
+        dropRecords++;
+        if(!dropsSeen.has(rec.drop)){
+          dropsSeen.add(rec.drop);
+          drops++;
+          if(rec.drop.urgency)nearExpiry++;
+          if(rec.drop.uncertain)unknownDrops++;
+        }
+      }
       total++; stacks+=rec.count;
       if (rec.kind==='Compass') {compasses++; if (rec.notes.length) uncertainCompass++;}
       else if (rec.kind==='Boat') {
@@ -455,7 +517,7 @@ globalThis.CarryScan = (() => {
       issue('Players','No players/data records. Check each player before moving this world.');
     if(selected.some(p=>p.startsWith('players/data/')) && selected.some(p=>p.startsWith('playerdata/')))
       issue('Players','Both player folders found. A player may appear twice.');
-    return {mixed,builtIn,chestStacks,checkBuiltIn,version,total,stacks,issues,read,roots,processed,players,boats,bags,loaded,review,compasses,uncertainCompass,hits,problems};
+    return {drops,dropRecords,nearExpiry,unknownDrops,mixed,builtIn,chestStacks,checkBuiltIn,version,total,stacks,issues,read,roots,processed,players,boats,bags,loaded,review,compasses,uncertainCompass,hits,problems};
   }
   return {scan,inspect,select};
 })();

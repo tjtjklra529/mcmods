@@ -61,3 +61,13 @@
 
 #finds .c-route .c-goods { background:var(--tint);padding:.7rem;border-left:3px solid var(--forest);font-variant-numeric:tabular-nums;font-weight:650; }
 #finds .c-route .kind::before { content:"Found in "; }
+#drop-alert { background:var(--tint); border-left:.3rem solid var(--copper); padding:1rem 1.15rem; border-radius:.6rem; margin:.9rem 0; }
+#drop-alert h3 { font-size:1.16rem; line-height:1.35; }
+#drop-alert p { margin:.4rem 0; }
+#drop-alert button { margin:.5rem 0; }
+#drop-alert details { margin:.4rem 0 0; }
+#drop-alert summary { font-weight:650; cursor:pointer; }
+#finds .c-dropped { border-color:var(--copper); }
+.c-drop-info { margin:.7rem 0; padding:.7rem .8rem; border-radius:.45rem; background:var(--tint); color:var(--ink); }
+.c-drop-info strong { color:var(--copper); }
+.c-drop-info p { margin:.2rem 0 0; font-size:.94rem; font-variant-numeric:tabular-nums; }
