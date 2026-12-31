@@ -192,6 +192,39 @@ globalThis.CarryScan = (() => {
       'Check the lodestone in its own dimension. The coordinates cannot confirm it still exists.');
   }
 
+  // A chest boat can have vanilla storage as well as an attached cargo hold.
+  // Read only the entity's sparse Items list here. Never merge its slots
+  // with the 28 positional entries in carryandquarry_cargo.
+  function builtInChestId(id) {
+    const early=id==='minecraft:chest_boat';
+    const split=id==='minecraft:bamboo_chest_raft'||(typeof id==='string' &&
+      /^minecraft:(acacia|birch|cherry|dark_oak|jungle|mangrove|oak|pale_oak|poplar|spruce)_chest_boat$/.test(id));
+    return early||split;
+  }
+  function builtInChest(node, version) {
+    const id=node.id;
+    if(!builtInChestId(id))return;
+    const early=id==='minecraft:chest_boat';
+    const result=(text,problem='',count=0)=>({text,problem,count});
+    if (pending(node)) return result('Contents unknown · loot may still be pending',
+      'Check the built-in chest in a copy before upgrading');
+    if (!versions.has(version)||early!==(version<4189)||id==='minecraft:poplar_chest_boat'&&version!==5023)
+      return result('Contents unknown · check the boat version','Unexpected chest boat type for this version');
+    if (!list(node.Items)||node.Items.length>27) return result('Contents unknown · check by hand',
+      'Missing or unreadable built-in inventory');
+    const slots=new Map(), modern=version>=3837;
+    for(const x of node.Items){
+      const s=x?.Slot;
+      if (!Number.isInteger(s)||s<0||s>26||slots.has(s)||unusual(x)||
+          !(modern ? stack(x) : valid(x)&&itemId(x.id)&&(!has(x,'tag')||obj(x.tag)))||
+          !Object.keys(x).every(k=>(modern?['id','count','components','Slot']:['id','Count','tag','Slot']).includes(k)))
+        return result('Contents unknown · check by hand','Check built-in chest items and slot numbers');
+      slots.set(s,'#'+(s+1)+' · '+(modern?count(x):x.Count)+' × '+itemName(x.id));
+    }
+    const cells=[...slots].sort(([a],[b])=>a-b).map(([,cell])=>cell);
+    return result(cells.join('  ·  ')||'No stacks recorded · verify in game','',cells.length);
+  }
+
   function inspect(root, path, chunk, hit, warn) {
     if (!obj(root)) return warn('Missing compound at the root');
     const data = path==='level.dat' ? root.Data : root;
@@ -206,8 +239,10 @@ globalThis.CarryScan = (() => {
       if (depth>80) return warn('Container nesting too deep');
       const pos = where(node,location);
       const add = (kind,title,items,notes,review=false) => {
+        const chest=kind==='Boat'?builtInChest(node,data.DataVersion):undefined;
+        if(chest?.problem)notes.push(chest.problem);
         if (notes.length) warn('Check '+kind.toLowerCase()+' by hand');
-        hit({kind,title,items:items.slice(0,32).map(x=>(x.at?'#'+x.at+' · ':'')+x.Count+' × '+itemName(x.id)),notes,review,count:items.length,area:zone,loc:pos,trail,path:label(path)});
+        hit({kind,title,...(chest?{chest}:{}),items:items.slice(0,32).map(x=>(x.at?'#'+x.at+' · ':'')+x.Count+' × '+itemName(x.id)),notes,review,count:items.length,area:zone,loc:pos,trail,path:label(path)});
       };
       const compass=sailingCompass(node,modern,versions.has(data.DataVersion));
       if(compass){
@@ -295,7 +330,7 @@ globalThis.CarryScan = (() => {
           for (let i=0;i<v.length;i++) if (obj(v[i])) {
             const name=itemName(v[i].id);
             const suffix = name && v[i].id!=='carryandquarry:bindle' ? ' · '+name : '';
-            walk(v[i],pos,trail+' › '+slot(k,v[i],i)+suffix,depth+1);
+            walk(v[i],pos,trail+' › '+(k==='Items'&&builtInChestId(node.id)?'Built-in chest · ':'')+slot(k,v[i],i)+suffix,depth+1);
           }
         } else if (obj(v)) {
           const next = ['tag','BlockEntityTag','components','equipment'].includes(k) ? trail :
@@ -355,7 +390,7 @@ globalThis.CarryScan = (() => {
   async function scan(files,progress,readFile) {
     const {selected,paths,ignored}=select(files);
     let version='',total=0,stacks=0,issues=0,read=0,roots=0,processed=0,players=0,boats=0,bags=0,loaded=0;
-    let review=0,compasses=0,uncertainCompass=0;
+    let builtIn=0,chestStacks=0,checkBuiltIn=0,review=0,compasses=0,uncertainCompass=0;
     const hits=[], problems=[], referenced=new Set();
     function issue(path,message) {
       issues++;
@@ -367,7 +402,10 @@ globalThis.CarryScan = (() => {
     const hit = rec=>{
       total++; stacks+=rec.count;
       if (rec.kind==='Compass') {compasses++; if (rec.notes.length) uncertainCompass++;}
-      else if (rec.kind==='Boat') boats++; else { bags++; if(rec.review) review++; else if(rec.items.length) loaded++; }
+      else if (rec.kind==='Boat') {
+        boats++;
+        if(rec.chest){builtIn++;chestStacks+=rec.chest.count;if(rec.chest.problem)checkBuiltIn++;}
+      } else { bags++; if(rec.review) review++; else if(rec.items.length) loaded++; }
       if (hits.length<2000) {
         rec.trail=rec.trail.slice(0,640); hits.push(rec);
       }
@@ -398,7 +436,7 @@ globalThis.CarryScan = (() => {
       issue('Players','No players/data records. Check each player before moving this world.');
     if(selected.some(p=>p.startsWith('players/data/')) && selected.some(p=>p.startsWith('playerdata/')))
       issue('Players','Both player folders found. A player may appear twice.');
-    return {version,total,stacks,issues,read,roots,processed,players,boats,bags,loaded,review,compasses,uncertainCompass,hits,problems};
+    return {builtIn,chestStacks,checkBuiltIn,version,total,stacks,issues,read,roots,processed,players,boats,bags,loaded,review,compasses,uncertainCompass,hits,problems};
   }
   return {scan,inspect,select};
 })();

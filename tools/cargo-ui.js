@@ -14,7 +14,8 @@
     const compass=rec.kind==='Compass';
     const goods=compass?rec.target:rec.count ? (rec.review?'Readable entries only · ':'')+rec.items.join('  ·  ')+(rec.count>rec.items.length?'  ·  +'+(rec.count-rec.items.length)+' more':'')
       : rec.review?'Contents unknown · leave this bindle alone':rec.notes.length ? 'Check contents by hand' : rec.kind==='Boat'?'No hold stacks found':'No stacks found';
-    node.append(el('p',trail(rec),'kind'),el('h3',rec.title),el('p',rec.trail,'c-place'),el('p',goods,'c-goods'));
+    node.append(el('p',trail(rec),'kind'),el('h3',rec.title),el('p',rec.trail,'c-place'),el('p',rec.chest&&rec.title.includes(' hold')?'Attached hold · '+goods:goods,'c-goods'));
+    if(rec.chest)node.append(el('p','Built-in chest · '+rec.chest.text,'c-goods'));
     if(compass) {
       node.classList.add('c-route');
       node.append(el('p',rec.tip,rec.notes.length?'c-warn':'c-hint'));
@@ -43,12 +44,13 @@
     const filter=$('filter').value, q=$('query').value.toLowerCase().trim();
     const matches=records.filter(r=>{
       if (filter==='pending' && r.done) return false;
+      if (filter==='chest' && !r.chest) return false;
       if (filter==='Compass' && r.kind!=='Compass') return false;
       if (filter==='notes' && !r.notes.length || filter==='Boat' && r.kind!=='Boat') return false;
       if (filter==='review' && !r.review) return false;
       if (filter==='loaded' && (r.kind!=='Bindle' || !r.count || r.review)) return false;
       if (filter==='empty' && (r.kind!=='Bindle' || r.count || r.review)) return false;
-      return !q || [r.title,r.trail,r.path,r.loc,r.area,r.target,r.tip,...r.items,...r.notes].join(' ').toLowerCase().includes(q);
+      return !q || [r.chest?'Built-in chest '+r.chest.text:'',r.title,r.trail,r.path,r.loc,r.area,r.target,r.tip,...r.items,...r.notes].join(' ').toLowerCase().includes(q);
     });
     $('finds').replaceChildren(...matches.slice(0,limit).map(card));
     $('more').hidden=matches.length<=limit;
@@ -61,6 +63,11 @@
     $('heading').textContent=(r.total ? [r.bags && quantity(r.bags,'bindle'),r.boats && quantity(r.boats,'boat'),r.compasses && r.compasses+' sailing compass'+(r.compasses===1?'':'es')].filter(Boolean).join(' · ')+' to check' : partial?'No finds in readable records':'No cargo tags found');
     $('stats').textContent=r.read+' of '+quantity(r.processed,'file')+' with readable data · '+quantity(r.loaded,'loaded bindle')+' · '+quantity(r.stacks,'readable cargo stack')+' · '+quantity(r.players,'player file');
     const caution=[];
+    if(r.builtIn) {
+      $('stats').textContent+=' · '+quantity(r.chestStacks,'stack')+' in built-in chests counted separately';
+      caution.push('Check both inventories. A chest boat or raft has a built-in chest separate from any attached hold. Slot numbers start at 1 in each.');
+      if(r.checkBuiltIn)caution.push('Pause the upgrade. Some built-in chests could not be read reliably.');
+    }
     if (r.compasses) caution.push('Check the saved destination on each sailing compass. The location above its name is where the record was found.');
     if (r.uncertainCompass) caution.push('Pause the upgrade. Compare flagged compasses with the same slots in an earlier backup.');
     $('recovery').open=!!r.review;
@@ -79,7 +86,7 @@
     $('report').scrollIntoView({block:'nearest'});
   }
   function busy(running) {
-    $('pick').hidden=$('demo').hidden=$('modern').hidden=$('voyage').hidden=running;
+    $('pick').hidden=$('demo').hidden=$('modern').hidden=$('voyage').hidden=$('holds').hidden=running;
     $('cancel').hidden=!running;
     if (!running && job) { job.terminate(); job=null; }
   }
@@ -116,7 +123,7 @@
   }
   $('offline').hidden=location.protocol==='file:';
   $('pick').disabled= !('webkitdirectory' in $('folder'));
-  $('demo').disabled=$('modern').disabled=$('voyage').disabled=false;
+  $('demo').disabled=$('modern').disabled=$('voyage').disabled=$('holds').disabled=false;
   if ($('pick').disabled) $('status').textContent='Open this page in a desktop browser that supports folder selection.';
   $('pick').onclick=()=>$('folder').click();
   $('folder').onchange=()=>{
@@ -132,6 +139,7 @@
     run(files,true);
   }
   $('demo').onclick=()=>loadExample('example-data');
+  $('holds').onclick=()=>loadExample('holds-example');
   $('voyage').onclick=()=>loadExample('sailing-example');
   $('modern').onclick=()=>loadExample('component-example');
   $('cancel').onclick=()=>{clear('Check stopped. No files were changed.');$('pick').focus();};

@@ -74,7 +74,11 @@ assert.throws(()=>CarryScan.select([...files,{path:'Other/level.dat'}]),/one wor
   assert.match(r.hits.find(x=>x.count===2 && x.kind==='Bindle').trail,/Offhand/);
   assert.equal(r.hits.find(x=>x.items.includes('14 × emerald')).loc,'-21, 71, 50');
   assert.match(r.hits.find(x=>x.items.includes('9 × gold ingot')).trail,/Ender chest 13/);
-  assert(!JSON.stringify(r).includes('coal'));
+  // Vanilla chest stacks stay separate from the attached hold and bindle totals.
+  assert(!JSON.stringify(r.hits.map(({chest,...other})=>other)).includes('coal'));
+  assert.equal(r.hits.find(x=>x.kind==='Boat').chest.text,'#5 · 19 × coal');
+  assert.deepEqual([r.builtIn,r.chestStacks,r.checkBuiltIn],[1,1,0]);
+  assert(!JSON.stringify(r).includes('fixture-only'));
   assert((await read([...files,{path:'Example/archive/level.dat'}])).issues>0);
   assert((await read(files.filter(x=>x.path.endsWith('level.dat')))).issues>0);
   const damaged=await read(files.map(f=>f.path.endsWith('.mca')?{...f,file:new File([new Uint8Array(1)],f.file.name)}:f));
