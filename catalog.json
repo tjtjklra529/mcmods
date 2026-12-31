@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-31T07:09:25.953756+00:00",
+  "checkedAt": "2026-12-31T07:34:45.351421+00:00",
   "counts": {
     "projects": 18,
-    "files": 956,
+    "files": 957,
     "primaryFiles": 613,
-    "additionalFiles": 343
+    "additionalFiles": 344
   },
   "projects": [
     {
@@ -55090,6 +55090,73 @@
       "wikiUrl": "https://wiki.mcmods.esmp.app/mods/useful-stuff-survival-tools/",
       "files": [
         {
+          "id": 10762237,
+          "name": "Magnet Recipe Book 0.0.1 · World data pack · 26.1.2",
+          "filename": "magnet-recipe-book-0.0.1.zip",
+          "channel": "Release",
+          "date": "2026-12-31T07:33:51+00:00",
+          "bytes": 1313,
+          "sha256": "87570cf1d94ff6a442776eaeb039cc2339589ab27114ea0f07fa8cc38525912e",
+          "gameVersions": [
+            "26.1.2"
+          ],
+          "loaders": [
+            "Forge",
+            "NeoForge",
+            "Quilt"
+          ],
+          "java": [],
+          "role": "Data pack",
+          "parentId": 9740687,
+          "pageUrl": "https://www.curseforge.com/minecraft/mc-mods/useful-stuff-tjtjklra529/files/10762237",
+          "downloadUrl": "https://www.curseforge.com/minecraft/mc-mods/useful-stuff-tjtjklra529/download/10762237",
+          "cdnUrl": "https://edge.forgecdn.net/files/10762/237/magnet-recipe-book-0.0.1.zip",
+          "dependencies": [],
+          "gameVersionTags": [
+            "26.1.2",
+            "Java 25",
+            "Client",
+            "Server",
+            "Forge"
+          ],
+          "curseForgeGameVersions": [
+            "26.1.2"
+          ],
+          "curseForgeLoaders": [
+            "Forge"
+          ],
+          "curseForgeJava": [
+            "Java 25"
+          ],
+          "curseForgeEnvironments": [
+            "Client",
+            "Server"
+          ],
+          "staticPlatforms": [
+            [
+              "26.1.2",
+              "Forge"
+            ],
+            [
+              "26.1.2",
+              "Quilt"
+            ],
+            [
+              "26.1.2",
+              "NeoForge"
+            ]
+          ],
+          "environments": [
+            "Server"
+          ],
+          "compatibleModFileIds": [
+            9738575,
+            9740320
+          ],
+          "checkedAt": "2026-12-31T07:34:45.351421+00:00",
+          "magnetRecipeBook": "magnet"
+        },
+        {
           "id": 9740687,
           "name": "Useful Stuff 0.0.1 - Forge 26.1.2",
           "filename": "useful-stuff-forge-26.1.2-0.0.1.jar",
@@ -55118,7 +55185,8 @@
             "Forge",
             "Server",
             "26.1.2"
-          ]
+          ],
+          "optionalMagnetRecipeId": 10762237
         },
         {
           "id": 9740320,
@@ -55159,7 +55227,8 @@
             "Server",
             "Quilt",
             "26.1.2"
-          ]
+          ],
+          "optionalMagnetRecipeId": 10762237
         },
         {
           "id": 9738575,
@@ -55190,7 +55259,8 @@
             "NeoForge",
             "Server",
             "26.1.2"
-          ]
+          ],
+          "optionalMagnetRecipeId": 10762237
         }
       ]
     }

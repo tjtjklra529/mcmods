@@ -328,7 +328,7 @@ def choices(projects, index, env, install):
                     option = {key: info[key] for key in ("name", "url", "details", "hint", "title")}
                     if fix := info.get("recipeRepairs", {}).get(str(file["id"])):
                         option["hint"] = fix + " " + option["hint"]
-                    if info["project"] in (1699926,1821928):
+                    if info["project"] in (1699926,1821928,1821831):
                         option["setup"] = info["guide"]
                     if info.get("trapRoutes"):
                         option["setup"] = info["trapRoutes"][str(file["id"])]

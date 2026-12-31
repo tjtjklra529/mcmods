@@ -125,6 +125,11 @@ def build(projects, bundles, pairs):
     allowed[server]['ctfile'] = ids(server, ('Primary', 'Resource pack', 'Optional client HUD'))
     allowed[atelier] = {'pack': ids(atelier, ('Primary', 'Server pack'))}
     allowed['more-ores-more-fun'] = {'mining': ids('more-ores-more-fun', ('Primary', 'Resource pack'))}
+    survival = 'useful-stuff-survival-tools'
+    primary = ids(routes[survival])
+    if primary != [9738575, 9740320, 9740687]:
+        raise ValueError('Check the Useful Stuff Survival Tools release links')
+    allowed[survival] = {'file': primary}
     resources = 'useful-stuff-server-resources'
     if 9740372 not in ids(resources):
         raise ValueError('Recheck the original Useful Stuff pack')

@@ -550,6 +550,11 @@ ARMOR_HINT = ("Craft a helmet, chestplate, leggings and boots at a crafting tabl
                "Pick up a Pyrite ingot to unlock all four recipes. "
                "The world host backs up the save, puts the unopened ZIP in the world’s datapacks/ folder and reloads the world. "
                "Joining players skip this ZIP. File checks only. The recipes are untested in game.")
+MAGNET_GUIDE = WIKI + "/mods/useful-stuff-survival-tools/#magnet-recipe-book"
+MAGNET_HINT = ("Pick up a Nether Star to learn the Magnet recipe without using up the star. Crafting still costs the star. "
+               "Keep Useful Stuff: Survival Tools 0.0.1 installed on the host and all clients. "
+               "The world host should back up the world, put the unopened ZIP in its datapacks/ folder and reopen the world. "
+               "Joining players skip this ZIP. Checked offline. Gameplay is untested.")
 IRON_GUIDE = WIKI + "/mods/heedless-horticulture/#prickly-iron-mining"
 IRON_HINT = ("Mine painted iron with a stone pickaxe or better for one iron block. To keep the dye, scrape with an axe first, then mine the restored block. "
              "Keep the full Heedless Horticulture mod installed. The world host should back up the world, put the unopened ZIP in its datapacks/ folder, "
@@ -2087,6 +2092,8 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         search += " cinnabar dagger recipe fix gem stick weapon crafting world host"
     if f.get("pyriteArmor"):
         search += " pyrite armor armour helmet chestplate leggings boots recipe ingot crafting world host"
+    if f.get("magnetRecipeBook"):
+        search += " magnet recipe book unlock discovery nether star limited crafting world host"
     if f.get("pricklyIronMining"):
         search += " cactus prickly dye paint painted coated iron block stone pickaxe axe scrape world host"
     if f.get("pricklyCandleReturn"):
@@ -2277,6 +2284,14 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         assert f["id"] in {world_pack["parentId"], *world_pack["compatibleModFileIds"]}
         pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Prickly Candle Return</a> · '
                       f'Optional world data pack for the host. <a href="{CANDLE_GUIDE}">How to recover the candle</a></p>')
+    if magnet_id := f.get("optionalMagnetRecipeId"):
+        owner, world_pack = file_index[magnet_id]
+        assert owner["id"] == file_owner["id"] == 1821831 and world_pack["magnetRecipeBook"]=="magnet"
+        assert role == "Primary" and world_pack["role"] == "Data pack"
+        assert all(list(pair) in world_pack["staticPlatforms"] for pair in version_pairs(f))
+        assert f["id"] in {world_pack["parentId"], *world_pack["compatibleModFileIds"]}
+        pack_link += (f'<p><a href="{url(world_pack["downloadUrl"])}">Magnet Recipe Book</a> · '
+                      f'Optional world data pack for the host. <a href="{MAGNET_GUIDE}">How to unlock the Magnet recipe</a></p>')
     if iron_id := f.get("optionalPricklyIronId"):
         owner, world_pack = file_index[iron_id]
         assert owner["id"] == file_owner["id"] == 1821928 and world_pack["pricklyIronMining"]=="iron"
@@ -2501,6 +2516,13 @@ def file_row(f, names, file_index, checklist="", runtime=None, requirements=None
         pack_link += (f'<p>{h(CANDLE_HINT)}</p><p>CurseForge lists Fabric and Quilt 26.3. The loot table also fits the Forge and NeoForge 26.3 mods '
                       'and the listed Fabric previews. Match the exact preview number. '
                       f'<a href="{CANDLE_GUIDE}">How to recover the candle</a></p>')
+    elif role == "Data pack" and f.get("magnetRecipeBook"):
+        assert file_owner["id"] == 1821831
+        parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")
+        compatibility = ""
+        pack_link += (f'<p>{h(MAGNET_HINT)}</p><p>CurseForge lists Forge 26.1.2. The unlock also matches the Quilt and NeoForge mods for 26.1.2. '
+                      'Quilt still requires Fabric API. This pack does not work with the Server Tools plugin. '
+                      f'<a href="{MAGNET_GUIDE}">How to unlock the Magnet recipe</a></p>')
     elif role == "Data pack" and f.get("pricklyIronMining"):
         assert file_owner["id"] == 1821928
         parent_link = parent_link.replace("Parent release ·", "Attached on CurseForge to ·")

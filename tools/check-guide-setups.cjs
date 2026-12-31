@@ -439,6 +439,11 @@ function examine(w, game, loader, keys, side) {
       assert.equal(game,'1.20.1');
       assert(['Fabric','Quilt'].includes(loader));
       assert(link.closest('#world-list'));
+    } else if (url.pathname==='/mods/useful-stuff-survival-tools/' && url.hash==='#magnet-recipe-book') {
+      assert.deepEqual([...q],[]);
+      assert.equal(game,'26.1.2');
+      assert(['Forge','Quilt','NeoForge'].includes(loader));
+      assert(link.closest('#world-list'));
     } else if (url.pathname==='/mods/heedless-horticulture/' && ['#prickly-candle-return','#prickly-iron-mining'].includes(url.hash)) {
       assert.deepEqual([...q],[]);
       assert(game==='26.3' || (loader==='Fabric' && game!=='26.3 Snapshot 3'));

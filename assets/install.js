@@ -1235,6 +1235,7 @@
     if (pack.project === 1699926 && pack.title === 'Cinnabar Dagger') return 'Dagger recipe and host setup';
     if (pack.project === 1699926 && pack.title === 'Pyrite Armor') return 'Armor recipes and host setup';
     if (pack.project === 1699926 && pack.title === 'Gem Smithing') return 'Gem colors and host setup';
+    if (pack.project === 1821831) return 'How to unlock the Magnet recipe';
     if (pack.project === 1821928 && pack.title === 'Prickly Iron Mining') return 'How to recover painted iron';
     if (pack.project === 1821928) return 'How to recover the candle';
     if (pack.project === 1699926 && pack.title === 'Vesperwood Shelves') return 'Bookshelf layouts and host setup';
@@ -1242,6 +1243,7 @@
     return pack.project === 1762839 ? 'Advancement and setup' : 'Setup and recipes';
   }
   function worldMod(pack) {
+    if (pack.project === 1821831) return 'Useful Stuff: Survival Tools';
     if (pack.project === 1821928) return 'Heedless Horticulture';
     if (pack.project === 1699926) return 'More Ores More Fun';
     if (pack.project === 1699936) return 'IDEAS Workshop';
@@ -2361,7 +2363,7 @@
     for (const mod of mods) {
       const packs = Object.values(data.dataPacks).filter(pack => pack.companions.includes(mod.id));
       for (const world of packs) {
-        const guide = new URL(world.project===1699936 || world.project===1699926 || world.project===1821928 ? world.guide : planGuide(world.guide,mods));
+        const guide = new URL(world.project===1699936 || world.project===1699926 || world.project===1821928 || world.project===1821831 ? world.guide : planGuide(world.guide,mods));
         if (world.project === 1700328) {
           const pair = lampPair(data,world,new Set(mods.map(m => m.id)));
           if (!pair) continue;
@@ -2393,7 +2395,7 @@
           guide.href = world.mineralRoutes[mod.id];
         } else if (world.recoveryRoutes) {
           guide.href = world.recoveryRoutes[mod.id];
-        } else if (world.project!==1699926 && world.project!==1821928) guide.searchParams.set('file',mod.id);
+        } else if (world.project!==1699926 && world.project!==1821928 && world.project!==1821831) guide.searchParams.set('file',mod.id);
         showWorldPack(world, guide, server, world.recipeRepairs?.[mod.id]);
         count++;
       }
@@ -2401,7 +2403,7 @@
     return count;
   }
   function showWorldPack(world, guide, server, recipeFix) {
-    const details = server && (world.title === 'Limestone Cuts' || world.title === 'Glass Refining' || world.title === 'Seed Nursery' || world.title === 'Workshop Nameplates' || world.title === 'Workshop Offcuts' || world.title === 'Workshop Timber' || world.title === 'Mineral Packing' || world.title === 'Quarry Recovery' || world.title === 'Rope Ladder Fix' || world.project === 1762839 || world.project === 1699936 || world.project === 1699926 || world.project === 1821928)
+    const details = server && (world.title === 'Limestone Cuts' || world.title === 'Glass Refining' || world.title === 'Seed Nursery' || world.title === 'Workshop Nameplates' || world.title === 'Workshop Offcuts' || world.title === 'Workshop Timber' || world.title === 'Mineral Packing' || world.title === 'Quarry Recovery' || world.title === 'Rope Ladder Fix' || world.project === 1762839 || world.project === 1699936 || world.project === 1699926 || world.project === 1821928 || world.project === 1821831)
       ? world.hint.replace('The world host', 'The server administrator')
       : server
       ? 'The administrator puts one matching ZIP, still closed, in the server world’s datapacks/ folder. ' +
@@ -2819,7 +2821,7 @@
         if (worlds.length===1 && matches.length===1) guide.href=first.recoveryRoutes[matches[0]];
       } else if (first.project===1699936 && !ambiguous && matches.length===1) {
         guide.searchParams.set('file',matches[0]);
-      } else if (first.project!==1699926 && first.project!==1821928 && pairs?.length === 1 && !ambiguous) {
+      } else if (first.project!==1699926 && first.project!==1821928 && first.project!==1821831 && pairs?.length === 1 && !ambiguous) {
         const [game,loader] = pairs[0].split('|');
         guide.searchParams.set('mc',game);
         guide.searchParams.set('loader',loader);

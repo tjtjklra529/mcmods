@@ -132,7 +132,7 @@ async function run(){
   A.equal(covered.size,63);
   A.equal(all.filter(f=>f.optionalCinderCallsPackId).length,122);
 
-  A.equal(all.length,956);
+  A.equal(all.length,957);
   A.equal(calls.parentId,9862301);
   A.equal(new Set(calls.languageSettings).size,16);
   A.equal(calls.cinderCalls,'1.20-26.3');

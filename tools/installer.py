@@ -141,6 +141,11 @@ def data_packs(projects, site):
                     or not records[gem][1].get("gemSmithing") or gem in (f.get("optionalDataPackId"),f.get("optionalDaggerId"),f.get("optionalPyriteArmorId"))):
                 raise ValueError(f"Check the Gem Smithing pack for #{i}")
             packs[gem].add(i)
+        if magnet := f.get("optionalMagnetRecipeId"):
+            if (p["id"] != 1821831 or f["role"] != "Primary" or magnet not in packs
+                    or records[magnet][0]["id"] != 1821831 or records[magnet][1].get("magnetRecipeBook")!="magnet"):
+                raise ValueError(f"Check the Magnet Recipe Book pack for #{i}")
+            packs[magnet].add(i)
         if iron := f.get("optionalPricklyIronId"):
             if (p["id"] != 1821928 or f["role"] != "Primary" or iron not in packs
                     or records[iron][0]["id"] != 1821928 or records[iron][1].get("pricklyIronMining")!="iron"
@@ -281,6 +286,17 @@ def data_packs(projects, site):
             raise ValueError(f"Check the Rope Ladder Fix download for #{n}")
         dagger = owner["id"] == 1699926 and bool(pack.get("cinnabarDagger"))
         armor = owner["id"] == 1699926 and bool(pack.get("pyriteArmor"))
+        magnet = owner["id"] == 1821831
+        if magnet:
+            jars = {9740687:"Forge",9740320:"Quilt",9738575:"NeoForge"}
+            if (ids!=set(jars) or parent!=9740687 or pack.get("magnetRecipeBook")!="magnet"
+                    or pack["role"]!="Data pack" or pack["environments"]!=["Server"]
+                    or pack["curseForgeLoaders"]!=["Forge"] or pack["curseForgeJava"]!=["Java 25"] or pack["java"]!=[]
+                    or pack["filename"]!="magnet-recipe-book-0.0.1.zip"
+                    or pack["compatibleModFileIds"]!=[9738575,9740320]
+                    or combos!={("26.1.2",loader) for loader in jars.values()} or len(pack["staticPlatforms"])!=3
+                    or any(records[i][1]["loaders"]!=[loader] for i,loader in jars.items())):
+                raise ValueError(f"Check the three exact Magnet Recipe Book releases for #{n}")
         garden = owner["id"] == 1821928
         candle = garden and pack.get("pricklyCandleReturn")=="candle"
         iron = garden and pack.get("pricklyIronMining")=="iron"
@@ -388,12 +404,13 @@ def data_packs(projects, site):
         ashes = owner["id"] == 1762839 and not discovery
         if ashes and any(records[i][1]["loaders"] != ["Fabric"] for i in ids):
             raise ValueError(f"Check the Fabric file list for #{n}")
-        key = ("vesperwoodShelves" if shelves else "pricklyIronMining" if iron else "pricklyCandleReturn" if candle else "gemSmithing" if gem else "trappedChests" if trap else "glassTurning" if glazing else "paintedCopper" if painted else "distinctRecipes" if distinct else "pyriteArmor" if armor else "cinnabarDagger" if dagger else "masonryFixes" if masonry else "inkAndWool" if ink else "recipeDiscovery" if discovery else "ashesBackground" if ashes else "signalworksLampPlans" if lamps else "nameplates" if nameplate else "workshopOffcuts" if offcuts else "workshopTimber" if timber else "workshopBlueprints" if blueprints
+        key = ("vesperwoodShelves" if shelves else "magnetRecipeBook" if magnet else "pricklyIronMining" if iron else "pricklyCandleReturn" if candle else "gemSmithing" if gem else "trappedChests" if trap else "glassTurning" if glazing else "paintedCopper" if painted else "distinctRecipes" if distinct else "pyriteArmor" if armor else "cinnabarDagger" if dagger else "masonryFixes" if masonry else "inkAndWool" if ink else "recipeDiscovery" if discovery else "ashesBackground" if ashes else "signalworksLampPlans" if lamps else "nameplates" if nameplate else "workshopOffcuts" if offcuts else "workshopTimber" if timber else "workshopBlueprints" if blueprints
                else "limestoneCuts" if cuts else "glassRefining" if glass else "seedNursery" if nursery else "mineralPacking" if mineral else "quarryRecovery" if recovery else "ropeLadderFix" if rope else "quarryPigments" if pigments else "limestoneRestoration")
-        slot = "optionalDiscoveryId" if discovery else "optionalVesperwoodShelvesId" if shelves else "optionalPricklyIronId" if iron else "optionalPricklyCandleId" if candle else "optionalGemSmithingId" if gem else "optionalTrapId" if trap else "optionalGlazingId" if glazing else "optionalPaintedId" if painted else "optionalDistinctId" if distinct else "optionalPyriteArmorId" if armor else "optionalDaggerId" if dagger else "optionalLimestoneCutsId" if cuts else "optionalGlassRefiningId" if glass else "optionalNurseryPackId" if nursery else "optionalNameplatesId" if nameplate else "optionalOffcutsId" if offcuts else "optionalTimberId" if timber else "optionalMineralId" if mineral else "optionalQuarryRecoveryId" if recovery else "optionalRopeLadderId" if rope else "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
+        slot = "optionalDiscoveryId" if discovery else "optionalVesperwoodShelvesId" if shelves else "optionalMagnetRecipeId" if magnet else "optionalPricklyIronId" if iron else "optionalPricklyCandleId" if candle else "optionalGemSmithingId" if gem else "optionalTrapId" if trap else "optionalGlazingId" if glazing else "optionalPaintedId" if painted else "optionalDistinctId" if distinct else "optionalPyriteArmorId" if armor else "optionalDaggerId" if dagger else "optionalLimestoneCutsId" if cuts else "optionalGlassRefiningId" if glass else "optionalNurseryPackId" if nursery else "optionalNameplatesId" if nameplate else "optionalOffcutsId" if offcuts else "optionalTimberId" if timber else "optionalMineralId" if mineral else "optionalQuarryRecoveryId" if recovery else "optionalRopeLadderId" if rope else "optionalQuarryPigmentsId" if pigments else "optionalDataPackId"
         title, section = {
             "cinnabarDagger": ("Cinnabar Dagger","DAGGER_GUIDE"),
             "pyriteArmor": ("Pyrite Armor","ARMOR_GUIDE"),
+            "magnetRecipeBook": ("Magnet Recipe Book","MAGNET_GUIDE"),
             "pricklyIronMining": ("Prickly Iron Mining","IRON_GUIDE"),
             "pricklyCandleReturn": ("Prickly Candle Return","CANDLE_GUIDE"),
             "gemSmithing": ("Gem Smithing","GEM_GUIDE"),
@@ -422,7 +439,7 @@ def data_packs(projects, site):
         }[key]
         if any(records[i][1].get(slot) != n for i in ids):
             raise ValueError(f"Check the exact {title} file IDs")
-        if (owner["id"] not in (1720494,WORKSHOP,1700328,1762839,1699936,1699926,1821928) or pack["channel"] != "Release" or not pack.get(key)
+        if (owner["id"] not in (1720494,WORKSHOP,1700328,1762839,1699936,1699926,1821928,1821831) or pack["channel"] != "Release" or not pack.get(key)
                 or any(records[i][0]["id"] != owner["id"] for i in ids)
                 or (blueprints and pack.get("edition") != "Complete")
                 or ids != {parent, *pack["compatibleModFileIds"]} or pack["dependencies"]
@@ -436,7 +453,7 @@ def data_packs(projects, site):
             platforms=pack["staticPlatforms"], companions=sorted(ids), group=pack[key],
             url=checked(pack["downloadUrl"],n,"download"), details=checked(pack["pageUrl"],n,"files"),
             title=title, guide=site[section], bytes=pack["bytes"], sha256=pack["sha256"],
-            hint=site["SHELVES_HINT"] if shelves else site["IRON_HINT"] if iron else site["CANDLE_HINT"] if candle else site["GEM_HINT"] if gem else "Trapped chests in " + site["trap_woods"](pack["trappedChests"]) + ". " + site["TRAP_HINT"] if trap else site["GLAZING_HINT"] if glazing else site["PAINTED_HINT"] if painted else site["DISTINCT_HINT"] if distinct else site["ARMOR_HINT"] if armor else site["DAGGER_HINT"] if dagger else site["CUTS_HINT"] if cuts else site["GLASS_HINT"] if glass else site["nursery_hint"](pack["seedNursery"]) if nursery else site["NAMEPLATE_HINT"] if nameplate else site["offcuts_hint"](pack["workshopOffcuts"]) if offcuts else site["TIMBER_HINT"] if timber else site["MINERAL_HINT"] if mineral else site["RECOVERY_HINT"] if recovery else site["ROPE_HINT"] if rope else site["MASONRY_HINT"] if masonry else site["INK_HINT"] if ink else site["discovery_hint"](pack) if discovery else site["ASHES_HINT"] if ashes else
+            hint=site["SHELVES_HINT"] if shelves else site["MAGNET_HINT"] if magnet else site["IRON_HINT"] if iron else site["CANDLE_HINT"] if candle else site["GEM_HINT"] if gem else "Trapped chests in " + site["trap_woods"](pack["trappedChests"]) + ". " + site["TRAP_HINT"] if trap else site["GLAZING_HINT"] if glazing else site["PAINTED_HINT"] if painted else site["DISTINCT_HINT"] if distinct else site["ARMOR_HINT"] if armor else site["DAGGER_HINT"] if dagger else site["CUTS_HINT"] if cuts else site["GLASS_HINT"] if glass else site["nursery_hint"](pack["seedNursery"]) if nursery else site["NAMEPLATE_HINT"] if nameplate else site["offcuts_hint"](pack["workshopOffcuts"]) if offcuts else site["TIMBER_HINT"] if timber else site["MINERAL_HINT"] if mineral else site["RECOVERY_HINT"] if recovery else site["ROPE_HINT"] if rope else site["MASONRY_HINT"] if masonry else site["INK_HINT"] if ink else site["discovery_hint"](pack) if discovery else site["ASHES_HINT"] if ashes else
                  (site["PIGMENTS_RECIPES"] + " The world host puts one matching Quarry Pigments ZIP, still closed, "
                   "in the world’s datapacks/ folder. Joining players skip this ZIP. Limestone Restoration is separate. "
                   "File checks only. In-game recipes are untested.") if pigments else

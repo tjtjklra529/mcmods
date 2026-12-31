@@ -116,7 +116,23 @@ assert.equal(browse.pathname,'/projects/useful-stuff-tjtjklra529/');
 assert.equal(browse.searchParams.get('game'),'26.1.2');
 assert.equal(browse.searchParams.get('loader'),'Forge');
 const tools = open('projects/useful-stuff-tjtjklra529/');
-tools.check(setup,'9740687');
+for (const [loader,id] of [['Forge','9740687'],['Quilt','9740320'],['NeoForge','9738575']]) {
+  const link = setup.replace('Forge',loader);
+  const pack = String(files.get(id).f.optionalMagnetRecipeId);
+  assert.equal(files.get(pack).f.role,'Data pack');
+  const found = tools.enter(link);
+  assert.deepEqual(found.map(r=>r.id.slice(5)),[id,pack],link);
+  for (const row of found) {
+    const file = files.get(row.id.slice(5)).f;
+    assert.equal(row.querySelector('a.button[href]').href,file.downloadUrl,link);
+  }
+  stats.owner++;
+  tools.check(link+'&file='+id,id);
+  home.check(link+'&file='+id,id);
+  tools.check(link+'&file='+pack);
+  tools.check(link+'&file='+id+'&file='+id);
+  tools.check(link+'&file='+(loader==='Forge'?'9740320':'9740687'));
+}
 tools.close();
 const server = open('projects/cinder-tyrant-server-edition/');
 for (const view of [home, server]) {
