@@ -274,7 +274,7 @@
     text('station',r.optional?'Optional · '+r.optional:names[r.kind]); text('name',name(r.out));
     $('icon').replaceChildren();
     if (!picture($('icon'),r.out)) {
-      const image=put($('icon'),'img'); image.src='/assets/covers/carry-quarry.png?v=7102386b781c'; image.alt=''; image.className='q-cover';
+      const image=put($('icon'),'img'); image.src='/assets/covers/carry-quarry.png?v=9f24c590334e'; image.alt=''; image.className='q-cover';
     }
     text('portion',r.kind==='chance'?'One attempt':'One recipe makes '+r.yieldCount);
     diagram(key,r); notes(key,r,f,p && qty);

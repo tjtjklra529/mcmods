@@ -12,51 +12,51 @@ const expected = new Map([
   [
     1720494,
     "carry-quarry",
-    "/assets/covers/carry-quarry.png?v=7102386b781c",
-    "7102386b781c8ad77690fca20105bae8e6ea64ec8b4623c36da9662656fcb4cb",
-    "https://media.forgecdn.net/avatars/2364/606/639342465378525816.png"
+    "/assets/covers/carry-quarry.png?v=9f24c590334e",
+    "9f24c590334e7342aa6a82f9c83c6a67c9df39264c59f8a6c7c02d24ff839c06",
+    "https://mcmods.esmp.app/assets/covers/carry-quarry.png?v=9f24c590334e"
   ],
   [
     1762839,
     "cinder-tyrant",
-    "/assets/covers/cinder-tyrant.png?v=8d131adbe38a",
-    "8d131adbe38a3f93c38dcd3e47ffe4a57bdb5fc7b249b3136182c6aef142ba4f",
-    "https://media.forgecdn.net/avatars/2364/605/639342465373647047.png"
+    "/assets/covers/cinder-tyrant.png?v=827bf8b834d3",
+    "827bf8b834d37d961a04383f7f7d5a793ae49085725b32247dd86f1104841dae",
+    "https://mcmods.esmp.app/assets/covers/cinder-tyrant.png?v=827bf8b834d3"
   ],
   [
     1823067,
     "cinder-tyrant-server-edition",
-    "/assets/covers/cinder-tyrant-server-edition.png?v=858d16e84cf8",
-    "858d16e84cf84fbffc322d125b6e84f9ebab88de1b7b31d301ff3b9519d471c0",
-    "https://media.forgecdn.net/avatars/2364/650/639342468663480352.png"
+    "/assets/covers/cinder-tyrant-server-edition.png?v=f4f464e0d200",
+    "f4f464e0d2000232de72245d14033b7e69be5bf904035e194dbd737c0d885dad",
+    "https://mcmods.esmp.app/assets/covers/cinder-tyrant-server-edition.png?v=f4f464e0d200"
   ],
   [
     1700306,
     "grand-workshop",
-    "/assets/covers/grand-workshop.png?v=c4664c3610e9",
-    "c4664c3610e9604f95cede66796d27ec3cbc55c01311b14cfb0d3b7d0c822561",
-    "https://media.forgecdn.net/avatars/2364/598/639342465056127148.png"
+    "/assets/covers/grand-workshop.png?v=5c1055c73fb2",
+    "5c1055c73fb2ce7eabc93f8517fdba0112e5e033b6f082dc0c26923b4fd9d625",
+    "https://mcmods.esmp.app/assets/covers/grand-workshop.png?v=5c1055c73fb2"
   ],
   [
     1700495,
     "grand-workshop-atelier",
-    "/assets/covers/grand-workshop-atelier.png?v=ee942ab08748",
-    "ee942ab08748d8908bcf15ae6d23ce3ae85e6d40bceb3b1d0cad4076ba4607ec",
-    "https://media.forgecdn.net/avatars/2364/604/639342465369677142.png"
+    "/assets/covers/grand-workshop-atelier.png?v=16426a09ef5d",
+    "16426a09ef5d108c29114eff6b7bbdc05db246c2755bac6c90c88708cea695dc",
+    "https://mcmods.esmp.app/assets/covers/grand-workshop-atelier.png?v=16426a09ef5d"
   ],
   [
     1700322,
     "grand-workshop-companions",
-    "/assets/covers/grand-workshop-companions.png?v=24a0ba26f550",
-    "24a0ba26f5508a3a695f1886573bd382576bfe3728e118a66fdae7c164361478",
-    "https://media.forgecdn.net/avatars/2364/621/639342466679475587.png"
+    "/assets/covers/grand-workshop-companions.png?v=76b965201138",
+    "76b96520113869aa1c1064c7fe3bc4d88dcdbfaddb3fd4fab53611b5f81aec6b",
+    "https://mcmods.esmp.app/assets/covers/grand-workshop-companions.png?v=76b965201138"
   ],
   [
     1700318,
     "grand-workshop-cultivation",
-    "/assets/covers/grand-workshop-cultivation.png?v=cc476db00e15",
-    "cc476db00e1533b9b8e029ec7be9229ffe5d5e92ab786a217a713dd4bbb85fb4",
-    "https://media.forgecdn.net/avatars/2364/622/639342466679475587.png"
+    "/assets/covers/grand-workshop-cultivation.png?v=e0e30363168d",
+    "e0e30363168d625d335093b456603ccc9f7687dd0dff5aa50af8646b58b334d4",
+    "https://mcmods.esmp.app/assets/covers/grand-workshop-cultivation.png?v=e0e30363168d"
   ],
   [
     1700638,
@@ -75,37 +75,37 @@ const expected = new Map([
   [
     1700328,
     "grand-workshop-signalworks",
-    "/assets/covers/grand-workshop-signalworks.png?v=dc34d7648a25",
-    "dc34d7648a25384996a72804aeabb67e3632a8bfe090acedb4002d75c946501a",
-    "https://media.forgecdn.net/avatars/2364/625/639342466727311349.png"
+    "/assets/covers/grand-workshop-signalworks.png?v=6464e07bde87",
+    "6464e07bde871306fb0a3af2a7343c8dff019818ffdc577febace249693c89db",
+    "https://mcmods.esmp.app/assets/covers/grand-workshop-signalworks.png?v=6464e07bde87"
   ],
   [
     1821928,
     "heedless-horticulture",
-    "/assets/covers/heedless-horticulture.png?v=5773428205c4",
-    "5773428205c49a91374d40b00f988c009c701f1cdb0e32f8d4c9e1374d283009",
-    "https://media.forgecdn.net/avatars/2364/628/639342466890384910.png"
+    "/assets/covers/heedless-horticulture.png?v=1e3438641982",
+    "1e343864198265ff9275ed3c8f95a7f6c68f365c6a7114f17f2ae0b1ddb54f66",
+    "https://mcmods.esmp.app/assets/covers/heedless-horticulture.png?v=1e3438641982"
   ],
   [
     1822031,
     "heedless-horticulture-server-edition",
-    "/assets/covers/heedless-horticulture-server-edition.png?v=76e428283a21",
-    "76e428283a21cab28ce2e3916ac22d3c791d9ab05d062decfd1516d053b20e1c",
-    "https://media.forgecdn.net/avatars/2364/643/639342468472949519.png"
+    "/assets/covers/heedless-horticulture-server-edition.png?v=7d74a97b358d",
+    "7d74a97b358dbfcda17b4d9a0f529ed1943c1ae615fa75933a26d894c384691c",
+    "https://mcmods.esmp.app/assets/covers/heedless-horticulture-server-edition.png?v=7d74a97b358d"
   ],
   [
     1699936,
     "ideas-workshop",
-    "/assets/covers/ideas-workshop.png?v=5bb182309b50",
-    "5bb182309b5085a282c0cc0b65a40c684412d30f06e84aef16d7f17615c04380",
-    "https://media.forgecdn.net/avatars/2364/607/639342465426113175.png"
+    "/assets/covers/ideas-workshop.png?v=1872ddfc8667",
+    "1872ddfc86673ed3aecddf62fb73b5ea82b702ebd6daf72e98e8e782e9f7dae0",
+    "https://mcmods.esmp.app/assets/covers/ideas-workshop.png?v=1872ddfc8667"
   ],
   [
     1699926,
     "more-ores-more-fun",
-    "/assets/covers/more-ores-more-fun.png?v=7b8ed4a2503e",
-    "7b8ed4a2503edb90612e481d882ea66918ce46620904592301a4c70b165465e0",
-    "https://media.forgecdn.net/avatars/2364/626/639342466730657076.png"
+    "/assets/covers/more-ores-more-fun.png?v=143ff1a24467",
+    "143ff1a24467070e6604e439cc2aeb6f6d2d7b6374a1c3783350646a6f0124d3",
+    "https://mcmods.esmp.app/assets/covers/more-ores-more-fun.png?v=143ff1a24467"
   ],
   [
     1702292,
@@ -172,13 +172,28 @@ function main() {
     assert.equal(details.document.querySelector('meta[property="og:image"]').content, origin + src);
     details.close();
   }
+  // These three guide cards have no project file list in catalog.json.
+  const guides = {
+    "more-ores-more-fun-adventure-addons": "3e4fe9272bd7f3615ecdb021e6d1f7b865fa46803ccca944f68d874e1559b5e1",
+    "ideas-workshop-collection": "b3113b71b4f7ec1e99dd4c9d9373c6bf041f5d2c3053b2a081fdcfbe4c097711",
+    "ideas-trailcraft": "f51556d671e30becf1b8cfbfc302f0a57e980d92883cc5efd100be59f243eadc"
+  };
+  for (const [slug, digest] of Object.entries(guides)) {
+    const card = doc.querySelector('article.project h3 a[href="https://wiki.mcmods.esmp.app/mods/' + slug + '/"]');
+    assert(card, 'Missing guide card for ' + slug);
+    const asset = 'assets/covers/' + slug + '.png';
+    const source = '/' + asset + '?v=' + digest.slice(0,12);
+    assert.equal(card.closest('article').querySelector('img.cover').getAttribute('src'), source);
+    assert.equal(createHash('sha256').update(read(asset)).digest('hex'), digest);
+  }
+  assert(read('assets/quarry.js').toString('utf8').includes(expected.get(1720494).src));
   home.close();
   // Check that an imported catalog cannot silently replace a protected cover.
   for (const p of projects) {
     const changed = projects.map(x => x === p ? {...x, logoUrl: ''} : x);
     assert.throws(() => verify(changed), /Unexpected catalog cover/);
   }
-  console.log(JSON.stringify({logos:projects.length, cards:projects.length,
+  console.log(JSON.stringify({logos:projects.length, cards:projects.length, guideCovers:Object.keys(guides).length,
     shareImages:projects.length + 1, rejectedReplacements:projects.length}));
 }
 if (require.main === module) main();
