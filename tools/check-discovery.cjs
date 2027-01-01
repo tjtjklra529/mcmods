@@ -69,7 +69,7 @@ for (const [route, art] of pages) {
   assert.equal(og('url'), site + route);
   assert.equal(og('title'), dom.window.document.title);
   if (route === '/') {
-    assert.equal(og('title'), 'Pixistone’s mods & packs');
+    assert.equal(og('title'), 'Pixistone’s mods & packs | Minecraft mod downloads');
     assert.match(og('description'), /Pixistone \(TurtleThePro820\)/);
   }
   assert.equal(og('description'), one('meta[name="description"]'));

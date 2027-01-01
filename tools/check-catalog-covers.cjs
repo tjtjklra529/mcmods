@@ -157,7 +157,8 @@ function main() {
   verify(projects);
   const home = page('index.html');
   const doc = home.document;
-  assert.equal(doc.title, 'Pixistone’s mods & packs');
+  assert.equal(doc.title, 'Pixistone’s mods & packs | Minecraft mod downloads');
+  assert.equal(doc.querySelector('main h1').textContent.replace(/\s+/g,' ').trim(), 'Pixistone’s mods & packs');
   const share = doc.querySelector('meta[property="og:image"]').content;
   assert.equal(share, origin + '/assets/downloads-preview.png?v=' + createHash('sha256').update(read('assets/downloads-preview.png')).digest('hex').slice(0,12));
   for (const p of projects) {

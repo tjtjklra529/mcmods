@@ -16,6 +16,7 @@ FONT_PANEL = (ROOT / "tools/font-panel.html").read_text(encoding="utf-8").strip(
 FILTER_REVISION = hashlib.sha256((ROOT / "assets/filter.js").read_text(encoding="utf-8").encode()).hexdigest()[:12]
 FONT_REVISION = hashlib.sha256((ROOT / "assets/font-override.js").read_text(encoding="utf-8").encode()).hexdigest()[:12]
 SITE = "https://mcmods.esmp.app"
+SEARCH = runpy.run_path(str(ROOT / "tools/search_metadata.py"))
 DISCOVERY = runpy.run_path(str(ROOT / "tools/discovery.py"))["PREVIEWS"]
 GUIDES = json.loads((ROOT / "tools/guide-map.json").read_text(encoding="utf-8"))
 ORDER = [1762839, 1700306, 1720494, 1699936, 1823067, 1702292, 1822077, 1699972]
@@ -139,7 +140,7 @@ def release_check(record):
             f'<strong>SHA-256</strong><code>{digest}</code></div>')
 
 
-def page(title, summary, route, body, home=False, preview=None, extra_head=""):
+def page(title, summary, route, body, home=False, preview=None, extra_head="", *, projects=None, project=None):
     choices = {slug: p for slug, p in PICKER_PROJECTS.items() if home or route == p["route"]
                or (route == "/server-plugins/" and p["kind"] == "Server plugin")}
     if choices:
@@ -169,10 +170,14 @@ def page(title, summary, route, body, home=False, preview=None, extra_head=""):
         # release directory before the filters offer a route to its owner.
         share = release_assets() + share
     page_title = title if home else title + " · Pixistone"
+    hub_link = '<a href="https://www.minecraft.esmp.app/hub/">ESMP community hub</a>' if home else ""
     preview_tags = ""
     if preview:
         image, alt = preview
         preview_tags = f'<meta property="og:image" content="{SITE}{h(image)}"><meta property="og:image:alt" content="{h(alt)}">'
+    if projects is not None or project is not None:
+        page_title, summary, discovery = SEARCH["head"](SITE, ROOT, route, preview, projects=projects, project=project)
+        preview_tags += discovery
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{h(page_title)}</title><meta name="description" content="{h(summary)}">
@@ -180,7 +185,7 @@ def page(title, summary, route, body, home=False, preview=None, extra_head=""):
 <link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/font-override.css"><script src="/assets/font-override.js?v={FONT_REVISION}"></script>{share}{picker_script}<script defer src="/assets/filter.js?v={FILTER_REVISION}"></script>{extra_head}</head>
 <body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap"><a class="wordmark" href="/">Pixistone</a><nav aria-label="Primary"><a href="/#projects" aria-current="{'page' if home else 'location'}">Downloads</a><a href="{WIKI}/">Mod guides</a></nav></div></header>
 <main class="wrap" id="main">{body}</main>
-<footer class="foot"><div class="wrap"><span>Minecraft projects by Pixistone (TurtleThePro820).</span><nav aria-label="Footer"><a href="{WIKI}/">Mod guides</a><a href="https://esmp.app/">ESMP</a></nav>{FONT_PANEL}</div></footer></body></html>'''
+<footer class="foot"><div class="wrap"><span>Minecraft projects by Pixistone (TurtleThePro820).</span><nav aria-label="Footer"><a href="{WIKI}/">Mod guides</a><a href="https://esmp.app/">ESMP</a>{hub_link}</nav>{FONT_PANEL}</div></footer></body></html>'''
 
 
 def options(name, title, values, all_label):
@@ -813,14 +818,14 @@ def homepage(projects, collection_section, workshop):
 <h3><a href="{WIKI}/mods/{slug}/">{h(title)}</a></h3></div><p>{h(summary)}</p>
 {"".join(actions)}</article>''')
     body = f'''<section class="hero"><div><p class="byline">By TurtleThePro820</p>
-<h1>Pixistone’s <br><span>mods &amp; packs</span></h1><p class="hero-copy">Pick a project, your Minecraft version and your loader. For server plugins, you can get the matching resource pack too.</p>
-<div class="hero-links"><a class="button" href="#projects">Browse downloads</a><a class="text-link" href="{WIKI}/">Read the mod guides</a></div></div>
+<h1>Pixistone’s <br><span>mods &amp; packs</span></h1><p class="hero-copy">Download Minecraft mods and modpacks from CurseForge. Choose your version and loader, or find <a href="/server-plugins/" data-library>server plugins</a> and matching <a href="/resource-packs/" data-library>resource packs</a>.</p>
+<div class="hero-links"><a class="button" href="#projects">Browse Minecraft downloads</a><a class="text-link" href="{WIKI}/">Read the mod guides</a></div></div>
 {PICKER["quick"](projects,h)}</section>
 <section class="library" id="projects"><div class="section-heading"><h2>Projects</h2><p class="total" data-count="project" role="status">{len(projects)} projects</p></div>
 <nav class="collection-links" aria-label="Download libraries"><a href="/install/" data-installer>Plan a mod install</a><a href="/pair/">Compare player and server mods</a><a href="/launch/">Read a launch log</a><a href="/server-plugins/" data-library>Server plugins</a><a href="/resource-packs/" data-library>Resource packs</a><a href="/horizon/">Horizon</a></nav><div id="identify"><a href="/install/#check">Check installed files</a></div>{controls}<p class="empty" data-empty hidden>No downloads match these filters.</p>{native_result()}{home_file_search(projects)}
 <div class="projects">{"".join(card(p, workshop) for p in projects)}</div></section>{home_pack_search(projects)}{collection_section}
 <section class="library" data-promo-group><h2>Included in other downloads</h2><div class="projects">{"".join(integrations)}</div></section>'''
-    return page("Pixistone’s mods & packs", "Minecraft mods, modpacks, resource packs and server plugins by Pixistone (TurtleThePro820). Choose your Minecraft version and download from CurseForge.", "/", body, home=True,
+    return page(SEARCH["HOME_TITLE"], SEARCH["HOME_DESCRIPTION"], "/", body, home=True, projects=projects,
                 preview=("/assets/downloads-preview.png?v=" + hashlib.sha256((ROOT / "assets/downloads-preview.png").read_bytes()).hexdigest()[:12], "Pixistone’s mods and packs by TurtleThePro820"))
 
 
@@ -3437,12 +3442,12 @@ def project_page(p, names, collection_section, file_index, checklists, runtimes,
         '<a class="text-link" href="https://wiki.mcmods.esmp.app/mods/useful-stuff-horizon/#identify-your-0-0-1-world-before-upgrading">Horizon world upgrades</a>'
         if p["id"] == 1821831 else ""
     )
-    body = f'''<p class="crumbs"><a href="/#projects">Downloads</a> / {h(p["name"])}</p><header class="project-head">{cover(p, True)}<div>
+    body = f'''<nav class="crumbs" aria-label="Breadcrumb"><a href="/#projects">Minecraft downloads</a> / <span aria-current="page">{h(p["name"])}</span></nav><header class="project-head">{cover(p, True)}<div>
 <p class="kind">{h(label(p["kind"]))}</p><h1>{h(p["name"])}</h1><p class="intro">{h(summary)}</p>{upgrade}
 <div class="action-set"><a class="text-link" href="{h(guide)}">Installation and guide</a><a class="text-link" href="{url(p["projectUrl"])}">CurseForge project</a>{planner}{trip_link}{room_link}{pairing_link}{horizon_link}{practice_link}</div></div></header>{edition_links}{panel}
 <section class="library" id="files"><div class="section-heading"><h2>Downloads</h2><p class="total" role="status" data-count="file">{file_count(len(files))}</p></div>{controls}
 <p class="empty" data-empty hidden>No files match these filters.</p>{native_result() if horizon_link else ""}<ul class="files">{"".join(file_row(f,names,file_index,checklist=checklists.get(f["id"], ""),runtime=runtimes.get(f["id"]),requirements=requirements.get(f["id"]),note=notes.get(f["id"], "")) for f in files)}</ul></section>{collection_section}'''
-    return page(p["name"] + " downloads", summary, local_route(p), body, preview=cover_preview(p), extra_head=extra_head+edition_style)
+    return page(p["name"] + " downloads", summary, local_route(p), body, preview=cover_preview(p), extra_head=extra_head+edition_style, project=p)
 
 
 def download_library(projects, names, file_index, plugins=False):
