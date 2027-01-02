@@ -170,7 +170,7 @@ def page(title, summary, route, body, home=False, preview=None, extra_head="", *
         # release directory before the filters offer a route to its owner.
         share = release_assets() + share
     page_title = title if home else title + " · Pixistone"
-    hub_link = '<a href="https://www.minecraft.esmp.app/hub/">ESMP community hub</a>' if home else ""
+    hub_label = "EmpathySMP Hub" if home else "ESMP"
     preview_tags = ""
     if preview:
         image, alt = preview
@@ -185,7 +185,7 @@ def page(title, summary, route, body, home=False, preview=None, extra_head="", *
 <link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/font-override.css"><script src="/assets/font-override.js?v={FONT_REVISION}"></script>{share}{picker_script}<script defer src="/assets/filter.js?v={FILTER_REVISION}"></script>{extra_head}</head>
 <body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap"><a class="wordmark" href="/">Pixistone</a><nav aria-label="Primary"><a href="/#projects" aria-current="{'page' if home else 'location'}">Downloads</a><a href="{WIKI}/">Mod guides</a></nav></div></header>
 <main class="wrap" id="main">{body}</main>
-<footer class="foot"><div class="wrap"><span>Minecraft projects by Pixistone (TurtleThePro820).</span><nav aria-label="Footer"><a href="{WIKI}/">Mod guides</a><a href="https://esmp.app/">ESMP</a>{hub_link}</nav>{FONT_PANEL}</div></footer></body></html>'''
+<footer class="foot"><div class="wrap"><span>Minecraft projects by Pixistone (TurtleThePro820).</span><nav aria-label="Footer"><a href="{WIKI}/">Mod guides</a><a href="https://esmp.app/">{hub_label}</a></nav>{FONT_PANEL}</div></footer></body></html>'''
 
 
 def options(name, title, values, all_label):

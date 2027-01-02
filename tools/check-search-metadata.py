@@ -93,7 +93,8 @@ def run():
         entity=current['mainEntity']
         if route=='/':
             assert page.h1=='Pixistone’s mods & packs'
-            assert 'https://www.minecraft.esmp.app/hub/' in page.links
+            assert page.links.count('https://esmp.app/')==1
+            assert 'https://www.minecraft.esmp.app/hub/' not in page.links
             assert 'Minecraft mod downloads' in name
             assert entity['numberOfItems']==len(projects)
             assert all(p in page.links for p in projects)
