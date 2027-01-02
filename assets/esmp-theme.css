@@ -64,7 +64,11 @@ body, input, button, select, textarea { font-family: var(--font); }
 .d-choose button[aria-pressed=true], #d-go { background:#262331; color:#fffdf7; --lime:#ffcc90; }
 .i-card .i-cap, .i-card:nth-child(2) .i-cap { background:#262331; color:#fffdf7; }
 .i-board>div, .hunt input[aria-invalid=true] { color:#221f24; }
-.q-hero .q-left { color:#fffdf7; }
+/* These panels stay dark in both themes. Their nested controls use the inverse palette. */
+.h-plan, .hb-load, .heart-example {
+  --card:#fffdf7; --ink:#221f24; --forest:#262331; --tint:#dfe3ef;
+}
+.h-plan :focus-visible, #hb .hb-load button:focus-visible { outline-color:#68dce9; }
 #room-erase[aria-pressed=true] { color:#fffdf7; }
 .pair .choose:hover,.pair .apply:hover,#materials #list-copy:hover,#list-start #list-add:hover,.turns button:hover { background:var(--cyan); color:var(--paper); }
 :focus-visible { outline-color:var(--cyan); }
