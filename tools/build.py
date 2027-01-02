@@ -182,8 +182,8 @@ def page(title, summary, route, body, home=False, preview=None, extra_head="", *
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{h(page_title)}</title><meta name="description" content="{h(summary)}">
 <link rel="canonical" href="{SITE}{h(route)}"><meta property="og:title" content="{h(page_title)}"><meta property="og:description" content="{h(summary)}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{h(route)}">{preview_tags}
-<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/font-override.css"><script src="/assets/font-override.js?v={FONT_REVISION}"></script>{share}{picker_script}<script defer src="/assets/filter.js?v={FILTER_REVISION}"></script>{extra_head}</head>
-<body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap"><a class="wordmark" href="/">Pixistone</a><nav aria-label="Primary"><a href="/#projects" aria-current="{'page' if home else 'location'}">Downloads</a><a href="{WIKI}/">Mod guides</a></nav></div></header>
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/font-override.css"><script src="/assets/font-override.js?v={FONT_REVISION}"></script>{share}{picker_script}<script defer src="/assets/filter.js?v={FILTER_REVISION}"></script>{extra_head}<link rel="stylesheet" href="/assets/esmp-theme.css"><script src="/assets/esmp-settings.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="wrap"><a class="wordmark" href="/">Pixistone</a><nav aria-label="Primary"><a href="/#projects" aria-current="{'page' if home else 'location'}">Downloads</a><a href="{WIKI}/">Mod guides</a><span data-esmp-settings-host></span></nav></div></header>
 <main class="wrap" id="main">{body}</main>
 <footer class="foot"><div class="wrap"><span>Minecraft projects by Pixistone (TurtleThePro820).</span><nav aria-label="Footer"><a href="{WIKI}/">Mod guides</a><a href="https://esmp.app/">{hub_label}</a></nav>{FONT_PANEL}</div></footer></body></html>'''
 
